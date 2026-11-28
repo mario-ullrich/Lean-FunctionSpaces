@@ -11,13 +11,13 @@ approximation theory available, such as interpolation, embeddings, decomposition
 and it is the form numerical analysis needs. The project has about 136 000 lines of Lean in 327
 files and contains no `sorry`.
 
-* **Blueprint** (a webpage explaining the mathematics):
-  <https://mario-ullrich.github.io/Lean-FunctionSpaces/>
-* **Blueprint as PDF**: <https://mario-ullrich.github.io/Lean-FunctionSpaces/blueprint.pdf>
-* **Dependency graph** of the main results, read off the Lean proofs (views Flow and Rings):
-  <https://mario-ullrich.github.io/Lean-FunctionSpaces/graph/flow.html>
-* **Dependency graph of the blueprint** (leanblueprint):
-  <https://mario-ullrich.github.io/Lean-FunctionSpaces/dep_graph_document.html>
+* [**Blueprint**](https://mario-ullrich.github.io/Lean-FunctionSpaces/) (the mathematics,
+  with the Lean name at every statement)
+* [**Blueprint as PDF**](https://mario-ullrich.github.io/Lean-FunctionSpaces/blueprint.pdf)
+* [**Dependency graph**](https://mario-ullrich.github.io/Lean-FunctionSpaces/graph/flow.html)
+  (own design, main results)
+* [**Dependency graph**](https://mario-ullrich.github.io/Lean-FunctionSpaces/dep_graph_document.html)
+  (leanblueprint)
 
 ## The setting
 
