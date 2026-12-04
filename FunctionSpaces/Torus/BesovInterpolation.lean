@@ -6,6 +6,8 @@ Authors: Mario Ullrich
 module
 
 public import FunctionSpaces.Torus.LpBesovModuli
+public import FunctionSpaces.Torus.Sobolev
+public import FunctionSpaces.MeasureSpaces.Sobolev.Interpolation
 
 /-!
 # Besov spaces on the torus as interpolation spaces
@@ -23,6 +25,9 @@ trigonometric scheme, defined by best approximation, interpolate in the same way
 `0 < p ≤ ∞` (`FunctionScheme.memKMethod_besovCouple_iff`,
 `FunctionScheme.memKMethod_lpBesovCouple_iff`), and for `0 < s < t` and every fine index
 `B^s_{p,q} = (L_p, B^t_{p,q₁})_{s/t,q}` (`FunctionScheme.memBesov_iff_memKMethod_lpBesovCouple`).
+For the Sobolev spaces `H^r(𝕋^d)`, `0 < s < r` and every fine index `0 < q ≤ ∞`,
+`B^s_{2,q}(𝕋^d) = (L_2, H^r)_{s/r,q}` for the range couple of the Sobolev embedding
+(`Torus.periodic_memBesov_iff_memKMethod_sobolev`).
 -/
 
 @[expose] public section
@@ -60,5 +65,17 @@ theorem periodic_memKMethod_leftModCouple_iff (hp : p ≠ ∞) {r : ℕ} (hs₁ 
     ((trigLpModulusData d hp r).leftModCouple s₁ q₁).MemKMethod η q f ↔
       ‖f‖ₑ + lqNorm q (fun k => dyadicWeight (η * s₁) k * Rd.lpModulus p r f k) < ∞ :=
   (trigLpModulusData d hp r).memKMethod_leftModCouple_iff hs₁ hs₁r hη hη' hq₁ hq
+
+/-- **Besov spaces on the torus as interpolation spaces of `L_2` and `H^r`, every fine index**: for
+`0 < s < r` and `0 < q ≤ ∞`, `f ∈ L_2(𝕋^d)` lies in `B^s_{2,q}(𝕋^d)` iff it lies in the real
+interpolation space `(L_2, H^r(𝕋^d))_{s/r,q}` of the range couple of the Sobolev embedding
+(`InterpCouple.rangeCouple`, `Torus.periodicSobolevSpace`). This is
+`FunctionScheme.SobolevSpace.memBesov_iff_memKMethod`. -/
+theorem periodic_memBesov_iff_memKMethod_sobolev {r s : ℝ} (hs : 0 < s) (hsr : s < r)
+    (hq : q ≠ 0) {f : Lp ℂ 2 (volume : Measure (UnitAddTorus d))} :
+    (trigScheme d).MemBesov 2 s q f ↔
+      (InterpCouple.rangeCouple (periodicSobolevSpace (d := d) r (hs.trans hsr)).incl).MemKMethod
+        (s / r) q f :=
+  (periodicSobolevSpace r (hs.trans hsr)).memBesov_iff_memKMethod hs hsr hq
 
 end Torus

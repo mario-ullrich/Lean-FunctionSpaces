@@ -2448,18 +2448,19 @@ The map $\iota$ need not be injective; $N_1$ is the quotient norm of $\iota(Y)$.
 \begin{lemma}[The couple of a bounded linear map is quasi-normed]
 \label{lem:map-couple}
 \lean{InterpCouple.isQuasiNormed_ofMap, InterpCouple.isHomogeneousCouple_ofMap,
-  InterpCouple.norm0_ofMap_le}
+  InterpCouple.norm0_ofMap_le, InterpCouple.norm1_ofMap_apply}
 \leanok
 \uses{def:map-couple}
 For every bounded linear map $\iota : Y \to X$, the couple of $\iota$ is quasi-normed with
 constant $1$ and homogeneous, and $\|f\| \leq \max(1, \|\iota\|) \, N_1(f)$ for every $f \in X$.
+If $\iota$ is injective, then $N_1(\iota y) = \|y\|$ for every $y \in Y$.
 \end{lemma}
 
 \begin{proof}
 \leanok
 If $\iota y = f$ and $\iota z = g$, then $\iota(y + z) = f + g$, $\iota(-y) = -f$ and
 $\iota(c y) = c f$, and $\|f\| \leq \|\iota\| \, \|y\|$. For $f \notin \iota(Y)$ the last
-bound reads $\|f\| \leq \infty$.
+bound reads $\|f\| \leq \infty$. For injective $\iota$, $y$ is the only preimage of $\iota y$.
 \end{proof}
 
 For $\iota = 0$ and $f \neq 0$, $N_1(f) = \infty$ and $\|\iota\| \, N_1(f) = 0 \cdot \infty = 0$
@@ -4471,7 +4472,66 @@ $\|u\|^{\mathrm{dy}}_{E, s, q}$ is at most a finite multiple of the other.
 For a scheme in a normed space with a smoothness space $Y \hookrightarrow X$ and $q \geq 1$ the
 normed counterpart is \Cref{thm:representation}. For $L_p$ with $0 < p < 1$ the space $Y$ is a
 classical or an approximation space: the $K$-functional of $L_p$ and the Sobolev space $W^r_p$
-on the circle vanishes identically~\cite{DitzianHristovIvanov1995}.
+on the circle vanishes identically~\cite{DitzianHristovIvanov1995}. For a smoothness space
+$\iota : Y \to X$ of an approximation scheme, the theorem applies to the quotient norm of
+$\iota$ and describes $A^s_q$ for every fine index.
+
+\begin{definition}[Range couple]
+\label{def:range-couple}
+\lean{InterpCouple.rangeCouple, InterpCouple.rangeCouple_norm0, InterpCouple.rangeCouple_norm1}
+\leanok
+\uses{def:map-couple}
+For a bounded linear map $\iota : Y \to X$ between real normed spaces, the \emph{range couple}
+of $\iota$ on $X$ is $N_0(f) = \|f\|$ and
+$N_1(f) = \|f\| + \inf \{\|y\| : y \in Y, \ \iota y = f\}$, with $\inf \emptyset = \infty$: the
+sum of the two norms of the couple of $\iota$ (\Cref{def:map-couple}).
+\end{definition}
+
+\begin{corollary}[Approximation spaces of a smoothness space for every fine index]
+\label{cor:smoothness-every-fine-index}
+\lean{ApproximationScheme.complexityCouple_norm1_add_le,
+  ApproximationScheme.isQuasiNormed_complexityCouple,
+  ApproximationScheme.SmoothnessSpace.eFunctional_complexityCouple_le_norm1_ofMap,
+  ApproximationScheme.SmoothnessSpace.norm1_ofMap_le_of_complexityCouple_norm1_le,
+  ApproximationScheme.SmoothnessSpace.ofMapJacksonBernsteinData,
+  ApproximationScheme.SmoothnessSpace.smoothnessCouple_ofMapJacksonBernsteinData,
+  ApproximationScheme.SmoothnessSpace.memApprox_iff_memKMethod_rangeCouple}
+\leanok
+\uses{def:range-couple, def:smoothness, def:complexity-couple, lem:complexity-couple,
+  thm:complexity-couple-approx, def:jackson-bernstein-data, thm:jackson-bernstein-couple,
+  lem:map-couple, def:couple-k-method}
+Let $A$ be an approximation scheme in $X$, let $\iota : Y \to X$ be a smoothness space of order
+$r$ for $A$ with constants $C_J$ and $C_B$ (\Cref{def:smoothness}), and let
+$Y_\iota(f) = \inf \{\|y\| : y \in Y, \ \iota y = f\}$ for $f \in X$.
+\begin{enumerate}
+  \item The complexity couple $(N_0, N_1)$ of $A$ (\Cref{def:complexity-couple}) is quasi-normed
+    with constant $1$, and $N_1$ is subadditive.
+  \item For all $k \in \N$ and $f, a \in X$, $E(2^k, f) \leq (C_J + 1) \, 2^{-kr} \, Y_\iota(f)$,
+    and $Y_\iota(a) \leq C_B \, 2^{kr} \|a\|$ if $N_1(a) \leq 2^k$. So $Y_\iota$ satisfies
+    Jackson's and Bernstein's inequalities of order $r$ with exponent $1$ for the complexity
+    couple of $A$ (\Cref{def:jackson-bernstein-data}), and the couple $(N_0, N_0 + Y_\iota)$ is
+    the range couple of $\iota$ (\Cref{def:range-couple}).
+  \item For $0 < s < r$ and $q \in (0, \infty]$, $f \in X$ lies in $A^s_q$ if and only if it
+    lies in the real interpolation space $(N_0, N_0 + Y_\iota)_{s/r, q}$ of the range couple of
+    $\iota$ (\Cref{def:couple-k-method}).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+\leanok
+(1) $A_0 = \{0\}$, the sets $A_n$ are symmetric and $A_m + A_n \subseteq A_{m+n}$, so
+\Cref{lem:complexity-couple}(2) applies, and the norm is even and subadditive. (2) By
+\Cref{thm:complexity-couple-approx}, $E(2^k, f) = E_{2^k}(f)$. If $\iota y = f$, Jackson's
+inequality gives $E_{2^k}(f) \leq C_J \, 2^{-kr} \|y\|$; take the infimum over $y$, with the
+positive factor $C_J + 1$. If $N_1(a) \leq 2^k$, then $a \in A_{2^k}$
+(\Cref{lem:complexity-couple}(1)), and Bernstein's inequality gives $y$ with $\iota y = a$ and
+$\|y\| \leq C_B \, 2^{kr} \|a\|$. $Y_\iota$ is even and subadditive (\Cref{lem:map-couple}).
+(3) \Cref{thm:jackson-bernstein-couple}(4) with (1) and (2); the dyadic norm of $E_{s,q}$ of the
+complexity couple is the dyadic quasi-norm of $A^s_q$ (\Cref{thm:complexity-couple-approx}).
+\end{proof}
+
+For $q \geq 1$ the continuous $K$-method of $\iota$ describes the same space
+(\Cref{thm:representation}).
 
 \chapter{Block decompositions and projections}
 \label{ch:decompositions}
@@ -4674,12 +4734,13 @@ Hardy inequality concludes.
 Smooth operators such as the cut-off multipliers of \Cref{sec:smooth-dyadic-blocks} fix the
 approximants of complexity $2^k$ and take values in the approximants of a larger complexity
 $2^{k+m}$. The characterisation by dyadic blocks extends to them; the delay $m$ enters the
-constant.
+constant. The de la Vallée Poussin operators on the torus (\Cref{lem:torus-vallee-poussin}) are
+another example: for $1 \leq p < \infty$ they fix the trigonometric polynomials of degree
+$< 2^k$ and take values in those of degree $< 2^{k+\#d+2}$, a delay $\#d + 2$.
 
 \begin{definition}[Delayed projection scheme]
 \label{def:delayed-projection-scheme}
 \lean{ApproximationScheme.DelayedProjectionScheme,
-  ApproximationScheme.DelayedProjectionScheme.enorm_apply_le_bound,
   ApproximationScheme.ProjectionScheme.toDelayedProjectionScheme}
 \leanok
 \uses{def:scheme, def:projection-scheme}
@@ -4692,13 +4753,14 @@ maps $P_{2^k}$, $k \in \N$, form a delayed projection scheme with delay $0$ and 
 
 \begin{lemma}[Lebesgue inequality with delay]
 \label{lem:delayed-lebesgue}
-\lean{ApproximationScheme.DelayedProjectionScheme.approxError_add_le_enorm_sub,
-  ApproximationScheme.DelayedProjectionScheme.enorm_sub_le_approxError_pow,
+\lean{ApproximationScheme.DelayedProjectionScheme.enorm_apply_le_bound,
+  ApproximationScheme.DelayedProjectionScheme.approxError_two_pow_add_le_enorm_sub,
+  ApproximationScheme.DelayedProjectionScheme.enorm_sub_le_approxError_two_pow,
   ApproximationScheme.DelayedProjectionScheme.tendsto_apply_of_mem_closure}
 \leanok
 \uses{def:delayed-projection-scheme, def:error, lem:error-tendsto, lem:lebesgue-one-operator}
 Let $(P_k)$ be a delayed projection scheme for $A$ with delay $m$ and bound $M$. For every
-$k \in \N$ and $f \in X$,
+$k \in \N$ and $f \in X$, $\|P_k f\| \leq M \|f\|$ and
 \[
   E_{2^{k+m}}(f) \leq \|f - P_k f\| \leq (1 + M) \, E_{2^k}(f) .
 \]
@@ -4720,7 +4782,7 @@ last statement follows from $E_n(f) \to 0$ (\Cref{lem:error-tendsto}).
 \leanok
 \uses{def:delayed-projection-scheme, def:lq-norm, def:blocks}
 For a delayed projection scheme $(P_k)$, $k \in \N$ and $f \in X$, the \emph{block} is
-$\Delta_k f = P_{k+1} f - P_k f$. For $s \in \R$ and $1 \leq q \leq \infty$,
+$\Delta_k f = P_{k+1} f - P_k f$. For $s \in \R$ and $0 < q \leq \infty$,
 \[
   \|f\|^{\mathrm{bl}}_{s,q} = \|P_0 f\| + \bigl\| \bigl(2^{ks} \|\Delta_k f\|\bigr)_k
   \bigr\|_{\ell_q} .
@@ -4741,18 +4803,20 @@ blocks and the block quasi-norm of \Cref{def:blocks}.
 \leanok
 \uses{def:delayed-blocks, lem:delayed-lebesgue, lem:hardy, lem:lq-basic, def:dyadic-norm,
   thm:dyadic-norm}
-Let $(P_k)$ be a delayed projection scheme for $A$ with delay $m$ and bound $M$, let $s \in \R$
-and $1 \leq q \leq \infty$. For every $f \in X$,
+Let $(P_k)$ be a delayed projection scheme for $A$ with delay $m$ and bound $M$, with the block
+quasi-norm $\|f\|^{\mathrm{bl}}_{s,q}$ (\Cref{def:delayed-blocks}) and the dyadic quasi-norm
+$\|f\|^{\mathrm{dy}}_{A^s_q}$ (\Cref{def:dyadic-norm}). For every $s \in \R$, every
+$0 < q \leq \infty$ and every $f \in X$,
 \[
   \|f\|^{\mathrm{bl}}_{s,q} \leq (M + 2(1 + M)) \, \|f\|^{\mathrm{dy}}_{A^s_q} .
 \]
-If $s \geq 0$ and $P_k f \to f$, then
+Let moreover $1 \leq q \leq \infty$. If $s \geq 0$ and $P_k f \to f$, then
 \[
-  \|f\|^{\mathrm{dy}}_{A^s_q} \leq (1 - 2^{-s})^{-1} \, (1 + 2^{ms}) \, \|f\|^{\mathrm{bl}}_{s,q} .
+  \|f\|^{\mathrm{dy}}_{A^s_q} \leq (1 - 2^{-s})^{-1} \, (1 + 2^{ms}) \, \|f\|^{\mathrm{bl}}_{s,q} ,
 \]
-If $X$ is complete, $s > 0$ and $\|f\|^{\mathrm{bl}}_{s,q} < \infty$, then $(P_k f)_k$
-converges. In particular, if $s > 0$ and $P_k f \to f$, then $f \in A^s_q$ if and only if
-$\|f\|^{\mathrm{bl}}_{s,q} < \infty$.
+with a constant that is finite for $s > 0$. If $X$ is complete, $s > 0$ and
+$\|f\|^{\mathrm{bl}}_{s,q} < \infty$, then $(P_k f)_k$ converges. In particular, if $s > 0$
+and $P_k f \to f$, then $f \in A^s_q$ if and only if $\|f\|^{\mathrm{bl}}_{s,q} < \infty$.
 \end{theorem}
 
 \begin{proof}
@@ -5743,80 +5807,6 @@ The simple functions are dense in $L_p$, and every simple function is bounded, h
 of an element of $L_\infty$.
 \end{proof}
 
-\begin{theorem}[Schur's test]
-\label{thm:schur-test}
-\lean{MeasureTheory.lintegral_rpow_lintegral_mul_le_of_schur,
-  MeasureTheory.aestronglyMeasurable_lintegral_mul,
-  MeasureTheory.eLpNorm_top_lintegral_mul_le_of_schur,
-  MeasureTheory.eLpNorm_lintegral_mul_le_of_schur, MeasureTheory.eLpNorm_integral_mul_le_of_schur}
-\leanok
-\uses{lem:weighted-jensen}
-Let $\mu$ and $\nu$ be $s$-finite measures on $X$ and $Y$, let $K : X \times Y \to \C$ be
-measurable, and let $A, B \in [0, \infty]$ with $\int_Y |K(x, y)| \, d\nu(y) \leq A$ for almost
-every $x \in X$ and $\int_X |K(x, y)| \, d\mu(x) \leq B$ for almost every $y \in Y$. Then for
-every $1 \leq p \leq \infty$ and every measurable $f : Y \to \C$,
-\[
-  \Bigl\| \int_Y K(\cdot, y) \, f(y) \, d\nu(y) \Bigr\|_{L_p(\mu)}
-  \leq A^{1 - 1/p} B^{1/p} \|f\|_{L_p(\nu)} ,
-\]
-with $1/\infty = 0$. For $1 \leq p < \infty$, a measurable $K : X \times Y \to [0, \infty]$ with the
-same two bounds and a measurable $f : Y \to [0, \infty]$,
-\[
-  \int_X \Bigl( \int_Y K(x, y) \, f(y) \, d\nu(y) \Bigr)^p d\mu(x)
-  \leq A^{p-1} B \int_Y f^p \, d\nu .
-\]
-For almost everywhere measurable $K : X \times Y \to [0, \infty]$ and $f : Y \to [0, \infty]$
-the function $x \mapsto \int_Y K(x, y) \, f(y) \, d\nu(y)$ is almost everywhere measurable.
-\end{theorem}
-
-\begin{proof}
-\leanok
-Let first $K, f \geq 0$ and $p < \infty$. For almost every $x$, \Cref{lem:weighted-jensen} with
-the weight $K(x, \cdot)$ and the bound by $A$ give
-$(\int_Y K(x, y) f(y) \, d\nu(y))^p \leq A^{p-1} \int_Y K(x, y) f(y)^p \, d\nu(y)$. Integrating
-over $x$ and exchanging the integrals by Tonelli's theorem, the bound by $B$ gives the second
-inequality, and its $p$-th root is the first one for $K, f \geq 0$. For $p = \infty$,
-$f \leq \|f\|_\infty$ almost everywhere, so $\int_Y K(x, y) f(y) \, d\nu(y) \leq A \|f\|_\infty$
-for almost every $x$. For complex $K$ and $f$,
-$|\int_Y K(x, y) f(y) \, d\nu(y)| \leq \int_Y |K(x, y)| \, |f(y)| \, d\nu(y)$ reduces the
-inequality to $|K|$ and $|f|$.
-\end{proof}
-
-The Lean project TauCeti~\cite{TauCeti} has Schur's test with the same shape of the statement:
-bounds in $[0, \infty]$, a separate row bound $A$ and column bound $B$, both required almost
-everywhere. Mathlib has no Schur test for integral operators.
-
-\begin{lemma}[Schur's test at one point]
-\label{lem:schur-test-pointwise}
-\lean{MeasureTheory.lintegral_mul_le_of_ae_le, MeasureTheory.enorm_integral_mul_le_of_ae_le}
-\leanok
-\uses{lem:weighted-jensen}
-Let $\nu$ be a measure on $Y$, let $1 \leq p \leq \infty$, and let $A, M \in [0, \infty]$.
-\begin{enumerate}
-  \item For all measurable $g, f : Y \to [0, \infty]$ with $\int_Y g \, d\nu \leq A$ and
-    $g \leq M$ almost everywhere,
-    $\int_Y g f \, d\nu \leq A^{1 - 1/p} M^{1/p} \|f\|_{L_p(\nu)}$.
-  \item For all measurable $g, f : Y \to \C$ with $\int_Y |g| \, d\nu \leq A$ and $|g| \leq M$
-    almost everywhere,
-    \[
-      \Bigl| \int_Y g \, f \, d\nu \Bigr| \leq A^{1 - 1/p} M^{1/p} \|f\|_{L_p(\nu)} .
-    \]
-\end{enumerate}
-Here $1/\infty = 0$.
-\end{lemma}
-
-\begin{proof}
-\leanok
-(1) For $p < \infty$, \Cref{lem:weighted-jensen} with the weight $g$ gives
-$(\int_Y g f \, d\nu)^p \leq A^{p-1} \int_Y g f^p \, d\nu \leq A^{p-1} M \int_Y f^p \, d\nu$;
-take the $p$-th root. For $p = \infty$, $f \leq \|f\|_\infty$ almost everywhere, so
-$\int_Y g f \, d\nu \leq A \|f\|_\infty$. (2) follows from (1) with $|g|$ and $|f|$, since
-$|\int_Y g f \, d\nu| \leq \int_Y |g| \, |f| \, d\nu$.
-\end{proof}
-
-For a kernel $K$ on $X \times Y$ and the row $g = K(x, \cdot)$, the lemma bounds the integral
-operator at the point $x$, hence from $L_p$ to $L_\infty$ when the bounds hold for every row.
-
 \begin{lemma}[Bounded continuous functions in $L_\infty$]
 \label{lem:bc-linfty}
 \lean{BoundedContinuousFunction.eLpNorm_top_le_enorm,
@@ -5840,6 +5830,27 @@ $\iota_{\infty,p} a = a$ almost everywhere (\Cref{lem:inclusion-linear}). If $|a
 some $x$, the open set $\{|a| > c\}$ has positive measure, so
 $\|a\|_{L_\infty} \geq c$. The map $C_b(\Omega) \to L_\infty$ is therefore an isometry, and
 its range is complete, hence closed.
+\end{proof}
+
+\begin{lemma}[The $L_1$ norm by duality]
+\label{lem:l1-norm-duality}
+\lean{BoundedContinuousFunction.integral_norm_le_of_norm_integral_mul_le}
+\leanok
+Let $\mu$ be a finite measure on a topological space $M$ whose open sets are measurable, let
+$g : M \to \C$ be bounded and continuous, and let $A \geq 0$ with
+\[
+  \Bigl| \int_M g \varphi \, d\mu \Bigr| \leq A \, \|\varphi\|_\infty
+  \qquad \text{for every bounded continuous } \varphi : M \to \C .
+\]
+Then $\int_M |g| \, d\mu \leq A$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+For $\delta > 0$ the function $\varphi_\delta = \overline{g}/(|g| + \delta)$ is bounded and
+continuous with $\|\varphi_\delta\|_\infty \leq 1$, and
+$g \varphi_\delta = |g|^2/(|g| + \delta) \geq |g| - \delta$. So
+$\int_M |g| \, d\mu \leq A + \delta \mu(M)$ for every $\delta > 0$.
 \end{proof}
 
 \section{\texorpdfstring{$L_p$ for $0 < p \leq \infty$}{L\_p for 0 < p <= infinity}}
@@ -6860,7 +6871,9 @@ The setting is that of \Cref{ch:besov}. A Sobolev space enters through its Jacks
 Bernstein inequalities, as a smoothness space for the scheme in $L_p$. The definition below is a
 hypothesis whose content is these two inequalities; its instances are the spaces $H^s$ with
 $p = 2$ on the torus (\Cref{def:torus-sobolev}) and for a continuous spectral basis
-(\Cref{thm:continuous-spectral-basis-besov}).
+(\Cref{thm:continuous-spectral-basis-besov}), and the Bessel potential spaces of diffusion
+polynomials for every $1 \leq p \leq \infty$ under the kernel bound
+(\Cref{thm:diffusion-jackson-bernstein}).
 
 \begin{definition}[Sobolev space for a scheme]
 \label{def:sobolev-scheme}
@@ -6907,7 +6920,27 @@ $s - \alpha > t$. The second item is \Cref{thm:besov-embedding}(3) with $q = \in
 
 The proof needs the strict inequalities $t - D/r < s - D/p$ and $s > D/p$: the passage from
 $V$ to $\Besov{s}{p}{\infty}$ and back from $\Besov{t}{r}{1}$ to $V'$ loses the fine index at
-both ends.
+both ends. The interpolation between $L_p$ and a Sobolev space keeps the fine index.
+
+\begin{theorem}[Besov spaces as interpolation spaces of $L_p$ and a Sobolev space]
+\label{thm:sobolev-interpolation}
+\lean{FunctionScheme.SobolevSpace.memBesov_iff_memKMethod}
+\leanok
+\uses{def:sobolev-scheme, cor:smoothness-every-fine-index, def:range-couple, lem:besov-bridge,
+  def:besov, def:couple-k-method}
+Let $1 \leq p \leq \infty$, let $(V, \iota)$ be a Sobolev space of order $r$ for $S$ in $L_p$
+(\Cref{def:sobolev-scheme}), and let $0 < s < r$ and $q \in (0, \infty]$. An element
+$f \in L_p$ lies in $\Besov{s}{p}{q}$ if and only if it lies in the real interpolation space
+$(N_0, N_0 + Y_\iota)_{s/r, q}$ (\Cref{def:couple-k-method}) of the range couple of $\iota$
+(\Cref{def:range-couple}), with $N_0(f) = \|f\|_p$ and
+$Y_\iota(f) = \inf \{\|v\| : v \in V, \ \iota v = f\}$.
+\end{theorem}
+
+\begin{proof}
+\leanok
+For $p \geq 1$, $\Besov{s}{p}{q}$ is the approximation space $A^s_q$ of $S^{(p)}$
+(\Cref{lem:besov-bridge}); apply \Cref{cor:smoothness-every-fine-index}(3).
+\end{proof}
 
 \chapter{Spectral schemes}
 \label{ch:spectral}
@@ -7614,10 +7647,11 @@ $\Besov{s}{p}{q}(M)$ of the scheme of the basis are defined for every $0 < p \le
   ContinuousSpectralBasis.memBesov_two_iff_blockNorm_lt_top,
   ContinuousSpectralBasis.sobolevSpace, ContinuousSpectralBasis.sobolevSpace_order,
   ContinuousSpectralBasis.sobolevSpace_incl, ContinuousSpectralBasis.mem_range_sobolev_iff,
-  ContinuousSpectralBasis.sobolev_memBesov_top, ContinuousSpectralBasis.exists_sobolev_of_memBesov}
+  ContinuousSpectralBasis.sobolev_memBesov_top, ContinuousSpectralBasis.exists_sobolev_of_memBesov,
+  ContinuousSpectralBasis.memBesov_iff_memKMethod_sobolev}
 \leanok
 \uses{def:continuous-spectral-basis, thm:spectral-coefficients, prop:spectral-jackson-bernstein,
-  def:sobolev-scheme}
+  def:sobolev-scheme, thm:sobolev-interpolation, def:range-couple}
 Let $s > 0$ and $1 \leq q \leq \infty$. For $f \in L_2(\mu)$:
 \begin{enumerate}
   \item $f \in \Besov{s}{2}{2}(M)$ if and only if
@@ -7632,7 +7666,10 @@ Let $s > 0$ and $1 \leq q \leq \infty$. For $f \in L_2(\mu)$:
   \item the space $H^s(M)$ of the $f$ with
     $\sum_i (1 + \lambda(i))^{2s} |\langle e_i, f \rangle|^2 < \infty$ is a Sobolev space of order
     $s$ for the scheme in $L_2$, with constants $1$; $H^s(M) \subseteq \Besov{s}{2}{\infty}(M)$, and
-    $\Besov{t}{2}{q}(M) \subseteq H^s(M)$ for $t > s$.
+    $\Besov{t}{2}{q}(M) \subseteq H^s(M)$ for $t > s$;
+  \item for every $r > s$ and every $q' \in (0, \infty]$, $f \in \Besov{s}{2}{q'}(M)$ if and only
+    if $f$ lies in the real interpolation space $(L_2(\mu), H^r(M))_{s/r, q'}$ of the range
+    couple of the Sobolev embedding of order $r$ (\Cref{def:range-couple}).
 \end{enumerate}
 \end{theorem}
 
@@ -7642,7 +7679,8 @@ Let $s > 0$ and $1 \leq q \leq \infty$. For $f \in L_2(\mu)$:
 The classes in $L_2$ of the scheme form the spectral scheme
 (\Cref{def:continuous-spectral-basis}), and $\Besov{s}{2}{q}(M)$ is its approximation space
 $A^s_q$ (\Cref{lem:besov-bridge}), so \Cref{thm:spectral-coefficients} and
-\Cref{prop:spectral-jackson-bernstein} apply.
+\Cref{prop:spectral-jackson-bernstein} apply. (4) is \Cref{thm:sobolev-interpolation} for the
+Sobolev space $H^r(M)$ of (3).
 \end{proof}
 
 \begin{definition}[Local Weyl bound]
@@ -7732,164 +7770,7 @@ $\mathcal{E}_n$ need not lie in any $\mathcal{E}_m$. For $p > 2$ the embeddings 
 \Cref{thm:besov-embedding} hold for the scheme of the basis whenever it satisfies the Nikolskii
 bound at $p$ (\Cref{def:nikolskii-property}), for instance when the spaces $\mathcal{E}_n$
 satisfy that bound with the supremum norm (\Cref{lem:continuous-scheme-sup-bound}), or when the
-scheme has the Nikolskii property. The scheme has the Nikolskii property under the kernel bound
-of \Cref{sec:diffusion-polynomials-lp}: there the bounded continuous functions in
-$\mathcal{E}_n$ are reproduced by an integral operator whose kernel the local Weyl bound
-controls. The statements below use frequencies $\nu_i$ comparable to the levels
-(\Cref{def:frequency-bound}), the kernels $K_{h,k}$ of the spectral multipliers
-(\Cref{def:multiplier-kernel}), the kernel bound (\Cref{def:kernel-bound}) and the spectral
-cut-off $\eta$ (\Cref{def:spectral-cutoff}).
-
-\begin{lemma}[Pointwise bound of the kernels]
-\label{lem:kernel-local-weyl-bound}
-\lean{ContinuousSpectralBasis.norm_multiplierKernel_le_of_localWeyl,
-  ContinuousSpectralBasis.norm_multiplierKernel_spectralCutoff_le}
-\leanok
-\uses{def:local-weyl, def:frequency-bound, def:multiplier-kernel, lem:multiplier-kernel,
-  def:spectral-cutoff}
-Let the continuous spectral basis satisfy the local Weyl bound of dimension $D$ with constant $C$,
-$\sum_{\lambda(i) < n} |\tilde e_i(x)|^2 \leq C n^D$ for all $x \in M$ and $n \geq 1$
-(\Cref{def:local-weyl}), and let $\nu_i \geq 0$ be frequencies comparable to the levels with
-constant $c \geq 1$, that is $\lambda(i) \leq c (\nu_i + 1)$ and $\nu_i \leq c (\lambda(i) + 1)$
-for every $i$ (\Cref{def:frequency-bound}). Let $K_{h,k}(x, y) = \sum_i h(\nu_i^2/4^k) \,
-\tilde e_i(x) \, \overline{\tilde e_i(y)}$ (\Cref{def:multiplier-kernel}).
-\begin{enumerate}
-  \item Let $h : \R \to \R$, $H \in \R$ and $R \geq 0$ with $|h(u)| \leq H$ for every $u \in \R$
-    and $h(u) = 0$ for every $u > R$, and let $k, n \in \N$ with $n \geq 1$ and
-    $c (\sqrt{R} \, 2^k + 1) < n$. Then $|K_{h,k}(x, y)| \leq H C n^D$ for all $x, y \in M$.
-  \item Let $D \geq 0$, and let $k, n \in \N$ with $n \geq 1$ and $2^k \leq 2 c n$. Then the
-    kernel of the spectral cut-off $\eta$ (\Cref{def:spectral-cutoff}) satisfies
-    $|K_{\eta,k}(x, y)| \leq C (6 c^2)^D n^D$ for all $x, y \in M$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-\leanok
-(1) By \Cref{lem:multiplier-kernel}(2) the kernel is the sum over the indices of level $< n$. By
-the Cauchy--Schwarz inequality and the local Weyl bound at $x$ and at $y$,
-\begin{align*}
-  |K_{h,k}(x, y)| &\leq H \sum_{\lambda(i) < n} |\tilde e_i(x)| \, |\tilde e_i(y)| \\
-  &\leq H \Bigl(\sum_{\lambda(i) < n} |\tilde e_i(x)|^2\Bigr)^{1/2}
-    \Bigl(\sum_{\lambda(i) < n} |\tilde e_i(y)|^2\Bigr)^{1/2} \leq H C n^D .
-\end{align*}
-(2) The cut-off satisfies $|\eta| \leq 1$ and $\eta(u) = 0$ for $u > 4$. Let
-$N = \lfloor 5 c^2 n \rfloor + 1$. Since $c \leq c^2 n$,
-$c (\sqrt{4} \, 2^k + 1) \leq c (4 c n + 1) \leq 5 c^2 n < N$, so (1) gives
-$|K_{\eta,k}(x, y)| \leq C N^D$. Since $1 \leq c^2 n$, $N \leq 6 c^2 n$, and
-$C N^D \leq C (6 c^2 n)^D$ as $D \geq 0$.
-\end{proof}
-
-\begin{lemma}[Diffusion polynomials reproduce themselves]
-\label{lem:diffusion-reproducing}
-\lean{ContinuousSpectralBasis.multiplierBCF_spectralCutoff_toLp,
-  ContinuousSpectralBasis.apply_eq_integral_multiplierKernel,
-  ContinuousSpectralBasis.spectralCoeffL1_toLp_basisFun,
-  ContinuousSpectralBasis.multiplierBCF_toLp_basisFun,
-  ContinuousSpectralBasis.multiplier_toLp_basisFun,
-  ContinuousSpectralBasis.FrequencyBound.spectralCutoff_eq_one_of_level_lt}
-\leanok
-\uses{def:frequency-bound, def:spectral-multiplier, lem:spectral-multiplier,
-  lem:basis-coefficients, lem:multiplier-kernel, def:spectral-cutoff, lem:frequency-bound-levels}
-Let $\nu_i \geq 0$ be frequencies comparable to the levels with constant $c \geq 1$
-(\Cref{def:frequency-bound}). For every $h : \R \to \R$ with compact support, $k \in \N$,
-$1 \leq p \leq \infty$ and $j \in \iota$, the spectral multiplier $T_{h,k}$
-(\Cref{def:spectral-multiplier}) maps the class of $\tilde e_j$ in $L_p(\mu)$ to
-$h(\nu_j^2/4^k)$ times it. Let $n, k \in \N$ with $c n \leq 2^k$. Then
-$\eta(\nu_i^2/4^k) = 1$ for every $i$ with $\lambda(i) < n$, for the spectral cut-off $\eta$
-(\Cref{def:spectral-cutoff}). For every $a \in \mathcal{E}_n$ the spectral multiplier
-$T_{\eta,k}$ (\Cref{def:spectral-multiplier}) maps the class of $a$ in $L_1(\mu)$ to the bounded
-continuous function $a$, and
-\[
-  a(x) = \int_M K_{\eta,k}(x, y) \, a(y) \, d\mu(y)
-  \qquad \text{for every } x \in M .
-\]
-\end{lemma}
-
-\begin{proof}
-\leanok
-The coefficients of the class of $\tilde e_j$ are $\langle \tilde e_i, \tilde e_j \rangle =
-\delta_{ij}$ (\Cref{lem:basis-coefficients}), so only the term $i = j$ of the sum defining
-$T_{h,k} \tilde e_j$ survives, and $h(\nu_j^2/4^k) = 0$ if $j$ is not in the range of summation.
-For $\lambda(i) < n$, $\nu_i \leq c n \leq 2^k$ (\Cref{lem:frequency-bound-levels}), so
-$\nu_i^2/4^k \leq 1$ and $\eta(\nu_i^2/4^k) = 1$. Both sides of $T_{\eta,k} a = a$ are linear in
-$a$, and $\mathcal{E}_n$ is spanned by the $\tilde e_i$ with $\lambda(i) < n$, for which
-$T_{\eta,k} \tilde e_i = \eta(\nu_i^2/4^k) \, \tilde e_i = \tilde e_i$. The integral formula is
-\Cref{lem:multiplier-kernel}(4) at $f = a$.
-\end{proof}
-
-\begin{theorem}[Nikolskii inequality from the kernel bound]
-\label{thm:kernel-bound-nikolskii}
-\lean{ContinuousSpectralBasis.enorm_apply_le_of_kernelBound,
-  ContinuousSpectralBasis.hasNikolskii_basisScheme_of_kernelBound,
-  ContinuousSpectralBasis.hasNikolskiiAt_basisScheme_of_kernelBound}
-\leanok
-\uses{lem:kernel-local-weyl-bound, lem:diffusion-reproducing, lem:schur-test-pointwise,
-  def:kernel-bound, def:nikolskii-property}
-Let the continuous spectral basis satisfy the local Weyl bound of dimension $D \geq 0$ with
-constant $C$, $\sum_{\lambda(i) < n} |\tilde e_i(x)|^2 \leq C n^D$ for all $x \in M$ and $n \geq 1$
-(\Cref{def:local-weyl}), let $\nu_i \geq 0$ be frequencies comparable to the levels with constant
-$c \geq 1$, $\lambda(i) \leq c (\nu_i + 1)$ and $\nu_i \leq c (\lambda(i) + 1)$
-(\Cref{def:frequency-bound}), and let $A \in [0, \infty]$ with
-$\int_M |K_{\eta,k}(x, y)| \, d\mu(y) \leq A$ for every $k \in \N$ and every $x \in M$, for the
-spectral cut-off $\eta$ (\Cref{def:spectral-cutoff}). Then for every $1 \leq p \leq \infty$, every
-$n \geq 1$, every $a \in \mathcal{E}_n$ and every $x \in M$,
-\[
-  |a(x)| \leq A^{1 - 1/p} \bigl(C (6 c^2)^D\bigr)^{1/p} n^{D/p} \, \|a\|_p ,
-\]
-with $1/\infty = 0$. If moreover the kernel bound holds, that is, for every smooth compactly
-supported $h : \R \to \R$ there is $C_h < \infty$ with
-$\int_M |K_{h,k}(x, y)| \, d\mu(y) \leq C_h$ for all $k$ and $x$ (\Cref{def:kernel-bound}), then
-the scheme of the basis has the Nikolskii property of dimension $D$ and satisfies the Nikolskii
-bound of dimension $D$ at every exponent $0 < p \leq \infty$ (\Cref{def:nikolskii-property}).
-\end{theorem}
-
-\begin{proof}
-\leanok
-\uses{lem:continuous-scheme-sup-bound, lem:nikolskii-inequality}
-Since $c n \geq 1$ there is $k$ with $c n \leq 2^k \leq 2 c n$. By
-\Cref{lem:diffusion-reproducing}, $a(x) = \int_M K_{\eta,k}(x, y) \, a(y) \, d\mu(y)$; by
-\Cref{lem:kernel-local-weyl-bound}(2), $|K_{\eta,k}(x, y)| \leq C (6 c^2)^D n^D$ for every $y$.
-\Cref{lem:schur-test-pointwise} with the row $g = K_{\eta,k}(x, \cdot)$ and
-$M = C (6 c^2)^D n^D$ gives the inequality. Under the kernel bound take $A = C_\eta < \infty$.
-The $L_\infty$ norm of the class of $a$ is at most $\sup_M |a|$, so the inequality for
-$1 \leq p < \infty$ gives the Nikolskii property (\Cref{lem:continuous-scheme-sup-bound}), and
-the property gives the Nikolskii bound at every $0 < p \leq \infty$
-(\Cref{lem:nikolskii-inequality}).
-\end{proof}
-
-The local Weyl bound alone gives the Nikolskii bound for $0 < p \leq 2$
-(\Cref{thm:local-weyl-nikolskii}); the kernel bound removes the restriction to $p \leq 2$, and
-for $p < 1$ the bound passes from $p = 1$ by the argument of Ditzian and Prymak.
-
-\begin{theorem}[Besov embeddings under the kernel bound]
-\label{thm:kernel-bound-embedding}
-\lean{ContinuousSpectralBasis.memBesov_exists_inclusion_eq_of_kernelBound,
-  ContinuousSpectralBasis.memBesov_exists_boundedContinuous_of_kernelBound}
-\leanok
-\uses{thm:kernel-bound-nikolskii, def:besov, lem:inclusion-linear}
-Let the continuous spectral basis satisfy the local Weyl bound of dimension $D \geq 0$,
-$\sum_{\lambda(i) < n} |\tilde e_i(x)|^2 \leq C n^D$ for all $x \in M$ and $n \geq 1$
-(\Cref{def:local-weyl}), and let $\nu_i \geq 0$ be frequencies comparable to the levels
-(\Cref{def:frequency-bound}) for which the kernel bound holds: for every smooth compactly
-supported $h : \R \to \R$ there is $C_h < \infty$ with
-$\int_M |K_{h,k}(x, y)| \, d\mu(y) \leq C_h$ for all $k \in \N$ and $x \in M$
-(\Cref{def:kernel-bound}). Let $0 < p \leq \infty$ and $0 < q \leq \infty$.
-\begin{enumerate}
-  \item If $p \leq r \leq \infty$ and $s > \alpha = D(1/p - 1/r)$, then every
-    $f \in \Besov{s}{p}{q}(M)$ is $f = \iota_{r,p} g$ for some $g \in \Besov{s - \alpha}{r}{q}(M)$.
-  \item If $\mu(U) > 0$ for every nonempty open $U \subseteq M$ and $s > D/p$, then every
-    $f \in \Besov{s}{p}{q}(M)$ is the class of a bounded continuous function.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-\leanok
-\uses{thm:besov-embedding, lem:function-scheme-inclusion}
-By \Cref{thm:kernel-bound-nikolskii} the scheme of the basis satisfies the Nikolskii bound of
-dimension $D$ at $p$, so (1) is \Cref{thm:besov-embedding}(2). The scheme of the basis has
-continuous approximants (\Cref{lem:function-scheme-inclusion}), and (2) is
-\Cref{thm:besov-embedding}(3).
-\end{proof}
+scheme has the Nikolskii property.
 
 If $D \geq 0$ and $\mu(U) > 0$ for every nonempty open $U \subseteq M$, the continuity of
 $H^s(M)$ for $s > D/2$ also follows from \Cref{thm:local-weyl-embedding}(2) with $p = 2$ and
@@ -7929,139 +7810,9 @@ a geometric sequence since $D/2 < s$. So $(S_{2^k} f)_k$ converges uniformly to 
 continuous $g$, and the class of $g$ is the $L_2$ limit $\lim_k P_{2^k} f = f$.
 \end{proof}
 
-\section{Smooth dyadic blocks of diffusion polynomials}
-\label{sec:smooth-dyadic-blocks}
-
-Let $(e_i, \lambda)$ be a continuous spectral basis of $L_2(\mu)$ with bounded continuous
-representatives $\tilde e_i$ (\Cref{def:continuous-spectral-basis}). This section describes the
-Besov spaces $\Besov{s}{p}{q}(M)$ of the scheme of the basis, $1 \leq p \leq \infty$, by smooth
-dyadic blocks: differences of the cut-off multipliers $T_{\eta,k}$ of
-\Cref{sec:diffusion-polynomials-lp}. The statements use frequencies $\nu_i \geq 0$ comparable to
-the levels with constant $c \geq 1$, that is $\lambda(i) \leq c (\nu_i + 1)$ and
-$\nu_i \leq c (\lambda(i) + 1)$ for every $i$ (\Cref{def:frequency-bound}), the spectral
-multipliers $T_{h,k} f = \sum_i h(\nu_i^2/4^k) \langle \tilde e_i, f \rangle \tilde e_i$
-(\Cref{def:spectral-multiplier}), the kernel bound (\Cref{def:kernel-bound}), and the spectral
-cut-off $\eta$, a smooth function with $\eta = 1$ on $[-1, 1]$ and $\eta = 0$ outside $(-4, 4)$
-(\Cref{def:spectral-cutoff}).
-
-\begin{lemma}[The cut-off multipliers as a delayed projection scheme]
-\label{lem:cutoff-delayed-projection}
-\lean{ContinuousSpectralBasis.multiplier_spectralCutoff_mem_basisScheme,
-  ContinuousSpectralBasis.multiplier_spectralCutoff_eq_self,
-  ContinuousSpectralBasis.cutoffProjectionScheme,
-  ContinuousSpectralBasis.cutoffProjectionScheme_apply,
-  ContinuousSpectralBasis.cutoffProjectionScheme_delayedBlockNorm}
-\leanok
-\uses{def:frequency-bound, def:spectral-multiplier, lem:spectral-multiplier, def:spectral-cutoff,
-  lem:diffusion-reproducing, thm:multiplier-uniform-bound, def:kernel-bound,
-  def:delayed-projection-scheme, def:delayed-blocks, lem:function-scheme-inclusion}
-Let $(\nu_i)$ be frequencies comparable to the levels with constant $c \geq 1$
-(\Cref{def:frequency-bound}), let $1 \leq p \leq \infty$, and let $k_0 \in \N$ with
-$c \leq 2^{k_0}$. Let $T_{\eta,k} f = \sum_i \eta(\nu_i^2/4^k) \langle \tilde e_i, f \rangle
-\tilde e_i$ be the spectral multipliers (\Cref{def:spectral-multiplier}) of the spectral cut-off
-$\eta$ (\Cref{def:spectral-cutoff}), and $S^{(p)}_n$ the sets of the scheme of the basis in
-$L_p(\mu)$.
-\begin{enumerate}
-  \item For every $k \in \N$ and $f \in L_p(\mu)$, $T_{\eta,k+k_0} f \in S^{(p)}_{2^{k+2k_0+2}}$.
-  \item For every $k \in \N$ and $a \in S^{(p)}_{2^k}$, $T_{\eta,k+k_0} a = a$.
-  \item If moreover the kernel bound holds (\Cref{def:kernel-bound}), then the operators
-    $P_k = T_{\eta,k+k_0}$, $k \in \N$, form a delayed projection scheme with delay $2k_0 + 2$
-    for the scheme of the basis in $L_p(\mu)$ (\Cref{def:delayed-projection-scheme}), and its
-    block quasi-norm (\Cref{def:delayed-blocks}) is
-    \[
-      \|f\|^{\mathrm{bl}}_{s,q} = \|T_{\eta,k_0} f\|_p + \bigl\| \bigl( 2^{ks}
-      \|T_{\eta,k+k_0+1} f - T_{\eta,k+k_0} f\|_p \bigr)_k \bigr\|_{\ell_q}
-    \]
-    for every $f \in L_p(\mu)$, $s \in \R$ and $1 \leq q \leq \infty$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-\leanok
-(1) The cut-off vanishes on $(4, \infty)$, and $c (\sqrt{4} \, 2^{k+k_0} + 1) < 2^{k+2k_0+2}$:
-with $a = 2^k \geq 1$ and $b = 2^{k_0} \geq 1$, $c (2ab + 1) \leq b (2ab + 1) = 2ab^2 + b
-< 4ab^2$. So \Cref{lem:spectral-multiplier}(3) with $R = 4$ applies. (2) The element $a$ is the
-class of some $g \in \mathcal{E}_{2^k}$ (\Cref{lem:function-scheme-inclusion}), and
-$c \, 2^k \leq 2^{k+k_0}$, so $T_{\eta,k+k_0} g = g$ by \Cref{lem:diffusion-reproducing}.
-(3) The operators are bounded uniformly in $k$ (\Cref{thm:multiplier-uniform-bound}), and (1) and
-(2) are the other two conditions. The block quasi-norm is that of \Cref{def:delayed-blocks} with
-$P_0 = T_{\eta,k_0}$ and $\Delta_k = T_{\eta,k+k_0+1} - T_{\eta,k+k_0}$.
-\end{proof}
-
-The delay comes from the two comparisons of frequencies and levels: a level $< 2^k$ has frequency
-at most $c \, 2^k \leq 2^{k+k_0}$, where $\eta(\nu_i^2/4^{k+k_0}) = 1$, and a frequency
-$< 2^{k+k_0+1}$, the range where $\eta(\nu_i^2/4^{k+k_0})$ can be nonzero, has level less than
-$2^{k+2k_0+2}$.
-
-\begin{lemma}[The limit of the cut-off multipliers]
-\label{lem:cutoff-limit}
-\lean{ContinuousSpectralBasis.tendsto_spectralCoeff_multiplier_spectralCutoff,
-  ContinuousSpectralBasis.KernelBound.eq_of_tendsto_multiplier_spectralCutoff}
-\leanok
-\uses{def:frequency-bound, def:basis-coefficients, lem:spectral-multiplier,
-  lem:diffusion-reproducing, def:kernel-bound, thm:cutoff-convergence-lp, def:spectral-multiplier,
-  def:spectral-cutoff}
-Let $(\nu_i)$ be frequencies comparable to the levels with constant $c \geq 1$
-(\Cref{def:frequency-bound}), let $1 \leq p \leq \infty$ and $f \in L_p(\mu)$, and let
-$T_{\eta,k}$ be the spectral multipliers (\Cref{def:spectral-multiplier}) of the spectral cut-off
-$\eta$ (\Cref{def:spectral-cutoff}). Then
-$\langle \tilde e_i, T_{\eta,k} f \rangle \to \langle \tilde e_i, f \rangle$ as $k \to \infty$, for
-every $i \in \iota$. If moreover the kernel bound holds (\Cref{def:kernel-bound}), $k_0 \in \N$,
-$g \in L_p(\mu)$, and $T_{\eta,k+k_0} f \to g$ in $L_p(\mu)$ as $k \to \infty$, then $g = f$.
-\end{lemma}
-
-\begin{proof}
-\leanok
-The coefficient of $T_{\eta,k} f$ is $\eta(\nu_i^2/4^k) \langle \tilde e_i, f \rangle$
-(\Cref{lem:spectral-multiplier}(2)), and $\eta(\nu_i^2/4^k) = 1$ once
-$c (\lambda(i) + 1) \leq 2^k$ (\Cref{lem:diffusion-reproducing}). The coefficients are bounded
-linear functionals on $L_p(\mu)$ (\Cref{def:basis-coefficients}), so $g$ has the coefficients of
-$f$, and $g = f$ by \Cref{thm:cutoff-convergence-lp}(3).
-\end{proof}
-
-Coulhon, Kerkyacharian and Petrushev define Besov spaces by smooth spectral blocks and prove that
-they are the approximation spaces of the spectral spaces, for $1 \leq p \leq \infty$ and
-$0 < q \leq \infty$~\cite[Definition~6.1 and Proposition~6.2]{CoulhonKerkyacharianPetrushev2012}.
-The next theorem is this identification for the diffusion polynomials and $1 \leq q \leq \infty$,
-with the blocks $T_{\eta,k+1} - T_{\eta,k}$.
-
-\begin{theorem}[Besov spaces of diffusion polynomials by smooth dyadic blocks]
-\label{thm:diffusion-besov-blocks}
-\lean{ContinuousSpectralBasis.memBesov_iff_dyadicBlocks}
-\leanok
-\uses{lem:cutoff-delayed-projection, lem:cutoff-limit, thm:delayed-blocks, def:besov,
-  lem:besov-bridge, def:frequency-bound, def:kernel-bound, def:spectral-multiplier,
-  def:spectral-cutoff}
-Let the continuous spectral basis and frequencies $(\nu_i)$ comparable to the levels with constant
-$c \geq 1$ (\Cref{def:frequency-bound}) satisfy the kernel bound: for every smooth compactly
-supported $h : \R \to \R$ there is $C_h < \infty$ with
-$\int_M |K_{h,k}(x, y)| \, d\mu(y) \leq C_h$ for all $k \in \N$ and $x \in M$
-(\Cref{def:kernel-bound}). Let $T_{\eta,k} f = \sum_i \eta(\nu_i^2/4^k) \langle \tilde e_i, f
-\rangle \tilde e_i$ be the spectral multipliers (\Cref{def:spectral-multiplier}) of the spectral
-cut-off $\eta$ (\Cref{def:spectral-cutoff}). Let $k_0 \in \N$ with $c \leq 2^{k_0}$, let
-$1 \leq p \leq \infty$, $s > 0$ and $1 \leq q \leq \infty$. Then $f \in L_p(\mu)$ lies in
-$\Besov{s}{p}{q}(M)$ if and only if
-\[
-  \|T_{\eta,k_0} f\|_p + \bigl\| \bigl( 2^{ks} \|T_{\eta,k+k_0+1} f - T_{\eta,k+k_0} f\|_p
-  \bigr)_k \bigr\|_{\ell_q} < \infty .
-\]
-\end{theorem}
-
-\begin{proof}
-\leanok
-By \Cref{lem:cutoff-delayed-projection} the operators $T_{\eta,k+k_0}$ form a delayed projection
-scheme for the scheme of the basis in $L_p$ whose block quasi-norm is the left side, and
-$\Besov{s}{p}{q}(M)$ is the approximation space $A^s_q$ of the scheme in $L_p$
-(\Cref{lem:besov-bridge}). If $f \in A^s_q$, the block quasi-norm is finite by
-\Cref{thm:delayed-blocks}. Conversely, if it is finite, then $T_{\eta,k+k_0} f$ converges by
-\Cref{thm:delayed-blocks}, its limit is $f$ by \Cref{lem:cutoff-limit}, and
-\Cref{thm:delayed-blocks} gives $f \in A^s_q$.
-\end{proof}
-
-With the dyadic bump $\varphi(v) = \eta(v) - \eta(4v)$, the blocks are spectral multipliers,
-$T_{\eta,k+1} - T_{\eta,k} = T_{\varphi,k+1}$, by \Cref{lem:spectral-multiplier}(1) and (4). The
-theorem needs no density hypothesis, also at $p = \infty$: a finite block quasi-norm makes the
-cut-off multipliers converge, and the coefficients identify the limit.
+Under the kernel bound of \Cref{sec:diffusion-polynomials-lp} the scheme of the basis has the
+Nikolskii property, and the Nikolskii bound and the Besov embeddings above extend to every
+$0 < p \leq \infty$; this is proved at the end of that section.
 
 \section{Diffusion polynomials in \texorpdfstring{$L_p$}{L\_p}}
 \label{sec:diffusion-polynomials-lp}
@@ -8149,10 +7900,12 @@ of norm at most $\sup_M |\tilde e_i|$, at the class $\iota_{p,1} f$ of $f$ in $L
 \label{lem:basis-coefficients}
 \lean{ContinuousSpectralBasis.spectralCoeff_inclusion, ContinuousSpectralBasis.spectralCoeff_toLp,
   ContinuousSpectralBasis.spectralCoeff_two, ContinuousSpectralBasis.spectralCoeff_toLp_basisFun,
+  ContinuousSpectralBasis.spectralCoeffL1_toLp_basisFun,
   ContinuousSpectralBasis.eq_zero_of_spectralCoeff_eq_zero_of_two_le,
-  ContinuousSpectralBasis.spectralCoeff_injective_of_two_le}
+  ContinuousSpectralBasis.spectralCoeff_injective_of_two_le,
+  ContinuousSpectralBasis.spectralCoeff_eq_zero_of_mem_basisScheme}
 \leanok
-\uses{def:basis-coefficients, lem:inclusion}
+\uses{def:basis-coefficients, lem:inclusion, def:function-scheme, lem:function-scheme-inclusion}
 Let $1 \leq p \leq r \leq \infty$ and $i, j \in \iota$.
 \begin{enumerate}
   \item For every $f \in L_r(\mu)$, $\langle \tilde e_i, \iota_{r,p} f \rangle =
@@ -8164,6 +7917,9 @@ Let $1 \leq p \leq r \leq \infty$ and $i, j \in \iota$.
   \item If $p \geq 2$, every $f \in L_p(\mu)$ with $\langle \tilde e_l, f \rangle = 0$ for every
     $l \in \iota$ is $0$, and the map $f \mapsto (\langle \tilde e_l, f \rangle)_{l \in \iota}$ is
     injective on $L_p(\mu)$.
+  \item For every $n \in \N$, every $a \in S^{(p)}_n$, the set of the scheme of the basis in $L_p$
+    (\Cref{def:function-scheme}), and every $l \in \iota$ with $\lambda(l) \geq n$,
+    $\langle \tilde e_l, a \rangle = 0$.
 \end{enumerate}
 \end{lemma}
 
@@ -8175,7 +7931,9 @@ $e_i$. (3) For a bounded continuous function the coefficient is the integral of 
 same in every $L_p$; in $L_2$ it is the coefficient of $e_j$, by (2) and the orthonormality of
 $(e_i)$. (4) By (1) and (2) the class $\iota_{p,2} f$ of $f$ in $L_2(\mu)$ has the coefficients
 $0$ in the Hilbert basis, so $\iota_{p,2} f = 0$, and $\iota_{p,2}$ is injective
-(\Cref{lem:inclusion}). The map is linear, so it is injective.
+(\Cref{lem:inclusion}). The map is linear, so it is injective. (5) $a$ is the class of a linear
+combination of the $\tilde e_j$ with $\lambda(j) < n$ (\Cref{lem:function-scheme-inclusion}), and
+by (3) the class of $\tilde e_j$ has the coefficient $0$ at $l \neq j$.
 \end{proof}
 
 \begin{definition}[Spectral multipliers]
@@ -8207,6 +7965,8 @@ of $f(\delta \sqrt{L})$ is localised~\cite[Theorem~3.4]{CoulhonKerkyacharianPetr
 \lean{ContinuousSpectralBasis.multiplier_inclusion, ContinuousSpectralBasis.multiplierBCF_eq_sum,
   ContinuousSpectralBasis.multiplierBCF_apply_eq_sum,
   ContinuousSpectralBasis.spectralCoeff_multiplier,
+  ContinuousSpectralBasis.multiplierBCF_toLp_basisFun,
+  ContinuousSpectralBasis.multiplier_toLp_basisFun,
   ContinuousSpectralBasis.multiplier_eq_zero_of_spectralCoeff_eq_zero,
   ContinuousSpectralBasis.multiplier_mem_basisScheme, ContinuousSpectralBasis.multiplier_sub,
   ContinuousSpectralBasis.multiplier_comp_mul_four}
@@ -8225,10 +7985,12 @@ levels with constant $c$ (\Cref{def:frequency-bound}).
   \item If $h$ has compact support, then
     $\langle \tilde e_j, T_{h,k} f \rangle = h(\nu_j^2/4^k) \langle \tilde e_j, f \rangle$ for
     every $f \in L_p(\mu)$ and $j \in \iota$; in particular $T_{h,k} f = 0$ if all coefficients
-    of $f$ vanish.
+    of $f$ vanish. The multiplier on $L_1(\mu)$ maps the class of $\tilde e_j$ to the bounded
+    continuous function $h(\nu_j^2/4^k) \, \tilde e_j$, and $T_{h,k}$ maps the class of
+    $\tilde e_j$ in $L_p(\mu)$ to $h(\nu_j^2/4^k)$ times it.
   \item If $R \in \R$, $h(u) = 0$ for every $u > R$ and $n \in \N$ with
     $c (\sqrt{R} \, 2^k + 1) < n$, then $T_{h,k} f$ lies in the set $S^{(p)}_n$ of the scheme of
-    the basis in $L_p$ (\Cref{def:continuous-spectral-basis}) for every $f \in L_p(\mu)$.
+    the basis in $L_p$ (\Cref{def:function-scheme}) for every $f \in L_p(\mu)$.
   \item If $h_1, h_2 : \R \to \R$ have compact support, then
     $T_{h_1 - h_2, k} = T_{h_1, k} - T_{h_2, k}$.
 \end{enumerate}
@@ -8242,7 +8004,8 @@ the bounded continuous function $T_{h,k} \iota_{r,1} f$, since the inclusions co
 finite sets of indices of level $< n$ for some $n$ (\Cref{lem:frequency-bound-levels}). (2) By
 \Cref{lem:basis-coefficients}, $\langle \tilde e_j, T_{h,k} f \rangle$ is the sum of
 $h(\nu_i^2/4^k) \langle \tilde e_i, f \rangle \delta_{ij}$, and $h(\nu_j^2/4^k) = 0$ if $j$ is not
-in the range of summation. (3) Every index of the sum has level $< n$
+in the range of summation; for $f = \tilde e_j$ only the term $i = j$ survives. (3) Every index
+of the sum has level $< n$
 (\Cref{lem:frequency-bound-levels}), so $T_{h,k} f$ is the class of an element of
 $\mathcal{E}_n$ (\Cref{lem:function-scheme-inclusion}). (4) Sum over a common finite set.
 \end{proof}
@@ -8269,7 +8032,8 @@ is $0$ otherwise.
   ContinuousSpectralBasis.norm_multiplierKernel_symm,
   ContinuousSpectralBasis.measurable_multiplierKernel, ContinuousSpectralBasis.multiplierBCF_apply,
   ContinuousSpectralBasis.coeFn_multiplier,
-  ContinuousSpectralBasis.continuous_multiplierKernel_right}
+  ContinuousSpectralBasis.continuous_multiplierKernel_right,
+  ContinuousSpectralBasis.multiplierKernelBCF, ContinuousSpectralBasis.multiplierKernelBCF_apply}
 \leanok
 \uses{def:multiplier-kernel, lem:spectral-multiplier, lem:frequency-bound-levels}
 Let $\nu_i \in \R$ for $i \in \iota$, $h : \R \to \R$ and $k \in \N$, let $K_{h,k}$ be the kernel
@@ -8286,8 +8050,9 @@ levels with constant $c$ (\Cref{def:frequency-bound}); in (3) and (4) let $h$ ha
     $c (\sqrt{R} \, 2^k + 1) < n$, then
     $K_{h,k}(x, y) = \sum_{\lambda(i) < n} h(\nu_i^2/4^k) \, \tilde e_i(x) \,
     \overline{\tilde e_i(y)}$ for all $x, y \in M$.
-  \item $K_{h,k}$ is measurable on $M \times M$, and $y \mapsto K_{h,k}(x, y)$ is continuous for
-    every $x \in M$.
+  \item $K_{h,k}$ is measurable on $M \times M$, and for every $x \in M$ the function
+    $y \mapsto K_{h,k}(x, y)$ is the bounded continuous function
+    $\sum_i h(\nu_i^2/4^k) \, \tilde e_i(x) \, \overline{\tilde e_i}$, a finite sum.
   \item For every $f \in L_1(\mu)$ and every $x \in M$,
     \[
       T_{h,k} f(x) = \int_M K_{h,k}(x, y) \, f(y) \, d\mu(y) .
@@ -8368,7 +8133,9 @@ $C = C_h$, which depends neither on $k$ nor on $p$.
 \begin{definition}[Spectral cut-off]
 \label{def:spectral-cutoff}
 \lean{ContinuousSpectralBasis.spectralCutoff, ContinuousSpectralBasis.spectralCutoff_eq_one,
-  ContinuousSpectralBasis.spectralCutoff_eq_zero, ContinuousSpectralBasis.spectralCutoff_nonneg,
+  ContinuousSpectralBasis.spectralCutoff_eq_zero,
+  ContinuousSpectralBasis.spectralCutoff_eq_zero_of_four_lt,
+  ContinuousSpectralBasis.spectralCutoff_nonneg,
   ContinuousSpectralBasis.spectralCutoff_le_one, ContinuousSpectralBasis.contDiff_spectralCutoff,
   ContinuousSpectralBasis.hasCompactSupport_spectralCutoff}
 \leanok
@@ -8379,6 +8146,43 @@ for $|u| \leq 1$ and $\eta(u) = 0$ for $|u| \geq 4$.
 In Lean, $\eta$ is Mathlib's bump function with centre $0$, inner radius $1$ and outer radius $4$;
 its smoothness, its values and its compact support are Mathlib's properties of bump functions.
 
+\begin{lemma}[The cut-off multipliers on diffusion polynomials]
+\label{lem:cutoff-diffusion-polynomials}
+\lean{ContinuousSpectralBasis.FrequencyBound.spectralCutoff_eq_one_of_level_lt,
+  ContinuousSpectralBasis.multiplierBCF_spectralCutoff_toLp,
+  ContinuousSpectralBasis.multiplier_spectralCutoff_eq_self,
+  ContinuousSpectralBasis.multiplier_spectralCutoff_mem_basisScheme}
+\leanok
+\uses{def:spectral-cutoff, def:spectral-multiplier, lem:spectral-multiplier,
+  lem:frequency-bound-levels, def:function-scheme, lem:function-scheme-inclusion}
+Let $(\nu_i)$ be frequencies comparable to the levels with constant $c$
+(\Cref{def:frequency-bound}), let $\eta$ be the spectral cut-off (\Cref{def:spectral-cutoff}),
+$1$ on $[-1, 1]$ and $0$ for $|u| \geq 4$, let $T_{\eta,k}$ be its spectral multipliers
+(\Cref{def:spectral-multiplier}), let $1 \leq p \leq \infty$, and let $S^{(p)}_n$ be the sets of
+the scheme of the basis in $L_p$ (\Cref{def:function-scheme}).
+\begin{enumerate}
+  \item Let $n, k \in \N$ with $c n \leq 2^k$. Then $\eta(\nu_i^2/4^k) = 1$ for every $i$ with
+    $\lambda(i) < n$. For every $a \in \mathcal{E}_n$, the span of the $\tilde e_i$ with
+    $\lambda(i) < n$ (\Cref{def:continuous-spectral-basis}), the multiplier $T_{\eta,k}$ maps the
+    class of $a$ in $L_1(\mu)$ to the bounded continuous function $a$, and $T_{\eta,k} a = a$ for
+    every $a \in S^{(p)}_n$.
+  \item Let $k, n \in \N$ with $c (2^{k+1} + 1) < n$. Then $T_{\eta,k} f \in S^{(p)}_n$ for every
+    $f \in L_p(\mu)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) For $\lambda(i) < n$, $\nu_i \leq c n \leq 2^k$ (\Cref{lem:frequency-bound-levels}), so
+$\nu_i^2/4^k \leq (2^k)^2/4^k = 1$ and $\eta(\nu_i^2/4^k) = 1$. Both sides of $T_{\eta,k} a = a$
+are linear in $a$, and $\mathcal{E}_n$ is spanned by the $\tilde e_i$ with $\lambda(i) < n$, for
+which $T_{\eta,k} \tilde e_i = \eta(\nu_i^2/4^k) \, \tilde e_i = \tilde e_i$
+(\Cref{lem:spectral-multiplier}(2)). Every element of $S^{(p)}_n$ is the class of an element of
+$\mathcal{E}_n$ (\Cref{lem:function-scheme-inclusion}). (2) $\eta(u) = 0$ for $u > 4$, and
+$c (\sqrt{4} \, 2^k + 1) = c (2^{k+1} + 1) < n$, so \Cref{lem:spectral-multiplier}(3) with $R = 4$
+applies.
+\end{proof}
+
 \begin{lemma}[The multipliers on $L_2$]
 \label{lem:cutoff-l2}
 \lean{ContinuousSpectralBasis.norm_multiplier_two_le,
@@ -8387,7 +8191,8 @@ its smoothness, its values and its compact support are Mathlib's properties of b
   ContinuousSpectralBasis.tendsto_multiplier_spectralCutoff_two}
 \leanok
 \uses{def:spectral-cutoff, lem:spectral-multiplier, lem:basis-coefficients,
-  prop:spectral-jackson-bernstein, prop:spectral-projections, lem:lebesgue}
+  prop:spectral-jackson-bernstein, prop:spectral-projections, lem:lebesgue,
+  lem:cutoff-diffusion-polynomials}
 Let $(\nu_i)$ be frequencies comparable to the levels with constant $c$
 (\Cref{def:frequency-bound}), and let $T_{h,k}$ be the spectral multipliers on $L_2(\mu)$
 (\Cref{def:spectral-multiplier}).
@@ -8413,8 +8218,9 @@ Let $(\nu_i)$ be frequencies comparable to the levels with constant $c$
 $M |\langle e_i, f \rangle|$, and Parseval's identity gives $\|T_{h,k} f\|_2 \leq M \|f\|_2$.
 (2) $0 \leq \eta \leq 1$ gives $|1 - \eta(u)| \leq 1$. The coefficients of $g - T_{\eta,k} g$ are
 $(1 - \eta(\nu_i^2/4^k)) \langle e_i, g \rangle$ (\Cref{lem:spectral-multiplier}). If
-$\lambda(i) < n$, then $\nu_i \leq c n \leq 2^k$, so $\nu_i^2/4^k \leq 1$ and the coefficient
-vanishes; otherwise its modulus is at most $|\langle e_i, g \rangle|$, the modulus of the
+$\lambda(i) < n$, then $\eta(\nu_i^2/4^k) = 1$ (\Cref{lem:cutoff-diffusion-polynomials}(1)) and
+the coefficient vanishes; otherwise its modulus is at most $|\langle e_i, g \rangle|$, the modulus
+of the
 coefficient of $g - P_n g$. Parseval's identity gives the inequality. For
 $n = \lfloor 2^k/c \rfloor$, which tends to $\infty$ with $k$, $P_n g \to g$, since the union of
 the approximants is dense (\Cref{prop:spectral-projections}, \Cref{lem:lebesgue}).
@@ -8429,7 +8235,7 @@ the approximants is dense (\Cref{prop:spectral-projections}, \Cref{lem:lebesgue}
   ContinuousSpectralBasis.KernelBound.spectralCoeff_injective}
 \leanok
 \uses{thm:multiplier-uniform-bound, lem:cutoff-l2, lem:lp-convergence-bounded, lem:linfty-dense,
-  lem:spectral-multiplier, lem:basis-coefficients}
+  lem:spectral-multiplier, lem:basis-coefficients, lem:cutoff-diffusion-polynomials}
 Let the continuous spectral basis and frequencies $(\nu_i)$ comparable to the levels
 (\Cref{def:frequency-bound}) satisfy the kernel bound (\Cref{def:kernel-bound}), let $\eta$ be the
 spectral cut-off (\Cref{def:spectral-cutoff}), $1$ on $[-1, 1]$ and $0$ for $|u| \geq 4$, and
@@ -8438,7 +8244,7 @@ $T_{\eta,k}$ its spectral multipliers (\Cref{def:spectral-multiplier}).
   \item For every $1 \leq p < \infty$ and every $f \in L_p(\mu)$, $T_{\eta,k} f \to f$ in
     $L_p(\mu)$ as $k \to \infty$.
   \item For every $1 \leq p < \infty$ the union of the sets $S^{(p)}_n$, $n \in \N$, of the scheme
-    of the basis in $L_p$ (\Cref{def:continuous-spectral-basis}) is dense in $L_p(\mu)$.
+    of the basis in $L_p$ (\Cref{def:function-scheme}) is dense in $L_p(\mu)$.
   \item For every $1 \leq p \leq \infty$, every $f \in L_p(\mu)$ with
     $\langle \tilde e_i, f \rangle = 0$ for every $i \in \iota$ is $0$, and the map
     $f \mapsto (\langle \tilde e_i, f \rangle)_{i \in \iota}$ is injective on $L_p(\mu)$.
@@ -8457,7 +8263,7 @@ equicontinuous, so the set of the $f \in L_p$ with $T_{\eta,k} f \to f$ is close
 the range of $\iota_{\infty,p}$, which is dense (\Cref{lem:linfty-dense}).
 
 (2) For every $k$, $T_{\eta,k} f \in S^{(p)}_n$ for every $n > c (2^{k+1} + 1)$
-(\Cref{lem:spectral-multiplier} with $R = 4$), and $T_{\eta,k} f \to f$ by (1).
+(\Cref{lem:cutoff-diffusion-polynomials}(2)), and $T_{\eta,k} f \to f$ by (1).
 
 (3) For $p \geq 2$ this is \Cref{lem:basis-coefficients}(4), with no kernel bound. For $p < 2$,
 $T_{\eta,k} f = 0$ for every $k$ (\Cref{lem:spectral-multiplier}), and $T_{\eta,k} f \to f$ by
@@ -8477,24 +8283,27 @@ Sobolev embedding $J_s$ of \Cref{def:sobolev-embed}; for $p = 2$ both have the s
 
 \begin{lemma}[Power weights]
 \label{lem:power-weights}
-\lean{contDiff_mul_abs_rpow, Real.abs_div_four_pow, Real.one_add_sq_rpow_half_le_one_add_rpow,
-  Real.one_add_rpow_le_two_rpow_mul_one_add_sq_rpow, Real.summable_two_rpow_neg_mul}
+\lean{contDiff_mul_abs_rpow, Real.two_pow_sq_eq_four_pow, Real.abs_div_four_pow,
+  Real.one_add_sq_rpow_half_le_one_add_rpow, Real.one_add_rpow_le_two_rpow_mul_one_add_sq_rpow,
+  Real.two_rpow_neg_natCast_mul, Real.summable_two_rpow_neg_mul}
 \leanok
 \begin{enumerate}
   \item Let $n \in \N \cup \{\infty\}$, let $f : \R \to \R$ be $n$ times continuously
     differentiable, and let $\delta > 0$ with $f(v) = 0$ for every $|v| < \delta$. Then for every
     $a \in \R$ the function $v \mapsto f(v) \, |v|^a$ is $n$ times continuously differentiable.
-  \item For every $u \in \R$ and $k \in \N$, $|u/4^k| = |u|/4^k$.
+  \item For every $u \in \R$ and $k \in \N$, $(2^k)^2 = 4^k$ and $|u/4^k| = |u|/4^k$.
   \item For all $x, r \geq 0$,
     $(1 + x^2)^{r/2} \leq (1 + x)^r \leq 2^{r/2} (1 + x^2)^{r/2}$.
-  \item For every $r > 0$ the sequence $(2^{-kr})_{k \in \N}$ is summable.
+  \item For every $r \in \R$ and $k \in \N$, $2^{-kr} = (2^{-r})^k$; for every $r > 0$ the
+    sequence $(2^{-kr})_{k \in \N}$ is summable.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \leanok
 (1) At a point $x \neq 0$ the function $|\cdot|^a$ is smooth near $x$. At $x = 0$ the product
-vanishes on the neighbourhood $(-\delta, \delta)$. (2) $4^k > 0$. (3) For $x \geq 0$,
+vanishes on the neighbourhood $(-\delta, \delta)$. (2) $(2^k)^2 = (2^2)^k$ and $4^k > 0$. (3) For
+$x \geq 0$,
 $1 + x^2 \leq (1 + x)^2 \leq 2 (1 + x^2)$; take the power $r/2$. (4) A geometric series with
 ratio $2^{-r} < 1$.
 \end{proof}
@@ -8567,6 +8376,7 @@ The second summand of $w_r(u)$ is $0$ for $|u| \leq 1$, where $\eta(u) = 1$.
 \label{lem:potential-weight}
 \lean{ContinuousSpectralBasis.potentialWeight_eq_one,
   ContinuousSpectralBasis.potentialWeight_eq_rpow,
+  ContinuousSpectralBasis.one_sub_spectralCutoff_mul_potentialWeight,
   ContinuousSpectralBasis.potentialWeight_pos, ContinuousSpectralBasis.contDiff_potentialWeight,
   ContinuousSpectralBasis.potentialWeight_le_one,
   ContinuousSpectralBasis.rpow_neg_le_potentialWeight,
@@ -8575,7 +8385,8 @@ The second summand of $w_r(u)$ is $0$ for $|u| \leq 1$, where $\eta(u) = 1$.
   ContinuousSpectralBasis.rpow_le_inv_potentialWeight}
 \leanok
 \uses{def:potential-weight, lem:power-weights}
-Let $r \in \R$ and let $w_r$ be the potential weight (\Cref{def:potential-weight}).
+Let $r \in \R$, let $\eta$ be the spectral cut-off (\Cref{def:spectral-cutoff}) and $w_r$ the
+potential weight (\Cref{def:potential-weight}).
 \begin{enumerate}
   \item $w_r$ is smooth and positive on $\R$; $w_r(u) = 1$ for $|u| \leq 1$ and
     $w_r(u) = |u|^{-r/2}$ for $|u| \geq 4$.
@@ -8584,6 +8395,8 @@ Let $r \in \R$ and let $w_r$ be the potential weight (\Cref{def:potential-weight
       (1 + u)^{-r/2} \leq w_r(u) \leq 5^{r/2} (1 + u)^{-r/2} ,
     \]
     equivalently $w_r(u)^{-1} \leq (1 + u)^{r/2} \leq 5^{r/2} w_r(u)^{-1}$.
+  \item For every $u \in \R$ and $K \in \N$ with $K \geq 1$,
+    $(1 - \eta(u/4^K)) \, w_r(u) = (1 - \eta(u/4^K)) \, |u|^{-r/2}$.
 \end{enumerate}
 \end{lemma}
 
@@ -8596,6 +8409,8 @@ $w_r(u)$ is a convex combination of numbers at most $1$. Lower bound: for $u \le
 $w_r(u) = 1 \geq (1 + u)^{-r/2}$; for $u > 1$, $w_r(u)$ is a convex combination of $1$ and
 $u^{-r/2}$, both at least $(1 + u)^{-r/2}$. Upper bound: for $u \leq 4$,
 $w_r(u) \leq 1 \leq (5/(1 + u))^{r/2}$; for $u \geq 4$, $w_r(u) = u^{-r/2}$ and $1 + u \leq 5u$.
+(3) If $|u| \leq 4^K$, then $|u/4^K| \leq 1$, $\eta(u/4^K) = 1$ and both sides vanish. Otherwise
+$|u| > 4^K \geq 4$, and $w_r(u) = |u|^{-r/2}$ by (1).
 \end{proof}
 
 \begin{definition}[Fixed multipliers of the potential]
@@ -8851,58 +8666,31 @@ space of order $r$ in $L_p$. The rest of the section proves Jackson's and Bernst
 for it, and with them the description of the Besov spaces of the scheme of the basis as real
 interpolation spaces between $L_p(\mu)$ and $\mathcal{J}_r(L_p(\mu))$.
 
-\begin{lemma}[Coefficients of diffusion polynomials]
-\label{lem:diffusion-polynomial-coefficients}
-\lean{ContinuousSpectralBasis.spectralCoeff_eq_zero_of_mem_basisScheme}
-\leanok
-\uses{def:basis-coefficients, lem:basis-coefficients, def:continuous-spectral-basis,
-  def:function-scheme}
-Let $1 \leq p \leq \infty$, $n \in \N$, and let $a \in S^{(p)}_n$, the set of the scheme of the
-basis in $L_p$ (\Cref{def:continuous-spectral-basis}). Then
-$\langle \tilde e_i, a \rangle = 0$ for every $i \in \iota$ with $\lambda(i) \geq n$.
-\end{lemma}
-
-\begin{proof}
-\leanok
-$a$ is the class of a linear combination of the $\tilde e_j$ with $\lambda(j) < n$, and for
-$j \neq i$ the class of $\tilde e_j$ has the coefficient $0$ at $i$
-(\Cref{lem:basis-coefficients}).
-\end{proof}
-
 \begin{lemma}[Jackson's identity for the Bessel potential]
 \label{lem:potential-jackson-identity}
-\lean{ContinuousSpectralBasis.one_sub_spectralCutoff_mul_potentialWeight,
-  ContinuousSpectralBasis.KernelBound.hasSum_sub_multiplier_comp_spectralBesselPotential,
-  ContinuousSpectralBasis.KernelBound.exists_norm_sub_multiplier_comp_le}
+\lean{ContinuousSpectralBasis.KernelBound.hasSum_sub_multiplier_comp_spectralBesselPotential,
+  ContinuousSpectralBasis.KernelBound.exists_norm_sub_multiplier_comp_spectralBesselPotential_le}
 \leanok
 \uses{def:spectral-cutoff, def:potential-weight, lem:potential-weight, def:kernel-bound,
   def:spectral-bessel-potential, thm:spectral-bessel-potential, lem:dyadic-multiplier-series,
   lem:dyadic-partition-unity, lem:potential-multipliers, lem:spectral-multiplier,
   thm:multiplier-uniform-bound, thm:cutoff-convergence-lp}
-Let $r \in \R$, let $\eta$ be the spectral cut-off (\Cref{def:spectral-cutoff}) and $w_r$ the
-potential weight (\Cref{def:potential-weight}).
-\begin{enumerate}
-  \item For every $u \in \R$ and $K \in \N$ with $K \geq 1$,
-    $(1 - \eta(u/4^K)) \, w_r(u) = (1 - \eta(u/4^K)) \, |u|^{-r/2}$.
-  \item Let the continuous spectral basis and frequencies $(\nu_i)$ comparable to the levels
-    satisfy the kernel bound (\Cref{def:kernel-bound}), let $r > 0$ and $1 \leq p \leq \infty$,
-    and let $\mathcal{J}_r$ be the Bessel potential on $L_p(\mu)$
-    (\Cref{def:spectral-bessel-potential}) and $h_r = \psi_{-r/2}$
-    (\Cref{def:potential-multipliers}). For every $K \in \N$ with $K \geq 1$,
-    \[
-      \mathcal{J}_r - T_{\eta,K} \mathcal{J}_r = \sum_{k \geq K + 1} 2^{-kr} \, T_{h_r,k}
-    \]
-    in the operator norm of $L_p(\mu)$. There is $C \geq 0$ with
-    $\|\mathcal{J}_r - T_{\eta,K} \mathcal{J}_r\|_{L_p \to L_p} \leq C \, 2^{-Kr}$ for every
-    $K \in \N$ with $K \geq 1$.
-\end{enumerate}
+Let the continuous spectral basis and frequencies $(\nu_i)$ comparable to the levels satisfy the
+kernel bound (\Cref{def:kernel-bound}), let $r > 0$ and $1 \leq p \leq \infty$, let $\eta$ be the
+spectral cut-off (\Cref{def:spectral-cutoff}), $\mathcal{J}_r$ the Bessel potential on $L_p(\mu)$
+(\Cref{def:spectral-bessel-potential}) and $h_r(v) = \varphi(v) \, |v|^{-r/2}$ with the dyadic
+bump $\varphi$ (\Cref{def:potential-multipliers}). For every $K \in \N$ with $K \geq 1$,
+\[
+  \mathcal{J}_r - T_{\eta,K} \mathcal{J}_r = \sum_{k \geq K + 1} 2^{-kr} \, T_{h_r,k}
+\]
+in the operator norm of $L_p(\mu)$. There is $C \geq 0$ with
+$\|\mathcal{J}_r - T_{\eta,K} \mathcal{J}_r\|_{L_p \to L_p} \leq C \, 2^{-Kr}$ for every
+$K \in \N$ with $K \geq 1$.
 \end{lemma}
 
 \begin{proof}
 \leanok
-(1) If $|u| \leq 4^K$, then $\eta(u/4^K) = 1$ and both sides vanish. Otherwise
-$|u| > 4^K \geq 4$, and $w_r(u) = |u|^{-r/2}$ by \Cref{lem:potential-weight}.
-(2) The series converges in operator norm (\Cref{lem:dyadic-multiplier-series}). By
+The series converges in operator norm (\Cref{lem:dyadic-multiplier-series}). By
 \Cref{lem:spectral-multiplier} and \Cref{thm:spectral-bessel-potential}, applied to
 $g \in L_p(\mu)$ the left side has the coefficient
 $(1 - \eta(\nu_i^2/4^K)) \, w_r(\nu_i^2) \langle \tilde e_i, g \rangle$ at $i$, and the right side
@@ -8911,10 +8699,10 @@ the coefficient $\sum_{k \geq K+1} 2^{-kr} h_r(\nu_i^2/4^k) \langle \tilde e_i, 
 $\varphi(\nu_i^2/4^k) \, |\nu_i^2|^{-r/2} \langle \tilde e_i, g \rangle$, and by
 \Cref{lem:dyadic-partition-unity}(3) the sum is
 $(1 - \eta(\nu_i^2/4^K)) \, |\nu_i^2|^{-r/2} \langle \tilde e_i, g \rangle$. The two coefficients
-agree by (1), and an element of $L_p(\mu)$ is determined by its coefficients
-(\Cref{thm:cutoff-convergence-lp}). For the bound, let $\|T_{h_r,k}\|_{L_p \to L_p} \leq C_0$ for
-every $k$ (\Cref{thm:multiplier-uniform-bound}); then the norm is at most
-$\sum_{k \geq K+1} 2^{-kr} C_0 = 2^{-Kr} \, 2^{-r} (1 - 2^{-r})^{-1} C_0$.
+agree by \Cref{lem:potential-weight}(3), and an element of $L_p(\mu)$ is determined by its
+coefficients (\Cref{thm:cutoff-convergence-lp}). For the bound, let
+$\|T_{h_r,k}\|_{L_p \to L_p} \leq C_0$ for every $k$ (\Cref{thm:multiplier-uniform-bound}); then
+the norm is at most $\sum_{k \geq K+1} 2^{-kr} C_0 = 2^{-Kr} \, 2^{-r} (1 - 2^{-r})^{-1} C_0$.
 \end{proof}
 
 \begin{definition}[Partial inverse of the Bessel potential]
@@ -8943,7 +8731,8 @@ $g_0$ and $g_r = \psi_{r/2}$ of \Cref{def:potential-multipliers}.
   def:kernel-bound, thm:multiplier-uniform-bound, lem:potential-weight}
 Let $(\nu_i)$ be frequencies comparable to the levels (\Cref{def:frequency-bound}), $r \in \R$,
 $1 \leq p \leq \infty$, and let $P_K$ be the partial inverse of
-\Cref{def:potential-partial-inverse}.
+\Cref{def:potential-partial-inverse}, with $g_0(u) = \eta(u/4) \, w_r(u)^{-1}$ and
+$g_r(v) = \varphi(v) \, |v|^{r/2}$ (\Cref{def:potential-multipliers}).
 \begin{enumerate}
   \item For all $K \in \N$, $a \in L_p(\mu)$ and $i \in \iota$,
     \[
@@ -8972,13 +8761,18 @@ $\|P_K\| \leq C_0 + C_1 \sum_{k=2}^{K+1} 2^{kr}
 \leq \bigl(C_0 + C_1 4^r (2^r - 1)^{-1}\bigr) 2^{Kr}$.
 \end{proof}
 
-The next theorem mirrors two results of the literature with the potential $\mathcal{J}_r$ in
-place of the powers of the operator: Coulhon, Kerkyacharian and Petrushev prove Bernstein's
-inequality for the spectral spaces~\cite[Theorem~3.13]{CoulhonKerkyacharianPetrushev2012} and
-the description of the Besov spaces as interpolation spaces between $L_p$ and the domain of a
-power of the operator~\cite[Theorem~3.16]{CoulhonKerkyacharianPetrushev2012}, and Mhaskar proves
-Jackson's and Bernstein's inequalities for the diffusion
-polynomials~\cite[Proposition~5]{Mhaskar2017}, for $1 \leq p \leq \infty$.
+The next theorems mirror three results of the literature, with the potential $\mathcal{J}_r$ in
+place of the powers of the operator. Coulhon, Kerkyacharian and Petrushev prove Bernstein's
+inequality for the spectral spaces~\cite[Theorem~3.13]{CoulhonKerkyacharianPetrushev2012},
+Jackson's inequality~\cite[Theorem~3.15]{CoulhonKerkyacharianPetrushev2012}, whose proof also
+expands $1 - \eta$ into dyadic bumps, and the description of their approximation spaces
+$A^s_{p,q}$ as interpolation spaces between $L_p$ and the domain of a power of the
+operator~\cite[Theorem~3.16]{CoulhonKerkyacharianPetrushev2012}; they identify these
+approximation spaces with Besov spaces in~\cite[Section~6]{CoulhonKerkyacharianPetrushev2012}.
+The last result is mirrored by \Cref{thm:diffusion-besov-interpolation} and
+\Cref{thm:diffusion-besov-interpolation-quasi}. Mhaskar states Jackson's and Bernstein's
+inequalities for the diffusion polynomials~\cite[Proposition~5(b), (c)]{Mhaskar2017}, for
+$1 \leq p \leq \infty$, proved in~\cite[Theorem~6.1]{MaggioniMhaskar2008}.
 
 \begin{theorem}[Jackson's and Bernstein's inequalities for diffusion polynomials]
 \label{thm:diffusion-jackson-bernstein}
@@ -8989,13 +8783,13 @@ polynomials~\cite[Proposition~5]{Mhaskar2017}, for $1 \leq p \leq \infty$.
   ContinuousSpectralBasis.KernelBound.lpSobolevSpace_incl}
 \leanok
 \uses{lem:potential-jackson-identity, lem:potential-partial-inverse,
-  lem:diffusion-polynomial-coefficients, lem:spectral-multiplier, lem:frequency-bound-levels,
+  lem:basis-coefficients, lem:cutoff-diffusion-polynomials, lem:frequency-bound-levels,
   def:jackson, def:lift-bound, def:sobolev-scheme, thm:spectral-bessel-potential, def:error}
 Let the continuous spectral basis and frequencies $(\nu_i)$ comparable to the levels with
 constant $c$ satisfy the kernel bound (\Cref{def:kernel-bound}), let $r > 0$ and
 $1 \leq p \leq \infty$, and let $\mathcal{J}_r$ be the Bessel potential on $L_p(\mu)$
 (\Cref{def:spectral-bessel-potential}). Let $S^{(p)}_n$ be the sets of the scheme of the basis in
-$L_p$ (\Cref{def:continuous-spectral-basis}) and $E_n(f)_p$ the error of best approximation of
+$L_p$ (\Cref{def:function-scheme}) and $E_n(f)_p$ the error of best approximation of
 $f$ from $S^{(p)}_n$. There is $C \geq 0$ with
 \begin{enumerate}
   \item (Jackson) $E_n(\mathcal{J}_r g)_p \leq C \, n^{-r} \|g\|_p$ for every $g \in L_p(\mu)$
@@ -9009,16 +8803,15 @@ of the basis in $L_p$ (\Cref{def:sobolev-scheme}).
 
 \begin{proof}
 \leanok
-(1) Let $C_1$ be the constant of \Cref{lem:potential-jackson-identity}(2). For $n \geq 8c$ choose
-$K \in \N$ with $2^K \leq n/(8c) < 2^{K+1}$. Since $\eta$ vanishes on $(4, \infty)$ and
-$c (2 \cdot 2^{K+1} + 1) \leq n/2 + n/8 < n$, $T_{\eta,K+1} \mathcal{J}_r g \in S^{(p)}_n$
-(\Cref{lem:spectral-multiplier}(3)), so
+(1) Let $C_1$ be the constant of \Cref{lem:potential-jackson-identity}. For $n \geq 8c$ choose
+$K \in \N$ with $2^K \leq n/(8c) < 2^{K+1}$. Since $c (2^{K+2} + 1) \leq n/2 + n/8 < n$,
+$T_{\eta,K+1} \mathcal{J}_r g \in S^{(p)}_n$ (\Cref{lem:cutoff-diffusion-polynomials}(2)), so
 $E_n(\mathcal{J}_r g)_p \leq C_1 2^{-(K+1)r} \|g\|_p \leq C_1 (8c)^r n^{-r} \|g\|_p$. For
 $1 \leq n < 8c$, $E_n(\mathcal{J}_r g)_p \leq \|\mathcal{J}_r\| \|g\|_p$ and
 $(8c)^r n^{-r} \geq 1$. (2) Choose $K \in \N$ with $2^K \leq cn < 2^{K+1}$ and let $y = P_K a$,
 with the partial inverse of \Cref{def:potential-partial-inverse}. If $\nu_i^2 > 4^{K+1}$, then
 $\nu_i > cn$, so $\lambda(i) \geq n$ (\Cref{lem:frequency-bound-levels}) and
-$\langle \tilde e_i, a \rangle = 0$ (\Cref{lem:diffusion-polynomial-coefficients}). By
+$\langle \tilde e_i, a \rangle = 0$ (\Cref{lem:basis-coefficients}(5)). By
 \Cref{lem:potential-partial-inverse}, $\mathcal{J}_r y = a$ and
 $\|y\|_p \leq C_2 2^{Kr} \|a\|_p \leq C_2 c^r n^r \|a\|_p$. Finally $\mathcal{J}_r$ is injective
 (\Cref{thm:spectral-bessel-potential}).
@@ -9053,13 +8846,13 @@ $\mathcal{J}_r(L_p(\mu))$ of order $r$ (\Cref{thm:diffusion-jackson-bernstein}).
 \lean{ContinuousSpectralBasis.KernelBound.memBesov_top_spectralBesselPotential,
   ContinuousSpectralBasis.KernelBound.exists_spectralBesselPotential_eq_of_memBesov}
 \leanok
-\uses{thm:diffusion-jackson-bernstein, prop:smoothness, lem:besov-bridge}
+\uses{thm:diffusion-jackson-bernstein, prop:smoothness, lem:besov-bridge, prop:besov-elementary}
 Let the continuous spectral basis and frequencies $(\nu_i)$ comparable to the levels satisfy the
 kernel bound (\Cref{def:kernel-bound}), let $1 \leq p \leq \infty$, and let $\mathcal{J}_r$ be the
 Bessel potential on $L_p(\mu)$ (\Cref{def:spectral-bessel-potential}).
 \begin{enumerate}
   \item For every $r > 0$ and $g \in L_p(\mu)$, $\mathcal{J}_r g \in \Besov{r}{p}{\infty}(M)$.
-  \item For all $0 < s < t$, $1 \leq q \leq \infty$ and $f \in \Besov{t}{p}{q}(M)$ there is
+  \item For all $0 < s < t$, $0 < q \leq \infty$ and $f \in \Besov{t}{p}{q}(M)$ there is
     $g \in L_p(\mu)$ with $\mathcal{J}_s g = f$.
 \end{enumerate}
 \end{corollary}
@@ -9067,92 +8860,331 @@ Bessel potential on $L_p(\mu)$ (\Cref{def:spectral-bessel-potential}).
 \begin{proof}
 \leanok
 \Cref{prop:smoothness} for the Sobolev spaces of \Cref{thm:diffusion-jackson-bernstein}, and
-$\Besov{s}{p}{q}(M) = A^s_q$ for $p \geq 1$ (\Cref{lem:besov-bridge}).
+$\Besov{s}{p}{q}(M) = A^s_q$ for $p \geq 1$ (\Cref{lem:besov-bridge}); for (2) first
+$\Besov{t}{p}{q}(M) \subseteq \Besov{t}{p}{\infty}(M)$ (\Cref{prop:besov-elementary}).
 \end{proof}
 
 For a fine index $0 < q < 1$ the continuous $K$-method of $\mathcal{J}_r$ is replaced by the
-$K$-method of a quasi-normed couple, which the Jackson--Bernstein theorem for couples
-(\Cref{thm:jackson-bernstein-couple}) supplies.
-
-\begin{definition}[Norm of the Bessel potential space]
-\label{def:potential-norm}
-\lean{ContinuousSpectralBasis.spectralBesselNorm}
-\leanok
-\uses{def:spectral-bessel-potential}
-Let $\nu_i \in \R$ for $i \in \iota$, $r \in \R$ and $1 \leq p \leq \infty$, and let
-$\mathcal{J}_r$ be the Bessel potential on $L_p(\mu)$ (\Cref{def:spectral-bessel-potential}). For
-$f \in L_p(\mu)$ let
-\[
-  Y_r(f) = \inf \{\|g\|_p : g \in L_p(\mu), \ \mathcal{J}_r g = f\} \in [0, \infty] ,
-\]
-with $\inf \emptyset = \infty$.
-\end{definition}
-
-\begin{lemma}[Jackson's and Bernstein's inequalities for the norm $Y_r$]
-\label{lem:potential-norm}
-\lean{ContinuousSpectralBasis.spectralBesselNorm_le, ContinuousSpectralBasis.spectralBesselNorm_neg,
-  ContinuousSpectralBasis.spectralBesselNorm_add_le,
-  ContinuousSpectralBasis.KernelBound.eFunctional_le_spectralBesselNorm,
-  ContinuousSpectralBasis.KernelBound.spectralBesselNorm_le_of_lpCouple_norm1_le,
-  ContinuousSpectralBasis.KernelBound.spectralBesselJacksonBernsteinData}
-\leanok
-\uses{def:potential-norm, thm:diffusion-jackson-bernstein, def:jackson-bernstein-data,
-  def:scheme-lp-couple, lem:scheme-lp-couple, lem:scheme-lp-couple-bridge,
-  thm:complexity-couple-approx}
-Let $1 \leq p \leq \infty$, let $Y_r$ be as in \Cref{def:potential-norm}, and let
-$A = (N_0, N_1)$ be the couple of the scheme of the basis in $L_p$ (\Cref{def:scheme-lp-couple}),
-$N_0(f) = \|f\|_p$, with $E$-functional $E$.
-\begin{enumerate}
-  \item $Y_r(f) \leq \|g\|_p$ whenever $\mathcal{J}_r g = f$, $Y_r(-f) = Y_r(f)$ and
-    $Y_r(f + h) \leq Y_r(f) + Y_r(h)$ for all $f, h \in L_p(\mu)$.
-  \item Let the continuous spectral basis and frequencies $(\nu_i)$ comparable to the levels
-    satisfy the kernel bound (\Cref{def:kernel-bound}), and let $r > 0$. There are
-    $C_J, C_B \in [0, \infty)$ with
-    \[
-      E(2^k, f) \leq C_J \, 2^{-kr} \, Y_r(f)
-      \quad \text{and} \quad
-      Y_r(a) \leq C_B \, 2^{kr} \, \|a\|_p \text{ if } N_1(a) \leq 2^k
-    \]
-    for all $k \in \N$ and $f, a \in L_p(\mu)$. So $Y_r$ satisfies Jackson's and Bernstein's
-    inequalities of order $r$ with exponent $1$ for $A$ (\Cref{def:jackson-bernstein-data}).
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-\leanok
-(1) $\mathcal{J}_r(-g) = -\mathcal{J}_r g$ and $\mathcal{J}_r(g + g') = \mathcal{J}_r g +
-\mathcal{J}_r g'$. (2) For $p \geq 1$, $A$ is the complexity couple of $S^{(p)}$
-(\Cref{lem:scheme-lp-couple-bridge}), so $E(2^k, f) = E_{2^k}(f)_p$
-(\Cref{thm:complexity-couple-approx}). If $\mathcal{J}_r g = f$, Jackson's inequality of
-\Cref{thm:diffusion-jackson-bernstein} with constant $C$ gives
-$E_{2^k}(f)_p \leq C \, 2^{-kr} \|g\|_p$; take the infimum over $g$, with $C_J = C + 1 > 0$. If
-$N_1(a) \leq 2^k$, then $a \in S^{(p)}_{2^k}$ (\Cref{lem:scheme-lp-couple}), and Bernstein's
-inequality of \Cref{thm:diffusion-jackson-bernstein} gives $y$ with $\mathcal{J}_r y = a$ and
-$Y_r(a) \leq \|y\|_p \leq C_B 2^{kr} \|a\|_p$.
-\end{proof}
+$K$-method of the range couple of $\mathcal{J}_r$, which the Jackson--Bernstein theorem for
+couples supplies for every Sobolev space (\Cref{thm:sobolev-interpolation}).
 
 \begin{theorem}[Besov spaces of diffusion polynomials for every fine index]
 \label{thm:diffusion-besov-interpolation-quasi}
 \lean{ContinuousSpectralBasis.KernelBound.memBesov_iff_memKMethod_spectralBesselPotential}
 \leanok
-\uses{lem:potential-norm, thm:jackson-bernstein-couple, def:couple-k-method, lem:besov-linear,
-  lem:scheme-lp-couple, def:besov}
+\uses{thm:diffusion-jackson-bernstein, thm:sobolev-interpolation, def:range-couple,
+  def:couple-k-method, def:besov}
 Let the continuous spectral basis and frequencies $(\nu_i)$ comparable to the levels satisfy the
 kernel bound (\Cref{def:kernel-bound}), let $1 \leq p \leq \infty$, $0 < s < r$ and
-$0 < q \leq \infty$, and let $Y_r$ be the norm of \Cref{def:potential-norm}. An element
-$f \in L_p(\mu)$ lies in $\Besov{s}{p}{q}(M)$ if and only if it lies in the real interpolation
-space $(N_0, N_0 + Y_r)_{s/r, q}$ of the couple with the norms $N_0(f) = \|f\|_p$ and
-$N_0 + Y_r$ (\Cref{def:couple-k-method}).
+$0 < q \leq \infty$, and let $\mathcal{J}_r$ be the Bessel potential on $L_p(\mu)$
+(\Cref{def:spectral-bessel-potential}). An element $f \in L_p(\mu)$ lies in $\Besov{s}{p}{q}(M)$
+if and only if it lies in the real interpolation space $(N_0, N_0 + Y_r)_{s/r, q}$
+(\Cref{def:couple-k-method}) of the range couple of $\mathcal{J}_r$ (\Cref{def:range-couple}),
+with $N_0(f) = \|f\|_p$ and $Y_r(f) = \inf \{\|g\|_p : g \in L_p(\mu), \ \mathcal{J}_r g = f\}$.
 \end{theorem}
 
 \begin{proof}
 \leanok
-By \Cref{lem:besov-linear}, $f \in \Besov{s}{p}{q}(M)$ if and only if the dyadic norm of $f$ in
-the couple of the scheme of the basis in $L_p$ is finite. This couple is quasi-normed and its
-complexity is subadditive (\Cref{lem:scheme-lp-couple}), and $Y_r$ satisfies Jackson's and
-Bernstein's inequalities of order $r$ for it (\Cref{lem:potential-norm}); apply
-\Cref{thm:jackson-bernstein-couple}.
+\Cref{thm:sobolev-interpolation} for the Sobolev space $\mathcal{J}_r(L_p(\mu))$ of order $r$
+(\Cref{thm:diffusion-jackson-bernstein}).
 \end{proof}
 
 For $1 \leq q \leq \infty$ the two descriptions agree, since both equal $\Besov{s}{p}{q}(M)$
 (\Cref{thm:diffusion-besov-interpolation}).
+
+The local Weyl bound (\Cref{def:local-weyl}) controls the kernels of the cut-off multipliers
+pointwise, and the diffusion polynomials of level $< n$ are reproduced by the integral operator of
+such a kernel. With the kernel bound this gives the Nikolskii property of the scheme of the basis,
+so the Nikolskii bound of \Cref{thm:local-weyl-nikolskii} and the embeddings of
+\Cref{thm:local-weyl-embedding} extend from $0 < p \leq 2$ to every $0 < p \leq \infty$.
+
+\begin{lemma}[Pointwise bound of the kernels]
+\label{lem:kernel-local-weyl-bound}
+\lean{ContinuousSpectralBasis.norm_multiplierKernel_le_of_localWeyl,
+  ContinuousSpectralBasis.norm_multiplierKernel_spectralCutoff_le}
+\leanok
+\uses{def:local-weyl, def:frequency-bound, def:multiplier-kernel, lem:multiplier-kernel,
+  def:spectral-cutoff}
+Let the continuous spectral basis satisfy the local Weyl bound of dimension $D$ with constant $C$,
+$\sum_{\lambda(i) < n} |\tilde e_i(x)|^2 \leq C n^D$ for all $x \in M$ and $n \geq 1$
+(\Cref{def:local-weyl}), and let $\nu_i \geq 0$ be frequencies comparable to the levels with
+constant $c \geq 1$, that is $\lambda(i) \leq c (\nu_i + 1)$ and $\nu_i \leq c (\lambda(i) + 1)$
+for every $i$ (\Cref{def:frequency-bound}). Let $K_{h,k}(x, y) = \sum_i h(\nu_i^2/4^k) \,
+\tilde e_i(x) \, \overline{\tilde e_i(y)}$ (\Cref{def:multiplier-kernel}).
+\begin{enumerate}
+  \item Let $h : \R \to \R$, $H \in \R$ and $R \in \R$ with $|h(u)| \leq H$ for every $u \in \R$
+    and $h(u) = 0$ for every $u > R$, and let $k, n \in \N$ with
+    $c (\sqrt{R} \, 2^k + 1) < n$. Then $|K_{h,k}(x, y)| \leq H C n^D$ for all $x, y \in M$.
+  \item Let $D \geq 0$, and let $k, n \in \N$ with $n \geq 1$ and $2^k \leq 2 c n$. Then the
+    kernel of the spectral cut-off $\eta$ (\Cref{def:spectral-cutoff}) satisfies
+    $|K_{\eta,k}(x, y)| \leq C (6 c^2)^D n^D$ for all $x, y \in M$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) Since $c \geq 1$, $n > c (\sqrt{R} \, 2^k + 1) \geq 1$, so the local Weyl bound applies at
+$n$. By \Cref{lem:multiplier-kernel}(2) the kernel is the sum over the indices of level $< n$. By
+the Cauchy--Schwarz inequality and the local Weyl bound at $x$ and at $y$,
+\begin{align*}
+  |K_{h,k}(x, y)| &\leq H \sum_{\lambda(i) < n} |\tilde e_i(x)| \, |\tilde e_i(y)| \\
+  &\leq H \Bigl(\sum_{\lambda(i) < n} |\tilde e_i(x)|^2\Bigr)^{1/2}
+    \Bigl(\sum_{\lambda(i) < n} |\tilde e_i(y)|^2\Bigr)^{1/2} \leq H C n^D .
+\end{align*}
+(2) The cut-off satisfies $|\eta| \leq 1$ and $\eta(u) = 0$ for $u > 4$. Let
+$N = \lfloor 5 c^2 n \rfloor + 1$. Since $c \leq c^2 n$,
+$c (\sqrt{4} \, 2^k + 1) \leq c (4 c n + 1) \leq 5 c^2 n < N$, so (1) gives
+$|K_{\eta,k}(x, y)| \leq C N^D$. Since $1 \leq c^2 n$, $N \leq 6 c^2 n$, and
+$C N^D \leq C (6 c^2 n)^D$ as $D \geq 0$.
+\end{proof}
+
+\begin{lemma}[Diffusion polynomials reproduce themselves]
+\label{lem:diffusion-reproducing}
+\lean{ContinuousSpectralBasis.apply_eq_integral_multiplierKernel}
+\leanok
+\uses{def:frequency-bound, def:multiplier-kernel, lem:multiplier-kernel, def:spectral-cutoff,
+  lem:cutoff-diffusion-polynomials}
+Let $\nu_i \geq 0$ be frequencies comparable to the levels with constant $c \geq 1$
+(\Cref{def:frequency-bound}), and let $n, k \in \N$ with $c n \leq 2^k$. For every
+$a \in \mathcal{E}_n$, the span of the $\tilde e_i$ with $\lambda(i) < n$
+(\Cref{def:continuous-spectral-basis}),
+\[
+  a(x) = \int_M K_{\eta,k}(x, y) \, a(y) \, d\mu(y)
+  \qquad \text{for every } x \in M ,
+\]
+with the kernel $K_{\eta,k}$ (\Cref{def:multiplier-kernel}) of the spectral cut-off $\eta$
+(\Cref{def:spectral-cutoff}).
+\end{lemma}
+
+\begin{proof}
+\leanok
+By \Cref{lem:cutoff-diffusion-polynomials}(1), the multiplier $T_{\eta,k}$ maps the class of $a$
+in $L_1(\mu)$ to $a$, and \Cref{lem:multiplier-kernel}(4) at $f = a$ is the integral formula.
+\end{proof}
+
+The next theorem is the argument of Coulhon, Kerkyacharian and
+Petrushev~\cite[Proposition~3.12]{CoulhonKerkyacharianPetrushev2012}, under the kernel bound in
+place of their geometric hypotheses.
+
+\begin{theorem}[Nikolskii inequality from the kernel bound]
+\label{thm:kernel-bound-nikolskii}
+\lean{ContinuousSpectralBasis.enorm_apply_le_of_lintegral_multiplierKernel_le,
+  ContinuousSpectralBasis.hasNikolskii_basisScheme_of_kernelBound,
+  ContinuousSpectralBasis.hasNikolskiiAt_basisScheme_of_kernelBound}
+\leanok
+\uses{lem:kernel-local-weyl-bound, lem:diffusion-reproducing, lem:schur-test-pointwise,
+  def:kernel-bound, def:nikolskii-property}
+Let the continuous spectral basis satisfy the local Weyl bound of dimension $D \geq 0$ with
+constant $C$, $\sum_{\lambda(i) < n} |\tilde e_i(x)|^2 \leq C n^D$ for all $x \in M$ and $n \geq 1$
+(\Cref{def:local-weyl}), and let $\nu_i \geq 0$ be frequencies comparable to the levels with
+constant $c \geq 1$, $\lambda(i) \leq c (\nu_i + 1)$ and $\nu_i \leq c (\lambda(i) + 1)$
+(\Cref{def:frequency-bound}). Let $\mathcal{E}_n$ be the span of the $\tilde e_i$ with
+$\lambda(i) < n$ (\Cref{def:continuous-spectral-basis}).
+\begin{enumerate}
+  \item Let $A \in [0, \infty]$ with $\int_M |K_{\eta,k}(x, y)| \, d\mu(y) \leq A$ for every
+    $k \in \N$ and every $x \in M$, for the kernel $K_{\eta,k}$ (\Cref{def:multiplier-kernel}) of
+    the spectral cut-off $\eta$ (\Cref{def:spectral-cutoff}). Then for every
+    $1 \leq p \leq \infty$, every $n \geq 1$, every $a \in \mathcal{E}_n$ and every $x \in M$,
+    \[
+      |a(x)| \leq A^{1 - 1/p} \bigl(C (6 c^2)^D\bigr)^{1/p} n^{D/p} \, \|a\|_p ,
+    \]
+    with $1/\infty = 0$ and $A^0 = 1$, also for $A = \infty$.
+  \item If the kernel bound holds, that is, for every smooth compactly supported
+    $h : \R \to \R$ there is $C_h < \infty$ with $\int_M |K_{h,k}(x, y)| \, d\mu(y) \leq C_h$
+    for all $k$ and $x$ (\Cref{def:kernel-bound}), then the scheme of the basis has the
+    Nikolskii property of dimension $D$ and satisfies the Nikolskii bound of dimension $D$ at
+    every exponent $0 < p \leq \infty$ (\Cref{def:nikolskii-property}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\leanok
+\uses{lem:continuous-scheme-sup-bound, lem:nikolskii-inequality}
+(1) Since $c n \geq 1$ there is $k$ with $c n \leq 2^k \leq 2 c n$. By
+\Cref{lem:diffusion-reproducing}, $a(x) = \int_M K_{\eta,k}(x, y) \, a(y) \, d\mu(y)$; by
+\Cref{lem:kernel-local-weyl-bound}(2), $|K_{\eta,k}(x, y)| \leq C (6 c^2)^D n^D$ for every $y$.
+\Cref{lem:schur-test-pointwise} with the row $g = K_{\eta,k}(x, \cdot)$ and
+$M = C (6 c^2)^D n^D$ gives the inequality. (2) Under the kernel bound take
+$A = C_\eta < \infty$ in (1).
+The $L_\infty$ norm of the class of $a$ is at most $\sup_M |a|$, so the inequality for
+$1 \leq p < \infty$ gives the Nikolskii property (\Cref{lem:continuous-scheme-sup-bound}), and
+the property gives the Nikolskii bound at every $0 < p \leq \infty$
+(\Cref{lem:nikolskii-inequality}).
+\end{proof}
+
+The local Weyl bound alone gives the Nikolskii bound for $0 < p \leq 2$
+(\Cref{thm:local-weyl-nikolskii}); the kernel bound removes the restriction to $p \leq 2$, and
+for $p < 1$ the bound passes from $p = 1$ by the argument of Ditzian and
+Prymak~\cite[Theorem~2.1]{DitzianPrymak2016} (\Cref{lem:nikolskii-inequality}).
+
+\begin{theorem}[Besov embeddings under the kernel bound]
+\label{thm:kernel-bound-embedding}
+\lean{ContinuousSpectralBasis.memBesov_exists_inclusion_eq_of_kernelBound,
+  ContinuousSpectralBasis.memBesov_exists_boundedContinuous_of_kernelBound}
+\leanok
+\uses{thm:kernel-bound-nikolskii, def:besov, lem:inclusion-linear}
+Let the continuous spectral basis satisfy the local Weyl bound of dimension $D \geq 0$,
+$\sum_{\lambda(i) < n} |\tilde e_i(x)|^2 \leq C n^D$ for all $x \in M$ and $n \geq 1$
+(\Cref{def:local-weyl}), and let $\nu_i \geq 0$ be frequencies comparable to the levels
+(\Cref{def:frequency-bound}) for which the kernel bound holds: for every smooth compactly
+supported $h : \R \to \R$ there is $C_h < \infty$ with
+$\int_M |K_{h,k}(x, y)| \, d\mu(y) \leq C_h$ for all $k \in \N$ and $x \in M$
+(\Cref{def:kernel-bound}). Let $0 < p \leq \infty$ and $0 < q \leq \infty$.
+\begin{enumerate}
+  \item If $p \leq r \leq \infty$ and $s > \alpha = D(1/p - 1/r)$, then every
+    $f \in \Besov{s}{p}{q}(M)$ is $f = \iota_{r,p} g$ for some $g \in \Besov{s - \alpha}{r}{q}(M)$.
+  \item If $\mu(U) > 0$ for every nonempty open $U \subseteq M$ and $s > D/p$, then every
+    $f \in \Besov{s}{p}{q}(M)$ is the class of a bounded continuous function.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\leanok
+\uses{thm:besov-embedding, lem:function-scheme-inclusion}
+By \Cref{thm:kernel-bound-nikolskii} the scheme of the basis satisfies the Nikolskii bound of
+dimension $D$ at $p$, so (1) is \Cref{thm:besov-embedding}(2). The scheme of the basis has
+continuous approximants (\Cref{lem:function-scheme-inclusion}), and (2) is
+\Cref{thm:besov-embedding}(3).
+\end{proof}
+
+\section{Smooth dyadic blocks of diffusion polynomials}
+\label{sec:smooth-dyadic-blocks}
+
+Let $(e_i, \lambda)$ be a continuous spectral basis of $L_2(\mu)$ with bounded continuous
+representatives $\tilde e_i$ (\Cref{def:continuous-spectral-basis}). This section describes the
+Besov spaces $\Besov{s}{p}{q}(M)$ of the scheme of the basis, $1 \leq p \leq \infty$, by smooth
+dyadic blocks: differences of the cut-off multipliers $T_{\eta,k}$ of
+\Cref{sec:diffusion-polynomials-lp}. The statements use frequencies $\nu_i \geq 0$ comparable to
+the levels with constant $c \geq 1$, that is $\lambda(i) \leq c (\nu_i + 1)$ and
+$\nu_i \leq c (\lambda(i) + 1)$ for every $i$ (\Cref{def:frequency-bound}), the spectral
+multipliers $T_{h,k} f = \sum_i h(\nu_i^2/4^k) \langle \tilde e_i, f \rangle \tilde e_i$
+(\Cref{def:spectral-multiplier}), the kernel bound (\Cref{def:kernel-bound}), and the spectral
+cut-off $\eta$, a smooth function with $\eta = 1$ on $[-1, 1]$ and $\eta = 0$ outside $(-4, 4)$
+(\Cref{def:spectral-cutoff}).
+
+\begin{lemma}[The cut-off multipliers as a delayed projection scheme]
+\label{lem:cutoff-delayed-projection}
+\lean{ContinuousSpectralBasis.cutoffProjectionScheme,
+  ContinuousSpectralBasis.cutoffProjectionScheme_apply,
+  ContinuousSpectralBasis.delayedBlockNorm_cutoffProjectionScheme}
+\leanok
+\uses{def:frequency-bound, def:spectral-multiplier, def:spectral-cutoff,
+  lem:cutoff-diffusion-polynomials, thm:multiplier-uniform-bound, def:kernel-bound,
+  def:delayed-projection-scheme, def:delayed-blocks, def:function-scheme}
+Let the continuous spectral basis and frequencies $(\nu_i)$ comparable to the levels with
+constant $c \geq 1$ (\Cref{def:frequency-bound}) satisfy the kernel bound
+(\Cref{def:kernel-bound}), let $1 \leq p \leq \infty$, and let $k_0 \in \N$ with
+$c \leq 2^{k_0}$. Let $T_{\eta,k}$ be the spectral multipliers (\Cref{def:spectral-multiplier}) of
+the spectral cut-off $\eta$ (\Cref{def:spectral-cutoff}), and $S^{(p)}_n$ the sets of the scheme
+of the basis in $L_p(\mu)$ (\Cref{def:function-scheme}). Then the operators
+$P_k = T_{\eta,k+k_0}$, $k \in \N$, form a delayed projection scheme with delay $2k_0 + 2$ for
+the scheme of the basis in $L_p(\mu)$ (\Cref{def:delayed-projection-scheme}): they are bounded
+uniformly in $k$, $P_k f \in S^{(p)}_{2^{k+2k_0+2}}$ for every $f \in L_p(\mu)$, and $P_k a = a$
+for every $a \in S^{(p)}_{2^k}$. Its block quasi-norm (\Cref{def:delayed-blocks}) is
+\[
+  \|f\|^{\mathrm{bl}}_{s,q} = \|T_{\eta,k_0} f\|_p + \bigl\| \bigl( 2^{ks}
+  \|T_{\eta,k+k_0+1} f - T_{\eta,k+k_0} f\|_p \bigr)_k \bigr\|_{\ell_q}
+\]
+for every $f \in L_p(\mu)$, $s \in \R$ and $0 < q \leq \infty$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The operators are bounded uniformly in $k$ (\Cref{thm:multiplier-uniform-bound}). With
+$a = 2^k \geq 1$ and $b = 2^{k_0} \geq 1$,
+$c (2^{k+k_0+1} + 1) \leq b (2ab + 1) = 2ab^2 + b < 4ab^2 = 2^{k+2k_0+2}$, so
+$P_k f \in S^{(p)}_{2^{k+2k_0+2}}$ by \Cref{lem:cutoff-diffusion-polynomials}(2). Since
+$c \, 2^k \leq 2^{k+k_0}$, $P_k a = a$ for every $a \in S^{(p)}_{2^k}$ by
+\Cref{lem:cutoff-diffusion-polynomials}(1). The block quasi-norm is that of
+\Cref{def:delayed-blocks} with $P_0 = T_{\eta,k_0}$ and
+$\Delta_k = T_{\eta,k+k_0+1} - T_{\eta,k+k_0}$.
+\end{proof}
+
+The delay comes from the two comparisons of frequencies and levels: a level $< 2^k$ has frequency
+at most $c \, 2^k \leq 2^{k+k_0}$, where $\eta(\nu_i^2/4^{k+k_0}) = 1$, and a frequency
+$< 2^{k+k_0+1}$, the range where $\eta(\nu_i^2/4^{k+k_0})$ can be nonzero, has level less than
+$2^{k+2k_0+2}$.
+
+\begin{lemma}[The limit of the cut-off multipliers]
+\label{lem:cutoff-limit}
+\lean{ContinuousSpectralBasis.tendsto_spectralCoeff_multiplier_spectralCutoff,
+  ContinuousSpectralBasis.KernelBound.eq_of_tendsto_multiplier_spectralCutoff}
+\leanok
+\uses{def:frequency-bound, def:basis-coefficients, lem:spectral-multiplier,
+  lem:cutoff-diffusion-polynomials, def:kernel-bound, thm:cutoff-convergence-lp,
+  def:spectral-multiplier, def:spectral-cutoff}
+Let $(\nu_i)$ be frequencies comparable to the levels with constant $c \geq 1$
+(\Cref{def:frequency-bound}), let $1 \leq p \leq \infty$ and $f \in L_p(\mu)$, and let
+$T_{\eta,k}$ be the spectral multipliers (\Cref{def:spectral-multiplier}) of the spectral cut-off
+$\eta$ (\Cref{def:spectral-cutoff}). Then
+$\langle \tilde e_i, T_{\eta,k} f \rangle \to \langle \tilde e_i, f \rangle$ as $k \to \infty$, for
+every $i \in \iota$. If moreover the kernel bound holds (\Cref{def:kernel-bound}), $k_0 \in \N$,
+$g \in L_p(\mu)$, and $T_{\eta,k+k_0} f \to g$ in $L_p(\mu)$ as $k \to \infty$, then $g = f$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The coefficient of $T_{\eta,k} f$ is $\eta(\nu_i^2/4^k) \langle \tilde e_i, f \rangle$
+(\Cref{lem:spectral-multiplier}(2)), and $\eta(\nu_i^2/4^k) = 1$ once
+$c (\lambda(i) + 1) \leq 2^k$ (\Cref{lem:cutoff-diffusion-polynomials}(1)). The coefficients are
+bounded
+linear functionals on $L_p(\mu)$ (\Cref{def:basis-coefficients}), so $g$ has the coefficients of
+$f$, and $g = f$ by \Cref{thm:cutoff-convergence-lp}(3).
+\end{proof}
+
+Coulhon, Kerkyacharian and Petrushev define Besov spaces by smooth spectral blocks and prove that
+they are the approximation spaces of the spectral spaces, for $1 \leq p \leq \infty$ and
+$0 < q \leq \infty$~\cite[Definition~6.1 and Proposition~6.2]{CoulhonKerkyacharianPetrushev2012}.
+The next theorem is this identification for the diffusion polynomials and $1 \leq q \leq \infty$,
+with the blocks $T_{\eta,k+1} - T_{\eta,k}$. Their space at $p = \infty$ is the space of uniformly
+continuous bounded functions; the theorem here works in $L_\infty$ itself, without a density
+hypothesis.
+
+\begin{theorem}[Besov spaces of diffusion polynomials by smooth dyadic blocks]
+\label{thm:diffusion-besov-blocks}
+\lean{ContinuousSpectralBasis.memBesov_iff_dyadicBlocks,
+  ContinuousSpectralBasis.multiplier_dyadicBump,
+  ContinuousSpectralBasis.memBesov_iff_dyadicBumpBlocks}
+\leanok
+\uses{lem:cutoff-delayed-projection, lem:cutoff-limit, thm:delayed-blocks, def:besov,
+  lem:besov-bridge, def:frequency-bound, def:kernel-bound, def:spectral-multiplier,
+  def:spectral-cutoff, def:dyadic-bump, lem:spectral-multiplier}
+Let the continuous spectral basis and frequencies $(\nu_i)$ comparable to the levels with constant
+$c \geq 1$ (\Cref{def:frequency-bound}) satisfy the kernel bound (\Cref{def:kernel-bound}). Let
+$T_{h,k} f = \sum_i h(\nu_i^2/4^k) \langle \tilde e_i, f \rangle \tilde e_i$ be the spectral
+multipliers (\Cref{def:spectral-multiplier}), $\eta$ the spectral cut-off
+(\Cref{def:spectral-cutoff}) and $\varphi(v) = \eta(v) - \eta(4v)$ the dyadic bump
+(\Cref{def:dyadic-bump}). Let $k_0 \in \N$ with $c \leq 2^{k_0}$, and let
+$1 \leq p \leq \infty$, $s > 0$ and $1 \leq q \leq \infty$.
+\begin{enumerate}
+  \item An element $f \in L_p(\mu)$ lies in $\Besov{s}{p}{q}(M)$ if and only if
+    \[
+      \|T_{\eta,k_0} f\|_p + \bigl\| \bigl( 2^{ks} \|T_{\eta,k+k_0+1} f - T_{\eta,k+k_0} f\|_p
+      \bigr)_k \bigr\|_{\ell_q} < \infty .
+    \]
+  \item For every $k \in \N$, $T_{\varphi,k+1} = T_{\eta,k+1} - T_{\eta,k}$ on $L_p(\mu)$. Hence
+    $f \in L_p(\mu)$ lies in $\Besov{s}{p}{q}(M)$ if and only if
+    \[
+      \|T_{\eta,k_0} f\|_p + \bigl\| \bigl( 2^{ks} \|T_{\varphi,k+k_0+1} f\|_p \bigr)_k
+      \bigr\|_{\ell_q} < \infty .
+    \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\leanok
+(1) By \Cref{lem:cutoff-delayed-projection} the operators $T_{\eta,k+k_0}$ form a delayed projection
+scheme for the scheme of the basis in $L_p$ whose block quasi-norm is the left side, and
+$\Besov{s}{p}{q}(M)$ is the approximation space $A^s_q$ of the scheme in $L_p$
+(\Cref{lem:besov-bridge}). If $f \in A^s_q$, the block quasi-norm is finite by
+\Cref{thm:delayed-blocks}. Conversely, if it is finite, then $T_{\eta,k+k_0} f$ converges by
+\Cref{thm:delayed-blocks}, its limit is $f$ by \Cref{lem:cutoff-limit}, and
+\Cref{thm:delayed-blocks} gives $f \in A^s_q$. (2) $\varphi = \eta - \eta(4 \, \cdot)$, so
+\Cref{lem:spectral-multiplier}(1) and (4) give
+$T_{\varphi,k+1} = T_{\eta,k+1} - T_{\eta(4 \cdot),k+1} = T_{\eta,k+1} - T_{\eta,k}$; apply (1).
+\end{proof}
+
+The form (2), with one multiplier $T_{\varphi,k+k_0+1}$ per block, is the form of the Besov
+spaces by smooth spectral blocks in~\cite[Definition~6.1]{CoulhonKerkyacharianPetrushev2012}. No
+density hypothesis enters: a finite block quasi-norm makes the cut-off multipliers converge, and
+the coefficients identify the limit.

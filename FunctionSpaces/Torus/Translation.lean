@@ -11,7 +11,9 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 /-!
 # Translations on the torus and their Fourier coefficients
 
-The translate of `f ∈ L_2(𝕋^d)` by `h ∈ 𝕋^d` is `(τ_h f)(x) = f(x + h)` (`Torus.periodicTranslate`),
+The monomials are characters, `e_k(x + h) = e_k(x) e_k(h)` and `e_k(x - h) = e_k(x) conj(e_k(h))`
+(`Torus.mFourier_add_apply`, `Torus.mFourier_sub_apply`). The translate of `f ∈ L_2(𝕋^d)` by
+`h ∈ 𝕋^d` is `(τ_h f)(x) = f(x + h)` (`Torus.periodicTranslate`),
 defined through Mathlib's `MeasureTheory.Lp.compMeasurePreserving` and the translation
 invariance of the Haar measure.  Its Fourier coefficients are
 
@@ -96,6 +98,13 @@ theorem mFourier_apply_zero (k : d → ℤ) : mFourier k (0 : UnitAddTorus d) = 
 /-- `e_{-k}(-h) = e_k(h)`. -/
 theorem mFourier_neg_neg (k : d → ℤ) (h : UnitAddTorus d) : mFourier (-k) (-h) = mFourier k h := by
   simp only [mFourier, ContinuousMap.coe_mk, Pi.neg_apply, fourier_apply, neg_smul_neg]
+
+open ComplexConjugate in
+/-- `e_m(x - y) = e_m(x) conj(e_m(y))`, since `e_m(-y) = e_{-m}(y) = conj(e_m(y))` (Mathlib's
+`UnitAddTorus.mFourier_neg`). -/
+theorem mFourier_sub_apply (m : d → ℤ) (x y : UnitAddTorus d) :
+    mFourier m (x - y) = mFourier m x * conj (mFourier m y) := by
+  rw [sub_eq_add_neg, mFourier_add_apply, ← mFourier_neg, ← mFourier_neg_neg (-m) y, neg_neg]
 
 /-- The **translate** `(τ_h f)(x) = f(x + h)` on `L_2(𝕋^d)`. -/
 noncomputable def periodicTranslate (h : UnitAddTorus d) :

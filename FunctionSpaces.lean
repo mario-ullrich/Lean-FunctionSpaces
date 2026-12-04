@@ -28,6 +28,7 @@ public import FunctionSpaces.Analysis.Differences.LinearEquivModuli
 public import FunctionSpaces.Analysis.Fourier.Convolution
 public import FunctionSpaces.Analysis.Fourier.ApproxIdentity
 public import FunctionSpaces.Analysis.Fourier.LittlewoodPaleyKernels
+public import FunctionSpaces.Analysis.Fourier.RadialSymbolKernels
 public import FunctionSpaces.Analysis.Fourier.SchwartzCutoff
 public import FunctionSpaces.Analysis.Maximal.DyadicGrid
 public import FunctionSpaces.Analysis.Maximal.DyadicCubes
@@ -47,6 +48,7 @@ public import FunctionSpaces.MeasureSpaces.Besov.Embeddings
 public import FunctionSpaces.MeasureSpaces.Besov.Interpolation
 public import FunctionSpaces.MeasureSpaces.Besov.BlockDecomposition
 public import FunctionSpaces.MeasureSpaces.Sobolev.Embeddings
+public import FunctionSpaces.MeasureSpaces.Sobolev.Interpolation
 public import FunctionSpaces.MeasureSpaces.Spectral.Basic
 public import FunctionSpaces.MeasureSpaces.Spectral.Blocks
 public import FunctionSpaces.MeasureSpaces.Spectral.CompactEigenbasis

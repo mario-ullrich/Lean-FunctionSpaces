@@ -27,9 +27,9 @@ every `1 ≤ p ≤ ∞` is `MeasureTheory.eLpNorm_lintegral_mul_le_of_schur`.
 
 **Schur's test at one point** bounds the integral against a single row `g = K(x, ·)` with
 `∫ |g| dν ≤ A` and `|g| ≤ M` almost everywhere: `|∫ g f dν| ≤ A^(1 - 1/p) M^(1/p) ‖f‖_p` for
-every `1 ≤ p ≤ ∞` (`MeasureTheory.enorm_integral_mul_le_of_ae_le`, in `[0, ∞]`
-`MeasureTheory.lintegral_mul_le_of_ae_le`), again by the weighted Jensen inequality. With such
-bounds for every row it bounds the integral operator from `L_p` to `L_∞`.
+every `1 ≤ p ≤ ∞` (`MeasureTheory.enorm_integral_mul_le_of_schur_row`, in `[0, ∞]`
+`MeasureTheory.lintegral_mul_le_of_schur_row`), again by the weighted Jensen inequality. With
+such bounds for every row it bounds the integral operator from `L_p` to `L_∞`.
 
 The statements have the shape of Schur's test in the Lean project Tau Ceti
 (`TauCeti.lintegral_rpow_lintegral_mul_le`, `TauCeti.eLpNorm_lintegral_mul_le`, file
@@ -176,7 +176,7 @@ omit [SFinite ν] in
 measurable `f : Y → [0, ∞]`, `∫ g f dν ≤ A^(1 - 1/p) M^(1/p) ‖f‖_p`, with `1/∞ = 0`. For `p < ∞`
 the weighted Jensen inequality (`MeasureTheory.lintegral_mul_rpow_le`) gives
 `(∫ g f)^p ≤ A^(p-1) ∫ g f^p ≤ A^(p-1) M ∫ f^p`; for `p = ∞`, `f ≤ ‖f‖_∞` almost everywhere. -/
-theorem lintegral_mul_le_of_ae_le {p : ℝ≥0∞} (hp : 1 ≤ p) {g f : Y → ℝ≥0∞}
+theorem lintegral_mul_le_of_schur_row {p : ℝ≥0∞} (hp : 1 ≤ p) {g f : Y → ℝ≥0∞}
     (hg : AEMeasurable g ν) (hf : AEMeasurable f ν) {A M : ℝ≥0∞} (hA : ∫⁻ y, g y ∂ν ≤ A)
     (hM : ∀ᵐ y ∂ν, g y ≤ M) :
     ∫⁻ y, g y * f y ∂ν ≤ A ^ (1 - p.toReal⁻¹) * M ^ p.toReal⁻¹ * eLpNorm f p ν := by
@@ -220,8 +220,8 @@ omit [SFinite ν] in
 `g : Y → ℂ` with `∫ |g| dν ≤ A` and `|g| ≤ M` almost everywhere, and an almost everywhere strongly
 measurable `f : Y → ℂ`, `|∫ g f dν| ≤ A^(1 - 1/p) M^(1/p) ‖f‖_p`, with `1/∞ = 0`. For a row
 `g = K(x, ·)` of a kernel this bounds the integral operator at the point `x`. The bound
-`|∫ g f| ≤ ∫ |g| |f|` reduces it to `MeasureTheory.lintegral_mul_le_of_ae_le`. -/
-theorem enorm_integral_mul_le_of_ae_le {p : ℝ≥0∞} (hp : 1 ≤ p) {g f : Y → ℂ}
+`|∫ g f| ≤ ∫ |g| |f|` reduces it to `MeasureTheory.lintegral_mul_le_of_schur_row`. -/
+theorem enorm_integral_mul_le_of_schur_row {p : ℝ≥0∞} (hp : 1 ≤ p) {g f : Y → ℂ}
     (hg : AEStronglyMeasurable g ν) (hf : AEStronglyMeasurable f ν) {A M : ℝ≥0∞}
     (hA : ∫⁻ y, ‖g y‖ₑ ∂ν ≤ A) (hM : ∀ᵐ y ∂ν, ‖g y‖ₑ ≤ M) :
     ‖∫ y, g y * f y ∂ν‖ₑ ≤ A ^ (1 - p.toReal⁻¹) * M ^ p.toReal⁻¹ * eLpNorm f p ν :=
@@ -229,7 +229,7 @@ theorem enorm_integral_mul_le_of_ae_le {p : ℝ≥0∞} (hp : 1 ≤ p) {g f : Y 
         refine (eNorm_integral_le_lintegral_eNorm _).trans_eq ?_
         simp_rw [eNorm_mul]
     _ ≤ A ^ (1 - p.toReal⁻¹) * M ^ p.toReal⁻¹ * eLpNorm (fun y => ‖f y‖ₑ) p ν :=
-        lintegral_mul_le_of_ae_le hp hg.aemeasurable.eNorm hf.aemeasurable.eNorm hA hM
+        lintegral_mul_le_of_schur_row hp hg.aemeasurable.eNorm hf.aemeasurable.eNorm hA hM
     _ = A ^ (1 - p.toReal⁻¹) * M ^ p.toReal⁻¹ * eLpNorm f p ν := by
         rw [eLpNorm_eNorm f hf]
 

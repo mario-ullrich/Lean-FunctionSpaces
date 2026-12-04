@@ -127,9 +127,15 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
   and `s > D/p` every element of `V` has a bounded continuous representative
   (`FunctionScheme.SobolevSpace.exists_boundedContinuous`). The
   instances of the structure are the spaces `H^s`, `p = 2`, on the torus and for a continuous
-  spectral basis (`Torus.periodicSobolevSpace`, `ContinuousSpectralBasis.sobolevSpace`). Both
-  conditions are strict: the passage from `V` to `B^s_{p,∞}` and back from `B^t_{r,1}` to `V'`
-  loses the fine index at both ends.
+  spectral basis (`Torus.periodicSobolevSpace`, `ContinuousSpectralBasis.sobolevSpace`), and the
+  Bessel potential spaces `J_r(L_p)` of diffusion polynomials for every `1 ≤ p ≤ ∞` under the
+  kernel bound (`ContinuousSpectralBasis.KernelBound.lpSobolevSpace`). Both conditions are strict:
+  the passage from `V` to `B^s_{p,∞}` and back from `B^t_{r,1}` to `V'` loses the fine index at
+  both ends. Interpolation keeps it: for a Sobolev space `ι : V → L_p` of order `r`, `0 < s < r`
+  and `0 < q ≤ ∞`, `B^s_{p,q} = (L_p, ι(V))_{s/r,q}` with the range couple
+  `(‖f‖_p, ‖f‖_p + inf {‖v‖ : ι v = f})` (`FunctionScheme.SobolevSpace.memBesov_iff_memKMethod`;
+  on the torus `Torus.periodic_memBesov_iff_memKMethod_sobolev`, for a continuous spectral basis
+  `ContinuousSpectralBasis.memBesov_iff_memKMethod_sobolev`).
 * **Spectral schemes of compact dense embeddings.** An injective compact self-adjoint operator on
   a Hilbert space has a Hilbert basis of eigenvectors with nonzero eigenvalues
   (`ContinuousLinearMap.exists_hilbertBasis_forall_hasEigenvector_ne_zero`, statement from
@@ -232,14 +238,17 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
   and for `0 < s < r` and `1 ≤ q ≤ ∞`, `B^s_{p,q} = (L_p, J_r(L_p))_{s/r,q}` for the continuous
   K-method
   (`ContinuousSpectralBasis.KernelBound.memBesov_iff_memInclKMethod_spectralBesselPotential`); for
-  `0 < q ≤ ∞` the same holds with the quasi-normed couple `(‖·‖_p, ‖·‖_p + Y_r)`,
+  `0 < q ≤ ∞` the same holds with the range couple `(‖f‖_p, ‖f‖_p + Y_r(f))`,
   `Y_r(f) = inf {‖g‖_p : J_r g = f}`
   (`ContinuousSpectralBasis.KernelBound.memBesov_iff_memKMethod_spectralBesselPotential`).
-  Moreover `J_r(L_p) ⊆ B^r_{p,∞}` and `B^t_{p,q} ⊆ J_s(L_p)` for `0 < s < t`
+  Moreover `J_r(L_p) ⊆ B^r_{p,∞}`, and `B^t_{p,q} ⊆ J_s(L_p)` for `0 < s < t` and `0 < q ≤ ∞`
   (`ContinuousSpectralBasis.KernelBound.memBesov_top_spectralBesselPotential`,
-  `ContinuousSpectralBasis.KernelBound.exists_spectralBesselPotential_eq_of_memBesov`). These are
-  the analogues of Coulhon–Kerkyacharian–Petrushev 2012, Theorems 3.13 and 3.16, and of Mhaskar,
-  arXiv:1612.02368, Proposition 5, with `J_r` in place of the powers of the operator.
+  `ContinuousSpectralBasis.KernelBound.exists_spectralBesselPotential_eq_of_memBesov`). These
+  mirror Coulhon–Kerkyacharian–Petrushev 2012, Theorems 3.13 (Bernstein), 3.15 (Jackson) and
+  3.16 (interpolation; there for their approximation spaces `A^s_{p,q}`, which they identify with
+  Besov spaces in their Section 6), and Mhaskar, arXiv:1612.02368, Proposition 5(b), (c), proved
+  in Maggioni–Mhaskar, Appl. Comput. Harmon. Anal. 24 (2008), Theorem 6.1, with `J_r` in place of
+  the powers of the operator.
 * **The Nikolskii inequality of diffusion polynomials for every `p`.** Under the local Weyl bound
   of dimension `D ≥ 0`, frequencies comparable to the levels and the kernel bound, the kernel of
   the cut-off multiplier is bounded by the local Weyl bound,
@@ -248,7 +257,8 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
   level `< n` reproduces itself, `a(x) = ∫ K_{η,k}(x, y) a(y) dμ(y)` at every point for
   `c n ≤ 2^k` (`ContinuousSpectralBasis.apply_eq_integral_multiplierKernel`). Schur's test at one
   point gives `|a(x)| ≤ C' n^(D/p) ‖a‖_p` for `1 ≤ p ≤ ∞` and `n ≥ 1`
-  (`ContinuousSpectralBasis.enorm_apply_le_of_kernelBound`), so the scheme of the basis has the
+  (`ContinuousSpectralBasis.enorm_apply_le_of_lintegral_multiplierKernel_le`; the argument of
+  Coulhon–Kerkyacharian–Petrushev 2012, Proposition 3.12), so the scheme of the basis has the
   Nikolskii property of dimension `D` and the Nikolskii bound at every `0 < p ≤ ∞`
   (`ContinuousSpectralBasis.hasNikolskii_basisScheme_of_kernelBound`,
   `ContinuousSpectralBasis.hasNikolskiiAt_basisScheme_of_kernelBound`). Hence the Besov embeddings
@@ -266,7 +276,10 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
   Coulhon–Kerkyacharian–Petrushev 2012, Definition 6.1 and Proposition 6.2, for `1 ≤ q ≤ ∞`. A
   finite block quasi-norm makes `T_{η,k+k₀} f` converge, and the coefficients identify the limit
   with `f` (`ContinuousSpectralBasis.KernelBound.eq_of_tendsto_multiplier_spectralCutoff`), so the
-  case `p = ∞` needs no density hypothesis.
+  case `p = ∞` needs no density hypothesis. With the dyadic bump `φ(v) = η(v) - η(4v)` the block
+  is one multiplier, `T_{η,k+1} - T_{η,k} = T_{φ,k+1}`
+  (`ContinuousSpectralBasis.multiplier_dyadicBump`,
+  `ContinuousSpectralBasis.memBesov_iff_dyadicBumpBlocks`).
 * **Martingale differences.** For a filtration `ℱ_0 ≤ ℱ_1 ≤ ⋯` on a finite measure space,
   let `A_n ⊆ L_p` be the `ℱ_⌊log₂ n⌋`-measurable functions (for the dyadic filtration of
   `[0, 1)`, the step functions of the Haar system). If these are dense in `L_p`, then for
@@ -287,6 +300,7 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | Besov spaces as interpolation spaces, `0 < p ≤ ∞` | ✅ | ✗ | `MeasureSpaces/Besov/Interpolation` |
 | Block decompositions of Besov spaces for `0 < p ≤ ∞`, with series converging almost everywhere, in `L_p` and in measure | ✅ | ✗ | `MeasureSpaces/Besov/BlockDecomposition` |
 | Sobolev spaces as a hypothesis structure, Sobolev embeddings | ✅ | ✗ | `MeasureSpaces/Sobolev/Embeddings` |
+| Besov spaces as real interpolation spaces of `L_p` and a Sobolev space, every fine index | ✅ | ✗ | `MeasureSpaces/Sobolev/Interpolation` |
 | Spectral schemes and `L_2` Sobolev spaces, Jackson and Bernstein | ✅ | ✗ | `MeasureSpaces/Spectral/Basic` |
 | Coefficient characterisations of spectral schemes, `H^s = B^s_{2,2}` | ✅ | ✗ | `MeasureSpaces/Spectral/Blocks` |
 | Hilbert bases of eigenvectors of compact self-adjoint operators | ✅ | ✗ | `MeasureSpaces/Spectral/CompactEigenbasis` |
@@ -296,7 +310,7 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | The Bessel potential of a continuous spectral basis on `L_p`, `1 ≤ p ≤ ∞`: dyadic partition of unity, the potential weight and its dyadic expansions, convergence under the kernel bound and for `p = 2`, coefficients, injectivity, range, the range `H^r` for `p = 2` without the kernel bound | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralBesselPotential` |
 | Jackson's and Bernstein's inequalities for diffusion polynomials in `L_p`, `1 ≤ p ≤ ∞`, under the kernel bound: the Sobolev space `J_r(L_p)`, Besov spaces as real interpolation spaces between `L_p` and `J_r(L_p)` for every fine index, `J_r(L_p) ⊆ B^r_{p,∞}` and `B^t_{p,q} ⊆ J_s(L_p)` for `s < t` | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralJacksonBernstein` |
 | Nikolskii inequality of diffusion polynomials for every `0 < p ≤ ∞` under the kernel bound: pointwise kernel bound from the local Weyl bound, reproducing formula, Nikolskii property, Besov embeddings and continuity for every `p` | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralNikolskii` |
-| Besov spaces of diffusion polynomials by smooth dyadic blocks for every `1 ≤ p ≤ ∞` under the kernel bound: the cut-off multipliers as a delayed projection scheme, identification of their limit | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralBlocksLp` |
+| Besov spaces of diffusion polynomials by smooth dyadic blocks for every `1 ≤ p ≤ ∞` under the kernel bound: the cut-off multipliers as a delayed projection scheme, identification of their limit, one multiplier of the dyadic bump per block | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralBlocksLp` |
 | Conditional expectations on `L_p`, filtration schemes (Haar), martingale-difference characterisation | ✅ | ✗ | `MeasureSpaces/Martingales/Filtration` |
 | The conditional expectation onto a countable partition as the average over the cells | ✅ | ✗ | `MeasureSpaces/Martingales/Partition` |
 

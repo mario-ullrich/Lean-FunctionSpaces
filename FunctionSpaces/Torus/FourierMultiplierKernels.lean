@@ -8,7 +8,8 @@ module
 public import FunctionSpaces.MeasureSpaces.Spectral.SpectralBlocksLp
 public import FunctionSpaces.Torus.FourierSpectralBasis
 public import FunctionSpaces.Torus.EuclideanConvolutionIdentities
-public import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
+public import FunctionSpaces.Analysis.Fourier.RadialSymbolKernels
+public import FunctionSpaces.Analysis.Lp.BoundedContinuous
 
 /-!
 # The kernel bound of the Fourier basis on the torus
@@ -30,20 +31,19 @@ in `k`.
   `K_{h,k}(x, y) = κ_{h,k}(x - y)` with the trigonometric polynomial
   `κ_{h,k} = ∑_m h(|m|²/4^k) e_m` (`Torus.periodicRadialKernel`), since
   `e_m(x) conj(e_m(y)) = e_m(x - y)` (`Torus.mFourier_sub_apply`).
-* **The Euclidean kernel** (`Rd.radialKernel`): the radial symbol `G(ξ) = h(|ξ|²)`
-  (`Rd.radialSymbol`) is smooth with compact support, hence a Schwartz function (Mathlib's
-  `HasCompactSupport.toSchwartzMap`), so `Φ = 𝓕⁻¹ G` is integrable with `𝓕Φ = G`
-  (`Rd.integrable_radialKernel`, `Rd.fourier_radialKernel`). Its dilation
+* **The Euclidean kernel** (`FunctionSpaces.Analysis.Fourier.RadialSymbolKernels`): the inverse
+  Fourier transform `Φ = 𝓕⁻¹[h(|·|²)]` (`Rd.radialKernel`) is integrable, and its dilation
   `Φ_{2^k}(y) = 2^(kd) Φ(2^k y)` (`Rd.dilate`) has `𝓕Φ_{2^k}(ξ) = h(|ξ|²/4^k)`
   (`Rd.fourier_dilate_radialKernel`) and the same `L_1` norm (`Rd.integral_norm_dilate`).
 * **The multipliers are convolutions** (`Torus.multiplier_fourierEigenbasis_eq_periodicEconvLp`,
   `Torus.multiplierBCF_fourierEigenbasis_toLp`): `T_{h,k} f = Φ_{2^k} ⋆ f`, since both operators
   multiply `e_m` by `h(|m|²/4^k)` (`Torus.periodicEconvLp_mFourierLp`). Hence
   `∫ K_{h,k}(x, y) φ(y) dy = (Φ_{2^k} ⋆ φ)(x)` for continuous `φ`
-  (`Torus.integral_multiplierKernel_fourierEigenbasis_mul`), which is at most
+  (`Torus.integral_multiplierKernel_fourierEigenbasis_mul_eq_periodicEconv`), which is at most
   `‖Φ‖_1 ‖φ‖_∞` in modulus (`Torus.norm_integral_multiplierKernel_fourierEigenbasis_mul_le`).
 * **The kernel bound** (`Torus.kernelBound_fourierEigenbasis`): by duality with bounded continuous
-  functions (`BoundedContinuousFunction.integral_norm_le_of_norm_integral_mul_le`),
+  functions (`BoundedContinuousFunction.integral_norm_le_of_norm_integral_mul_le`, applied to the
+  kernel as a bounded continuous function, `ContinuousSpectralBasis.multiplierKernelBCF`),
   `∫ |K_{h,k}(x, y)| dy ≤ ‖Φ‖_1` for every `k` and `x`
   (`Torus.integral_norm_multiplierKernel_fourierEigenbasis_le`,
   `Torus.lintegral_enorm_multiplierKernel_fourierEigenbasis_le`).
@@ -55,7 +55,9 @@ in `k`.
   `1 ≤ p ≤ ∞`, `s > 0` and `1 ≤ q ≤ ∞`, `f ∈ B^s_{p,q}(𝕋^d)` iff
   `‖T_{η,d} f‖_p + ‖(2^(ks) ‖T_{η,k+d+1} f - T_{η,k+d} f‖_p)_k‖_{ℓ_q} < ∞`, with `d` the dimension.
   The blocks multiply `f̂(m)` by `η(|m|²/4^(k+d+1)) - η(|m|²/4^(k+d))`, a smooth function of
-  `|m|²`; the case `p = ∞` is included.
+  `|m|²`; the case `p = ∞` is included. In the form with one multiplier per block, the block is
+  the multiplier `T_{φ,k+d+1}` of the dyadic bump `φ(v) = η(v) - η(4v)`
+  (`ContinuousSpectralBasis.memBesov_iff_dyadicBumpBlocks`).
 
 Poisson summation would give `κ_{h,k}(z) = ∑_{m ∈ ℤ^d} Φ_{2^k}(z + m)` and the kernel bound at
 once, but Mathlib has it only on `ℝ`; the duality argument avoids it.
@@ -65,150 +67,6 @@ once, but Mathlib has it only on `ℝ`; the duality argument avoids it.
 
 open MeasureTheory UnitAddTorus Filter Topology ComplexConjugate
 open scoped ENNReal FourierTransform SchwartzMap TorusHaar BoundedContinuousFunction
-
-/-! ### The `L_1` norm by duality -/
-
-namespace BoundedContinuousFunction
-
-variable {M : Type*} [TopologicalSpace M] [MeasurableSpace M] [OpensMeasurableSpace M]
-  {μ : Measure M} [IsFiniteMeasure μ]
-
-/-- **The `L_1` norm by duality with bounded continuous functions**: for a finite measure `μ`, a
-bounded continuous `g` and `A ≥ 0` with `|∫ g φ dμ| ≤ A ‖φ‖_∞` for every bounded continuous `φ`,
-`∫ |g| dμ ≤ A`. The test functions `φ_δ = conj(g)/(|g| + δ)`, `δ > 0`, have `‖φ_δ‖_∞ ≤ 1` and
-`g φ_δ = |g|²/(|g| + δ) ≥ |g| - δ`, so `∫ |g| dμ ≤ A + δ μ(M)` for every `δ > 0`. -/
-theorem integral_norm_le_of_norm_integral_mul_le (g : M →ᵇ ℂ) {A : ℝ} (hA0 : 0 ≤ A)
-    (hA : ∀ φ : M →ᵇ ℂ, ‖∫ x, g x * φ x ∂μ‖ ≤ A * ‖φ‖) : ∫ x, ‖g x‖ ∂μ ≤ A := by
-  refine le_of_forall_pos_le_add fun ε hε => ?_
-  have hm : 0 ≤ μ.real Set.univ := measureReal_nonneg
-  set δ := ε / (μ.real Set.univ + 1) with hδdef
-  have hδ : 0 < δ := div_pos hε (by linarith)
-  have hden : ∀ x, 0 < ‖g x‖ + δ := fun x => by positivity
-  have hng : Continuous fun x => ‖g x‖ := continuous_norm.comp g.continuous
-  have hcont : Continuous fun x => conj (g x) / ((‖g x‖ + δ : ℝ) : ℂ) :=
-    (Complex.continuous_conj.comp g.continuous).div
-      (Complex.continuous_ofReal.comp (hng.add continuous_const))
-      fun x => Complex.ofReal_ne_zero.2 (hden x).ne'
-  have hbd : ∀ x, ‖conj (g x) / ((‖g x‖ + δ : ℝ) : ℂ)‖ ≤ 1 := fun x => by
-    rw [norm_div, Complex.norm_conj, Complex.norm_real, Real.norm_of_nonneg (hden x).le,
-      div_le_one (hden x)]
-    linarith
-  have hφ := norm_ofNormedAddCommGroup_le hcont zero_le_one hbd
-  set r : M → ℝ := fun x => ‖g x‖ ^ 2 / (‖g x‖ + δ) with hrdef
-  have hgφ : ∀ x, g x * ofNormedAddCommGroup _ hcont 1 hbd x = (r x : ℂ) := fun x => by
-    change g x * (conj (g x) / ((‖g x‖ + δ : ℝ) : ℂ)) = _
-    rw [← mul_div_assoc, Complex.mul_conj', hrdef, Complex.ofReal_div, Complex.ofReal_pow]
-  have hr : ∀ x, ‖g x‖ ≤ r x + δ := fun x => by
-    rw [hrdef, div_add' _ _ _ (hden x).ne', le_div_iff₀ (hden x)]
-    nlinarith [norm_nonneg (g x)]
-  have hrint : Integrable r μ := by
-    refine (g.integrable μ).norm.mono' ((hng.pow 2).div (hng.add continuous_const)
-      fun x => (hden x).ne').aestronglyMeasurable (Eventually.of_forall fun x => ?_)
-    rw [Real.norm_of_nonneg (by positivity), hrdef, div_le_iff₀ (hden x)]
-    nlinarith [norm_nonneg (g x)]
-  have hrA : ∫ x, r x ∂μ ≤ A := by
-    have h1 : ∫ x, g x * ofNormedAddCommGroup _ hcont 1 hbd x ∂μ = ((∫ x, r x ∂μ : ℝ) : ℂ) := by
-      simp_rw [hgφ]
-      exact integral_ofReal
-    calc ∫ x, r x ∂μ ≤ ‖((∫ x, r x ∂μ : ℝ) : ℂ)‖ := by
-          rw [Complex.norm_real]; exact Real.le_norm_self _
-      _ ≤ A * ‖ofNormedAddCommGroup _ hcont 1 hbd‖ := h1 ▸ hA _
-      _ ≤ A := mul_le_of_le_one_right hA0 hφ
-  have hmδ : μ.real Set.univ * δ ≤ ε := by
-    rw [hδdef, mul_div_assoc', div_le_iff₀ (by linarith)]
-    nlinarith
-  calc ∫ x, ‖g x‖ ∂μ ≤ ∫ x, (r x + δ) ∂μ :=
-        integral_mono (g.integrable μ).norm (hrint.add (integrable_const δ)) hr
-    _ = ∫ x, r x ∂μ + μ.real Set.univ * δ := by
-        rw [integral_add hrint (integrable_const δ), integral_const, smul_eq_mul]
-    _ ≤ A + ε := by linarith
-
-end BoundedContinuousFunction
-
-/-! ### The radial kernel on `ℝ^d` -/
-
-namespace Rd
-
-variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
-  [MeasurableSpace V] [BorelSpace V]
-
-/-- The **radial symbol** `G(ξ) = h(‖ξ‖²)` of a real function `h`, as a complex function on
-`V`. -/
-noncomputable def radialSymbol (h : ℝ → ℝ) (ξ : V) : ℂ :=
-  ((h (‖ξ‖ ^ 2) : ℝ) : ℂ)
-
-omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-/-- The radial symbol of a smooth `h` is smooth, since `ξ ↦ ‖ξ‖²` is smooth (Mathlib's
-`contDiff_norm_sq`). -/
-theorem contDiff_radialSymbol {h : ℝ → ℝ} (hs : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) h) :
-    ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (radialSymbol (V := V) h) :=
-  Complex.ofRealCLM.contDiff.comp (hs.comp (contDiff_norm_sq ℝ))
-
-omit [MeasurableSpace V] [BorelSpace V] in
-/-- The radial symbol of a compactly supported `h` has compact support: if `h(u) = 0` for
-`|u| ≥ R`, then `h(‖ξ‖²) = 0` outside the closed ball of radius `max(R, 1)`, where
-`‖ξ‖² ≥ ‖ξ‖ > R`. -/
-theorem hasCompactSupport_radialSymbol {h : ℝ → ℝ} (hh : HasCompactSupport h) :
-    HasCompactSupport (radialSymbol (V := V) h) := by
-  obtain ⟨R, -, hR⟩ := hh.exists_pos_le_norm
-  refine HasCompactSupport.intro (isCompact_closedBall (0 : V) (max R 1)) fun ξ hξ => ?_
-  rw [Metric.mem_closedBall, dist_zero_right, not_le] at hξ
-  have h1 : 1 < ‖ξ‖ := (le_max_right R 1).trans_lt hξ
-  have hRξ : R ≤ ‖ξ‖ ^ 2 := by nlinarith [le_max_left R 1]
-  rw [radialSymbol, hR _ (by rwa [Real.norm_of_nonneg (by positivity)]), Complex.ofReal_zero]
-
-/-- The **radial kernel** `Φ = 𝓕⁻¹ G`, the inverse Fourier transform of the radial symbol
-`G(ξ) = h(‖ξ‖²)`. -/
-noncomputable def radialKernel (h : ℝ → ℝ) : V → ℂ :=
-  𝓕⁻ (radialSymbol (V := V) h)
-
-/-- The radial symbol of a smooth compactly supported `h` as a **Schwartz function** (Mathlib's
-`HasCompactSupport.toSchwartzMap`). -/
-noncomputable def radialSymbolSchwartz {h : ℝ → ℝ} (hs : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) h)
-    (hh : HasCompactSupport h) : 𝓢(V, ℂ) :=
-  (hasCompactSupport_radialSymbol hh).toSchwartzMap (contDiff_radialSymbol hs)
-
-/-- For smooth compactly supported `h`, the radial kernel is the inverse Fourier transform of the
-Schwartz function `G` (Mathlib's `SchwartzMap.fourierInv_coe`). -/
-theorem radialKernel_eq_coe {h : ℝ → ℝ} (hs : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) h)
-    (hh : HasCompactSupport h) :
-    radialKernel (V := V) h = ⇑(𝓕⁻ (radialSymbolSchwartz (V := V) hs hh) : 𝓢(V, ℂ)) := by
-  rw [SchwartzMap.fourierInv_coe]
-  rfl
-
-/-- The radial kernel of a smooth compactly supported `h` is integrable, being a Schwartz
-function. -/
-theorem integrable_radialKernel {h : ℝ → ℝ} (hs : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) h)
-    (hh : HasCompactSupport h) : Integrable (radialKernel (V := V) h) := by
-  rw [radialKernel_eq_coe hs hh]
-  exact SchwartzMap.integrable _
-
-/-- **The Fourier transform of the radial kernel is the radial symbol**: `𝓕Φ = G` for smooth
-compactly supported `h`, by Fourier inversion on the Schwartz space (Mathlib's
-`FourierInvPair.fourier_fourierInv_eq`). -/
-theorem fourier_radialKernel {h : ℝ → ℝ} (hs : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) h)
-    (hh : HasCompactSupport h) : 𝓕 (radialKernel (V := V) h) = radialSymbol h := by
-  rw [radialKernel_eq_coe hs hh, ← SchwartzMap.fourier_coe, FourierInvPair.fourier_fourierInv_eq]
-  rfl
-
-/-- **The dilated radial kernel has the rescaled symbol**: for smooth compactly supported `h`,
-`𝓕Φ_{2^k}(ξ) = h(‖ξ‖²/4^k)` for the dilation `Φ_{2^k}(y) = 2^(kn) Φ(2^k y)`, `n = dim V`, since
-`𝓕Φ_{2^k}(ξ) = 𝓕Φ(2^(-k) ξ)` (`Rd.fourier_dilate`). -/
-theorem fourier_dilate_radialKernel {h : ℝ → ℝ} (hs : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) h)
-    (hh : HasCompactSupport h) (k : ℕ) (ξ : V) :
-    𝓕 (dilate ((2 : ℝ) ^ k) (radialKernel (V := V) h)) ξ = ((h (‖ξ‖ ^ 2 / 4 ^ k) : ℝ) : ℂ) := by
-  have h24 : ((2 : ℝ) ^ k) ^ 2 = 4 ^ k := by rw [← pow_mul, mul_comm, pow_mul]; norm_num
-  rw [fourier_dilate _ (by positivity), fourier_radialKernel hs hh, radialSymbol, norm_smul,
-    norm_inv, norm_pow, Real.norm_two, mul_pow, inv_pow, h24, inv_mul_eq_div]
-
-/-- **Dilations keep the `L_1` norm**: `∫ |Φ_c| = ∫ |Φ|` for integrable `Φ` and `c > 0`, the
-Bochner form of `Rd.lintegral_enorm_dilate`. -/
-theorem integral_norm_dilate {Φ : V → ℂ} (hΦ : Integrable Φ) {c : ℝ} (hc : 0 < c) :
-    ∫ x, ‖dilate c Φ x‖ = ∫ x, ‖Φ x‖ := by
-  rw [integral_norm_eq_lintegral_eNorm (integrable_dilate hΦ hc.ne').aestronglyMeasurable,
-    integral_norm_eq_lintegral_eNorm hΦ.aestronglyMeasurable, lintegral_enorm_dilate Φ hc]
-
-end Rd
 
 /-! ### The Fourier basis: frequencies and kernels -/
 
@@ -234,18 +92,6 @@ theorem frequencyBound_fourierEigenbasis :
     calc ‖latticeVec m‖ ≤ Fintype.card d * trigDeg m := norm_latticeVec_le m
       _ ≤ max 1 (Fintype.card d : ℝ) * (trigDeg m + 1) :=
           mul_le_mul (le_max_right _ _) (by linarith) (by positivity) (by positivity)
-
-/-- `e_m(x - y) = e_m(x) conj(e_m(y))`, since `e_m(x - y) e_m(y) = e_m(x)` and
-`e_m(y) conj(e_m(y)) = |e_m(y)|² = 1`. -/
-theorem mFourier_sub_apply (m : d → ℤ) (x y : UnitAddTorus d) :
-    mFourier m (x - y) = mFourier m x * conj (mFourier m y) := by
-  have hy : mFourier m y * conj (mFourier m y) = 1 := by
-    rw [Complex.mul_conj', ← trigMonomial_apply, norm_trigMonomial_apply, Complex.ofReal_one,
-      one_pow]
-  calc mFourier m (x - y) = mFourier m (x - y) * (mFourier m y * conj (mFourier m y)) := by
-        rw [hy, mul_one]
-    _ = mFourier m x * conj (mFourier m y) := by
-        rw [← mul_assoc, ← mFourier_add_apply, sub_add_cancel]
 
 /-- The **periodic kernel of the radial multiplier** `κ_{h,k} = ∑_m h(|m|²/4^k) e_m`, a sum over
 the finitely many `m ∈ ℤ^d` with `h(|m|²/4^k) ≠ 0` (as a `finsum`; it is `0` if there are
@@ -306,7 +152,7 @@ theorem multiplierBCF_fourierEigenbasis_toLp {h : ℝ → ℝ}
 every bounded continuous `φ` on `𝕋^d` and every point `x`,
 `∫ K_{h,k}(x, y) φ(y) dy = (Φ_{2^k} ⋆ φ)(x)`
 (`ContinuousSpectralBasis.multiplierBCF_apply`, `Torus.multiplierBCF_fourierEigenbasis_toLp`). -/
-theorem integral_multiplierKernel_fourierEigenbasis_mul {h : ℝ → ℝ}
+theorem integral_multiplierKernel_fourierEigenbasis_mul_eq_periodicEconv {h : ℝ → ℝ}
     (hs : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) h) (hh : HasCompactSupport h) (k : ℕ)
     (φ : UnitAddTorus d →ᵇ ℂ) (x : UnitAddTorus d) :
     ∫ y, (fourierEigenbasis d).multiplierKernel (fun m => ‖latticeVec m‖) h k x y * φ y =
@@ -328,33 +174,28 @@ theorem norm_integral_multiplierKernel_fourierEigenbasis_mul_le {h : ℝ → ℝ
     (φ : UnitAddTorus d →ᵇ ℂ) (x : UnitAddTorus d) :
     ‖∫ y, (fourierEigenbasis d).multiplierKernel (fun m => ‖latticeVec m‖) h k x y * φ y‖ ≤
       (∫ y : EuclideanSpace ℝ d, ‖Rd.radialKernel h y‖) * ‖φ‖ := by
-  rw [integral_multiplierKernel_fourierEigenbasis_mul hs hh,
+  rw [integral_multiplierKernel_fourierEigenbasis_mul_eq_periodicEconv hs hh,
     ← Rd.integral_norm_dilate (Rd.integrable_radialKernel hs hh) (pow_pos two_pos k)]
   exact norm_periodicEconv_le (Rd.integrable_dilate (Rd.integrable_radialKernel hs hh)
     (pow_ne_zero k two_ne_zero)) φ x
 
 /-! ### The kernel bound -/
 
-/-- The kernel of the Fourier basis at a point `x`, as a bounded continuous function of `y`
-(`ContinuousSpectralBasis.continuous_multiplierKernel_right`; the torus is compact). -/
-noncomputable def multiplierKernelBCF {h : ℝ → ℝ} (hh : HasCompactSupport h) (k : ℕ)
-    (x : UnitAddTorus d) : UnitAddTorus d →ᵇ ℂ :=
-  BoundedContinuousFunction.mkOfCompact
-    ⟨_, ContinuousSpectralBasis.continuous_multiplierKernel_right frequencyBound_fourierEigenbasis
-      hh k x⟩
-
 /-- **The row integrals of the kernel are bounded by `‖Φ‖_1`**: for smooth compactly supported
 real `h`, `∫ |K_{h,k}(x, y)| dy ≤ ‖Φ‖_1` for every `k` and every point `x`, by duality
 (`BoundedContinuousFunction.integral_norm_le_of_norm_integral_mul_le`) with the bound of
-`Torus.norm_integral_multiplierKernel_fourierEigenbasis_mul_le`. -/
+`Torus.norm_integral_multiplierKernel_fourierEigenbasis_mul_le`; the kernel is bounded and
+continuous in `y` (`ContinuousSpectralBasis.multiplierKernelBCF_apply`). -/
 theorem integral_norm_multiplierKernel_fourierEigenbasis_le {h : ℝ → ℝ}
     (hs : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) h) (hh : HasCompactSupport h) (k : ℕ)
     (x : UnitAddTorus d) :
     ∫ y, ‖(fourierEigenbasis d).multiplierKernel (fun m => ‖latticeVec m‖) h k x y‖ ≤
-      ∫ y : EuclideanSpace ℝ d, ‖Rd.radialKernel h y‖ :=
-  (multiplierKernelBCF hh k x).integral_norm_le_of_norm_integral_mul_le
-    (integral_nonneg fun _ => norm_nonneg _)
-    fun φ => norm_integral_multiplierKernel_fourierEigenbasis_mul_le hs hh k φ x
+      ∫ y : EuclideanSpace ℝ d, ‖Rd.radialKernel h y‖ := by
+  have hK := (fourierEigenbasis d).multiplierKernelBCF_apply frequencyBound_fourierEigenbasis hh k x
+  simpa only [hK] using ((fourierEigenbasis d).multiplierKernelBCF (fun m => ‖latticeVec m‖) h k
+    x).integral_norm_le_of_norm_integral_mul_le (integral_nonneg fun _ => norm_nonneg _)
+    fun φ => by
+      simpa only [hK] using norm_integral_multiplierKernel_fourierEigenbasis_mul_le hs hh k φ x
 
 /-- The row integrals of the kernel in `[0, ∞]`: `∫ |K_{h,k}(x, y)| dy ≤ ‖Φ‖_1`
 (`Torus.integral_norm_multiplierKernel_fourierEigenbasis_le`; the kernel is integrable in `y`,
@@ -365,8 +206,13 @@ theorem lintegral_enorm_multiplierKernel_fourierEigenbasis_le {h : ℝ → ℝ}
     ∫⁻ y, ‖(fourierEigenbasis d).multiplierKernel (fun m => ‖latticeVec m‖) h k x y‖ₑ ≤
       ENNReal.ofReal (∫ y : EuclideanSpace ℝ d, ‖Rd.radialKernel h y‖) := by
   have hint : Integrable ((fourierEigenbasis d).multiplierKernel (fun m => ‖latticeVec m‖) h k x)
-      volume :=
-    (multiplierKernelBCF hh k x).integrable volume
+      volume := by
+    have hK : ⇑((fourierEigenbasis d).multiplierKernelBCF (fun m => ‖latticeVec m‖) h k x) =
+        (fourierEigenbasis d).multiplierKernel (fun m => ‖latticeVec m‖) h k x :=
+      funext ((fourierEigenbasis d).multiplierKernelBCF_apply frequencyBound_fourierEigenbasis hh
+        k x)
+    rw [← hK]
+    exact BoundedContinuousFunction.integrable volume _
   rw [← ofReal_integral_norm_eq_lintegral_eNorm hint]
   exact ENNReal.ofReal_le_ofReal (integral_norm_multiplierKernel_fourierEigenbasis_le hs hh k x)
 

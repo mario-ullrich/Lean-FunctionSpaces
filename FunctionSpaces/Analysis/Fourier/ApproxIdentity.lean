@@ -19,9 +19,9 @@ measure `μ` and every `f : V → [0, ∞]`, also over sets (`Rd.lintegral_comp_
 `Rd.setLIntegral_comp_smul`, `Rd.lintegral_comp_two_pow_smul`).
 
 The **dilation** `Φ_c(x) = c^n Φ(c x)`, `n = dim V`, keeps the integral and the `L_1` norm of `Φ`
-(`Rd.integral_dilate`, `Rd.lintegral_enorm_dilate`, `Rd.eLpNorm_dilate_one`) and compact
-supports (`Rd.hasCompactSupport_dilate`); every `x` in its support has `c x` in the support of
-`Φ`, so the support shrinks into small balls as `c → ∞`
+(`Rd.integral_dilate`, `Rd.lintegral_enorm_dilate`, `Rd.integral_norm_dilate`,
+`Rd.eLpNorm_dilate_one`) and compact supports (`Rd.hasCompactSupport_dilate`); every `x` in its
+support has `c x` in the support of `Φ`, so the support shrinks into small balls as `c → ∞`
 (`Rd.smul_mem_tsupport_of_mem_tsupport_dilate`, `Rd.norm_le_of_mem_tsupport_dilate`,
 `Rd.eventually_tsupport_dilate_add_subset_thickening`). The convolution with `Φ_c` averages `f`
 over the shifts `c^(-1) z` weighted by `Φ(z)`: `(Φ_c ⋆ f)(x) = ∫ Φ(z) f(x - c^(-1) z) dz`
@@ -207,6 +207,13 @@ theorem lintegral_enorm_dilate (F : V → ℂ) {c : ℝ} (hc : 0 < c) :
   rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top, lintegral_comp_smul (fun u => ‖F u‖ₑ) hc.ne',
     ← mul_assoc, abs_of_pos (inv_pos.2 hpow), ← ENNReal.ofReal_mul hpow.le,
     mul_inv_cancel₀ hpow.ne', ENNReal.ofReal_one, one_mul]
+
+/-- **Dilations keep the `L_1` norm, Bochner form**: `∫ |Φ_c| dμ = ∫ |Φ| dμ` for integrable `Φ`
+and `c > 0` (`Rd.lintegral_enorm_dilate`). -/
+theorem integral_norm_dilate {Φ : V → ℂ} (hΦ : Integrable Φ μ) {c : ℝ} (hc : 0 < c) :
+    ∫ x, ‖dilate c Φ x‖ ∂μ = ∫ x, ‖Φ x‖ ∂μ := by
+  rw [integral_norm_eq_lintegral_eNorm (integrable_dilate hΦ hc.ne').aestronglyMeasurable,
+    integral_norm_eq_lintegral_eNorm hΦ.aestronglyMeasurable, lintegral_enorm_dilate Φ hc]
 
 /-- **The dilation keeps the `L_1` norm**: `‖Φ_c‖_1 = ‖Φ‖_1` for `c > 0`
 (`Rd.lintegral_enorm_dilate`). -/

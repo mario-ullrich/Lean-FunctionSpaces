@@ -7,7 +7,9 @@ module
 
 public import FunctionSpaces.MeasureSpaces.Spectral.LocalWeyl
 public import FunctionSpaces.Analysis.Lp.SchurTest
+public import FunctionSpaces.Analysis.PowerWeights
 public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import Mathlib.Tactic.NormNum.RealSqrt
 
 /-!
 # Spectral multipliers of a continuous spectral basis on `L_p`
@@ -27,19 +29,26 @@ For `h` with compact support and frequencies comparable to the levels the sum is
 * **Coefficients** (`ContinuousSpectralBasis.spectralCoeff`): `⟨ẽ_i, f⟩ = ∫ conj(ẽ_i) f dμ` is a
   bounded linear functional on every `L_p`, `1 ≤ p ≤ ∞`, the functional on `L_1`
   (`ContinuousSpectralBasis.spectralCoeffL1`) after the inclusion `L_p ↪ L_1`; on `L_2` it is the
-  coefficient of the Hilbert basis (`ContinuousSpectralBasis.spectralCoeff_two`).
+  coefficient of the Hilbert basis (`ContinuousSpectralBasis.spectralCoeff_two`). The classes of
+  the `ẽ_j` are orthonormal in every `L_p` (`ContinuousSpectralBasis.spectralCoeff_toLp_basisFun`,
+  `ContinuousSpectralBasis.spectralCoeffL1_toLp_basisFun`), and diffusion polynomials of level
+  `< n` have no coefficients of level `≥ n`
+  (`ContinuousSpectralBasis.spectralCoeff_eq_zero_of_mem_basisScheme`).
 * **The multipliers** are defined once on `L_1` with values in the bounded continuous functions
   (`ContinuousSpectralBasis.multiplierBCF`); on `L_p` the multiplier
   (`ContinuousSpectralBasis.multiplier`) is the composition with the inclusion `L_p ↪ L_1` and
   the map `C_b → L_p` that sends a function to its class, so the multipliers at different
   exponents agree on common elements (`ContinuousSpectralBasis.multiplier_inclusion`). They
-  multiply the coefficients by `h(ν_i²/4^k)` (`ContinuousSpectralBasis.spectralCoeff_multiplier`)
-  and take values in the span of the basis functions of low level
+  multiply the coefficients by `h(ν_i²/4^k)` (`ContinuousSpectralBasis.spectralCoeff_multiplier`),
+  map `ẽ_j` to `h(ν_j²/4^k) ẽ_j` (`ContinuousSpectralBasis.multiplier_toLp_basisFun`) and take
+  values in the span of the basis functions of low level
   (`ContinuousSpectralBasis.multiplier_mem_basisScheme`).
 * **The kernel** `K_{h,k}(x, y) = ∑_i h(ν_i²/4^k) ẽ_i(x) conj(ẽ_i(y))`
   (`ContinuousSpectralBasis.multiplierKernel`) represents the multiplier,
-  `T_{h,k} f(x) = ∫ K_{h,k}(x, y) f(y) dμ(y)` (`ContinuousSpectralBasis.multiplierBCF_apply`), and
-  satisfies `|K(x, y)| = |K(y, x)|` (`ContinuousSpectralBasis.norm_multiplierKernel_symm`).
+  `T_{h,k} f(x) = ∫ K_{h,k}(x, y) f(y) dμ(y)` (`ContinuousSpectralBasis.multiplierBCF_apply`),
+  satisfies `|K(x, y)| = |K(y, x)|` (`ContinuousSpectralBasis.norm_multiplierKernel_symm`), and is
+  bounded and continuous in `y` (`ContinuousSpectralBasis.multiplierKernelBCF`,
+  `ContinuousSpectralBasis.multiplierKernelBCF_apply`).
 * **The kernel bound** (`ContinuousSpectralBasis.KernelBound`) is the analytic hypothesis: for every
   smooth compactly supported real `h` there is `C_h < ∞` with `∫ |K_{h,k}(x, y)| dμ(y) ≤ C_h` for
   all `k` and `x`. It is a theorem in the literature: Coulhon–Kerkyacharian–Petrushev, J. Fourier
@@ -55,9 +64,14 @@ For `h` with compact support and frequencies comparable to the levels the sum is
   gives `‖T_{h,k}‖_{L_2 → L_2} ≤ sup |h|` without the kernel bound
   (`ContinuousSpectralBasis.norm_multiplier_two_le`).
 * **Smooth cut-offs**: with the cut-off `η` (`ContinuousSpectralBasis.spectralCutoff`), a smooth
-  bump equal to `1` on `[-1, 1]` and to `0` outside `(-4, 4)`, `T_{η,k} f → f` in `L_p` for
-  `1 ≤ p < ∞` (`ContinuousSpectralBasis.KernelBound.tendsto_multiplier_spectralCutoff`): on `L_2`
-  by Parseval's identity, on `L_∞ ⊆ L_p` by interpolation with the uniform bound in `L_∞`, and on
+  bump equal to `1` on `[-1, 1]` and to `0` outside `(-4, 4)`, the multiplier `T_{η,k}` fixes the
+  diffusion polynomials of level `< n` for `c n ≤ 2^k`
+  (`ContinuousSpectralBasis.multiplier_spectralCutoff_eq_self`) and takes values in those of level
+  `< n` for `c (2^(k+1) + 1) < n`
+  (`ContinuousSpectralBasis.multiplier_spectralCutoff_mem_basisScheme`). Moreover
+  `T_{η,k} f → f` in `L_p` for `1 ≤ p < ∞`
+  (`ContinuousSpectralBasis.KernelBound.tendsto_multiplier_spectralCutoff`): on `L_2` by
+  Parseval's identity, on `L_∞ ⊆ L_p` by interpolation with the uniform bound in `L_∞`, and on
   `L_p` by the density of `L_∞` and the uniform bound in `L_p`. Hence the diffusion polynomials
   are dense in `L_p`, `p < ∞` (`ContinuousSpectralBasis.KernelBound.dense_basisScheme`), and an
   element of `L_p`, `1 ≤ p ≤ ∞`, is determined by its coefficients
@@ -127,9 +141,8 @@ theorem support_subset_spectralLevelSet (hν : B.FrequencyBound ν c) {h : ℝ �
   have h4 : (0 : ℝ) < 4 ^ k := by positivity
   have hle : ν i ^ 2 / 4 ^ k ≤ R := not_lt.1 fun hlt => hi (hR _ hlt)
   have hR0 : 0 ≤ R := le_trans (by positivity) hle
-  have h24 : ((2 : ℝ) ^ k) ^ 2 = 4 ^ k := by rw [← pow_mul, mul_comm, pow_mul]; norm_num
   have hsq : ν i ^ 2 ≤ (√R * 2 ^ k) ^ 2 := by
-    rw [mul_pow, Real.sq_sqrt hR0, h24]
+    rw [mul_pow, Real.sq_sqrt hR0, Real.two_pow_sq_eq_four_pow]
     exact (div_le_iff₀ h4).1 hle
   have hfreq : ν i ≤ √R * 2 ^ k :=
     (pow_le_pow_iff_left₀ (hν.nonneg i) (by positivity) two_ne_zero).1 hsq
@@ -244,6 +257,37 @@ theorem spectralCoeff_toLp_basisFun [DecidableEq ι] (i j : ι) :
   rw [spectralCoeff_toLp, ← spectralCoeff_toLp (p := 2), B.toLp_basisFun, spectralCoeff_two,
     B.basis.repr_self, lp.single_apply, Pi.single_apply]
 
+/-- **Orthonormality in `L_1`**: the coefficient functional on `L_1` at the class of `ẽ_j` is `1`
+for `i = j` and `0` otherwise (`ContinuousSpectralBasis.spectralCoeff_toLp_basisFun` at
+`p = 1`). -/
+theorem spectralCoeffL1_toLp_basisFun [DecidableEq ι] (i j : ι) :
+    B.spectralCoeffL1 i (BoundedContinuousFunction.toLp 1 μ ℂ (B.basisFun j)) =
+      if i = j then 1 else 0 := by
+  rw [← B.spectralCoeff_toLp_basisFun (p := 1), B.spectralCoeff_toLp, B.spectralCoeffL1_apply]
+  refine integral_congr_ae ?_
+  filter_upwards [BoundedContinuousFunction.coeFn_toLp (E := ℂ) 1 μ ℂ (B.basisFun j)] with x hx
+  rw [hx]
+
+variable {B} in
+/-- **Diffusion polynomials have no coefficients of high level**: if `a ∈ L_p` is an approximant
+of complexity `n` of the scheme of the basis (the class of a combination of the `ẽ_j` with
+`λ(j) < n`) and `λ(i) ≥ n`, then `⟨ẽ_i, a⟩ = 0`, by orthonormality
+(`ContinuousSpectralBasis.spectralCoeff_toLp_basisFun`). -/
+theorem spectralCoeff_eq_zero_of_mem_basisScheme {n : ℕ} {a : Lp ℂ p μ}
+    (ha : a ∈ B.basisScheme.toLp p n) {i : ι} (hi : n ≤ B.level i) :
+    B.spectralCoeff i a = 0 := by
+  classical
+  obtain ⟨g, hg, rfl⟩ := FunctionScheme.mem_toLp_ofContinuous.1 ha
+  have hle : B.basisSpan n ≤ LinearMap.ker ((B.spectralCoeff (p := p) i).comp
+      (BoundedContinuousFunction.toLp p μ ℂ)).toLinearMap := by
+    rw [basisSpan, Submodule.span_le]
+    rintro _ ⟨j, hj, rfl⟩
+    have hij : i ≠ j := by
+      rintro rfl
+      exact absurd hj (not_lt.2 hi)
+    simp [spectralCoeff_toLp_basisFun, hij]
+  exact LinearMap.mem_ker.1 (hle hg)
+
 /-! ### Spectral multipliers -/
 
 variable (ν) in
@@ -317,6 +361,37 @@ theorem spectralCoeff_multiplier (hν : B.FrequencyBound ν c) (hh : HasCompactS
       by_contra h0
       exact hj (hn (mem_support.2 h0))
     rw [h0, Complex.ofReal_zero, zero_mul]
+
+/-- **The multiplier on a basis function**: for compactly supported `h`, the multiplier on `L_1`
+maps the class of `ẽ_j` to `h(ν_j²/4^k) ẽ_j`. In the finite sum defining the multiplier only the
+term `i = j` survives, by orthonormality
+(`ContinuousSpectralBasis.spectralCoeffL1_toLp_basisFun`); if `j` is not in the range of
+summation, then `h(ν_j²/4^k) = 0`. -/
+theorem multiplierBCF_toLp_basisFun (hν : B.FrequencyBound ν c) (hh : HasCompactSupport h)
+    (k : ℕ) (j : ι) :
+    B.multiplierBCF ν h k (BoundedContinuousFunction.toLp 1 μ ℂ (B.basisFun j)) =
+      ((h (ν j ^ 2 / 4 ^ k) : ℝ) : ℂ) • B.basisFun j := by
+  classical
+  obtain ⟨N, hN⟩ := (hν.eventually_support_subset hh k).exists
+  rw [multiplierBCF_apply_eq_sum hN, Finset.sum_eq_single j]
+  · simp [B.spectralCoeffL1_toLp_basisFun]
+  · intro i _ hij
+    simp [B.spectralCoeffL1_toLp_basisFun, hij]
+  · intro hj
+    have h0 : h (ν j ^ 2 / 4 ^ k) = 0 := by
+      by_contra h0
+      exact hj (hN (mem_support.2 h0))
+    simp [h0]
+
+/-- **The multiplier on a basis function in `L_p`**: for compactly supported `h` and
+`1 ≤ p ≤ ∞`, `T_{h,k}` maps the class of `ẽ_j` in `L_p` to `h(ν_j²/4^k)` times it
+(`ContinuousSpectralBasis.multiplierBCF_toLp_basisFun`). -/
+theorem multiplier_toLp_basisFun (hν : B.FrequencyBound ν c) (hh : HasCompactSupport h) (k : ℕ)
+    (j : ι) :
+    B.multiplier ν h k (BoundedContinuousFunction.toLp p μ ℂ (B.basisFun j)) =
+      ((h (ν j ^ 2 / 4 ^ k) : ℝ) : ℂ) • BoundedContinuousFunction.toLp p μ ℂ (B.basisFun j) := by
+  rw [multiplier_apply, BoundedContinuousFunction.inclusionOfExponentLe_toLp,
+    multiplierBCF_toLp_basisFun hν hh, map_smul]
 
 /-- A multiplier with `h(u) = 0` for `u > R` takes values in the approximants of complexity `n`
 of the scheme of the basis in `L_p`, for every `n > c (√R 2^k + 1)`. -/
@@ -408,6 +483,45 @@ theorem measurable_multiplierKernel (hν : B.FrequencyBound ν c) (hh : HasCompa
   refine Finset.measurable_fun_sum _ fun i _ => measurable_const.mul ?_
   exact ((B.basisFun i).continuous.measurable.comp measurable_fst).mul
     ((Complex.continuous_conj.comp (B.basisFun i).continuous).measurable.comp measurable_snd)
+
+/-- **The kernel is continuous in the second variable** for compactly supported `h`: for every
+point `x`, `y ↦ K_{h,k}(x, y)` is a finite sum of continuous functions of `y`
+(`ContinuousSpectralBasis.multiplierKernel_eq_sum_of_support_subset`). -/
+theorem continuous_multiplierKernel_right (hν : B.FrequencyBound ν c) (hh : HasCompactSupport h)
+    (k : ℕ) (x : M) : Continuous (B.multiplierKernel ν h k x) := by
+  obtain ⟨n, hn⟩ := (hν.eventually_support_subset hh k).exists
+  have heq : B.multiplierKernel ν h k x = fun y => ∑ i ∈ B.spectralLevelSet n,
+      ((h (ν i ^ 2 / 4 ^ k) : ℝ) : ℂ) * (B.basisFun i x * conj (B.basisFun i y)) :=
+    funext fun y => multiplierKernel_eq_sum_of_support_subset hn x y
+  rw [heq]
+  exact continuous_finsetSum _ fun i _ => continuous_const.mul (continuous_const.mul
+    (Complex.continuous_conj.comp (B.basisFun i).continuous))
+
+variable (B ν) in
+/-- The **kernel at a point as a bounded continuous function**: for `x ∈ M`, the function
+`y ↦ ∑_i h(ν_i²/4^k) ẽ_i(x) conj(ẽ_i(y))` in `C_b(M)`, a sum over the finitely many `i` with
+`h(ν_i²/4^k) ≠ 0` (as a `finsum`; it is `0` if there are infinitely many). For compactly
+supported `h` and frequencies comparable to the levels it is `K_{h,k}(x, ·)`
+(`ContinuousSpectralBasis.multiplierKernelBCF_apply`). -/
+noncomputable def multiplierKernelBCF (h : ℝ → ℝ) (k : ℕ) (x : M) : M →ᵇ ℂ :=
+  ∑ᶠ i, (((h (ν i ^ 2 / 4 ^ k) : ℝ) : ℂ) * B.basisFun i x) • star (B.basisFun i)
+
+/-- The bounded continuous function `ContinuousSpectralBasis.multiplierKernelBCF` at `x` is the
+kernel `y ↦ K_{h,k}(x, y)`, for compactly supported `h`: both are the sum over the same finite set
+of indices. -/
+theorem multiplierKernelBCF_apply (hν : B.FrequencyBound ν c) (hh : HasCompactSupport h)
+    (k : ℕ) (x y : M) : B.multiplierKernelBCF ν h k x y = B.multiplierKernel ν h k x y := by
+  obtain ⟨n, hn⟩ := (hν.eventually_support_subset hh k).exists
+  have hs : (support fun i => (((h (ν i ^ 2 / 4 ^ k) : ℝ) : ℂ) * B.basisFun i x) •
+      star (B.basisFun i)) ⊆ B.spectralLevelSet n := fun i hi =>
+    hn (mem_support.2 fun h0 => hi (by
+      dsimp only
+      rw [h0, Complex.ofReal_zero, zero_mul, zero_smul]))
+  rw [multiplierKernelBCF, finsum_eq_sum_of_support_subset _ hs,
+    multiplierKernel_eq_sum_of_support_subset hn, FunLike.coe_sum, Finset.sum_apply]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [FunLike.coe_smul, Pi.smul_apply, BoundedContinuousFunction.star_apply, smul_eq_mul, mul_assoc,
+    starRingEnd_apply]
 
 /-- **The multiplier is the integral operator of the kernel**: for compactly supported `h`,
 `T_{h,k} f(x) = ∫ K_{h,k}(x, y) f(y) dμ(y)` for every `f ∈ L_1` and every point `x`. -/
@@ -533,6 +647,10 @@ theorem spectralCutoff_eq_one {u : ℝ} (hu : |u| ≤ 1) : spectralCutoff u = 1 
 theorem spectralCutoff_eq_zero {u : ℝ} (hu : 4 ≤ |u|) : spectralCutoff u = 0 :=
   ContDiffBump.zero_of_le_dist _ (by rwa [Real.dist_0_eq_abs])
 
+/-- `η(u) = 0` for `u > 4`. -/
+theorem spectralCutoff_eq_zero_of_four_lt {u : ℝ} (hu : 4 < u) : spectralCutoff u = 0 :=
+  spectralCutoff_eq_zero (by rw [abs_of_pos (by linarith)]; exact hu.le)
+
 /-- `η ≥ 0`. -/
 theorem spectralCutoff_nonneg (u : ℝ) : 0 ≤ spectralCutoff u :=
   ContDiffBump.nonneg _
@@ -554,12 +672,69 @@ theorem norm_one_sub_spectralCutoff_le (u : ℝ) : ‖(1 : ℂ) - spectralCutoff
   rw [← Complex.ofReal_one, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs, abs_le]
   constructor <;> linarith [spectralCutoff_nonneg u, spectralCutoff_le_one u]
 
+/-! ### The cut-off multipliers on diffusion polynomials -/
+
+/-- **The cut-off is `1` on the low levels**: if `c n ≤ 2^k`, every index of level `< n` has
+`η(ν_i²/4^k) = 1`, since `ν_i ≤ c n ≤ 2^k`. -/
+theorem FrequencyBound.spectralCutoff_eq_one_of_level_lt (hν : B.FrequencyBound ν c) {n k : ℕ}
+    (hnk : c * n ≤ 2 ^ k) {i : ι} (hi : B.level i < n) : spectralCutoff (ν i ^ 2 / 4 ^ k) = 1 := by
+  have hle : ν i ^ 2 / 4 ^ k ≤ 1 := by
+    rw [div_le_one (by positivity), ← Real.two_pow_sq_eq_four_pow]
+    exact pow_le_pow_left₀ (hν.nonneg i) ((hν.freq_le_of_level_lt hi).trans hnk) 2
+  exact spectralCutoff_eq_one (by rwa [abs_of_nonneg (by positivity)])
+
+/-- **Diffusion polynomials are fixed by the cut-off multipliers**: for `a` in the span of level
+`< n` and `c n ≤ 2^k`, the cut-off multiplier `T_{η,k}` maps the class of `a` in `L_1` to `a`.
+Both sides are linear in `a`, so it suffices to check the basis functions `ẽ_i` of level `< n`,
+which span; `T_{η,k} ẽ_i = η(ν_i²/4^k) ẽ_i`
+(`ContinuousSpectralBasis.multiplierBCF_toLp_basisFun`), and `η(ν_i²/4^k) = 1`
+(`ContinuousSpectralBasis.FrequencyBound.spectralCutoff_eq_one_of_level_lt`). -/
+theorem multiplierBCF_spectralCutoff_toLp (hν : B.FrequencyBound ν c) {n k : ℕ}
+    (hnk : c * n ≤ 2 ^ k) {a : M →ᵇ ℂ} (ha : a ∈ B.basisSpan n) :
+    B.multiplierBCF ν spectralCutoff k (BoundedContinuousFunction.toLp 1 μ ℂ a) = a := by
+  suffices hle : B.basisSpan n ≤ LinearMap.ker (((B.multiplierBCF ν spectralCutoff k).comp
+      (BoundedContinuousFunction.toLp 1 μ ℂ) - ContinuousLinearMap.id ℂ (M →ᵇ ℂ) :
+        (M →ᵇ ℂ) →L[ℂ] (M →ᵇ ℂ)) : (M →ᵇ ℂ) →ₗ[ℂ] (M →ᵇ ℂ)) by
+    have h0 := LinearMap.mem_ker.1 (hle ha)
+    rwa [ContinuousLinearMap.coe_coe, sub_apply,
+      ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply, sub_eq_zero] at h0
+  refine Submodule.span_le.2 ?_
+  rintro _ ⟨i, hi, rfl⟩
+  rw [SetLike.mem_coe, LinearMap.mem_ker, ContinuousLinearMap.coe_coe,
+    sub_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply,
+    sub_eq_zero, multiplierBCF_toLp_basisFun hν hasCompactSupport_spectralCutoff,
+    hν.spectralCutoff_eq_one_of_level_lt hnk hi, Complex.ofReal_one, one_smul]
+
+/-- **The cut-off multipliers fix the diffusion polynomials of low level** in `L_p`: for `a` in
+the approximants of complexity `n` of the scheme of the basis in `L_p` and `c n ≤ 2^k`,
+`T_{η,k} a = a` (`ContinuousSpectralBasis.multiplierBCF_spectralCutoff_toLp`). -/
+theorem multiplier_spectralCutoff_eq_self (hν : B.FrequencyBound ν c) {n k : ℕ}
+    (hnk : c * n ≤ 2 ^ k) {a : Lp ℂ p μ} (ha : a ∈ B.basisScheme.toLp p n) :
+    B.multiplier ν spectralCutoff k a = a := by
+  obtain ⟨g, hg, rfl⟩ := FunctionScheme.mem_toLp_ofContinuous.1 ha
+  have hreal : BoundedContinuousFunction.toLp (E := ℂ) p μ ℝ g =
+      BoundedContinuousFunction.toLp p μ ℂ g := rfl
+  rw [hreal, multiplier_apply, BoundedContinuousFunction.inclusionOfExponentLe_toLp,
+    multiplierBCF_spectralCutoff_toLp hν hnk hg]
+
+/-- **The cut-off multipliers take values in diffusion polynomials**: for `c (2^(k+1) + 1) < n`
+and every `f ∈ L_p`, `T_{η,k} f` lies in the approximants of complexity `n` of the scheme of the
+basis in `L_p`. Since `η(u) = 0` for `u > 4`, only frequencies `ν_i ≤ 2^(k+1)` contribute
+(`ContinuousSpectralBasis.multiplier_mem_basisScheme` with `R = 4`). -/
+theorem multiplier_spectralCutoff_mem_basisScheme (hν : B.FrequencyBound ν c) {k n : ℕ}
+    (hn : c * (2 ^ (k + 1) + 1) < n) (f : Lp ℂ p μ) :
+    B.multiplier ν spectralCutoff k f ∈ B.basisScheme.toLp p n := by
+  refine multiplier_mem_basisScheme hν (R := 4) (fun u hu => spectralCutoff_eq_zero_of_four_lt hu)
+    ?_ f
+  rwa [show √(4 : ℝ) = 2 by norm_num, ← pow_succ']
+
 /-! ### Convergence of the cut-off multipliers -/
 
 /-- **Comparison with the truncation in `L_2`**: if `c n ≤ 2^k`, then
 `‖g - T_{η,k} g‖_2 ≤ ‖g - P_n g‖_2` for the truncation `P_n` to the levels `< n`. The coefficients
 of `g - T_{η,k} g` are `(1 - η(ν_i²/4^k)) ⟨e_i, g⟩`; they vanish at the levels `< n`, where
-`ν_i ≤ c n ≤ 2^k`, and are at most `|⟨e_i, g⟩|` elsewhere. -/
+`ν_i ≤ c n ≤ 2^k` (`ContinuousSpectralBasis.FrequencyBound.spectralCutoff_eq_one_of_level_lt`),
+and are at most `|⟨e_i, g⟩|` elsewhere. -/
 theorem norm_sub_multiplier_spectralCutoff_le (hν : B.FrequencyBound ν c) {n k : ℕ}
     (hnk : c * n ≤ 2 ^ k) (g : Lp ℂ 2 μ) :
     ‖g - B.multiplier ν spectralCutoff k g‖ ≤ ‖g - B.levelTruncate n g‖ := by
@@ -572,12 +747,7 @@ theorem norm_sub_multiplier_spectralCutoff_le (hν : B.FrequencyBound ν c) {n k
     ring
   rw [hcoeff, B.repr_sub_levelTruncate]
   split_ifs with hi
-  · have h4 : (0 : ℝ) < 4 ^ k := by positivity
-    have h24 : ((2 : ℝ) ^ k) ^ 2 = 4 ^ k := by rw [← pow_mul, mul_comm, pow_mul]; norm_num
-    have hle : ν i ^ 2 / 4 ^ k ≤ 1 := by
-      rw [div_le_one h4, ← h24]
-      exact pow_le_pow_left₀ (hν.nonneg i) ((hν.freq_le_of_level_lt hi).trans hnk) 2
-    rw [spectralCutoff_eq_one (by rwa [abs_of_nonneg (by positivity)])]
+  · rw [hν.spectralCutoff_eq_one_of_level_lt hnk hi]
     simp
   · rw [norm_mul]
     exact mul_le_of_le_one_left (norm_nonneg _) (norm_one_sub_spectralCutoff_le _)
@@ -663,14 +833,14 @@ theorem KernelBound.tendsto_multiplier_spectralCutoff (hK : B.KernelBound ν)
 
 /-- **The diffusion polynomials are dense in `L_p`**, `1 ≤ p < ∞`, under the kernel bound: the
 closure of the union of the approximants of the scheme of the basis in `L_p` is `L_p`, since
-`T_{η,k} f → f` and `T_{η,k} f` is an approximant. -/
+`T_{η,k} f → f` and `T_{η,k} f` is an approximant
+(`ContinuousSpectralBasis.multiplier_spectralCutoff_mem_basisScheme`). -/
 theorem KernelBound.dense_basisScheme (hK : B.KernelBound ν) (hν : B.FrequencyBound ν c)
     (hp : p ≠ ∞) : closure (⋃ n, B.basisScheme.toLp p n) = Set.univ := by
   refine Set.eq_univ_of_forall fun f => mem_closure_of_tendsto
     (hK.tendsto_multiplier_spectralCutoff hν hp f) (Eventually.of_forall fun k => ?_)
-  obtain ⟨n, hn⟩ := exists_nat_gt (c * (√4 * 2 ^ k + 1))
-  refine Set.mem_iUnion.2 ⟨n, multiplier_mem_basisScheme hν (R := 4) (fun u hu => ?_) hn f⟩
-  exact spectralCutoff_eq_zero (by rw [abs_of_pos (by linarith)]; exact hu.le)
+  obtain ⟨n, hn⟩ := exists_nat_gt (c * (2 ^ (k + 1) + 1))
+  exact Set.mem_iUnion.2 ⟨n, multiplier_spectralCutoff_mem_basisScheme hν hn f⟩
 
 /-- A multiplier vanishes at every `f ∈ L_p` whose coefficients all vanish. -/
 theorem multiplier_eq_zero_of_spectralCoeff_eq_zero (hν : B.FrequencyBound ν c)

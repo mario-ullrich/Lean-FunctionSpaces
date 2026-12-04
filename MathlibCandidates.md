@@ -286,8 +286,8 @@ declarations.
   `MeasureTheory.eLpNorm_lintegral_mul_le_of_schur`,
   `MeasureTheory.eLpNorm_top_lintegral_mul_le_of_schur`), and at one point,
   `|∫ g f dν| ≤ A^(1 - 1/p) M^(1/p) ‖f‖_p` for `∫ |g| ≤ A` and `|g| ≤ M` a.e.
-  (`MeasureTheory.enorm_integral_mul_le_of_ae_le`, `MeasureTheory.lintegral_mul_le_of_ae_le`).
-  Mathlib has no Schur test for integral
+  (`MeasureTheory.enorm_integral_mul_le_of_schur_row`,
+  `MeasureTheory.lintegral_mul_le_of_schur_row`). Mathlib has no Schur test for integral
   operators. TauCeti has one (`TauCeti.lintegral_rpow_lintegral_mul_le`,
   `TauCeti.eLpNorm_lintegral_mul_le`, `TauCeti/MeasureTheory/Integral/SchurTest.lean`, main
   `2fd91cca4`), together with the bounded integral operator `TauCeti.integralOperatorLp`; the
@@ -310,6 +310,11 @@ declarations.
   `‖a‖_p ≤ μ(Ω)^(1/p) ‖a‖` in `[0, ∞]` for every exponent `p`
   (`BoundedContinuousFunction.eLpNorm_topInclusion_toLp_le`), the bound of Mathlib's
   `BoundedContinuousFunction.Lp_nnnorm_le` for this class.
+* **The `L_1` norm by duality with bounded continuous functions**
+  (`FunctionSpaces/Analysis/Lp/BoundedContinuous.lean`): for a finite measure, a bounded
+  continuous `g` and `A ≥ 0` with `|∫ g φ dμ| ≤ A ‖φ‖_∞` for every bounded continuous `φ`,
+  `∫ |g| dμ ≤ A` (`BoundedContinuousFunction.integral_norm_le_of_norm_integral_mul_le`), with the
+  test functions `conj(g)/(|g| + δ)`. Mathlib v4.36.0 has no norm of `L_1` by duality with `C_b`.
 * **Conditional expectation on `L_p`**
   (`FunctionSpaces/MeasureSpaces/Martingales/Filtration.lean`): for a finite measure and
   `1 ≤ p ≤ ∞`, `E[· | m]` as a contraction `Lp E p μ →L Lp E p μ`
@@ -366,11 +371,12 @@ declarations.
   Mathlib `v4.36.0` has adjoints and Riesz's representation but no pivot dual or Gelfand triple.
 * **Fourier analysis on the torus** (`FunctionSpaces/Torus/Translation.lean`): the Fourier
   coefficients of a translate, `(τ_h f)^(k) = e_k(h) f̂(k)`
-  (`Torus.mFourierCoeff_periodicTranslate`), and `|∏ aᵢ - 1| ≤ ∑ |aᵢ - 1|` for unimodular `aᵢ`
-  (`Torus.norm_prod_sub_one_le`). Mathlib's measure on `UnitAddCircle` is a local instance
-  in `Mathlib/Analysis/Fourier/AddCircleMulti.lean`, so `mFourierBasis` cannot be used
-  outside that file without re-declaring it (`FunctionSpaces/Torus/HaarMeasure.lean`); worth
-  reporting upstream.
+  (`Torus.mFourierCoeff_periodicTranslate`), `|∏ aᵢ - 1| ≤ ∑ |aᵢ - 1|` for unimodular `aᵢ`
+  (`Torus.norm_prod_sub_one_le`), and `e_m(x - y) = e_m(x) conj(e_m(y))`
+  (`Torus.mFourier_sub_apply`, next to Mathlib's `UnitAddTorus.mFourier_neg` in
+  `Mathlib/Analysis/Fourier/AddCircleMulti.lean`). Mathlib's measure on `UnitAddCircle` is a
+  local instance in that file, so `mFourierBasis` cannot be used outside it without
+  re-declaring it (`FunctionSpaces/Torus/HaarMeasure.lean`); worth reporting upstream.
 * **Differences of polynomials by derivatives**
   (`FunctionSpaces/Domains/Interval/PolyDifferences.lean`):
   `|Δ_σ^m P(y)| ≤ σ^m sup_{[y, y+mσ]} |P^(m)|` (`Interval.norm_higherDiff_polyFun_le`), and the

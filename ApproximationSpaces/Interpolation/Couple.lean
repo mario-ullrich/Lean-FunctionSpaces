@@ -33,11 +33,12 @@ a real subspace (`InterpCouple.kMethodSpace`).  For an ordered quasi-normed coup
 (`InterpCouple.memKMethod_iff_interpNorm_lt_top`), with explicit constants in both directions
 (`InterpCouple.kMethodNorm_le_interpNorm`, `InterpCouple.interpNorm_le_kMethodNorm`).
 
-A bounded linear map `ι : Y → X` gives the couple `(X, ι(Y))` (`InterpCouple.ofMap`), whose
-K-functional is `ApproximationScheme.inclKFunctional ι` for `0 < t < ∞`.  Hence its continuous
-K-method and its norm on the grid `t = 2^(-kρ)` are `ApproximationScheme.inclKMethodNorm` and
-`ApproximationScheme.inclInterpNorm` (`InterpCouple.kMethodNorm_ofMap`,
-`InterpCouple.interpNorm_ofMap`).
+A bounded linear map `ι : Y → X` gives the couple `(X, ι(Y))` (`InterpCouple.ofMap`), with the
+quotient norm `inf {‖y‖ : ι y = f}` on `ι(Y)`, which is `‖y‖` at `f = ι y` for injective `ι`
+(`InterpCouple.norm1_ofMap_apply`). Its K-functional is `ApproximationScheme.inclKFunctional ι`
+for `0 < t < ∞`.  Hence its continuous K-method and its norm on the grid `t = 2^(-kρ)` are
+`ApproximationScheme.inclKMethodNorm` and `ApproximationScheme.inclInterpNorm`
+(`InterpCouple.kMethodNorm_ofMap`, `InterpCouple.interpNorm_ofMap`).
 
 The encoding is that of `EQuasinorm.Couple` in the project *MultilinearInterpolation* (Bonn;
 van Doorn, Portegies, Rothgang, Viana Reis; Apache 2.0) on a group instead of a monoid; its
@@ -648,6 +649,11 @@ theorem ofMap_norm1 (f : X) : (ofMap ι).norm1 f = ⨅ y : {y : Y // ι y = f}, 
 /-- Every preimage bounds the quotient norm: `N₁(f) ≤ ‖y‖` if `ι y = f`. -/
 theorem norm1_ofMap_le {y : Y} {f : X} (hy : ι y = f) : (ofMap ι).norm1 f ≤ ‖y‖ₑ :=
   iInf_le_of_le ⟨y, hy⟩ le_rfl
+
+/-- **The quotient norm of an injective map at a value**: if `ι` is injective, then
+`N₁(ι y) = ‖y‖`, since `y` is the only preimage of `ι y`. -/
+theorem norm1_ofMap_apply (hι : Function.Injective ι) (y : Y) : (ofMap ι).norm1 (ι y) = ‖y‖ₑ :=
+  le_antisymm (norm1_ofMap_le rfl) (le_iInf fun z => by rw [hι z.2])
 
 /-- The quotient norm of `-f` is at most that of `f`. -/
 theorem norm1_ofMap_neg_le (f : X) : (ofMap ι).norm1 (-f) ≤ (ofMap ι).norm1 f :=

@@ -25,8 +25,8 @@ For such a scheme:
 
 * `P_k` is a near-best approximation with a delay, by the **Lebesgue inequality**
   `E_{2^(k+m)}(f) ≤ ‖f - P_k f‖ ≤ (1 + M) E_{2^k}(f)`
-  (`ApproximationScheme.DelayedProjectionScheme.approxError_add_le_enorm_sub`,
-  `ApproximationScheme.DelayedProjectionScheme.enorm_sub_le_approxError_pow`);
+  (`ApproximationScheme.DelayedProjectionScheme.approxError_two_pow_add_le_enorm_sub`,
+  `ApproximationScheme.DelayedProjectionScheme.enorm_sub_le_approxError_two_pow`);
 * `A^s_q` is characterised by the **dyadic blocks** `Δ_k f = P_{k+1} f - P_k f`: for `s > 0`,
   `1 ≤ q ≤ ∞` and `P_k f → f`,
 
@@ -44,7 +44,15 @@ For such a scheme:
 A projection scheme restricted to the complexities `2^k` is a delayed projection scheme with
 delay `0` and the same block quasi-norm
 (`ApproximationScheme.ProjectionScheme.toDelayedProjectionScheme`,
-`ApproximationScheme.ProjectionScheme.delayedBlockNorm_toDelayedProjectionScheme`).
+`ApproximationScheme.ProjectionScheme.delayedBlockNorm_toDelayedProjectionScheme`). The
+characterisation for projection schemes (`ApproximationSpaces.Decompositions.Projection`) stays
+separate: a projection scheme has a projection for every complexity `n`, its hypothesis is the
+convergence `P_n f → f` along all `n`, and its constant is `1 + 2C_s`.
+
+Examples are the smooth spectral cut-offs of diffusion polynomials
+(`ContinuousSpectralBasis.cutoffProjectionScheme`) and, for `1 ≤ p < ∞`, the de la Vallée
+Poussin operators on the torus (`Torus.valleePoussin`), which fix the trigonometric polynomials of
+degree `< 2^k` and take values in those of degree `< 2^(k+#d+2)`, a delay `#d + 2`.
 -/
 
 @[expose] public section
@@ -87,13 +95,13 @@ theorem enorm_apply_le_bound (k : ℕ) (f : X) :
 
 /-- **The delayed approximation**: `P_k f` is an approximant of complexity `2^(k+m)`, so
 `E_{2^(k+m)}(f) ≤ ‖f - P_k f‖`. -/
-theorem approxError_add_le_enorm_sub (k : ℕ) (f : X) :
+theorem approxError_two_pow_add_le_enorm_sub (k : ℕ) (f : X) :
     A.approxError f (2 ^ (k + m)) ≤ ‖f - DP.P k f‖ₑ :=
   approxError_le_of_mem (DP.mem k f) f
 
 /-- **The Lebesgue inequality** of a delayed projection scheme:
 `‖f - P_k f‖ ≤ (1 + M) E_{2^k}(f)`, since `P_k` fixes the approximants of complexity `2^k`. -/
-theorem enorm_sub_le_approxError_pow (k : ℕ) (f : X) :
+theorem enorm_sub_le_approxError_two_pow (k : ℕ) (f : X) :
     ‖f - DP.P k f‖ₑ ≤ (1 + ENNReal.ofReal DP.bound) * A.approxError f (2 ^ k) :=
   le_mul_approxError_of_forall_mem
     (ENNReal.add_ne_top.2 ⟨ENNReal.one_ne_top, ENNReal.ofReal_ne_top⟩)
@@ -112,7 +120,7 @@ theorem tendsto_apply_of_mem_closure {f : X} (hf : f ∈ closure (⋃ n, A n)) :
       ⟨ENNReal.one_ne_top, ENNReal.ofReal_ne_top⟩))
   have h0 : Tendsto (fun k => ‖f - DP.P k f‖ₑ) atTop (𝓝 0) :=
     tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hbound (fun _ => bot_le)
-      (DP.enorm_sub_le_approxError_pow · f)
+      (DP.enorm_sub_le_approxError_two_pow · f)
   rw [tendsto_iff_norm_sub_tendsto_zero]
   have := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp h0
   simpa [Function.comp_def, norm_sub_rev] using this
@@ -132,8 +140,8 @@ theorem enorm_delayedBlock_le (k : ℕ) (f : X) :
     _ ≤ (1 + ENNReal.ofReal DP.bound) * A.approxError f (2 ^ k) +
           (1 + ENNReal.ofReal DP.bound) * A.approxError f (2 ^ k) := by
         gcongr
-        · exact DP.enorm_sub_le_approxError_pow k f
-        · exact (DP.enorm_sub_le_approxError_pow _ f).trans (by
+        · exact DP.enorm_sub_le_approxError_two_pow k f
+        · exact (DP.enorm_sub_le_approxError_two_pow _ f).trans (by
             gcongr; exact approxError_anti f (Nat.pow_le_pow_right two_pos (Nat.le_succ k)))
     _ = _ := by ring
 
@@ -261,7 +269,10 @@ private theorem lqNorm_shiftedBlockSeq_le (hs : 0 ≤ s) (hq : 1 ≤ q) (f : X) 
 `C_s = (1 - 2^(-s))⁻¹`, finite for `s > 0`. The approximants `x_j = 0` for `j < m` and
 `x_j = P_{j-m} f` for `j ≥ m` have complexity `2^j`; their differences are `P_0 f` at `j = m - 1`
 and the blocks `Δ_{j-m} f` for `j ≥ m`. Hardy's inequality for tails (`ENNReal.hardy_tail_le`)
-and the shift of the blocks by `m` places give the bound; the shift costs the factor `2^(ms)`. -/
+and the shift of the blocks by `m` places give the bound; the shift costs the factor `2^(ms)`.
+The route through the shifted sequence of blocks, instead of the shifted series
+`ApproximationScheme.shiftSeq` of block decompositions, needs only `P_k f → f`, no summability
+of the blocks, and gives the factor `2^(ms)` in place of `2^((m+1)s)`. -/
 theorem approxNormDyadic_le_delayedBlockNorm (hs : 0 ≤ s) (hq : 1 ≤ q) {f : X}
     (hf : Tendsto (fun k => DP.P k f) atTop (𝓝 f)) :
     A.approxNormDyadic s q f ≤

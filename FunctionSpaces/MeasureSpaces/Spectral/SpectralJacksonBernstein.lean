@@ -6,9 +6,7 @@ Authors: Mario Ullrich
 module
 
 public import FunctionSpaces.MeasureSpaces.Spectral.SpectralBesselPotential
-public import FunctionSpaces.MeasureSpaces.Sobolev.Embeddings
-public import ApproximationSpaces.Interpolation.KMethod
-public import ApproximationSpaces.Interpolation.EFunctionalJacksonBernstein
+public import FunctionSpaces.MeasureSpaces.Sobolev.Interpolation
 
 /-!
 # Jackson's and Bernstein's inequalities for diffusion polynomials in `L_p`
@@ -38,18 +36,25 @@ polynomials of level `< n`, the scheme of the basis in `L_p`.
   for the scheme of the basis in `L_p` (`ContinuousSpectralBasis.KernelBound.lpSobolevSpace`).
   Hence, for `0 < s < r` and `1 ≤ q ≤ ∞`, `B^s_{p,q} = (L_p, J_r(L_p))_{s/r,q}`
   (`ContinuousSpectralBasis.KernelBound.memBesov_iff_memInclKMethod_spectralBesselPotential`),
-  `J_r(L_p) ⊆ B^r_{p,∞}` and `B^t_{p,q} ⊆ J_s(L_p)` for `s < t`.
-* **Every fine index**: with the norm `Y_r(f) = inf {‖g‖_p : J_r g = f}` of `J_r(L_p)`
-  (`ContinuousSpectralBasis.spectralBesselNorm`), Jackson's and Bernstein's inequalities hold in
-  the couple of the scheme in `L_p`
-  (`ContinuousSpectralBasis.KernelBound.spectralBesselJacksonBernsteinData`), so for `0 < s < r`
-  and `0 < q ≤ ∞`, `B^s_{p,q}` is the real interpolation space of the quasi-normed couple
-  `(‖·‖_p, ‖·‖_p + Y_r)`
-  (`ContinuousSpectralBasis.KernelBound.memBesov_iff_memKMethod_spectralBesselPotential`).
+  `J_r(L_p) ⊆ B^r_{p,∞}`
+  (`ContinuousSpectralBasis.KernelBound.memBesov_top_spectralBesselPotential`), and
+  `B^t_{p,q} ⊆ J_s(L_p)` for `0 < s < t` and `0 < q ≤ ∞`
+  (`ContinuousSpectralBasis.KernelBound.exists_spectralBesselPotential_eq_of_memBesov`).
+* **Every fine index**: for `0 < s < r` and `0 < q ≤ ∞`, `B^s_{p,q}` is the real interpolation
+  space of the quasi-normed couple `(‖f‖_p, ‖f‖_p + Y_r(f))`, `Y_r(f) = inf {‖g‖_p : J_r g = f}`
+  (`InterpCouple.rangeCouple`,
+  `ContinuousSpectralBasis.KernelBound.memBesov_iff_memKMethod_spectralBesselPotential`), by the
+  Jackson–Bernstein theorem for Sobolev spaces
+  (`FunctionScheme.SobolevSpace.memBesov_iff_memKMethod`).
+  The same theorem gives `B^s_{2,q} = (L_2, H^r)_{s/r,q}` for the Sobolev spaces `H^r` of the
+  spectral scheme (`ContinuousSpectralBasis.memBesov_iff_memKMethod_sobolev`).
 
-These are Coulhon–Kerkyacharian–Petrushev, J. Fourier Anal. Appl. 18 (2012), Theorems 3.13
-(Bernstein) and 3.16 (interpolation), and Mhaskar, arXiv:1612.02368, Proposition 5 (Jackson and
-Bernstein), with the potential `J_r` in place of the powers of the operator.
+These mirror Coulhon–Kerkyacharian–Petrushev, J. Fourier Anal. Appl. 18 (2012), Theorems 3.13
+(Bernstein), 3.15 (Jackson) and 3.16 (interpolation; there for their approximation spaces
+`A^s_{p,q}`, which they identify with Besov spaces in their Section 6), and Mhaskar,
+arXiv:1612.02368, Proposition 5(b), (c) (Jackson and Bernstein), proved in Maggioni–Mhaskar,
+Appl. Comput. Harmon. Anal. 24 (2008), Theorem 6.1, with the potential `J_r` in place of the
+powers of the operator.
 -/
 
 @[expose] public section
@@ -64,39 +69,7 @@ namespace ContinuousSpectralBasis
 variable {ι : Type*} {μ : Measure M} [IsFiniteMeasure μ] {B : ContinuousSpectralBasis ι μ}
   {ν : ι → ℝ} {c : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-! ### Coefficients of diffusion polynomials -/
-
-/-- **Diffusion polynomials have no coefficients of high level**: if `a ∈ L_p` is an approximant
-of complexity `n` of the scheme of the basis (the class of a combination of the `ẽ_j` with
-`λ(j) < n`) and `λ(i) ≥ n`, then `⟨ẽ_i, a⟩ = 0`, by orthonormality
-(`ContinuousSpectralBasis.spectralCoeff_toLp_basisFun`). -/
-theorem spectralCoeff_eq_zero_of_mem_basisScheme {n : ℕ} {a : Lp ℂ p μ}
-    (ha : a ∈ B.basisScheme.toLp p n) {i : ι} (hi : n ≤ B.level i) :
-    B.spectralCoeff i a = 0 := by
-  classical
-  obtain ⟨g, hg, rfl⟩ := FunctionScheme.mem_toLp_ofContinuous.1 ha
-  have hle : B.basisSpan n ≤ LinearMap.ker ((B.spectralCoeff (p := p) i).comp
-      (BoundedContinuousFunction.toLp p μ ℂ)).toLinearMap := by
-    rw [basisSpan, Submodule.span_le]
-    rintro _ ⟨j, hj, rfl⟩
-    have hij : i ≠ j := by
-      rintro rfl
-      exact absurd hj (not_lt.2 hi)
-    simp [spectralCoeff_toLp_basisFun, hij]
-  exact LinearMap.mem_ker.1 (hle hg)
-
 /-! ### Jackson's inequality -/
-
-/-- **The weight above a cut-off scale**: for `K ≥ 1`,
-`(1 - η(u/4^K)) w_r(u) = (1 - η(u/4^K)) |u|^(-r/2)`, since `η(u/4^K) = 1` for `|u| ≤ 4^K` and
-`w_r(u) = |u|^(-r/2)` for `|u| ≥ 4`. -/
-theorem one_sub_spectralCutoff_mul_potentialWeight (r u : ℝ) {K : ℕ} (hK : 1 ≤ K) :
-    (1 - spectralCutoff (u / 4 ^ K)) * potentialWeight r u =
-      (1 - spectralCutoff (u / 4 ^ K)) * |u| ^ (-r / 2) := by
-  rcases le_or_gt |u| (4 ^ K) with hu | hu
-  · rw [spectralCutoff_eq_one (by rw [Real.abs_div_four_pow, div_le_one (by positivity)]; exact hu),
-      sub_self, zero_mul, zero_mul]
-  · rw [potentialWeight_eq_rpow r ((le_self_pow₀ (by norm_num) (by omega)).trans hu.le)]
 
 /-- **Jackson's identity**: under the kernel bound, for `r > 0` and `K ≥ 1`,
 `J_r - T_{η,K} J_r = ∑_{k ≥ K + 1} 2^(-kr) T_{h_r,k}` in the operator norm of `L_p`. Both sides
@@ -145,7 +118,8 @@ theorem KernelBound.hasSum_sub_multiplier_comp_spectralBesselPotential (hK : B.K
 (`ContinuousSpectralBasis.KernelBound.hasSum_sub_multiplier_comp_spectralBesselPotential`) and the
 uniform bound `‖T_{h_r,k}‖ ≤ C_0`, the norm is at most the geometric tail
 `∑_{k ≥ K + 1} 2^(-kr) C_0 = 2^(-Kr) 2^(-r) (1 - 2^(-r))⁻¹ C_0`. -/
-theorem KernelBound.exists_norm_sub_multiplier_comp_le (hK : B.KernelBound ν)
+theorem KernelBound.exists_norm_sub_multiplier_comp_spectralBesselPotential_le
+    (hK : B.KernelBound ν)
     (hν : B.FrequencyBound ν c) {r : ℝ} (hr : 0 < r) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ K : ℕ, 1 ≤ K → ‖B.spectralBesselPotential (p := p) ν r -
       B.multiplier ν spectralCutoff K ∘L B.spectralBesselPotential ν r‖ ≤
@@ -155,9 +129,6 @@ theorem KernelBound.exists_norm_sub_multiplier_comp_le (hK : B.KernelBound ν)
   have hC₀0 : 0 ≤ C₀ := (norm_nonneg _).trans (hC₀ p 0)
   have hρ0 : (0 : ℝ) < 2 ^ (-r) := by positivity
   have hρ1 : (2 : ℝ) ^ (-r) < 1 := Real.rpow_lt_one_of_one_lt_of_neg one_lt_two (by linarith)
-  have hpow : ∀ m : ℕ, (2 : ℝ) ^ (-(m : ℝ) * r) = ((2 : ℝ) ^ (-r)) ^ m := fun m => by
-    rw [← Real.rpow_mul_natCast (by norm_num)]
-    ring_nf
   have h1ρ : 0 < 1 - (2 : ℝ) ^ (-r) := sub_pos.2 hρ1
   refine ⟨2 ^ (-r) * (1 - 2 ^ (-r))⁻¹ * C₀, by positivity, fun K hK1 => ?_⟩
   have hg : HasSum (fun k : ℕ => ((2 : ℝ) ^ (-r)) ^ (K + k + 1) * C₀)
@@ -169,7 +140,8 @@ theorem KernelBound.exists_norm_sub_multiplier_comp_le (hK : B.KernelBound ν)
     · ring
   refine ((hK.hasSum_sub_multiplier_comp_spectralBesselPotential hν hr hK1).norm_le_of_bounded hg
     fun k => ?_).trans_eq ?_
-  · rw [norm_smul, Complex.norm_real, Real.norm_of_nonneg (by positivity), hpow]
+  · rw [norm_smul, Complex.norm_real, Real.norm_of_nonneg (by positivity),
+      Real.two_rpow_neg_natCast_mul]
     exact mul_le_mul_of_nonneg_left (hC₀ p _) (by positivity)
   · rw [Real.rpow_pow_comm (by norm_num)]
     ring
@@ -178,15 +150,20 @@ theorem KernelBound.exists_norm_sub_multiplier_comp_le (hK : B.KernelBound ν)
 there is `C ≥ 0` with `E_n(J_r g)_p ≤ C n^(-r) ‖g‖_p` for every `g ∈ L_p` and `n ≥ 1`, for the
 error of best approximation by diffusion polynomials of level `< n`. For `n ≥ 8c` choose `K` with
 `2^K ≤ n/(8c) < 2^(K+1)`; then `T_{η,K+1} J_r g` has level `< n`
-(`ContinuousSpectralBasis.multiplier_mem_basisScheme`), and
+(`ContinuousSpectralBasis.multiplier_spectralCutoff_mem_basisScheme`), and
 `‖J_r g - T_{η,K+1} J_r g‖_p ≤ C' 2^(-(K+1)r) ‖g‖_p ≤ C' (8c)^r n^(-r) ‖g‖_p`
-(`ContinuousSpectralBasis.KernelBound.exists_norm_sub_multiplier_comp_le`). For `n < 8c`,
-`E_n(J_r g)_p ≤ ‖J_r‖ ‖g‖_p` and `(8c)^r n^(-r) ≥ 1`. -/
+(`ContinuousSpectralBasis.KernelBound.exists_norm_sub_multiplier_comp_spectralBesselPotential_le`).
+For `n < 8c`,
+`E_n(J_r g)_p ≤ ‖J_r‖ ‖g‖_p` and `(8c)^r n^(-r) ≥ 1`. This is Jackson's inequality of
+Coulhon–Kerkyacharian–Petrushev, J. Fourier Anal. Appl. 18 (2012), Theorem 3.15, for the
+potential `J_r` in place of the powers of the operator; their proof also expands `1 - η` into
+dyadic bumps. -/
 theorem KernelBound.exists_jacksonBound_spectralBesselPotential (hK : B.KernelBound ν)
     (hν : B.FrequencyBound ν c) {r : ℝ} (hr : 0 < r) :
     ∃ C : ℝ, 0 ≤ C ∧ JacksonBound ((B.spectralBesselPotential (p := p) ν r).restrictScalars ℝ)
       (B.basisScheme.toLp p) r C := by
-  obtain ⟨C₁, hC₁, hT⟩ := hK.exists_norm_sub_multiplier_comp_le (p := p) hν hr
+  obtain ⟨C₁, hC₁, hT⟩ := hK.exists_norm_sub_multiplier_comp_spectralBesselPotential_le (p := p)
+    hν hr
   set J := B.spectralBesselPotential (p := p) ν r
   have hc : 0 < c := zero_lt_one.trans_le hν.one_le
   refine ⟨(C₁ + ‖J‖) * (8 * c) ^ r, by positivity, fun n hn g => ?_⟩
@@ -209,12 +186,9 @@ theorem KernelBound.exists_jacksonBound_spectralBesselPotential (hK : B.KernelBo
       ((one_le_div (by positivity)).2 hlarge) one_lt_two
     have h8 : (2 : ℝ) ^ K * (8 * c) ≤ n := (le_div_iff₀ (by positivity)).1 hK2
     have hmem : B.multiplier ν spectralCutoff (K + 1) (J g) ∈ B.basisScheme.toLp p n := by
-      refine multiplier_mem_basisScheme hν (R := 4) (fun u hu => spectralCutoff_eq_zero ?_) ?_ _
-      · rw [abs_of_pos (by linarith)]
-        exact hu.le
-      · rw [show √(4 : ℝ) = 2 by
-          rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)], pow_succ]
-        nlinarith
+      refine multiplier_spectralCutoff_mem_basisScheme hν ?_ _
+      rw [pow_succ, pow_succ]
+      nlinarith
     have hK4 : ((2 : ℝ) ^ (K + 1)) ^ (-r) ≤ ((n : ℝ) / (8 * c)) ^ (-r) :=
       Real.rpow_le_rpow_of_nonpos (by positivity) hK3.le (by linarith)
     calc ((B.basisScheme.toLp p).approxError (J g) n).toReal
@@ -342,10 +316,7 @@ theorem KernelBound.exists_liftBound_spectralBesselPotential (hK : B.KernelBound
   refine ⟨B.spectralBesselPartialInv ν r K a,
     hK.spectralBesselPotential_spectralBesselPartialInv hν hr fun i hi => ?_, ?_⟩
   · refine spectralCoeff_eq_zero_of_mem_basisScheme ha (not_lt.1 fun hlt => not_le.2 hi ?_)
-    have h24 : ((2 : ℝ) ^ (K + 1)) ^ 2 = 4 ^ (K + 1) := by
-      rw [← pow_mul, mul_comm, pow_mul]
-      norm_num
-    rw [← h24]
+    rw [← Real.two_pow_sq_eq_four_pow]
     exact pow_le_pow_left₀ (hν.nonneg i) ((hν.freq_le_of_level_lt hlt).trans hK3.le) 2
   · calc ‖B.spectralBesselPartialInv ν r K a‖
         ≤ ‖B.spectralBesselPartialInv (p := p) ν r K‖ * ‖a‖ := ContinuousLinearMap.le_opNorm _ a
@@ -413,129 +384,44 @@ theorem KernelBound.memBesov_top_spectralBesselPotential (hK : B.KernelBound ν)
   FunctionScheme.memBesov_iff_memApprox.2 ((hK.lpSobolevSpace hν hr).memApprox_top g)
 
 /-- **`B^t_{p,q} ⊆ J_s(L_p)` for `t > s`**: under the kernel bound, for `0 < s < t` and
-`1 ≤ q ≤ ∞`, every `f` in the Besov space `B^t_{p,q}` of the scheme of the basis is `J_s g` for
-some `g ∈ L_p`, by Bernstein's inequality
+`0 < q ≤ ∞`, every `f` in the Besov space `B^t_{p,q}` of the scheme of the basis is `J_s g` for
+some `g ∈ L_p`: `B^t_{p,q} ⊆ B^t_{p,∞}` (`FunctionScheme.MemBesov.mono`), and Bernstein's
+inequality gives `B^t_{p,∞} ⊆ J_s(L_p)` for `t > s`
 (`ApproximationScheme.SmoothnessSpace.exists_eq_of_lt`). -/
 theorem KernelBound.exists_spectralBesselPotential_eq_of_memBesov (hK : B.KernelBound ν)
-    (hν : B.FrequencyBound ν c) {s t : ℝ} (hs : 0 < s) (hst : s < t) {q : ℝ≥0∞} (hq : 1 ≤ q)
+    (hν : B.FrequencyBound ν c) {s t : ℝ} (hs : 0 < s) (hst : s < t) {q : ℝ≥0∞} (hq0 : q ≠ 0)
     {f : Lp ℂ p μ} (hf : B.basisScheme.MemBesov p t q f) :
     ∃ g : Lp ℂ p μ, B.spectralBesselPotential ν s g = f :=
-  (hK.lpSobolevSpace hν hs).exists_eq_of_lt hst hq (FunctionScheme.memBesov_iff_memApprox.1 hf)
+  (hK.lpSobolevSpace hν hs).exists_eq_of_lt hst le_top (FunctionScheme.memBesov_iff_memApprox.1
+    (hf.mono hq0 (hs.trans hst).le (Or.inr ⟨rfl, le_top⟩)))
 
 /-! ### Interpolation for every fine index -/
-
-variable (B ν) in
-/-- The **norm of `J_r(L_p)`**: `Y_r(f) = inf {‖g‖_p : J_r g = f}` in `[0, ∞]`, which is `∞` for
-`f` outside the range of the Bessel potential `J_r`. Under the kernel bound `J_r` is injective, so
-`Y_r(J_r g) = ‖g‖_p`. -/
-noncomputable def spectralBesselNorm (r : ℝ) (f : Lp ℂ p μ) : ℝ≥0∞ :=
-  ⨅ (g : Lp ℂ p μ) (_ : B.spectralBesselPotential ν r g = f), ‖g‖ₑ
-
-/-- `Y_r(f) ≤ ‖g‖_p` for every `g` with `J_r g = f`. -/
-theorem spectralBesselNorm_le {r : ℝ} {f g : Lp ℂ p μ}
-    (hg : B.spectralBesselPotential ν r g = f) : B.spectralBesselNorm ν r f ≤ ‖g‖ₑ :=
-  iInf₂_le g hg
-
-/-- `Y_r` is even, since `J_r g = f` iff `J_r (-g) = -f`. -/
-theorem spectralBesselNorm_neg (r : ℝ) (f : Lp ℂ p μ) :
-    B.spectralBesselNorm ν r (-f) = B.spectralBesselNorm ν r f := by
-  refine le_antisymm (le_iInf₂ fun g hg => ?_) (le_iInf₂ fun g hg => ?_)
-  · exact (spectralBesselNorm_le (g := -g) (by rw [map_neg, hg])).trans_eq (eNorm_neg g)
-  · exact (spectralBesselNorm_le (g := -g) (by rw [map_neg, hg, neg_neg])).trans_eq (eNorm_neg g)
-
-/-- **The triangle inequality of `Y_r`**: `Y_r(f + h) ≤ Y_r(f) + Y_r(h)`, since
-`J_r (g + g') = f + h` for `J_r g = f` and `J_r g' = h`. -/
-theorem spectralBesselNorm_add_le (r : ℝ) (f h : Lp ℂ p μ) :
-    B.spectralBesselNorm ν r (f + h) ≤ B.spectralBesselNorm ν r f + B.spectralBesselNorm ν r h := by
-  refine ENNReal.le_iInf_add_iInf fun g g' => ?_
-  by_cases hg : B.spectralBesselPotential ν r g = f
-  · by_cases hg' : B.spectralBesselPotential ν r g' = h
-    · rw [iInf_pos hg, iInf_pos hg']
-      exact (spectralBesselNorm_le (by rw [map_add, hg, hg'])).trans (eNorm_add_le g g')
-    · simp [hg']
-  · simp [hg]
-
-/-- **Jackson's inequality for `Y_r`**: under the kernel bound and for `r > 0`,
-`E(2^k, f)_p ≤ (C_J + 1) 2^(-kr) Y_r(f)` in `[0, ∞]` for every `f ∈ L_p` and `k ∈ ℕ`, with the
-Jackson constant `C_J` of `J_r(L_p)` (`ContinuousSpectralBasis.KernelBound.lpSobolevSpace`); the
-summand `1` makes the constant positive, so that it passes through the infimum. -/
-theorem KernelBound.eFunctional_le_spectralBesselNorm (hK : B.KernelBound ν)
-    (hν : B.FrequencyBound ν c) {r : ℝ} (hr : 0 < r) (k : ℕ) (f : Lp ℂ p μ) :
-    (B.basisScheme.lpCouple p).eFunctional ((2 ^ k : ℕ) : ℝ≥0∞) f ≤
-      (ENNReal.ofReal (hK.lpSobolevSpace (p := p) hν hr).jacksonConst + 1) *
-        ENNReal.dyadicWeight (-r) k * B.spectralBesselNorm ν r f := by
-  set W := hK.lpSobolevSpace (p := p) hν hr
-  have h0 : (ENNReal.ofReal W.jacksonConst + 1) * ENNReal.dyadicWeight (-r) k ≠ 0 :=
-    mul_ne_zero (by simp) (ENNReal.dyadicWeight_ne_zero _ _)
-  have ht : (ENNReal.ofReal W.jacksonConst + 1) * ENNReal.dyadicWeight (-r) k ≠ ∞ :=
-    ENNReal.mul_ne_top (by simp) (ENNReal.dyadicWeight_ne_top _ _)
-  rw [spectralBesselNorm, ENNReal.mul_iInf_of_ne h0 ht]
-  refine le_iInf fun g => ?_
-  rw [ENNReal.mul_iInf_of_ne h0 ht]
-  refine le_iInf fun hg => ?_
-  rw [FunctionScheme.lpCouple_eq_complexityCouple, eFunctional_complexityCouple, ← hg]
-  calc (B.basisScheme.toLp p).approxError (B.spectralBesselPotential ν r g) (2 ^ k)
-      ≤ ENNReal.ofReal W.jacksonConst * ((2 ^ k : ℕ) : ℝ≥0∞) ^ (-r) * ‖g‖ₑ :=
-        W.jackson.approxError_le W.jacksonConst_nonneg Nat.one_le_two_pow g
-    _ ≤ (ENNReal.ofReal W.jacksonConst + 1) * ENNReal.dyadicWeight (-r) k * ‖g‖ₑ := by
-        rw [ENNReal.natCast_two_pow_rpow]
-        gcongr
-        exact le_self_add
-
-/-- **Bernstein's inequality for `Y_r`**: under the kernel bound and for `r > 0`, every `a ∈ L_p`
-of complexity at most `2^k` in the couple of the scheme of the basis in `L_p` (a diffusion
-polynomial of level `< 2^k`) has `Y_r(a) ≤ C_B 2^(kr) ‖a‖_p`, with the Bernstein constant `C_B` of
-`J_r(L_p)` (`ContinuousSpectralBasis.KernelBound.lpSobolevSpace`). -/
-theorem KernelBound.spectralBesselNorm_le_of_lpCouple_norm1_le (hK : B.KernelBound ν)
-    (hν : B.FrequencyBound ν c) {r : ℝ} (hr : 0 < r) (k : ℕ) {a : Lp ℂ p μ}
-    (ha : (B.basisScheme.lpCouple p).norm1 a ≤ ((2 ^ k : ℕ) : ℝ≥0∞)) :
-    B.spectralBesselNorm ν r a ≤ ENNReal.ofReal (hK.lpSobolevSpace (p := p) hν hr).bernsteinConst *
-      ENNReal.dyadicWeight r k * (B.basisScheme.lpCouple p).norm0 a := by
-  set W := hK.lpSobolevSpace (p := p) hν hr
-  obtain ⟨y, hy, hle⟩ := W.bernstein.exists_enorm_le W.bernsteinConst_nonneg (n := 2 ^ k)
-    Nat.one_le_two_pow (FunctionScheme.mem_lpSets_of_lpCouple_norm1_le ha)
-  rw [FunctionScheme.lpCouple_norm0, ← Lp.eNorm_def, ← ENNReal.natCast_two_pow_rpow]
-  exact (spectralBesselNorm_le hy).trans hle
-
-/-- **Jackson's and Bernstein's inequalities for `J_r(L_p)` in the couple of `L_p`**, under the
-kernel bound and for `r > 0`: in the couple `(‖·‖_p, N₁)` of the scheme of the basis in `L_p`
-(`FunctionScheme.lpCouple`), the norm `Y_r` of `J_r(L_p)` is even and subadditive (exponent
-`ρ = 1`), with Jackson's inequality
-(`ContinuousSpectralBasis.KernelBound.eFunctional_le_spectralBesselNorm`) and Bernstein's
-inequality (`ContinuousSpectralBasis.KernelBound.spectralBesselNorm_le_of_lpCouple_norm1_le`). -/
-noncomputable def KernelBound.spectralBesselJacksonBernsteinData (hK : B.KernelBound ν)
-    (hν : B.FrequencyBound ν c) {r : ℝ} (hr : 0 < r) :
-    (B.basisScheme.lpCouple p).JacksonBernsteinData 1 r where
-  rho_pos := one_pos
-  smoothNorm := B.spectralBesselNorm ν r
-  smoothNorm_neg := spectralBesselNorm_neg r
-  smoothNorm_add_rpow_le f h := by
-    simp only [ENNReal.rpow_one]
-    exact spectralBesselNorm_add_le r f h
-  CJ := ENNReal.ofReal (hK.lpSobolevSpace (p := p) hν hr).jacksonConst + 1
-  CJ_ne_top := by simp
-  jackson := hK.eFunctional_le_spectralBesselNorm hν hr
-  CB := ENNReal.ofReal (hK.lpSobolevSpace (p := p) hν hr).bernsteinConst
-  CB_ne_top := ENNReal.ofReal_ne_top
-  bernstein k _ ha := hK.spectralBesselNorm_le_of_lpCouple_norm1_le hν hr k ha
 
 /-- **Besov spaces of diffusion polynomials as interpolation spaces, every fine index**: under the
 kernel bound, for `1 ≤ p ≤ ∞`, `0 < s < r` and `0 < q ≤ ∞`, `f ∈ L_p` lies in `B^s_{p,q}` iff it
 lies in the real interpolation space `(L_p, J_r(L_p))_{s/r,q}` of the quasi-normed couple
-`(‖·‖_p, ‖·‖_p + Y_r)` with `Y_r(f) = inf {‖g‖_p : J_r g = f}`. The Jackson–Bernstein theorem
-for quasi-normed couples (`InterpCouple.JacksonBernsteinData.memKMethod_smoothnessCouple_iff`)
-applies to `ContinuousSpectralBasis.KernelBound.spectralBesselJacksonBernsteinData`; for `q ≥ 1` the
-continuous K-method of `J_r` describes the same space
+`(‖f‖_p, ‖f‖_p + Y_r(f))` with `Y_r(f) = inf {‖g‖_p : J_r g = f}`, the range couple of `J_r`
+(`InterpCouple.rangeCouple`). This is `FunctionScheme.SobolevSpace.memBesov_iff_memKMethod` for
+the Sobolev space `J_r(L_p)` (`ContinuousSpectralBasis.KernelBound.lpSobolevSpace`); for `q ≥ 1`
+the continuous K-method of `J_r` describes the same space
 (`ContinuousSpectralBasis.KernelBound.memBesov_iff_memInclKMethod_spectralBesselPotential`). -/
 theorem KernelBound.memBesov_iff_memKMethod_spectralBesselPotential (hK : B.KernelBound ν)
     (hν : B.FrequencyBound ν c) {r s : ℝ} (hs : 0 < s) (hsr : s < r) {q : ℝ≥0∞} (hq : q ≠ 0)
     {f : Lp ℂ p μ} :
     B.basisScheme.MemBesov p s q f ↔
-      (hK.spectralBesselJacksonBernsteinData hν (hs.trans hsr)).smoothnessCouple.MemKMethod
-        (s / r) q f := by
-  rw [FunctionScheme.memBesov_iff_eNormDyadic_lt_top hq hs.le]
-  exact ((hK.spectralBesselJacksonBernsteinData hν (hs.trans hsr)).memKMethod_smoothnessCouple_iff
-    (FunctionScheme.isQuasiNormed_lpCouple _ _) FunctionScheme.lpCouple_norm1_add_le hs hsr
-    hq).symm
+      (InterpCouple.rangeCouple
+        ((B.spectralBesselPotential (p := p) ν r).restrictScalars ℝ)).MemKMethod (s / r) q f :=
+  (hK.lpSobolevSpace hν (hs.trans hsr)).memBesov_iff_memKMethod hs hsr hq
+
+/-- **Besov spaces of a continuous spectral basis as interpolation spaces of `L_2` and `H^r`, every
+fine index**: for `0 < s < r` and `0 < q ≤ ∞`, `f ∈ L_2(μ)` lies in `B^s_{2,q}` iff it lies in the
+real interpolation space `(L_2, H^r)_{s/r,q}` of the range couple of the Sobolev embedding of
+order `r` (`InterpCouple.rangeCouple`, `ContinuousSpectralBasis.sobolevSpace`). This is
+`FunctionScheme.SobolevSpace.memBesov_iff_memKMethod`. -/
+theorem memBesov_iff_memKMethod_sobolev {r s : ℝ} (hs : 0 < s) (hsr : s < r) {q : ℝ≥0∞}
+    (hq : q ≠ 0) {f : Lp ℂ 2 μ} :
+    B.basisScheme.MemBesov 2 s q f ↔
+      (InterpCouple.rangeCouple (B.sobolevSpace r (hs.trans hsr)).incl).MemKMethod (s / r) q f :=
+  (B.sobolevSpace r (hs.trans hsr)).memBesov_iff_memKMethod hs hsr hq
 
 end ContinuousSpectralBasis

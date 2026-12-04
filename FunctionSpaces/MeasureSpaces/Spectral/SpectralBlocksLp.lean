@@ -5,7 +5,7 @@ Authors: Mario Ullrich
 -/
 module
 
-public import FunctionSpaces.MeasureSpaces.Spectral.SpectralNikolskii
+public import FunctionSpaces.MeasureSpaces.Spectral.SpectralBesselPotential
 public import ApproximationSpaces.Decompositions.DelayedProjection
 
 /-!
@@ -19,11 +19,12 @@ bound (`ContinuousSpectralBasis.KernelBound`). The cut-off multipliers
 (`ContinuousSpectralBasis.spectralCutoff`) describe the Besov spaces of the diffusion polynomials
 in `L_p` for every `1 ≤ p ≤ ∞`, by smooth dyadic blocks.
 
-* **A delayed projection scheme** (`ContinuousSpectralBasis.cutoffProjectionScheme`): fix `k₀`
-  with `c ≤ 2^k₀`. The operators `P_k = T_{η,k+k₀}` are bounded on `L_p` uniformly in `k`, fix the
-  diffusion polynomials of level `< 2^k` (a level `< 2^k` has frequency `≤ c 2^k ≤ 2^(k+k₀)`,
-  where `η = 1`; `ContinuousSpectralBasis.multiplier_spectralCutoff_eq_self`) and take values in
-  the diffusion polynomials of level `< 2^(k+2k₀+2)` (a frequency `< 2^(k+k₀+1)` has level
+* **A delayed projection scheme** (`ContinuousSpectralBasis.cutoffProjectionScheme`,
+  `ContinuousSpectralBasis.delayedBlockNorm_cutoffProjectionScheme`): fix `k₀` with `c ≤ 2^k₀`.
+  The operators `P_k = T_{η,k+k₀}` are bounded on `L_p` uniformly in `k`, fix the diffusion
+  polynomials of level `< 2^k` (a level `< 2^k` has frequency `≤ c 2^k ≤ 2^(k+k₀)`, where
+  `η = 1`; `ContinuousSpectralBasis.multiplier_spectralCutoff_eq_self`) and take values in the
+  diffusion polynomials of level `< 2^(k+2k₀+2)` (a frequency `< 2^(k+k₀+1)` has level
   `≤ c (2^(k+k₀+1) + 1) < 2^(k+2k₀+2)`;
   `ContinuousSpectralBasis.multiplier_spectralCutoff_mem_basisScheme`). So they form a delayed
   projection scheme with delay `2k₀ + 2` (`ApproximationScheme.DelayedProjectionScheme`).
@@ -39,12 +40,15 @@ in `L_p` for every `1 ≤ p ≤ ∞`, by smooth dyadic blocks.
   A finite block quasi-norm makes `T_{η,k+k₀} f` converge, and its limit is `f`; so no density
   hypothesis is needed, also for `p = ∞`.
 
-With the dyadic bump `φ(v) = η(v) - η(4v)`, the block is the multiplier
-`T_{η,k+1} - T_{η,k} = T_{φ,k+1}` (`ContinuousSpectralBasis.multiplier_sub`,
-`ContinuousSpectralBasis.multiplier_comp_mul_four`); the theorem is the identification of the
-Besov spaces defined by smooth spectral blocks with the approximation spaces of Coulhon,
-Kerkyacharian and Petrushev, J. Fourier Anal. Appl. 18 (2012), Definition 6.1 and
-Proposition 6.2.
+* **One multiplier per block** (`ContinuousSpectralBasis.memBesov_iff_dyadicBumpBlocks`): with
+  the dyadic bump `φ(v) = η(v) - η(4v)`, the block is the multiplier
+  `T_{η,k+1} - T_{η,k} = T_{φ,k+1}` (`ContinuousSpectralBasis.multiplier_dyadicBump`), so
+  `f ∈ B^s_{p,q}` iff `‖T_{η,k₀} f‖_p + ‖(2^(ks) ‖T_{φ,k+k₀+1} f‖_p)_k‖_{ℓ_q} < ∞`.
+
+The theorem is the analogue under the kernel bound of the identification of the Besov spaces
+defined by smooth spectral blocks with the approximation spaces, Coulhon, Kerkyacharian and
+Petrushev, J. Fourier Anal. Appl. 18 (2012), Definition 6.1 and Proposition 6.2; at `p = ∞` it
+holds in `L_∞` itself, where they work in the uniformly continuous bounded functions.
 -/
 
 @[expose] public section
@@ -63,64 +67,40 @@ variable {ι : Type*} {μ : Measure M} [IsFiniteMeasure μ] {B : ContinuousSpect
 
 /-! ### The cut-off multipliers as a delayed projection scheme -/
 
-/-- The arithmetic of the delay: for `c ≤ 2^k₀`, `c (√4 · 2^(k+k₀) + 1) < 2^(k+2k₀+2)`. With
-`a = 2^k ≥ 1` and `b = 2^k₀ ≥ 1` the left side is at most `b (2ab + 1) = 2ab² + b < 4ab²`. -/
-private theorem mul_sqrt_four_lt {k₀ : ℕ} (hk₀ : c ≤ 2 ^ k₀) (k : ℕ) :
-    c * (√4 * 2 ^ (k + k₀) + 1) < ((2 ^ (k + (2 * k₀ + 2)) : ℕ) : ℝ) := by
-  have h4 : √(4 : ℝ) = 2 := by
-    rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
-  have ha : (1 : ℝ) ≤ 2 ^ k := one_le_pow₀ one_le_two
-  have hb : (1 : ℝ) ≤ 2 ^ k₀ := one_le_pow₀ one_le_two
-  have hab : (1 : ℝ) ≤ 2 ^ k * 2 ^ k₀ := one_le_mul_of_one_le_of_one_le ha hb
-  have hlt : (2 : ℝ) ^ k₀ < 2 * (2 ^ k * 2 ^ k₀) * 2 ^ k₀ := by
-    nth_rewrite 1 [← one_mul ((2 : ℝ) ^ k₀)]
-    exact mul_lt_mul_of_pos_right (by linarith) (by positivity)
-  rw [h4]
-  push_cast
-  rw [pow_add, pow_add, pow_add, pow_mul']
-  calc c * (2 * (2 ^ k * 2 ^ k₀) + 1) ≤ 2 ^ k₀ * (2 * (2 ^ k * 2 ^ k₀) + 1) := by
-        gcongr
-    _ < 2 ^ k * ((2 ^ k₀) ^ 2 * 2 ^ 2) := by nlinarith
-
-/-- **The cut-off multipliers take values in diffusion polynomials**: for `c ≤ 2^k₀` and every
-`f ∈ L_p`, `T_{η,k+k₀} f` lies in the approximants of complexity `2^(k+2k₀+2)` of the scheme of
-the basis in `L_p`: `η(u) = 0` for `u > 4`, so only frequencies `ν_i ≤ 2^(k+k₀+1)` contribute,
-and their levels are `≤ c (2^(k+k₀+1) + 1) < 2^(k+2k₀+2)`. -/
-theorem multiplier_spectralCutoff_mem_basisScheme (hν : B.FrequencyBound ν c) {k₀ : ℕ}
-    (hk₀ : c ≤ 2 ^ k₀) (k : ℕ) (f : Lp ℂ p μ) :
-    B.multiplier ν spectralCutoff (k + k₀) f ∈ B.basisScheme.toLp p (2 ^ (k + (2 * k₀ + 2))) :=
-  multiplier_mem_basisScheme hν (R := 4)
-    (fun u hu => spectralCutoff_eq_zero (by rw [abs_of_pos (by linarith)]; exact hu.le))
-    (mul_sqrt_four_lt hk₀ k) f
-
-/-- **The cut-off multipliers fix the diffusion polynomials of low level**: for `c ≤ 2^k₀` and
-`a` in the approximants of complexity `2^k` of the scheme of the basis in `L_p`,
-`T_{η,k+k₀} a = a`, since every level `< 2^k` has frequency `≤ c 2^k ≤ 2^(k+k₀)`
-(`ContinuousSpectralBasis.multiplierBCF_spectralCutoff_toLp`). -/
-theorem multiplier_spectralCutoff_eq_self (hν : B.FrequencyBound ν c) {k₀ : ℕ}
-    (hk₀ : c ≤ 2 ^ k₀) {k : ℕ} {a : Lp ℂ p μ} (ha : a ∈ B.basisScheme.toLp p (2 ^ k)) :
-    B.multiplier ν spectralCutoff (k + k₀) a = a := by
-  obtain ⟨g, hg, rfl⟩ := FunctionScheme.mem_toLp_ofContinuous.1 ha
-  have hnk : c * ((2 ^ k : ℕ) : ℝ) ≤ 2 ^ (k + k₀) := by
-    push_cast
-    rw [pow_add, mul_comm]
-    exact mul_le_mul_of_nonneg_left hk₀ (by positivity)
-  have hreal : BoundedContinuousFunction.toLp (E := ℂ) p μ ℝ g =
-      BoundedContinuousFunction.toLp p μ ℂ g := rfl
-  rw [hreal, multiplier_apply, BoundedContinuousFunction.inclusionOfExponentLe_toLp,
-    multiplierBCF_spectralCutoff_toLp hν hnk hg]
-
 /-- **The cut-off multipliers form a delayed projection scheme**: under the kernel bound and for
 `c ≤ 2^k₀`, the operators `P_k = T_{η,k+k₀}` (as real-linear maps on `L_p`) are uniformly bounded
 (`ContinuousSpectralBasis.KernelBound.exists_norm_multiplier_le`), fix the approximants of
-complexity `2^k` and take values in those of complexity `2^(k+2k₀+2)` of the scheme of the basis
-in `L_p`: a delayed projection scheme with delay `2k₀ + 2`. -/
+complexity `2^k`, since `c 2^k ≤ 2^(k+k₀)`
+(`ContinuousSpectralBasis.multiplier_spectralCutoff_eq_self`), and take values in those of
+complexity `2^(k+2k₀+2)` of the scheme of the basis in `L_p`
+(`ContinuousSpectralBasis.multiplier_spectralCutoff_mem_basisScheme`): with `a = 2^k ≥ 1` and
+`b = 2^k₀ ≥ 1`, `c (2^(k+k₀+1) + 1) ≤ b (2ab + 1) = 2ab² + b < 4ab² = 2^(k+2k₀+2)`. So they form
+a delayed projection scheme with delay `2k₀ + 2`. -/
 noncomputable def cutoffProjectionScheme (hK : B.KernelBound ν) (hν : B.FrequencyBound ν c)
     {k₀ : ℕ} (hk₀ : c ≤ 2 ^ k₀) :
     (B.basisScheme.toLp p).DelayedProjectionScheme (2 * k₀ + 2) where
   P k := (B.multiplier ν spectralCutoff (k + k₀)).restrictScalars ℝ
-  mem k f := multiplier_spectralCutoff_mem_basisScheme hν hk₀ k f
-  proj _ _ ha := multiplier_spectralCutoff_eq_self hν hk₀ ha
+  mem k f := by
+    refine multiplier_spectralCutoff_mem_basisScheme hν ?_ f
+    have ha : (1 : ℝ) ≤ 2 ^ k := one_le_pow₀ one_le_two
+    have hb : (1 : ℝ) ≤ 2 ^ k₀ := one_le_pow₀ one_le_two
+    have hab : (1 : ℝ) ≤ 2 ^ k * 2 ^ k₀ := one_le_mul_of_one_le_of_one_le ha hb
+    have hlt : (2 : ℝ) ^ k₀ < 2 * (2 ^ k * 2 ^ k₀) * 2 ^ k₀ := by
+      nth_rewrite 1 [← one_mul ((2 : ℝ) ^ k₀)]
+      exact mul_lt_mul_of_pos_right (by linarith) (by positivity)
+    have h1 : (2 : ℝ) ^ (k + k₀ + 1) = 2 * (2 ^ k * 2 ^ k₀) := by rw [pow_succ, pow_add]; ring
+    have h2 : ((2 ^ (k + (2 * k₀ + 2)) : ℕ) : ℝ) = 4 * (2 ^ k * 2 ^ k₀) * 2 ^ k₀ := by
+      push_cast
+      rw [pow_add, pow_add, pow_mul']
+      ring
+    rw [h1, h2]
+    calc c * (2 * (2 ^ k * 2 ^ k₀) + 1) ≤ 2 ^ k₀ * (2 * (2 ^ k * 2 ^ k₀) + 1) := by gcongr
+      _ < 4 * (2 ^ k * 2 ^ k₀) * 2 ^ k₀ := by nlinarith
+  proj k _ ha := by
+    refine multiplier_spectralCutoff_eq_self hν ?_ ha
+    push_cast
+    rw [pow_add, mul_comm]
+    exact mul_le_mul_of_nonneg_left hk₀ (by positivity)
   bound := Classical.choose (hK.exists_norm_multiplier_le hν contDiff_spectralCutoff
     hasCompactSupport_spectralCutoff)
   norm_le k := by
@@ -136,7 +116,7 @@ theorem cutoffProjectionScheme_apply (hK : B.KernelBound ν) (hν : B.FrequencyB
 
 /-- **The block quasi-norm of the cut-off multipliers**: the block quasi-norm of the delayed
 projection scheme is `‖T_{η,k₀} f‖_p + ‖(2^(ks) ‖T_{η,k+k₀+1} f - T_{η,k+k₀} f‖_p)_k‖_{ℓ_q}`. -/
-theorem cutoffProjectionScheme_delayedBlockNorm (hK : B.KernelBound ν)
+theorem delayedBlockNorm_cutoffProjectionScheme (hK : B.KernelBound ν)
     (hν : B.FrequencyBound ν c) {k₀ : ℕ} (hk₀ : c ≤ 2 ^ k₀) (s : ℝ) (q : ℝ≥0∞) (f : Lp ℂ p μ) :
     (cutoffProjectionScheme hK hν hk₀).delayedBlockNorm s q f =
       ‖B.multiplier ν spectralCutoff k₀ f‖ₑ + lqNorm q (fun k => dyadicWeight s k *
@@ -188,8 +168,9 @@ spaces when `T_{η,k+k₀} f → f`
 block quasi-norm makes `T_{η,k+k₀} f` converge
 (`ApproximationScheme.DelayedProjectionScheme.exists_tendsto_of_delayedBlockNorm_ne_top`), and
 the limit is `f` (`ContinuousSpectralBasis.KernelBound.eq_of_tendsto_multiplier_spectralCutoff`).
-This is Coulhon–Kerkyacharian–Petrushev, J. Fourier Anal. Appl. 18 (2012), Definition 6.1 and
-Proposition 6.2, for `1 ≤ q ≤ ∞`. -/
+This is the analogue under the kernel bound of Coulhon–Kerkyacharian–Petrushev, J. Fourier Anal.
+Appl. 18 (2012), Definition 6.1 and Proposition 6.2, for `1 ≤ q ≤ ∞`; at `p = ∞` it holds in
+`L_∞` itself, where they work in the uniformly continuous bounded functions. -/
 theorem memBesov_iff_dyadicBlocks (hK : B.KernelBound ν) (hν : B.FrequencyBound ν c) {k₀ : ℕ}
     (hk₀ : c ≤ 2 ^ k₀) {s : ℝ} (hs : 0 < s) {q : ℝ≥0∞} (hq : 1 ≤ q) {f : Lp ℂ p μ} :
     B.basisScheme.MemBesov p s q f ↔
@@ -197,11 +178,27 @@ theorem memBesov_iff_dyadicBlocks (hK : B.KernelBound ν) (hν : B.FrequencyBoun
         ‖B.multiplier ν spectralCutoff (k + k₀ + 1) f -
           B.multiplier ν spectralCutoff (k + k₀) f‖ₑ) < ∞ := by
   set DP := cutoffProjectionScheme (p := p) hK hν hk₀
-  rw [memBesov_iff_memApprox, ← cutoffProjectionScheme_delayedBlockNorm hK hν hk₀]
+  rw [memBesov_iff_memApprox, ← delayedBlockNorm_cutoffProjectionScheme hK hν hk₀]
   refine ⟨DP.delayedBlockNorm_lt_top_of_memApprox hs.le hq, fun h => ?_⟩
   obtain ⟨g, hg⟩ := DP.exists_tendsto_of_delayedBlockNorm_ne_top hs hq h.ne
   have hgf : g = f := hK.eq_of_tendsto_multiplier_spectralCutoff hν hg
   rw [hgf] at hg
   exact (DP.memApprox_iff_delayedBlockNorm_lt_top hs hq hg).2 h
+
+/-- **Besov spaces of diffusion polynomials by one multiplier per block**: under the kernel bound,
+for `c ≤ 2^k₀`, `1 ≤ p ≤ ∞`, `s > 0` and `1 ≤ q ≤ ∞`, `f ∈ B^s_{p,q}` iff
+`‖T_{η,k₀} f‖_p + ‖(2^(ks) ‖T_{φ,k+k₀+1} f‖_p)_k‖_{ℓ_q} < ∞`, with the dyadic bump
+`φ(v) = η(v) - η(4v)` (`ContinuousSpectralBasis.dyadicBump`). The block is
+`T_{φ,k+k₀+1} = T_{η,k+k₀+1} - T_{η,k+k₀}` (`ContinuousSpectralBasis.multiplier_dyadicBump`), so
+this is `ContinuousSpectralBasis.memBesov_iff_dyadicBlocks`; it is the form of the Besov spaces by
+smooth spectral blocks of Coulhon–Kerkyacharian–Petrushev, J. Fourier Anal. Appl. 18 (2012),
+Definition 6.1. -/
+theorem memBesov_iff_dyadicBumpBlocks (hK : B.KernelBound ν) (hν : B.FrequencyBound ν c)
+    {k₀ : ℕ} (hk₀ : c ≤ 2 ^ k₀) {s : ℝ} (hs : 0 < s) {q : ℝ≥0∞} (hq : 1 ≤ q) {f : Lp ℂ p μ} :
+    B.basisScheme.MemBesov p s q f ↔
+      ‖B.multiplier ν spectralCutoff k₀ f‖ₑ + lqNorm q (fun k => dyadicWeight s k *
+        ‖B.multiplier ν dyadicBump (k + k₀ + 1) f‖ₑ) < ∞ := by
+  simp only [multiplier_dyadicBump hν, sub_apply]
+  exact memBesov_iff_dyadicBlocks hK hν hk₀ hs hq
 
 end ContinuousSpectralBasis

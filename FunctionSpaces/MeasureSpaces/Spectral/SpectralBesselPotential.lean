@@ -25,10 +25,14 @@ the kernel bound (`ContinuousSpectralBasis.KernelBound`) makes it bounded on eve
   (`ContinuousSpectralBasis.dyadicBump`), which vanishes for `|v| ≤ 1/4` and for `|v| ≥ 4`,
   `η(u) + ∑_{k=1}^K φ(u/4^k) = η(u/4^K)`, which is `1` for `|u| ≤ 4^K`
   (`ContinuousSpectralBasis.spectralCutoff_add_sum_dyadicBump`,
-  `ContinuousSpectralBasis.hasSum_dyadicBump`).
+  `ContinuousSpectralBasis.hasSum_dyadicBump`). The multiplier of the dyadic bump is a block of
+  the cut-off multipliers, `T_{φ,k+1} = T_{η,k+1} - T_{η,k}`
+  (`ContinuousSpectralBasis.multiplier_dyadicBump`).
 * **The weight** `w_r(u) = η(u) + (1 - η(u)) |u|^(-r/2)`
   (`ContinuousSpectralBasis.potentialWeight`) is smooth and positive, and
-  `(1 + u)^(-r/2) ≤ w_r(u) ≤ 5^(r/2) (1 + u)^(-r/2)` for `u ≥ 0` and `r ≥ 0`. With the smooth
+  `(1 + u)^(-r/2) ≤ w_r(u) ≤ 5^(r/2) (1 + u)^(-r/2)` for `u ≥ 0` and `r ≥ 0`; above a cut-off
+  scale it is the power, `(1 - η(u/4^K)) w_r(u) = (1 - η(u/4^K)) |u|^(-r/2)` for `K ≥ 1`
+  (`ContinuousSpectralBasis.one_sub_spectralCutoff_mul_potentialWeight`). With the smooth
   compactly supported functions `ψ_a(v) = φ(v) |v|^a` (`ContinuousSpectralBasis.rpowBump`),
   `h_r = ψ_{-r/2}`, `g_r = ψ_{r/2}` and `g_0(u) = η(u/4) / w_r(u)`
   (`ContinuousSpectralBasis.lowInvWeight`), for every real `u`
@@ -158,6 +162,17 @@ theorem potentialWeight_eq_one (r : ℝ) {u : ℝ} (hu : |u| ≤ 1) : potentialW
 theorem potentialWeight_eq_rpow (r : ℝ) {u : ℝ} (hu : 4 ≤ |u|) :
     potentialWeight r u = |u| ^ (-r / 2) := by
   rw [potentialWeight, spectralCutoff_eq_zero hu, sub_zero, one_mul, zero_add]
+
+/-- **The weight above a cut-off scale**: for `K ≥ 1`,
+`(1 - η(u/4^K)) w_r(u) = (1 - η(u/4^K)) |u|^(-r/2)`, since `η(u/4^K) = 1` for `|u| ≤ 4^K` and
+`w_r(u) = |u|^(-r/2)` for `|u| ≥ 4`. -/
+theorem one_sub_spectralCutoff_mul_potentialWeight (r u : ℝ) {K : ℕ} (hK1 : 1 ≤ K) :
+    (1 - spectralCutoff (u / 4 ^ K)) * potentialWeight r u =
+      (1 - spectralCutoff (u / 4 ^ K)) * |u| ^ (-r / 2) := by
+  rcases le_or_gt |u| (4 ^ K) with hu | hu
+  · rw [spectralCutoff_eq_one (by rw [Real.abs_div_four_pow, div_le_one (by positivity)]; exact hu),
+      sub_self, zero_mul, zero_mul]
+  · rw [potentialWeight_eq_rpow r ((le_self_pow₀ (by norm_num) (by omega)).trans hu.le)]
 
 /-- `w_r(u) > 0` for all real `r` and `u`. -/
 theorem potentialWeight_pos (r u : ℝ) : 0 < potentialWeight r u := by
@@ -442,9 +457,28 @@ theorem mem_lp_inv_potentialWeight_iff (hν : B.FrequencyBound ν c) {r : ℝ} (
 
 end FrequencyBound
 
-/-! ### The Bessel potential -/
+/-! ### The multipliers of the dyadic bump -/
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
+
+/-- **The blocks of the cut-off multipliers are multipliers of the dyadic bump**:
+`T_{φ,k+1} = T_{η,k+1} - T_{η,k}` for frequencies comparable to the levels, since
+`φ = η - η(4 ·)` (`ContinuousSpectralBasis.multiplier_sub`) and `T_{η(4 ·),k+1} = T_{η,k}`
+(`ContinuousSpectralBasis.multiplier_comp_mul_four`). -/
+theorem multiplier_dyadicBump (hν : B.FrequencyBound ν c) (k : ℕ) :
+    B.multiplier (p := p) ν dyadicBump (k + 1) =
+      B.multiplier ν spectralCutoff (k + 1) - B.multiplier ν spectralCutoff k := by
+  have hc4 : HasCompactSupport fun u => spectralCutoff (4 * u) :=
+    HasCompactSupport.intro (isCompact_closedBall (0 : ℝ) 1) fun u hu => by
+      rw [Metric.mem_closedBall, Real.dist_0_eq_abs, not_le] at hu
+      refine spectralCutoff_eq_zero ?_
+      rw [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 4)]
+      linarith
+  have hφ : dyadicBump = spectralCutoff - fun u => spectralCutoff (4 * u) :=
+    funext fun v => by simp only [dyadicBump, Pi.sub_apply]
+  rw [hφ, multiplier_sub hν hasCompactSupport_spectralCutoff hc4, multiplier_comp_mul_four]
+
+/-! ### The Bessel potential -/
 
 /-- **The coefficients commute with sums of operators**: if `∑_k S_k = S` in the operator norm of
 `L_p`, then `∑_k ⟨ẽ_i, S_k g⟩ = ⟨ẽ_i, S g⟩` for every `g ∈ L_p` and every `i`. -/

@@ -18,14 +18,15 @@ from which the dyadic multipliers of a Bessel potential are built
 
 * **Products with `|v|^a`** (`contDiff_mul_abs_rpow`): a `C^n` function that vanishes near `0`,
   times `|v|^a`, is `C^n` for every real `a`.
-* **Dyadic dilation** (`Real.abs_div_four_pow`): `|u/4^k| = |u|/4^k`.
+* **Dyadic dilation** (`Real.two_pow_sq_eq_four_pow`, `Real.abs_div_four_pow`): `(2^k)² = 4^k`
+  and `|u/4^k| = |u|/4^k`.
 * **Two forms of the Bessel weight** (`Real.one_add_sq_rpow_half_le_one_add_rpow`,
   `Real.one_add_rpow_le_two_rpow_mul_one_add_sq_rpow`): for `x ≥ 0` and `r ≥ 0`,
   `(1 + x²)^(r/2) ≤ (1 + x)^r ≤ 2^(r/2) (1 + x²)^(r/2)`. These are the `r`-th powers of the bounds
   `√(1 + x²) ≤ 1 + x ≤ √2 √(1 + x²)` of Mathlib's Japanese bracket (`sqrt_one_add_norm_sq_le`,
   `one_add_norm_le_sqrt_two_mul_sqrt`).
-* **Dyadic geometric series** (`Real.summable_two_rpow_neg_mul`): `(2^(-kr))_{k ∈ ℕ}` is summable
-  for `r > 0`.
+* **Dyadic geometric series** (`Real.two_rpow_neg_natCast_mul`, `Real.summable_two_rpow_neg_mul`):
+  `2^(-kr) = (2^(-r))^k`, and `(2^(-kr))_{k ∈ ℕ}` is summable for `r > 0`.
 -/
 
 @[expose] public section
@@ -45,6 +46,11 @@ theorem contDiff_mul_abs_rpow {n : ℕ∞} {f : ℝ → ℝ} (hf : ContDiff ℝ 
       (ContDiffAt.rpow_const_of_ne (p := a) (contDiffAt_abs hx) (abs_ne_zero.2 hx))
 
 namespace Real
+
+/-- `(2^k)² = 4^k`. -/
+theorem two_pow_sq_eq_four_pow (k : ℕ) : ((2 : ℝ) ^ k) ^ 2 = 4 ^ k := by
+  rw [pow_right_comm]
+  norm_num
 
 /-- `|u/4^k| = |u|/4^k`. -/
 theorem abs_div_four_pow (u : ℝ) (k : ℕ) : |u / 4 ^ k| = |u| / 4 ^ k := by
@@ -74,15 +80,17 @@ theorem one_add_rpow_le_two_rpow_mul_one_add_sq_rpow {x r : ℝ} (hx : 0 ≤ x) 
     _ ≤ (2 * (1 + x ^ 2)) ^ (r / 2) :=
         Real.rpow_le_rpow (by positivity) (by nlinarith [sq_nonneg (1 - x)]) (by linarith)
 
+/-- `2^(-kr) = (2^(-r))^k` for `k ∈ ℕ`. -/
+theorem two_rpow_neg_natCast_mul (k : ℕ) (r : ℝ) : (2 : ℝ) ^ (-(k : ℝ) * r) = (2 ^ (-r)) ^ k := by
+  rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num)]
+  congr 1
+  ring
+
 /-- The dyadic factors `2^(-kr)`, `k ∈ ℕ`, are summable for `r > 0`: a geometric series with
-ratio `2^(-r) < 1`. -/
+ratio `2^(-r) < 1` (`Real.two_rpow_neg_natCast_mul`). -/
 theorem summable_two_rpow_neg_mul {r : ℝ} (hr : 0 < r) :
     Summable fun k : ℕ => (2 : ℝ) ^ (-(k : ℝ) * r) := by
-  have h : ∀ k : ℕ, (2 : ℝ) ^ (-(k : ℝ) * r) = (2 ^ (-r)) ^ k := fun k => by
-    rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num)]
-    congr 1
-    ring
-  simp only [h]
+  simp only [two_rpow_neg_natCast_mul]
   exact summable_geometric_of_lt_one (by positivity)
     (Real.rpow_lt_one_of_one_lt_of_neg one_lt_two (by linarith))
 

@@ -168,6 +168,86 @@ Linearity and the identities hold almost everywhere by \Cref{lem:conv-assoc}, an
 \Cref{thm:young}.
 \end{proof}
 
+Schur's test bounds integral operators with general kernels on two measure spaces $X$ and $Y$;
+like Young's inequality, it rests on the weighted Jensen inequality.
+
+\begin{theorem}[Schur's test]
+\label{thm:schur-test}
+\lean{MeasureTheory.lintegral_rpow_lintegral_mul_le_of_schur,
+  MeasureTheory.aestronglyMeasurable_lintegral_mul,
+  MeasureTheory.eLpNorm_top_lintegral_mul_le_of_schur,
+  MeasureTheory.eLpNorm_lintegral_mul_le_of_schur, MeasureTheory.eLpNorm_integral_mul_le_of_schur}
+\leanok
+\uses{lem:weighted-jensen}
+Let $\mu$ and $\nu$ be $s$-finite measures on $X$ and $Y$, let $K : X \times Y \to \C$ be almost
+everywhere measurable, and let $A, B \in [0, \infty]$ with
+$\int_Y |K(x, y)| \, d\nu(y) \leq A$ for almost
+every $x \in X$ and $\int_X |K(x, y)| \, d\mu(x) \leq B$ for almost every $y \in Y$. Then for
+every $1 \leq p \leq \infty$ and every almost everywhere measurable $f : Y \to \C$,
+\[
+  \Bigl\| \int_Y K(\cdot, y) \, f(y) \, d\nu(y) \Bigr\|_{L_p(\mu)}
+  \leq A^{1 - 1/p} B^{1/p} \|f\|_{L_p(\nu)} ,
+\]
+with $1/\infty = 0$. For $1 \leq p < \infty$, an almost everywhere measurable
+$K : X \times Y \to [0, \infty]$ with the same two bounds and an almost everywhere measurable
+$f : Y \to [0, \infty]$,
+\[
+  \int_X \Bigl( \int_Y K(x, y) \, f(y) \, d\nu(y) \Bigr)^p d\mu(x)
+  \leq A^{p-1} B \int_Y f^p \, d\nu .
+\]
+For almost everywhere measurable $K : X \times Y \to [0, \infty]$ and $f : Y \to [0, \infty]$
+the function $x \mapsto \int_Y K(x, y) \, f(y) \, d\nu(y)$ is almost everywhere measurable.
+\end{theorem}
+
+\begin{proof}
+\leanok
+Let first $K, f \geq 0$ and $p < \infty$. For almost every $x$, \Cref{lem:weighted-jensen} with
+the weight $K(x, \cdot)$ and the bound by $A$ give
+$(\int_Y K(x, y) f(y) \, d\nu(y))^p \leq A^{p-1} \int_Y K(x, y) f(y)^p \, d\nu(y)$. Integrating
+over $x$ and exchanging the integrals by Tonelli's theorem, the bound by $B$ gives the second
+inequality, and its $p$-th root is the first one for $K, f \geq 0$. For $p = \infty$,
+$f \leq \|f\|_\infty$ almost everywhere, so $\int_Y K(x, y) f(y) \, d\nu(y) \leq A \|f\|_\infty$
+for almost every $x$. For complex $K$ and $f$,
+$|\int_Y K(x, y) f(y) \, d\nu(y)| \leq \int_Y |K(x, y)| \, |f(y)| \, d\nu(y)$ reduces the
+inequality to $|K|$ and $|f|$.
+\end{proof}
+
+The Lean project TauCeti~\cite{TauCeti} has Schur's test with the same shape of the statement:
+bounds in $[0, \infty]$, a separate row bound $A$ and column bound $B$, both required almost
+everywhere. Mathlib has no Schur test for integral operators.
+
+\begin{lemma}[Schur's test at one point]
+\label{lem:schur-test-pointwise}
+\lean{MeasureTheory.lintegral_mul_le_of_schur_row, MeasureTheory.enorm_integral_mul_le_of_schur_row}
+\leanok
+\uses{lem:weighted-jensen}
+Let $\nu$ be a measure on $Y$, let $1 \leq p \leq \infty$, and let $A, M \in [0, \infty]$.
+\begin{enumerate}
+  \item For all almost everywhere measurable $g, f : Y \to [0, \infty]$ with
+    $\int_Y g \, d\nu \leq A$ and
+    $g \leq M$ almost everywhere,
+    $\int_Y g f \, d\nu \leq A^{1 - 1/p} M^{1/p} \|f\|_{L_p(\nu)}$.
+  \item For all almost everywhere measurable $g, f : Y \to \C$ with $\int_Y |g| \, d\nu \leq A$
+    and $|g| \leq M$ almost everywhere,
+    \[
+      \Bigl| \int_Y g \, f \, d\nu \Bigr| \leq A^{1 - 1/p} M^{1/p} \|f\|_{L_p(\nu)} .
+    \]
+\end{enumerate}
+Here $1/\infty = 0$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) For $p < \infty$, \Cref{lem:weighted-jensen} with the weight $g$ gives
+$(\int_Y g f \, d\nu)^p \leq A^{p-1} \int_Y g f^p \, d\nu \leq A^{p-1} M \int_Y f^p \, d\nu$;
+take the $p$-th root. For $p = \infty$, $f \leq \|f\|_\infty$ almost everywhere, so
+$\int_Y g f \, d\nu \leq A \|f\|_\infty$. (2) follows from (1) with $|g|$ and $|f|$, since
+$|\int_Y g f \, d\nu| \leq \int_Y |g| \, |f| \, d\nu$.
+\end{proof}
+
+For a kernel $K$ on $X \times Y$ and the row $g = K(x, \cdot)$, the lemma bounds the integral
+operator at the point $x$, hence from $L_p$ to $L_\infty$ when the bounds hold for every row.
+
 \section{Approximate identities}
 
 In this section $V$ is a finite-dimensional real inner product space of dimension $n$ with
@@ -207,6 +287,7 @@ restricts to $S$. The last identity is $\|r^{-1} u\| = r^{-1} \|u\|$.
 \begin{lemma}[Dilations]
 \label{lem:dilate}
 \lean{Rd.dilate, Rd.integrable_dilate, Rd.integral_dilate, Rd.lintegral_enorm_dilate,
+  Rd.integral_norm_dilate,
   Rd.eLpNorm_dilate_one, Rd.conv_dilate_apply, Rd.ae_integrable_dilate_mul, Rd.continuous_dilate,
   Rd.bddAbove_dilate,
   Rd.hasCompactSupport_dilate, Rd.smul_mem_tsupport_of_mem_tsupport_dilate,
@@ -338,6 +419,36 @@ Let $c > 0$ and $\Phi \colon V \to \C$.
 \leanok
 Substitute $y = c x$ and use $\langle c x, c^{-1} \xi \rangle = \langle x, \xi \rangle$.
 \end{proof}
+
+\begin{lemma}[A radial kernel on $\R^n$]
+\label{lem:radial-kernel}
+\lean{Rd.radialSymbol, Rd.contDiff_radialSymbol, Rd.hasCompactSupport_radialSymbol,
+  Rd.radialSymbolSchwartz, Rd.radialKernel, Rd.radialKernel_eq_fourierInv_radialSymbolSchwartz,
+  Rd.integrable_radialKernel, Rd.fourier_radialKernel, Rd.fourier_dilate_radialKernel}
+\leanok
+\uses{lem:dilate, lem:fourier-dilate}
+Let $V$ be a real inner product space of finite dimension $n$, let $h : \R \to \R$ be smooth with
+compact support, and let $\Phi = \mathcal{F}^{-1} G$ be the inverse Fourier transform of
+$G(\xi) = h(|\xi|^2)$. Then $\Phi$ is integrable and $\mathcal{F}\Phi = G$. For every $k \in \N$
+the dilation $\Phi_{2^k}(y) = 2^{kn} \Phi(2^k y)$ (\Cref{lem:dilate}) satisfies
+\[
+  \mathcal{F}\Phi_{2^k}(\xi) = h(|\xi|^2/4^k) \qquad \text{for every } \xi \in V .
+\]
+\end{lemma}
+
+\begin{proof}
+\leanok
+$G$ is smooth, since $\xi \mapsto |\xi|^2$ is, and $G(\xi) = 0$ for $|\xi| > \max(R, 1)$ if
+$h(u) = 0$ for $|u| \geq R$. So $G$ is a Schwartz function (Mathlib's
+\texttt{HasCompactSupport.\allowbreak toSchwartzMap}), hence so is $\Phi$, and Fourier inversion on
+the Schwartz space gives $\mathcal{F}\Phi = G$. By \Cref{lem:fourier-dilate},
+$\mathcal{F}\Phi_{2^k}(\xi) = \mathcal{F}\Phi(2^{-k}\xi) = h(|\xi|^2/4^k)$, since
+$|2^{-k} \xi|^2 = |\xi|^2/4^k$.
+\end{proof}
+
+The dilations keep the $L_1$ norm, $\|\Phi_{2^k}\|_1 = \|\Phi\|_1$ (\Cref{lem:dilate}). On the
+torus these kernels represent the smooth radial Fourier multipliers as convolutions
+(\Cref{prop:torus-multiplier-convolution}).
 
 \begin{lemma}[Fourier transforms of convolutions]
 \label{lem:fourier-conv}

@@ -228,7 +228,11 @@ theory.
   in place of `N₀`: DeVore, Acta Numer. 7 (1998), §4.3, Theorem 1;
   `InterpCouple.JacksonBernsteinData.memKMethod_smoothnessCouple_iff`). Bernstein's half
   telescopes near-best approximants in the `ρ`-th power of `Y`, a finite sum, so the theorem
-  holds in every abelian group.
+  holds in every abelian group. For a smoothness space `ι : Y → X` of an approximation scheme the
+  quotient norm `inf {‖y‖ : ι y = f}` satisfies both inequalities in the complexity couple, so
+  `A^s_q = (X, ι(Y))_{s/r,q}` for every `0 < q ≤ ∞`, with the range couple
+  `(‖f‖, ‖f‖ + inf {‖y‖ : ι y = f})` (`InterpCouple.rangeCouple`,
+  `ApproximationScheme.SmoothnessSpace.memApprox_iff_memKMethod_rangeCouple`).
 * **Block decompositions.** In a Banach space, for `s > 0` and `1 ≤ q ≤ ∞`, `f ∈ A^s_q` iff
   `f = ∑_k g_k` with blocks `g_k ∈ A_{2^k}` and `(2^(ks) ‖g_k‖)_k ∈ ℓ_q`; the infimum over
   such decompositions is an equivalent quasi-norm
@@ -273,7 +277,8 @@ theory.
   `ApproximationScheme.DelayedProjectionScheme.approxNormDyadic_le_delayedBlockNorm`). In a complete
   space a finite block quasi-norm makes `(P_k f)_k` converge
   (`ApproximationScheme.DelayedProjectionScheme.exists_tendsto_of_delayedBlockNorm_ne_top`).
-  Smooth spectral cut-offs are such maps.
+  Smooth spectral cut-offs and, for `1 ≤ p < ∞`, the de la Vallée Poussin operators on the torus
+  are such maps.
 * **Sequence spaces.** For `0 < q ≤ r ≤ ∞` and every sequence `a` in `[0, ∞]`,
   `‖a‖_{ℓ_r} ≤ ‖a‖_{ℓ_q}` (`ENNReal.lqNorm_le_lqNorm_of_le`), and for `q ≥ 1` the norm of a
   series of sequences is at most the series of the norms (`ENNReal.lqNorm_tsum_le`). For
@@ -349,7 +354,7 @@ Paths are relative to `ApproximationSpaces/`, without `.lean`.
 | The blocks of near-best sequences, near-best sequences with their tolerances, the quasi-triangle inequality of `ρ`-normed couples, moduli compatible with a `ρ`-normed couple, coincidence of `E_{s,q}` with the classical space | ✅ | ✗ | `Interpolation/EFunctionalModuli` |
 | Homogeneity of the E-functional, embeddings of the dyadic norms in the smoothness and the fine index, additive maps, Pietsch's form of a couple and its equivalence with the dyadic norm | ✅ | ✗ | `Interpolation/EFunctionalSpaces` |
 | Couples of E-spaces, Jackson's and Bernstein's half, `E_{s,q} = (N₀, E_{r,q₁})_{s/r,q}` for every fine index, reiteration of E-spaces for fine indices ≥ 1 | ✅ | ✗ | `Interpolation/EFunctionalRepresentation` |
-| Jackson's and Bernstein's inequalities for a quasi-normed couple, the couple `(N₀, N₀ + Y)`, the Jackson–Bernstein theorem `E_{s,q} = (N₀, N₀ + Y)_{s/r,q}` for every fine index, classical spaces of a modulus compatible with a `ρ`-normed couple as interpolation spaces | ✅ | ✗ | `Interpolation/EFunctionalJacksonBernstein` |
+| Jackson's and Bernstein's inequalities for a quasi-normed couple, the couple `(N₀, N₀ + Y)`, the Jackson–Bernstein theorem `E_{s,q} = (N₀, N₀ + Y)_{s/r,q}` for every fine index, classical spaces of a modulus compatible with a `ρ`-normed couple as interpolation spaces, approximation spaces of a smoothness space for every fine index through the range couple | ✅ | ✗ | `Interpolation/EFunctionalJacksonBernstein` |
 | Moduli compatible with a scheme, coincidence with the classical space, interpolation of the classical spaces | ✅ | ✗ | `Moduli` |
 | Block decompositions, series moved up by a number of levels, projection schemes and dyadic blocks, delayed projection schemes | ✅ | ✗ | `Decompositions/Blocks`, `Decompositions/Projection`, `Decompositions/DelayedProjection` |
 | Block decompositions of the spaces `E_{s,q}` of a quasi-normed couple with subadditive `N₀^ρ`, the blocks of near-best sequences, partial sums and tails in every abelian group | ✅ | ✗ | `Decompositions/EFunctionalBlocks` |
