@@ -35,6 +35,7 @@ public import ApproximationSpaces.Interpolation.EFunctionalSpaces
 public import ApproximationSpaces.Interpolation.EFunctionalRepresentation
 public import ApproximationSpaces.Interpolation.EFunctionalJacksonBernstein
 public import ApproximationSpaces.Decompositions.Projection
+public import ApproximationSpaces.Decompositions.DelayedProjection
 public import ApproximationSpaces.Decompositions.Blocks
 public import ApproximationSpaces.Decompositions.EFunctionalBlocks
 public import ApproximationSpaces.Decompositions.Synthesis
@@ -245,6 +246,10 @@ in the root namespace.
 
 * `ApproximationSpaces.Decompositions.Projection`: schemes with uniformly bounded projections
   `ProjectionScheme` and the characterisation of `A^s_q` by dyadic blocks.
+* `ApproximationSpaces.Decompositions.DelayedProjection`: delayed projection schemes
+  `DelayedProjectionScheme`, bounded maps `P_k` into `A (2^(k+m))` that fix `A (2^k)`, and the
+  characterisation of `A^s_q` by their blocks `P_{k+1} f - P_k f`
+  (`DelayedProjectionScheme.memApprox_iff_delayedBlockNorm_lt_top`).
 * `ApproximationSpaces.Decompositions.Blocks`: the characterisation of `A^s_q` by block
   decompositions `f = ∑ g_k` with `g_k ∈ A (2^k)` (`memApprox_iff_blockDecompNorm_lt_top`).
 * `ApproximationSpaces.Decompositions.EFunctionalBlocks`: block decompositions for a

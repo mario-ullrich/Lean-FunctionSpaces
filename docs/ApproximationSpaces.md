@@ -265,6 +265,15 @@ theory.
   `⋃ A_n` is dense, then for `s > 0`, `f ∈ A^s_q` iff
   `‖P_1 f‖ + ‖(2^(ks) ‖P_{2^(k+1)} f - P_{2^k} f‖)_k‖_{ℓ_q} < ∞`
   (`ApproximationScheme.ProjectionScheme.memApprox_iff_blockNorm_lt_top_of_dense`).
+* **Delayed projection schemes.** If bounded linear maps `P_k` with `‖P_k‖ ≤ M` take values in
+  `A_{2^(k+m)}` and fix `A_{2^k}`, then for `s > 0`, `1 ≤ q ≤ ∞` and `P_k f → f`, `f ∈ A^s_q` iff
+  `‖P_0 f‖ + ‖(2^(ks) ‖P_{k+1} f - P_k f‖)_k‖_{ℓ_q} < ∞`; the delay `m` costs the factor
+  `2^(ms)` in the constant
+  (`ApproximationScheme.DelayedProjectionScheme.memApprox_iff_delayedBlockNorm_lt_top`,
+  `ApproximationScheme.DelayedProjectionScheme.approxNormDyadic_le_delayedBlockNorm`). In a complete
+  space a finite block quasi-norm makes `(P_k f)_k` converge
+  (`ApproximationScheme.DelayedProjectionScheme.exists_tendsto_of_delayedBlockNorm_ne_top`).
+  Smooth spectral cut-offs are such maps.
 * **Sequence spaces.** For `0 < q ≤ r ≤ ∞` and every sequence `a` in `[0, ∞]`,
   `‖a‖_{ℓ_r} ≤ ‖a‖_{ℓ_q}` (`ENNReal.lqNorm_le_lqNorm_of_le`), and for `q ≥ 1` the norm of a
   series of sequences is at most the series of the norms (`ENNReal.lqNorm_tsum_le`). For
@@ -342,7 +351,7 @@ Paths are relative to `ApproximationSpaces/`, without `.lean`.
 | Couples of E-spaces, Jackson's and Bernstein's half, `E_{s,q} = (N₀, E_{r,q₁})_{s/r,q}` for every fine index, reiteration of E-spaces for fine indices ≥ 1 | ✅ | ✗ | `Interpolation/EFunctionalRepresentation` |
 | Jackson's and Bernstein's inequalities for a quasi-normed couple, the couple `(N₀, N₀ + Y)`, the Jackson–Bernstein theorem `E_{s,q} = (N₀, N₀ + Y)_{s/r,q}` for every fine index, classical spaces of a modulus compatible with a `ρ`-normed couple as interpolation spaces | ✅ | ✗ | `Interpolation/EFunctionalJacksonBernstein` |
 | Moduli compatible with a scheme, coincidence with the classical space, interpolation of the classical spaces | ✅ | ✗ | `Moduli` |
-| Block decompositions, series moved up by a number of levels, projection schemes and dyadic blocks | ✅ | ✗ | `Decompositions/Blocks`, `Decompositions/Projection` |
+| Block decompositions, series moved up by a number of levels, projection schemes and dyadic blocks, delayed projection schemes | ✅ | ✗ | `Decompositions/Blocks`, `Decompositions/Projection`, `Decompositions/DelayedProjection` |
 | Block decompositions of the spaces `E_{s,q}` of a quasi-normed couple with subadditive `N₀^ρ`, the blocks of near-best sequences, partial sums and tails in every abelian group | ✅ | ✗ | `Decompositions/EFunctionalBlocks` |
 | Synthesis with decay, atomic systems, `b^s_{p,q}`, atomic characterisation | ✅ | ✗ | `Decompositions/Synthesis`, `Decompositions/Atomic` |
 | Trace theorem: extension, transfer, surjectivity | ✅ | ✗ | `Trace` |

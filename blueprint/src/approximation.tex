@@ -4671,6 +4671,113 @@ $f - P_{2^k} f = \sum_{i \geq 0} \Delta_{k+i} f$, so $E_{2^k}(f) \leq \sum_{i \g
 Hardy inequality concludes.
 \end{proof}
 
+Smooth operators such as the cut-off multipliers of \Cref{sec:smooth-dyadic-blocks} fix the
+approximants of complexity $2^k$ and take values in the approximants of a larger complexity
+$2^{k+m}$. The characterisation by dyadic blocks extends to them; the delay $m$ enters the
+constant.
+
+\begin{definition}[Delayed projection scheme]
+\label{def:delayed-projection-scheme}
+\lean{ApproximationScheme.DelayedProjectionScheme,
+  ApproximationScheme.DelayedProjectionScheme.enorm_apply_le_bound,
+  ApproximationScheme.ProjectionScheme.toDelayedProjectionScheme}
+\leanok
+\uses{def:scheme, def:projection-scheme}
+Let $m \in \N$. A \emph{delayed projection scheme} with delay $m$ for $A$ is a sequence of
+bounded linear maps $P_k : X \to X$, $k \in \N$, with $P_k(X) \subseteq A_{2^{k+m}}$,
+$P_k a = a$ for every $a \in A_{2^k}$, and $\|P_k\| \leq M$ for all $k$, for some $M \geq 0$.
+For every projection scheme $(P_n)$ for $A$ with bound $M$ (\Cref{def:projection-scheme}), the
+maps $P_{2^k}$, $k \in \N$, form a delayed projection scheme with delay $0$ and bound $M$.
+\end{definition}
+
+\begin{lemma}[Lebesgue inequality with delay]
+\label{lem:delayed-lebesgue}
+\lean{ApproximationScheme.DelayedProjectionScheme.approxError_add_le_enorm_sub,
+  ApproximationScheme.DelayedProjectionScheme.enorm_sub_le_approxError_pow,
+  ApproximationScheme.DelayedProjectionScheme.tendsto_apply_of_mem_closure}
+\leanok
+\uses{def:delayed-projection-scheme, def:error, lem:error-tendsto, lem:lebesgue-one-operator}
+Let $(P_k)$ be a delayed projection scheme for $A$ with delay $m$ and bound $M$. For every
+$k \in \N$ and $f \in X$,
+\[
+  E_{2^{k+m}}(f) \leq \|f - P_k f\| \leq (1 + M) \, E_{2^k}(f) .
+\]
+If $f$ lies in the closure of $\bigcup_n A_n$, then $P_k f \to f$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The first inequality holds since $P_k f \in A_{2^{k+m}}$. For $a \in A_{2^k}$, $P_k a = a$, so
+\Cref{lem:lebesgue-one-operator} with $C = M$ gives $\|f - P_k f\| \leq (1 + M) \|f - a\|$. The
+last statement follows from $E_n(f) \to 0$ (\Cref{lem:error-tendsto}).
+\end{proof}
+
+\begin{definition}[Blocks of a delayed projection scheme]
+\label{def:delayed-blocks}
+\lean{ApproximationScheme.DelayedProjectionScheme.delayedBlock,
+  ApproximationScheme.DelayedProjectionScheme.delayedBlockNorm,
+  ApproximationScheme.ProjectionScheme.delayedBlockNorm_toDelayedProjectionScheme}
+\leanok
+\uses{def:delayed-projection-scheme, def:lq-norm, def:blocks}
+For a delayed projection scheme $(P_k)$, $k \in \N$ and $f \in X$, the \emph{block} is
+$\Delta_k f = P_{k+1} f - P_k f$. For $s \in \R$ and $1 \leq q \leq \infty$,
+\[
+  \|f\|^{\mathrm{bl}}_{s,q} = \|P_0 f\| + \bigl\| \bigl(2^{ks} \|\Delta_k f\|\bigr)_k
+  \bigr\|_{\ell_q} .
+\]
+For the delayed projection scheme $(P_{2^k})_k$ of a projection scheme $(P_n)$ these are the dyadic
+blocks and the block quasi-norm of \Cref{def:blocks}.
+\end{definition}
+
+\begin{theorem}[Characterisation by the blocks of a delayed projection scheme]
+\label{thm:delayed-blocks}
+\lean{ApproximationScheme.DelayedProjectionScheme.enorm_delayedBlock_le,
+  ApproximationScheme.DelayedProjectionScheme.delayedBlockNorm_le_approxNormDyadic,
+  ApproximationScheme.DelayedProjectionScheme.enorm_sub_le_tsum_delayedBlock,
+  ApproximationScheme.DelayedProjectionScheme.approxNormDyadic_le_delayedBlockNorm,
+  ApproximationScheme.DelayedProjectionScheme.exists_tendsto_of_delayedBlockNorm_ne_top,
+  ApproximationScheme.DelayedProjectionScheme.delayedBlockNorm_lt_top_of_memApprox,
+  ApproximationScheme.DelayedProjectionScheme.memApprox_iff_delayedBlockNorm_lt_top}
+\leanok
+\uses{def:delayed-blocks, lem:delayed-lebesgue, lem:hardy, lem:lq-basic, def:dyadic-norm,
+  thm:dyadic-norm}
+Let $(P_k)$ be a delayed projection scheme for $A$ with delay $m$ and bound $M$, let $s \in \R$
+and $1 \leq q \leq \infty$. For every $f \in X$,
+\[
+  \|f\|^{\mathrm{bl}}_{s,q} \leq (M + 2(1 + M)) \, \|f\|^{\mathrm{dy}}_{A^s_q} .
+\]
+If $s \geq 0$ and $P_k f \to f$, then
+\[
+  \|f\|^{\mathrm{dy}}_{A^s_q} \leq (1 - 2^{-s})^{-1} \, (1 + 2^{ms}) \, \|f\|^{\mathrm{bl}}_{s,q} .
+\]
+If $X$ is complete, $s > 0$ and $\|f\|^{\mathrm{bl}}_{s,q} < \infty$, then $(P_k f)_k$
+converges. In particular, if $s > 0$ and $P_k f \to f$, then $f \in A^s_q$ if and only if
+$\|f\|^{\mathrm{bl}}_{s,q} < \infty$.
+\end{theorem}
+
+\begin{proof}
+\leanok
+By \Cref{lem:delayed-lebesgue}, $\|\Delta_k f\| \leq \|f - P_{k+1} f\| + \|f - P_k f\| \leq
+2(1 + M) E_{2^k}(f)$, and $\|P_0 f\| \leq M \|f\|$; this gives the first inequality. Let
+$P_k f \to f$. Then $f - P_k f = \sum_{i \geq 0} \Delta_{k+i} f$, so
+$\|f\| \leq \|P_0 f\| + \sum_{i \geq 0} \|\Delta_i f\| \leq (1 - 2^{-s})^{-1}
+\|f\|^{\mathrm{bl}}_{s,q}$ by \Cref{lem:hardy}. Let $x_j = 0$ for $j < m$ and
+$x_j = P_{j-m} f$ for $j \geq m$. Then $x_j \in A_{2^j}$ and $x_j \to f$, so
+$E_{2^j}(f) \leq \|f - x_j\| \leq \sum_{i \geq 0} d_{j+i}$ with $d_j = \|x_{j+1} - x_j\|$. The
+sequence $(d_j)$ is $\|P_0 f\|$ at $j = m - 1$, $\|\Delta_{j-m} f\|$ for $j \geq m$, and $0$
+otherwise. The first Hardy inequality (\Cref{lem:hardy}) gives
+$\|(2^{js} E_{2^j}(f))_j\|_{\ell_q} \leq (1 - 2^{-s})^{-1} \|(2^{js} d_j)_j\|_{\ell_q}$, and
+$2^{(m-1)s} \leq 2^{ms}$ and the shift by $m$ places (\Cref{lem:hardy}) give
+$\|(2^{js} d_j)_j\|_{\ell_q} \leq 2^{ms} \|f\|^{\mathrm{bl}}_{s,q}$. If
+$\|f\|^{\mathrm{bl}}_{s,q} < \infty$ and $s > 0$, then $\sum_k \|\Delta_k f\| < \infty$ by
+\Cref{lem:hardy}, so $(P_k f)_k$ is a Cauchy sequence. The last statement follows with
+\Cref{thm:dyadic-norm}.
+\end{proof}
+
+For $m = 0$ and the delayed projection scheme of a projection scheme, the first inequality is the
+first inequality of \Cref{thm:blocks}, and the second holds with the constant
+$2 (1 - 2^{-s})^{-1}$.
+
 \section{Synthesis with decay and atoms}
 
 Atoms of a function space lie in no fixed set of approximants. Their blocks satisfy a weaker
@@ -7816,6 +7923,140 @@ $\|f - P_{2^k} f\|_2 \leq 2^{-ks} \|c\|$ (\Cref{prop:spectral-jackson-bernstein}
 a geometric sequence since $D/2 < s$. So $(S_{2^k} f)_k$ converges uniformly to a bounded
 continuous $g$, and the class of $g$ is the $L_2$ limit $\lim_k P_{2^k} f = f$.
 \end{proof}
+
+\section{Smooth dyadic blocks of diffusion polynomials}
+\label{sec:smooth-dyadic-blocks}
+
+Let $(e_i, \lambda)$ be a continuous spectral basis of $L_2(\mu)$ with bounded continuous
+representatives $\tilde e_i$ (\Cref{def:continuous-spectral-basis}). This section describes the
+Besov spaces $\Besov{s}{p}{q}(M)$ of the scheme of the basis, $1 \leq p \leq \infty$, by smooth
+dyadic blocks: differences of the cut-off multipliers $T_{\eta,k}$ of
+\Cref{sec:diffusion-polynomials-lp}. The statements use frequencies $\nu_i \geq 0$ comparable to
+the levels with constant $c \geq 1$, that is $\lambda(i) \leq c (\nu_i + 1)$ and
+$\nu_i \leq c (\lambda(i) + 1)$ for every $i$ (\Cref{def:frequency-bound}), the spectral
+multipliers $T_{h,k} f = \sum_i h(\nu_i^2/4^k) \langle \tilde e_i, f \rangle \tilde e_i$
+(\Cref{def:spectral-multiplier}), the kernel bound (\Cref{def:kernel-bound}), and the spectral
+cut-off $\eta$, a smooth function with $\eta = 1$ on $[-1, 1]$ and $\eta = 0$ outside $(-4, 4)$
+(\Cref{def:spectral-cutoff}).
+
+\begin{lemma}[The cut-off multipliers as a delayed projection scheme]
+\label{lem:cutoff-delayed-projection}
+\lean{ContinuousSpectralBasis.multiplier_spectralCutoff_mem_basisScheme,
+  ContinuousSpectralBasis.multiplier_spectralCutoff_eq_self,
+  ContinuousSpectralBasis.cutoffProjectionScheme,
+  ContinuousSpectralBasis.cutoffProjectionScheme_apply,
+  ContinuousSpectralBasis.cutoffProjectionScheme_delayedBlockNorm}
+\leanok
+\uses{def:frequency-bound, def:spectral-multiplier, lem:spectral-multiplier, def:spectral-cutoff,
+  lem:diffusion-reproducing, thm:multiplier-uniform-bound, def:kernel-bound,
+  def:delayed-projection-scheme, def:delayed-blocks, lem:function-scheme-inclusion}
+Let $(\nu_i)$ be frequencies comparable to the levels with constant $c \geq 1$
+(\Cref{def:frequency-bound}), let $1 \leq p \leq \infty$, and let $k_0 \in \N$ with
+$c \leq 2^{k_0}$. Let $T_{\eta,k} f = \sum_i \eta(\nu_i^2/4^k) \langle \tilde e_i, f \rangle
+\tilde e_i$ be the spectral multipliers (\Cref{def:spectral-multiplier}) of the spectral cut-off
+$\eta$ (\Cref{def:spectral-cutoff}), and $S^{(p)}_n$ the sets of the scheme of the basis in
+$L_p(\mu)$.
+\begin{enumerate}
+  \item For every $k \in \N$ and $f \in L_p(\mu)$, $T_{\eta,k+k_0} f \in S^{(p)}_{2^{k+2k_0+2}}$.
+  \item For every $k \in \N$ and $a \in S^{(p)}_{2^k}$, $T_{\eta,k+k_0} a = a$.
+  \item If moreover the kernel bound holds (\Cref{def:kernel-bound}), then the operators
+    $P_k = T_{\eta,k+k_0}$, $k \in \N$, form a delayed projection scheme with delay $2k_0 + 2$
+    for the scheme of the basis in $L_p(\mu)$ (\Cref{def:delayed-projection-scheme}), and its
+    block quasi-norm (\Cref{def:delayed-blocks}) is
+    \[
+      \|f\|^{\mathrm{bl}}_{s,q} = \|T_{\eta,k_0} f\|_p + \bigl\| \bigl( 2^{ks}
+      \|T_{\eta,k+k_0+1} f - T_{\eta,k+k_0} f\|_p \bigr)_k \bigr\|_{\ell_q}
+    \]
+    for every $f \in L_p(\mu)$, $s \in \R$ and $1 \leq q \leq \infty$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) The cut-off vanishes on $(4, \infty)$, and $c (\sqrt{4} \, 2^{k+k_0} + 1) < 2^{k+2k_0+2}$:
+with $a = 2^k \geq 1$ and $b = 2^{k_0} \geq 1$, $c (2ab + 1) \leq b (2ab + 1) = 2ab^2 + b
+< 4ab^2$. So \Cref{lem:spectral-multiplier}(3) with $R = 4$ applies. (2) The element $a$ is the
+class of some $g \in \mathcal{E}_{2^k}$ (\Cref{lem:function-scheme-inclusion}), and
+$c \, 2^k \leq 2^{k+k_0}$, so $T_{\eta,k+k_0} g = g$ by \Cref{lem:diffusion-reproducing}.
+(3) The operators are bounded uniformly in $k$ (\Cref{thm:multiplier-uniform-bound}), and (1) and
+(2) are the other two conditions. The block quasi-norm is that of \Cref{def:delayed-blocks} with
+$P_0 = T_{\eta,k_0}$ and $\Delta_k = T_{\eta,k+k_0+1} - T_{\eta,k+k_0}$.
+\end{proof}
+
+The delay comes from the two comparisons of frequencies and levels: a level $< 2^k$ has frequency
+at most $c \, 2^k \leq 2^{k+k_0}$, where $\eta(\nu_i^2/4^{k+k_0}) = 1$, and a frequency
+$< 2^{k+k_0+1}$, the range where $\eta(\nu_i^2/4^{k+k_0})$ can be nonzero, has level less than
+$2^{k+2k_0+2}$.
+
+\begin{lemma}[The limit of the cut-off multipliers]
+\label{lem:cutoff-limit}
+\lean{ContinuousSpectralBasis.tendsto_spectralCoeff_multiplier_spectralCutoff,
+  ContinuousSpectralBasis.KernelBound.eq_of_tendsto_multiplier_spectralCutoff}
+\leanok
+\uses{def:frequency-bound, def:basis-coefficients, lem:spectral-multiplier,
+  lem:diffusion-reproducing, def:kernel-bound, thm:cutoff-convergence-lp, def:spectral-multiplier,
+  def:spectral-cutoff}
+Let $(\nu_i)$ be frequencies comparable to the levels with constant $c \geq 1$
+(\Cref{def:frequency-bound}), let $1 \leq p \leq \infty$ and $f \in L_p(\mu)$, and let
+$T_{\eta,k}$ be the spectral multipliers (\Cref{def:spectral-multiplier}) of the spectral cut-off
+$\eta$ (\Cref{def:spectral-cutoff}). Then
+$\langle \tilde e_i, T_{\eta,k} f \rangle \to \langle \tilde e_i, f \rangle$ as $k \to \infty$, for
+every $i \in \iota$. If moreover the kernel bound holds (\Cref{def:kernel-bound}), $k_0 \in \N$,
+$g \in L_p(\mu)$, and $T_{\eta,k+k_0} f \to g$ in $L_p(\mu)$ as $k \to \infty$, then $g = f$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The coefficient of $T_{\eta,k} f$ is $\eta(\nu_i^2/4^k) \langle \tilde e_i, f \rangle$
+(\Cref{lem:spectral-multiplier}(2)), and $\eta(\nu_i^2/4^k) = 1$ once
+$c (\lambda(i) + 1) \leq 2^k$ (\Cref{lem:diffusion-reproducing}). The coefficients are bounded
+linear functionals on $L_p(\mu)$ (\Cref{def:basis-coefficients}), so $g$ has the coefficients of
+$f$, and $g = f$ by \Cref{thm:cutoff-convergence-lp}(3).
+\end{proof}
+
+Coulhon, Kerkyacharian and Petrushev define Besov spaces by smooth spectral blocks and prove that
+they are the approximation spaces of the spectral spaces, for $1 \leq p \leq \infty$ and
+$0 < q \leq \infty$~\cite[Definition~6.1 and Proposition~6.2]{CoulhonKerkyacharianPetrushev2012}.
+The next theorem is this identification for the diffusion polynomials and $1 \leq q \leq \infty$,
+with the blocks $T_{\eta,k+1} - T_{\eta,k}$.
+
+\begin{theorem}[Besov spaces of diffusion polynomials by smooth dyadic blocks]
+\label{thm:diffusion-besov-blocks}
+\lean{ContinuousSpectralBasis.memBesov_iff_dyadicBlocks}
+\leanok
+\uses{lem:cutoff-delayed-projection, lem:cutoff-limit, thm:delayed-blocks, def:besov,
+  lem:besov-bridge, def:frequency-bound, def:kernel-bound, def:spectral-multiplier,
+  def:spectral-cutoff}
+Let the continuous spectral basis and frequencies $(\nu_i)$ comparable to the levels with constant
+$c \geq 1$ (\Cref{def:frequency-bound}) satisfy the kernel bound: for every smooth compactly
+supported $h : \R \to \R$ there is $C_h < \infty$ with
+$\int_M |K_{h,k}(x, y)| \, d\mu(y) \leq C_h$ for all $k \in \N$ and $x \in M$
+(\Cref{def:kernel-bound}). Let $T_{\eta,k} f = \sum_i \eta(\nu_i^2/4^k) \langle \tilde e_i, f
+\rangle \tilde e_i$ be the spectral multipliers (\Cref{def:spectral-multiplier}) of the spectral
+cut-off $\eta$ (\Cref{def:spectral-cutoff}). Let $k_0 \in \N$ with $c \leq 2^{k_0}$, let
+$1 \leq p \leq \infty$, $s > 0$ and $1 \leq q \leq \infty$. Then $f \in L_p(\mu)$ lies in
+$\Besov{s}{p}{q}(M)$ if and only if
+\[
+  \|T_{\eta,k_0} f\|_p + \bigl\| \bigl( 2^{ks} \|T_{\eta,k+k_0+1} f - T_{\eta,k+k_0} f\|_p
+  \bigr)_k \bigr\|_{\ell_q} < \infty .
+\]
+\end{theorem}
+
+\begin{proof}
+\leanok
+By \Cref{lem:cutoff-delayed-projection} the operators $T_{\eta,k+k_0}$ form a delayed projection
+scheme for the scheme of the basis in $L_p$ whose block quasi-norm is the left side, and
+$\Besov{s}{p}{q}(M)$ is the approximation space $A^s_q$ of the scheme in $L_p$
+(\Cref{lem:besov-bridge}). If $f \in A^s_q$, the block quasi-norm is finite by
+\Cref{thm:delayed-blocks}. Conversely, if it is finite, then $T_{\eta,k+k_0} f$ converges by
+\Cref{thm:delayed-blocks}, its limit is $f$ by \Cref{lem:cutoff-limit}, and
+\Cref{thm:delayed-blocks} gives $f \in A^s_q$.
+\end{proof}
+
+With the dyadic bump $\varphi(v) = \eta(v) - \eta(4v)$, the blocks are spectral multipliers,
+$T_{\eta,k+1} - T_{\eta,k} = T_{\varphi,k+1}$, by \Cref{lem:spectral-multiplier}(1) and (4). The
+theorem needs no density hypothesis, also at $p = \infty$: a finite block quasi-norm makes the
+cut-off multipliers converge, and the coefficients identify the limit.
 
 \section{Diffusion polynomials in \texorpdfstring{$L_p$}{L\_p}}
 \label{sec:diffusion-polynomials-lp}

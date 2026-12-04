@@ -137,6 +137,11 @@ theorem.
   functions `∫ |κ_{h,k}(x - y)| dy ≤ ‖Φ‖_1`: the torus satisfies the kernel bound of the theory of
   diffusion polynomials in `L_p` of [Besov and Sobolev spaces on measure spaces](MeasureSpaces.md)
   (`Torus.kernelBound_fourierEigenbasis`).
+* **Smooth radial blocks.** For every `1 ≤ p ≤ ∞`, `s > 0` and `1 ≤ q ≤ ∞`,
+  `f ∈ B^s_{p,q}(𝕋^d)` iff
+  `‖T_{η,d} f‖_p + ‖(2^(ks) ‖T_{η,k+d+1} f - T_{η,k+d} f‖_p)_k‖_{ℓ_q} < ∞`, where `T_{η,k}`
+  multiplies `f̂(m)` by `η(|m|²/4^k)` (`Torus.memBesov_iff_spectralCutoffBlocks`). The blocks are
+  smooth functions of `|m|²`, and the case `p = ∞` is included.
 * **`n`-term trigonometric approximation.** For `0 < τ < 2` and `θ = 1/τ - 1/2`, `f ∈ L_2(𝕋^d)`
   lies in the approximation space `A^θ_τ` of `n`-term approximation from the multiples `c e_k`
   of the trigonometric monomials iff `∑_{k ∈ ℤ^d} |f̂(k)|^τ < ∞`
@@ -158,7 +163,7 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | Convolution on the torus with kernels on `ℝ^d`: Young's inequality, Fourier multipliers, differences, convolution of bounded continuous functions | ✅ | ✗ | `Torus/EuclideanConvolution` |
 | Jackson's and Bernstein's inequalities in `L_p(𝕋^d)`, moduli of every order | ✅ | ✗ | `Torus/LpJackson` |
 | Convolution identities, approximate identities | ✅ | ✗ | `Torus/EuclideanConvolutionIdentities` |
-| The kernel bound of the Fourier basis, smooth radial Fourier multipliers on `L_p(𝕋^d)`, `1 ≤ p ≤ ∞` | ✅ | ✗ | `Torus/FourierMultiplierKernels` |
+| The kernel bound of the Fourier basis, smooth radial Fourier multipliers on `L_p(𝕋^d)`, Besov spaces by smooth radial blocks, `1 ≤ p ≤ ∞` | ✅ | ✗ | `Torus/FourierMultiplierKernels` |
 | Littlewood–Paley blocks, Besov spaces by them for `1 ≤ p < ∞` | ✅ | ✗ | `Torus/LittlewoodPaley` |
 | Besov spaces on the torus by moduli of smoothness for all `1 ≤ p < ∞` | ✅ | ✗ | `Torus/LpBesovModuli` |
 | Besov spaces on the torus by moduli of smoothness as interpolation spaces | ✅ | ✗ | `Torus/BesovInterpolation` |

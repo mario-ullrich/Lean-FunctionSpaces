@@ -842,6 +842,37 @@ trigonometric polynomials are dense in $L_p(\T^d)$ for $1 \leq p < \infty$ (Math
 the Fourier coefficients determine the elements of $L_p(\T^d)$
 (\Cref{thm:torus-coefficients-uniqueness}).
 
+\begin{theorem}[Besov spaces on the torus by smooth radial blocks]
+\label{thm:torus-smooth-radial-blocks}
+\lean{Torus.memBesov_iff_spectralCutoffBlocks}
+\leanok
+\uses{thm:torus-kernel-bound, lem:torus-frequency-bound, prop:fourier-eigenbasis,
+  thm:diffusion-besov-blocks, def:spectral-cutoff, def:spectral-multiplier, def:besov}
+Let $1 \leq p \leq \infty$, $s > 0$ and $1 \leq q \leq \infty$, let $\eta$ be the spectral
+cut-off (\Cref{def:spectral-cutoff}), and let
+$T_{\eta,k} f = \sum_m \eta(|m|^2/4^k) \hat f(m) e_m$ be the spectral multipliers of the Fourier
+basis with the frequencies $|m|$ (\Cref{def:spectral-multiplier}). Then $f \in L_p(\T^d)$ lies
+in $\Besov{s}{p}{q}(\T^d)$ if and only if
+\[
+  \|T_{\eta,d} f\|_p + \bigl\| \bigl( 2^{ks} \|T_{\eta,k+d+1} f - T_{\eta,k+d} f\|_p
+  \bigr)_k \bigr\|_{\ell_q} < \infty .
+\]
+\end{theorem}
+
+\begin{proof}
+\leanok
+The scheme of the Fourier basis is the trigonometric scheme (\Cref{prop:fourier-eigenbasis}).
+The Fourier basis with the frequencies $|m|$ satisfies the kernel bound
+(\Cref{thm:torus-kernel-bound}), and the frequencies are comparable to the levels with constant
+$\max(1, d) \leq 2^d$ (\Cref{lem:torus-frequency-bound}). So \Cref{thm:diffusion-besov-blocks}
+applies with $k_0 = d$.
+\end{proof}
+
+The blocks multiply $\hat f(m)$ by $\eta(|m|^2/4^{k+d+1}) - \eta(|m|^2/4^{k+d})$, a smooth
+function of $|m|^2$, and the statement includes $p = \infty$. The Littlewood--Paley
+characterisation of \Cref{thm:torus-lp-besov} uses cut-offs in $|\xi|$ and holds for
+$1 \leq p < \infty$.
+
 \begin{theorem}[Embeddings on the torus]
 \label{thm:torus-embeddings}
 \lean{Torus.memBesov_exists_inclusion_eq, Torus.memBesov_exists_continuous,

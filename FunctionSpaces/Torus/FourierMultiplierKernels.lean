@@ -5,7 +5,7 @@ Authors: Mario Ullrich
 -/
 module
 
-public import FunctionSpaces.MeasureSpaces.Spectral.SpectralNikolskii
+public import FunctionSpaces.MeasureSpaces.Spectral.SpectralBlocksLp
 public import FunctionSpaces.Torus.FourierSpectralBasis
 public import FunctionSpaces.Torus.EuclideanConvolutionIdentities
 public import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
@@ -51,6 +51,11 @@ in `k`.
   `Torus.tendsto_multiplier_spectralCutoff_fourierEigenbasis`): `‖T_{h,k}‖_{L_p → L_p} ≤ ‖Φ‖_1`
   for every `k` and every `1 ≤ p ≤ ∞`, and the smooth radial means `T_{η,k} f` of the spectral
   cut-off `η` converge to `f` in `L_p(𝕋^d)`, `1 ≤ p < ∞`.
+* **Besov spaces by smooth radial blocks** (`Torus.memBesov_iff_spectralCutoffBlocks`): for
+  `1 ≤ p ≤ ∞`, `s > 0` and `1 ≤ q ≤ ∞`, `f ∈ B^s_{p,q}(𝕋^d)` iff
+  `‖T_{η,d} f‖_p + ‖(2^(ks) ‖T_{η,k+d+1} f - T_{η,k+d} f‖_p)_k‖_{ℓ_q} < ∞`, with `d` the dimension.
+  The blocks multiply `f̂(m)` by `η(|m|²/4^(k+d+1)) - η(|m|²/4^(k+d))`, a smooth function of
+  `|m|²`; the case `p = ∞` is included.
 
 Poisson summation would give `κ_{h,k}(z) = ∑_{m ∈ ℤ^d} Φ_{2^k}(z + m)` and the kernel bound at
 once, but Mathlib has it only on `ℝ`; the duality argument avoids it.
@@ -401,5 +406,28 @@ theorem tendsto_multiplier_spectralCutoff_fourierEigenbasis (hp : p ≠ ∞)
       ContinuousSpectralBasis.spectralCutoff k f) atTop (𝓝 f) :=
   kernelBound_fourierEigenbasis.tendsto_multiplier_spectralCutoff
     frequencyBound_fourierEigenbasis hp f
+
+/-- **Besov spaces on the torus by smooth radial dyadic blocks**: for `1 ≤ p ≤ ∞`, `s > 0` and
+`1 ≤ q ≤ ∞`, `f ∈ B^s_{p,q}(𝕋^d)` iff
+`‖T_{η,d} f‖_p + ‖(2^(ks) ‖T_{η,k+d+1} f - T_{η,k+d} f‖_p)_k‖_{ℓ_q} < ∞`, where `d` is the
+dimension and `T_{η,k}` multiplies `f̂(m)` by `η(|m|²/4^k)` for the spectral cut-off `η`. This is
+`ContinuousSpectralBasis.memBesov_iff_dyadicBlocks` for the Fourier basis
+(`Torus.basisScheme_fourierEigenbasis`), with the kernel bound
+(`Torus.kernelBound_fourierEigenbasis`), the frequencies `|m|` with the constant `max(1, d)`
+(`Torus.frequencyBound_fourierEigenbasis`) and `k₀ = d`, since `max(1, d) ≤ 2^d`. -/
+theorem memBesov_iff_spectralCutoffBlocks {s : ℝ} (hs : 0 < s) {q : ℝ≥0∞} (hq : 1 ≤ q)
+    {f : Lp ℂ p (volume : Measure (UnitAddTorus d))} :
+    (trigScheme d).MemBesov p s q f ↔
+      ‖(fourierEigenbasis d).multiplier (fun m => ‖latticeVec m‖)
+          ContinuousSpectralBasis.spectralCutoff (Fintype.card d) f‖ₑ +
+        ENNReal.lqNorm q (fun k => ENNReal.dyadicWeight s k *
+          ‖(fourierEigenbasis d).multiplier (fun m => ‖latticeVec m‖)
+              ContinuousSpectralBasis.spectralCutoff (k + Fintype.card d + 1) f -
+            (fourierEigenbasis d).multiplier (fun m => ‖latticeVec m‖)
+              ContinuousSpectralBasis.spectralCutoff (k + Fintype.card d) f‖ₑ) < ∞ := by
+  rw [← basisScheme_fourierEigenbasis]
+  refine ContinuousSpectralBasis.memBesov_iff_dyadicBlocks kernelBound_fourierEigenbasis
+    frequencyBound_fourierEigenbasis (max_le (one_le_pow₀ one_le_two) ?_) hs hq
+  exact_mod_cast Nat.lt_two_pow_self.le
 
 end Torus
