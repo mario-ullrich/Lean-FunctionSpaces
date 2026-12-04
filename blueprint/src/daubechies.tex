@@ -19,13 +19,12 @@ inequalities the Daubechies coefficients then characterise $\Besov{s}{p}{q}(\R)$
 
 \section{The Daubechies polynomial}
 
-This section proves the B\'ezout identity of the Daubechies polynomial $P_N$ and the bounds on
-$P_N$ that the later sections use. At $y = \sin^2 \pi\xi$ the identity becomes the trigonometric
-identity behind the quadrature mirror filter identity of the masks. Throughout,
-$\binom{2N-1}{N}$ stands for $\binom{-1}{0} = 1$ if $N = 0$.
-
-The polynomial $P_N$ consists of the first $N$ terms of the binomial series
-$(1 - y)^{-N} = \sum_{k \geq 0} \binom{N-1+k}{k} y^k$.
+This section proves the B\'ezout identity of the Daubechies polynomial
+$P_N(y) = \sum_{k=0}^{N-1} \binom{N-1+k}{k} y^k$ of order $N \in \N$ and the bounds on $P_N$
+that the later sections use. The polynomial $P_N$ consists of the first $N$ terms of the
+binomial series $(1 - y)^{-N} = \sum_{k \geq 0} \binom{N-1+k}{k} y^k$. At $y = \sin^2 \pi\xi$
+the identity becomes the trigonometric identity behind the quadrature mirror filter identity of
+the masks. Throughout, $\binom{2N-1}{N}$ stands for $\binom{-1}{0} = 1$ if $N = 0$.
 
 \begin{definition}[The Daubechies polynomial]
 \label{def:daub-poly}
@@ -104,11 +103,14 @@ same value at every real number are equal.
   Daubechies.eval_daubPoly_le_eval_one, Daubechies.eval_daubPoly_le}
 \leanok
 \uses{def:daub-poly}
-Let $N \in \N$. For every $y \geq 0$, $P_N(y) \geq 0$, and $P_N(y) \geq 1$ if $N \geq 1$. For
-every $y \in [0, 1]$,
-\[
-  P_N(y) \leq P_N(1) \quad\text{and}\quad P_N(y) \leq 1 + \binom{2N-1}{N} y .
-\]
+Let $N \in \N$.
+\begin{enumerate}
+  \item For every $y \geq 0$, $P_N(y) \geq 0$, and $P_N(y) \geq 1$ if $N \geq 1$.
+  \item For every $y \in [0, 1]$,
+  \[
+    P_N(y) \leq P_N(1) \quad\text{and}\quad P_N(y) \leq 1 + \binom{2N-1}{N} y .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -176,12 +178,15 @@ $\sin(\pi(\xi + \frac12)) = \cos \pi\xi$, and $P(\xi)$ is a polynomial in $\sin 
   Daubechies.daubFun_zero, Daubechies.one_le_daubFun}
 \leanok
 \uses{def:daub-fun}
-For every $N \in \N$ and every $\xi \in \R$,
-\[
-  0 \leq P(\xi) \leq \binom{2N-1}{N} \quad\text{and}\quad
-  P(\xi) \leq 1 + \binom{2N-1}{N} \pi^2 \xi^2 .
-\]
-If $N \geq 1$, then moreover $P(0) = 1$ and $P(\xi) \geq 1$ for every $\xi \in \R$.
+Let $N \in \N$ and $P(\xi) = P_N(\sin^2 \pi\xi)$.
+\begin{enumerate}
+  \item For every $\xi \in \R$,
+  \[
+    0 \leq P(\xi) \leq \binom{2N-1}{N} \quad\text{and}\quad
+    P(\xi) \leq 1 + \binom{2N-1}{N} \pi^2 \xi^2 .
+  \]
+  \item If $N \geq 1$, then $P(0) = 1$ and $P(\xi) \geq 1$ for every $\xi \in \R$.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
@@ -220,7 +225,10 @@ identity becomes the quadrature mirror filter identity
 This section defines the Daubechies masks with their filter coefficients and symbols, and proves
 the identities between the filter coefficients on which the scaling function and the wavelet
 rest: the quadrature mirror filter identity, the orthogonality of the even shifts, the sum
-rules, and their counterparts for the dual filter. The first Daubechies mask, D4, is explicit.
+rules, and their counterparts for the dual filter. It uses the Daubechies polynomial
+$P_N(y) = \sum_{k=0}^{N-1} \binom{N-1+k}{k} y^k$ (\Cref{def:daub-poly}) and its trigonometric
+form $P(\xi) = P_N(\sin^2 \pi\xi)$ (\Cref{def:daub-fun}). The first Daubechies mask, D4, is
+explicit.
 
 \paragraph{The unit circle.}
 A symbol is a polynomial evaluated at the point $e^{-2\pi i \xi}$ of the unit circle; the sign
@@ -298,12 +306,16 @@ mask $L$ of order $N$, which the notation omits.
   Daubechies.daubechiesCoeff_eq_zero, Daubechies.sum_daubechiesCoeff}
 \leanok
 \uses{def:daub-symbol}
-For every Daubechies mask of order $N$ the mask polynomial $m$ is divisible by $(z + 1)^N$, has
-degree at most $2N - 1$, and satisfies $m(1) = 1$. The filter coefficients satisfy $c_k = 0$ for
-every integer $k < 0$ and every integer $k \geq 2N$, and
-\[
-  \sum_{k=0}^{2N-1} c_k = 2 .
-\]
+Let $L$ be a Daubechies mask of order $N$, with mask polynomial $m$ and filter coefficients
+$c_k$ (\Cref{def:daub-symbol}).
+\begin{enumerate}
+  \item The polynomial $m$ is divisible by $(z + 1)^N$, has degree at most $2N - 1$, and
+  satisfies $m(1) = 1$.
+  \item $c_k = 0$ for every integer $k < 0$ and every integer $k \geq 2N$, and
+  \[
+    \sum_{k=0}^{2N-1} c_k = 2 .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -388,9 +400,13 @@ trigonometric B\'ezout identity (\Cref{prop:daub-fun-bezout}), since $N \geq 1$.
   Daubechies.continuous_symbol}
 \leanok
 \uses{def:daub-symbol}
-For every Daubechies mask the symbol $m_0$ is smooth and has period $1$, and
-$m_0(-\xi) = \overline{m_0(\xi)}$ for every $\xi \in \R$. Moreover $m_0(\xi) \neq 0$ for every
-$\xi \in \R$ with $|\xi| < \frac12$, and $m_0(\frac12 + n) = 0$ for every $n \in \Z$.
+Let $m_0$ be the symbol of a Daubechies mask.
+\begin{enumerate}
+  \item $m_0$ is smooth and has period $1$, and $m_0(-\xi) = \overline{m_0(\xi)}$ for every
+  $\xi \in \R$.
+  \item $m_0(\xi) \neq 0$ for every $\xi \in \R$ with $|\xi| < \frac12$.
+  \item $m_0(\frac12 + n) = 0$ for every $n \in \Z$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -447,9 +463,9 @@ $n \in \N$ and $r, q \in \Z$.
     \]
   \item If $g$ is real valued with finite support and $\sum_{k \in \Z} (-1)^k g(k) = 0$, then
     $\sum_{i \in \Z} g(2i + r) = \frac12 \sum_{k \in \Z} g(k)$.
+  \item For all integers $a$ and $b$, $(-1)^a = (-1)^b$ if $a - b$ is even, and
+    $(-1)^a = -(-1)^b$ if $a - b$ is odd.
 \end{enumerate}
-For all integers $a$ and $b$, $(-1)^a = (-1)^b$ if $a - b$ is even, and $(-1)^a = -(-1)^b$ if
-$a - b$ is odd.
 \end{lemma}
 
 \begin{proof}
@@ -466,12 +482,17 @@ same sum, and by item~2 the two sums add up to $\sum_k g(k)$.
   Daubechies.finsum_daubechiesCoeff, Daubechies.symbol_eq_finsum}
 \leanok
 \uses{def:daub-symbol}
-For every Daubechies mask of order $N$ the sequence $(c_k)_{k \in \Z}$ has finite support,
-$\sum_{k \in \Z} f(k) = \sum_{k=0}^{2N-1} f(k)$ for every function $f$ on $\Z$ that vanishes
-wherever $c_k = 0$, and $\sum_{k \in \Z} c_k = 2$. For every $\xi \in \R$,
-\[
-  m_0(\xi) = \frac12 \sum_{k \in \Z} c_k e^{-2\pi i k \xi} .
-\]
+Let $L$ be a Daubechies mask of order $N$, with filter coefficients $c_k$ and symbol $m_0$.
+\begin{enumerate}
+  \item The sequence $(c_k)_{k \in \Z}$ has finite support.
+  \item $\sum_{k \in \Z} f(k) = \sum_{k=0}^{2N-1} f(k)$ for every function $f$ on $\Z$ that
+  vanishes wherever $c_k = 0$.
+  \item $\sum_{k \in \Z} c_k = 2$.
+  \item For every $\xi \in \R$,
+  \[
+    m_0(\xi) = \frac12 \sum_{k \in \Z} c_k e^{-2\pi i k \xi} .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -492,19 +513,21 @@ filter coefficients.
   Daubechies.integral_sum_mul_conj_sum, Daubechies.integral_finsum_mul_conj_finsum,
   Daubechies.integral_expFreq_mul_normSq_finsum}
 \leanok
-For every $c \in \R$ the function $\xi \mapsto e^{-2\pi i c \xi}$ is continuous, and for every
-$n \in \Z$, $\int_0^1 e^{-2\pi i n \xi} \, d\xi = \delta_{n0}$. For every finite set
-$u \subseteq \Z$ and every $a : \Z \to \C$ let
-$T_a(\xi) = \sum_{k \in u} a_k e^{-2\pi i k \xi}$. Then for all $a, b : \Z \to \C$
-\[
-  \int_0^1 T_a(\xi) \, \overline{T_b(\xi)} \, d\xi = \sum_{k \in u} a_k \overline{b_k} ,
-\]
-and the same holds for the sums over $k \in \Z$ if $a$ and $b$ have finite support. For every
-$a : \Z \to \C$ with finite support and every $n \in \Z$,
-\[
-  \int_0^1 e^{-2\pi i n \xi} \Bigl|\sum_{k \in \Z} a_k e^{-2\pi i k \xi}\Bigr|^2 \, d\xi
-  = \sum_{k \in \Z} a_{k-n} \overline{a_k} .
-\]
+\begin{enumerate}
+  \item For every $c \in \R$ the function $\xi \mapsto e^{-2\pi i c \xi}$ is continuous.
+  \item For every $n \in \Z$, $\int_0^1 e^{-2\pi i n \xi} \, d\xi = \delta_{n0}$.
+  \item Let $u \subseteq \Z$ be finite, and for $a \colon \Z \to \C$ let
+  $T_a(\xi) = \sum_{k \in u} a_k e^{-2\pi i k \xi}$. Then for all $a, b \colon \Z \to \C$
+  \[
+    \int_0^1 T_a(\xi) \, \overline{T_b(\xi)} \, d\xi = \sum_{k \in u} a_k \overline{b_k} ,
+  \]
+  and the same holds for the sums over $k \in \Z$ if $a$ and $b$ have finite support.
+  \item For every $a \colon \Z \to \C$ with finite support and every $n \in \Z$,
+  \[
+    \int_0^1 e^{-2\pi i n \xi} \Bigl|\sum_{k \in \Z} a_k e^{-2\pi i k \xi}\Bigr|^2 \, d\xi
+    = \sum_{k \in \Z} a_{k-n} \overline{a_k} .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -665,10 +688,13 @@ the filter by reflections $k \mapsto a - k$ of the index and a split by parity.
   Daubechies.finsum_eq_sum_Icc_of_dualCoeff}
 \leanok
 \uses{def:daub-symbol}
-The \emph{dual filter} of a Daubechies mask of order $N$ is $g_k = (-1)^k c_{1-k}$, $k \in \Z$.
-It vanishes outside $2 - 2N \leq k \leq 1$, so it has finite support, and
-$\sum_{k \in \Z} f(k) = \sum_{k=2-2N}^{1} f(k)$ for every function $f$ on $\Z$ that vanishes
-wherever $g_k = 0$.
+The \emph{dual filter} of a Daubechies mask of order $N$ with filter coefficients $c_k$ is
+$g_k = (-1)^k c_{1-k}$, $k \in \Z$.
+\begin{enumerate}
+  \item $g_k = 0$ unless $2 - 2N \leq k \leq 1$, so $(g_k)_{k \in \Z}$ has finite support.
+  \item $\sum_{k \in \Z} f(k) = \sum_{k=2-2N}^{1} f(k)$ for every function $f$ on $\Z$ that
+  vanishes wherever $g_k = 0$.
+\end{enumerate}
 \end{definition}
 
 \begin{proposition}[Orthogonality of the dual filter]
@@ -750,11 +776,13 @@ For $N = 2$ the polynomial $L$ is linear, with its root $2 + \sqrt 3$ outside th
 \lean{Daubechies.normSq_add_mul_expFreq, Daubechies.daubFun_two_eq_two_sub_cos}
 \leanok
 \uses{def:daub-fun}
-For all $a, b, \xi \in \R$,
-\[
-  |a + b e^{-2\pi i \xi}|^2 = a^2 + b^2 + 2ab \cos 2\pi\xi .
-\]
-For $N = 2$ and every $\xi \in \R$, $P(\xi) = 2 - \cos 2\pi\xi$.
+\begin{enumerate}
+  \item For all $a, b, \xi \in \R$,
+  \[
+    |a + b e^{-2\pi i \xi}|^2 = a^2 + b^2 + 2ab \cos 2\pi\xi .
+  \]
+  \item For $N = 2$ and every $\xi \in \R$, $P(\xi) = P_2(\sin^2 \pi\xi) = 2 - \cos 2\pi\xi$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -818,7 +846,11 @@ tabulated.
 
 \section{The symbol product}
 
-The scaling function of a mask is the inverse Fourier transform of the infinite product
+In this section $L$ is a Daubechies mask of order $N$ with filter coefficients $c_k$ and symbol
+$m_0(\xi) = \frac12 \sum_k c_k e^{-2\pi i k \xi}$ (\Cref{def:daub-symbol}), and
+$P(\xi) = P_N(\sin^2 \pi\xi)$ is the trigonometric Daubechies polynomial (\Cref{def:daub-fun}),
+so that $|m_0(\xi)|^2 = \cos(\pi\xi)^{2N} P(\xi)$ (\Cref{prop:daub-symbol-modulus}). The
+scaling function of the mask is the inverse Fourier transform of the infinite product
 $\Phi(\xi) = \prod_{j \geq 0} m_0(\xi/2^{j+1})$. This section proves that the product converges
 locally uniformly, satisfies $\Phi(2\xi) = m_0(\xi) \Phi(\xi)$, and has the modulus
 $|\Phi(\xi)|^2 = \operatorname{sinc}(\pi\xi)^{2N} \prod_{j \geq 0} P(\xi/2^{j+1})$.
@@ -836,11 +868,12 @@ Vi\`ete's product $2/\pi = \prod_{j \geq 0} \cos(\pi/2^{j+2})$.
 \lean{Daubechies.div_two_pow_add_succ, Daubechies.sq_div_two_pow_succ,
   Daubechies.hasSum_sq_div_two_pow}
 \leanok
-For every $x \in \R$ and all $n, j \in \N$, $x/2^{n+j+1} = (x/2^n)/2^{j+1}$ and
-$(x/2^{j+1})^2 = \frac{x^2}{4} \, 4^{-j}$, and
-\[
-  \sum_{j \geq 0} \Bigl(\frac{x}{2^{j+1}}\Bigr)^2 = \frac{x^2}{3} .
-\]
+Let $x \in \R$.
+\begin{enumerate}
+  \item For all $n, j \in \N$, $x/2^{n+j+1} = (x/2^n)/2^{j+1}$ and
+  $(x/2^{j+1})^2 = \frac{x^2}{4} \, 4^{-j}$.
+  \item $\displaystyle \sum_{j \geq 0} \Bigl(\frac{x}{2^{j+1}}\Bigr)^2 = \frac{x^2}{3}$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -885,14 +918,17 @@ The modulus of $\Phi$ contains the real product $\prod_{j \geq 0} P(\xi/2^{j+1})
   Daubechies.tprod_daubFun_nonneg, Daubechies.tprod_daubFun_eq_prod_mul}
 \leanok
 \uses{def:daub-fun}
-For every $N \in \N$, every $n \in \N$ and every $\xi \in \R$ the products
-$\prod_{j \geq 0} P(\xi/2^{j+1})$ and $\prod_{j \geq 0} P(\xi/2^{n+j+1})$ converge, the first
-one is nonnegative, and
-\[
-  \prod_{j \geq 0} P\Bigl(\frac{\xi}{2^{j+1}}\Bigr)
-  = \prod_{j<n} P\Bigl(\frac{\xi}{2^{j+1}}\Bigr) \cdot
-    \prod_{j \geq 0} P\Bigl(\frac{\xi}{2^{n+j+1}}\Bigr) .
-\]
+Let $N, n \in \N$, $\xi \in \R$ and $P(\xi) = P_N(\sin^2 \pi\xi)$.
+\begin{enumerate}
+  \item The products $\prod_{j \geq 0} P(\xi/2^{j+1})$ and $\prod_{j \geq 0} P(\xi/2^{n+j+1})$
+  converge, and the first one is nonnegative.
+  \item The first product splits after $n$ factors:
+  \[
+    \prod_{j \geq 0} P\Bigl(\frac{\xi}{2^{j+1}}\Bigr)
+    = \prod_{j<n} P\Bigl(\frac{\xi}{2^{j+1}}\Bigr) \cdot
+      \prod_{j \geq 0} P\Bigl(\frac{\xi}{2^{n+j+1}}\Bigr) .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -924,12 +960,16 @@ The \emph{symbol product} of a Daubechies mask is the function
   Daubechies.multipliable_symbolProduct}
 \leanok
 \uses{def:daub-symbol-product, lem:daub-symbol-lipschitz}
-For every Daubechies mask of order $N$, every $\xi \in \R$ and every $j \in \N$,
-\[
-  \Bigl|m_0\Bigl(\frac{\xi}{2^{j+1}}\Bigr) - 1\Bigr| \leq \frac{C_0 |\xi|}{2^{j+1}}
-\]
-with the constant $C_0 = \pi \sum_{k=0}^{2N-1} k |c_k|$ of \Cref{lem:daub-symbol-lipschitz}.
-Moreover $\sum_{j \geq 0} |m_0(\xi/2^{j+1}) - 1| < \infty$, and the product $\Phi(\xi)$ converges.
+Let $L$ be a Daubechies mask of order $N$, let $C_0 = \pi \sum_{k=0}^{2N-1} k |c_k|$ be the
+constant of \Cref{lem:daub-symbol-lipschitz}, and let $\xi \in \R$.
+\begin{enumerate}
+  \item For every $j \in \N$,
+  \[
+    \Bigl|m_0\Bigl(\frac{\xi}{2^{j+1}}\Bigr) - 1\Bigr| \leq \frac{C_0 |\xi|}{2^{j+1}} .
+  \]
+  \item $\sum_{j \geq 0} |m_0(\xi/2^{j+1}) - 1| < \infty$, and the product $\Phi(\xi)$
+  converges.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -948,9 +988,13 @@ converges.
   Daubechies.continuous_symbolProduct}
 \leanok
 \uses{def:daub-symbol-product}
-For every Daubechies mask the product $\Phi$ converges uniformly on every compact set
-$K \subseteq \R$. The partial products $\prod_{j<n} m_0(\xi/2^{j+1})$ converge to $\Phi(\xi)$ as
-$n \to \infty$, for every $\xi \in \R$ and locally uniformly on $\R$, and $\Phi$ is continuous.
+Let $\Phi$ be the symbol product of a Daubechies mask.
+\begin{enumerate}
+  \item The product $\Phi$ converges uniformly on every compact set $K \subseteq \R$.
+  \item The partial products $\prod_{j<n} m_0(\xi/2^{j+1})$ converge to $\Phi(\xi)$ as
+  $n \to \infty$, for every $\xi \in \R$ and locally uniformly on $\R$.
+  \item $\Phi$ is continuous.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -973,11 +1017,15 @@ factor gives the refinement identity.
   Daubechies.norm_symbolProduct_le_one, Daubechies.symbolProduct_neg}
 \leanok
 \uses{def:daub-symbol-product}
-For every Daubechies mask, $\Phi(0) = 1$, and for every $\xi \in \R$ and every $n \in \N$,
-\[
-  \Bigl|\prod_{j<n} m_0\Bigl(\frac{\xi}{2^{j+1}}\Bigr)\Bigr| \leq 1 , \qquad
-  |\Phi(\xi)| \leq 1 , \qquad \Phi(-\xi) = \overline{\Phi(\xi)} .
-\]
+Let $\Phi$ be the symbol product of a Daubechies mask.
+\begin{enumerate}
+  \item $\Phi(0) = 1$.
+  \item For every $\xi \in \R$ and every $n \in \N$,
+  \[
+    \Bigl|\prod_{j<n} m_0\Bigl(\frac{\xi}{2^{j+1}}\Bigr)\Bigr| \leq 1 , \qquad
+    |\Phi(\xi)| \leq 1 , \qquad \Phi(-\xi) = \overline{\Phi(\xi)} .
+  \]
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
@@ -995,15 +1043,19 @@ $m_0(-\eta) = \overline{m_0(\eta)}$ (\Cref{lem:daub-symbol-props}).
 \lean{Daubechies.prod_range_succ_symbol, Daubechies.symbolProduct_eq_prod_mul}
 \leanok
 \uses{def:daub-symbol-product}
-For every Daubechies mask, every $\xi \in \R$ and every $n \in \N$,
-\[
-  \prod_{j<n+1} m_0\Bigl(\frac{\xi}{2^{j+1}}\Bigr)
-  = m_0\Bigl(\frac{\xi}{2}\Bigr) \prod_{j<n} m_0\Bigl(\frac{\xi/2}{2^{j+1}}\Bigr)
-\]
-and
-\[
-  \Phi(\xi) = \prod_{j<n} m_0\Bigl(\frac{\xi}{2^{j+1}}\Bigr) \cdot \Phi\Bigl(\frac{\xi}{2^n}\Bigr) .
-\]
+Let $\Phi$ be the symbol product of a Daubechies mask, $\xi \in \R$ and $n \in \N$.
+\begin{enumerate}
+  \item The partial products split off their first factor:
+  \[
+    \prod_{j<n+1} m_0\Bigl(\frac{\xi}{2^{j+1}}\Bigr)
+    = m_0\Bigl(\frac{\xi}{2}\Bigr) \prod_{j<n} m_0\Bigl(\frac{\xi/2}{2^{j+1}}\Bigr) .
+  \]
+  \item The product $\Phi$ splits after $n$ factors:
+  \[
+    \Phi(\xi) = \prod_{j<n} m_0\Bigl(\frac{\xi}{2^{j+1}}\Bigr) \cdot
+    \Phi\Bigl(\frac{\xi}{2^n}\Bigr) .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1115,8 +1167,13 @@ operator.
 
 \section{The transfer operator}
 
-The transfer operator of Eirola~\cite{Eirola} and Villemoes~\cite{Villemoes} turns the decay of
-the symbol product into the growth of its iterates: a bound $T^n 1 \leq C \lambda^n$ gives
+Throughout, $N \in \N$, $P(\xi) = P_N(\sin^2 \pi\xi)$ is the trigonometric Daubechies polynomial
+(\Cref{def:daub-fun}), and $\Phi(\xi) = \prod_{j \geq 0} m_0(\xi/2^{j+1})$ is the symbol product
+of a Daubechies mask of order $N$ (\Cref{def:daub-symbol-product}), with
+$|\Phi(\xi)|^2 = \operatorname{sinc}(\pi\xi)^{2N} \prod_{j \geq 0} P(\xi/2^{j+1})$
+(\Cref{prop:daub-symbol-product-modulus}). The transfer operator of Eirola~\cite{Eirola} and
+Villemoes~\cite{Villemoes} turns the decay of the symbol product into the growth of its
+iterates: a bound $T^n 1 \leq C \lambda^n$ gives
 $\int_\R (1 + |\xi|)^{2s} |\Phi(\xi)|^2 \, d\xi < \infty$ for every $s < N - \log_4 \lambda$. For
 $N = 2$ and $N = 3$ explicit eigenfunctions give $\lambda = 4$ and $\lambda = 9$, hence the
 exponents $1$ and $3 - \log_2 3$.
@@ -1148,9 +1205,12 @@ It is linear.
   Daubechies.abs_transferOp_le}
 \leanok
 \uses{def:daub-transfer}
-Let $N, n \in \N$ and $g : \R \to \R$. If $g$ is continuous, has period $1$, or is nonnegative,
-then so is $T^n g$. If $|g| \leq B$ on $\R$, then $|T^n g| \leq (2 \binom{2N-1}{N})^n B$ on $\R$.
-In particular $T^n 1$ is continuous, nonnegative and has period $1$.
+Let $N, n \in \N$ and $g \colon \R \to \R$.
+\begin{enumerate}
+  \item If $g$ is continuous, has period $1$, or is nonnegative, then so is $T^n g$.
+  \item If $|g| \leq B$ on $\R$, then $|T^n g| \leq (2 \binom{2N-1}{N})^n B$ on $\R$.
+  \item In particular $T^n 1$ is continuous, nonnegative and has period $1$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1176,12 +1236,14 @@ finite products of $P$ with the integrals of $T^n 1$.
 \lean{Daubechies.periodic_comp_two_mul,
   Daubechies.integral_comp_div_two_add_comp_add_one_div_two}
 \leanok
-If $h : \R \to \R$ has period $1$, then so has $\eta \mapsto h(2\eta)$. For every continuous
-$f : \R \to \R$ with period $1$,
-\[
-  \int_{-1/2}^{1/2} \Bigl(f\Bigl(\frac{\eta}{2}\Bigr) + f\Bigl(\frac{\eta + 1}{2}\Bigr)\Bigr)
-  \, d\eta = 2 \int_{-1/2}^{1/2} f(\eta) \, d\eta .
-\]
+\begin{enumerate}
+  \item If $h \colon \R \to \R$ has period $1$, then so has $\eta \mapsto h(2\eta)$.
+  \item For every continuous $f \colon \R \to \R$ with period $1$,
+  \[
+    \int_{-1/2}^{1/2} \Bigl(f\Bigl(\frac{\eta}{2}\Bigr) + f\Bigl(\frac{\eta + 1}{2}\Bigr)\Bigr)
+    \, d\eta = 2 \int_{-1/2}^{1/2} f(\eta) \, d\eta .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1278,15 +1340,18 @@ every $N$ (\Cref{prop:daub-symbol-product-integrable}).
   Daubechies.TransferGrowth.setIntegral_prod_daubFun_le}
 \leanok
 \uses{def:daub-transfer-growth}
-Let $N, n \in \N$. The function $\xi \mapsto \prod_{j<n} P(\xi/2^{j+1})$ is continuous and
-nonnegative. If $\lambda, C$ is a growth bound for the transfer operator of order $N$, then for
-every set $S \subseteq [-2^n/2, 2^n/2]$
-\[
-  \int_{-1/2}^{1/2} (T^n 1)(\eta) \, d\eta \leq C \lambda^n
-  \quad\text{and}\quad
-  \int_S \prod_{j<n} P\Bigl(\frac{\xi}{2^{j+1}}\Bigr) \, d\xi \leq C \lambda^n ,
-\]
-in particular for $S = [-2^n/2, 2^n/2]$.
+Let $N, n \in \N$.
+\begin{enumerate}
+  \item The function $\xi \mapsto \prod_{j<n} P(\xi/2^{j+1})$ is continuous and nonnegative.
+  \item If $\lambda, C$ is a growth bound for the transfer operator of order $N$, then for
+  every set $S \subseteq [-2^n/2, 2^n/2]$
+  \[
+    \int_{-1/2}^{1/2} (T^n 1)(\eta) \, d\eta \leq C \lambda^n
+    \quad\text{and}\quad
+    \int_S \prod_{j<n} P\Bigl(\frac{\xi}{2^{j+1}}\Bigr) \, d\xi \leq C \lambda^n ,
+  \]
+  in particular for $S = [-2^n/2, 2^n/2]$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1311,8 +1376,11 @@ For $n \in \N$ the \emph{dyadic annulus} is
 \[
   A_n = \{\xi \in \R : 2^n/4 < |\xi| \leq 2^n/2\} .
 \]
-It is measurable and contained in $[-2^n/2, 2^n/2]$. Every $\xi \in \R$ with $|\xi| > \frac14$
-lies in some $A_n$, so $\R = [-\frac14, \frac14] \cup \bigcup_{n \in \N} A_n$.
+\begin{enumerate}
+  \item $A_n$ is measurable and contained in $[-2^n/2, 2^n/2]$.
+  \item Every $\xi \in \R$ with $|\xi| > \frac14$ lies in some $A_n$, so
+  $\R = [-\frac14, \frac14] \cup \bigcup_{n \in \N} A_n$.
+\end{enumerate}
 \end{definition}
 
 \begin{lemma}[Integrability from the annuli]
@@ -1438,10 +1506,14 @@ where the first summand is integrable since $2(b - a) > 1$, and the second by
   Daubechies.logb_four_two_mul_choose_lt}
 \leanok
 \uses{def:daub-symbol-product, def:daub-transfer-growth}
-Let $\lambda, C$ be a growth bound for the transfer operator of order $N$ with
-$\log_4 \lambda < N - \frac12$. Then the symbol product $\Phi$ of every Daubechies mask of order
-$N$ is integrable. For every Daubechies mask of order $N \geq 2$ the symbol product $\Phi$ is
-integrable and square integrable on $\R$.
+Let $N \in \N$.
+\begin{enumerate}
+  \item Let $\lambda, C$ be a growth bound for the transfer operator of order $N$ with
+  $\log_4 \lambda < N - \frac12$. Then the symbol product $\Phi$ of every Daubechies mask of
+  order $N$ is integrable.
+  \item For every Daubechies mask of order $N \geq 2$ the symbol product $\Phi$ is integrable
+  and square integrable on $\R$.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
@@ -1469,9 +1541,13 @@ eigenvalue equation becomes a polynomial identity in $y$.
   Daubechies.iterate_transferOp_eq_pow_smul}
 \leanok
 \uses{def:daub-transfer}
-For all $N, n \in \N$, all $g, g_1, g_2 : \R \to \R$ and every $c \in \R$,
-$T^n (g_1 + g_2) = T^n g_1 + T^n g_2$ and $T^n (c g) = c \, T^n g$. If $e : \R \to \R$ and
-$\mu \in \R$ satisfy $T e = \mu e$, then $T^n e = \mu^n e$ for every $n \in \N$.
+Let $N \in \N$.
+\begin{enumerate}
+  \item For every $n \in \N$, all $g, g_1, g_2 \colon \R \to \R$ and every $c \in \R$,
+  $T^n (g_1 + g_2) = T^n g_1 + T^n g_2$ and $T^n (c g) = c \, T^n g$.
+  \item If $e \colon \R \to \R$ and $\mu \in \R$ satisfy $T e = \mu e$, then $T^n e = \mu^n e$
+  for every $n \in \N$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1485,12 +1561,16 @@ Induction on $n$, since $T$ is linear (\Cref{def:daub-transfer}).
   Daubechies.cos_two_pi_mul_add_one_div_two, Daubechies.cos_two_pi_mul_eq_sin_sq}
 \leanok
 \uses{def:daub-transfer, def:daub-poly}
-Let $\xi \in \R$ and $y = \sin^2(\pi\xi/2)$. For every $N \in \N$ and every $g : \R \to \R$,
-\[
-  (T g)(\xi) = P_N(y) \, g\Bigl(\frac{\xi}{2}\Bigr)
-    + P_N(1 - y) \, g\Bigl(\frac{\xi + 1}{2}\Bigr) ,
-\]
-and $\cos \pi\xi = 1 - 2y$, $\cos(\pi(\xi + 1)) = 2y - 1$ and $\cos 2\pi\xi = 1 - 8y(1 - y)$.
+Let $\xi \in \R$ and $y = \sin^2(\pi\xi/2)$.
+\begin{enumerate}
+  \item For every $N \in \N$ and every $g \colon \R \to \R$,
+  \[
+    (T g)(\xi) = P_N(y) \, g\Bigl(\frac{\xi}{2}\Bigr)
+      + P_N(1 - y) \, g\Bigl(\frac{\xi + 1}{2}\Bigr) .
+  \]
+  \item $\cos \pi\xi = 1 - 2y$, $\cos(\pi(\xi + 1)) = 2y - 1$ and
+  $\cos 2\pi\xi = 1 - 8y(1 - y)$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1508,8 +1588,12 @@ $\cos 2\pi\xi = 1 - 2 \sin^2 \pi\xi = 1 - 8y(1 - y)$, and $\cos(\pi\xi + \pi) = 
   Daubechies.transferGrowth_two, Daubechies.two_sub_logb_four_four}
 \leanok
 \uses{def:daub-transfer-growth}
-For $N = 2$, $T 1 = 4$ and $T^n 1 = 4^n$ for every $n \in \N$. The numbers $\lambda = 4$ and
-$C = 1$ form a growth bound for the transfer operator of order $2$, and $2 - \log_4 4 = 1$.
+Let $T$ be the transfer operator of order $N = 2$.
+\begin{enumerate}
+  \item $T 1 = 4$, and $T^n 1 = 4^n$ for every $n \in \N$.
+  \item The numbers $\lambda = 4$ and $C = 1$ form a growth bound for $T$, and
+  $2 - \log_4 4 = 1$.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
@@ -1526,13 +1610,17 @@ $P_2(y) = 1 + 2y$ (\Cref{def:daub-poly}), so $(T 1)(\xi) = (1 + 2y) + (1 + 2(1 -
   Daubechies.transferOp_three_eigen_one, Daubechies.transferOp_three_eigen_two}
 \leanok
 \uses{def:daub-transfer-growth}
-For $N = 3$, every $n \in \N$ and every $\xi \in \R$,
-\[
-  (T^n 1)(\xi) = \frac{3}{26} \, 9^n (9 + \cos 2\pi\xi)
-    - \frac{1}{26} \, (-4)^n (1 + 3 \cos 2\pi\xi) ,
-\]
-and $(T^n 1)(\xi) \leq \frac{17}{13} \, 9^n$. The numbers $\lambda = 9$ and $C = 2$ form a
-growth bound for the transfer operator of order $3$, and $3 - \log_4 9 = 3 - \log_2 3$.
+Let $T$ be the transfer operator of order $N = 3$.
+\begin{enumerate}
+  \item For every $n \in \N$ and every $\xi \in \R$,
+  \[
+    (T^n 1)(\xi) = \frac{3}{26} \, 9^n (9 + \cos 2\pi\xi)
+      - \frac{1}{26} \, (-4)^n (1 + 3 \cos 2\pi\xi) ,
+  \]
+  and $(T^n 1)(\xi) \leq \frac{17}{13} \, 9^n$.
+  \item The numbers $\lambda = 9$ and $C = 2$ form a growth bound for $T$, and
+  $3 - \log_4 9 = 3 - \log_2 3$.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
@@ -1573,11 +1661,16 @@ statements below without integrability hypotheses hold for every $f$.
 \lean{Real.real_continuous_fourier_of_integrable, Real.real_continuous_fourierInv_of_integrable,
   Real.real_norm_fourierInv_le_integral_norm}
 \leanok
-For every integrable $f : \R \to \C$ the functions $\widehat f$ and $\mathcal F^{-1} f$ are
-continuous. For every $f : \R \to \C$ and all $\xi, x \in \R$,
-\[
-  |\widehat f(\xi)| \leq \int_\R |f| \quad\text{and}\quad |\mathcal F^{-1} f(x)| \leq \int_\R |f| .
-\]
+Let $f \colon \R \to \C$.
+\begin{enumerate}
+  \item If $f$ is integrable, then the functions $\widehat f$ and $\mathcal F^{-1} f$ are
+  continuous.
+  \item For all $\xi, x \in \R$,
+  \[
+    |\widehat f(\xi)| \leq \int_\R |f| \quad\text{and}\quad
+    |\mathcal F^{-1} f(x)| \leq \int_\R |f| .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1607,14 +1700,17 @@ $e^{-2\pi i x \cdot 0} = 1$ for every $x \in \R$ (the case $V = \R$ of \Cref{lem
 \lean{Real.fourier_const_mul_apply, Real.fourierInv_const_mul_apply, Real.fourier_sum_apply,
   Real.fourierInv_sum_apply}
 \leanok
-For every $f : \R \to \C$ and every $c \in \C$, $\mathcal F(c f) = c \widehat f$ and
-$\mathcal F^{-1}(c f) = c \mathcal F^{-1} f$. For every finite family $(F_i)_{i \in S}$ of
-integrable functions $F_i : \R \to \C$,
-\[
-  \mathcal F\Bigl(\sum_{i \in S} F_i\Bigr) = \sum_{i \in S} \widehat{F_i}
-  \quad\text{and}\quad
-  \mathcal F^{-1}\Bigl(\sum_{i \in S} F_i\Bigr) = \sum_{i \in S} \mathcal F^{-1} F_i .
-\]
+\begin{enumerate}
+  \item For every $f \colon \R \to \C$ and every $c \in \C$, $\mathcal F(c f) = c \widehat f$
+  and $\mathcal F^{-1}(c f) = c \mathcal F^{-1} f$.
+  \item For every finite family $(F_i)_{i \in S}$ of integrable functions
+  $F_i \colon \R \to \C$,
+  \[
+    \mathcal F\Bigl(\sum_{i \in S} F_i\Bigr) = \sum_{i \in S} \widehat{F_i}
+    \quad\text{and}\quad
+    \mathcal F^{-1}\Bigl(\sum_{i \in S} F_i\Bigr) = \sum_{i \in S} \mathcal F^{-1} F_i .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1783,8 +1879,12 @@ have positive Lebesgue measure.
 
 \section{The scaling function}
 
-The scaling function of a Daubechies mask is the inverse Fourier transform
-$\varphi = \mathcal F^{-1} \Phi$ of its symbol product. This section proves the refinement
+Throughout, $L$ is a Daubechies mask of order $N$ with filter coefficients $c_k$, symbol $m_0$
+and symbol product $\Phi(\xi) = \prod_{j \geq 0} m_0(\xi/2^{j+1})$
+(\Cref{def:daub-symbol-product}), and $\mathcal F^{-1} f(x) = \int_\R f(\xi) e^{2\pi i x \xi}
+\, d\xi$ is the inverse Fourier transform. The scaling function of the mask is the inverse
+Fourier transform $\varphi = \mathcal F^{-1} \Phi$ of its symbol product. This section proves the
+refinement
 equation $\varphi(x) = \sum_k c_k \varphi(2x - k)$ by a computation on the Fourier side and, with
 the cascade algorithm, that $\varphi$ vanishes outside $[0, 2N - 1]$, that
 $\widehat\varphi = \Phi$ and that $\int_\R \varphi = 1$. The construction and the cascade
@@ -1816,8 +1916,11 @@ For order $N \geq 2$ the symbol product is integrable
 \lean{Daubechies.continuous_scalingFun, Daubechies.norm_scalingFun_le}
 \leanok
 \uses{def:daub-scaling-function}
-For every Daubechies mask and every $x \in \R$, $|\varphi(x)| \leq \int_\R |\Phi|$. For every
-Daubechies mask of order $N \geq 2$ the scaling function $\varphi$ is continuous.
+Let $\varphi$ be the scaling function of a Daubechies mask of order $N$.
+\begin{enumerate}
+  \item For every $x \in \R$, $|\varphi(x)| \leq \int_\R |\Phi|$.
+  \item If $N \geq 2$, then $\varphi$ is continuous.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
@@ -1910,9 +2013,12 @@ $[0, 1)$, and
 \lean{Daubechies.integrable_const_mul_comp_two_mul_sub, Daubechies.integrable_cascade}
 \leanok
 \uses{def:daub-cascade}
-For every integrable $f : \R \to \C$ and all $c \in \C$ and $b \in \R$ the function
-$x \mapsto c f(2x - b)$ is integrable. For every Daubechies mask and every $n \in \N$ the
-function $\eta_n$ is integrable.
+\begin{enumerate}
+  \item For every integrable $f \colon \R \to \C$ and all $c \in \C$ and $b \in \R$ the
+  function $x \mapsto c f(2x - b)$ is integrable.
+  \item For every Daubechies mask and every $n \in \N$ the function $\eta_n$ of its cascade is
+  integrable.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1927,17 +2033,20 @@ integrable, and $\eta_{n+1}$ is a finite sum of functions $x \mapsto c_k \eta_n(
   Daubechies.continuous_fourier_cascade}
 \leanok
 \uses{def:daub-cascade}
-For every Daubechies mask, every $n \in \N$ and every $\xi \in \R$,
-\[
-  \widehat{\eta_{n+1}}(\xi)
-  = m_0\Bigl(\frac{\xi}{2}\Bigr) \, \widehat{\eta_n}\Bigl(\frac{\xi}{2}\Bigr)
-\]
-and
-\[
-  \widehat{\eta_n}(\xi) = \prod_{j<n} m_0\Bigl(\frac{\xi}{2^{j+1}}\Bigr) \cdot
-    \widehat{\eta_0}\Bigl(\frac{\xi}{2^n}\Bigr) ,
-\]
-and the function $\widehat{\eta_n}$ is continuous.
+Let $(\eta_n)$ be the cascade of a Daubechies mask with symbol $m_0$, and let $n \in \N$.
+\begin{enumerate}
+  \item For every $\xi \in \R$,
+  \[
+    \widehat{\eta_{n+1}}(\xi)
+    = m_0\Bigl(\frac{\xi}{2}\Bigr) \, \widehat{\eta_n}\Bigl(\frac{\xi}{2}\Bigr) .
+  \]
+  \item For every $\xi \in \R$,
+  \[
+    \widehat{\eta_n}(\xi) = \prod_{j<n} m_0\Bigl(\frac{\xi}{2^{j+1}}\Bigr) \cdot
+      \widehat{\eta_0}\Bigl(\frac{\xi}{2^n}\Bigr) .
+  \]
+  \item The function $\widehat{\eta_n}$ is continuous.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
@@ -2056,11 +2165,15 @@ $\varphi$ is continuous with compact support
   Daubechies.fourier_scalingFun, Daubechies.integral_scalingFun}
 \leanok
 \uses{def:daub-scaling-function}
-For every Daubechies mask and every $\xi \in \R$, $\widehat\Phi(\xi) = \varphi(-\xi)$. For
-every Daubechies mask of order $N \geq 2$ the function $\widehat\Phi$ is integrable, and
-\[
-  \widehat\varphi = \Phi \quad\text{and}\quad \int_\R \varphi(x) \, dx = 1 .
-\]
+Let $\Phi$ be the symbol product and $\varphi = \mathcal F^{-1} \Phi$ the scaling function of a
+Daubechies mask of order $N$.
+\begin{enumerate}
+  \item For every $\xi \in \R$, $\widehat\Phi(\xi) = \varphi(-\xi)$.
+  \item If $N \geq 2$, then the function $\widehat\Phi$ is integrable, and
+  \[
+    \widehat\varphi = \Phi \quad\text{and}\quad \int_\R \varphi(x) \, dx = 1 .
+  \]
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -2081,9 +2194,13 @@ transform $\Phi$.
 
 \section{Orthonormality and moments}
 
-This section proves that the integer translates $\varphi(\cdot - k)$, $k \in \Z$, of the scaling
-function of a mask of order $N \geq 2$ are orthonormal in $L_2(\R)$ and computes their periodised
-moments. Orthonormality amounts to the identity
+Throughout, $L$ is a Daubechies mask of order $N$ with filter coefficients $c_k$, symbol $m_0$,
+symbol product $\Phi(\xi) = \prod_{j \geq 0} m_0(\xi/2^{j+1})$ and scaling function
+$\varphi = \mathcal F^{-1} \Phi$ (\Cref{def:daub-scaling-function}); for $N \geq 2$, $\varphi$
+is continuous, vanishes outside $[0, 2N - 1]$, and $\widehat\varphi = \Phi$
+(\Cref{thm:daub-scaling-support} and \Cref{thm:daub-scaling-fourier}). This section proves that
+for $N \geq 2$ the integer translates $\varphi(\cdot - k)$, $k \in \Z$, are orthonormal in
+$L_2(\R)$ and computes their periodised moments. Orthonormality amounts to the identity
 $\int_\R w |\Phi|^2 = \int_0^1 w$ for continuous $1$-periodic functions $w$, proved for
 truncated products by induction with the quadrature mirror filter identity. The moments rest on
 the zeros of the derivatives of $\Phi$ at the nonzero integers and on Poisson summation; they give
@@ -2097,13 +2214,16 @@ Two substitutions and the quadrature mirror filter identity halve an integral ov
 \lean{Daubechies.intervalIntegral_zero_one_eq_add_half,
   Daubechies.two_mul_intervalIntegral_comp_two_mul, Daubechies.integral_comp_div_two}
 \leanok
-For every continuous $g : \R \to \C$,
-\[
-  \int_0^1 g(\zeta) \, d\zeta
-  = \int_0^{1/2} \bigl(g(\zeta) + g(\zeta + \tfrac12)\bigr) \, d\zeta .
-\]
-For every $w : \R \to \C$, $2 \int_0^{1/2} w(2\zeta) \, d\zeta = \int_0^1 w(\xi) \, d\xi$, and
-for every $F : \R \to \C$, $\int_\R F(\xi/2) \, d\xi = 2 \int_\R F(\zeta) \, d\zeta$.
+\begin{enumerate}
+  \item For every continuous $g \colon \R \to \C$,
+  \[
+    \int_0^1 g(\zeta) \, d\zeta
+    = \int_0^{1/2} \bigl(g(\zeta) + g(\zeta + \tfrac12)\bigr) \, d\zeta .
+  \]
+  \item For every $w \colon \R \to \C$,
+  $2 \int_0^{1/2} w(2\zeta) \, d\zeta = \int_0^1 w(\xi) \, d\xi$.
+  \item For every $F \colon \R \to \C$, $\int_\R F(\xi/2) \, d\xi = 2 \int_\R F(\zeta) \, d\zeta$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2119,11 +2239,14 @@ functions that are not integrable.
   Daubechies.periodic_comp_two_mul_mul_normSq_symbol}
 \leanok
 \uses{def:daub-symbol}
-Let $w : \R \to \C$ have period $1$. For every Daubechies mask the function
-$\zeta \mapsto w(2\zeta) \, |m_0(\zeta)|^2$ has period $1$, and if $w$ is continuous, then
-\[
-  2 \int_0^1 w(2\zeta) \, |m_0(\zeta)|^2 \, d\zeta = \int_0^1 w(\xi) \, d\xi .
-\]
+Let $w \colon \R \to \C$ have period $1$, and let $m_0$ be the symbol of a Daubechies mask.
+\begin{enumerate}
+  \item The function $\zeta \mapsto w(2\zeta) \, |m_0(\zeta)|^2$ has period $1$.
+  \item If $w$ is continuous, then
+  \[
+    2 \int_0^1 w(2\zeta) \, |m_0(\zeta)|^2 \, d\zeta = \int_0^1 w(\xi) \, d\xi .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2206,11 +2329,14 @@ turns it into the orthonormality of the translates.
   Daubechies.eventually_mem_Ico_two_pow, Daubechies.tendsto_truncProduct}
 \leanok
 \uses{def:daub-symbol-product}
-For every Daubechies mask of order $N \geq 2$ the function $|\Phi|^2$ is integrable, and for
-every continuous $w : \R \to \C$ with period $1$,
-\[
-  \int_\R w(\xi) \, |\Phi(\xi)|^2 \, d\xi = \int_0^1 w(\xi) \, d\xi .
-\]
+Let $\Phi$ be the symbol product of a Daubechies mask of order $N \geq 2$.
+\begin{enumerate}
+  \item The function $|\Phi|^2$ is integrable.
+  \item For every continuous $w \colon \R \to \C$ with period $1$,
+  \[
+    \int_\R w(\xi) \, |\Phi(\xi)|^2 \, d\xi = \int_0^1 w(\xi) \, d\xi .
+  \]
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
@@ -2294,12 +2420,18 @@ integers.
   Daubechies.contDiff_nat_symbolProduct}
 \leanok
 \uses{def:daub-symbol-product}
-For every Daubechies mask of order $N \geq 2$, every $l \in \N$ and every $\xi \in \R$,
-\[
-  2^l \, \Phi^{(l)}(2\xi) = \sum_{i=0}^{l} \binom{l}{i} \, m_0^{(i)}(\xi) \, \Phi^{(l-i)}(\xi) .
-\]
-If $\Phi^{(i)}(\xi) = 0$ for every $i \leq l$, then $\Phi^{(l)}(2\xi) = 0$. If $l < N$, then
-$\Phi^{(l)}(2n + 1) = 0$ for every $n \in \Z$.
+Let $\Phi$ be the symbol product of a Daubechies mask of order $N \geq 2$ with symbol $m_0$, and
+let $l \in \N$.
+\begin{enumerate}
+  \item For every $\xi \in \R$,
+  \[
+    2^l \, \Phi^{(l)}(2\xi)
+    = \sum_{i=0}^{l} \binom{l}{i} \, m_0^{(i)}(\xi) \, \Phi^{(l-i)}(\xi) .
+  \]
+  \item If $\xi \in \R$ and $\Phi^{(i)}(\xi) = 0$ for every $i \leq l$, then
+  $\Phi^{(l)}(2\xi) = 0$.
+  \item If $l < N$, then $\Phi^{(l)}(2n + 1) = 0$ for every $n \in \Z$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2402,13 +2534,18 @@ the points $x - k$.
   Daubechies.summable_mul_scalingFun_sub, Daubechies.tsum_scalingFun_sub_eq_sum}
 \leanok
 \uses{def:daub-scaling-function}
-For every Daubechies mask of order $N \geq 2$, every $x \in \R$ and every integer $k$ outside
-$[\lfloor x \rfloor - (2N - 1), \lfloor x \rfloor]$, $\varphi(x - k) = 0$. Hence for every
-$a : \Z \to \C$ the series $\sum_{k \in \Z} a(k) \varphi(x - k)$ converges, and
-\[
-  \sum_{k \in \Z} a(k) \, \varphi(x - k)
-  = \sum_{k = \lfloor x \rfloor - (2N - 1)}^{\lfloor x \rfloor} a(k) \, \varphi(x - k) .
-\]
+Let $\varphi$ be the scaling function of a Daubechies mask of order $N \geq 2$, and let
+$x \in \R$.
+\begin{enumerate}
+  \item For every integer $k$ outside $[\lfloor x \rfloor - (2N - 1), \lfloor x \rfloor]$,
+  $\varphi(x - k) = 0$.
+  \item Hence for every $a \colon \Z \to \C$ the series $\sum_{k \in \Z} a(k) \varphi(x - k)$
+  converges, and
+  \[
+    \sum_{k \in \Z} a(k) \, \varphi(x - k)
+    = \sum_{k = \lfloor x \rfloor - (2N - 1)}^{\lfloor x \rfloor} a(k) \, \varphi(x - k) .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2439,7 +2576,10 @@ For every Daubechies mask of order $N \geq 2$ and every $x \in \R$,
 
 \section{Regularity}
 
-The regularity of the scaling function is measured by its moduli of smoothness
+Throughout, $\varphi = \mathcal F^{-1} \Phi$ is the scaling function of a Daubechies mask of
+order $N$ with symbol product $\Phi$ (\Cref{def:daub-scaling-function}), $\Delta_h f =
+f(\cdot + h) - f$ is the difference with step $h$, and $\Delta_h^r$ is its $r$-th iterate. The
+regularity of $\varphi$ is measured by its moduli of smoothness
 $\omega_r(\varphi, t)_p = \sup_{|h| \leq t} \|\Delta_h^r \varphi\|_p$ (\Cref{def:rd-modulus} for
 $V = \R$, here also for $0 < p < 1$ and $p = \infty$). Parseval's identity and the weighted $L_2$
 decay of $\Phi$ give the Sobolev exponent of Eirola~\cite{Eirola} and Villemoes~\cite{Villemoes}:
@@ -2463,20 +2603,24 @@ side, a factor of modulus at most $2\pi \min(1, |h \xi|)$.
   Daubechies.norm_exp_sub_one_pow_le_mul_rpow, Daubechies.norm_exp_sub_one_pow_le,
   Real.integrable_exp_sub_one_pow_mul}
 \leanok
-For all $h, \xi \in \R$,
-\[
-  |e^{2\pi i h \xi} - 1| \leq 2 \quad\text{and}\quad
-  |e^{2\pi i h \xi} - 1| \leq 2\pi \min(1, |h \xi|) .
-\]
-For every $x \geq 0$ and all real $a, b$ with $0 \leq a \leq b$, $\min(1, x)^b \leq x^a$. For
-all real $a$ and $r \in \N$ with $0 \leq a \leq r$ and all $h, \xi \in \R$,
-\[
-  |e^{2\pi i h \xi} - 1|^r \leq (2\pi)^r \, |h|^a (1 + |\xi|)^a ,
-\]
-in particular
-$|e^{2\pi i h \xi} - 1|^{2r} \leq (2\pi)^{2r} \, |h|^{2s} (1 + |\xi|)^{2s}$ for every real $s$
-with $0 \leq s \leq r$. For every integrable $F : \R \to \C$, every $r \in \N$ and every
-$h \in \R$ the function $\xi \mapsto (e^{2\pi i h \xi} - 1)^r F(\xi)$ is integrable.
+\begin{enumerate}
+  \item For all $h, \xi \in \R$,
+  \[
+    |e^{2\pi i h \xi} - 1| \leq 2 \quad\text{and}\quad
+    |e^{2\pi i h \xi} - 1| \leq 2\pi \min(1, |h \xi|) .
+  \]
+  \item For every $x \geq 0$ and all real $a, b$ with $0 \leq a \leq b$,
+  $\min(1, x)^b \leq x^a$.
+  \item For all real $a$ and $r \in \N$ with $0 \leq a \leq r$ and all $h, \xi \in \R$,
+  \[
+    |e^{2\pi i h \xi} - 1|^r \leq (2\pi)^r \, |h|^a (1 + |\xi|)^a ,
+  \]
+  in particular
+  $|e^{2\pi i h \xi} - 1|^{2r} \leq (2\pi)^{2r} \, |h|^{2s} (1 + |\xi|)^{2s}$ for every real
+  $s$ with $0 \leq s \leq r$.
+  \item For every integrable $F \colon \R \to \C$, every $r \in \N$ and every $h \in \R$ the
+  function $\xi \mapsto (e^{2\pi i h \xi} - 1)^r F(\xi)$ is integrable.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2495,10 +2639,12 @@ so its product with an integrable $F$ is integrable.
   Daubechies.eLpNorm_two_eq_sqrt_integral}
 \leanok
 \uses{def:rd-modulus}
-Let $r \in \N$ and $h \in \R$. For every continuous $f : \R \to \C$ the difference
-$\Delta_h^r f$ is continuous, and for every $p \geq 1$ and every $f \in L_p(\R)$,
-$\Delta_h^r f \in L_p(\R)$. On every measure space, $\|g\|_2 = (\int \|g\|^2)^{1/2}$ for every
-$g \in L_2$.
+Let $r \in \N$ and $h \in \R$.
+\begin{enumerate}
+  \item For every continuous $f \colon \R \to \C$ the difference $\Delta_h^r f$ is continuous.
+  \item For every $p \geq 1$ and every $f \in L_p(\R)$, $\Delta_h^r f \in L_p(\R)$.
+  \item On every measure space, $\|g\|_2 = (\int \|g\|^2)^{1/2}$ for every $g \in L_2$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2520,11 +2666,13 @@ which the weighted decay of \Cref{thm:daub-decay-l2} bounds.
   Daubechies.integrable_fourier_higherDiff_scalingFun, Daubechies.memLp_higherDiff_scalingFun}
 \leanok
 \uses{def:daub-scaling-function, def:rd-modulus}
-For every Daubechies mask of order $N \geq 2$, every $r \in \N$ and all $h, \xi \in \R$,
-\[
-  \mathcal F(\Delta_h^r \varphi)(\xi) = (e^{2\pi i h \xi} - 1)^r \, \Phi(\xi) ;
-\]
-this transform is integrable, and $\Delta_h^r \varphi \in L_p(\R)$ for every $p \geq 1$.
+Let $\varphi$ be the scaling function of a Daubechies mask of order $N \geq 2$, with symbol
+product $\Phi$, and let $r \in \N$ and $h \in \R$.
+\begin{enumerate}
+  \item For every $\xi \in \R$,
+  $\mathcal F(\Delta_h^r \varphi)(\xi) = (e^{2\pi i h \xi} - 1)^r \, \Phi(\xi)$.
+  \item This transform is integrable, and $\Delta_h^r \varphi \in L_p(\R)$ for every $p \geq 1$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2626,13 +2774,16 @@ H\"older's inequality bounds $L_p$ norms by $L_2$ norms.
 \lean{Daubechies.iterate_fwdDiff_eq_zero_of_notMem, Daubechies.eLpNorm_le_eLpNorm_mul_of_eq_zero}
 \leanok
 \uses{def:rd-modulus}
-Let $a, b \in \R$. If $f : \R \to \C$ vanishes outside $[a, b]$, then for every $r \in \N$ and
-every $h \in \R$ the difference $\Delta_h^r f$ vanishes outside $[a - r|h|, b + r|h|]$. If $g$
-is a measurable function on $\R$ with values in a normed abelian group that vanishes outside
-$[a, b]$, then for all $p \leq q$ in $[0, \infty]$, with $1/\infty = 0$,
-\[
-  \|g\|_p \leq \|g\|_q \, (b - a)^{1/p - 1/q} .
-\]
+Let $a, b \in \R$.
+\begin{enumerate}
+  \item If $f \colon \R \to \C$ vanishes outside $[a, b]$, then for every $r \in \N$ and every
+  $h \in \R$ the difference $\Delta_h^r f$ vanishes outside $[a - r|h|, b + r|h|]$.
+  \item If $g$ is a measurable function on $\R$ with values in a normed abelian group that
+  vanishes outside $[a, b]$, then for all $p \leq q$ in $[0, \infty]$, with $1/\infty = 0$,
+  \[
+    \|g\|_p \leq \|g\|_q \, (b - a)^{1/p - 1/q} .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2650,13 +2801,18 @@ bound.
   Daubechies.smoothnessModulus_scalingFun_le_smoothnessModulus_two}
 \leanok
 \uses{def:daub-scaling-function, def:rd-modulus}
-For every Daubechies mask of order $N \geq 2$, every $r \in \N$ and every $h \in \R$ with
-$|h| \leq 1$, the difference $\Delta_h^r \varphi$ vanishes outside $[-r, 2N - 1 + r]$, and
-\[
-  \|\Delta_h^r \varphi\|_p \leq \|\Delta_h^r \varphi\|_2 \, (2N - 1 + 2r)^{1/p - 1/2}
-\]
-for every $0 < p \leq 2$. For every $0 < p \leq 2$ and every $t \leq 1$,
-$\omega_r(\varphi, t)_p \leq (2N - 1 + 2r)^{1/p - 1/2} \, \omega_r(\varphi, t)_2$.
+Let $\varphi$ be the scaling function of a Daubechies mask of order $N \geq 2$, and let
+$r \in \N$.
+\begin{enumerate}
+  \item For every $h \in \R$ with $|h| \leq 1$, the difference $\Delta_h^r \varphi$ vanishes
+  outside $[-r, 2N - 1 + r]$, and
+  \[
+    \|\Delta_h^r \varphi\|_p \leq \|\Delta_h^r \varphi\|_2 \, (2N - 1 + 2r)^{1/p - 1/2}
+  \]
+  for every $0 < p \leq 2$.
+  \item For every $0 < p \leq 2$ and every $t \leq 1$,
+  $\omega_r(\varphi, t)_p \leq (2N - 1 + 2r)^{1/p - 1/2} \, \omega_r(\varphi, t)_2$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2698,10 +2854,10 @@ $K = (2N - 1 + 2r)^{1/p - 1/2} K_2$ with the constant $K_2$ of the $L_2$ bound.
   Daubechies.smoothnessModulus_scalingFun_le_two_order_three}
 \leanok
 \uses{def:daub-scaling-function, def:rd-modulus}
-Let $0 < p \leq 2$, and let $s \in \R$ and $r \in \N$ with $0 \leq s \leq r$. For every
-Daubechies mask of order $2$ if $s < 1$, and for every Daubechies mask of order $3$ if
-$s < 3 - \log_2 3$, there is a constant $K < \infty$ with $\omega_r(\varphi, t)_p \leq K t^s$ for
-every $t \in (0, 1]$.
+Let $0 < p \leq 2$, and let $s \in \R$ and $r \in \N$ with $0 \leq s \leq r$. Let $\varphi$ be
+the scaling function of a Daubechies mask of order $N \in \{2, 3\}$, where $s < 1$ if $N = 2$
+and $s < 3 - \log_2 3$ if $N = 3$. Then there is a constant $K < \infty$ with
+$\omega_r(\varphi, t)_p \leq K t^s$ for every $t \in (0, 1]$.
 \end{corollary}
 
 \begin{proof}
@@ -2734,16 +2890,14 @@ for every $0 \leq a \leq r$ with $a < N - \log_4 \lambda - \frac12$.
   Daubechies.higherDiff_scalingFun_eq_fourierInv, Daubechies.norm_higherDiff_scalingFun_le_integral}
 \leanok
 \uses{def:daub-scaling-function, def:rd-modulus}
-For every Daubechies mask with integrable symbol product, every $r \in \N$
-and all $h, x \in \R$,
-\[
-  \Delta_h^r \varphi(x)
-  = \mathcal F^{-1}\bigl[\xi \mapsto (e^{2\pi i h \xi} - 1)^r \, \Phi(\xi)\bigr](x)
-\]
-and
-\[
-  |\Delta_h^r \varphi(x)| \leq \int_\R |e^{2\pi i h \xi} - 1|^r \, |\Phi(\xi)| \, d\xi .
-\]
+Let $\varphi = \mathcal F^{-1} \Phi$ be the scaling function of a Daubechies mask whose symbol
+product $\Phi$ is integrable, and let $r \in \N$ and $h, x \in \R$.
+\begin{enumerate}
+  \item $\displaystyle \Delta_h^r \varphi(x)
+  = \mathcal F^{-1}\bigl[\xi \mapsto (e^{2\pi i h \xi} - 1)^r \, \Phi(\xi)\bigr](x)$.
+  \item $\displaystyle |\Delta_h^r \varphi(x)|
+  \leq \int_\R |e^{2\pi i h \xi} - 1|^r \, |\Phi(\xi)| \, d\xi$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2829,8 +2983,9 @@ $h = x - y$.
   Daubechies.holder_scalingFun_order_three}
 \leanok
 \uses{def:daub-scaling-function}
-Let $a \geq 0$. For every Daubechies mask of order $2$ if $a < \frac12$, and for every Daubechies
-mask of order $3$ if $a < \frac52 - \log_2 3$, there is a constant $K$ with
+Let $a \geq 0$, and let $\varphi$ be the scaling function of a Daubechies mask of order
+$N \in \{2, 3\}$, where $a < \frac12$ if $N = 2$ and $a < \frac52 - \log_2 3$ if $N = 3$. Then
+there is a constant $K$ with
 \[
   |\varphi(x) - \varphi(y)| \leq K |x - y|^a \quad\text{for all } x, y \in \R .
 \]
@@ -2861,11 +3016,13 @@ $\theta = (2/p) s + (1 - 2/p) a$.
 \lean{Daubechies.eLpNorm_top_le_of_norm_le, Daubechies.smoothnessModulus_top_le_of_norm_le}
 \leanok
 \uses{def:rd-modulus}
-On every measure space, for every $B \in \R$, every measurable function $g$ with values in a
-normed abelian group and $\|g(x)\| \leq B$ for every $x$ satisfies $\|g\|_\infty \leq B$. Let
-$f : \R \to \C$ be measurable, let $r \in \N$, $a \geq 0$ and $K \in \R$, and suppose that
-$|\Delta_h^r f(x)| \leq K |h|^a$ for all $x, h \in \R$. Then $\omega_r(f, t)_\infty \leq K t^a$
-for every $t > 0$.
+\begin{enumerate}
+  \item On every measure space, for every $B \in \R$, every measurable function $g$ with values
+  in a normed abelian group and $\|g(x)\| \leq B$ for every $x$ satisfies $\|g\|_\infty \leq B$.
+  \item Let $f \colon \R \to \C$ be measurable, let $r \in \N$, $a \geq 0$ and $K \in \R$, and
+  suppose that $|\Delta_h^r f(x)| \leq K |h|^a$ for all $x, h \in \R$. Then
+  $\omega_r(f, t)_\infty \leq K t^a$ for every $t > 0$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2902,13 +3059,16 @@ $\varphi = \mathcal F^{-1} \Phi$ is continuous (\Cref{lem:daub-fourier-continuou
 \lean{Daubechies.one_sub_two_div_toReal_nonneg,
   Daubechies.eLpNorm_le_rpow_mul_rpow_of_eLpNorm_two_le, Daubechies.mul_rpow_mul_mul_rpow}
 \leanok
-Let $2 \leq p < \infty$. Then $1 - 2/p \geq 0$, and for every measurable $g : \R \to \C$ and all
-$M, B \in [0, \infty]$ with $|g(x)| \leq M$ for every $x \in \R$ and $\|g\|_2 \leq B$,
-\[
-  \|g\|_p \leq M^{1 - 2/p} \, B^{2/p} .
-\]
-For all $A, B, x \in [0, \infty]$ and all real $a, s, \alpha, \beta \geq 0$,
-$(A x^a)^\alpha (B x^s)^\beta = A^\alpha B^\beta x^{\beta s + \alpha a}$.
+\begin{enumerate}
+  \item Let $2 \leq p < \infty$. Then $1 - 2/p \geq 0$, and for every measurable
+  $g \colon \R \to \C$ and all $M, B \in [0, \infty]$ with $|g(x)| \leq M$ for every
+  $x \in \R$ and $\|g\|_2 \leq B$,
+  \[
+    \|g\|_p \leq M^{1 - 2/p} \, B^{2/p} .
+  \]
+  \item For all $A, B, x \in [0, \infty]$ and all real $a, s, \alpha, \beta \geq 0$,
+  $(A x^a)^\alpha (B x^s)^\beta = A^\alpha B^\beta x^{\beta s + \alpha a}$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2980,10 +3140,10 @@ in every $L_p$, $0 < p \leq \infty$.
 \leanok
 \uses{def:daub-scaling-function, def:rd-modulus}
 Let $2 \leq p \leq \infty$, let $s, a \in \R$ and $r \in \N$ with $0 \leq s \leq r$ and
-$0 \leq a \leq r$, and let $\theta = (2/p) s + (1 - 2/p) a$. For every Daubechies mask of order
-$2$ if $s < 1$ and $a < \frac12$, and for every Daubechies mask of order $3$ if
-$s < 3 - \log_2 3$ and $a < \frac52 - \log_2 3$, there is a constant $K < \infty$ with
-$\omega_r(\varphi, t)_p \leq K t^\theta$ for every $t \in (0, 1]$.
+$0 \leq a \leq r$, and let $\theta = (2/p) s + (1 - 2/p) a$. Let $\varphi$ be the scaling
+function of a Daubechies mask of order $N \in \{2, 3\}$, where $s < 1$ and $a < \frac12$ if
+$N = 2$, and $s < 3 - \log_2 3$ and $a < \frac52 - \log_2 3$ if $N = 3$. Then there is a
+constant $K < \infty$ with $\omega_r(\varphi, t)_p \leq K t^\theta$ for every $t \in (0, 1]$.
 \end{corollary}
 
 \begin{proof}
@@ -3046,13 +3206,16 @@ applies it to D4.
 \lean{Daubechies.mem_Ico_half_of_mem_dyadic, Daubechies.two_mul_sub_mem_dyadic,
   Daubechies.mem_Ico_zero_one_of_mem_dyadic, Daubechies.div_two_pow_lt_two}
 \leanok
-Let $n, k \in \N$, and write $k = 2^n d + q$ with $d, q \in \N$ and $q < 2^n$. For every
-$x \in [k/2^{n+1}, (k+1)/2^{n+1})$,
-\[
-  x \in \Bigl[\frac d2, \frac{d+1}{2}\Bigr) \quad\text{and}\quad
-  2x - d \in \Bigl[\frac{q}{2^n}, \frac{q+1}{2^n}\Bigr) .
-\]
-If $k < 2^{n+1}$, then $d < 2$, and if $k < 2^n$, then $[k/2^n, (k+1)/2^n) \subseteq [0, 1)$.
+Let $n, k \in \N$, and write $k = 2^n d + q$ with $d, q \in \N$ and $q < 2^n$.
+\begin{enumerate}
+  \item For every $x \in [k/2^{n+1}, (k+1)/2^{n+1})$,
+  \[
+    x \in \Bigl[\frac d2, \frac{d+1}{2}\Bigr) \quad\text{and}\quad
+    2x - d \in \Bigl[\frac{q}{2^n}, \frac{q+1}{2^n}\Bigr) .
+  \]
+  \item If $k < 2^{n+1}$, then $d < 2$.
+  \item If $k < 2^n$, then $[k/2^n, (k+1)/2^n) \subseteq [0, 1)$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3174,7 +3337,10 @@ $\alpha = 2 - \log_2(1 + \sqrt 3)$.
 \label{lem:daub-d4-rate}
 \lean{Daubechies.one_lt_sqrt_three, Daubechies.one_add_sqrt_three_div_four_le}
 \leanok
-$1 < \sqrt 3$, and $(1 + \sqrt 3)/4 \leq 2^{-a}$ for every real $a \leq 2 - \log_2(1 + \sqrt 3)$.
+\begin{enumerate}
+  \item $1 < \sqrt 3$.
+  \item $(1 + \sqrt 3)/4 \leq 2^{-a}$ for every real $a \leq 2 - \log_2(1 + \sqrt 3)$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3189,12 +3355,16 @@ $1^2 < 3$, and $2^{\log_2(1 + \sqrt 3) - 2} = (1 + \sqrt 3)/4$.
 \leanok
 \uses{prop:daub-d4, def:daub-scaling-function}
 Let $\varphi$ be the scaling function of the mask D4, with filter coefficients
-$c_0, \dots, c_3$. Then $\varphi(x) = 0$ for every $x \notin (0, 3)$,
-$\varphi(x) + \varphi(x + 1) + \varphi(x + 2) = 1$ for every $x \in [0, 1)$, and for every
-$x \in \R$
-\[
-  \varphi(x) = c_0 \varphi(2x) + c_1 \varphi(2x - 1) + c_2 \varphi(2x - 2) + c_3 \varphi(2x - 3) .
-\]
+$c_0, \dots, c_3$.
+\begin{enumerate}
+  \item $\varphi(x) = 0$ for every $x \notin (0, 3)$.
+  \item $\varphi(x) + \varphi(x + 1) + \varphi(x + 2) = 1$ for every $x \in [0, 1)$.
+  \item For every $x \in \R$,
+  \[
+    \varphi(x)
+    = c_0 \varphi(2x) + c_1 \varphi(2x - 1) + c_2 \varphi(2x - 2) + c_3 \varphi(2x - 3) .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3276,16 +3446,13 @@ the first moment of D4 (\Cref{prop:daub-first-moments}).
 \lean{Daubechies.norm_d4A_sub_le, Daubechies.norm_d4B_sub_le}
 \leanok
 \uses{def:daub-d4-coordinates}
-For every $d \in \{0, 1\}$ and all $x, y \in [d/2, (d+1)/2)$, with $x' = 2x - d$ and
-$y' = 2y - d$,
-\[
-  |A(x) - A(y)| \leq \tfrac12 \, |A(x') - A(y')|
-\]
-and
-\[
-  |B(x) - B(y)| \leq \frac{\sqrt 3 - 1}{4} \, |A(x') - A(y')|
-    + \frac{1 + \sqrt 3}{4} \, |B(x') - B(y')| .
-\]
+Let $A$ and $B$ be the coordinates of D4 (\Cref{def:daub-d4-coordinates}), let
+$d \in \{0, 1\}$ and $x, y \in [d/2, (d+1)/2)$, and let $x' = 2x - d$ and $y' = 2y - d$.
+\begin{enumerate}
+  \item $|A(x) - A(y)| \leq \tfrac12 \, |A(x') - A(y')|$.
+  \item $\displaystyle |B(x) - B(y)| \leq \frac{\sqrt 3 - 1}{4} \, |A(x') - A(y')|
+    + \frac{1 + \sqrt 3}{4} \, |B(x') - B(y')|$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3386,8 +3553,11 @@ Protasov~\cite{GuglielmiProtasov} compute such exponents for higher orders $N$.
 
 \section{The multiresolution analysis}
 
-This section builds the multiresolution analysis of a Daubechies mask of order $N \geq 2$, in
-the sense of Hern\'andez and Weiss~\cite{HernandezWeiss}. The functions
+This section builds the multiresolution analysis of a Daubechies mask of order $N \geq 2$, with
+filter coefficients $c_k$ and scaling function $\varphi$ (\Cref{def:daub-scaling-function}), in
+the sense of Hern\'andez and Weiss~\cite{HernandezWeiss}. Since $\varphi$ is continuous, vanishes
+outside $[0, 2N - 1]$ and has orthonormal integer translates (\Cref{thm:daub-scaling-support}
+and \Cref{thm:daub-orthonormal}), the functions
 $\varphi_{j,k}(x) = 2^{j/2} \varphi(2^j x - k)$, $j \in \N$, $k \in \Z$, are orthonormal at every
 level $j$. The projections $P_j f = \sum_k \langle f, \varphi_{j,k} \rangle \varphi_{j,k}$
 are bounded on $L_p(\R)$ uniformly in $j$, reproduce the polynomials of degree less than $N$ and
@@ -3433,9 +3603,13 @@ For $j \in \N$ and $k \in \Z$ the \emph{support window}
   W_{j,k} = \{x \in \R : 2^j x - k \in [a, b]\}
   = \Bigl[\frac{k + a}{2^j}, \frac{k + b}{2^j}\Bigr]
 \]
-is compact and measurable. If $\gamma : \R \to \C$ vanishes outside $[a, b]$, then $\gamma_{j,k}$
-vanishes outside $W_{j,k}$ and has compact support. If $\gamma$ is continuous, so is
-$\gamma_{j,k}$.
+has the following properties.
+\begin{enumerate}
+  \item $W_{j,k}$ is compact and measurable.
+  \item If $\gamma \colon \R \to \C$ vanishes outside $[a, b]$, then $\gamma_{j,k}$ vanishes
+  outside $W_{j,k}$ and has compact support.
+  \item If $\gamma$ is continuous, so is $\gamma_{j,k}$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3450,10 +3624,13 @@ factor $\gamma(2^j x - k)$ vanishes.
   Daubechies.card_le_of_forall_mem_supportWindow}
 \leanok
 \uses{lem:daub-support-window}
-For every $t \in \R$, every integer $k$ with $t - k \in [a, b]$ satisfies
-$\lceil t - b \rceil \leq k \leq \lfloor t - a \rfloor$, and there are at most
-$\lceil b - a \rceil + 1$ integers between these bounds. Hence every $x \in \R$ lies in at most
-$M = \lceil b - a \rceil + 1$ of the windows $W_{j,k}$, $k \in \Z$, of one level $j \in \N$.
+\begin{enumerate}
+  \item For every $t \in \R$, every integer $k$ with $t - k \in [a, b]$ satisfies
+  $\lceil t - b \rceil \leq k \leq \lfloor t - a \rfloor$, and there are at most
+  $\lceil b - a \rceil + 1$ integers between these bounds.
+  \item Hence every $x \in \R$ lies in at most $M = \lceil b - a \rceil + 1$ of the windows
+  $W_{j,k}$, $k \in \Z$, of one level $j \in \N$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3470,17 +3647,20 @@ $W_{j,k}$ contains $x$ exactly when $2^j x - k \in [a, b]$ (\Cref{lem:daub-suppo
   Daubechies.daubechiesExpand_const_mul}
 \leanok
 \uses{def:daub-generators}
-Let $\gamma : \R \to \C$ vanish outside $[a, b]$, let $j \in \N$ and $\lambda : \Z \to \C$. For
-every $x \in \R$ the series $\sum_{k \in \Z} \lambda_k \gamma_{j,k}(x)$ has only finitely many
-nonzero terms, and
-\[
-  \sum_{k \in \Z} \lambda_k \gamma_{j,k}(x)
-  = \sum_{k = \lceil 2^j x - b \rceil}^{\lfloor 2^j x - a \rfloor} \lambda_k \gamma_{j,k}(x) .
-\]
-If $\gamma$ is continuous, the expansion is continuous. Expansions are linear in the
-coefficients: the expansion of $\lambda + \mu$ is the sum of the expansions of $\lambda$ and
-$\mu$ for every $\mu : \Z \to \C$, and the expansion of $z \lambda$ is $z$ times that of
-$\lambda$ for every $z \in \C$.
+Let $\gamma \colon \R \to \C$ vanish outside $[a, b]$, let $j \in \N$ and
+$\lambda \colon \Z \to \C$.
+\begin{enumerate}
+  \item For every $x \in \R$ the series $\sum_{k \in \Z} \lambda_k \gamma_{j,k}(x)$ has only
+  finitely many nonzero terms, and
+  \[
+    \sum_{k \in \Z} \lambda_k \gamma_{j,k}(x)
+    = \sum_{k = \lceil 2^j x - b \rceil}^{\lfloor 2^j x - a \rfloor} \lambda_k \gamma_{j,k}(x) .
+  \]
+  \item If $\gamma$ is continuous, the expansion is continuous.
+  \item Expansions are linear in the coefficients: the expansion of $\lambda + \mu$ is the sum
+  of the expansions of $\lambda$ and $\mu$ for every $\mu \colon \Z \to \C$, and the expansion
+  of $z \lambda$ is $z$ times that of $\lambda$ for every $z \in \C$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3519,14 +3699,19 @@ $y \mapsto F(2^j y)$ is integrable exactly when $F$ is.
 \lean{Daubechies.scaledFun_mul_conj, Daubechies.integral_scaledFun_mul_conj}
 \leanok
 \uses{def:daub-generators, lem:dyadic-normalising-factor}
-Let $\gamma : \R \to \C$ and $j \in \N$. For all $k, l \in \Z$ and $x \in \R$,
-$\gamma_{j,k}(x) \overline{\gamma_{j,l}(x)} = 2^j \gamma(2^j x - k) \overline{\gamma(2^j x - l)}$.
-If the integer translates of $\gamma$ are \emph{orthonormal},
-$\int_\R \gamma(x - k) \overline{\gamma(x - l)} \, dx = \delta_{kl}$ for all $k, l \in \Z$, then
-\[
-  \int_\R \gamma_{j,k}(x) \overline{\gamma_{j,l}(x)} \, dx = \delta_{kl}
-  \quad\text{for all } k, l \in \Z .
-\]
+Let $\gamma \colon \R \to \C$ and $j \in \N$.
+\begin{enumerate}
+  \item For all $k, l \in \Z$ and $x \in \R$,
+  $\gamma_{j,k}(x) \overline{\gamma_{j,l}(x)}
+  = 2^j \gamma(2^j x - k) \overline{\gamma(2^j x - l)}$.
+  \item If the integer translates of $\gamma$ are \emph{orthonormal},
+  $\int_\R \gamma(x - k) \overline{\gamma(x - l)} \, dx = \delta_{kl}$ for all $k, l \in \Z$,
+  then
+  \[
+    \int_\R \gamma_{j,k}(x) \overline{\gamma_{j,l}(x)} \, dx = \delta_{kl}
+    \quad\text{for all } k, l \in \Z .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3543,15 +3728,19 @@ $\int_\R \gamma(u - k) \overline{\gamma(u - l)} \, du$.
   Daubechies.integrable_scaledFun_mul_conj, Daubechies.coeffFun_daubechiesExpand}
 \leanok
 \uses{def:daub-generators}
-Let $j \in \N$ and $k, l \in \Z$. If $2^j x - l$ and $2^j x - k$ lie in $[a, b]$ for some
-$x \in \R$, then $|l - k| \leq \lceil b - a \rceil$. Let $\gamma : \R \to \C$ vanish outside
-$[a, b]$. Then $\gamma_{j,l} \overline{\gamma_{j,k}} = 0$ unless $|l - k| \leq \lceil b - a \rceil$,
-and if $\gamma$ is continuous, then $\gamma_{j,l} \overline{\gamma_{j,k}}$ is integrable. If
-$\gamma$ is continuous and has orthonormal integer translates, then for every
-$\lambda : \Z \to \C$
-\[
-  \Bigl\langle \sum_{l \in \Z} \lambda_l \gamma_{j,l}, \gamma_{j,k} \Bigr\rangle = \lambda_k .
-\]
+Let $j \in \N$ and $k, l \in \Z$.
+\begin{enumerate}
+  \item If $2^j x - l$ and $2^j x - k$ lie in $[a, b]$ for some $x \in \R$, then
+  $|l - k| \leq \lceil b - a \rceil$.
+  \item Let $\gamma \colon \R \to \C$ vanish outside $[a, b]$. Then
+  $\gamma_{j,l} \overline{\gamma_{j,k}} = 0$ unless $|l - k| \leq \lceil b - a \rceil$, and if
+  $\gamma$ is continuous, then $\gamma_{j,l} \overline{\gamma_{j,k}}$ is integrable.
+  \item Let $\gamma \colon \R \to \C$ vanish outside $[a, b]$, be continuous and have
+  orthonormal integer translates. Then for every $\lambda \colon \Z \to \C$
+  \[
+    \Bigl\langle \sum_{l \in \Z} \lambda_l \gamma_{j,l}, \gamma_{j,k} \Bigr\rangle = \lambda_k .
+  \]
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
@@ -3578,17 +3767,20 @@ for $p = 1$ and $1/\infty = 0$.
   MeasureTheory.eLpNorm_mul_conj_le_of_forall_notMem}
 \leanok
 \uses{def:lq-norm}
-Let $(\Omega, \mu)$ be a measure space, let $I_i \subseteq \Omega$, $i$ in a countable set, be
-measurable sets such that every point of $\Omega$ lies in at most $M$ of them, and let
-$F : \Omega \to [0, \infty]$ be measurable. Then
-\[
-  \sum_i \int_{I_i} F \, d\mu \leq M \int_\Omega F \, d\mu .
-\]
-Let $0 < p < \infty$, let $f$ be a measurable function on $\Omega$ with values in a normed space,
-and let $w_i, B \in [0, \infty]$ satisfy $w_i \leq \|f\|_{L_p(I_i)} B$ for every $i$. Then
-$\|w\|_{\ell_p} \leq M^{1/p} B \|f\|_p$. Finally, let $1 \leq p \leq \infty$, let
-$W \subseteq \Omega$ be measurable, and let $f, g : \Omega \to \C$ be measurable with $g = 0$
-outside $W$. Then $\|f \overline{g}\|_1 \leq \|f\|_{L_p(W)} \|g\|_{p'}$.
+Let $(\Omega, \mu)$ be a measure space, and let $I_i \subseteq \Omega$, $i$ in a countable set,
+be measurable sets such that every point of $\Omega$ lies in at most $M$ of them.
+\begin{enumerate}
+  \item For every measurable $F \colon \Omega \to [0, \infty]$,
+  \[
+    \sum_i \int_{I_i} F \, d\mu \leq M \int_\Omega F \, d\mu .
+  \]
+  \item Let $0 < p < \infty$, let $f$ be a measurable function on $\Omega$ with values in a
+  normed space, and let $w_i, B \in [0, \infty]$ satisfy $w_i \leq \|f\|_{L_p(I_i)} B$ for
+  every $i$. Then $\|w\|_{\ell_p} \leq M^{1/p} B \|f\|_p$.
+  \item Let $1 \leq p \leq \infty$, let $W \subseteq \Omega$ be measurable, and let
+  $f, g \colon \Omega \to \C$ be measurable with $g = 0$ outside $W$. Then
+  $\|f \overline{g}\|_1 \leq \|f\|_{L_p(W)} \|g\|_{p'}$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3609,16 +3801,21 @@ may be replaced by $1_W f$, since $g$ vanishes outside $W$, and H\"older's inequ
   Daubechies.one_div_toReal_conjExponent, Daubechies.eLpNorm_scaledFun_conjExponent}
 \leanok
 \uses{def:daub-generators, lem:dyadic-normalising-factor}
-Let $F, \gamma : \R \to \C$ be measurable, $j \in \N$, $k \in \Z$, $t \in \R$ and
-$0 < p \leq \infty$. Then $x \mapsto F(2^j x - t)$, $\gamma_{j,k}$ and every expansion
-$\sum_k \lambda_k \gamma_{j,k}$ are measurable, and for every $z \in \C$
-\[
-  \|F(2^j \cdot {} - t)\|_p = 2^{-j/p} \|F\|_p , \qquad
-  \|z \gamma_{j,k}\|_p = |z| \, 2^{j(1/2 - 1/p)} \|\gamma\|_p .
-\]
-For $1 \leq p \leq \infty$, $1/p' = 1 - 1/p$ and
-$\|\gamma_{j,k}\|_{p'} = 2^{-j(1/2 - 1/p)} \|\gamma\|_{p'}$. A continuous function that vanishes
-outside $[a, b]$ lies in $L_p(\R)$ for every $0 < p \leq \infty$.
+Let $F, \gamma \colon \R \to \C$ be measurable, $j \in \N$, $k \in \Z$, $t \in \R$ and
+$0 < p \leq \infty$.
+\begin{enumerate}
+  \item The functions $x \mapsto F(2^j x - t)$, $\gamma_{j,k}$ and every expansion
+  $\sum_k \lambda_k \gamma_{j,k}$ are measurable.
+  \item For every $z \in \C$,
+  \[
+    \|F(2^j \cdot {} - t)\|_p = 2^{-j/p} \|F\|_p , \qquad
+    \|z \gamma_{j,k}\|_p = |z| \, 2^{j(1/2 - 1/p)} \|\gamma\|_p .
+  \]
+  \item If $1 \leq p \leq \infty$, then $1/p' = 1 - 1/p$ and
+  $\|\gamma_{j,k}\|_{p'} = 2^{-j(1/2 - 1/p)} \|\gamma\|_{p'}$.
+  \item A continuous function that vanishes outside $[a, b]$ lies in $L_p(\R)$ for every
+  $0 < p \leq \infty$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3664,14 +3861,17 @@ $\|F_k\|_p = |\lambda_k| \, 2^{j(1/2 - 1/p)} \|\gamma\|_p$ (\Cref{lem:daub-gener
 \leanok
 \uses{def:daub-generators, def:lq-norm}
 Let $\gamma : \R \to \C$ be measurable and vanish outside $[a, b]$, and let $f : \R \to \C$ be
-measurable. For $1 \leq p \leq \infty$, every $j \in \N$ and every $k \in \Z$,
-\[
-  |\langle f, \gamma_{j,k} \rangle| \leq \|f \overline{\gamma_{j,k}}\|_1
-  \leq \|f\|_{L_p(W_{j,k})} \|\gamma_{j,k}\|_{p'} .
-\]
-If $0 < p < \infty$, and $d : \Z \to [0, \infty]$ and $B \in [0, \infty]$ satisfy
-$d_k \leq \|f\|_{L_p(W_{j,k})} B$ for every $k \in \Z$, then
-$\|d\|_{\ell_p} \leq M^{1/p} B \|f\|_p$ with $M = \lceil b - a \rceil + 1$.
+measurable, and let $j \in \N$.
+\begin{enumerate}
+  \item For $1 \leq p \leq \infty$ and every $k \in \Z$,
+  \[
+    |\langle f, \gamma_{j,k} \rangle| \leq \|f \overline{\gamma_{j,k}}\|_1
+    \leq \|f\|_{L_p(W_{j,k})} \|\gamma_{j,k}\|_{p'} .
+  \]
+  \item If $0 < p < \infty$, and $d \colon \Z \to [0, \infty]$ and $B \in [0, \infty]$ satisfy
+  $d_k \leq \|f\|_{L_p(W_{j,k})} B$ for every $k \in \Z$, then
+  $\|d\|_{\ell_p} \leq M^{1/p} B \|f\|_p$ with $M = \lceil b - a \rceil + 1$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3741,15 +3941,18 @@ $\lambda_k$ (\Cref{prop:daub-generators-recovery}); apply \Cref{prop:daub-coeff-
 \leanok
 \uses{def:daub-generators}
 Let $1 \leq p < \infty$, and let $\gamma : \R \to \C$ be measurable and vanish outside
-$[a, b]$. For every measurable $f : \R \to \C$ and every $j \in \N$,
-\[
-  \Bigl\|\sum_{k \in \Z} \langle f, \gamma_{j,k} \rangle \gamma_{j,k}\Bigr\|_p
-  \leq C_\gamma C'_\gamma \|f\|_p , \qquad
-  C_\gamma = M^{1 - 1/p} \|\gamma\|_p , \quad C'_\gamma = M^{1/p} \|\gamma\|_{p'} ,
-\]
-with $M = \lceil b - a \rceil + 1$; $C_\gamma$ and $C'_\gamma$ are the constants of
-\Cref{thm:daub-upper-stability} and \Cref{prop:daub-coeff-estimate}. If $\gamma$ is continuous
-and $f \in L_p(\R)$, this expansion lies in $L_p(\R)$.
+$[a, b]$, and let $M = \lceil b - a \rceil + 1$.
+\begin{enumerate}
+  \item For every measurable $f \colon \R \to \C$ and every $j \in \N$,
+  \[
+    \Bigl\|\sum_{k \in \Z} \langle f, \gamma_{j,k} \rangle \gamma_{j,k}\Bigr\|_p
+    \leq C_\gamma C'_\gamma \|f\|_p
+  \]
+  with $C_\gamma = M^{1 - 1/p} \|\gamma\|_p$ and $C'_\gamma = M^{1/p} \|\gamma\|_{p'}$.
+  \item If $\gamma$ is continuous and $f \in L_p(\R)$, this expansion lies in $L_p(\R)$.
+\end{enumerate}
+The constants $C_\gamma$ and $C'_\gamma$ are those of \Cref{thm:daub-upper-stability} and
+\Cref{prop:daub-coeff-estimate}.
 \end{lemma}
 
 \begin{proof}
@@ -3781,10 +3984,13 @@ $\varphi_{j,k}$ vanishes outside $[k/2^j, (k + 2N - 1)/2^j]$.
   Daubechies.coeffFun_daubechiesExpand_scalingFun}
 \leanok
 \uses{def:daub-scaled}
-For every Daubechies mask of order $N \geq 2$, every $j \in \N$ and all $k, l \in \Z$,
-$\langle \varphi_{j,k}, \varphi_{j,l} \rangle = \delta_{kl}$, and
-$\langle \sum_{l \in \Z} \lambda_l \varphi_{j,l}, \varphi_{j,k} \rangle = \lambda_k$ for every
-$\lambda : \Z \to \C$.
+Let $\varphi$ be the scaling function of a Daubechies mask of order $N \geq 2$, and let
+$j \in \N$.
+\begin{enumerate}
+  \item For all $k, l \in \Z$, $\langle \varphi_{j,k}, \varphi_{j,l} \rangle = \delta_{kl}$.
+  \item For every $\lambda \colon \Z \to \C$ and every $k \in \Z$,
+  $\langle \sum_{l \in \Z} \lambda_l \varphi_{j,l}, \varphi_{j,k} \rangle = \lambda_k$.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
@@ -3977,13 +4183,17 @@ For a Daubechies mask, a level $j \in \N$ and $f : \R \to \C$ let
   Daubechies.projFun_const_mul, Daubechies.projFun_sub}
 \leanok
 \uses{def:daub-proj-fun}
-Let $N \geq 2$ and $j \in \N$. For every $f : \R \to \C$ the function $P_j f$ is continuous and
-depends only on the class of $f$ modulo null sets, and $P_j(z f) = z P_j f$ for every $z \in \C$.
-For all locally integrable $f, g : \R \to \C$ and every $k \in \Z$ the function
-$f \overline{\varphi_{j,k}}$ is integrable, $P_j(f + g) = P_j f + P_j g$ and
-$P_j(f - g) = P_j f - P_j g$. For every $\gamma : \R \to \C$, $k \in \Z$, finitely many
-$F_l : \R \to \C$ with integrable $F_l \overline{\gamma_{j,k}}$ and numbers $c_l \in \C$,
-$\langle \sum_l c_l F_l, \gamma_{j,k} \rangle = \sum_l c_l \langle F_l, \gamma_{j,k} \rangle$.
+Let $P_j$ be the projection of level $j \in \N$ of a Daubechies mask of order $N \geq 2$.
+\begin{enumerate}
+  \item For every $f \colon \R \to \C$ the function $P_j f$ is continuous and depends only on
+  the class of $f$ modulo null sets, and $P_j(z f) = z P_j f$ for every $z \in \C$.
+  \item For all locally integrable $f, g \colon \R \to \C$ and every $k \in \Z$ the function
+  $f \overline{\varphi_{j,k}}$ is integrable, $P_j(f + g) = P_j f + P_j g$ and
+  $P_j(f - g) = P_j f - P_j g$.
+  \item For every $\gamma \colon \R \to \C$, $k \in \Z$, finitely many $F_l \colon \R \to \C$
+  with integrable $F_l \overline{\gamma_{j,k}}$ and numbers $c_l \in \C$,
+  $\langle \sum_l c_l F_l, \gamma_{j,k} \rangle = \sum_l c_l \langle F_l, \gamma_{j,k} \rangle$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -4012,12 +4222,16 @@ product with a locally integrable function is integrable.
   Daubechies.eLpNorm_projFun_le, Daubechies.memLp_projFun}
 \leanok
 \uses{def:daub-proj-fun}
-Let $N \geq 2$ and $1 \leq p < \infty$, and let $C_P = 2N \|\varphi\|_p \|\varphi\|_{p'}$. Then
-$0 \leq C_P < \infty$, and for every measurable $f : \R \to \C$ and every $j \in \N$,
-\[
-  \|P_j f\|_p \leq C_P \|f\|_p ;
-\]
-in particular $P_j f \in L_p(\R)$ for every $f \in L_p(\R)$.
+Let $\varphi$ be the scaling function of a Daubechies mask of order $N \geq 2$, let
+$1 \leq p < \infty$, and let $C_P = 2N \|\varphi\|_p \|\varphi\|_{p'}$.
+\begin{enumerate}
+  \item $0 \leq C_P < \infty$.
+  \item For every measurable $f \colon \R \to \C$ and every $j \in \N$,
+  \[
+    \|P_j f\|_p \leq C_P \|f\|_p ;
+  \]
+  in particular $P_j f \in L_p(\R)$ for every $f \in L_p(\R)$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -4036,18 +4250,23 @@ finite since $\varphi$ lies in every $L_p(\R)$ (\Cref{prop:daub-scaling-integrab
   Daubechies.eLpNorm_coeffFun_mul_daubechiesScaled_le, Daubechies.eLpNorm_projFun_cell_le}
 \leanok
 \uses{def:daub-proj-fun}
-Let $N \geq 2$ and $1 \leq p \leq \infty$, and let $C_I = (2N - 1) \|\varphi\|_p \|\varphi\|_{p'}$.
-Then $C_I < \infty$. For every measurable $f : \R \to \C$, every $j \in \N$, $l \in \Z$ and
-every set $W' \supseteq [l/2^j, (l + 2N - 1)/2^j]$,
-\[
-  \bigl\|\langle f, \varphi_{j,l} \rangle \varphi_{j,l}\bigr\|_p
-  \leq \|\varphi\|_p \|\varphi\|_{p'} \|f\|_{L_p(W')} ,
-\]
-and for every dyadic cell $I = [k/2^j, (k+1)/2^j)$, $k \in \Z$, of level $j$ with its window
-$W = [(k - 2N + 2)/2^j, (k + 2N - 1)/2^j]$,
-\[
-  \|P_j f\|_{L_p(I)} \leq C_I \|f\|_{L_p(W)} .
-\]
+Let $\varphi$ be the scaling function of a Daubechies mask of order $N \geq 2$, let
+$1 \leq p \leq \infty$, and let $C_I = (2N - 1) \|\varphi\|_p \|\varphi\|_{p'}$.
+\begin{enumerate}
+  \item $C_I < \infty$.
+  \item For every measurable $f \colon \R \to \C$, every $j \in \N$, $l \in \Z$ and every set
+  $W' \supseteq [l/2^j, (l + 2N - 1)/2^j]$,
+  \[
+    \bigl\|\langle f, \varphi_{j,l} \rangle \varphi_{j,l}\bigr\|_p
+    \leq \|\varphi\|_p \|\varphi\|_{p'} \|f\|_{L_p(W')} .
+  \]
+  \item For every measurable $f \colon \R \to \C$, every $j \in \N$ and every dyadic cell
+  $I = [k/2^j, (k+1)/2^j)$, $k \in \Z$, of level $j$ with its window
+  $W = [(k - 2N + 2)/2^j, (k + 2N - 1)/2^j]$,
+  \[
+    \|P_j f\|_{L_p(I)} \leq C_I \|f\|_{L_p(W)} .
+  \]
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
@@ -4106,11 +4325,14 @@ For a Daubechies mask of order $N$ and $\lambda : \Z \to \C$ let
 \[
   (H^* \lambda)_n = \sum_{k \in \Z} \lambda_k \, \frac{c_{n-2k}}{\sqrt 2} , \qquad n \in \Z .
 \]
-Only the $k$ with $0 \leq n - 2k \leq 2N - 1$ contribute, since $c_i \neq 0$ implies
-$0 \leq i \leq 2N - 1$. For $N \geq 2$, $j \in \N$ and $x \in \R$ the family
-$(k, n) \mapsto \lambda_k (c_{n-2k}/\sqrt 2) \varphi_{j+1,n}(x)$ on $\Z \times \Z$ is summable,
-since only finitely many of its terms are nonzero. The same holds with any real sequence of finite
-support in place of $c$.
+\begin{enumerate}
+  \item Only the $k$ with $0 \leq n - 2k \leq 2N - 1$ contribute, since $c_i \neq 0$ implies
+  $0 \leq i \leq 2N - 1$.
+  \item For $N \geq 2$, $j \in \N$ and $x \in \R$ the family of the numbers
+  $\lambda_k (c_{n-2k}/\sqrt 2) \varphi_{j+1,n}(x)$, $(k, n) \in \Z \times \Z$, is summable,
+  since only finitely many of them are nonzero. The same holds with any real sequence of finite
+  support in place of $c$.
+\end{enumerate}
 \end{definition}
 
 \begin{proposition}[Nested expansions]
@@ -4119,20 +4341,25 @@ support in place of $c$.
   Daubechies.daubechiesExpand_eq_tsum_refine_of_filter}
 \leanok
 \uses{def:daub-refine-coeff, def:daub-proj-fun}
-For every Daubechies mask of order $N \geq 2$, every $j \in \N$, every $\lambda : \Z \to \C$ and
-every $x \in \R$,
-\[
-  \sum_{k \in \Z} \lambda_k \varphi_{j,k}(x) = \sum_{n \in \Z} (H^* \lambda)_n \varphi_{j+1,n}(x) ,
-\]
-and $P_{j+1} P_j f = P_j f$ for every $f : \R \to \C$. More generally, let $h : \Z \to \R$ have
-finite support and let $\gamma : \R \to \C$ satisfy
-$\gamma_{j,k} = \sum_{n \in \Z} (h_{n-2k}/\sqrt 2) \varphi_{j+1,n}$ for every $k \in \Z$. Then
-for every $\lambda : \Z \to \C$ and every $x \in \R$,
-\[
-  \sum_{k \in \Z} \lambda_k \gamma_{j,k}(x)
-  = \sum_{n \in \Z} \Bigl(\sum_{k \in \Z} \lambda_k \frac{h_{n-2k}}{\sqrt 2}\Bigr)
-    \varphi_{j+1,n}(x) .
-\]
+Let $\varphi$ be the scaling function of a Daubechies mask of order $N \geq 2$, and let
+$j \in \N$.
+\begin{enumerate}
+  \item For every $\lambda \colon \Z \to \C$ and every $x \in \R$,
+  \[
+    \sum_{k \in \Z} \lambda_k \varphi_{j,k}(x)
+    = \sum_{n \in \Z} (H^* \lambda)_n \varphi_{j+1,n}(x) .
+  \]
+  \item $P_{j+1} P_j f = P_j f$ for every $f \colon \R \to \C$.
+  \item More generally, let $h \colon \Z \to \R$ have finite support and let
+  $\gamma \colon \R \to \C$ satisfy $\gamma_{j,k} = \sum_{n \in \Z} (h_{n-2k}/\sqrt 2)
+  \varphi_{j+1,n}$ for every $k \in \Z$. Then for every $\lambda \colon \Z \to \C$ and every
+  $x \in \R$,
+  \[
+    \sum_{k \in \Z} \lambda_k \gamma_{j,k}(x)
+    = \sum_{n \in \Z} \Bigl(\sum_{k \in \Z} \lambda_k \frac{h_{n-2k}}{\sqrt 2}\Bigr)
+      \varphi_{j+1,n}(x) .
+  \]
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
@@ -4159,14 +4386,19 @@ continuous functions with compact support.
   Daubechies.projFun_sub_eq_tsum}
 \leanok
 \uses{def:daub-proj-fun, lem:dyadic-normalising-factor}
-Let $N \geq 2$, $j \in \N$ and $x \in \R$. Then $\varphi_{j,k}(x) = 0$ for every integer $k$
-outside $[\lceil 2^j x - 2N + 1 \rceil, \lfloor 2^j x \rfloor]$, an interval with at most $2N$
-integers, so every series $\sum_{k \in \Z} F_k$ with $F_k = 0$ whenever $\varphi_{j,k}(x) = 0$
-has only finitely many nonzero terms. For every locally integrable $f : \R \to \C$,
-\[
-  P_j f(x) - f(x) = \sum_{k \in \Z} \varphi_{j,k}(x)
-    \int_\R \bigl(f(y) - f(x)\bigr) \overline{\varphi_{j,k}(y)} \, dy .
-\]
+Let $\varphi$ be the scaling function of a Daubechies mask of order $N \geq 2$, and let
+$j \in \N$ and $x \in \R$.
+\begin{enumerate}
+  \item $\varphi_{j,k}(x) = 0$ for every integer $k$ outside
+  $[\lceil 2^j x - 2N + 1 \rceil, \lfloor 2^j x \rfloor]$, an interval with at most $2N$
+  integers, so every series $\sum_{k \in \Z} F_k$ with $F_k = 0$ whenever
+  $\varphi_{j,k}(x) = 0$ has only finitely many nonzero terms.
+  \item For every locally integrable $f \colon \R \to \C$,
+  \[
+    P_j f(x) - f(x) = \sum_{k \in \Z} \varphi_{j,k}(x)
+      \int_\R \bigl(f(y) - f(x)\bigr) \overline{\varphi_{j,k}(y)} \, dy .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -4260,9 +4492,13 @@ $j \in \N$ is the range of the projection $P_j$, a real subspace.
   Daubechies.scalingSpace_mono}
 \leanok
 \uses{def:daub-scaling-space}
-Let $N \geq 2$ and $1 \leq p < \infty$. For every $j \in \N$, $P_j P_j = P_j$ and
-$P_{j+1} P_j = P_j$ on $L_p(\R)$. Hence $P_j v = v$ for every $v \in V_j$, and
-$V_i \subseteq V_j$ for all $i \leq j$.
+Let $N \geq 2$ and $1 \leq p < \infty$, and let $P_j$ and $V_j$ be the projections and the
+scaling spaces in $L_p(\R)$ of a Daubechies mask of order $N$.
+\begin{enumerate}
+  \item For every $j \in \N$, $P_j P_j = P_j$ and $P_{j+1} P_j = P_j$ on $L_p(\R)$.
+  \item Hence $P_j v = v$ for every $j \in \N$ and every $v \in V_j$, and $V_i \subseteq V_j$
+  for all $i \leq j$.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
@@ -4294,9 +4530,13 @@ bound $C_P$ (\Cref{def:projection-scheme}), whose projection of complexity $2^j$
   Daubechies.tendsto_daubechiesProj}
 \leanok
 \uses{def:daub-scheme}
-Let $N \geq 2$ and $1 \leq p < \infty$. The union $\bigcup_j V_j$ of the scaling spaces is dense
-in $L_p(\R)$, and so is the union of the sets of the Daubechies scheme. For every
-$f \in L_p(\R)$, $P_j f \to f$ in $L_p(\R)$ as $j \to \infty$.
+Let $N \geq 2$ and $1 \leq p < \infty$, and let $P_j$ and $V_j$ be the projections and the
+scaling spaces in $L_p(\R)$ of a Daubechies mask of order $N$.
+\begin{enumerate}
+  \item The union $\bigcup_j V_j$ of the scaling spaces is dense in $L_p(\R)$, and so is the
+  union of the sets of the Daubechies scheme.
+  \item For every $f \in L_p(\R)$, $P_j f \to f$ in $L_p(\R)$ as $j \to \infty$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -4339,9 +4579,12 @@ Since $g_k = 0$ outside $2 - 2N \leq k \leq 1$, $\psi(x) = \sum_{k \in \Z} g_k \
   Daubechies.hasCompactSupport_wavelet, Daubechies.memLp_wavelet, Daubechies.conj_wavelet}
 \leanok
 \uses{def:daub-wavelet}
-For every Daubechies mask the wavelet is real, $\overline{\psi(x)} = \psi(x)$ for every
-$x \in \R$. For order $N \geq 2$ it is continuous, vanishes outside $[1 - N, N]$, has compact
-support and lies in $L_p(\R)$ for every $0 < p \leq \infty$.
+Let $\psi$ be the wavelet of a Daubechies mask of order $N$.
+\begin{enumerate}
+  \item $\psi$ is real: $\overline{\psi(x)} = \psi(x)$ for every $x \in \R$.
+  \item If $N \geq 2$, then $\psi$ is continuous, vanishes outside $[1 - N, N]$, has compact
+  support and lies in $L_p(\R)$ for every $0 < p \leq \infty$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -4380,16 +4623,19 @@ $2 - 2N \leq i \leq 1$ (\Cref{def:daub-dual-filter}).
 \leanok
 \uses{def:daub-scaled}
 Let $N \geq 2$ and $j \in \N$, and let $\mu : \Z \to \C$ vanish outside a finite set
-$T \subseteq \Z$. For every locally integrable $f : \R \to \C$,
-\[
-  \Bigl\langle f, \sum_{n \in \Z} \mu_n \varphi_{j,n} \Bigr\rangle
-  = \sum_{n \in T} \overline{\mu_n} \, \langle f, \varphi_{j,n} \rangle ,
-\]
-and for every $\lambda : \Z \to \C$,
-\[
-  \Bigl\langle \sum_{n \in \Z} \lambda_n \varphi_{j,n}, \sum_{n \in \Z} \mu_n \varphi_{j,n}
-  \Bigr\rangle = \sum_{n \in T} \lambda_n \overline{\mu_n} .
-\]
+$T \subseteq \Z$.
+\begin{enumerate}
+  \item For every locally integrable $f \colon \R \to \C$,
+  \[
+    \Bigl\langle f, \sum_{n \in \Z} \mu_n \varphi_{j,n} \Bigr\rangle
+    = \sum_{n \in T} \overline{\mu_n} \, \langle f, \varphi_{j,n} \rangle .
+  \]
+  \item For every $\lambda \colon \Z \to \C$,
+  \[
+    \Bigl\langle \sum_{n \in \Z} \lambda_n \varphi_{j,n}, \sum_{n \in \Z} \mu_n \varphi_{j,n}
+    \Bigr\rangle = \sum_{n \in T} \lambda_n \overline{\mu_n} .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -4408,17 +4654,21 @@ coefficients (\Cref{prop:daub-scaled-orthonormal}).
   Daubechies.finsum_mul_sub_two_mul}
 \leanok
 \uses{def:daub-dual-filter}
-For a Daubechies mask of order $N$ and all $l, n \in \Z$: if $g_n \neq 0$, then
-$2 - 2N \leq n \leq 1$; $c_{n-2l} = 0$ for $n \notin [2l, 2l + 2N - 1]$; and $g_{n-2l} = 0$ for
-$n \notin [2l + 2 - 2N, 2l + 1]$. For all $h, h' : \Z \to \R$ and $k, l \in \Z$,
-\[
-  \sum_{n \in \Z} h_{n-2k} h'_{n-2l} = \sum_{i \in \Z} h_i h'_{i + 2(k-l)} ,
-\]
-and if $h'_{n-2l} = 0$ for every $n$ outside a finite set $T \subseteq \Z$, then
-\[
-  \sum_{n \in T} \frac{h_{n-2k}}{\sqrt 2} \, \overline{\Bigl(\frac{h'_{n-2l}}{\sqrt 2}\Bigr)}
-  = \frac12 \sum_{n \in \Z} h_{n-2k} h'_{n-2l} .
-\]
+\begin{enumerate}
+  \item Let $c$ be the filter and $g$ the dual filter of a Daubechies mask of order $N$, and
+  let $l, n \in \Z$. If $g_n \neq 0$, then $2 - 2N \leq n \leq 1$; $c_{n-2l} = 0$ for
+  $n \notin [2l, 2l + 2N - 1]$; and $g_{n-2l} = 0$ for $n \notin [2l + 2 - 2N, 2l + 1]$.
+  \item For all $h, h' \colon \Z \to \R$ and $k, l \in \Z$,
+  \[
+    \sum_{n \in \Z} h_{n-2k} h'_{n-2l} = \sum_{i \in \Z} h_i h'_{i + 2(k-l)} .
+  \]
+  \item If $h, h' \colon \Z \to \R$ and $k, l \in \Z$ satisfy $h'_{n-2l} = 0$ for every $n$
+  outside a finite set $T \subseteq \Z$, then
+  \[
+    \sum_{n \in T} \frac{h_{n-2k}}{\sqrt 2} \, \overline{\Bigl(\frac{h'_{n-2l}}{\sqrt 2}\Bigr)}
+    = \frac12 \sum_{n \in \Z} h_{n-2k} h'_{n-2l} .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -4509,12 +4759,14 @@ For a Daubechies mask and $\lambda : \Z \to \C$ let
   \quad\text{and}\quad
   (G \lambda)_k = \sum_{n \in \Z} \frac{g_{n-2k}}{\sqrt 2} \lambda_n , \qquad k \in \Z .
 \]
-Then $H^* H \lambda + G^* G \lambda = \lambda$ for every $\lambda : \Z \to \C$, and for all
-$n, n' \in \Z$
-\[
-  \sum_{k \in \Z} \Bigl(\frac{c_{n-2k}}{\sqrt 2} \, \frac{c_{n'-2k}}{\sqrt 2}
-    + \frac{g_{n-2k}}{\sqrt 2} \, \frac{g_{n'-2k}}{\sqrt 2}\Bigr) = \delta_{nn'} .
-\]
+\begin{enumerate}
+  \item $H^* H \lambda + G^* G \lambda = \lambda$ for every $\lambda \colon \Z \to \C$.
+  \item For all $n, n' \in \Z$,
+  \[
+    \sum_{k \in \Z} \Bigl(\frac{c_{n-2k}}{\sqrt 2} \, \frac{c_{n'-2k}}{\sqrt 2}
+      + \frac{g_{n-2k}}{\sqrt 2} \, \frac{g_{n'-2k}}{\sqrt 2}\Bigr) = \delta_{nn'} .
+  \]
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
@@ -4535,19 +4787,22 @@ $\sum_n \lambda_n \delta_{nn'} = \lambda_{n'}$.
   Daubechies.memLp_daubechiesDetailFun, Daubechies.daubechiesProj_succ_sub_daubechiesProj}
 \leanok
 \uses{def:daub-proj-fun, def:daub-proj, def:daub-wavelet}
-Let $N \geq 2$ and $j \in \N$, and for $f : \R \to \C$ let
-$Q_j f = \sum_{k \in \Z} \langle f, \psi_{j,k} \rangle \psi_{j,k}$. For every locally integrable
-$f$ and every $x \in \R$,
-\[
-  P_{j+1} f(x) = P_j f(x) + Q_j f(x) .
-\]
-For $1 \leq p < \infty$ and $f \in L_p(\R)$, $Q_j f \in L_p(\R)$, and $P_{j+1} f - P_j f$ is the
-class of $Q_j f$. Moreover, for every $h : \Z \to \R$ of finite support, every
-$\gamma : \R \to \C$ and every $k \in \Z$ with
-$\gamma_{j,k} = \sum_{n \in \Z} (h_{n-2k}/\sqrt 2) \varphi_{j+1,n}$, and every locally
-integrable $f$,
-$\langle f, \gamma_{j,k} \rangle
-= \sum_{n \in \Z} (h_{n-2k}/\sqrt 2) \langle f, \varphi_{j+1,n} \rangle$.
+Let $N \geq 2$ and $j \in \N$, let $\varphi$ and $\psi$ be the scaling function and the wavelet
+of a Daubechies mask of order $N$, and for $f \colon \R \to \C$ let
+$Q_j f = \sum_{k \in \Z} \langle f, \psi_{j,k} \rangle \psi_{j,k}$.
+\begin{enumerate}
+  \item For every locally integrable $f$ and every $x \in \R$,
+  \[
+    P_{j+1} f(x) = P_j f(x) + Q_j f(x) .
+  \]
+  \item For $1 \leq p < \infty$ and $f \in L_p(\R)$, $Q_j f \in L_p(\R)$, and
+  $P_{j+1} f - P_j f$ is the class of $Q_j f$.
+  \item For every $h \colon \Z \to \R$ of finite support, every $\gamma \colon \R \to \C$ and
+  every $k \in \Z$ with $\gamma_{j,k} = \sum_{n \in \Z} (h_{n-2k}/\sqrt 2) \varphi_{j+1,n}$, and
+  every locally integrable $f$,
+  $\langle f, \gamma_{j,k} \rangle
+  = \sum_{n \in \Z} (h_{n-2k}/\sqrt 2) \langle f, \varphi_{j+1,n} \rangle$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -4619,22 +4874,26 @@ translates, so the stability of expansions holds for $\gamma = \psi$ as for $\ga
   Daubechies.enorm_daubechiesProj_zero_equiv}
 \leanok
 \uses{def:daub-proj, def:daub-wavelet, def:lq-norm}
-Let $N \geq 2$ and $1 \leq p < \infty$. There are constants $K_1, K_2 < \infty$ such that for
-every $f \in L_p(\R)$ and every $j \in \N$
-\[
-  2^{j(1/2 - 1/p)} \bigl\|(\langle f, \psi_{j,k} \rangle)_{k \in \Z}\bigr\|_{\ell_p}
-  \leq K_1 \|P_{j+1} f - P_j f\|_p
-\]
-and
-\[
-  \|P_{j+1} f - P_j f\|_p
-  \leq K_2 \, 2^{j(1/2 - 1/p)} \bigl\|(\langle f, \psi_{j,k} \rangle)_{k \in \Z}\bigr\|_{\ell_p} .
-\]
-There are constants $K_3, K_4 < \infty$ such that the same holds with $\|P_j f\|_p$ in place of
-$\|P_{j+1} f - P_j f\|_p$ and the coefficients $\langle f, \varphi_{j,k} \rangle$ in place of
-$\langle f, \psi_{j,k} \rangle$; for $j = 0$ these read
-$\|(\langle f, \varphi(\cdot - k) \rangle)_k\|_{\ell_p} \leq K_3 \|P_0 f\|_p$ and
-$\|P_0 f\|_p \leq K_4 \|(\langle f, \varphi(\cdot - k) \rangle)_k\|_{\ell_p}$.
+Let $N \geq 2$ and $1 \leq p < \infty$, and let $\varphi$, $\psi$ and $P_j$ be the scaling
+function, the wavelet and the projections of a Daubechies mask of order $N$.
+\begin{enumerate}
+  \item There are constants $K_1, K_2 < \infty$ such that for every $f \in L_p(\R)$ and every
+  $j \in \N$
+  \[
+    2^{j(1/2 - 1/p)} \bigl\|(\langle f, \psi_{j,k} \rangle)_{k \in \Z}\bigr\|_{\ell_p}
+    \leq K_1 \|P_{j+1} f - P_j f\|_p
+  \]
+  and
+  \[
+    \|P_{j+1} f - P_j f\|_p
+    \leq K_2 \, 2^{j(1/2 - 1/p)} \bigl\|(\langle f, \psi_{j,k} \rangle)_{k \in \Z}\bigr\|_{\ell_p} .
+  \]
+  \item There are constants $K_3, K_4 < \infty$ such that the same holds with $\|P_j f\|_p$ in
+  place of $\|P_{j+1} f - P_j f\|_p$ and the coefficients $\langle f, \varphi_{j,k} \rangle$ in
+  place of $\langle f, \psi_{j,k} \rangle$; for $j = 0$ these read
+  $\|(\langle f, \varphi(\cdot - k) \rangle)_k\|_{\ell_p} \leq K_3 \|P_0 f\|_p$ and
+  $\|P_0 f\|_p \leq K_4 \|(\langle f, \varphi(\cdot - k) \rangle)_k\|_{\ell_p}$.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
@@ -4701,7 +4960,11 @@ and every inner sum over $k$ vanishes since $l - i < N$.
 This section proves the two inequalities that link the Daubechies scheme
 (\Cref{def:daub-scheme}) of a mask of order $N \geq 2$ in $L_p(\R)$, $1 \leq p < \infty$, with the
 moduli of smoothness $\omega_r(f, t)_p = \sup_{|h| \leq t} \|\Delta_h^r f\|_{L_p(\R)}$
-(\Cref{def:rd-modulus}). Jackson's inequality bounds the error of best approximation from $V_j$
+(\Cref{def:rd-modulus}). Throughout, $\varphi$ is the scaling function of the mask,
+$\varphi_{j,k}(x) = 2^{j/2} \varphi(2^j x - k)$, $P_j f = \sum_k \langle f, \varphi_{j,k} \rangle
+\varphi_{j,k}$ is the projection of level $j$ and $V_j$ is its range in $L_p(\R)$
+(\Cref{def:daub-proj-fun} and \Cref{def:daub-scaling-space}), and $p'$ is the conjugate exponent
+of $p$. Jackson's inequality bounds the error of best approximation from $V_j$
 by $\omega_N(f, 2^{-j})_p$. Bernstein's inequality bounds the moduli of the elements of $V_j$ by
 those of the scaling function, and a bound $\omega_r(\varphi, t)_p \leq K t^\theta$ from the
 regularity of $\varphi$ turns it into the inverse inequality of order $\theta$. With the
@@ -4722,16 +4985,14 @@ every point of $\R$, and its bounds hold on the whole line with the modulus of $
   Daubechies.memLp_steklovSmooth, Daubechies.memLp_iteratedDeriv_steklovSmooth}
 \leanok
 \uses{thm:steklov-smoothing, def:rd-modulus}
-Let $f : \R \to \C$ be continuous, $r \in \N$ and $\delta > 0$. For $1 \leq p < \infty$,
-\[
-  \|f - S_\delta f\|_p \leq \omega_r(f, r\delta)_p ,
-\]
-and for $1 \leq p \leq \infty$,
-\[
-  \|(S_\delta f)^{(r)}\|_p \leq 2^r \delta^{-r} \omega_r(f, r\delta)_p .
-\]
-If $f \in L_p(\R)$, then $S_\delta f \in L_p(\R)$ for $1 \leq p < \infty$, and
-$(S_\delta f)^{(r)} \in L_p(\R)$ for $1 \leq p \leq \infty$.
+Let $f \colon \R \to \C$ be continuous, $r \in \N$ and $\delta > 0$.
+\begin{enumerate}
+  \item For $1 \leq p < \infty$, $\|f - S_\delta f\|_p \leq \omega_r(f, r\delta)_p$.
+  \item For $1 \leq p \leq \infty$,
+  $\|(S_\delta f)^{(r)}\|_p \leq 2^r \delta^{-r} \omega_r(f, r\delta)_p$.
+  \item If $f \in L_p(\R)$, then $S_\delta f \in L_p(\R)$ for $1 \leq p < \infty$, and
+  $(S_\delta f)^{(r)} \in L_p(\R)$ for $1 \leq p \leq \infty$.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
@@ -4783,14 +5044,18 @@ $\|F\|_p^p \leq \sum_i \int_{I_i} |F|^p \leq B^p \sum_i \|G\|_{L_p(W_i)}^p
   Daubechies.tsum_eLpNorm_window_rpow_le, Daubechies.ofReal_window_length_pow}
 \leanok
 \uses{lem:daub-support-window}
-Let $N \geq 1$ and $j \in \N$. The cells $I_k$, $k \in \Z$, cover $\R$, and $I_k \subseteq W_k$,
-where $W_k$ is the support window $W_{j,k}$ of \Cref{lem:daub-support-window} for
-$[a, b] = [-(2N - 2), 2N - 1]$, an interval of length $(4N - 3)/2^j$. Every $x \in \R$ lies in at
-most $4N - 2$ of the windows $W_k$, and for every $0 < p < \infty$ and every measurable
-$G : \R \to \C$
-\[
-  \sum_{k \in \Z} \|G\|_{L_p(W_k)}^p \leq (4N - 2) \|G\|_p^p .
-\]
+Let $N \geq 1$ and $j \in \N$, let $I_k = [k/2^j, (k+1)/2^j)$, and let
+$W_k = [(k - 2N + 2)/2^j, (k + 2N - 1)/2^j]$, the support window $W_{j,k}$ of
+\Cref{lem:daub-support-window} for $[a, b] = [-(2N - 2), 2N - 1]$, an interval of length
+$(4N - 3)/2^j$.
+\begin{enumerate}
+  \item The cells $I_k$, $k \in \Z$, cover $\R$, and $I_k \subseteq W_k$.
+  \item Every $x \in \R$ lies in at most $4N - 2$ of the windows $W_k$.
+  \item For every $0 < p < \infty$ and every measurable $G \colon \R \to \C$,
+  \[
+    \sum_{k \in \Z} \|G\|_{L_p(W_k)}^p \leq (4N - 2) \|G\|_p^p .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -4811,11 +5076,14 @@ length $4N - 3$ is $4N - 2$ (\Cref{lem:daub-window-overlap}), and the window ine
 Let $N \geq 2$ and $1 \leq p < \infty$, and let
 $C_S = (4N - 2)^{1/p} (1 + C_I) (4N - 3)^N$ with the bound
 $C_I = (2N - 1) \|\varphi\|_p \|\varphi\|_{p'}$ of the projection on a cell
-(\Cref{prop:daub-proj-cell-bound}). Then $C_S < \infty$, and for every $S \in C^N(\R)$ and every
-$j \in \N$
-\[
-  \|S - P_j S\|_p \leq C_S \, 2^{-jN} \|S^{(N)}\|_p .
-\]
+(\Cref{prop:daub-proj-cell-bound}).
+\begin{enumerate}
+  \item $C_S < \infty$.
+  \item For every $S \in C^N(\R)$ and every $j \in \N$,
+  \[
+    \|S - P_j S\|_p \leq C_S \, 2^{-jN} \|S^{(N)}\|_p .
+  \]
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
@@ -4851,12 +5119,15 @@ constant $C_I$ is finite (\Cref{prop:daub-proj-cell-bound}).
 \leanok
 \uses{def:daub-proj-fun, def:daub-proj, def:rd-modulus}
 Let $N \geq 2$ and $1 \leq p < \infty$. There is a constant $C_J < \infty$, depending only on $p$
-and the mask, such that for every continuous $f : \R \to \C$ and every $j \in \N$
-\[
-  \|f - P_j f\|_p \leq C_J \, \omega_N(f, 2^{-j})_p .
-\]
-The same holds for the projection $P_j$ on $L_p(\R)$ and every $f \in L_p(\R)$ with a continuous
-representative.
+and the mask, with the following properties.
+\begin{enumerate}
+  \item For every continuous $f \colon \R \to \C$ and every $j \in \N$,
+  \[
+    \|f - P_j f\|_p \leq C_J \, \omega_N(f, 2^{-j})_p .
+  \]
+  \item The same holds for the projection $P_j$ on $L_p(\R)$ and every $f \in L_p(\R)$ with a
+  continuous representative.
+\end{enumerate}
 \end{proposition}
 
 The constant is $C_J = 1 + C_P + 2^N N^N C_S$, with the bound
@@ -4933,13 +5204,17 @@ $r$-fold iterate.
   Daubechies.fwdDiff_daubechiesExpand, Daubechies.iterate_fwdDiff_daubechiesExpand}
 \leanok
 \uses{def:daub-generators, def:rd-modulus}
-For every $\gamma : \R \to \C$, all $r, j \in \N$, $k \in \Z$ and $h \in \R$,
-$\Delta_h^r (\gamma_{j,k}) = (\Delta_{2^j h}^r \gamma)_{j,k}$. If $\gamma$ vanishes outside
-$[a, b]$, then for every $\lambda : \Z \to \C$, at every point,
-\[
-  \Delta_h^r \Bigl(\sum_{k \in \Z} \lambda_k \gamma_{j,k}\Bigr)
-  = \sum_{k \in \Z} \lambda_k (\Delta_{2^j h}^r \gamma)_{j,k} .
-\]
+Let $\gamma \colon \R \to \C$, $r, j \in \N$ and $h \in \R$, and let
+$\gamma_{j,k}(x) = 2^{j/2} \gamma(2^j x - k)$ (\Cref{def:daub-generators}).
+\begin{enumerate}
+  \item For every $k \in \Z$, $\Delta_h^r (\gamma_{j,k}) = (\Delta_{2^j h}^r \gamma)_{j,k}$.
+  \item If $\gamma$ vanishes outside $[a, b]$, then for every $\lambda \colon \Z \to \C$, at
+  every point,
+  \[
+    \Delta_h^r \Bigl(\sum_{k \in \Z} \lambda_k \gamma_{j,k}\Bigr)
+    = \sum_{k \in \Z} \lambda_k (\Delta_{2^j h}^r \gamma)_{j,k} .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -4958,11 +5233,14 @@ term.
 \leanok
 \uses{def:daub-scaling-space, def:rd-modulus}
 Let $N \geq 2$, $1 \leq p < \infty$ and $r \in \N$, and let
-$C_B = (2N + 2r)^{1 - 1/p} (2N)^{1/p} \|\varphi\|_{p'}$. Then $C_B < \infty$, and for every
-$j \in \N$, every $v \in V_j$ and every $t \in \R$ with $2^j t \leq 1$,
-\[
-  \omega_r(v, t)_p \leq C_B \, \omega_r(\varphi, 2^j t)_p \, \|v\|_p .
-\]
+$C_B = (2N + 2r)^{1 - 1/p} (2N)^{1/p} \|\varphi\|_{p'}$.
+\begin{enumerate}
+  \item $C_B < \infty$.
+  \item For every $j \in \N$, every $v \in V_j$ and every $t \in \R$ with $2^j t \leq 1$,
+  \[
+    \omega_r(v, t)_p \leq C_B \, \omega_r(\varphi, 2^j t)_p \, \|v\|_p .
+  \]
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -5037,8 +5315,10 @@ and \Cref{cor:daub-modulus-interp-holder}. The orders two and three are
 \label{lem:daub-dyadic-scales}
 \lean{ENNReal.ofReal_one_div_two_pow_rpow, Daubechies.two_pow_mul_one_div_two_pow}
 \leanok
-For every $n \in \N$ and every $\theta \in \R$, $(2^{-n})^\theta = 2^{-n\theta}$, and for all
-$j \leq k$ in $\N$, $2^j \cdot 2^{-k} = 2^{-(k-j)}$.
+\begin{enumerate}
+  \item For every $n \in \N$ and every $\theta \in \R$, $(2^{-n})^\theta = 2^{-n\theta}$.
+  \item For all $j \leq k$ in $\N$, $2^j \cdot 2^{-k} = 2^{-(k-j)}$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -5051,21 +5331,24 @@ The rules for powers.
 \lean{Daubechies.lpModulus_le_of_mem_scalingSpace, Daubechies.inverse_daubechiesScheme}
 \leanok
 \uses{def:daub-scheme, def:daub-bernstein-bound, def:modulus-data}
-Let $N \geq 2$, $1 \leq p < \infty$, $r \in \N$ and $\theta \in \R$. There is a constant
-$C_B < \infty$, depending only on $p$, $r$ and the mask, such that for every $K \in [0, \infty]$
-with $\omega_r(\varphi, t)_p \leq K t^\theta$ for every $t \in (0, 1]$, all $j \leq k$ in $\N$
-and every $v \in V_j$,
-\[
-  \omega_r(v, 2^{-k})_p \leq C_B K \, 2^{-(k-j)\theta} \|v\|_p .
-\]
-If $\varphi$ has a Bernstein bound of order
-$\theta$ in $L_p$ with differences of order $r$, then there is a constant $C < \infty$ such that
-for all $j, k \in \N$ and every approximant $v$ of complexity $2^j$ of the Daubechies scheme
-\[
-  \omega_r(v, 2^{-k})_p \leq C \, 2^{-(k-j)_+ \theta} \|v\|_p ,
-\]
-the inverse inequality of \Cref{def:modulus-data} for the modulus
-$\omega(f, k) = \omega_r(f, 2^{-k})_p$.
+Let $N \geq 2$, $1 \leq p < \infty$, $r \in \N$ and $\theta \in \R$, and let $\varphi$ be the
+scaling function of a Daubechies mask of order $N$.
+\begin{enumerate}
+  \item There is a constant $C_B < \infty$, depending only on $p$, $r$ and the mask, such that
+  for every $K \in [0, \infty]$ with $\omega_r(\varphi, t)_p \leq K t^\theta$ for every
+  $t \in (0, 1]$, all $j \leq k$ in $\N$ and every $v \in V_j$,
+  \[
+    \omega_r(v, 2^{-k})_p \leq C_B K \, 2^{-(k-j)\theta} \|v\|_p .
+  \]
+  \item If $\varphi$ has a Bernstein bound of order $\theta$ in $L_p$ with differences of order
+  $r$, then there is a constant $C < \infty$ such that for all $j, k \in \N$ and every
+  approximant $v$ of complexity $2^j$ of the Daubechies scheme
+  \[
+    \omega_r(v, 2^{-k})_p \leq C \, 2^{-(k-j)_+ \theta} \|v\|_p ,
+  \]
+  the inverse inequality of \Cref{def:modulus-data} for the modulus
+  $\omega(f, k) = \omega_r(f, 2^{-k})_p$.
+\end{enumerate}
 \end{corollary}
 
 The constant $C_B = (2N + 2r)^{1 - 1/p} (2N)^{1/p} \|\varphi\|_{p'}$ is that of Bernstein's
@@ -5218,9 +5501,12 @@ applies as well.
   Daubechies.TransferGrowth.sub_logb_le}
 \leanok
 \uses{def:daub-transfer, def:daub-transfer-growth}
-Let $N \geq 1$. Then $(T^n 1)(\xi) \geq 1$ for every $n \in \N$ and every $\xi \in \R$. Every
-growth bound $\lambda, C$ for the transfer operator of order $N$ has $\lambda \geq 1$, and hence
-$N - \log_4 \lambda \leq N$.
+Let $N \geq 1$, and let $T$ be the transfer operator of order $N$.
+\begin{enumerate}
+  \item $(T^n 1)(\xi) \geq 1$ for every $n \in \N$ and every $\xi \in \R$.
+  \item Every growth bound $\lambda, C$ for $T$ has $\lambda \geq 1$, and hence
+  $N - \log_4 \lambda \leq N$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -5236,8 +5522,11 @@ $(T^n 1)(0) \geq 1$ for every $n$.
 \label{lem:daub-interpolated-orders}
 \lean{Daubechies.two_div_toReal_mem_Icc, Daubechies.mul_add_one_sub_mul_le}
 \leanok
-For every $2 \leq p < \infty$, $2/p \in [0, 1]$. For every $w \in [0, 1]$ and all real $s$, $a$
-and $b$ with $s \leq b$ and $a \leq b$, $w s + (1 - w) a \leq b$.
+\begin{enumerate}
+  \item For every $2 \leq p < \infty$, $2/p \in [0, 1]$.
+  \item For every $w \in [0, 1]$ and all real $s$, $a$ and $b$ with $s \leq b$ and $a \leq b$,
+  $w s + (1 - w) a \leq b$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -5507,10 +5796,14 @@ $\frac{9}{10} < \frac52 - \log_2 3$ by \Cref{lem:daub-logb-two-three}.
   Daubechies.sobolev_scalingFun_order_three, Daubechies.exists_mask_order_three_regular}
 \leanok
 \uses{def:daub-mask, def:daub-scaling-function}
-There is a Daubechies mask of order $3$ whose scaling function $\varphi$ satisfies
-$\int_\R (1 + |\xi|)^{2s} |\widehat\varphi(\xi)|^2 \, d\xi < \infty$ for every
-$s < 3 - \log_2 3$, and for every $0 \leq a < \frac52 - \log_2 3$ there is a constant $K$ with
-$|\varphi(x) - \varphi(y)| \leq K |x - y|^a$ for all $x, y \in \R$.
+There is a Daubechies mask of order $3$ whose scaling function $\varphi$ has the following two
+properties.
+\begin{enumerate}
+  \item $\int_\R (1 + |\xi|)^{2s} |\widehat\varphi(\xi)|^2 \, d\xi < \infty$ for every
+  $s < 3 - \log_2 3$.
+  \item For every $0 \leq a < \frac52 - \log_2 3$ there is a constant $K$ with
+  $|\varphi(x) - \varphi(y)| \leq K |x - y|^a$ for all $x, y \in \R$.
+\end{enumerate}
 \end{corollary}
 
 \begin{proof}
@@ -5577,6 +5870,9 @@ $\Besov{s}{p}{q}(\R)$.
 
 \section{Masks of every order}
 
+A Daubechies mask of order $N$ is a real polynomial $L$ of degree less than $N$ with $L(1) = 1$
+and $|L(e^{-2\pi i \xi})|^2 = P_N(\sin^2 \pi\xi)$ for every $\xi \in \R$, where
+$P_N(y) = \sum_{k=0}^{N-1} \binom{N-1+k}{k} y^k$ (\Cref{def:daub-mask}).
 The masks of every order come from the Fej\'er--Riesz theorem, as in~\cite{Daubechies}: a real
 polynomial $Q$ with $Q > 0$ on $[-1, 1]$ satisfies $Q(\cos\theta) = |L(e^{i\theta})|^2$ with a
 real polynomial $L$. For $Q(t) = P_N((1 - t)/2)$, where $Q(\cos 2\pi\xi) = P_N(\sin^2 \pi\xi)$,
@@ -5592,8 +5888,11 @@ $a \neq 0$ the equation $(a + a^{-1})/2 = t$ reads $a^2 - 2ta + 1 = 0$.
 \lean{Complex.joukowsky_eq_re_of_norm_eq_one, Complex.joukowsky_root_ne_zero,
   Complex.joukowsky_root_conj}
 \leanok
-Let $a, t \in \C$ with $a^2 - 2ta + 1 = 0$. Then $a \neq 0$ and
-$\bar a^2 - 2 \bar t \bar a + 1 = 0$. If $|a| = 1$, then $t = \operatorname{Re} a$.
+Let $a, t \in \C$ with $a^2 - 2ta + 1 = 0$.
+\begin{enumerate}
+  \item $a \neq 0$ and $\bar a^2 - 2 \bar t \bar a + 1 = 0$.
+  \item If $|a| = 1$, then $t = \operatorname{Re} a$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -5610,8 +5909,11 @@ $|\operatorname{Re} a| \leq |a|$.
 \label{lem:daub-joukowsky-root}
 \lean{Complex.exists_joukowsky_root, Complex.joukowsky_root_unique}
 \leanok
-For every $t \in \C \setminus [-1, 1]$ the equation $a^2 - 2ta + 1 = 0$ has a root $a$ with
-$|a| < 1$. For every $t \in \C$ it has at most one root $a$ with $|a| < 1$.
+\begin{enumerate}
+  \item For every $t \in \C \setminus [-1, 1]$ the equation $a^2 - 2ta + 1 = 0$ has a root $a$
+  with $|a| < 1$.
+  \item For every $t \in \C$ it has at most one root $a$ with $|a| < 1$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -5710,9 +6012,12 @@ $\deg Q$.
 \lean{Polynomial.joukowskyInv_spec_of_mem_aroots, Polynomial.eval_fejerRieszFactor_ne_zero}
 \leanok
 \uses{def:daub-fejer-riesz-factor}
-Let $Q$ be a real polynomial with $Q(r) > 0$ for every $r \in [-1, 1]$. Then every complex root
-$t$ of $Q$ satisfies $|a(t)| < 1$ and $a(t)^2 - 2t \, a(t) + 1 = 0$, and $L_0(z) \neq 0$ for
-every $z \in \C$ with $|z| \leq 1$.
+Let $Q$ be a real polynomial with $Q(r) > 0$ for every $r \in [-1, 1]$, and let $L_0$ be its
+Fej\'er--Riesz factor.
+\begin{enumerate}
+  \item Every complex root $t$ of $Q$ satisfies $|a(t)| < 1$ and $a(t)^2 - 2t \, a(t) + 1 = 0$.
+  \item $L_0(z) \neq 0$ for every $z \in \C$ with $|z| \leq 1$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -5871,12 +6176,15 @@ $N - 1$.
   Daubechies.eval_daubCosPoly_cos_two_pi_mul}
 \leanok
 \uses{def:daub-cos-poly, def:daub-fun}
-Let $N \geq 1$. Then $Q_N(t) \geq 1$ for every $t \leq 1$, in particular $Q_N(t) > 0$ for every
-$t \in [-1, 1]$, and $Q_N(1) = 1$. For every $N \in \N$ and all $\theta, \xi \in \R$,
-\[
-  Q_N(\cos\theta) = P_N\bigl(\sin^2(\theta/2)\bigr) \quad\text{and}\quad
-  Q_N(\cos 2\pi\xi) = P(\xi) .
-\]
+\begin{enumerate}
+  \item Let $N \geq 1$. Then $Q_N(t) \geq 1$ for every $t \leq 1$, in particular $Q_N(t) > 0$
+  for every $t \in [-1, 1]$, and $Q_N(1) = 1$.
+  \item For every $N \in \N$ and all $\theta, \xi \in \R$, with $P(\xi) = P_N(\sin^2 \pi\xi)$,
+  \[
+    Q_N(\cos\theta) = P_N\bigl(\sin^2(\theta/2)\bigr) \quad\text{and}\quad
+    Q_N(\cos 2\pi\xi) = P(\xi) .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -5894,9 +6202,11 @@ identities follow from $\cos\theta = 1 - 2 \sin^2(\theta/2)$.
   Daubechies.exists_mask_outer, Daubechies.exists_mask, Daubechies.nonempty_mask_iff}
 \leanok
 \uses{def:daub-mask}
-For every $N \geq 1$ there is a Daubechies mask of order $N$ whose polynomial $L$ satisfies
-$L(z) \neq 0$ for every $z \in \C$ with $|z| \leq 1$. There is a Daubechies mask of order $N$ if
-and only if $N \geq 1$.
+\begin{enumerate}
+  \item For every $N \geq 1$ there is a Daubechies mask of order $N$ whose polynomial $L$
+  satisfies $L(z) \neq 0$ for every $z \in \C$ with $|z| \leq 1$.
+  \item There is a Daubechies mask of order $N$ if and only if $N \geq 1$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -6011,6 +6321,17 @@ integrals are treated in \Cref{ch:mixed-smoothness}.
 \section{Tensor generators}
 \label{sec:daub-rd-generators}
 
+In this section $\R^d$ carries Lebesgue measure and the norm $\|x\| = \max_i |x_i|$, and
+$\varphi$ and $\psi$ are the scaling function and the wavelet of a Daubechies mask of order $N$
+(\Cref{def:daub-scaling-function} and \Cref{def:daub-wavelet}); for $N \geq 2$, $\varphi$
+vanishes outside $[0, 2N - 1]$ and $\psi$ outside $[1 - N, N]$. Differences are
+$\Delta_h f = f(\cdot + h) - f$ with iterates $\Delta_h^r$, and the modulus of smoothness is
+$\omega_r(f, t)_p = \sup_{\|h\| \leq t} \|\Delta_h^r f\|_p$ (\Cref{def:rd-modulus}). The
+scaling function has a Bernstein bound of order $\theta$ in $L_p$ with differences of order $r$
+if $\omega_r(\varphi, t)_p \leq K t^\theta$ for every $t \in (0, 1]$ with a constant $K$
+(\Cref{def:daub-bernstein-bound}). The tensor product of $K_1, \dots, K_d \colon \R \to \C$ is
+$(\otimes K)(x) = \prod_i K_i(x_i)$ (\Cref{def:tensor-kernel}).
+
 \begin{definition}[Tensor generators]
 \label{def:daub-rd-generators}
 \lean{Daubechies.tensorGen, Daubechies.tensorGen_apply}
@@ -6033,10 +6354,14 @@ with $e \neq \emptyset$ are the \emph{tensor wavelets}.
   Daubechies.memLp_tensorGen}
 \leanok
 \uses{def:daub-rd-generators}
-Let $N \geq 2$. Then $\varphi$ and $\psi$ vanish outside $[1 - N, 2N - 1]$, and for every
-$e \subseteq \{1, \dots, d\}$ and every $x \in \R^d$ with $x_i \notin [1 - N, 2N - 1]$ for some
-$i$, $\Psi^e(x) = 0$. Every $\Psi^e$ is continuous, has compact support and lies in
-$L_p(\R^d)$ for every $0 < p \leq \infty$.
+Let $N \geq 2$.
+\begin{enumerate}
+  \item $\varphi$ and $\psi$ vanish outside $[1 - N, 2N - 1]$.
+  \item For every $e \subseteq \{1, \dots, d\}$ and every $x \in \R^d$ with
+  $x_i \notin [1 - N, 2N - 1]$ for some $i$, $\Psi^e(x) = 0$.
+  \item Every $\Psi^e$ is continuous, has compact support and lies in $L_p(\R^d)$ for every
+  $0 < p \leq \infty$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -6056,14 +6381,18 @@ lies in every $L_p$.
   Daubechies.integral_tensorGen_translate_mul_conj_translate}
 \leanok
 \uses{def:daub-rd-generators}
-Let $N \geq 2$. For all $\gamma, \gamma' \in \{\varphi, \psi\}$ and $k, l \in \Z$,
-$\int_\R \gamma(t - k) \, \overline{\gamma'(t - l)} \, dt$ is $1$ if $\gamma = \gamma'$ and
-$k = l$, and $0$ otherwise. For all $e, e' \subseteq \{1, \dots, d\}$ and $k, l \in \Z^d$,
-\[
-  \int_{\R^d} \Psi^e(x - k) \, \overline{\Psi^{e'}(x - l)} \, dx =
-  \begin{cases} 1 & \text{if } e = e' \text{ and } k = l , \\
-    0 & \text{otherwise.} \end{cases}
-\]
+Let $N \geq 2$.
+\begin{enumerate}
+  \item For all $\gamma, \gamma' \in \{\varphi, \psi\}$ and $k, l \in \Z$,
+  $\int_\R \gamma(t - k) \, \overline{\gamma'(t - l)} \, dt$ is $1$ if $\gamma = \gamma'$ and
+  $k = l$, and $0$ otherwise.
+  \item For all $e, e' \subseteq \{1, \dots, d\}$ and $k, l \in \Z^d$,
+  \[
+    \int_{\R^d} \Psi^e(x - k) \, \overline{\Psi^{e'}(x - l)} \, dx =
+    \begin{cases} 1 & \text{if } e = e' \text{ and } k = l , \\
+      0 & \text{otherwise.} \end{cases}
+  \]
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
@@ -6143,13 +6472,17 @@ $\sup_k 2^{k\theta'} \omega_{r'}(g, 2^{-k})_p \leq C (\|g\|_p + K)$, and
 \leanok
 \uses{def:daub-modulus-bound}
 Let $g : \R \to \C$ have a modulus bound of order $\theta$ in $L_p$ with differences of order
-$r \geq 1$. Then there is $K < \infty$ with $\|\Delta_t^r g\|_p \leq K |t|^\theta$ for every
-$t \in [-1, 1]$. If moreover $1 \leq p < \infty$, $g \in L_p(\R)$, and
-$0 \leq \theta' \leq \theta$ with $\theta' < r$, then there is $A < \infty$ with
-\[
-  \|\Delta_t^n g\|_p \leq A \, |t|^{\theta' n / r}
-  \qquad \text{for every } n \in \{0, \dots, r\} \text{ and every } t \in [-1, 1] .
-\]
+$r \geq 1$.
+\begin{enumerate}
+  \item There is $K < \infty$ with $\|\Delta_t^r g\|_p \leq K |t|^\theta$ for every
+  $t \in [-1, 1]$.
+  \item If moreover $1 \leq p < \infty$, $g \in L_p(\R)$, and $0 \leq \theta' \leq \theta$ with
+  $\theta' < r$, then there is $A < \infty$ with
+  \[
+    \|\Delta_t^n g\|_p \leq A \, |t|^{\theta' n / r}
+    \qquad \text{for every } n \in \{0, \dots, r\} \text{ and every } t \in [-1, 1] .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -6169,10 +6502,13 @@ $r + 1$ constants.
 \leanok
 \uses{def:daub-modulus-bound, def:daub-bernstein-bound, def:daub-scaling-space,
   def:daub-wavelet}
-Let $N \geq 2$ and $1 \leq p < \infty$. The wavelet $\psi$ lies in the scaling space $V_1$. If
-the scaling function has a Bernstein bound of order $\theta \geq 0$ in $L_p$ with differences of
-order $r$, then $\psi$ has a modulus bound of order $\theta$ in $L_p$ with differences of
-order $r$.
+Let $N \geq 2$ and $1 \leq p < \infty$.
+\begin{enumerate}
+  \item The wavelet $\psi$ lies in the scaling space $V_1$ (\Cref{def:daub-scaling-space}).
+  \item If the scaling function has a Bernstein bound of order $\theta \geq 0$ in $L_p$ with
+  differences of order $r$, then $\psi$ has a modulus bound of order $\theta$ in $L_p$ with
+  differences of order $r$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -6221,13 +6557,16 @@ measurable, and let $\theta_0, \theta_1, \dots \geq 0$ with
   \|\Delta_t^n K_i\|_p \leq A \, |t|^{\theta_n}
   \qquad \text{for every } i , \text{ every } n \leq r \text{ and every } t \in [-1, 1] .
 \]
-Then $\prod_i \|\Delta^{n_i}_{h_i} K_i\|_p \leq A^d \|h\|^{\sum_i \theta_{n_i}}$ for every
-$n \in \{0, \dots, r\}^d$ and every $h \in \R^d$ with $\|h\| \leq 1$. If
-$0 \leq \Theta \leq \sum_i \theta_{n_i}$ for every $n \in \N^d$ with $\sum_i n_i = r$, then
-\[
-  \|\Delta_h^r (\otimes K)\|_p \leq d^r A^d \|h\|^\Theta
-  \qquad \text{for every } h \in \R^d \text{ with } \|h\| \leq 1 .
-\]
+\begin{enumerate}
+  \item $\prod_i \|\Delta^{n_i}_{h_i} K_i\|_p \leq A^d \|h\|^{\sum_i \theta_{n_i}}$ for every
+  $n \in \{0, \dots, r\}^d$ and every $h \in \R^d$ with $\|h\| \leq 1$.
+  \item If $0 \leq \Theta \leq \sum_i \theta_{n_i}$ for every $n \in \N^d$ with
+  $\sum_i n_i = r$, then
+  \[
+    \|\Delta_h^r (\otimes K)\|_p \leq d^r A^d \|h\|^\Theta
+    \qquad \text{for every } h \in \R^d \text{ with } \|h\| \leq 1 .
+  \]
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
@@ -6280,8 +6619,10 @@ $K = d^N A^d$.
 This section carries the expansions of \Cref{ch:daubechies} to $\R^d$. They are treated for a
 finite family of generators $G_\nu : \R^d \to \C$, $\nu \in I$, that vanish outside a cube
 $[a, b]^d$, that is, $G_\nu(x) = 0$ whenever some coordinate $x_i$ lies outside $[a, b]$. The
-same statements serve the tensor scaling function ($I$ with one element) and the $2^d - 1$
-tensor wavelets ($I$ the nonempty sets of coordinates). Throughout, $a \leq b$ are real
+same statements serve the tensor scaling function $\Phi = \Psi^\emptyset$ ($I$ with one element)
+and the $2^d - 1$ tensor wavelets $\Psi^e$ ($I$ the nonempty sets of coordinates), where
+$\Psi^e(x) = \prod_{i \in e} \psi(x_i) \prod_{i \notin e} \varphi(x_i)$
+(\Cref{def:daub-rd-generators}). Throughout, $a \leq b$ are real
 numbers, $M = \lceil b - a \rceil + 1$, $L = |I| M^d$, $\R^d$ carries Lebesgue measure and the
 norm $\|x\| = \max_i |x_i|$, $p'$ is the conjugate exponent, and $k, l \in \Z^d$ are identified
 with points of $\R^d$.
@@ -6334,9 +6675,13 @@ For $j \in \N$ and $k \in \Z^d$ the \emph{window}
   W_{j,k} = \{x \in \R^d : 2^j x_i - k_i \in [a, b] \text{ for every } i\}
 \]
 is the product of the one-dimensional support windows of the positions $k_i$
-(\Cref{lem:daub-support-window}); it is compact and measurable. If $g : \R^d \to \C$ vanishes
-outside $[a, b]^d$, then $g_{j,k}$ vanishes outside $W_{j,k}$ and has compact support. If $g$ is
-continuous, so is $g_{j,k}$.
+(\Cref{lem:daub-support-window}).
+\begin{enumerate}
+  \item $W_{j,k}$ is compact and measurable.
+  \item If $g \colon \R^d \to \C$ vanishes outside $[a, b]^d$, then $g_{j,k}$ vanishes outside
+  $W_{j,k}$ and has compact support.
+  \item If $g$ is continuous, so is $g_{j,k}$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -6351,12 +6696,17 @@ of $2^j x - k$ lies outside $[a, b]$, and $g$ vanishes there.
   Daubechies.card_tensorBox_le, Daubechies.tensorOverlap, Daubechies.card_le_tensorOverlap}
 \leanok
 \uses{lem:daub-rd-windows}
-Let $j \in \N$ and $x \in \R^d$. Every $k \in \Z^d$ with $x \in W_{j,k}$ lies in the box
-\[
-  B_j(x) = \prod_{i} \bigl\{\lceil 2^j x_i - b \rceil, \dots, \lfloor 2^j x_i - a \rfloor\bigr\} ,
-\]
-which has at most $M^d$ elements. Hence, for every finite set $I$, the point $x$ lies in the
-windows $W_{j,k}$ of at most $L = |I| M^d$ pairs $(\nu, k) \in I \times \Z^d$.
+Let $j \in \N$ and $x \in \R^d$.
+\begin{enumerate}
+  \item Every $k \in \Z^d$ with $x \in W_{j,k}$ lies in the box
+  \[
+    B_j(x)
+    = \prod_{i} \bigl\{\lceil 2^j x_i - b \rceil, \dots, \lfloor 2^j x_i - a \rfloor\bigr\} ,
+  \]
+  which has at most $M^d$ elements.
+  \item Hence, for every finite set $I$, the point $x$ lies in the windows $W_{j,k}$ of at most
+  $L = |I| M^d$ pairs $(\nu, k) \in I \times \Z^d$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -6375,10 +6725,14 @@ them. The pairs lie in $I \times B_j(x)$.
 \leanok
 \uses{def:daub-rd-expansions}
 Let the generators $G_\nu$, $\nu \in I$, vanish outside $[a, b]^d$, and let $j \in \N$ and
-$c : I \times \Z^d \to \C$. For every $x \in \R^d$ only the terms with $k \in B_j(x)$ of the
-series $\sum_{(\nu, k)} c_{\nu,k} G_{\nu,j,k}(x)$ can be nonzero. If every $G_\nu$ is
-continuous, the expansion is continuous. Expansions are linear in the coefficients, and the
-expansion of the coefficients that are $1$ at one $(\nu, k)$ and $0$ elsewhere is $G_{\nu,j,k}$.
+$c \colon I \times \Z^d \to \C$.
+\begin{enumerate}
+  \item For every $x \in \R^d$ only the terms with $k \in B_j(x)$ of the series
+  $\sum_{(\nu, k)} c_{\nu,k} G_{\nu,j,k}(x)$ can be nonzero.
+  \item If every $G_\nu$ is continuous, the expansion is continuous.
+  \item Expansions are linear in the coefficients, and the expansion of the coefficients that
+  are $1$ at one $(\nu, k)$ and $0$ elsewhere is $G_{\nu,j,k}$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -6400,14 +6754,19 @@ $[a - 1, b + 1]$, a continuous function of $y$. Finite sums are linear.
 \leanok
 \uses{def:daub-rd-expansions, lem:dyadic-normalising-factor}
 Let $F, g : \R^d \to \C$ be measurable, $j \in \N$, $k \in \Z^d$, $t \in \R^d$ and
-$0 < p \leq \infty$. The image of Lebesgue measure under $x \mapsto 2^j x$ is $2^{-jd}$ times
-Lebesgue measure. The functions $x \mapsto F(2^j x - t)$, $g_{j,k}$ and every expansion in
-measurable generators are measurable, and for every $z \in \C$
-\[
-  \|F(2^j \cdot {} - t)\|_p = 2^{-jd/p} \|F\|_p , \qquad
-  \|z g_{j,k}\|_p = |z| \, 2^{jd(1/2 - 1/p)} \|g\|_p .
-\]
-For $1 \leq p \leq \infty$, $\|g_{j,k}\|_{p'} = 2^{-jd(1/2 - 1/p)} \|g\|_{p'}$.
+$0 < p \leq \infty$.
+\begin{enumerate}
+  \item The image of Lebesgue measure under $x \mapsto 2^j x$ is $2^{-jd}$ times Lebesgue
+  measure.
+  \item The functions $x \mapsto F(2^j x - t)$, $g_{j,k}$ and every expansion in measurable
+  generators are measurable.
+  \item For every $z \in \C$,
+  \[
+    \|F(2^j \cdot {} - t)\|_p = 2^{-jd/p} \|F\|_p , \qquad
+    \|z g_{j,k}\|_p = |z| \, 2^{jd(1/2 - 1/p)} \|g\|_p .
+  \]
+  \item If $1 \leq p \leq \infty$, then $\|g_{j,k}\|_{p'} = 2^{-jd(1/2 - 1/p)} \|g\|_{p'}$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -6443,23 +6802,27 @@ the integral by $2^{-jd}$.
   Daubechies.tensorCoeff_tensorExpand_eq_sum, Daubechies.tensorCoeff_tensorExpand}
 \leanok
 \uses{def:daub-rd-expansions}
-Let $g, g' : \R^d \to \C$ vanish outside $[a, b]^d$, and let $j \in \N$ and $k, l \in \Z^d$. Then
-$g_{j,l} \overline{g'_{j,k}} = 0$ unless $|l_i - k_i| \leq \lceil b - a \rceil$ for every $i$,
-and if $g, g'$ are continuous, then $g_{j,l} \overline{g'_{j,k}}$ is integrable. If the
-generators $G_\nu$, $\nu \in I$, and $G'_\mu$, $\mu \in I'$, are continuous and vanish outside
-$[a, b]^d$, then for every $c : I \times \Z^d \to \C$ and every $(\mu, k) \in I' \times \Z^d$
-\[
-  \Bigl\langle \sum_{(\nu, l)} c_{\nu,l} G_{\nu,j,l}, G'_{\mu,j,k} \Bigr\rangle
-  = \sum_{\nu \in I} \sum_{|l_i - k_i| \leq \lceil b - a \rceil}
-    c_{\nu,l} \int_{\R^d} G_\nu(x - l) \overline{G'_\mu(x - k)} \, dx .
-\]
-Let the generators $G_\nu$, $\nu \in I$, be continuous, vanish outside $[a, b]^d$, and have
-\emph{orthonormal integer translates}: $\int G_\nu(x - k) \overline{G_{\nu'}(x - l)} \, dx$ is
-$1$ if $\nu = \nu'$ and $k = l$, and $0$ otherwise. Then for every $c : I \times \Z^d \to \C$
-and every $(\nu, k) \in I \times \Z^d$,
-\[
-  \Bigl\langle \sum_{(\nu', l)} c_{\nu',l} G_{\nu',j,l}, G_{\nu,j,k} \Bigr\rangle = c_{\nu,k} .
-\]
+Let $j \in \N$.
+\begin{enumerate}
+  \item Let $g, g' \colon \R^d \to \C$ vanish outside $[a, b]^d$, and let $k, l \in \Z^d$. Then
+  $g_{j,l} \overline{g'_{j,k}} = 0$ unless $|l_i - k_i| \leq \lceil b - a \rceil$ for every
+  $i$, and if $g, g'$ are continuous, then $g_{j,l} \overline{g'_{j,k}}$ is integrable.
+  \item Let the generators $G_\nu$, $\nu \in I$, and $G'_\mu$, $\mu \in I'$, be continuous and
+  vanish outside $[a, b]^d$. Then for every $c \colon I \times \Z^d \to \C$ and every
+  $(\mu, k) \in I' \times \Z^d$
+  \[
+    \Bigl\langle \sum_{(\nu, l)} c_{\nu,l} G_{\nu,j,l}, G'_{\mu,j,k} \Bigr\rangle
+    = \sum_{\nu \in I} \sum_{|l_i - k_i| \leq \lceil b - a \rceil}
+      c_{\nu,l} \int_{\R^d} G_\nu(x - l) \overline{G'_\mu(x - k)} \, dx .
+  \]
+  \item Let the generators $G_\nu$, $\nu \in I$, be continuous, vanish outside $[a, b]^d$, and
+  have \emph{orthonormal integer translates}: $\int G_\nu(x - k) \overline{G_{\nu'}(x - l)} \,
+  dx$ is $1$ if $\nu = \nu'$ and $k = l$, and $0$ otherwise. Then for every
+  $c \colon I \times \Z^d \to \C$ and every $(\nu, k) \in I \times \Z^d$,
+  \[
+    \Bigl\langle \sum_{(\nu', l)} c_{\nu',l} G_{\nu',j,l}, G_{\nu,j,k} \Bigr\rangle = c_{\nu,k} .
+  \]
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
@@ -6483,15 +6846,17 @@ remains.
 \leanok
 \uses{def:daub-rd-expansions, def:lq-norm}
 Let $g$ and the generators $G_\nu$, $\nu \in I$, be measurable and vanish outside $[a, b]^d$,
-and let $f : \R^d \to \C$ be measurable. For $1 \leq p \leq \infty$, every $j \in \N$ and every
-$k \in \Z^d$,
-\[
-  \|f \overline{g_{j,k}}\|_1 \leq \|f\|_{L_p(W_{j,k})} \|g_{j,k}\|_{p'} , \qquad
-  |\langle f, G_{\nu,j,k} \rangle| \leq \|f\|_{L_p(W_{j,k})} \|G_{\nu,j,k}\|_{p'} .
-\]
-If $0 < p < \infty$, and $w : I \times \Z^d \to [0, \infty]$ and $B \in [0, \infty]$ satisfy
-$w_{\nu,k} \leq \|f\|_{L_p(W_{j,k})} B$ for every $(\nu, k)$, then
-$\|w\|_{\ell_p} \leq L^{1/p} B \|f\|_p$.
+and let $f \colon \R^d \to \C$ be measurable and $j \in \N$.
+\begin{enumerate}
+  \item For $1 \leq p \leq \infty$, every $\nu \in I$ and every $k \in \Z^d$,
+  \[
+    \|f \overline{g_{j,k}}\|_1 \leq \|f\|_{L_p(W_{j,k})} \|g_{j,k}\|_{p'} , \quad
+    |\langle f, G_{\nu,j,k} \rangle| \leq \|f\|_{L_p(W_{j,k})} \|G_{\nu,j,k}\|_{p'} .
+  \]
+  \item If $0 < p < \infty$, and $w \colon I \times \Z^d \to [0, \infty]$ and
+  $B \in [0, \infty]$ satisfy $w_{\nu,k} \leq \|f\|_{L_p(W_{j,k})} B$ for every $(\nu, k)$,
+  then $\|w\|_{\ell_p} \leq L^{1/p} B \|f\|_p$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -6596,21 +6961,26 @@ $c_{\nu,k}$ (\Cref{prop:daub-rd-recovery}); apply \Cref{prop:daub-rd-coeff-estim
   Daubechies.tensorCoeff_const_mul}
 \leanok
 \uses{def:daub-rd-expansions}
-A function on $\R^d$ that vanishes outside $[a, b]^d$ has compact support, and if it is
-continuous, it lies in $L_q(\R^d)$ for every $q \in (0, \infty]$. Let $1 \leq p < \infty$, and let
-the generators $G_\nu$, $\nu \in I$, be measurable and vanish outside $[a, b]^d$. For every
-measurable $f : \R^d \to \C$ and every $j \in \N$,
-\[
-  \Bigl\|\sum_{(\nu, k)} \langle f, G_{\nu,j,k} \rangle G_{\nu,j,k}\Bigr\|_p
-  \leq C C' \|f\|_p , \qquad
-  C = L^{1 - 1/p} \max_\nu \|G_\nu\|_p , \quad C' = L^{1/p} \max_\nu \|G_\nu\|_{p'} ,
-\]
-with $L = |I| M^d$ and $M = \lceil b - a \rceil + 1$; $C$ and $C'$ are the constants of
-\Cref{thm:daub-rd-upper-stability} and \Cref{prop:daub-rd-coeff-estimate}. If every $G_\nu$ is
-continuous and $f \in L_p(\R^d)$, this expansion lies in $L_p(\R^d)$. The coefficients depend
-only on the class of $f$ modulo null sets, and they are linear in $f$ on $L_p(\R^d)$: for a
-continuous $g$ that vanishes outside $[a, b]^d$ and $f \in L_p(\R^d)$, the function
-$f \overline{g_{j,k}}$ is integrable.
+Let $1 \leq p < \infty$, and let the generators $G_\nu$, $\nu \in I$, be measurable and vanish
+outside $[a, b]^d$.
+\begin{enumerate}
+  \item A function on $\R^d$ that vanishes outside $[a, b]^d$ has compact support, and if it is
+  continuous, it lies in $L_q(\R^d)$ for every $q \in (0, \infty]$.
+  \item For every measurable $f \colon \R^d \to \C$ and every $j \in \N$,
+  \[
+    \Bigl\|\sum_{(\nu, k)} \langle f, G_{\nu,j,k} \rangle G_{\nu,j,k}\Bigr\|_p
+    \leq C C' \|f\|_p ,
+  \]
+  with $C = L^{1 - 1/p} \max_\nu \|G_\nu\|_p$, $C' = L^{1/p} \max_\nu \|G_\nu\|_{p'}$,
+  $L = |I| M^d$ and $M = \lceil b - a \rceil + 1$.
+  \item If every $G_\nu$ is continuous and $f \in L_p(\R^d)$, this expansion lies in
+  $L_p(\R^d)$.
+  \item The coefficients depend only on the class of $f$ modulo null sets, and they are linear
+  in $f$ on $L_p(\R^d)$: for a continuous $g$ that vanishes outside $[a, b]^d$ and
+  $f \in L_p(\R^d)$, the function $f \overline{g_{j,k}}$ is integrable.
+\end{enumerate}
+The constants $C$ and $C'$ are those of \Cref{thm:daub-rd-upper-stability} and
+\Cref{prop:daub-rd-coeff-estimate}.
 \end{lemma}
 
 \begin{proof}
@@ -6634,15 +7004,19 @@ $\omega_r(f, t)_p = \sup_{\|h\| \leq t} \|\Delta_h^r f\|_p$ (\Cref{def:rd-modulu
   Daubechies.iterate_fwdDiff_tensorExpand}
 \leanok
 \uses{def:daub-rd-expansions, def:rd-modulus}
-For every $g : \R^d \to \C$, all $r, j \in \N$, $k \in \Z^d$ and $h \in \R^d$,
-$\Delta_h^r (g_{j,k}) = (\Delta_{2^j h}^r g)_{j,k}$. If $g$ vanishes outside $[a, b]^d$, then
-$\Delta_h^r g$ vanishes outside $[a - r\|h\|, b + r\|h\|]^d$. If the generators $G_\nu$,
-$\nu \in I$, vanish outside $[a, b]^d$, then for every $c : I \times \Z^d \to \C$, at every
-point,
-\[
-  \Delta_h^r \Bigl(\sum_{(\nu, k)} c_{\nu,k} G_{\nu,j,k}\Bigr)
-  = \sum_{(\nu, k)} c_{\nu,k} (\Delta_{2^j h}^r G_\nu)_{j,k} .
-\]
+Let $r, j \in \N$ and $h \in \R^d$.
+\begin{enumerate}
+  \item For every $g \colon \R^d \to \C$ and $k \in \Z^d$,
+  $\Delta_h^r (g_{j,k}) = (\Delta_{2^j h}^r g)_{j,k}$.
+  \item If $g$ vanishes outside $[a, b]^d$, then $\Delta_h^r g$ vanishes outside
+  $[a - r\|h\|, b + r\|h\|]^d$.
+  \item If the generators $G_\nu$, $\nu \in I$, vanish outside $[a, b]^d$, then for every
+  $c \colon I \times \Z^d \to \C$, at every point,
+  \[
+    \Delta_h^r \Bigl(\sum_{(\nu, k)} c_{\nu,k} G_{\nu,j,k}\Bigr)
+    = \sum_{(\nu, k)} c_{\nu,k} (\Delta_{2^j h}^r G_\nu)_{j,k} .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -6663,15 +7037,17 @@ $\Delta_{2^j h}^i G_\nu$ vanishes outside a cube, so the differences may be take
 Let $1 \leq p < \infty$ and $r \in \N$, and let the generators $G_\nu$, $\nu \in I$, be
 measurable and vanish outside $[a, b]^d$. Let $L = |I| (\lceil b - a \rceil + 1)^d$,
 $C' = L^{1/p} \max_\nu \|G_\nu\|_{p'}$ (the constant of \Cref{prop:daub-rd-coeff-estimate}),
-$L_r = |I| (\lceil b - a + 2r \rceil + 1)^d$ and $C_B = L_r^{1 - 1/p} C'$; $C_B < \infty$ if every
-$G_\nu$ lies in $L_{p'}(\R^d)$.
-Let $j \in \N$, let $f : \R^d \to \C$ be measurable with
-$f = \sum_{(\nu, k)} \langle f, G_{\nu,j,k} \rangle G_{\nu,j,k}$ almost everywhere, and let
-$t \in \R$ with $2^j t \leq 1$. Then
-\[
-  \omega_r(f, t)_p \leq C_B \Bigl(\sup_{\nu \in I, \ \|H\| \leq 2^j t}
-    \|\Delta_H^r G_\nu\|_p\Bigr) \|f\|_p .
-\]
+$L_r = |I| (\lceil b - a + 2r \rceil + 1)^d$ and $C_B = L_r^{1 - 1/p} C'$.
+\begin{enumerate}
+  \item $C_B < \infty$ if every $G_\nu$ lies in $L_{p'}(\R^d)$.
+  \item Let $j \in \N$, let $f \colon \R^d \to \C$ be measurable with
+  $f = \sum_{(\nu, k)} \langle f, G_{\nu,j,k} \rangle G_{\nu,j,k}$ almost everywhere, and let
+  $t \in \R$ with $2^j t \leq 1$. Then
+  \[
+    \omega_r(f, t)_p \leq C_B \Bigl(\sup_{\nu \in I, \ \|H\| \leq 2^j t}
+      \|\Delta_H^r G_\nu\|_p\Bigr) \|f\|_p .
+  \]
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -6693,7 +7069,11 @@ cancel.
 \label{sec:daub-rd-mra}
 
 Throughout this section $N \geq 2$, $\Phi = \Psi^\emptyset$ forms the \emph{scaling family}, and
-the tensor wavelets $\Psi^e$, $e \neq \emptyset$, form the \emph{wavelet family}. Both families
+the tensor wavelets $\Psi^e$, $e \neq \emptyset$, form the \emph{wavelet family}. Here
+$\Psi^e(x) = \prod_{i \in e} \psi(x_i) \prod_{i \notin e} \varphi(x_i)$ for the scaling function
+$\varphi$ and the wavelet $\psi$ of a Daubechies mask of order $N$
+(\Cref{def:daub-rd-generators}), and $g_{j,k}(x) = 2^{jd/2} g(2^j x - k)$
+(\Cref{def:daub-rd-expansions}). Both families
 consist of continuous functions that vanish outside $[1 - N, 2N - 1]^d$
 (\Cref{lem:daub-rd-generator-support}), so the results of \Cref{sec:daub-rd-expansions} apply to
 them with $a = 1 - N$ and $b = 2N - 1$. The projections are integrals against kernels, and the
@@ -6705,12 +7085,13 @@ kernels of $\R^d$ are products of the kernels of one variable; this carries the 
 \lean{Rd.tsum_prod_eq_prod_tsum, Fintype.sum_finset_eq_add_sum_nonempty}
 \leanok
 Let $I$ be a finite set, $J$ a set, $R$ a commutative topological semiring, and for every
-$i \in I$ let $F_i : J \to R$ vanish outside a finite set $T_i \subseteq J$. Then
-\[
-  \sum_{k \in J^I} \prod_{i \in I} F_i(k_i) = \prod_{i \in I} \sum_{n \in J} F_i(n) .
-\]
-For every function $F$ on the subsets of $I$ with values in a commutative monoid,
-$\sum_{e \subseteq I} F(e) = F(\emptyset) + \sum_{e \neq \emptyset} F(e)$.
+$i \in I$ let $F_i \colon J \to R$ vanish outside a finite set $T_i \subseteq J$.
+\begin{enumerate}
+  \item $\displaystyle \sum_{k \in J^I} \prod_{i \in I} F_i(k_i)
+  = \prod_{i \in I} \sum_{n \in J} F_i(n)$.
+  \item For every function $F$ on the subsets of $I$ with values in a commutative monoid,
+  $\sum_{e \subseteq I} F(e) = F(\emptyset) + \sum_{e \neq \emptyset} F(e)$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -6744,13 +7125,17 @@ $K_j(x, y) = \sum_{\nu \in I} \sum_{k \in \Z^d} G_{\nu,j,k}(x) \overline{G_{\nu,
 \leanok
 \uses{def:daub-rd-kernel}
 Let the generators $G_\nu$, $\nu \in I$, be continuous and vanish outside $[a, b]^d$, and let
-$f : \R^d \to \C$ be locally integrable. Then $f \overline{G_{\nu,j,k}}$ is integrable for every
-$\nu \in I$, $j \in \N$ and $k \in \Z^d$, and for every $j \in \N$ and $x \in \R^d$ the function
-$y \mapsto f(y) K_j(x, y)$ is integrable with
-\[
-  \sum_{(\nu, k)} \langle f, G_{\nu,j,k} \rangle G_{\nu,j,k}(x)
-  = \int_{\R^d} f(y) K_j(x, y) \, dy .
-\]
+$f \colon \R^d \to \C$ be locally integrable.
+\begin{enumerate}
+  \item $f \overline{G_{\nu,j,k}}$ is integrable for every $\nu \in I$, $j \in \N$ and
+  $k \in \Z^d$.
+  \item For every $j \in \N$ and $x \in \R^d$ the function $y \mapsto f(y) K_j(x, y)$ is
+  integrable with
+  \[
+    \sum_{(\nu, k)} \langle f, G_{\nu,j,k} \rangle G_{\nu,j,k}(x)
+    = \int_{\R^d} f(y) K_j(x, y) \, dy .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -6789,20 +7174,22 @@ inner product of integer translates of $G_\nu$ and $G'_\mu$, and each of these v
   Daubechies.tsum_tensorGen_mul_conj}
 \leanok
 \uses{lem:daub-rd-scaled-tensor, def:daub-rd-generators}
-Let $\gamma_1, \dots, \gamma_d : \R \to \C$ vanish outside $[a, b]$. For every $j \in \N$ and all
-$x, y \in \R^d$,
-\[
-  \sum_{k \in \Z^d} (\otimes \gamma)_{j,k}(x) \overline{(\otimes \gamma)_{j,k}(y)}
-  = \prod_{i=1}^d \sum_{n \in \Z} (\gamma_i)_{j,n}(x_i) \overline{(\gamma_i)_{j,n}(y_i)} .
-\]
-If $g : \R \to \C$ is real, then so is every $g_{j,k}$. Let
-$\kappa^\varphi_j(s, t) = \sum_{n \in \Z} \varphi_{j,n}(s) \varphi_{j,n}(t)$ and
-$\kappa^\psi_j(s, t) = \sum_{n \in \Z} \psi_{j,n}(s) \psi_{j,n}(t)$. Then for every set $e$ of
-coordinates, every $j \in \N$ and all $x, y \in \R^d$,
-\[
-  \sum_{k \in \Z^d} \Psi^e_{j,k}(x) \overline{\Psi^e_{j,k}(y)}
-  = \prod_{i \in e} \kappa^\psi_j(x_i, y_i) \prod_{i \notin e} \kappa^\varphi_j(x_i, y_i) .
-\]
+\begin{enumerate}
+  \item Let $\gamma_1, \dots, \gamma_d \colon \R \to \C$ vanish outside $[a, b]$. For every
+  $j \in \N$ and all $x, y \in \R^d$,
+  \[
+    \sum_{k \in \Z^d} (\otimes \gamma)_{j,k}(x) \overline{(\otimes \gamma)_{j,k}(y)}
+    = \prod_{i=1}^d \sum_{n \in \Z} (\gamma_i)_{j,n}(x_i) \overline{(\gamma_i)_{j,n}(y_i)} .
+  \]
+  \item If $g \colon \R \to \C$ is real, then so is every $g_{j,k}$.
+  \item Let $\kappa^\varphi_j(s, t) = \sum_{n \in \Z} \varphi_{j,n}(s) \varphi_{j,n}(t)$ and
+  $\kappa^\psi_j(s, t) = \sum_{n \in \Z} \psi_{j,n}(s) \psi_{j,n}(t)$. Then for every set $e$
+  of coordinates, every $j \in \N$ and all $x, y \in \R^d$,
+  \[
+    \sum_{k \in \Z^d} \Psi^e_{j,k}(x) \overline{\Psi^e_{j,k}(y)}
+    = \prod_{i \in e} \kappa^\psi_j(x_i, y_i) \prod_{i \notin e} \kappa^\varphi_j(x_i, y_i) .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -6829,20 +7216,23 @@ $[1 - N, 2N - 1]$ (\Cref{lem:daub-rd-generator-support}).
   Daubechies.expansionKernel_tensorScalingFamily_succ}
 \leanok
 \uses{def:daub-rd-kernel, def:daub-rd-generators}
-Let $j \in \N$. For all $x, y \in \R^d$,
-\[
-  \sum_{k \in \Z^d} \Phi_{j+1,k}(x) \overline{\Phi_{j+1,k}(y)}
-  = \sum_{e \subseteq \{1, \dots, d\}} \sum_{k \in \Z^d}
-    \Psi^e_{j,k}(x) \overline{\Psi^e_{j,k}(y)} .
-\]
-The scaling family and the wavelet family have orthonormal integer translates, and every integer
-translate of $\Phi$ is orthogonal to every integer translate of every tensor wavelet, in both
-orders. The kernels
-$K^\Phi_j$ of the scaling family and $K^\Psi_j$ of the wavelet family
-(\Cref{def:daub-rd-kernel}) satisfy
-\[
-  K^\Phi_{j+1}(x, y) = K^\Phi_j(x, y) + K^\Psi_j(x, y) , \qquad x, y \in \R^d .
-\]
+Let $j \in \N$.
+\begin{enumerate}
+  \item For all $x, y \in \R^d$,
+  \[
+    \sum_{k \in \Z^d} \Phi_{j+1,k}(x) \overline{\Phi_{j+1,k}(y)}
+    = \sum_{e \subseteq \{1, \dots, d\}} \sum_{k \in \Z^d}
+      \Psi^e_{j,k}(x) \overline{\Psi^e_{j,k}(y)} .
+  \]
+  \item The scaling family and the wavelet family have orthonormal integer translates, and
+  every integer translate of $\Phi$ is orthogonal to every integer translate of every tensor
+  wavelet, in both orders.
+  \item The kernels $K^\Phi_j$ of the scaling family and $K^\Psi_j$ of the wavelet family
+  (\Cref{def:daub-rd-kernel}) satisfy
+  \[
+    K^\Phi_{j+1}(x, y) = K^\Phi_j(x, y) + K^\Psi_j(x, y) , \qquad x, y \in \R^d .
+  \]
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
@@ -6881,11 +7271,15 @@ For $j \in \N$ and $f : \R^d \to \C$, the \emph{projection} of level $j$ and the
   Daubechies.tensorProjFun_tensorExpand, Daubechies.tensorProjFun_tensorProjFun}
 \leanok
 \uses{def:daub-rd-proj}
-Let $j \in \N$. For every $f : \R^d \to \C$ the function $P_j f$ is continuous and depends only
-on the class of $f$ modulo null sets, $P_j P_j f = P_j f$, and $P_j (z f) = z P_j f$ for every
-$z \in \C$. For all locally integrable $f, g$, $P_j (f + g) = P_j f + P_j g$. For every
-$c : \Z^d \to \C$,
-$P_j \bigl(\sum_k c_k \Phi_{j,k}\bigr) = \sum_k c_k \Phi_{j,k}$.
+Let $j \in \N$.
+\begin{enumerate}
+  \item For every $f \colon \R^d \to \C$ the function $P_j f$ is continuous and depends only on
+  the class of $f$ modulo null sets, $P_j P_j f = P_j f$, and $P_j (z f) = z P_j f$ for every
+  $z \in \C$.
+  \item For all locally integrable $f, g$, $P_j (f + g) = P_j f + P_j g$.
+  \item For every $c \colon \Z^d \to \C$,
+  $P_j \bigl(\sum_k c_k \Phi_{j,k}\bigr) = \sum_k c_k \Phi_{j,k}$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -6906,9 +7300,13 @@ family has orthonormal integer translates (\Cref{prop:daub-rd-kernel-identity}),
   Daubechies.memLp_tensorProjFun, Daubechies.memLp_tensorDetailFun}
 \leanok
 \uses{def:daub-rd-proj}
-Let $1 \leq p < \infty$. There is a constant $C_{P,d} < \infty$ such that
-$\|P_j f\|_p \leq C_{P,d} \|f\|_p$ for every measurable $f : \R^d \to \C$ and every $j \in \N$.
-For $f \in L_p(\R^d)$ the functions $P_j f$ and $Q_j f$ lie in $L_p(\R^d)$.
+Let $1 \leq p < \infty$.
+\begin{enumerate}
+  \item There is a constant $C_{P,d} < \infty$ such that $\|P_j f\|_p \leq C_{P,d} \|f\|_p$ for
+  every measurable $f \colon \R^d \to \C$ and every $j \in \N$.
+  \item For $f \in L_p(\R^d)$ and $j \in \N$ the functions $P_j f$ and $Q_j f$ lie in
+  $L_p(\R^d)$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -6937,12 +7335,15 @@ every $j$, with the constant $C_{P,d}$ of \Cref{thm:daub-rd-proj-bound}.
   Daubechies.enorm_tensorProj_succ_sub_tensorProj}
 \leanok
 \uses{def:daub-rd-proj, def:daub-rd-lp-proj}
-Let $j \in \N$. For every locally integrable $f : \R^d \to \C$ and every $x \in \R^d$,
-\[
-  P_{j+1} f(x) = P_j f(x) + Q_j f(x) .
-\]
-For $1 \leq p < \infty$ and $f \in L_p(\R^d)$, $P_{j+1} f - P_j f$ is the class of $Q_j f$, and
-$\|P_{j+1} f - P_j f\|_p = \|Q_j f\|_p$.
+Let $j \in \N$.
+\begin{enumerate}
+  \item For every locally integrable $f \colon \R^d \to \C$ and every $x \in \R^d$,
+  \[
+    P_{j+1} f(x) = P_j f(x) + Q_j f(x) .
+  \]
+  \item For $1 \leq p < \infty$ and $f \in L_p(\R^d)$, $P_{j+1} f - P_j f$ is the class of
+  $Q_j f$, and $\|P_{j+1} f - P_j f\|_p = \|Q_j f\|_p$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -6972,10 +7373,13 @@ is the range of the projection $P_j$, a real subspace.
   Daubechies.tensorProj_eq_self_of_mem, Daubechies.tensorScalingSpace_mono}
 \leanok
 \uses{def:daub-rd-scaling-spaces}
-Let $j \in \N$ and $f : \R^d \to \C$. Then $\langle P_j f, \Psi^e_{j,k} \rangle = 0$ for every
-$e \neq \emptyset$ and $k \in \Z^d$, and $P_{j+1} P_j f = P_j f$. For $1 \leq p < \infty$,
-$P_j P_j = P_j$ and $P_{j+1} P_j = P_j$ on $L_p(\R^d)$; hence $P_j v = v$ for every $v \in V_j$,
-and $V_i \subseteq V_j$ for all $i \leq j$.
+Let $j \in \N$.
+\begin{enumerate}
+  \item For every $f \colon \R^d \to \C$, $\langle P_j f, \Psi^e_{j,k} \rangle = 0$ for every
+  $e \neq \emptyset$ and $k \in \Z^d$, and $P_{j+1} P_j f = P_j f$.
+  \item For $1 \leq p < \infty$, $P_j P_j = P_j$ and $P_{j+1} P_j = P_j$ on $L_p(\R^d)$; hence
+  $P_j v = v$ for every $v \in V_j$, and $V_i \subseteq V_j$ for all $i \leq j$.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
@@ -6998,19 +7402,21 @@ pass to $L_p(\R^d)$, since $P_j f$ depends only on the class of $f$.
   Daubechies.tensorCoeff_tensorWaveletFamily_eq_zero_of_le, Daubechies.tensorProjFun_eq_add_sum}
 \leanok
 \uses{def:daub-rd-proj}
-Let $j \in \N$. For every $c : \{e \neq \emptyset\} \times \Z^d \to \C$,
-\[
-  P_{j+1} \Bigl(\sum_{e \neq \emptyset} \sum_{k \in \Z^d} c_{e,k} \Psi^e_{j,k}\Bigr)
-  = \sum_{e \neq \emptyset} \sum_{k \in \Z^d} c_{e,k} \Psi^e_{j,k} .
-\]
-In particular $P_j \Phi_{j,k} = \Phi_{j,k}$ and $P_{j+1} \Psi^e_{j,k} = \Psi^e_{j,k}$ for every
-$e \neq \emptyset$ and $k \in \Z^d$. Let $g : \R^d \to \C$ and $i \leq j$. If $P_i g = g$, then
-$P_j g = g$, and $\langle g, \Psi^e_{j,k} \rangle = 0$ for every $e \neq \emptyset$ and
-$k \in \Z^d$. For every
-locally integrable $f : \R^d \to \C$ and every $J \in \N$,
-\[
-  P_J f = P_0 f + \sum_{j < J} Q_j f .
-\]
+\begin{enumerate}
+  \item For every $j \in \N$ and every $c \colon \{e \neq \emptyset\} \times \Z^d \to \C$,
+  \[
+    P_{j+1} \Bigl(\sum_{e \neq \emptyset} \sum_{k \in \Z^d} c_{e,k} \Psi^e_{j,k}\Bigr)
+    = \sum_{e \neq \emptyset} \sum_{k \in \Z^d} c_{e,k} \Psi^e_{j,k} .
+  \]
+  In particular $P_j \Phi_{j,k} = \Phi_{j,k}$ and $P_{j+1} \Psi^e_{j,k} = \Psi^e_{j,k}$ for
+  every $e \neq \emptyset$ and $k \in \Z^d$.
+  \item Let $g \colon \R^d \to \C$ and $i \leq j$. If $P_i g = g$, then $P_j g = g$, and
+  $\langle g, \Psi^e_{j,k} \rangle = 0$ for every $e \neq \emptyset$ and $k \in \Z^d$.
+  \item For every locally integrable $f \colon \R^d \to \C$ and every $J \in \N$,
+  \[
+    P_J f = P_0 f + \sum_{j < J} Q_j f .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -7052,28 +7458,31 @@ complexity $2^j$ is $P_j$.
   Daubechies.enorm_tensorBlock_equiv, Daubechies.enorm_tensorProj_zero_equiv}
 \leanok
 \uses{def:daub-rd-proj, def:daub-rd-lp-proj, def:lq-norm, thm:daub-rd-upper-stability}
-Let $1 \leq p < \infty$. There are constants $C_0, C < \infty$, depending only on $d$, $p$ and
-the mask, such that for every $f : \R^d \to \C$ and every $j \in \N$
-\[
-  \|Q_j f\|_p \leq C \, 2^{jd(1/2 - 1/p)}
-    \bigl\|(\langle f, \Psi^e_{j,k} \rangle)_{e \neq \emptyset, k \in \Z^d}\bigr\|_{\ell_p}
-\]
-and $\|P_0 f\|_p \leq C_0 \|(\langle f, \Phi(\cdot - k) \rangle)_{k \in \Z^d}\|_{\ell_p}$. There
-are constants $M_1, M_2 < \infty$ such that for every $f \in L_p(\R^d)$ and every
-$j \in \N$
-\[
-  2^{jd(1/2 - 1/p)} \bigl\|(\langle f, \Psi^e_{j,k} \rangle)_{e \neq \emptyset, k \in \Z^d}
-    \bigr\|_{\ell_p} \leq M_1 \|P_{j+1} f - P_j f\|_p
-\]
-and
-\[
-  \|P_{j+1} f - P_j f\|_p \leq M_2 \, 2^{jd(1/2 - 1/p)}
-    \bigl\|(\langle f, \Psi^e_{j,k} \rangle)_{e \neq \emptyset, k \in \Z^d}\bigr\|_{\ell_p} .
-\]
-There are constants $M_3, M_4 < \infty$ with
-$\|(\langle f, \Phi(\cdot - k) \rangle)_{k \in \Z^d}\|_{\ell_p} \leq M_3 \|P_0 f\|_p$ and
-$\|P_0 f\|_p \leq M_4 \|(\langle f, \Phi(\cdot - k) \rangle)_{k \in \Z^d}\|_{\ell_p}$ for every
-$f \in L_p(\R^d)$.
+Let $1 \leq p < \infty$.
+\begin{enumerate}
+  \item There are constants $C_0, C < \infty$, depending only on $d$, $p$ and the mask, such
+  that for every $f \colon \R^d \to \C$ and every $j \in \N$
+  \[
+    \|Q_j f\|_p \leq C \, 2^{jd(1/2 - 1/p)}
+      \bigl\|(\langle f, \Psi^e_{j,k} \rangle)_{e \neq \emptyset, k \in \Z^d}\bigr\|_{\ell_p}
+  \]
+  and $\|P_0 f\|_p \leq C_0 \|(\langle f, \Phi(\cdot - k) \rangle)_{k \in \Z^d}\|_{\ell_p}$.
+  \item There are constants $M_1, M_2 < \infty$ such that for every $f \in L_p(\R^d)$ and every
+  $j \in \N$
+  \[
+    2^{jd(1/2 - 1/p)} \bigl\|(\langle f, \Psi^e_{j,k} \rangle)_{e \neq \emptyset, k \in \Z^d}
+      \bigr\|_{\ell_p} \leq M_1 \|P_{j+1} f - P_j f\|_p
+  \]
+  and
+  \[
+    \|P_{j+1} f - P_j f\|_p \leq M_2 \, 2^{jd(1/2 - 1/p)}
+      \bigl\|(\langle f, \Psi^e_{j,k} \rangle)_{e \neq \emptyset, k \in \Z^d}\bigr\|_{\ell_p} .
+  \]
+  \item There are constants $M_3, M_4 < \infty$ with
+  $\|(\langle f, \Phi(\cdot - k) \rangle)_{k \in \Z^d}\|_{\ell_p} \leq M_3 \|P_0 f\|_p$ and
+  $\|P_0 f\|_p \leq M_4 \|(\langle f, \Phi(\cdot - k) \rangle)_{k \in \Z^d}\|_{\ell_p}$ for
+  every $f \in L_p(\R^d)$.
+\end{enumerate}
 \end{proposition}
 
 The constants $C_0$ and $C$ are those of upper stability, $L^{1 - 1/p} \max_\nu \|G_\nu\|_p$
@@ -7170,16 +7579,15 @@ $t \mapsto f(\iota_i(t, y))$.
   Rd.eLpNorm_eq_eLpNorm_slices}
 \leanok
 Let $i$ be a coordinate of $\R^{n+1}$, $G : \R^{n+1} \to [0, \infty]$ and $f : \R^{n+1} \to \C$
-measurable, and $0 < p < \infty$. Then
-\[
-  \int_{\R^{n+1}} G(x) \, dx = \int_{\R^n} \int_\R G(\iota_i(t, y)) \, dt \, dy .
-\]
-The map $(y, t) \mapsto \iota_i(t, y)$ is measurable, the norm
-$\|f(\iota_i(\cdot, y))\|_{L_p(\R)}$ depends measurably on $y$, and
-\[
-  \|f\|_{L_p(\R^{n+1})}
-  = \bigl\| y \mapsto \|f(\iota_i(\cdot, y))\|_{L_p(\R)} \bigr\|_{L_p(\R^n)} .
-\]
+measurable, and $0 < p < \infty$.
+\begin{enumerate}
+  \item $\displaystyle \int_{\R^{n+1}} G(x) \, dx
+  = \int_{\R^n} \int_\R G(\iota_i(t, y)) \, dt \, dy$.
+  \item The map $(y, t) \mapsto \iota_i(t, y)$ is measurable, and the norm
+  $\|f(\iota_i(\cdot, y))\|_{L_p(\R)}$ depends measurably on $y$.
+  \item $\displaystyle \|f\|_{L_p(\R^{n+1})}
+  = \bigl\| y \mapsto \|f(\iota_i(\cdot, y))\|_{L_p(\R)} \bigr\|_{L_p(\R^n)}$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -7195,14 +7603,18 @@ first identity for $G = |f|^p$.
 \label{lem:rd-slices-minkowski}
 \lean{Rd.eLpNorm_le_add_of_slice_le, Rd.eLpNorm_le_of_slice_le}
 \leanok
-Let $A, B, D : \R^d \to \C$ be measurable, $i$ a coordinate and $\alpha, \beta \in [0, \infty]$.
-If $0 < p < \infty$ and $\|A_{x,i}\|_{L_p(\R)} \leq \alpha \|B_{x,i}\|_{L_p(\R)}$ for every
-$x \in \R^d$, then $\|A\|_p \leq \alpha \|B\|_p$. If $1 \leq p < \infty$ and
-\[
-  \|A_{x,i}\|_{L_p(\R)} \leq \alpha \|B_{x,i}\|_{L_p(\R)} + \beta \|D_{x,i}\|_{L_p(\R)}
-  \qquad \text{for every } x \in \R^d ,
-\]
-then $\|A\|_p \leq \alpha \|B\|_p + \beta \|D\|_p$.
+Let $A, B, D \colon \R^d \to \C$ be measurable, $i$ a coordinate and
+$\alpha, \beta \in [0, \infty]$.
+\begin{enumerate}
+  \item If $0 < p < \infty$ and $\|A_{x,i}\|_{L_p(\R)} \leq \alpha \|B_{x,i}\|_{L_p(\R)}$ for
+  every $x \in \R^d$, then $\|A\|_p \leq \alpha \|B\|_p$.
+  \item If $1 \leq p < \infty$ and
+  \[
+    \|A_{x,i}\|_{L_p(\R)} \leq \alpha \|B_{x,i}\|_{L_p(\R)} + \beta \|D_{x,i}\|_{L_p(\R)}
+    \qquad \text{for every } x \in \R^d ,
+  \]
+  then $\|A\|_p \leq \alpha \|B\|_p + \beta \|D\|_p$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -7228,8 +7640,11 @@ projections map a continuous function into the tensor scaling space $V_j$, with 
 by the modulus of smoothness; no identity with the projection $P_j$ of \Cref{def:daub-rd-proj} is
 needed. Jackson's and the inverse inequality then give the approximation spaces of the tensor
 scheme, and the block norms give their coefficient description, as on $\R$
-(\Cref{thm:daub-besov}). Throughout, $N \geq 2$, $\R^d$ carries Lebesgue measure and the
-norm $\|x\| = \max_i |x_i|$, and $f_{x,i}$ is the slice of $f$ through $x$ in coordinate $i$.
+(\Cref{thm:daub-besov}). Throughout, $N \geq 2$, $\varphi$ is the scaling function of a
+Daubechies mask of order $N$, $\Phi(x) = \prod_i \varphi(x_i)$ is the tensor scaling function
+with the scaling spaces $V_j$ (\Cref{def:daub-rd-scaling-spaces}), $\R^d$ carries Lebesgue
+measure and the norm $\|x\| = \max_i |x_i|$, $p'$ is the conjugate exponent of $p$, and
+$f_{x,i}$ is the slice of $f$ through $x$ in coordinate $i$.
 
 \begin{lemma}[Smoothing in one coordinate on \texorpdfstring{$\R^d$}{R\^{}d}]
 \label{lem:rd-coordinate-smoothing}
@@ -7238,17 +7653,20 @@ norm $\|x\| = \max_i |x_i|$, and $f_{x,i}$ is the slice of $f$ through $x$ in co
   Cube.eLpNorm_cubeSteklovSmoothDeriv_le_smoothnessModulus}
 \leanok
 \uses{lem:cube-smoothing, def:rd-modulus}
-Let $f : \R^d \to \C$, $r \in \N$ and $i$ a coordinate. For every $0 < p \leq \infty$ and all
-$h, t \in \R$ with $|h| \leq t$, $\|\Delta^r_{h e_i} f\|_p \leq \omega_r(f, t)_p$. Let $f$ be
-continuous and $\delta > 0$, and let $S^{(i)}_\delta f$ be the smoothing in coordinate $i$ of
-\Cref{lem:cube-smoothing}. For $1 \leq p < \infty$,
-\[
-  \|f - S^{(i)}_\delta f\|_{L_p(\R^d)} \leq \omega_r(f, r\delta)_p ,
-\]
-and for $1 \leq p \leq \infty$,
-\[
-  \|\partial_i^r S^{(i)}_\delta f\|_{L_p(\R^d)} \leq 2^r \delta^{-r} \omega_r(f, r\delta)_p .
-\]
+Let $f \colon \R^d \to \C$, $r \in \N$ and $i$ a coordinate, with unit vector $e_i$.
+\begin{enumerate}
+  \item For every $0 < p \leq \infty$ and all $h, t \in \R$ with $|h| \leq t$,
+  $\|\Delta^r_{h e_i} f\|_p \leq \omega_r(f, t)_p$.
+  \item Let $f$ be continuous and $\delta > 0$, and let $S^{(i)}_\delta f$ be the smoothing in
+  coordinate $i$ of \Cref{lem:cube-smoothing}. For $1 \leq p < \infty$,
+  \[
+    \|f - S^{(i)}_\delta f\|_{L_p(\R^d)} \leq \omega_r(f, r\delta)_p ,
+  \]
+  and for $1 \leq p \leq \infty$,
+  \[
+    \|\partial_i^r S^{(i)}_\delta f\|_{L_p(\R^d)} \leq 2^r \delta^{-r} \omega_r(f, r\delta)_p .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -7270,11 +7688,14 @@ $\sum_{k=1}^r \binom{r}{k} \leq 2^r$ (\Cref{thm:steklov-smoothing}).
   Daubechies.measurable_coeffFun_slice}
 \leanok
 \uses{def:daub-generators}
-Let $g : \R \to \C$ be continuous and vanish outside $[a, b]$, and let $j \in \N$. The map
-$(c, x) \mapsto \sum_{k \in \Z} c_k g_{j,k}(x)$ is continuous on $\C^\Z \times \R$, with the
-product topology on $\C^\Z$. Let $f : \R^d \to \C$, $i$ a coordinate and $k \in \Z$. If $f$ is
-continuous, then $x \mapsto \langle f_{x,i}, g_{j,k} \rangle$ is continuous on $\R^d$; if $f$ is
-measurable, it is measurable.
+Let $g \colon \R \to \C$ be continuous and vanish outside $[a, b]$, and let $j \in \N$.
+\begin{enumerate}
+  \item The map $(c, x) \mapsto \sum_{k \in \Z} c_k g_{j,k}(x)$ is continuous on
+  $\C^\Z \times \R$, with the product topology on $\C^\Z$.
+  \item Let $f \colon \R^d \to \C$, $i$ a coordinate and $k \in \Z$. If $f$ is continuous, then
+  $x \mapsto \langle f_{x,i}, g_{j,k} \rangle$ is continuous on $\R^d$; if $f$ is measurable,
+  it is measurable.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -7301,11 +7722,15 @@ is
 \[
   P^{(i)}_j f(x) = P_j(f_{x,i})(x_i) , \qquad x \in \R^d ,
 \]
-with the projection $P_j$ of one variable (\Cref{def:daub-proj-fun}). Its slices are the
-projections of the slices, $(P^{(i)}_j f)_{x,i} = P_j(f_{x,i})$. If $f$ is continuous, so is
-$P^{(i)}_j f$; if $f$ is measurable, so is $P^{(i)}_j f$. For continuous $f, g : \R^d \to \C$,
-$P^{(i)}_j (f - g) = P^{(i)}_j f - P^{(i)}_j g$, since the slices of continuous functions are
-locally integrable and $P_j$ is additive on these (\Cref{lem:daub-proj-fun-basic}).
+with the projection $P_j g = \sum_k \langle g, \varphi_{j,k} \rangle \varphi_{j,k}$ of one
+variable (\Cref{def:daub-proj-fun}).
+\begin{enumerate}
+  \item Its slices are the projections of the slices, $(P^{(i)}_j f)_{x,i} = P_j(f_{x,i})$.
+  \item If $f$ is continuous, so is $P^{(i)}_j f$; if $f$ is measurable, so is $P^{(i)}_j f$.
+  \item For continuous $f, g \colon \R^d \to \C$,
+  $P^{(i)}_j (f - g) = P^{(i)}_j f - P^{(i)}_j g$, since the slices of continuous functions are
+  locally integrable and $P_j$ is additive on these (\Cref{lem:daub-proj-fun-basic}).
+\end{enumerate}
 \end{definition}
 
 \begin{proposition}[Jackson's inequality in one coordinate]
@@ -7315,17 +7740,17 @@ locally integrable and $P_j$ is additive on these (\Cref{lem:daub-proj-fun-basic
 \leanok
 \uses{def:daub-rd-slice-proj, def:rd-modulus}
 Let $1 \leq p < \infty$, and let $C_P = 2N \|\varphi\|_p \|\varphi\|_{p'}$ be the bound of the
-projections of \Cref{thm:daub-proj-bound}. For every $j \in \N$, every coordinate $i$ and every
-measurable $f : \R^d \to \C$,
-\[
-  \|P^{(i)}_j f\|_p \leq C_P \|f\|_p .
-\]
-There is a constant $C_J < \infty$, depending only on $p$ and the mask, such that for every
-$j \in \N$, every coordinate $i$ and every continuous $f : \R^d \to \C$, with the isotropic
-modulus of smoothness of $\R^d$,
-\[
-  \|f - P^{(i)}_j f\|_p \leq C_J \, \omega_N(f, 2^{-j})_p .
-\]
+projections of \Cref{thm:daub-proj-bound}.
+\begin{enumerate}
+  \item For every $j \in \N$, every coordinate $i$ and every measurable
+  $f \colon \R^d \to \C$, $\|P^{(i)}_j f\|_p \leq C_P \|f\|_p$.
+  \item There is a constant $C_J < \infty$, depending only on $p$ and the mask, such that for
+  every $j \in \N$, every coordinate $i$ and every continuous $f \colon \R^d \to \C$, with the
+  isotropic modulus of smoothness of $\R^d$,
+  \[
+    \|f - P^{(i)}_j f\|_p \leq C_J \, \omega_N(f, 2^{-j})_p .
+  \]
+\end{enumerate}
 \end{proposition}
 
 The constants are those of one variable, applied on every slice: $C_J$ is the constant of
@@ -7386,11 +7811,13 @@ $(1, \dots, d)$ of all coordinates write $R_j f$.
 \uses{def:daub-rd-fold-proj, thm:daub-proj-bound}
 Let $1 \leq p < \infty$, $j \in \N$, let $l$ be a list of coordinates of length $|l|$, and let
 $C_P = 2N \|\varphi\|_p \|\varphi\|_{p'}$ be the bound of the projections of
-\Cref{thm:daub-proj-bound}. For every continuous $f : \R^d \to \C$,
-$\|R_{j,l} f\|_p \leq C_P^{|l|} \|f\|_p$, so $R_{j,l} f \in L_p(\R^d)$ if $f \in L_p(\R^d)$, and
-\[
-  \|f - R_{j,l} f\|_p \leq (1 + C_P)^{|l|} \sum_{i \in l} \|f - P^{(i)}_j f\|_p .
-\]
+\Cref{thm:daub-proj-bound}. Let $f \colon \R^d \to \C$ be continuous.
+\begin{enumerate}
+  \item $\|R_{j,l} f\|_p \leq C_P^{|l|} \|f\|_p$, so $R_{j,l} f \in L_p(\R^d)$ if
+  $f \in L_p(\R^d)$.
+  \item $\displaystyle \|f - R_{j,l} f\|_p
+  \leq (1 + C_P)^{|l|} \sum_{i \in l} \|f - P^{(i)}_j f\|_p$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -7446,16 +7873,20 @@ $\|f - R_j f\|_p \leq (1 + C_P)^d \cdot d \cdot C_J \, \omega_N(f, 2^{-j})_p$.
 Let $j \in \N$, let $l$ be a list of coordinates, $x \in \R^d$ and $a \leq b$. The \emph{box}
 $B_l(x)$ is the set of $k \in \Z^d$ with
 $\lceil 2^j x_i - b \rceil \leq k_i \leq \lfloor 2^j x_i - a \rfloor$ for the coordinates $i$ of
-$l$ and $k_i = 0$ for the others. It is $\{0\}$ for the empty list, the box $B_j(x)$ of
-\Cref{lem:daub-rd-overlap} for the list $(1, \dots, d)$ of all coordinates, and does not depend
-on the coordinates of $x$ off $l$. For $f : \R^d \to \C$ and $k \in \Z^d$ the \emph{iterated
-coefficients} are $c_{l,k}(f) = f$ for the empty list and
+$l$ and $k_i = 0$ for the others. For $f \colon \R^d \to \C$ and $k \in \Z^d$ the
+\emph{iterated coefficients} are $c_{l,k}(f) = f$ for the empty list and
 \[
   c_{(i,l),k}(f)(x) = \bigl\langle (c_{l,k}(f))_{x,i}, \varphi_{j,k_i} \bigr\rangle ,
   \qquad x \in \R^d .
 \]
-If $f$ is continuous, so is every $c_{l,k}(f)$. The value $c_{l,k}(f)(x)$ depends only on the
-coordinates of $x$ off $l$ and on the $k_i$ with $i$ in $l$.
+\begin{enumerate}
+  \item The box $B_l(x)$ is $\{0\}$ for the empty list, the box $B_j(x)$ of
+  \Cref{lem:daub-rd-overlap} for the list $(1, \dots, d)$ of all coordinates, and does not
+  depend on the coordinates of $x$ off $l$.
+  \item If $f$ is continuous, so is every $c_{l,k}(f)$.
+  \item The value $c_{l,k}(f)(x)$ depends only on the coordinates of $x$ off $l$ and on the
+  $k_i$ with $i$ in $l$.
+\end{enumerate}
 \end{definition}
 
 \begin{lemma}[One more coordinate]
@@ -7465,18 +7896,23 @@ coordinates of $x$ off $l$ and on the $k_i$ with $i$ in $l$.
 \uses{def:daub-rd-fold-coeff, def:daub-rd-slice-proj}
 Let $j \in \N$, let $l$ be a list of coordinates, $i$ a coordinate not in $l$, $x \in \R^d$, and
 let $n$ range over the integers with
-$\lceil 2^j x_i - b \rceil \leq n \leq \lfloor 2^j x_i - a \rfloor$. For every $H : \Z^d \to \C$,
-\[
-  \sum_{k \in B_{(i,l)}(x)} H(k) = \sum_n \sum_{k \in B_l(x)} H(k^{i \to n}) ,
-\]
-where $k^{i \to n}$ has $n$ in place $i$ and the coordinates of $k$ in the other places. Let
-$[a, b] = [0, 2N - 1]$, let the $c_k : \R^d \to \C$, $k \in \Z^d$, be continuous, and let
-$g(y) = \sum_{k \in B_l(y)} c_k(y) \prod_{i' \in l} \varphi_{j,k_{i'}}(y_{i'})$ for every
-$y \in \R^d$. Then
-\[
-  P^{(i)}_j g(x) = \sum_n \sum_{k \in B_l(x)} \bigl\langle (c_k)_{x,i}, \varphi_{j,n} \bigr\rangle
-    \Bigl(\prod_{i' \in l} \varphi_{j,k_{i'}}(x_{i'})\Bigr) \varphi_{j,n}(x_i) .
-\]
+$\lceil 2^j x_i - b \rceil \leq n \leq \lfloor 2^j x_i - a \rfloor$.
+\begin{enumerate}
+  \item For every $H \colon \Z^d \to \C$,
+  \[
+    \sum_{k \in B_{(i,l)}(x)} H(k) = \sum_n \sum_{k \in B_l(x)} H(k^{i \to n}) ,
+  \]
+  where $k^{i \to n}$ has $n$ in place $i$ and the coordinates of $k$ in the other places.
+  \item Let $[a, b] = [0, 2N - 1]$, let the $c_k \colon \R^d \to \C$, $k \in \Z^d$, be
+  continuous, and let
+  $g(y) = \sum_{k \in B_l(y)} c_k(y) \prod_{i' \in l} \varphi_{j,k_{i'}}(y_{i'})$ for every
+  $y \in \R^d$. Then
+  \[
+    P^{(i)}_j g(x) = \sum_n \sum_{k \in B_l(x)}
+      \bigl\langle (c_k)_{x,i}, \varphi_{j,n} \bigr\rangle
+      \Bigl(\prod_{i' \in l} \varphi_{j,k_{i'}}(x_{i'})\Bigr) \varphi_{j,n}(x_i) .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -7499,15 +7935,16 @@ functions. The coefficients are linear on such combinations, since the integrand
 \leanok
 \uses{def:daub-rd-fold-coeff, def:daub-rd-scaling-spaces}
 Let $j \in \N$, let $f : \R^d \to \C$ be continuous, and let the boxes be those for
-$[0, 2N - 1]$. For every list $l$ of coordinates without repetitions and every $x \in \R^d$,
-\[
-  R_{j,l} f(x) = \sum_{k \in B_l(x)} c_{l,k}(f)(x) \prod_{i \in l} \varphi_{j,k_i}(x_i) .
-\]
-Moreover, with the constants $c_k = c_{(1, \dots, d),k}(f)(0)$,
-\[
-  R_j f = \sum_{k \in \Z^d} c_k \Phi_{j,k} .
-\]
-If $1 \leq p < \infty$ and $f \in L_p(\R^d)$, then the class of $R_j f$ lies in $V_j$.
+$[0, 2N - 1]$.
+\begin{enumerate}
+  \item For every list $l$ of coordinates without repetitions and every $x \in \R^d$,
+  \[
+    R_{j,l} f(x) = \sum_{k \in B_l(x)} c_{l,k}(f)(x) \prod_{i \in l} \varphi_{j,k_i}(x_i) .
+  \]
+  \item With the constants $c_k = c_{(1, \dots, d),k}(f)(0)$,
+  $R_j f = \sum_{k \in \Z^d} c_k \Phi_{j,k}$.
+  \item If $1 \leq p < \infty$ and $f \in L_p(\R^d)$, then the class of $R_j f$ lies in $V_j$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -7566,8 +8003,12 @@ the Lebesgue inequality (\Cref{lem:lebesgue}) for the projection scheme of
   Daubechies.tendsto_tensorProj}
 \leanok
 \uses{def:daub-rd-scheme}
-Let $1 \leq p < \infty$. For every $f \in L_p(\R^d)$, $E_{2^j}(f)_p \to 0$ and $P_j f \to f$ in
-$L_p(\R^d)$ as $j \to \infty$. The union of the scaling spaces $V_j$ is dense in $L_p(\R^d)$.
+Let $1 \leq p < \infty$.
+\begin{enumerate}
+  \item For every $f \in L_p(\R^d)$, $E_{2^j}(f)_p \to 0$ and $P_j f \to f$ in $L_p(\R^d)$ as
+  $j \to \infty$.
+  \item The union of the scaling spaces $V_j$ is dense in $L_p(\R^d)$.
+\end{enumerate}
 \end{corollary}
 
 \begin{proof}
@@ -7772,17 +8213,21 @@ Besov quasi-norms of $F$ and of $F \circ \iota$ by differences of order $N$ are 
 \uses{thm:daub-rd-besov-grid}
 Let $V$ be a finite-dimensional real inner product space of dimension $n$, and let
 $\iota : \R^n \to V$ be the inverse of the coordinates of the dyadic grid
-(\Cref{lem:grid-coordinates}). Let $\varphi$ have a Bernstein bound of order $\theta$ in $L_2$
-with differences of order $N$, and let $0 < s < \theta$ with $s < N$.
-A tempered distribution $u$ lies in $H^s(V)$ if and only if $u$ is a function $f \in L_2(V)$ with
-\[
-  \sum_{k \in \Z^n} |\langle f \circ \iota, \Phi(\cdot - k) \rangle|^2
-  + \sum_{j \in \N} 2^{2js} \sum_{e \neq \emptyset} \sum_{k \in \Z^n}
-    |\langle f \circ \iota, \Psi^e_{j,k} \rangle|^2 < \infty ,
-\]
-that is, $\|f \circ \iota\|^{\mathrm{coef},n}_{s,2} < \infty$ for $p = 2$, where the weight is
-$2^{js}$. For masks of order three this holds for every $0 < s < 3 - \log_2 3$, a range that
-contains $s = 1$.
+(\Cref{lem:grid-coordinates}).
+\begin{enumerate}
+  \item Let $\varphi$ have a Bernstein bound of order $\theta$ in $L_2$ with differences of
+  order $N$, and let $0 < s < \theta$ with $s < N$. A tempered distribution $u$ lies in
+  $H^s(V)$ if and only if $u$ is a function $f \in L_2(V)$ with
+  \[
+    \sum_{k \in \Z^n} |\langle f \circ \iota, \Phi(\cdot - k) \rangle|^2
+    + \sum_{j \in \N} 2^{2js} \sum_{e \neq \emptyset} \sum_{k \in \Z^n}
+      |\langle f \circ \iota, \Psi^e_{j,k} \rangle|^2 < \infty ,
+  \]
+  that is, $\|f \circ \iota\|^{\mathrm{coef},n}_{s,2} < \infty$ for $p = 2$, where the weight
+  is $2^{js}$.
+  \item For masks of order three the equivalence of (1) holds for every
+  $0 < s < 3 - \log_2 3$, a range that contains $s = 1$.
+\end{enumerate}
 \end{corollary}
 
 \begin{proof}
@@ -7809,8 +8254,12 @@ Triebel~\cite[Theorem~1.20]{Triebel2008}. In this basis the coefficient quasi-no
 \Cref{def:daub-rd-coeff-norm} with $q = p$ is a weighted $\ell_p$ norm, so $H^s$ is a weighted
 $\ell_2$ of the coefficients, and the theorem of Stechkin and DeVore (\Cref{thm:stechkin})
 describes $n$-term approximation from the basis by the Besov spaces
-$\Besov{d(1/\tau - 1/2)}{\tau}{\tau}(\R^d)$. Throughout, $N \geq 2$, and $\R^d$ carries Lebesgue
-measure and the norm $\|x\| = \max_i |x_i|$.
+$\Besov{d(1/\tau - 1/2)}{\tau}{\tau}(\R^d)$. Throughout, $N \geq 2$, $\varphi$ and $\psi$ are the
+scaling function and the wavelet of a Daubechies mask of order $N$,
+$\Psi^e(x) = \prod_{i \in e} \psi(x_i) \prod_{i \notin e} \varphi(x_i)$, $\Phi = \Psi^\emptyset$
+and $g_{j,k}(x) = 2^{jd/2} g(2^j x - k)$ (\Cref{def:daub-rd-generators} and
+\Cref{def:daub-rd-expansions}), and $\R^d$ carries Lebesgue measure and the norm
+$\|x\| = \max_i |x_i|$.
 
 \begin{definition}[The tensor wavelet system]
 \label{def:daub-rd-system}
@@ -7878,10 +8327,13 @@ $P_J f \to f$ in $L_p(\R^d)$ (\Cref{cor:daub-rd-density}), $f = 0$.
   Daubechies.tensorWaveletBasis_repr_inl, Daubechies.tensorWaveletBasis_repr_inr}
 \leanok
 \uses{def:daub-rd-system}
-The functions $\Phi(\cdot - k)$, $k \in \Z^d$, and $\Psi^e_{j,k}$, $j \in \N$,
-$e \neq \emptyset$, $k \in \Z^d$, form a Hilbert basis $(b_i)_{i \in \mathcal{I}_d}$ of
-$L_2(\R^d)$. The coefficients of $f \in L_2(\R^d)$ in this basis are
-$\langle f, \Phi(\cdot - k) \rangle$ and $\langle f, \Psi^e_{j,k} \rangle$.
+\begin{enumerate}
+  \item The functions $\Phi(\cdot - k)$, $k \in \Z^d$, and $\Psi^e_{j,k}$, $j \in \N$,
+  $e \neq \emptyset$, $k \in \Z^d$, form a Hilbert basis $(b_i)_{i \in \mathcal{I}_d}$ of
+  $L_2(\R^d)$.
+  \item The coefficients of $f \in L_2(\R^d)$ in this basis are
+  $\langle f, \Phi(\cdot - k) \rangle$ and $\langle f, \Psi^e_{j,k} \rangle$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -7930,16 +8382,20 @@ finite if and only if its $p$-th power is.
 \uses{thm:daub-rd-hilbert-basis, lem:grid-coordinates, def:daub-bernstein-bound}
 Let $V$ be a finite-dimensional real inner product space of dimension $n$, and let
 $\iota : \R^n \to V$ be the inverse of the coordinates of the dyadic grid
-(\Cref{lem:grid-coordinates}). Let $\varphi$ have a Bernstein bound of order $\theta$ in $L_2$
-with differences of order $N$, and let $0 < s < \theta$ with $s < N$. A tempered distribution
-$u$ lies in $H^s(V)$ if and only if $u$ is a function $f \in L_2(V)$ whose composition
-$f \circ \iota \in L_2(\R^n)$ has coefficients in the basis $(b_i)$ of $L_2(\R^n)$ with
-\[
-  \sum_{k \in \Z^n} |\langle f \circ \iota, b_k \rangle|^2
-  + \sum_{j \in \N} 2^{2js} \sum_{e \neq \emptyset} \sum_{k \in \Z^n}
-    |\langle f \circ \iota, b_{(j,e,k)} \rangle|^2 < \infty .
-\]
-For masks of order three this holds for every $0 < s < 3 - \log_2 3$.
+(\Cref{lem:grid-coordinates}).
+\begin{enumerate}
+  \item Let $\varphi$ have a Bernstein bound of order $\theta$ in $L_2$ with differences of
+  order $N$, and let $0 < s < \theta$ with $s < N$. A tempered distribution $u$ lies in
+  $H^s(V)$ if and only if $u$ is a function $f \in L_2(V)$ whose composition
+  $f \circ \iota \in L_2(\R^n)$ has coefficients in the basis $(b_i)$ of $L_2(\R^n)$ with
+  \[
+    \sum_{k \in \Z^n} |\langle f \circ \iota, b_k \rangle|^2
+    + \sum_{j \in \N} 2^{2js} \sum_{e \neq \emptyset} \sum_{k \in \Z^n}
+      |\langle f \circ \iota, b_{(j,e,k)} \rangle|^2 < \infty .
+  \]
+  \item For masks of order three the equivalence of (1) holds for every
+  $0 < s < 3 - \log_2 3$.
+\end{enumerate}
 \end{corollary}
 
 \begin{proof}
@@ -7961,16 +8417,17 @@ measure, and \Cref{lem:daub-rd-coeff-sums} with $p = 2$ and the coefficients of
 \leanok
 \uses{def:daub-rd-coeff-norm, def:daub-rd-proj, thm:daub-rd-upper-stability}
 Let $1 \leq p < \infty$, $0 < q \leq \infty$ and $s \in \R$. There are constants
-$C_0, C < \infty$, depending only on $d$, $p$ and the mask, such that for every
-$f : \R^d \to \C$ and every $j \in \N$,
-\[
-  \|Q_j f\|_p \leq C \, 2^{-js} \, \|f\|^{\mathrm{coef},d}_{s,q} ,
-\]
-and for every locally integrable $f$ and every $J \in \N$,
-$\|P_J f\|_p \leq (C_0 + C (1 - 2^{-s})^{-1}) \, \|f\|^{\mathrm{coef},d}_{s,q}$, where
-$(1 - 2^{-s})^{-1} = \infty$ for $s \leq 0$ and $0 \cdot \infty = 0$. For $s > 0$ the constant
-$C_0 + C (1 - 2^{-s})^{-1}$ is finite. If $s > 0$, $1 \leq r < \infty$, $f \in L_r(\R^d)$ and
-$\|f\|^{\mathrm{coef},d}_{s,q} < \infty$, then $f \in L_p(\R^d)$.
+$C_0, C < \infty$, depending only on $d$, $p$ and the mask, with the following properties.
+\begin{enumerate}
+  \item For every $f \colon \R^d \to \C$ and every $j \in \N$,
+  $\|Q_j f\|_p \leq C \, 2^{-js} \, \|f\|^{\mathrm{coef},d}_{s,q}$.
+  \item For every locally integrable $f$ and every $J \in \N$,
+  $\|P_J f\|_p \leq (C_0 + C (1 - 2^{-s})^{-1}) \, \|f\|^{\mathrm{coef},d}_{s,q}$, where
+  $(1 - 2^{-s})^{-1} = \infty$ for $s \leq 0$ and $0 \cdot \infty = 0$.
+  \item For $s > 0$ the constant $C_0 + C (1 - 2^{-s})^{-1}$ is finite.
+  \item If $s > 0$, $1 \leq r < \infty$, $f \in L_r(\R^d)$ and
+  $\|f\|^{\mathrm{coef},d}_{s,q} < \infty$, then $f \in L_p(\R^d)$.
+\end{enumerate}
 \end{proposition}
 
 The constants $C_0$ and $C$ are those of \Cref{prop:daub-rd-block-norms}: the constants of upper
