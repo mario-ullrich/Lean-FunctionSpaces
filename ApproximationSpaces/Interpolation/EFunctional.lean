@@ -49,8 +49,10 @@ sends every `S n` into the set `S' n` of a second complexity couple gives `T b` 
 complexity of `b` (`InterpCouple.complexity_norm1_map_le`). The couple
 `InterpCouple.ofMonotoneSubgroups` puts an increasing sequence of subgroups `V_j` at the
 complexities `2^j`. For an approximation scheme in a normed space the complexity couple
-(`ApproximationScheme.complexityCouple`) has `E(n, f) = E_n(f)`, and `E_{s,q}` is the
-approximation space `A^s_q` for `s > 0` and `q ≠ 0`, and for `s = 0` and `q = ∞`
+(`ApproximationScheme.complexityCouple`) is quasi-normed with constant `1` and has a subadditive
+complexity (`ApproximationScheme.isQuasiNormed_complexityCouple`,
+`ApproximationScheme.complexityCouple_norm1_add_le`). It has `E(n, f) = E_n(f)`, and `E_{s,q}`
+is the approximation space `A^s_q` for `s > 0` and `q ≠ 0`, and for `s = 0` and `q = ∞`
 (`ApproximationScheme.memEMethod_complexityCouple_iff`). The couple needs only an abelian group,
 so quasi-normed spaces such as `L_p`, `0 < p < 1`, have approximation spaces of this form.
 -/
@@ -789,15 +791,36 @@ theorem eNormDyadic_complexityCouple (f : X) :
   simp only [InterpCouple.eNormDyadic, eFunctional_complexityCouple, approxNormDyadic]
   rfl
 
+/-- **The complexity is subadditive**: `N₁(f + g) ≤ N₁(f) + N₁(g)` in the complexity couple of
+an approximation scheme, since `A_m + A_n ⊆ A_{m+n}`. -/
+theorem complexityCouple_norm1_add_le (f g : X) :
+    A.complexityCouple.norm1 (f + g) ≤ A.complexityCouple.norm1 f + A.complexityCouple.norm1 g :=
+  InterpCouple.complexity_norm1_add_le A.add_subset f g
+
+/-- **The complexity couple of an approximation scheme is quasi-normed** with constant `1`: its
+first norm is the norm of `X`, and its complexity is even and subadditive. -/
+theorem isQuasiNormed_complexityCouple : A.complexityCouple.IsQuasiNormed 1 where
+  ne_top := ENNReal.one_ne_top
+  norm0_zero := eNorm_zero
+  norm1_zero := InterpCouple.complexity_norm1_zero (A.zero_mem 0)
+  norm0_neg := eNorm_neg
+  norm1_neg := InterpCouple.complexity_norm1_neg fun _ _ hb => A.neg_mem hb
+  norm0_add_le f g := by
+    rw [one_mul]
+    exact eNorm_add_le f g
+  norm1_add_le f g := by
+    rw [one_mul]
+    exact complexityCouple_norm1_add_le f g
+
 /-- **`E_{s,q}` of the complexity couple is the approximation space** (the E-method for
 approximation schemes): for `s ≥ 0` and `q ≠ 0` with `s > 0` or `q = ∞`, `f ∈ E_{s,q}` iff
 `f ∈ A^s_q`. -/
 theorem memEMethod_complexityCouple_iff (hs : 0 ≤ s) (hsq : 0 < s ∨ q = ∞) (hq0 : q ≠ 0)
     {f : X} : A.complexityCouple.MemEMethod s q f ↔ A.MemApprox s q f := by
-  have h1 : A.complexityCouple.norm1 0 = 0 := InterpCouple.complexity_norm1_zero (A.zero_mem 0)
   have hdisc : ∀ b, A.complexityCouple.norm1 b < 1 → b = 0 := fun _ hb =>
     InterpCouple.eq_zero_of_complexity_norm1_lt_one A.sets_zero hb
-  rw [InterpCouple.memEMethod_iff_eNormDyadic_lt_top h1 hdisc hs hsq hq0,
+  rw [InterpCouple.memEMethod_iff_eNormDyadic_lt_top isQuasiNormed_complexityCouple.norm1_zero
+      hdisc hs hsq hq0,
     eNormDyadic_complexityCouple, memApprox_iff_approxNormDyadic_lt_top' hq0 hs]
 
 end ApproximationScheme

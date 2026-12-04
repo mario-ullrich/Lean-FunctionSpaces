@@ -228,10 +228,12 @@ theory.
   in place of `N₀`: DeVore, Acta Numer. 7 (1998), §4.3, Theorem 1;
   `InterpCouple.JacksonBernsteinData.memKMethod_smoothnessCouple_iff`). Bernstein's half
   telescopes near-best approximants in the `ρ`-th power of `Y`, a finite sum, so the theorem
-  holds in every abelian group. For a smoothness space `ι : Y → X` of an approximation scheme the
-  quotient norm `inf {‖y‖ : ι y = f}` satisfies both inequalities in the complexity couple, so
-  `A^s_q = (X, ι(Y))_{s/r,q}` for every `0 < q ≤ ∞`, with the range couple
+  holds in every abelian group. For a bounded linear map `ι : Y → X` with Jackson's and
+  Bernstein's inequalities of order `r` for an approximation scheme, such as a smoothness space,
+  the quotient norm `inf {‖y‖ : ι y = f}` satisfies both inequalities in the complexity couple,
+  so `A^s_q = (X, ι(Y))_{s/r,q}` for every `0 < q ≤ ∞`, with the range couple
   `(‖f‖, ‖f‖ + inf {‖y‖ : ι y = f})` (`InterpCouple.rangeCouple`,
+  `ApproximationScheme.memApprox_iff_memKMethod_rangeCouple_of_jacksonBound_of_liftBound`,
   `ApproximationScheme.SmoothnessSpace.memApprox_iff_memKMethod_rangeCouple`).
 * **Block decompositions.** In a Banach space, for `s > 0` and `1 ≤ q ≤ ∞`, `f ∈ A^s_q` iff
   `f = ∑_k g_k` with blocks `g_k ∈ A_{2^k}` and `(2^(ks) ‖g_k‖)_k ∈ ℓ_q`; the infimum over
@@ -277,8 +279,11 @@ theory.
   `ApproximationScheme.DelayedProjectionScheme.approxNormDyadic_le_delayedBlockNorm`). In a complete
   space a finite block quasi-norm makes `(P_k f)_k` converge
   (`ApproximationScheme.DelayedProjectionScheme.exists_tendsto_of_delayedBlockNorm_ne_top`).
-  Smooth spectral cut-offs and, for `1 ≤ p < ∞`, the de la Vallée Poussin operators on the torus
-  are such maps.
+  Smooth spectral cut-offs are such maps (`ContinuousSpectralBasis.cutoffProjectionScheme`). For
+  `1 ≤ p < ∞` the de la Vallée Poussin operators `V_k` on the torus have the two properties with
+  delay `#d + 2`: `V_k` fixes the trigonometric polynomials of degree `< 2^k`
+  (`Torus.valleePoussin_eq_self`) and takes values in those of degree `< 2^(k+#d+2)`
+  (`Torus.valleePoussin_mem_trigPolyLp`).
 * **Sequence spaces.** For `0 < q ≤ r ≤ ∞` and every sequence `a` in `[0, ∞]`,
   `‖a‖_{ℓ_r} ≤ ‖a‖_{ℓ_q}` (`ENNReal.lqNorm_le_lqNorm_of_le`), and for `q ≥ 1` the norm of a
   series of sequences is at most the series of the norms (`ENNReal.lqNorm_tsum_le`). For

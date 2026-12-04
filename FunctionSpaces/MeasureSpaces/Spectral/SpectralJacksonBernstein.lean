@@ -6,7 +6,6 @@ Authors: Mario Ullrich
 module
 
 public import FunctionSpaces.MeasureSpaces.Spectral.SpectralBesselPotential
-public import FunctionSpaces.MeasureSpaces.Sobolev.Interpolation
 
 /-!
 # Jackson's and Bernstein's inequalities for diffusion polynomials in `L_p`
@@ -46,8 +45,6 @@ polynomials of level `< n`, the scheme of the basis in `L_p`.
   `ContinuousSpectralBasis.KernelBound.memBesov_iff_memKMethod_spectralBesselPotential`), by the
   Jackson–Bernstein theorem for Sobolev spaces
   (`FunctionScheme.SobolevSpace.memBesov_iff_memKMethod`).
-  The same theorem gives `B^s_{2,q} = (L_2, H^r)_{s/r,q}` for the Sobolev spaces `H^r` of the
-  spectral scheme (`ContinuousSpectralBasis.memBesov_iff_memKMethod_sobolev`).
 
 These mirror Coulhon–Kerkyacharian–Petrushev, J. Fourier Anal. Appl. 18 (2012), Theorems 3.13
 (Bernstein), 3.15 (Jackson) and 3.16 (interpolation; there for their approximation spaces
@@ -412,16 +409,5 @@ theorem KernelBound.memBesov_iff_memKMethod_spectralBesselPotential (hK : B.Kern
       (InterpCouple.rangeCouple
         ((B.spectralBesselPotential (p := p) ν r).restrictScalars ℝ)).MemKMethod (s / r) q f :=
   (hK.lpSobolevSpace hν (hs.trans hsr)).memBesov_iff_memKMethod hs hsr hq
-
-/-- **Besov spaces of a continuous spectral basis as interpolation spaces of `L_2` and `H^r`, every
-fine index**: for `0 < s < r` and `0 < q ≤ ∞`, `f ∈ L_2(μ)` lies in `B^s_{2,q}` iff it lies in the
-real interpolation space `(L_2, H^r)_{s/r,q}` of the range couple of the Sobolev embedding of
-order `r` (`InterpCouple.rangeCouple`, `ContinuousSpectralBasis.sobolevSpace`). This is
-`FunctionScheme.SobolevSpace.memBesov_iff_memKMethod`. -/
-theorem memBesov_iff_memKMethod_sobolev {r s : ℝ} (hs : 0 < s) (hsr : s < r) {q : ℝ≥0∞}
-    (hq : q ≠ 0) {f : Lp ℂ 2 μ} :
-    B.basisScheme.MemBesov 2 s q f ↔
-      (InterpCouple.rangeCouple (B.sobolevSpace r (hs.trans hsr)).incl).MemKMethod (s / r) q f :=
-  (B.sobolevSpace r (hs.trans hsr)).memBesov_iff_memKMethod hs hsr hq
 
 end ContinuousSpectralBasis

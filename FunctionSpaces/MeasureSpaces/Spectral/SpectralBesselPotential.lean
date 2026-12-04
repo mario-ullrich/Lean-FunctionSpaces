@@ -6,7 +6,6 @@ Authors: Mario Ullrich
 module
 
 public import FunctionSpaces.MeasureSpaces.Spectral.SpectralMultipliers
-public import FunctionSpaces.Analysis.PowerWeights
 
 /-!
 # The Bessel potential of a continuous spectral basis on `L_p`

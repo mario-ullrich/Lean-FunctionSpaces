@@ -49,10 +49,12 @@ characterisation for projection schemes (`ApproximationSpaces.Decompositions.Pro
 separate: a projection scheme has a projection for every complexity `n`, its hypothesis is the
 convergence `P_n f → f` along all `n`, and its constant is `1 + 2C_s`.
 
-Examples are the smooth spectral cut-offs of diffusion polynomials
-(`ContinuousSpectralBasis.cutoffProjectionScheme`) and, for `1 ≤ p < ∞`, the de la Vallée
-Poussin operators on the torus (`Torus.valleePoussin`), which fix the trigonometric polynomials of
-degree `< 2^k` and take values in those of degree `< 2^(k+#d+2)`, a delay `#d + 2`.
+An example is the scheme of the smooth spectral cut-offs of diffusion polynomials
+(`ContinuousSpectralBasis.cutoffProjectionScheme`). For `1 ≤ p < ∞` the de la Vallée Poussin
+operators `V_k` on the torus (`Torus.valleePoussin`), convolutions with kernels of the same
+`L_1` norm, have the two properties of such a scheme with delay `#d + 2`: they fix the
+trigonometric polynomials of degree `< 2^k` (`Torus.valleePoussin_eq_self`) and take values in
+those of degree `< 2^(k+#d+2)` (`Torus.valleePoussin_mem_trigPolyLp`).
 -/
 
 @[expose] public section

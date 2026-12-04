@@ -50,15 +50,19 @@ place of `N₀` it is DeVore, Acta Numer. 7 (1998), §4.3, Theorem 1.
 The normed counterpart for approximation schemes is `ApproximationScheme.SmoothnessSpace` with
 `ApproximationScheme.SmoothnessSpace.memApprox_iff_memInterp`.
 
-**Smoothness spaces for every fine index.** For a smoothness space `ι : Y → X` of order `r` of
-an approximation scheme `A`, the range norm `inf {‖y‖ : ι y = f}` (the second norm of the couple
-`InterpCouple.ofMap ι`) satisfies Jackson's and Bernstein's inequalities of order `r` with
+**Range couples for every fine index.** Let `ι : Y → X` be a bounded linear map with
+Jackson's and Bernstein's inequalities of order `r` for an approximation scheme `A`
+(`ApproximationScheme.JacksonBound`, `ApproximationScheme.LiftBound`), for instance a
+smoothness space of order `r`. The range norm `inf {‖y‖ : ι y = f}` (the second norm of the
+couple `InterpCouple.ofMap ι`) satisfies Jackson's and Bernstein's inequalities of order `r` with
 exponent `1` in the complexity couple of `A`
-(`ApproximationScheme.SmoothnessSpace.ofMapJacksonBernsteinData`), and its couple
+(`ApproximationScheme.ofMapJacksonBernsteinDataOfBounds`,
+`ApproximationScheme.SmoothnessSpace.ofMapJacksonBernsteinData`), and its couple
 `(N₀, N₀ + Y)` is the range couple `(‖f‖, ‖f‖ + inf {‖y‖ : ι y = f})`
 (`InterpCouple.rangeCouple`). So for `0 < s < r` and `0 < q ≤ ∞`, `A^s_q` is the real
 interpolation space of the range couple
-(`ApproximationScheme.SmoothnessSpace.memApprox_iff_memKMethod_rangeCouple`).
+(`ApproximationScheme.memApprox_iff_memKMethod_rangeCouple_of_jacksonBound_of_liftBound`,
+`ApproximationScheme.SmoothnessSpace.memApprox_iff_memKMethod_rangeCouple`).
 
 For `L_p`, `0 < p < 1`, the space
 `Y` is a classical or an approximation space: the K-functional of `L_p` and the Sobolev space
@@ -657,33 +661,102 @@ end RangeCouple
 
 end InterpCouple
 
-/-! ### Smoothness spaces for every fine index -/
+/-! ### Range couples for every fine index -/
 
 namespace ApproximationScheme
 
 variable {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y]
   [NormedSpace ℝ Y] {A : ApproximationScheme X} {s : ℝ} {q : ℝ≥0∞}
 
-/-- **The complexity is subadditive**: `N₁(f + g) ≤ N₁(f) + N₁(g)` in the complexity couple of
-an approximation scheme, since `A_m + A_n ⊆ A_{m+n}`. -/
-theorem complexityCouple_norm1_add_le (f g : X) :
-    A.complexityCouple.norm1 (f + g) ≤ A.complexityCouple.norm1 f + A.complexityCouple.norm1 g :=
-  InterpCouple.complexity_norm1_add_le A.add_subset f g
+section OfBounds
 
-/-- **The complexity couple of an approximation scheme is quasi-normed** with constant `1`: its
-first norm is the norm of `X`, and its complexity is even and subadditive. -/
-theorem isQuasiNormed_complexityCouple : A.complexityCouple.IsQuasiNormed 1 where
-  ne_top := ENNReal.one_ne_top
-  norm0_zero := eNorm_zero
-  norm1_zero := InterpCouple.complexity_norm1_zero (A.zero_mem 0)
-  norm0_neg := eNorm_neg
-  norm1_neg := InterpCouple.complexity_norm1_neg fun _ _ hb => A.neg_mem hb
-  norm0_add_le f g := by
-    rw [one_mul]
-    exact eNorm_add_le f g
-  norm1_add_le f g := by
-    rw [one_mul]
-    exact complexityCouple_norm1_add_le f g
+variable {ι : Y →L[ℝ] X} {r C₁ C₂ : ℝ}
+
+/-- **Jackson's inequality for the range norm** of a bounded linear map `ι : Y → X`: if
+`E_n(ι y) ≤ C₁ n^(-r) ‖y‖` for all `y ∈ Y` and `n ≥ 1` (`ApproximationScheme.JacksonBound`),
+`C₁ ≥ 0`, then `E(2^k, f) ≤ (C₁ + 1) 2^(-kr) inf {‖y‖ : ι y = f}` in `[0, ∞]` for every `f ∈ X`
+and `k ∈ ℕ`; the summand `1` makes the constant positive, so that it passes through the
+infimum. -/
+theorem eFunctional_complexityCouple_le_norm1_ofMap_of_jacksonBound (hJ : JacksonBound ι A r C₁)
+    (hC₁ : 0 ≤ C₁) (k : ℕ) (f : X) :
+    A.complexityCouple.eFunctional ((2 ^ k : ℕ) : ℝ≥0∞) f ≤
+      (ENNReal.ofReal C₁ + 1) * dyadicWeight (-r) k * (InterpCouple.ofMap ι).norm1 f := by
+  have h0 : (ENNReal.ofReal C₁ + 1) * dyadicWeight (-r) k ≠ 0 :=
+    mul_ne_zero (by simp) (ENNReal.dyadicWeight_ne_zero _ _)
+  have ht : (ENNReal.ofReal C₁ + 1) * dyadicWeight (-r) k ≠ ∞ :=
+    ENNReal.mul_ne_top (by simp) (ENNReal.dyadicWeight_ne_top _ _)
+  rw [InterpCouple.ofMap_norm1, ENNReal.mul_iInf_of_ne h0 ht]
+  refine le_iInf ?_
+  rintro ⟨y, rfl⟩
+  rw [eFunctional_complexityCouple]
+  calc A.approxError (ι y) (2 ^ k)
+      ≤ ENNReal.ofReal C₁ * ((2 ^ k : ℕ) : ℝ≥0∞) ^ (-r) * ‖y‖ₑ :=
+        hJ.approxError_le hC₁ Nat.one_le_two_pow y
+    _ ≤ (ENNReal.ofReal C₁ + 1) * dyadicWeight (-r) k * ‖y‖ₑ := by
+        rw [ENNReal.natCast_two_pow_rpow]
+        gcongr
+        exact le_self_add
+
+/-- **Bernstein's inequality for the range norm** of a bounded linear map `ι : Y → X`: if every
+`a ∈ A_n`, `n ≥ 1`, is `ι y` for some `y` with `‖y‖ ≤ C₂ n^r ‖a‖`
+(`ApproximationScheme.LiftBound`), `C₂ ≥ 0`, then every `a ∈ X` of complexity at most `2^k` in
+the complexity couple (an approximant of complexity `2^k`) has
+`inf {‖y‖ : ι y = a} ≤ C₂ 2^(kr) ‖a‖`. -/
+theorem norm1_ofMap_le_of_complexityCouple_norm1_le_of_liftBound (hB : LiftBound ι A r C₂)
+    (hC₂ : 0 ≤ C₂) (k : ℕ) {a : X} (ha : A.complexityCouple.norm1 a ≤ ((2 ^ k : ℕ) : ℝ≥0∞)) :
+    (InterpCouple.ofMap ι).norm1 a ≤
+      ENNReal.ofReal C₂ * dyadicWeight r k * A.complexityCouple.norm0 a := by
+  obtain ⟨y, hy, hle⟩ := hB.exists_enorm_le hC₂ (n := 2 ^ k) Nat.one_le_two_pow
+    (InterpCouple.mem_of_complexity_norm1_le A.mono ha)
+  rw [← ENNReal.natCast_two_pow_rpow]
+  exact (InterpCouple.norm1_ofMap_le hy).trans hle
+
+/-- **Jackson's and Bernstein's inequalities of a bounded linear map in the complexity couple**:
+for `ι : Y → X` with Jackson's inequality `E_n(ι y) ≤ C₁ n^(-r) ‖y‖` and Bernstein's inequality
+(every `a ∈ A_n` is `ι y` with `‖y‖ ≤ C₂ n^r ‖a‖`), `n ≥ 1` and `C₁, C₂ ≥ 0`, the range norm
+`inf {‖y‖ : ι y = f}` (the second norm of `InterpCouple.ofMap ι`) is even and subadditive
+(exponent `ρ = 1`), with Jackson's inequality
+(`ApproximationScheme.eFunctional_complexityCouple_le_norm1_ofMap_of_jacksonBound`) and
+Bernstein's inequality
+(`ApproximationScheme.norm1_ofMap_le_of_complexityCouple_norm1_le_of_liftBound`) of order `r` in
+the complexity couple of `A`. -/
+noncomputable def ofMapJacksonBernsteinDataOfBounds (hJ : JacksonBound ι A r C₁) (hC₁ : 0 ≤ C₁)
+    (hB : LiftBound ι A r C₂) (hC₂ : 0 ≤ C₂) : A.complexityCouple.JacksonBernsteinData 1 r where
+  rho_pos := one_pos
+  smoothNorm := (InterpCouple.ofMap ι).norm1
+  smoothNorm_neg := InterpCouple.isQuasiNormed_ofMap.norm1_neg
+  smoothNorm_add_rpow_le f g := by
+    simp only [ENNReal.rpow_one]
+    simpa only [one_mul] using InterpCouple.isQuasiNormed_ofMap.norm1_add_le f g
+  CJ := ENNReal.ofReal C₁ + 1
+  CJ_ne_top := by simp
+  jackson := eFunctional_complexityCouple_le_norm1_ofMap_of_jacksonBound hJ hC₁
+  CB := ENNReal.ofReal C₂
+  CB_ne_top := ENNReal.ofReal_ne_top
+  bernstein k _ ha := norm1_ofMap_le_of_complexityCouple_norm1_le_of_liftBound hB hC₂ k ha
+
+/-- **Approximation spaces as interpolation spaces of a bounded linear map, every fine index**:
+for `ι : Y → X` with Jackson's inequality `E_n(ι y) ≤ C₁ n^(-r) ‖y‖` and Bernstein's inequality
+(every `a ∈ A_n` is `ι y` with `‖y‖ ≤ C₂ n^r ‖a‖`), `n ≥ 1` and `C₁, C₂ ≥ 0`, and for
+`0 < s < r` and `0 < q ≤ ∞`, `f ∈ A^s_q` iff `f` lies in the real interpolation space
+`(X, ι(Y))_{s/r,q}` of the quasi-normed couple `(‖f‖, ‖f‖ + inf {‖y‖ : ι y = f})`
+(`InterpCouple.rangeCouple`). The Jackson–Bernstein theorem for quasi-normed couples
+(`InterpCouple.JacksonBernsteinData.memKMethod_smoothnessCouple_iff`) applies to
+`ApproximationScheme.ofMapJacksonBernsteinDataOfBounds` in the complexity couple, whose dyadic
+norm is that of `A^s_q` (`ApproximationScheme.eNormDyadic_complexityCouple`). For `q ≥ 1` the
+continuous K-method of `ι` describes the same space
+(`ApproximationScheme.memApprox_iff_memInclKMethod_of_jacksonBound_of_liftBound`). -/
+theorem memApprox_iff_memKMethod_rangeCouple_of_jacksonBound_of_liftBound
+    (hJ : JacksonBound ι A r C₁) (hC₁ : 0 ≤ C₁) (hB : LiftBound ι A r C₂) (hC₂ : 0 ≤ C₂)
+    (hs : 0 < s) (hsr : s < r) (hq : q ≠ 0) {f : X} :
+    A.MemApprox s q f ↔ (InterpCouple.rangeCouple ι).MemKMethod (s / r) q f := by
+  have h : (ofMapJacksonBernsteinDataOfBounds hJ hC₁ hB hC₂).smoothnessCouple =
+      InterpCouple.rangeCouple ι := rfl
+  rw [← h, (ofMapJacksonBernsteinDataOfBounds hJ hC₁ hB hC₂).memKMethod_smoothnessCouple_iff
+      isQuasiNormed_complexityCouple complexityCouple_norm1_add_le hs hsr hq,
+    eNormDyadic_complexityCouple, memApprox_iff_approxNormDyadic_lt_top' hq hs.le]
+
+end OfBounds
 
 namespace SmoothnessSpace
 
@@ -691,40 +764,24 @@ variable (W : SmoothnessSpace A Y)
 
 /-- **Jackson's inequality for the range norm** of a smoothness space `ι : Y → X` of order `r`:
 `E(2^k, f) ≤ (C_J + 1) 2^(-kr) inf {‖y‖ : ι y = f}` in `[0, ∞]` for every `f ∈ X` and `k ∈ ℕ`,
-with the Jackson constant `C_J` of `W`; the summand `1` makes the constant positive, so that it
-passes through the infimum. -/
+with the Jackson constant `C_J` of `W`
+(`ApproximationScheme.eFunctional_complexityCouple_le_norm1_ofMap_of_jacksonBound`). -/
 theorem eFunctional_complexityCouple_le_norm1_ofMap (k : ℕ) (f : X) :
     A.complexityCouple.eFunctional ((2 ^ k : ℕ) : ℝ≥0∞) f ≤
       (ENNReal.ofReal W.jacksonConst + 1) * dyadicWeight (-W.order) k *
-        (InterpCouple.ofMap W.incl).norm1 f := by
-  have h0 : (ENNReal.ofReal W.jacksonConst + 1) * dyadicWeight (-W.order) k ≠ 0 :=
-    mul_ne_zero (by simp) (ENNReal.dyadicWeight_ne_zero _ _)
-  have ht : (ENNReal.ofReal W.jacksonConst + 1) * dyadicWeight (-W.order) k ≠ ∞ :=
-    ENNReal.mul_ne_top (by simp) (ENNReal.dyadicWeight_ne_top _ _)
-  rw [InterpCouple.ofMap_norm1, ENNReal.mul_iInf_of_ne h0 ht]
-  refine le_iInf ?_
-  rintro ⟨y, rfl⟩
-  rw [eFunctional_complexityCouple]
-  calc A.approxError (W.incl y) (2 ^ k)
-      ≤ ENNReal.ofReal W.jacksonConst * ((2 ^ k : ℕ) : ℝ≥0∞) ^ (-W.order) * ‖y‖ₑ :=
-        W.jackson.approxError_le W.jacksonConst_nonneg Nat.one_le_two_pow y
-    _ ≤ (ENNReal.ofReal W.jacksonConst + 1) * dyadicWeight (-W.order) k * ‖y‖ₑ := by
-        rw [ENNReal.natCast_two_pow_rpow]
-        gcongr
-        exact le_self_add
+        (InterpCouple.ofMap W.incl).norm1 f :=
+  eFunctional_complexityCouple_le_norm1_ofMap_of_jacksonBound W.jackson W.jacksonConst_nonneg k f
 
 /-- **Bernstein's inequality for the range norm** of a smoothness space `ι : Y → X` of order
 `r`: every `a ∈ X` of complexity at most `2^k` in the complexity couple (an approximant of
 complexity `2^k`) has `inf {‖y‖ : ι y = a} ≤ C_B 2^(kr) ‖a‖`, with the Bernstein constant `C_B`
-of `W`. -/
+of `W` (`ApproximationScheme.norm1_ofMap_le_of_complexityCouple_norm1_le_of_liftBound`). -/
 theorem norm1_ofMap_le_of_complexityCouple_norm1_le (k : ℕ) {a : X}
     (ha : A.complexityCouple.norm1 a ≤ ((2 ^ k : ℕ) : ℝ≥0∞)) :
     (InterpCouple.ofMap W.incl).norm1 a ≤
-      ENNReal.ofReal W.bernsteinConst * dyadicWeight W.order k * A.complexityCouple.norm0 a := by
-  obtain ⟨y, hy, hle⟩ := W.bernstein.exists_enorm_le W.bernsteinConst_nonneg (n := 2 ^ k)
-    Nat.one_le_two_pow (InterpCouple.mem_of_complexity_norm1_le A.mono ha)
-  rw [← ENNReal.natCast_two_pow_rpow]
-  exact (InterpCouple.norm1_ofMap_le hy).trans hle
+      ENNReal.ofReal W.bernsteinConst * dyadicWeight W.order k * A.complexityCouple.norm0 a :=
+  norm1_ofMap_le_of_complexityCouple_norm1_le_of_liftBound W.bernstein W.bernsteinConst_nonneg k
+    ha
 
 /-- **Jackson's and Bernstein's inequalities of a smoothness space in the complexity couple**: for
 a smoothness space `ι : Y → X` of order `r`, the range norm `inf {‖y‖ : ι y = f}` (the second norm
@@ -732,21 +789,12 @@ of `InterpCouple.ofMap ι`) is even and subadditive (exponent `ρ = 1`), with Ja
 (`ApproximationScheme.SmoothnessSpace.eFunctional_complexityCouple_le_norm1_ofMap`) and
 Bernstein's inequality
 (`ApproximationScheme.SmoothnessSpace.norm1_ofMap_le_of_complexityCouple_norm1_le`) of order `r`
-in the complexity couple of `A`. -/
+in the complexity couple of `A`; the data of
+`ApproximationScheme.ofMapJacksonBernsteinDataOfBounds` for the inequalities of `W`. -/
 noncomputable def ofMapJacksonBernsteinData :
-    A.complexityCouple.JacksonBernsteinData 1 W.order where
-  rho_pos := one_pos
-  smoothNorm := (InterpCouple.ofMap W.incl).norm1
-  smoothNorm_neg := InterpCouple.isQuasiNormed_ofMap.norm1_neg
-  smoothNorm_add_rpow_le f g := by
-    simp only [ENNReal.rpow_one]
-    simpa only [one_mul] using InterpCouple.isQuasiNormed_ofMap.norm1_add_le f g
-  CJ := ENNReal.ofReal W.jacksonConst + 1
-  CJ_ne_top := by simp
-  jackson := W.eFunctional_complexityCouple_le_norm1_ofMap
-  CB := ENNReal.ofReal W.bernsteinConst
-  CB_ne_top := ENNReal.ofReal_ne_top
-  bernstein k _ ha := W.norm1_ofMap_le_of_complexityCouple_norm1_le k ha
+    A.complexityCouple.JacksonBernsteinData 1 W.order :=
+  ofMapJacksonBernsteinDataOfBounds W.jackson W.jacksonConst_nonneg W.bernstein
+    W.bernsteinConst_nonneg
 
 /-- The couple `(N₀, N₀ + Y)` of `ApproximationScheme.SmoothnessSpace.ofMapJacksonBernsteinData`
 is the range couple of the embedding (`InterpCouple.rangeCouple`). -/
@@ -756,20 +804,15 @@ theorem smoothnessCouple_ofMapJacksonBernsteinData :
 /-- **Approximation spaces as interpolation spaces of a smoothness space, every fine index**: for
 a smoothness space `ι : Y → X` of order `r`, `0 < s < r` and `0 < q ≤ ∞`, `f ∈ A^s_q` iff `f`
 lies in the real interpolation space `(X, ι(Y))_{s/r,q}` of the quasi-normed couple
-`(‖f‖, ‖f‖ + inf {‖y‖ : ι y = f})` (`InterpCouple.rangeCouple`). The Jackson–Bernstein theorem
-for quasi-normed couples (`InterpCouple.JacksonBernsteinData.memKMethod_smoothnessCouple_iff`)
-applies to `ApproximationScheme.SmoothnessSpace.ofMapJacksonBernsteinData` in the complexity
-couple, whose dyadic norm is that of `A^s_q`
-(`ApproximationScheme.eNormDyadic_complexityCouple`). For `q ≥ 1` the continuous K-method of `ι`
-describes the same space
+`(‖f‖, ‖f‖ + inf {‖y‖ : ι y = f})` (`InterpCouple.rangeCouple`). This is
+`ApproximationScheme.memApprox_iff_memKMethod_rangeCouple_of_jacksonBound_of_liftBound` for the
+inequalities of `W`. For `q ≥ 1` the continuous K-method of `ι` describes the same space
 (`ApproximationScheme.SmoothnessSpace.memApprox_iff_memInclKMethod`). -/
 theorem memApprox_iff_memKMethod_rangeCouple (hs : 0 < s) (hsr : s < W.order) (hq : q ≠ 0)
     {f : X} :
-    A.MemApprox s q f ↔ (InterpCouple.rangeCouple W.incl).MemKMethod (s / W.order) q f := by
-  rw [← W.smoothnessCouple_ofMapJacksonBernsteinData,
-    W.ofMapJacksonBernsteinData.memKMethod_smoothnessCouple_iff isQuasiNormed_complexityCouple
-      complexityCouple_norm1_add_le hs hsr hq,
-    eNormDyadic_complexityCouple, memApprox_iff_approxNormDyadic_lt_top' hq hs.le]
+    A.MemApprox s q f ↔ (InterpCouple.rangeCouple W.incl).MemKMethod (s / W.order) q f :=
+  memApprox_iff_memKMethod_rangeCouple_of_jacksonBound_of_liftBound W.jackson
+    W.jacksonConst_nonneg W.bernstein W.bernsteinConst_nonneg hs hsr hq
 
 end SmoothnessSpace
 

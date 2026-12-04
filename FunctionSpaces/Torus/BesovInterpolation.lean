@@ -71,11 +71,10 @@ theorem periodic_memKMethod_leftModCouple_iff (hp : p ≠ ∞) {r : ℕ} (hs₁ 
 interpolation space `(L_2, H^r(𝕋^d))_{s/r,q}` of the range couple of the Sobolev embedding
 (`InterpCouple.rangeCouple`, `Torus.periodicSobolevSpace`). This is
 `FunctionScheme.SobolevSpace.memBesov_iff_memKMethod`. -/
-theorem periodic_memBesov_iff_memKMethod_sobolev {r s : ℝ} (hs : 0 < s) (hsr : s < r)
-    (hq : q ≠ 0) {f : Lp ℂ 2 (volume : Measure (UnitAddTorus d))} :
+theorem periodic_memBesov_iff_memKMethod_sobolev {r s : ℝ} (hr : 0 < r) (hs : 0 < s)
+    (hsr : s < r) (hq : q ≠ 0) {f : Lp ℂ 2 (volume : Measure (UnitAddTorus d))} :
     (trigScheme d).MemBesov 2 s q f ↔
-      (InterpCouple.rangeCouple (periodicSobolevSpace (d := d) r (hs.trans hsr)).incl).MemKMethod
-        (s / r) q f :=
-  (periodicSobolevSpace r (hs.trans hsr)).memBesov_iff_memKMethod hs hsr hq
+      (InterpCouple.rangeCouple (periodicSobolevSpace (d := d) r hr).incl).MemKMethod (s / r) q f :=
+  (periodicSobolevSpace r hr).memBesov_iff_memKMethod hs hsr hq
 
 end Torus

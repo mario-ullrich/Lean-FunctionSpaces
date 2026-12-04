@@ -347,7 +347,10 @@ gives the central statements of one area. The block documents listed under
   `E_n(ι y) ≤ C n^(-r) ‖y‖` and Bernstein's inequality (every `a ∈ A_n` is `ι y` with
   `‖y‖ ≤ C n^r ‖a‖`), `n ≥ 1`. For `0 < s < r` and `1 ≤ q ≤ ∞`, `A^s_q = (X, Y)_{s/r,q}` for the
   continuous K-method with `K(t, f) = inf_y (‖f - ι y‖ + t ‖y‖)`
-  (`ApproximationScheme.memApprox_iff_memInclKMethod_of_jacksonBound_of_liftBound`).
+  (`ApproximationScheme.memApprox_iff_memInclKMethod_of_jacksonBound_of_liftBound`). For every
+  fine index `0 < q ≤ ∞`, `A^s_q` is the real interpolation space `(X, ι(Y))_{s/r,q}` of the
+  quasi-normed couple `(‖f‖, ‖f‖ + inf {‖y‖ : ι y = f})`
+  (`ApproximationScheme.memApprox_iff_memKMethod_rangeCouple_of_jacksonBound_of_liftBound`).
 * **Approximation in quasi-normed groups.** Let `(N₀, N₁)` be a couple of an error quasi-norm
   `N₀` and a complexity `N₁` on an abelian group `U`, both even, vanishing at `0` and satisfying
   a quasi-triangle inequality, with `N₁` subadditive; the model is the couple of a scheme of

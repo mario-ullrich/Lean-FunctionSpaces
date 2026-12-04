@@ -36,7 +36,8 @@ bound it holds for every `0 < p ≤ ∞`.
   `< N = ⌊5 c² n⌋ + 1 ≤ 6 c² n`, so `|K_{η,k}| ≤ C (6 c² n)^D`, and Schur's test at one point
   (`MeasureTheory.enorm_integral_mul_le_of_schur_row`) gives the bound. This is the
   argument of Coulhon–Kerkyacharian–Petrushev, J. Fourier Anal. Appl. 18 (2012),
-  Proposition 3.12, under the kernel bound in place of their geometric hypotheses.
+  Proposition 3.12, with the local Weyl bound and the kernel bound in place of their geometric
+  hypotheses.
 * **The Nikolskii property and the Besov embeddings for every `p`**
   (`ContinuousSpectralBasis.hasNikolskii_basisScheme_of_kernelBound`,
   `ContinuousSpectralBasis.hasNikolskiiAt_basisScheme_of_kernelBound`,
@@ -166,8 +167,8 @@ theorem norm_multiplierKernel_spectralCutoff_le (hν : B.FrequencyBound ν c) {D
 `|K_{η,k}| ≤ C (6 c²)^D n^D` (`ContinuousSpectralBasis.norm_multiplierKernel_spectralCutoff_le`);
 Schur's test at one point (`MeasureTheory.enorm_integral_mul_le_of_schur_row`) gives the bound.
 This is the argument of Coulhon–Kerkyacharian–Petrushev, J. Fourier Anal. Appl. 18 (2012),
-Proposition 3.12, with the bound of the kernel of the cut-off in place of their geometric
-hypotheses. -/
+Proposition 3.12, with the local Weyl bound and the kernel bound for the cut-off `η` in place of
+their geometric hypotheses. -/
 theorem enorm_apply_le_of_lintegral_multiplierKernel_le (hν : B.FrequencyBound ν c) {D C : ℝ}
     (hW : B.LocalWeylBound D C) (hD : 0 ≤ D) {A : ℝ≥0∞}
     (hA : ∀ k x, ∫⁻ y, ‖B.multiplierKernel ν spectralCutoff k x y‖ₑ ∂μ ≤ A) {p : ℝ≥0∞}

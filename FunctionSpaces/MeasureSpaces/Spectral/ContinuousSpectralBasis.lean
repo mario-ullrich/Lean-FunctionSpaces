@@ -6,7 +6,7 @@ Authors: Mario Ullrich
 module
 
 public import FunctionSpaces.MeasureSpaces.Spectral.Blocks
-public import FunctionSpaces.MeasureSpaces.Sobolev.Embeddings
+public import FunctionSpaces.MeasureSpaces.Sobolev.Interpolation
 public import Mathlib.MeasureTheory.Function.L2Space
 
 /-!
@@ -37,7 +37,10 @@ applies:
   sharp cut-offs at the levels `2^k`;
 * **the Sobolev space** `H^s` as a Sobolev space for the scheme in `L_2`
   (`ContinuousSpectralBasis.sobolevSpace`), with Jackson's and Bernstein's inequalities of
-  constant `1`.
+  constant `1`;
+* **interpolation for every fine index**: for `0 < s < r` and `0 < q ≤ ∞`,
+  `B^s_{2,q} = (L_2, H^r)_{s/r,q}` for the range couple of the Sobolev embedding of order `r`
+  (`ContinuousSpectralBasis.memBesov_iff_memKMethod_sobolev`).
 
 The Besov spaces `B^s_{p,q}` of the scheme are defined for every `0 < p ≤ ∞`
 (`FunctionScheme.MemBesov`); their embeddings need the Nikolskii bound at the source exponent
@@ -181,10 +184,25 @@ theorem sobolev_memBesov_top (hs : 0 < s) (c : ℓ²(ι, ℂ)) :
     B.basisScheme.MemBesov 2 s ∞ ((B.sobolevSpace s hs).incl c) :=
   FunctionScheme.memBesov_iff_memApprox.2 ((B.sobolevSpace s hs).memApprox_top c)
 
-/-- **`B^t_{2,q} ⊆ H^s` for `t > s`**, from Bernstein's inequality. -/
-theorem exists_sobolev_of_memBesov (hs : 0 < s) {t : ℝ} (hst : s < t) (hq : 1 ≤ q)
+/-- **`B^t_{2,q} ⊆ H^s` for `t > s > 0` and `0 < q ≤ ∞`**, from Bernstein's inequality:
+`B^t_{2,q} ⊆ B^t_{2,∞}` (`FunctionScheme.MemBesov.mono`), which is the approximation space
+`A^t_∞` of the scheme in `L_2` (`FunctionScheme.memBesov_iff_memApprox`), and this space lies in
+`H^s` for `t > s` (`ApproximationScheme.SmoothnessSpace.exists_eq_of_lt`). -/
+theorem exists_sobolev_of_memBesov (hs : 0 < s) {t : ℝ} (hst : s < t) (hq0 : q ≠ 0)
     {f : Lp ℂ 2 μ} (hf : B.basisScheme.MemBesov 2 t q f) :
     ∃ c : ℓ²(ι, ℂ), (B.sobolevSpace s hs).incl c = f :=
-  (B.sobolevSpace s hs).exists_eq_of_lt hst hq (FunctionScheme.memBesov_iff_memApprox.1 hf)
+  (B.sobolevSpace s hs).exists_eq_of_lt hst le_top (FunctionScheme.memBesov_iff_memApprox.1
+    (hf.mono hq0 (hs.trans hst).le (Or.inr ⟨rfl, le_top⟩)))
+
+/-- **Besov spaces of a continuous spectral basis as interpolation spaces of `L_2` and `H^r`, every
+fine index**: for `0 < s < r` and `0 < q ≤ ∞`, `f ∈ L_2(μ)` lies in `B^s_{2,q}` iff it lies in the
+real interpolation space `(L_2, H^r)_{s/r,q}` of the range couple of the Sobolev embedding of
+order `r` (`InterpCouple.rangeCouple`, `ContinuousSpectralBasis.sobolevSpace`). This is
+`FunctionScheme.SobolevSpace.memBesov_iff_memKMethod`. -/
+theorem memBesov_iff_memKMethod_sobolev {r : ℝ} (hr : 0 < r) (hs : 0 < s) (hsr : s < r)
+    (hq : q ≠ 0) {f : Lp ℂ 2 μ} :
+    B.basisScheme.MemBesov 2 s q f ↔
+      (InterpCouple.rangeCouple (B.sobolevSpace r hr).incl).MemKMethod (s / r) q f :=
+  (B.sobolevSpace r hr).memBesov_iff_memKMethod hs hsr hq
 
 end ContinuousSpectralBasis
