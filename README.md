@@ -332,6 +332,16 @@ gives the central statements of one area. The block documents listed under
   the Besov space `B^s_{p,q}` of the diffusion polynomials `span {ẽ_i : λ(i) < n}` iff it lies in
   the real interpolation space `(L_p(μ), J_r(L_p(μ)))_{s/r,q}`
   (`ContinuousSpectralBasis.KernelBound.memBesov_iff_memInclKMethod_spectralBesselPotential`).
+  Let `T_{h,k}` multiply the coefficients by `h(ν_i²/4^k)`, let `η` be smooth with `η = 1` on
+  `[-1, 1]` and `η = 0` outside `(-4, 4)`, and `φ(v) = η(v) - η(4v)`. For `s > 0` and
+  `c ≤ 2^k₀`, `f ∈ B^s_{p,q}` iff `‖T_{η,k₀} f‖_p + ‖(2^(ks) ‖T_{φ,k+k₀+1} f‖_p)_k‖_{ℓ_q} < ∞`
+  (`ContinuousSpectralBasis.memBesov_iff_dyadicBumpBlocks`). If moreover
+  `∑_{λ(i) < n} |ẽ_i(x)|² ≤ C n^D` for all `x ∈ M` and `n ≥ 1`, with `D ≥ 0`, then for every
+  `0 < p ≤ ∞` the diffusion polynomials `a` of level `< n` satisfy `‖a‖_∞ ≤ C_p n^(D/p) ‖a‖_p`
+  (`ContinuousSpectralBasis.hasNikolskiiAt_basisScheme_of_kernelBound`), and
+  `B^s_{p,q} ⊆ B^{s-α}_{p₁,q}` for `0 < p ≤ p₁ ≤ ∞`, `0 < q ≤ ∞` and `s > α = D(1/p - 1/p₁)`
+  (`ContinuousSpectralBasis.memBesov_exists_inclusion_eq_of_kernelBound`). The Fourier basis of
+  `𝕋^d` with `ν_m = |m|` satisfies the kernel bound (`Torus.kernelBound_fourierEigenbasis`).
 * **Approximation spaces are interpolation spaces.** Let `ι : Y → X` be a bounded linear map
   of real normed spaces and `(A_n)` a scheme in `X` with Jackson's inequality
   `E_n(ι y) ≤ C n^(-r) ‖y‖` and Bernstein's inequality (every `a ∈ A_n` is `ι y` with
@@ -467,9 +477,10 @@ Lean name and list the files:
 * Higher smoothness: Marchaud's inequality, sharp Daubechies exponents, and spline
   approximation on domains described intrinsically.
 * Extension operators for `W^m_p` of every order, and Stein's universal operator.
-* Eigenbases: elliptic regularity, the local Weyl law, the identification of the spectral
-  `B^s_{p,q}` with the classical spaces for `p ≠ 2` or `s ≥ 1`, the two-sided description of the
-  Dirichlet approximation spaces, and the Laplace–Beltrami operator.
+* Eigenbases: elliptic regularity, the local Weyl law, the kernel bound for the Dirichlet,
+  Neumann and chart eigenbases, the identification of the spectral `B^s_{p,q}` with the classical
+  spaces for `p ≠ 2` or `s ≥ 1`, the two-sided description of the Dirichlet approximation spaces,
+  and the Laplace–Beltrami operator.
 
 ## Building
 

@@ -32,6 +32,10 @@ frequencies of degree `< n` (`Torus.localWeylBound_fourierEigenbasis`).
   the inequality with `n^(D/p)` does not follow this way: the proof on the torus raises
   trigonometric polynomials of degree `< n` to the power `m`, which have degree `< mn`; for a
   general basis, products of functions of `basisSpan n` need not lie in any `basisSpan m`.
+  Together with the kernel bound (`ContinuousSpectralBasis.KernelBound`) the local Weyl bound
+  gives the Nikolskii bound and the Besov embeddings at every `0 < p ≤ ∞`
+  (`FunctionSpaces.MeasureSpaces.Spectral.SpectralNikolskii`,
+  `ContinuousSpectralBasis.hasNikolskiiAt_basisScheme_of_kernelBound`).
 * **The Besov embeddings for `0 < p ≤ 2`**
   (`ContinuousSpectralBasis.memBesov_exists_inclusion_eq_of_localWeyl`,
   `ContinuousSpectralBasis.memBesov_exists_boundedContinuous_of_localWeyl`): for `D ≥ 0`,

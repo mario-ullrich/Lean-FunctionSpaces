@@ -16,8 +16,8 @@ Marcinkiewicz interpolation, `L_p` norms by duality, `L_p` norms on `ℝ^d` thro
 coordinate and a fractional Hardy inequality on `(0, 1]`; power weights on the real line for
 dyadic multipliers; differences on additive monoids, the
 translation algebra, moduli of smoothness on subsets and under linear and affine changes of
-variables; convolution, approximate identities, the Littlewood–Paley kernels and test functions
-on `ℝ^d`; dyadic cubes and cells, the
+variables; convolution, approximate identities, the Littlewood–Paley kernels, the kernels of
+smooth radial symbols and test functions on `ℝ^d`; dyadic cubes and cells, the
 Hardy–Littlewood maximal function, the Calderón–Zygmund decomposition, also for functions with
 values in a normed space, and the Fefferman–Stein inequality; the pivot dual of a bounded
 operator between Hilbert spaces, which makes `L_2` the pivot space of the Gelfand triples of

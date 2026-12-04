@@ -27,13 +27,16 @@ manifold, enter as a hypothesis; their smooth spectral multipliers are bounded o
 `1 ≤ p ≤ ∞`, under a uniform `L_1` bound of their kernels, also a hypothesis, and give a Bessel
 potential of every order `r > 0` on `L_p`, which for `p = 2` has the range `H^r`. Its range is a
 Sobolev space with Jackson's and Bernstein's inequalities, so the Besov spaces of the basis are the
-real interpolation spaces between `L_p` and this range. The trigonometric
+real interpolation spaces between `L_p` and this range. Under the same bound and the local Weyl
+bound the diffusion polynomials satisfy the Nikolskii inequality for every `0 < p ≤ ∞`, and smooth
+dyadic blocks describe their Besov spaces for every `1 ≤ p ≤ ∞`. The trigonometric
 polynomials on the torus and the dyadic step functions on `[0, 1)` are the concrete instances of
 the Nikolskii theory ([The torus](Torus.md),
 [Intervals, the cube, splines and wavelets](IntervalCube.md)), and the Fourier basis of the torus is
-the concrete continuous spectral basis. The compact dense embeddings have the Dirichlet, Neumann and
-chart-form eigenbases as instances ([Manifolds and eigenbases](Manifolds.md)). A filtration gives a
-projection scheme, whose approximation spaces are described by martingale differences.
+the concrete continuous spectral basis, with the kernel bound. The compact dense embeddings have
+the Dirichlet, Neumann and chart-form eigenbases as instances
+([Manifolds and eigenbases](Manifolds.md)). A filtration gives a projection scheme, whose
+approximation spaces are described by martingale differences.
 The `L_p` tools are in [Tools from analysis](Analysis.md).
 
 ## Main results
@@ -188,7 +191,8 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
   compactly supported real `h` there is `C_h < ∞` with `∫ |K_{h,k}(x, y)| dμ(y) ≤ C_h` for all `k`
   and `x` (the hypothesis `ContinuousSpectralBasis.KernelBound`, under geometric hypotheses a
   theorem of Coulhon–Kerkyacharian–Petrushev 2012, Theorem 3.4 with the estimate (2.10), and of
-  Maggioni–Mhaskar 2008, stated in Mhaskar, arXiv:1612.02368, Theorem 6 and Proposition 4(b)).
+  Maggioni–Mhaskar 2008, stated in Mhaskar, arXiv:1612.02368, Theorem 6 and Proposition 4(b);
+  proved on the torus, `Torus.kernelBound_fourierEigenbasis`).
   Then, by Schur's test, one constant `C_h` bounds `‖T_{h,k}‖_{L_p → L_p}` for every `k` and every
   `1 ≤ p ≤ ∞` (`ContinuousSpectralBasis.KernelBound.exists_norm_multiplier_le`); on `L_2`,
   `‖T_{h,k}‖ ≤ sup |h|` without the kernel bound

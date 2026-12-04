@@ -6,6 +6,7 @@ Authors: Mario Ullrich
 module
 
 public import FunctionSpaces.MeasureSpaces.Spectral.SpectralBlocksLp
+public import FunctionSpaces.MeasureSpaces.Spectral.SpectralJacksonBernstein
 public import FunctionSpaces.Torus.FourierSpectralBasis
 public import FunctionSpaces.Torus.EuclideanConvolutionIdentities
 public import FunctionSpaces.Analysis.Fourier.RadialSymbolKernels
@@ -58,6 +59,15 @@ in `k`.
   `|m|²`; the case `p = ∞` is included. In the form with one multiplier per block, the block is
   the multiplier `T_{φ,k+d+1}` of the dyadic bump `φ(v) = η(v) - η(4v)`
   (`ContinuousSpectralBasis.memBesov_iff_dyadicBumpBlocks`).
+* **Besov spaces as interpolation spaces**
+  (`Torus.periodic_memBesov_iff_memInclKMethod_spectralBesselPotential`,
+  `Torus.periodic_memBesov_iff_memKMethod_spectralBesselPotential`): for `1 ≤ p ≤ ∞` and
+  `0 < s < r`, `B^s_{p,q}(𝕋^d) = (L_p, J_r(L_p))_{s/r,q}` for the Bessel potential `J_r` of the
+  Fourier basis, which multiplies `f̂(m)` by `w_r(|m|²) ≍ (1 + |m|²)^(-r/2)`: by the continuous
+  K-method of `J_r` for `1 ≤ q ≤ ∞`, and by the range couple of `J_r` for `0 < q ≤ ∞`. On `L_2`
+  the range of `J_r` is `H^r(𝕋^d)` (`Torus.range_spectralBesselPotential_fourierEigenbasis_two`),
+  so for `p = 2` the couple is `(L_2, H^r)` of `Torus.periodic_memBesov_iff_memKMethod_sobolev`
+  with an equivalent norm on `H^r`. New are the exponents `p ≠ 2`, including `p = ∞`.
 
 Poisson summation would give `κ_{h,k}(z) = ∑_{m ∈ ℤ^d} Φ_{2^k}(z + m)` and the kernel bound at
 once, but Mathlib has it only on `ℝ`; the duality argument avoids it.
@@ -275,5 +285,53 @@ theorem memBesov_iff_spectralCutoffBlocks {s : ℝ} (hs : 0 < s) {q : ℝ≥0∞
   refine ContinuousSpectralBasis.memBesov_iff_dyadicBlocks kernelBound_fourierEigenbasis
     frequencyBound_fourierEigenbasis (max_le (one_le_pow₀ one_le_two) ?_) hs hq
   exact_mod_cast Nat.lt_two_pow_self.le
+
+/-! ### Besov spaces as interpolation spaces of `L_p` and `J_r(L_p)` -/
+
+/-- **On `L_2` the Bessel potential of the Fourier basis has the range `H^r(𝕋^d)`**: for `r > 0`,
+the range of the Bessel potential `J_r` of the Fourier basis with the frequencies `|m|` on
+`L_2(𝕋^d)`, which multiplies `f̂(m)` by `w_r(|m|²) ≍ (1 + |m|²)^(-r/2)`, is the Sobolev space
+`H^r(𝕋^d)` of `Torus.periodicSobolevSpace`, defined with the equivalent weight
+`(1 + deg m)^(-r)` (`ContinuousSpectralBasis.range_spectralBesselPotential_two`). -/
+theorem range_spectralBesselPotential_fourierEigenbasis_two {r : ℝ} (hr : 0 < r) :
+    Set.range ((fourierEigenbasis d).spectralBesselPotential (p := 2)
+      (fun m => ‖latticeVec m‖) r) = Set.range (periodicSobolevSpace (d := d) r hr).incl :=
+  ContinuousSpectralBasis.range_spectralBesselPotential_two frequencyBound_fourierEigenbasis hr
+
+/-- **Besov spaces on the torus as interpolation spaces of `L_p` and `J_r(L_p)`**: for
+`1 ≤ p ≤ ∞`, `0 < s < r` and `1 ≤ q ≤ ∞`, `f ∈ L_p(𝕋^d)` lies in `B^s_{p,q}(𝕋^d)` iff it lies in
+the real interpolation space `(L_p, J_r(L_p))_{s/r,q}` of the continuous K-method with
+`K(t, f) = inf_g (‖f - J_r g‖_p + t ‖g‖_p)`. Here `J_r` is the Bessel potential of the Fourier
+basis with the frequencies `|m|` (`ContinuousSpectralBasis.spectralBesselPotential`), which
+multiplies `f̂(m)` by `w_r(|m|²) ≍ (1 + |m|²)^(-r/2)`. This is
+`ContinuousSpectralBasis.KernelBound.memBesov_iff_memInclKMethod_spectralBesselPotential` with the
+kernel bound of the torus (`Torus.kernelBound_fourierEigenbasis`). -/
+theorem periodic_memBesov_iff_memInclKMethod_spectralBesselPotential {r s : ℝ} (hs : 0 < s)
+    (hsr : s < r) {q : ℝ≥0∞} (hq : 1 ≤ q) {f : Lp ℂ p (volume : Measure (UnitAddTorus d))} :
+    (trigScheme d).MemBesov p s q f ↔
+      ApproximationScheme.MemInclKMethod (((fourierEigenbasis d).spectralBesselPotential (p := p)
+        (fun m => ‖latticeVec m‖) r).restrictScalars ℝ) (s / r) q f := by
+  rw [← basisScheme_fourierEigenbasis]
+  exact kernelBound_fourierEigenbasis.memBesov_iff_memInclKMethod_spectralBesselPotential
+    frequencyBound_fourierEigenbasis hs hsr hq
+
+/-- **Besov spaces on the torus as interpolation spaces of `L_p` and `J_r(L_p)`, every fine
+index**: for `1 ≤ p ≤ ∞`, `0 < s < r` and `0 < q ≤ ∞`, `f ∈ L_p(𝕋^d)` lies in `B^s_{p,q}(𝕋^d)`
+iff it lies in the real interpolation space of the quasi-normed couple `(‖f‖_p, ‖f‖_p + Y_r(f))`,
+`Y_r(f) = inf {‖g‖_p : J_r g = f}`, the range couple of the Bessel potential `J_r` of the Fourier
+basis with the frequencies `|m|` (`InterpCouple.rangeCouple`). This is
+`ContinuousSpectralBasis.KernelBound.memBesov_iff_memKMethod_spectralBesselPotential` with the
+kernel bound of the torus (`Torus.kernelBound_fourierEigenbasis`). For `p = 2` the range of `J_r`
+is `H^r(𝕋^d)` (`Torus.range_spectralBesselPotential_fourierEigenbasis_two`), and the statement
+describes the space of `Torus.periodic_memBesov_iff_memKMethod_sobolev` with an equivalent norm
+on `H^r(𝕋^d)`. -/
+theorem periodic_memBesov_iff_memKMethod_spectralBesselPotential {r s : ℝ} (hs : 0 < s)
+    (hsr : s < r) {q : ℝ≥0∞} (hq : q ≠ 0) {f : Lp ℂ p (volume : Measure (UnitAddTorus d))} :
+    (trigScheme d).MemBesov p s q f ↔
+      (InterpCouple.rangeCouple (((fourierEigenbasis d).spectralBesselPotential (p := p)
+        (fun m => ‖latticeVec m‖) r).restrictScalars ℝ)).MemKMethod (s / r) q f := by
+  rw [← basisScheme_fourierEigenbasis]
+  exact kernelBound_fourierEigenbasis.memBesov_iff_memKMethod_spectralBesselPotential
+    frequencyBound_fourierEigenbasis hs hsr hq
 
 end Torus

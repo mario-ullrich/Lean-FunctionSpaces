@@ -144,6 +144,16 @@ theorem.
   `‖T_{η,d} f‖_p + ‖(2^(ks) ‖T_{η,k+d+1} f - T_{η,k+d} f‖_p)_k‖_{ℓ_q} < ∞`, where `T_{η,k}`
   multiplies `f̂(m)` by `η(|m|²/4^k)` (`Torus.memBesov_iff_spectralCutoffBlocks`). The blocks
   multiply `f̂(m)` by a smooth function of `|m|²`, and the case `p = ∞` is included.
+* **Besov spaces as interpolation spaces of `L_p` and `J_r(L_p)`.** Let `J_r`, `r > 0`, be the
+  Bessel potential of the Fourier basis with the frequencies `|m|` on `L_p(𝕋^d)`, which multiplies
+  `f̂(m)` by `w_r(|m|²) ≍ (1 + |m|²)^(-r/2)`. For every `1 ≤ p ≤ ∞` and `0 < s < r`,
+  `B^s_{p,q}(𝕋^d) = (L_p, J_r(L_p))_{s/r,q}`: for `1 ≤ q ≤ ∞` by the continuous K-method of `J_r`
+  (`Torus.periodic_memBesov_iff_memInclKMethod_spectralBesselPotential`), and for `0 < q ≤ ∞` by
+  the range couple of `J_r` (`Torus.periodic_memBesov_iff_memKMethod_spectralBesselPotential`). On
+  `L_2` the range of `J_r` is `H^r(𝕋^d)`
+  (`Torus.range_spectralBesselPotential_fourierEigenbasis_two`), so for `p = 2` the couple is
+  `(L_2, H^r(𝕋^d))` of `Torus.periodic_memBesov_iff_memKMethod_sobolev`, with an equivalent norm
+  on `H^r(𝕋^d)`.
 * **`n`-term trigonometric approximation.** For `0 < τ < 2` and `θ = 1/τ - 1/2`, `f ∈ L_2(𝕋^d)`
   lies in the approximation space `A^θ_τ` of `n`-term approximation from the multiples `c e_k`
   of the trigonometric monomials iff `∑_{k ∈ ℤ^d} |f̂(k)|^τ < ∞`
@@ -165,7 +175,7 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | Convolution on the torus with kernels on `ℝ^d`: Young's inequality, Fourier multipliers, differences, convolution of bounded continuous functions | ✅ | ✗ | `Torus/EuclideanConvolution` |
 | Jackson's and Bernstein's inequalities in `L_p(𝕋^d)`, moduli of every order | ✅ | ✗ | `Torus/LpJackson` |
 | Convolution identities, approximate identities | ✅ | ✗ | `Torus/EuclideanConvolutionIdentities` |
-| The kernel bound of the Fourier basis, smooth radial Fourier multipliers on `L_p(𝕋^d)`, Besov spaces by smooth radial blocks, `1 ≤ p ≤ ∞` | ✅ | ✗ | `Torus/FourierMultiplierKernels` |
+| The kernel bound of the Fourier basis, smooth radial Fourier multipliers on `L_p(𝕋^d)`, Besov spaces by smooth radial blocks and as interpolation spaces of `L_p` and `J_r(L_p)`, `1 ≤ p ≤ ∞` | ✅ | ✗ | `Torus/FourierMultiplierKernels` |
 | Littlewood–Paley blocks, Besov spaces by them for `1 ≤ p < ∞` | ✅ | ✗ | `Torus/LittlewoodPaley` |
 | Besov spaces on the torus by moduli of smoothness for all `1 ≤ p < ∞` | ✅ | ✗ | `Torus/LpBesovModuli` |
 | Besov spaces on the torus by moduli of smoothness as interpolation spaces, `B^s_{2,q} = (L_2, H^r)_{s/r,q}` for every fine index | ✅ | ✗ | `Torus/BesovInterpolation` |

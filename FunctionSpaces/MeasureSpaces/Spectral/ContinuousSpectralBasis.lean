@@ -44,7 +44,10 @@ The Besov spaces `B^s_{p,q}` of the scheme are defined for every `0 < p ≤ ∞`
 (`FunctionScheme.HasNikolskiiAt`), which the local Weyl bound gives for `0 < p ≤ 2`
 (`ContinuousSpectralBasis.hasNikolskiiAt_basisScheme`) and the torus has for every `0 < p ≤ ∞`
 through its Nikolskii property (`Torus.hasNikolskii_fourierEigenbasis`,
-`FunctionScheme.HasNikolskii.hasNikolskiiAt`).
+`FunctionScheme.HasNikolskii.hasNikolskiiAt`). Together with the kernel bound
+(`ContinuousSpectralBasis.KernelBound`) the local Weyl bound gives it for every `0 < p ≤ ∞`
+(`FunctionSpaces.MeasureSpaces.Spectral.SpectralNikolskii`,
+`ContinuousSpectralBasis.hasNikolskiiAt_basisScheme_of_kernelBound`).
 -/
 
 @[expose] public section
