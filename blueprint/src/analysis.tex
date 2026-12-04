@@ -30,14 +30,27 @@ band-limited scheme of \Cref{ch:rd} and the Triebel--Lizorkin spaces of
 
 \section{Convolution and Young's inequality}
 
+In this section $V$ is a finite-dimensional real inner product space of dimension $n$, such as
+$\R^d$, with Lebesgue measure, and $L_p = L_p(V)$ for $1 \leq p < \infty$, with the norm
+$\|f\|_p = (\int_V |f|^p)^{1/p}$. Functions on $V$ are complex-valued; in particular
+$\|K\|_1 = \int_V |K|$ for $K \in L_1$.
+
 \begin{definition}[Convolution]
 \label{def:conv}
 \lean{Rd.conv, Rd.conv_apply, Rd.aestronglyMeasurable_conv, Rd.conv_smul, Rd.smul_conv,
   Rd.conv_congr_ae, Rd.integrable_conv}
 \leanok
-For $K, f : V \to \C$ the convolution is $(K * f)(x) = \int_V K(y) f(x - y) \, dy$. It depends
-on $f$ only through its class modulo null sets, it is homogeneous in $K$ and in $f$, and $K * L$
-is integrable for integrable $K$ and $L$.
+For $K, f \colon V \to \C$ the convolution is the function
+\[
+  (K * f)(x) = \int_V K(y) f(x - y) \, dy \qquad (x \in V) .
+\]
+\begin{enumerate}
+  \item It depends on $f$ only through its class modulo null sets: if $f = g$ almost
+  everywhere, then $K * f = K * g$.
+  \item It is homogeneous in $K$ and in $f$: $(c K) * f = c \, (K * f) = K * (c f)$ for every
+  $c \in \C$.
+  \item If $K$ and $L$ are integrable, then $K * L$ is integrable.
+\end{enumerate}
 \end{definition}
 
 \begin{lemma}[Weighted Jensen inequality]
@@ -48,30 +61,33 @@ is integrable for integrable $K$ and $L$.
   MeasureTheory.aemeasurable_lintegral_kernel, MeasureTheory.lintegral_rpow_lintegral_le,
   MeasureTheory.eLpNorm_integral_kernel_le, MeasureTheory.eLpNorm_integral_kernel_le_of_bound}
 \leanok
-Let $1 \leq p < \infty$. For every measure $\mu$ and all measurable $a, g \geq 0$,
-\[
-  \Bigl( \int a g \, d\mu \Bigr)^p \leq \Bigl( \int a \, d\mu \Bigr)^{p-1} \int a g^p \, d\mu .
-\]
-For $s$-finite measure spaces $X$, $Y$, every measurable $a : Y \to [0, \infty]$, every
-measurable $K : X \times Y \to [0, \infty]$ and every $C \in [0, \infty]$ with
-$\int_X K(x, y)^p \, dx \leq C$ for every $y \in Y$,
-\[
-  \int_X \Bigl( \int_Y a(y) \, K(x, y) \, dy \Bigr)^p dx \leq \Bigl( \int_Y a \Bigr)^p C .
-\]
-For all measurable $a, b \geq 0$ on a measurable group $G$ with a right-invariant $s$-finite
-measure, such as $V$ and the torus,
-\[
-  \int_G \Bigl( \int_G a(y) \, b(x - y) \, dy \Bigr)^p dx
-  \leq \Bigl( \int_G a \Bigr)^p \int_G b^p ,
-\]
-and for $s$-finite measure spaces $X$, $Z$, every measurable $\Phi : Z \to \C$ and every measurable
-$G : X \times Z \to \C$,
-\[
-  \Bigl\| \int_Z \Phi(z) \, G(\cdot, z) \, dz \Bigr\|_{L_p(X)}^p
-  \leq \|\Phi\|_1^{p-1} \int_Z |\Phi(z)| \, \|G(\cdot, z)\|_{L_p(X)}^p \, dz .
-\]
-In particular, if $0 < \|\Phi\|_1 < \infty$ and $\|G(\cdot, z)\|_p \leq M$ whenever
-$\Phi(z) \neq 0$, then $\| \int_Z \Phi(z) \, G(\cdot, z) \, dz \|_p \leq \|\Phi\|_1 M$.
+Let $1 \leq p < \infty$.
+\begin{enumerate}
+  \item For every measure $\mu$ and all measurable $a, g \geq 0$,
+  \[
+    \Bigl( \int a g \, d\mu \Bigr)^p \leq \Bigl( \int a \, d\mu \Bigr)^{p-1} \int a g^p \, d\mu .
+  \]
+  \item Let $X$ and $Y$ be $s$-finite measure spaces, let $a \colon Y \to [0, \infty]$ and
+  $K \colon X \times Y \to [0, \infty]$ be measurable, and let $C \in [0, \infty]$ with
+  $\int_X K(x, y)^p \, dx \leq C$ for every $y \in Y$. Then
+  \[
+    \int_X \Bigl( \int_Y a(y) \, K(x, y) \, dy \Bigr)^p dx \leq \Bigl( \int_Y a \Bigr)^p C .
+  \]
+  \item Let $G$ be a measurable group with a right-invariant $s$-finite measure, such as $V$ and
+  the torus. For all measurable $a, b \geq 0$ on $G$,
+  \[
+    \int_G \Bigl( \int_G a(y) \, b(x - y) \, dy \Bigr)^p dx
+    \leq \Bigl( \int_G a \Bigr)^p \int_G b^p .
+  \]
+  \item Let $X$ and $Z$ be $s$-finite measure spaces, and let $\Phi \colon Z \to \C$ and
+  $G \colon X \times Z \to \C$ be measurable. Then
+  \[
+    \Bigl\| \int_Z \Phi(z) \, G(\cdot, z) \, dz \Bigr\|_{L_p(X)}^p
+    \leq \|\Phi\|_1^{p-1} \int_Z |\Phi(z)| \, \|G(\cdot, z)\|_{L_p(X)}^p \, dz .
+  \]
+  In particular, if $0 < \|\Phi\|_1 < \infty$ and $\|G(\cdot, z)\|_p \leq M$ whenever
+  $\Phi(z) \neq 0$, then $\| \int_Z \Phi(z) \, G(\cdot, z) \, dz \|_p \leq \|\Phi\|_1 M$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -91,12 +107,12 @@ $a = |\Phi|$ and $g = |G(x, \cdot)|$, and it gives the last one.
   MeasureTheory.ae_convolutionExistsAt}
 \leanok
 \uses{def:conv, lem:weighted-jensen}
-Let $1 \leq p < \infty$, $K \in L_1$ and $f \in L_p$, on $V$ or on a measurable group with a
-right-invariant $s$-finite measure. The integral defining $(K * f)(x)$ converges absolutely for
-almost every $x$, and
-\[
-  \|K * f\|_p \leq \|K\|_1 \|f\|_p .
-\]
+Let $1 \leq p < \infty$, and let $K \in L_1$ and $f \in L_p$, either on $V$ or on a measurable
+group with a right-invariant $s$-finite measure.
+\begin{enumerate}
+  \item For almost every $x$ the integral defining $(K * f)(x)$ converges absolutely.
+  \item $\|K * f\|_p \leq \|K\|_1 \|f\|_p$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -112,10 +128,14 @@ for almost every $x$.
   Rd.ae_integrable_conv_conv, Rd.conv_conv_ae, Rd.conv_comm}
 \leanok
 \uses{thm:young}
-Let $1 \leq p < \infty$, $K, K', L \in L_1$ and $f, g \in L_p$. Almost everywhere on $V$,
-$K * (f + g) = K * f + K * g$, $(K + K') * f = K * f + K' * f$,
-$(K - K') * f = K * f - K' * f$ and $(K * L) * f = K * (L * f)$. The first identity also holds
-for every $g \in L_r$, $1 \leq r < \infty$. For all $K, L : V \to \C$, $K * L = L * K$.
+Let $1 \leq p < \infty$, $K, K', L \in L_1$ and $f, g \in L_p$.
+\begin{enumerate}
+  \item Almost everywhere on $V$, $K * (f + g) = K * f + K * g$,
+  $(K + K') * f = K * f + K' * f$, $(K - K') * f = K * f - K' * f$ and
+  $(K * L) * f = K * (L * f)$.
+  \item The first identity of (1) also holds for every $g \in L_r$, $1 \leq r < \infty$.
+  \item For all functions $K, L \colon V \to \C$, $K * L = L * K$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -133,9 +153,13 @@ integrations. Commutativity is the substitution $y \mapsto x - y$.
   Rd.convLp_sub_kernel, Rd.convLp_comm, Rd.convLp_add_kernel}
 \leanok
 \uses{thm:young, lem:conv-assoc}
-Let $1 \leq p < \infty$. For $K \in L_1$, $T_K f = K * f$ defines a bounded linear operator on
-$L_p$ with $\|T_K\| \leq \|K\|_1$. For $K, L \in L_1$, $T_K T_L = T_{K * L} = T_L T_K$,
-$T_{K + L} = T_K + T_L$ and $T_{K - L} = T_K - T_L$, and $T_0 = 0$.
+Let $1 \leq p < \infty$ and $K, L \in L_1$.
+\begin{enumerate}
+  \item $T_K f = K * f$ defines a bounded linear operator $T_K$ on $L_p$ with
+  $\|T_K\| \leq \|K\|_1$.
+  \item $T_K T_L = T_{K * L} = T_L T_K$.
+  \item $T_{K + L} = T_K + T_L$, $T_{K - L} = T_K - T_L$ and $T_0 = 0$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -146,18 +170,28 @@ Linearity and the identities hold almost everywhere by \Cref{lem:conv-assoc}, an
 
 \section{Approximate identities}
 
+In this section $V$ is a finite-dimensional real inner product space of dimension $n$ with
+Lebesgue measure, and $L_p = L_p(V)$ for $1 \leq p < \infty$. The convolution of
+$K, f \colon V \to \C$ is $(K * f)(x) = \int_V K(y) f(x - y) \, dy$ (\Cref{def:conv}). The
+dilations $\Phi_c(x) = c^n \Phi(c x)$ of a function $\Phi$ keep its integral
+(\Cref{lem:dilate}), and for $\int \Phi = 1$ they form an approximate identity:
+$\Phi_c * f \to f$ in $L_p$ as $c \to \infty$ (\Cref{thm:approx-identity}).
+
 \begin{lemma}[Changes of scale]
 \label{lem:change-of-scale}
 \lean{Rd.lintegral_comp_smul, Rd.setLIntegral_comp_smul, Rd.lintegral_comp_two_pow_smul,
   Rd.smul_setOf_le_norm}
 \leanok
-For every additive Haar measure $\mu$ on $V$, every $f \colon V \to [0, \infty]$, every real
-$c \neq 0$ and every $S \subseteq V$,
-\[
-  \int_S f(c x) \, d\mu(x) = |c|^{-n} \int_{c S} f \, d\mu ,
-\]
-and for every $j \in \N$, $\int_V f(2^j x) \, d\mu(x) = 2^{-jn} \int_V f \, d\mu$. For every real
-$r > 0$ and every $a \in \R$, $r \{z \in V : a \leq \|z\|\} = \{u \in V : r a \leq \|u\|\}$.
+Let $\mu$ be an additive Haar measure on $V$ and $f \colon V \to [0, \infty]$.
+\begin{enumerate}
+  \item For every real $c \neq 0$ and every $S \subseteq V$,
+  \[
+    \int_S f(c x) \, d\mu(x) = |c|^{-n} \int_{c S} f \, d\mu .
+  \]
+  \item For every $j \in \N$, $\int_V f(2^j x) \, d\mu(x) = 2^{-jn} \int_V f \, d\mu$.
+  \item For every real $r > 0$ and every $a \in \R$,
+  $r \{z \in V : a \leq \|z\|\} = \{u \in V : r a \leq \|u\|\}$.
+\end{enumerate}
 \end{lemma}
 
 For $S = V$ the change of scale reads $\int_V f(c x) \, d\mu(x) = |c|^{-n} \int_V f \, d\mu$.
@@ -179,19 +213,25 @@ restricts to $S$. The last identity is $\|r^{-1} u\| = r^{-1} \|u\|$.
   Rd.norm_le_of_mem_tsupport_dilate, Rd.eventually_tsupport_dilate_add_subset_thickening}
 \leanok
 \uses{def:conv, lem:change-of-scale}
-For $c > 0$ and $\Phi : V \to \C$ let $\Phi_c(x) = c^n \Phi(c x)$. For every additive Haar
-measure $\mu$ on $V$, every $F : V \to \C$ and every $c > 0$,
-$\int |F_c| \, d\mu = \int |F| \, d\mu$. If $\Phi$ is integrable, then
-$\Phi_c$ is integrable with $\int \Phi_c = \int \Phi$ and $\|\Phi_c\|_1 = \|\Phi\|_1$. For all
-$f : V \to \C$ and $x \in V$, $(\Phi_c * f)(x) = \int_V \Phi(z) f(x - c^{-1} z) \, dz$, and for
-$f \in L_p$, $1 \leq p < \infty$, the integrand is integrable for almost every $x$. Dilations of
-continuous functions are continuous, dilations of bounded functions are bounded, and dilations
-of compactly supported functions have compact support. For every $\Phi$, every $c \neq 0$ and
-every $x \in \operatorname{supp} \Phi_c$, $c x \in \operatorname{supp} \Phi$; if moreover $c > 0$
-and $\operatorname{supp} \Phi \subseteq \bar B(0, R)$, then $\|x\| \leq R/c$. For every $\Phi$
-with $\operatorname{supp} \Phi \subseteq \bar B(0, R)$, every $\delta > 0$ and every
-$S \subseteq V$, $\operatorname{supp} \Phi_{2^k} + S$ lies in the $\delta$-neighbourhood of $S$
-for all large $k$.
+For real $c$ and $\Phi \colon V \to \C$, the dilation of $\Phi$ by $c$ is
+$\Phi_c(x) = c^n \Phi(c x)$, where $n$ is the dimension of $V$.
+\begin{enumerate}
+  \item For every additive Haar measure $\mu$ on $V$, every $F \colon V \to \C$ and every
+  $c > 0$, $\int |F_c| \, d\mu = \int |F| \, d\mu$.
+  \item Let $c > 0$. If $\Phi$ is integrable, then $\Phi_c$ is integrable with
+  $\int \Phi_c = \int \Phi$ and $\|\Phi_c\|_1 = \|\Phi\|_1$.
+  \item Let $c > 0$. For all $f \colon V \to \C$ and $x \in V$,
+  $(\Phi_c * f)(x) = \int_V \Phi(z) f(x - c^{-1} z) \, dz$; for $f \in L_p$,
+  $1 \leq p < \infty$, the integrand is integrable for almost every $x$.
+  \item Let $c > 0$. Dilations of continuous functions are continuous, dilations of bounded
+  functions are bounded, and dilations of compactly supported functions have compact support.
+  \item For every $\Phi$, every $c \neq 0$ and every $x \in \operatorname{supp} \Phi_c$,
+  $c x \in \operatorname{supp} \Phi$. If moreover $c > 0$ and
+  $\operatorname{supp} \Phi \subseteq \bar B(0, R)$, then $\|x\| \leq R/c$.
+  \item For every $\Phi$ with $\operatorname{supp} \Phi \subseteq \bar B(0, R)$, every
+  $\delta > 0$ and every $S \subseteq V$, the set $\operatorname{supp} \Phi_{2^k} + S$ lies in
+  the $\delta$-neighbourhood of $S$ for all large $k$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -209,12 +249,16 @@ $B(0, \delta) + S$ is the $\delta$-neighbourhood of $S$.
 \lean{Rd.inner_mul_dilate_eq, Rd.integral_inner_mul_dilate}
 \leanok
 \uses{lem:dilate}
-For every $m \colon V \to \C$, every $w \in V$, every $c \neq 0$ and every $x \in V$,
-$\langle w, x \rangle \, m_c(x) = c^{-1} \bigl(\langle w, \cdot \rangle m\bigr)_c(x)$, and for
-every $c > 0$,
-\[
-  \int_V \langle w, x \rangle \, m_c(x) \, dx = c^{-1} \int_V \langle w, x \rangle \, m(x) \, dx .
-\]
+Let $m \colon V \to \C$ and $w \in V$, with the dilations $m_c(x) = c^n m(c x)$.
+\begin{enumerate}
+  \item For every $c \neq 0$ and every $x \in V$,
+  $\langle w, x \rangle \, m_c(x) = c^{-1} \bigl(\langle w, \cdot \rangle m\bigr)_c(x)$.
+  \item For every $c > 0$,
+  \[
+    \int_V \langle w, x \rangle \, m_c(x) \, dx
+    = c^{-1} \int_V \langle w, x \rangle \, m(x) \, dx .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -227,8 +271,11 @@ $\langle w, x \rangle = c^{-1} \langle w, c x \rangle$, and dilations keep the i
 \label{lem:translation-continuity}
 \lean{Rd.continuous_eLpNorm_comp_sub_sub, Rd.eLpNorm_comp_sub_right}
 \leanok
-Let $1 \leq p < \infty$ and $f \in L_p$. For every $w \in V$, $\|f(\cdot - w)\|_p = \|f\|_p$,
-and $w \mapsto \|f(\cdot - w) - f\|_p$ is continuous on $V$.
+Let $1 \leq p < \infty$ and $f \in L_p$.
+\begin{enumerate}
+  \item For every $w \in V$, $\|f(\cdot - w)\|_p = \|f\|_p$.
+  \item The function $w \mapsto \|f(\cdot - w) - f\|_p$ is continuous on $V$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -243,8 +290,11 @@ domain is continuous.
   Rd.tendsto_eLpNorm_conv_dilate_sub, Rd.tendsto_convLp_dilate}
 \leanok
 \uses{lem:dilate, lem:translation-continuity, lem:weighted-jensen, lem:conv-op}
-Let $1 \leq p < \infty$, $\Phi \in L_1$ with $\int \Phi = 1$, and $f \in L_p$. Then
-$\|\Phi_c * f - f\|_p \to 0$ as $c \to \infty$.
+Let $1 \leq p < \infty$, $\Phi \in L_1$ with $\int \Phi = 1$, and $f \in L_p$. Then the
+dilations $\Phi_c(x) = c^n \Phi(c x)$ satisfy
+\[
+  \|\Phi_c * f - f\|_p \to 0 \qquad (c \to \infty) .
+\]
 \end{theorem}
 
 \begin{proof}
@@ -261,14 +311,27 @@ by $|\Phi(z)| (2 \|f\|_p)^p$; dominated convergence concludes.
 
 \section{Littlewood--Paley kernels}
 
+In this section $V$ is a finite-dimensional real inner product space of dimension $n$ with
+Lebesgue measure. The Fourier transform and its inverse are
+\[
+  \widehat f(\xi) = \mathcal F f(\xi) = \int_V e^{-2\pi i \langle x, \xi \rangle} f(x) \, dx ,
+  \qquad
+  \mathcal F^{-1} f(x) = \int_V e^{2\pi i \langle \xi, x \rangle} f(\xi) \, d\xi ,
+\]
+the convolution is $(K * f)(x) = \int_V K(y) f(x - y) \, dy$ (\Cref{def:conv}), and
+$\Phi_c(x) = c^n \Phi(c x)$ is the dilation of $\Phi$ by $c$ (\Cref{lem:dilate}).
+
 \begin{lemma}[Fourier transform of dilations]
 \label{lem:fourier-dilate}
 \lean{Rd.fourier_dilate, Rd.fourier_eq_fourier_dilate, Rd.integrable_fourier_dilate}
 \leanok
 \uses{lem:dilate}
-For $c > 0$, $\Phi : V \to \C$ and $\xi \in V$, $\widehat{\Phi_c}(\xi) = \widehat\Phi(c^{-1} \xi)$,
-equivalently $\widehat\Phi(\xi) = \widehat{\Phi_c}(c \xi)$.
-If $\widehat\Phi$ is integrable, so is $\widehat{\Phi_c}$.
+Let $c > 0$ and $\Phi \colon V \to \C$.
+\begin{enumerate}
+  \item For every $\xi \in V$, $\widehat{\Phi_c}(\xi) = \widehat\Phi(c^{-1} \xi)$, equivalently
+  $\widehat\Phi(\xi) = \widehat{\Phi_c}(c \xi)$.
+  \item If $\widehat\Phi$ is integrable, so is $\widehat{\Phi_c}$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -282,13 +345,15 @@ Substitute $y = c x$ and use $\langle c x, c^{-1} \xi \rangle = \langle x, \xi \
   Rd.fourier_apply_zero, Rd.continuous_fourier_of_integrable}
 \leanok
 \uses{def:conv}
-For all integrable $K, L : V \to \C$ and every $\xi \in V$,
-\[
-  \widehat{K * L}(\xi) = \widehat K(\xi) \, \widehat L(\xi), \qquad
-  \widehat{K \pm L}(\xi) = \widehat K(\xi) \pm \widehat L(\xi), \qquad
-  \widehat K(0) = \int_V K ,
-\]
-and $\widehat K$ is continuous.
+Let $K, L \colon V \to \C$ be integrable.
+\begin{enumerate}
+  \item For every $\xi \in V$,
+  \[
+    \widehat{K * L}(\xi) = \widehat K(\xi) \, \widehat L(\xi), \qquad
+    \widehat{K \pm L}(\xi) = \widehat K(\xi) \pm \widehat L(\xi) .
+  \]
+  \item $\widehat K(0) = \int_V K$, and $\widehat K$ is continuous.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -325,12 +390,15 @@ e^{2\pi i \langle x, \xi \rangle}$.
   Rd.integral_fourierInv_smul_eq_of_integrable}
 \leanok
 \uses{lem:fourier-conv}
-For all integrable $u, g$ on $V$, $\int \widehat u \, g = \int u \, \widehat g$ and
-$\int (\mathcal F^{-1} u) \, g = \int u \, \mathcal F^{-1} g$. For every integrable $K$ on $V$,
-$|\widehat K(\xi)| \leq \|K\|_1$ for every $\xi \in V$, $\widehat K \in L_\infty$, and the inverse
-Fourier transform
-$\mathcal F^{-1} K(x) = \int e^{2 \pi i \langle \xi, x \rangle} K(\xi) \, d\xi$ is continuous
-with $|\mathcal F^{-1} K(x)| \leq \|K\|_1$ for every $x \in V$.
+\begin{enumerate}
+  \item For all integrable $u, g$ on $V$, $\int \widehat u \, g = \int u \, \widehat g$ and
+  $\int (\mathcal F^{-1} u) \, g = \int u \, \mathcal F^{-1} g$.
+  \item For every integrable $K$ on $V$, $|\widehat K(\xi)| \leq \|K\|_1$ for every
+  $\xi \in V$, and $\widehat K \in L_\infty$.
+  \item For every integrable $K$ on $V$, the inverse Fourier transform
+  $\mathcal F^{-1} K(x) = \int e^{2 \pi i \langle \xi, x \rangle} K(\xi) \, d\xi$ is continuous,
+  and $|\mathcal F^{-1} K(x)| \leq \|K\|_1$ for every $x \in V$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -363,7 +431,8 @@ For $0 < a < b$ let $\chi_{a,b}$ be a smooth function on $V$ with values in $[0,
 $1$ on the closed ball of radius $a$ and to $0$ outside the ball of radius $b$. The
 Littlewood--Paley kernel is $\Phi = \mathcal F^{-1} \chi_{1,2}$ and the band-limiting kernel is
 $\Theta = \mathcal F^{-1} \chi_{2,4}$. For $k \in \N$ let $\Phi_k = \Phi_{2^k}$ and
-$\Theta_k = \Theta_{2^k}$ be their dilations, and let $\psi_0 = \Phi_0$ and
+$\Theta_k = \Theta_{2^k}$ be their dilations, that is, $\Phi_k(x) = 2^{kn} \Phi(2^k x)$ and
+$\Theta_k(x) = 2^{kn} \Theta(2^k x)$, and let $\psi_0 = \Phi_0$ and
 $\psi_j = \Phi_j - \Phi_{j-1}$ for $j \geq 1$.
 \end{definition}
 
@@ -384,11 +453,17 @@ $\psi_j = \Phi_j - \Phi_{j-1}$ for $j \geq 1$.
   Rd.integral_dilatedLpKernel, Rd.one_le_eLpNorm_lpKernel}
 \leanok
 \uses{def:lp-kernels, lem:dilate}
-The cut-offs are Schwartz functions, $\widehat\Phi = \chi_{1,2}$ and $\widehat\Theta = \chi_{2,4}$,
-and $\Phi$, $\Theta$, $\widehat\Phi$, $\widehat\Theta$ are integrable. For all $j, k, J \in \N$, the
-kernels $\Phi_k$, $\Theta_k$ and $\psi_j$ are integrable, continuous and bounded,
-$\int \Phi_k = 1$, $\|\Phi_k\|_1 = \|\Phi\|_1$, $\|\Theta_k\|_1 = \|\Theta\|_1$,
-$\|\psi_j\|_1 \leq 2 \|\Phi\|_1$, $\sum_{j=0}^J \psi_j = \Phi_J$, and $\|\Phi\|_1 \geq 1$.
+\begin{enumerate}
+  \item The cut-offs are Schwartz functions, $\widehat\Phi = \chi_{1,2}$ and
+  $\widehat\Theta = \chi_{2,4}$, and $\Phi$, $\Theta$, $\widehat\Phi$, $\widehat\Theta$ are
+  integrable.
+  \item For all $j, k \in \N$, the kernels $\Phi_k$, $\Theta_k$ and $\psi_j$ are integrable,
+  continuous and bounded.
+  \item For all $j, k \in \N$, $\int \Phi_k = 1$, $\|\Phi_k\|_1 = \|\Phi\|_1$,
+  $\|\Theta_k\|_1 = \|\Theta\|_1$ and $\|\psi_j\|_1 \leq 2 \|\Phi\|_1$.
+  \item For every $J \in \N$, $\sum_{j=0}^J \psi_j = \Phi_J$.
+  \item $\|\Phi\|_1 \geq 1$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -411,9 +486,9 @@ Finally $1 = |\int \Phi| \leq \int |\Phi| = \|\Phi\|_1$.
   Rd.fourier_lpBlockKernel_mul_dilatedBandKernel}
 \leanok
 \uses{lem:fourier-dilate, lem:fourier-conv, lem:lp-kernels-basic}
-For all $j, k \in \N$ and $\xi \in V$, $\widehat{\Phi_k}(\xi) = \chi_{1,2}(2^{-k} \xi)$ and
-$\widehat{\Theta_k}(\xi) = \chi_{2,4}(2^{-k} \xi)$, and $\widehat{\Phi_k}$, $\widehat{\Theta_k}$,
-$\widehat{\psi_j}$ are integrable. Moreover:
+Let $j, k \in \N$ and $\xi \in V$. Then $\widehat{\Phi_k}(\xi) = \chi_{1,2}(2^{-k} \xi)$ and
+$\widehat{\Theta_k}(\xi) = \chi_{2,4}(2^{-k} \xi)$, and the functions $\widehat{\Phi_k}$,
+$\widehat{\Theta_k}$, $\widehat{\psi_j}$ are integrable. Moreover:
 \begin{enumerate}
   \item $\widehat{\Phi_k}(\xi) = \widehat{\psi_k}(\xi) = 0$ if $|\xi| \geq 2^{k+1}$, and
     $\widehat{\Theta_k}(\xi) = 0$ if $|\xi| \geq 2^{k+2}$;
@@ -445,12 +520,14 @@ $|\xi| < 2^{k+2} \leq 2^{j-1}$ and $\widehat{\psi_j}(\xi) = 0$.
   Rd.four_pow_le_of_fourier_lpBlockKernel_ne_zero}
 \leanok
 \uses{def:lp-kernels, lem:lp-kernels-frequency}
-For every $j \in \N$ and every $\xi \in V$, $|\widehat{\psi_j}(\xi)| \leq 1$, and if
-$\widehat{\psi_j}(\xi) \neq 0$, then $4^j \leq 4(1 + |\xi|^2)$. For every $J \in \N$ and every
-$\xi \in V$, $\sum_{i=0}^J \widehat{\psi_i}(\xi) = \widehat{\Phi_J}(\xi)$. For every $\xi \in V$
-there is $a \in \N$ with $|\xi| < 2^{a+1}$,
-$\widehat{\psi_j}(\xi) = 0$ for every $j \notin \{a, a+1\}$, and
-$\widehat{\psi_a}(\xi) + \widehat{\psi_{a+1}}(\xi) = 1$.
+Let $\xi \in V$.
+\begin{enumerate}
+  \item For every $j \in \N$, $|\widehat{\psi_j}(\xi)| \leq 1$.
+  \item For every $j \in \N$ with $\widehat{\psi_j}(\xi) \neq 0$, $4^j \leq 4(1 + |\xi|^2)$.
+  \item For every $J \in \N$, $\sum_{i=0}^J \widehat{\psi_i}(\xi) = \widehat{\Phi_J}(\xi)$.
+  \item There is $a \in \N$ with $|\xi| < 2^{a+1}$, $\widehat{\psi_j}(\xi) = 0$ for every
+  $j \notin \{a, a+1\}$, and $\widehat{\psi_a}(\xi) + \widehat{\psi_{a+1}}(\xi) = 1$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -489,8 +566,13 @@ $K * L = \mathcal F^{-1} \widehat{K * L} = \mathcal F^{-1} \widehat M = M$.
   Rd.conv_lpBlockKernel_dilatedBandKernel}
 \leanok
 \uses{lem:conv-of-fourier, lem:lp-kernels-frequency, lem:lp-kernels-basic}
-For all $j, k \in \N$, $\Theta_{k+1} * \Theta_k = \Theta_k$ and $\Theta_j * \psi_j = \psi_j$,
-and $\psi_j * \Theta_k = 0$ if $j \geq k + 3$.
+Let $\Theta_k$ and $\psi_j$ be the dilated band-limiting kernels and the Littlewood--Paley block
+kernels of \Cref{def:lp-kernels}, and let $j, k \in \N$.
+\begin{enumerate}
+  \item $\Theta_{k+1} * \Theta_k = \Theta_k$.
+  \item $\Theta_j * \psi_j = \psi_j$.
+  \item If $j \geq k + 3$, then $\psi_j * \Theta_k = 0$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -502,7 +584,8 @@ Combine \Cref{lem:conv-of-fourier} with part (4) of \Cref{lem:lp-kernels-frequen
 \label{sec:schwartz-cutoff}
 
 In this section, in \Cref{ch:sobolev-rd} and in \Cref{ch:sobolev-domains},
-$\mathcal D(\Omega)$, for open $\Omega \subseteq V$, is the space of smooth functions
+$\mathcal D(\Omega)$, for an open subset $\Omega$ of the finite-dimensional real inner product
+space $V$, is the space of smooth functions
 $\varphi : V \to \R$ with compact support in $\Omega$, and $\mathcal S(V)$ is the space of
 complex Schwartz functions on $V$. For directions $v = (v_0, \dots, v_{k-1}) \in V^k$ let
 $\partial^v = \partial_{v_0} \cdots \partial_{v_{k-1}}$ be the iterated directional derivative,
@@ -516,9 +599,8 @@ tempered distributions.
 \label{def:test-schwartz}
 \lean{Rd.testSchwartz, Rd.testSchwartz_apply}
 \leanok
-For every open $\Omega \subseteq V$ and every test function $\varphi \in \mathcal D(\Omega)$,
-the complex function
-$x \mapsto \varphi(x)$ on $V$ is a Schwartz function, again denoted $\varphi$.
+Let $\Omega \subseteq V$ be open and $\varphi \in \mathcal D(\Omega)$ a test function. The
+complex function $x \mapsto \varphi(x)$ on $V$ is a Schwartz function, again denoted $\varphi$.
 \end{definition}
 
 \begin{lemma}[Directional derivatives commute]
@@ -530,19 +612,19 @@ $x \mapsto \varphi(x)$ on $V$ is a Schwartz function, again denoted $\varphi$.
   TestFunction.lineDerivOp_iteratedLineDerivOp_comm}
 \leanok
 \uses{def:test-schwartz}
-For every open $\Omega \subseteq V$, every Schwartz function $u$, every test function
-$\varphi \in \mathcal D(\Omega)$, all $a, b \in V$ and every $v \in V^k$,
-\[
-  \partial_a \partial_b u = \partial_b \partial_a u, \quad
-  \partial_a \partial^v u = \partial^v \partial_a u, \quad
-  \partial_a \partial_b \varphi = \partial_b \partial_a \varphi, \quad
-  \partial_a \partial^v \varphi = \partial^v \partial_a \varphi ,
-\]
-$\partial_a \varphi(x) = D\varphi(x) a$ for every $x \in V$, and $\partial^v \varphi$, as a
-Schwartz function, is the iterated derivative $\partial^v$ of the Schwartz function $\varphi$. For
-every open $\Omega' \subseteq V$ and every
-$\psi \in \mathcal D(\Omega')$ with the same values as $\varphi$, $\partial^v \psi$ and
-$\partial^v \varphi$ have the same values.
+Let $\Omega \subseteq V$ be open, $u$ a Schwartz function, $\varphi \in \mathcal D(\Omega)$ a
+test function, $a, b \in V$ and $v \in V^k$.
+\begin{enumerate}
+  \item $\partial_a \partial_b u = \partial_b \partial_a u$ and
+  $\partial_a \partial^v u = \partial^v \partial_a u$.
+  \item $\partial_a \partial_b \varphi = \partial_b \partial_a \varphi$ and
+  $\partial_a \partial^v \varphi = \partial^v \partial_a \varphi$.
+  \item $\partial_a \varphi(x) = D\varphi(x) a$ for every $x \in V$.
+  \item The test function $\partial^v \varphi$, as a Schwartz function, is the iterated
+  derivative $\partial^v$ of the Schwartz function $\varphi$.
+  \item For every open $\Omega' \subseteq V$ and every $\psi \in \mathcal D(\Omega')$ with the
+  same values as $\varphi$, $\partial^v \psi$ and $\partial^v \varphi$ have the same values.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -564,15 +646,15 @@ its values.
   TemperedDistribution.iteratedLineDerivOp_toTemperedDistributionCLM_eq}
 \leanok
 \uses{lem:directional-derivatives-commute}
-For every open $\Omega \subseteq V$, every distribution $T$ on $\Omega$, every tempered
-distribution $S$, every $\varphi \in \mathcal D(\Omega)$, every Schwartz function $u$ and every
-$v \in V^k$,
-\[
-  \partial^v T(\varphi) = (-1)^k \, T(\partial^v \varphi), \qquad
-  \partial^v S(u) = S\bigl((-1)^k \partial^v u\bigr),
-\]
-and the iterated derivative $\partial^v$ of a Schwartz function $u$ as a tempered distribution
-is the tempered distribution of the Schwartz function $\partial^v u$.
+Let $\Omega \subseteq V$ be open, $\varphi \in \mathcal D(\Omega)$, $u$ a Schwartz function and
+$v \in V^k$.
+\begin{enumerate}
+  \item For every distribution $T$ on $\Omega$, $\partial^v T(\varphi) = (-1)^k \,
+  T(\partial^v \varphi)$.
+  \item For every tempered distribution $S$, $\partial^v S(u) = S\bigl((-1)^k \partial^v u\bigr)$.
+  \item The iterated derivative $\partial^v$ of $u$ as a tempered distribution is the tempered
+  distribution of the Schwartz function $\partial^v u$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -597,8 +679,11 @@ of a Schwartz function converge to it in the topology of $\mathcal S(V)$.
   Rd.hasCompactSupport_cutoffMul, Rd.cutoffMulBound, Rd.cutoffMulConst, Rd.cutoffMulConst_nonneg}
 \leanok
 \uses{def:lp-kernels, lem:lp-kernels-basic}
-For every Schwartz function $u$ and every $N \in \N$, the cut-off of $u$ at radius $N + 1$ is the
-smooth compactly supported function
+Let $\chi_{1,2}$ be the smooth cut-off of \Cref{def:lp-kernels}, with values in $[0, 1]$, equal
+to $1$ on the closed unit ball and to $0$ outside the ball of radius $2$, and let
+$p_{k,m}(w) = \sup_x \|x\|^k \|D^m w(x)\|$ be the Schwartz seminorms. For every Schwartz function
+$u$ and every $N \in \N$, the cut-off of $u$ at radius $N + 1$ is the smooth compactly supported
+function
 \[
   \chi_N u : x \mapsto \chi_{1,2}\bigl(x / (N + 1)\bigr) \, u(x) .
 \]
@@ -607,9 +692,8 @@ For all $k, m \in \N$ and $x \in V$ let
   B_m(x) &= \|D^m u(x)\| + \sum_{i=0}^m \binom{m}{i} \, p_{0,i}(\chi_{1,2}) \,
   \|D^{m-i} u(x)\|, \\
   C_{k,m}(u) &= p_{k+1,m}(u) + \sum_{i=0}^m \binom{m}{i} \, p_{0,i}(\chi_{1,2}) \,
-  p_{k+1,m-i}(u) \geq 0,
+  p_{k+1,m-i}(u) \geq 0.
 \end{align*}
-where $p_{k,m}(w) = \sup_x \|x\|^k \|D^m w(x)\|$ are the Schwartz seminorms.
 \end{definition}
 
 \begin{lemma}[The cut-off estimate]
@@ -620,7 +704,8 @@ where $p_{k,m}(w) = \sup_x \|x\|^k \|D^m w(x)\|$ are the Schwartz seminorms.
   Rd.seminorm_sub_cutoffMul_le}
 \leanok
 \uses{def:schwartz-cutoff}
-For every Schwartz function $u$ and all $k, m, N \in \N$,
+For every Schwartz function $u$ and all $k, m, N \in \N$, the cut-off $\chi_N u$, the
+seminorm $p_{k,m}$ and the constant $C_{k,m}(u)$ of \Cref{def:schwartz-cutoff} satisfy
 \[
   p_{k,m}(u - \chi_N u) \leq \frac{C_{k,m}(u)}{N + 1} .
 \]
@@ -660,8 +745,8 @@ functions are dense in $\mathcal S(V)$.
 \lean{Rd.exists_testSchwartz_eq, Rd.eq_zero_of_testSchwartz}
 \leanok
 \uses{lem:schwartz-cutoff-tendsto, def:test-schwartz}
-For every complex normed space $F$ and every tempered distribution $T$ with values in $F$ such
-that $T(\varphi) = 0$ for every $\varphi \in \mathcal D(V)$, $T = 0$.
+Let $F$ be a complex normed space and $T$ a tempered distribution on $V$ with values in $F$. If
+$T(\varphi) = 0$ for every $\varphi \in \mathcal D(V)$, then $T = 0$.
 \end{theorem}
 
 \begin{proof}
@@ -693,7 +778,7 @@ $(1,1)$ of \Cref{ch:singular-integrals}.
 
 \section{Mixed norms}
 
-Throughout this section $(X, \mu)$ is a measure space, $I$ a countable set, and
+In this section $(X, \mu)$ is a measure space, $I$ a countable set, and
 $g = (g_i)_{i \in I}$ a family of measurable functions $g_i : X \to [0, \infty]$. The two mixed
 norms of $g$ are
 \[
@@ -701,7 +786,9 @@ norms of $g$ are
   \qquad
   \|g\|_{\ell_q(L_p)} = \bigl\| (\|g_i\|_{L_p})_{i \in I} \bigr\|_{\ell_q},
 \]
-with the $\ell_q$ norm of \Cref{def:lq-norm}. All functions take values in $[0, \infty]$, so
+with $\|a\|_{\ell_q} = (\sum_{i \in I} a_i^q)^{1/q}$ for $0 < q < \infty$ and
+$\|a\|_{\ell_\infty} = \sup_{i \in I} a_i$ (\Cref{def:lq-norm}). All functions take values in
+$[0, \infty]$, so
 every integral, series and norm has a value and no integrability conditions appear. The $L_p$
 norm of a function that is not almost everywhere measurable is $\infty$, so Minkowski's
 inequality for series (\Cref{lem:lp-series-minkowski}) and the bound
@@ -714,14 +801,15 @@ $g$ of functions $g_i : X \to [0, \infty]$: their right sides are then $\infty$.
   ENNReal.lqNorm_fun_rpow, MeasureTheory.aemeasurable_lqNorm_comp}
 \leanok
 \uses{def:lq-norm}
-For every almost everywhere strongly measurable $g$ on $X$ with values in a normed space or in
-$[0, \infty]$ and every $0 < p < \infty$, $\|g\|_p^p = \int \|g\|^p \, d\mu$; in particular
-$\|h\|_p^p = \int h^p \, d\mu$ for every measurable $h : X \to [0, \infty]$.
-
-For every family $a$ in $[0, \infty]$ indexed by $I$, every $0 < u \leq \infty$ and every
-$r > 0$, $\|(a_i^r)_i\|_{\ell_u} = \|a\|_{\ell_{ur}}^r$.
-
-For every $0 < q \leq \infty$ the function $x \mapsto \|(g_i(x))_i\|_{\ell_q}$ is measurable.
+\begin{enumerate}
+  \item Let $0 < p < \infty$. For every almost everywhere strongly measurable $g$ on $X$ with
+  values in a normed space or in $[0, \infty]$, $\|g\|_p^p = \int \|g\|^p \, d\mu$; in
+  particular $\|h\|_p^p = \int h^p \, d\mu$ for every measurable $h : X \to [0, \infty]$.
+  \item For every family $a$ in $[0, \infty]$ indexed by $I$, every $0 < u \leq \infty$ and
+  every $r > 0$, $\|(a_i^r)_i\|_{\ell_u} = \|a\|_{\ell_{ur}}^r$.
+  \item For every $0 < q \leq \infty$ the function $x \mapsto \|(g_i(x))_i\|_{\ell_q}$ is
+  measurable.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -740,13 +828,16 @@ measurable functions for $0 < q < \infty$.
   MeasureTheory.lqNorm_lintegral_le, MeasureTheory.lqNorm_lintegral_le_eLpNorm}
 \leanok
 \uses{def:lq-norm}
-For every $1 \leq u \leq \infty$,
-\[
-  \Bigl\| \Bigl( \int_X g_i \, d\mu \Bigr)_{i \in I} \Bigr\|_{\ell_u}
-  \leq \int_X \|(g_i(x))_{i \in I}\|_{\ell_u} \, d\mu(x) .
-\]
-If $\mu$ is a probability measure, then for every $1 \leq p \leq \infty$ the left side is at most
-$\bigl\| x \mapsto \|(g_i(x))_{i \in I}\|_{\ell_u} \bigr\|_{L_p(\mu)}$.
+Let $1 \leq u \leq \infty$.
+\begin{enumerate}
+  \item The family $g$ satisfies
+  \[
+    \Bigl\| \Bigl( \int_X g_i \, d\mu \Bigr)_{i \in I} \Bigr\|_{\ell_u}
+    \leq \int_X \|(g_i(x))_{i \in I}\|_{\ell_u} \, d\mu(x) .
+  \]
+  \item If $\mu$ is a probability measure, then for every $1 \leq p \leq \infty$ the left side
+  of (1) is at most $\bigl\| x \mapsto \|(g_i(x))_{i \in I}\|_{\ell_u} \bigr\|_{L_p(\mu)}$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -770,9 +861,13 @@ probability space the integral is the $L_1$ norm, which is at most the $L_p$ nor
 \label{lem:cancel-conjugate-power}
 \lean{ENNReal.le_rpow_mul_of_le_mul_rpow, ENNReal.HolderConjugate.lt_two_of_two_lt}
 \leanok
-For all conjugate exponents $1 < u, u' < \infty$ and all $X, K, A \in [0, \infty]$ with
-$X < \infty$ and $X \leq K A^{1/u} X^{1/u'}$, $X \leq K^u A$. For all $p, q \in [1, \infty]$
-with $1/p + 1/q = 1$ and $p > 2$, $q < 2$.
+Let $1 < u, u' < \infty$ and $p, q \in [1, \infty]$ be pairs of conjugate exponents:
+$1/u + 1/u' = 1$ and $1/p + 1/q = 1$.
+\begin{enumerate}
+  \item For all $X, K, A \in [0, \infty]$ with $X < \infty$ and $X \leq K A^{1/u} X^{1/u'}$,
+  $X \leq K^u A$.
+  \item If $p > 2$, then $q < 2$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -789,10 +884,13 @@ statement, $1/q = 1 - 1/p > 1/2$.
 \leanok
 \uses{lem:lp-norm-nonnegative, lem:lp-norm-homogeneity, lem:lp-series-minkowski,
   lem:minkowski-integral-lq, lem:lq-basic}
-For every $0 < p < \infty$,
-$\|g\|_{L_p(\ell_p)} = \|g\|_{\ell_p(L_p)}$. For all $0 < p \leq q \leq \infty$,
-$\|g\|_{\ell_q(L_p)} \leq \|g\|_{L_p(\ell_q)}$. For all $0 < q \leq p < \infty$,
-$\|g\|_{L_p(\ell_q)} \leq \|g\|_{\ell_q(L_p)}$.
+Let $g = (g_i)_{i \in I}$ be a countable family of measurable functions
+$g_i \colon X \to [0, \infty]$.
+\begin{enumerate}
+  \item For every $0 < p < \infty$, $\|g\|_{L_p(\ell_p)} = \|g\|_{\ell_p(L_p)}$.
+  \item For all $0 < p \leq q \leq \infty$, $\|g\|_{\ell_q(L_p)} \leq \|g\|_{L_p(\ell_q)}$.
+  \item For all $0 < q \leq p < \infty$, $\|g\|_{L_p(\ell_q)} \leq \|g\|_{\ell_q(L_p)}$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -822,15 +920,17 @@ by \Cref{lem:lp-series-minkowski}.
   MeasureTheory.lqNorm_max_dyadicWeight_le}
 \leanok
 \uses{thm:mixed-norms, lem:lp-norm-nonnegative, lem:lp-norm-homogeneity, lem:lq-basic}
-For all $1 \leq p < \infty$ and $1 \leq q \leq \infty$,
-\[
-  \|g\|_{\ell_{\max(p,q)}(L_p)} \leq \|g\|_{L_p(\ell_q)} \leq \|g\|_{\ell_{\min(p,q)}(L_p)} .
-\]
-For every normed group $E$, all measurable functions $u_j : X \to E$ and all weights
-$w_j \in [0, \infty]$, indexed by $j \in I$, the family $g_j = w_j \|u_j(\cdot)\|_E$ satisfies
-$\|g_j\|_p = w_j \|u_j\|_p$ for every $0 < p \leq \infty$, the two inequalities above, and
-$\|g\|_{L_p(\ell_p)} = \|g\|_{\ell_p(L_p)}$ for $0 < p < \infty$. This holds in particular for
-$I = \N$ and the weights $w_j = 2^{js}$ with $s \in \R$.
+\begin{enumerate}
+  \item For all $1 \leq p < \infty$ and $1 \leq q \leq \infty$,
+  \[
+    \|g\|_{\ell_{\max(p,q)}(L_p)} \leq \|g\|_{L_p(\ell_q)} \leq \|g\|_{\ell_{\min(p,q)}(L_p)} .
+  \]
+  \item Let $E$ be a normed group, and for $j \in I$ let $u_j : X \to E$ be measurable and
+  $w_j \in [0, \infty]$ a weight. The family $g_j = w_j \|u_j(\cdot)\|_E$ satisfies
+  $\|g_j\|_p = w_j \|u_j\|_p$ for every $0 < p \leq \infty$, the two inequalities of (1), and
+  $\|g\|_{L_p(\ell_p)} = \|g\|_{\ell_p(L_p)}$ for $0 < p < \infty$. This holds in particular for
+  $I = \N$ and the weights $w_j = 2^{js}$ with $s \in \R$.
+\end{enumerate}
 \end{corollary}
 
 \begin{proof}
@@ -849,9 +949,9 @@ and $\ell_{\min(p,q)}$, with equality for $q = p$.
 \label{lem:limits-of-pointwise-bounds}
 \lean{MeasureTheory.ae_le_of_le_add_of_tendsto_eLpNorm}
 \leanok
-For every $0 < p \leq \infty$, all measurable $u, v : X \to [0, \infty]$ and every sequence of
-functions $w_J : X \to [0, \infty]$ with $u \leq v + w_J$ almost everywhere for every $J$ and
-$\|w_J\|_p \to 0$, we have $u \leq v$ almost everywhere.
+Let $0 < p \leq \infty$, let $u, v : X \to [0, \infty]$ be measurable, and let
+$w_J : X \to [0, \infty]$, $J \in \N$, be functions with $\|w_J\|_p \to 0$. If
+$u \leq v + w_J$ almost everywhere for every $J$, then $u \leq v$ almost everywhere.
 \end{lemma}
 
 \begin{proof}
@@ -869,9 +969,9 @@ groups.
 \label{lem:lp-limits-pointwise}
 \lean{MeasureTheory.ae_enorm_le_of_tendsto_Lp}
 \leanok
-Let $(X, \mu)$ be a measure space, $E$ a normed group and $1 \leq p \leq \infty$. For every
-$F \in L_p(X; E)$, every sequence $(G_J)_{J \in \N}$ in $L_p(X; E)$ with $G_J \to F$ in $L_p$
-and every $v : X \to [0, \infty]$ with $|G_J| \leq v$ almost everywhere for every $J$, we have
+Let $(X, \mu)$ be a measure space, $E$ a normed group and $1 \leq p \leq \infty$, and let
+$F \in L_p(X; E)$ and $(G_J)_{J \in \N}$ a sequence in $L_p(X; E)$ with $G_J \to F$ in $L_p$.
+If $v : X \to [0, \infty]$ satisfies $|G_J| \leq v$ almost everywhere for every $J$, then
 $|F| \leq v$ almost everywhere.
 \end{lemma}
 
@@ -891,14 +991,13 @@ on $T G_J$ passes to $T f$.
   MeasureTheory.enorm_le_dyadicWeight_neg_mul_eLpNorm_lqNorm}
 \leanok
 \uses{lem:lq-basic}
-For every measure space $(X, \mu)$, every normed group $E$, all $0 < p, q \leq \infty$, every
-$s \in \R$, every family $h_i \in L_p(X; E)$, $i \in \N$, and every $j \in \N$,
+Let $(X, \mu)$ be a measure space, $E$ a normed group, $0 < p, q \leq \infty$, $s \in \R$, and
+$h_i \in L_p(X; E)$ for $i \in \N$, and write
+$A = \bigl\| x \mapsto \|(2^{is} |h_i(x)|)_i\|_{\ell_q} \bigr\|_p$. Then for every $j \in \N$,
 \[
-  2^{js} \|h_j\|_p \leq \bigl\| x \mapsto \|(2^{is} |h_i(x)|)_i\|_{\ell_q} \bigr\|_p
-\]
-and
-\[
-  \|h_j\|_p \leq 2^{-js} \, \bigl\| x \mapsto \|(2^{is} |h_i(x)|)_i\|_{\ell_q} \bigr\|_p .
+  2^{js} \|h_j\|_p \leq A
+  \qquad\text{and}\qquad
+  \|h_j\|_p \leq 2^{-js} A .
 \]
 \end{lemma}
 
@@ -915,28 +1014,31 @@ Pointwise $2^{js} |h_j(x)| \leq \|(2^{is} |h_i(x)|)_i\|_{\ell_q}$ (\Cref{lem:lq-
   MeasureTheory.tendsto_eLpNorm_lqNorm_ite_le}
 \leanok
 \uses{lem:lq-basic, lem:lp-norm-nonnegative}
-For every measure space $(X, \mu)$, every $0 < p \leq \infty$, every $0 < q \leq \infty$, every
-set $P \subseteq \N$ and all measurable $g_j \colon X \to [0, \infty]$, $j \in \N$, the function
-$x \mapsto \|(\mathbf 1_P(j) \, g_j(x))_j\|_{\ell_q}$ is measurable and
-\[
-  \bigl\| x \mapsto \|(\mathbf 1_P(j) \, g_j(x))_j\|_{\ell_q} \bigr\|_p
-  \leq \bigl\| x \mapsto \|(g_j(x))_j\|_{\ell_q} \bigr\|_p .
-\]
-Let $0 < p < \infty$ and $0 < q < \infty$. For every sequence $a$ in $[0, \infty]$ with
-$\|a\|_{\ell_q} < \infty$,
-\[
-  \|(0, \dots, 0, a_N, a_{N+1}, \dots)\|_{\ell_q} \to 0 \qquad (N \to \infty) ,
-\]
-and hence $a_N \to 0$. For every measure space $(X, \mu)$ and all measurable
-$g_j \colon X \to [0, \infty]$, $j \in \N$, with
-$\bigl\| x \mapsto \|(g_j(x))_j\|_{\ell_q} \bigr\|_p < \infty$, the tails
-\[
-  G_N(x) = \|(0, \dots, 0, g_N(x), g_{N+1}(x), \dots)\|_{\ell_q}
-\]
-satisfy
-\[
-  \int_X G_N^p \, d\mu \to 0 \quad \text{and} \quad \|G_N\|_p \to 0 \qquad (N \to \infty) .
-\]
+Let $(X, \mu)$ be a measure space, $0 < p \leq \infty$ and $0 < q \leq \infty$, and let
+$g_j \colon X \to [0, \infty]$, $j \in \N$, be measurable.
+\begin{enumerate}
+  \item For every set $P \subseteq \N$, the function
+  $x \mapsto \|(\mathbf 1_P(j) \, g_j(x))_j\|_{\ell_q}$ is measurable and
+  \[
+    \bigl\| x \mapsto \|(\mathbf 1_P(j) \, g_j(x))_j\|_{\ell_q} \bigr\|_p
+    \leq \bigl\| x \mapsto \|(g_j(x))_j\|_{\ell_q} \bigr\|_p .
+  \]
+  \item Let $q < \infty$. For every sequence $a$ in $[0, \infty]$ with
+  $\|a\|_{\ell_q} < \infty$,
+  \[
+    \|(0, \dots, 0, a_N, a_{N+1}, \dots)\|_{\ell_q} \to 0 \qquad (N \to \infty) ,
+  \]
+  and hence $a_N \to 0$.
+  \item Let $p < \infty$ and $q < \infty$, and let
+  $\bigl\| x \mapsto \|(g_j(x))_j\|_{\ell_q} \bigr\|_p < \infty$. Then the tails
+  \[
+    G_N(x) = \|(0, \dots, 0, g_N(x), g_{N+1}(x), \dots)\|_{\ell_q}
+  \]
+  satisfy
+  \[
+    \int_X G_N^p \, d\mu \to 0 \quad \text{and} \quad \|G_N\|_p \to 0 \qquad (N \to \infty) .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1037,7 +1139,7 @@ monotonicity of the $L_p$ norm.
 
 The Calder\'on--Zygmund decomposition stops at dyadic cubes of every size, so the cubes come in
 all integer levels; the dyadic cells of \Cref{def:dyadic-cells} are the cubes of natural level.
-Throughout, $V$ is a finite-dimensional real inner product space of dimension $n$ with Lebesgue
+In this section $V$ is a finite-dimensional real inner product space of dimension $n$ with Lebesgue
 measure $|\cdot|$, $(b_i)_{i=1}^n$ is a fixed orthonormal basis of $V$, the basis of the dyadic
 grid, $x_i = \langle b_i, x \rangle$ are the coordinates of $x \in V$, and for a measure $\mu$
 and a set $Q$, $F_Q = \mu(Q)^{-1} \int_Q F \, d\mu$ is the average of $F$ over $Q$ (with
@@ -1083,17 +1185,21 @@ Lebesgue measure, and Lebesgue measure on $\R^n$ does not depend on the norm.
   Rd.volume_zcell_lt_top, Rd.volume_real_zcell}
 \leanok
 \uses{def:dyadic-cubes}
-For every $y \in V$ every coordinate of $y$ is at most $\|y\|$ in modulus. For every $k \in \Z$,
-every $m \in \Z^n$ and every $x \in V$, the $i$-th coordinate of
-$x - c_{k,m}$ is $(2^k x_i - m_i - 1/2) 2^{-k}$. For every $k \in \Z$, every $m \in \Z^n$ and
-every $x \in Q_{k,m}$, every coordinate of $x - c_{k,m}$ is at most $2^{-k}/2$ in modulus and
-$\|x - c_{k,m}\| \leq n 2^{-k}$. For every $k \in \Z$ and every $m \in \Z^n$,
-\[
-  Q_{k,m} = \{x \in V : m_i 2^{-k} \leq x_i < (m_i + 1) 2^{-k} \text{ for all } i\},
-\]
-$B(c_{k,m}, 2^{-k}/2) \subseteq Q_{k,m} \subseteq \bar B(c_{k,m}, n 2^{-k})$ and
-$|Q_{k,m}| = 2^{-kn}$. For every $k \in \Z$ the cubes of level $k$ are pairwise disjoint and
-cover $V$.
+Let $k \in \Z$ and $m \in \Z^n$.
+\begin{enumerate}
+  \item For every $y \in V$ every coordinate of $y$ is at most $\|y\|$ in modulus.
+  \item For every $x \in V$, the $i$-th coordinate of $x - c_{k,m}$ is
+  $(2^k x_i - m_i - 1/2) 2^{-k}$.
+  \item For every $x \in Q_{k,m}$, every coordinate of $x - c_{k,m}$ is at most $2^{-k}/2$ in
+  modulus, and $\|x - c_{k,m}\| \leq n 2^{-k}$.
+  \item The cube is the box
+  \[
+    Q_{k,m} = \{x \in V : m_i 2^{-k} \leq x_i < (m_i + 1) 2^{-k} \text{ for all } i\} .
+  \]
+  \item $B(c_{k,m}, 2^{-k}/2) \subseteq Q_{k,m} \subseteq \bar B(c_{k,m}, n 2^{-k})$ and
+  $|Q_{k,m}| = 2^{-kn}$.
+  \item The cubes of level $k$ are pairwise disjoint and cover $V$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1121,18 +1227,19 @@ preserves the volume (\Cref{lem:grid-coordinates}).
 \leanok
 \uses{def:dyadic-cubes, lem:dyadic-cubes}
 For $m \in \Z^n$ let $\hat m = (\lfloor m_i / 2 \rfloor)_i$, and let $m^{(l)}$ be the result of
-$l$ applications of $m \mapsto \hat m$. For every $k \in \Z$, every $l \in \N$ and every
-$m \in \Z^n$,
-\[
-  Q_{k+1,m} \subseteq Q_{k,\hat m}, \qquad |Q_{k,\hat m}| = 2^n |Q_{k+1,m}|, \qquad
-  Q_{k+l,m} \subseteq Q_{k,m^{(l)}}.
-\]
-For every $k \in \Z$, every $l \in \N$ and all $m, m' \in \Z^n$,
-$|Q_{k-l,m'}| = 2^{ln} |Q_{k,m}|$. For every $k \in \Z$, every $l \in \N$ and every $x \in V$,
-the index of $Q_{k-l}(x)$ is $p^{(l)}$, where $p = (\lfloor 2^k x_i \rfloor)_i$ is the index of
-$Q_k(x)$. For all integers
-$k \leq k'$ and all $m, m' \in \Z^n$, either $Q_{k',m'} \subseteq Q_{k,m}$ or
-$Q_{k',m'} \cap Q_{k,m} = \emptyset$.
+$l$ applications of $m \mapsto \hat m$. Let $k \in \Z$ and $l \in \N$.
+\begin{enumerate}
+  \item For every $m \in \Z^n$,
+  \[
+    Q_{k+1,m} \subseteq Q_{k,\hat m}, \qquad |Q_{k,\hat m}| = 2^n |Q_{k+1,m}|, \qquad
+    Q_{k+l,m} \subseteq Q_{k,m^{(l)}}.
+  \]
+  \item For all $m, m' \in \Z^n$, $|Q_{k-l,m'}| = 2^{ln} |Q_{k,m}|$.
+  \item For every $x \in V$, the index of $Q_{k-l}(x)$ is $p^{(l)}$, where
+  $p = (\lfloor 2^k x_i \rfloor)_i$ is the index of $Q_k(x)$.
+  \item For every integer $k' \geq k$ and all $m, m' \in \Z^n$, either
+  $Q_{k',m'} \subseteq Q_{k,m}$ or $Q_{k',m'} \cap Q_{k,m} = \emptyset$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1148,14 +1255,17 @@ $Q_{k,m}$ or disjoint from it.
 \label{lem:average-subset}
 \lean{Rd.abs_setAverage_sub_le, Rd.setLAverage_eq_ofReal_setAverage}
 \leanok
-For every measure space $(X, \mu)$, all sets $Q \subseteq B \subseteq X$ with $\mu(Q) > 0$ and
-$\mu(B) < \infty$, every $F : X \to \R$ integrable on $B$ and every $c \in \R$,
-\[
-  |F_Q - c| \leq \frac{\mu(B)}{\mu(Q)} \, (|F - c|)_B .
-\]
-For every measure space $(X, \mu)$, every set $Q \subseteq X$ and every $G : X \to [0, \infty]$,
-almost everywhere measurable on $Q$ with $\int_Q G \, d\mu < \infty$, the average $G_Q$ equals the
-average over $Q$ of the real function equal to $G$ where $G < \infty$ and to $0$ elsewhere.
+Let $(X, \mu)$ be a measure space.
+\begin{enumerate}
+  \item For all sets $Q \subseteq B \subseteq X$ with $\mu(Q) > 0$ and $\mu(B) < \infty$, every
+  $F : X \to \R$ integrable on $B$ and every $c \in \R$,
+  \[
+    |F_Q - c| \leq \frac{\mu(B)}{\mu(Q)} \, (|F - c|)_B .
+  \]
+  \item Let $Q \subseteq X$, and let $G : X \to [0, \infty]$ be almost everywhere measurable on
+  $Q$ with $\int_Q G \, d\mu < \infty$. Then the average $G_Q$ equals the average over $Q$ of the
+  real function equal to $G$ where $G < \infty$ and to $0$ elsewhere.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1172,13 +1282,16 @@ everywhere on $Q$, so both functions have the same integral over $Q$ (Mathlib's
   Rd.ae_tendsto_average_cubeAt, Rd.ae_le_of_forall_laverage_le}
 \leanok
 \uses{def:dyadic-cubes, lem:dyadic-cubes, lem:average-subset}
-For every locally integrable $F : V \to \R$ and almost every $x \in V$,
-\[
-  F_{Q_k(x)} \to F(x) \qquad (k \to \infty, \ k \in \N) .
-\]
-For every almost everywhere measurable $G : V \to [0, \infty]$ with $\int G < \infty$ and every
-$t \in [0, \infty]$, almost every $x \in V$ with $G_{Q_k(x)} \leq t$ for all $k \in \N$
-satisfies $G(x) \leq t$.
+Let $Q_k(x)$ be the dyadic cube of level $k$ that contains $x$ (\Cref{def:dyadic-cubes}).
+\begin{enumerate}
+  \item For every locally integrable $F : V \to \R$ and almost every $x \in V$,
+  \[
+    F_{Q_k(x)} \to F(x) \qquad (k \to \infty, \ k \in \N) .
+  \]
+  \item Let $G : V \to [0, \infty]$ be almost everywhere measurable with $\int G < \infty$, and
+  let $t \in [0, \infty]$. Then almost every $x \in V$ with $G_{Q_k(x)} \leq t$ for all
+  $k \in \N$ satisfies $G(x) \leq t$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -1200,7 +1313,7 @@ elsewhere; $G$ is finite almost everywhere, so the averages of $F$ over the cube
 \section{The Hardy--Littlewood maximal function}
 
 The maximal function is the tool that turns pointwise bounds of convolutions into $L_p$ bounds
-when the $\ell_q$ norm over the levels is taken before the $L_p$ norm. As in the previous section,
+when the $\ell_q$ norm over the levels is taken before the $L_p$ norm. In this section
 $V$ is a finite-dimensional real inner product space of dimension $n$ with Lebesgue measure
 $|\cdot|$, and $B(x, r)$ and $\bar B(x, r)$ are the open and the closed ball. All functions in
 this section take values in $[0, \infty]$, so every integral has a value; for a function that
@@ -1217,9 +1330,13 @@ For $g : V \to [0, \infty]$ and $x \in V$,
 \[
   M g(x) = \sup_{r > 0} \frac{1}{|B(0, r)|} \int_{B(x, r)} g(y) \, dy \in [0, \infty] .
 \]
-For every $r > 0$, $0 < |B(0, r)| < \infty$. For every $g$, every $x \in V$ and every $r > 0$,
-$\int_{B(x,r)} g \leq |B(0,r)| \, M g(x)$, and for every $c \in [0, \infty]$ with
-$\int_{B(x,r)} g \leq |B(0,r)| \, c$ for all $r > 0$, $M g(x) \leq c$.
+\begin{enumerate}
+  \item For every $r > 0$, $0 < |B(0, r)| < \infty$.
+  \item For every $g$, every $x \in V$ and every $r > 0$,
+  $\int_{B(x,r)} g \leq |B(0,r)| \, M g(x)$.
+  \item For every $g$, every $x \in V$ and every $c \in [0, \infty]$ with
+  $\int_{B(x,r)} g \leq |B(0,r)| \, c$ for all $r > 0$, $M g(x) \leq c$.
+\end{enumerate}
 \end{definition}
 
 The normalisation by $|B(0, r)| = |B(x, r)|$ keeps the factor independent of $x$.
@@ -1228,9 +1345,11 @@ The normalisation by $|B(0, r)| = |B(x, r)|$ keeps the factor independent of $x$
 \label{lem:dyadic-ball-volume}
 \lean{Rd.volume_ball_div_two_pow, Rd.volume_closedBall_div_two_pow}
 \leanok
-Let $|B_1| = |B(0, 1)|$. For every $j \in \N$ and every $z \in V$: for every $\rho > 0$,
-$|B(z, \rho 2^{-j})| = \rho^n |B_1| 2^{-jn}$, and for every $d \geq 0$,
-$|\bar B(z, d 2^{-j})| = d^n |B_1| 2^{-jn}$.
+Let $|B_1| = |B(0, 1)|$, $j \in \N$ and $z \in V$.
+\begin{enumerate}
+  \item For every $\rho > 0$, $|B(z, \rho 2^{-j})| = \rho^n |B_1| 2^{-jn}$.
+  \item For every $d \geq 0$, $|\bar B(z, d 2^{-j})| = d^n |B_1| 2^{-jn}$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1259,10 +1378,10 @@ $s \in [0, \infty]$ and every set $S \subseteq V$:
   \item if $g \leq s$ almost everywhere, then $M g \leq s$; in particular $M g \leq \|g\|_\infty$;
   \item if $g = h$ almost everywhere, then $M g = M h$;
   \item if $g$ is measurable, then $M g(x) \leq M(\mathbf 1_{\{g > s\}} g)(x) + s$;
-  \item if $n = 0$, then $M g = g$.
+  \item if $n = 0$, then $M g = g$;
+  \item for every increasing sequence $(g_N)_{N \in \N}$ of almost everywhere measurable
+    functions $g_N : V \to [0, \infty]$, $M(\sup_N g_N) = \sup_N M g_N$.
 \end{enumerate}
-For every increasing sequence $(g_N)_{N \in \N}$ of almost everywhere measurable functions
-$g_N : V \to [0, \infty]$, $M(\sup_N g_N) = \sup_N M g_N$.
 \end{lemma}
 
 \begin{proof}
@@ -1281,9 +1400,11 @@ one-point space.
   Rd.measurable_maximalFunction}
 \leanok
 \uses{def:maximal-function}
-For every $g : V \to [0, \infty]$ and every $r \in \R$, the function
-$x \mapsto \int_{B(x,r)} g$ is lower semicontinuous. For every $g : V \to [0, \infty]$, $M g$ is
-lower semicontinuous, hence measurable.
+Let $g : V \to [0, \infty]$.
+\begin{enumerate}
+  \item For every $r \in \R$, the function $x \mapsto \int_{B(x,r)} g$ is lower semicontinuous.
+  \item The maximal function $M g$ is lower semicontinuous, hence measurable.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1343,12 +1464,17 @@ $C_{n,N}$ is the same for every level $j$.
   Rd.volume_maximalFunction_gt_le}
 \leanok
 \uses{def:maximal-function, lem:maximal-function-basic}
-For all $g, w : V \to [0, \infty]$ and every $t \in (0, \infty]$,
-\[
-  \int_{\{M g > t\}} w(x) \, dx \leq \frac{5^n}{t} \int g(x) \, M w(x) \, dx,
-  \qquad
-  |\{M g > t\}| \leq \frac{5^n}{t} \int g(x) \, dx .
-\]
+Let $g, w : V \to [0, \infty]$ and $t \in (0, \infty]$.
+\begin{enumerate}
+  \item With the weight $w$,
+  \[
+    \int_{\{M g > t\}} w(x) \, dx \leq \frac{5^n}{t} \int g(x) \, M w(x) \, dx .
+  \]
+  \item Without weight,
+  \[
+    |\{M g > t\}| \leq \frac{5^n}{t} \int g(x) \, dx .
+  \]
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -1390,16 +1516,19 @@ exhaustion in $R$ takes the place of a bound of the radii by $\int g$.
 \leanok
 \uses{thm:maximal-weak-type, lem:maximal-function-basic, lem:maximal-function-measurable,
   lem:layer-cake, lem:power-integrals}
-Let $1 < p < \infty$ and $C_{n,p} = p \, 2^p \, 5^n / (p - 1)$. For all almost everywhere
-measurable $g, w : V \to [0, \infty]$,
-\[
-  \int (M g)^p \, w \leq C_{n,p} \int g^p \, M w .
-\]
-For every $g : V \to [0, \infty]$,
-\[
-  \|M g\|_p \leq C_{n,p}^{1/p} \|g\|_p .
-\]
-For every $g : V \to [0, \infty]$ with $\|g\|_p < \infty$, $M g$ is finite almost everywhere.
+Let $1 < p < \infty$ and $C_{n,p} = p \, 2^p \, 5^n / (p - 1)$.
+\begin{enumerate}
+  \item For all almost everywhere measurable $g, w : V \to [0, \infty]$,
+  \[
+    \int (M g)^p \, w \leq C_{n,p} \int g^p \, M w .
+  \]
+  \item For every $g : V \to [0, \infty]$,
+  \[
+    \|M g\|_p \leq C_{n,p}^{1/p} \|g\|_p .
+  \]
+  \item For every $g : V \to [0, \infty]$ with $\|g\|_p < \infty$, $M g$ is finite almost
+  everywhere.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -1431,24 +1560,31 @@ applied at an exponent other than $p$.
 
 \section{The Calder\'on--Zygmund decomposition}
 
-The Calder\'on--Zygmund decomposition splits $V$ at a height $t$ into a union $\Omega$ of disjoint
-dyadic cubes, on which $G$ has average comparable to $t$, and its complement, on which $G \leq t$
-almost everywhere if $n \geq 1$, $t > 0$ and $G$ is almost everywhere measurable with
-$\int G < \infty$. The Fefferman--Stein inequality applies it to the $\ell_q$ norm of a family
-of functions. As in \Cref{def:dyadic-cubes}, $Q_{k,m}$ is the dyadic cube of level $k$ and
-index $m$, $m^{(l)}$ the index of its ancestor $l$ levels up (\Cref{lem:dyadic-cubes-nested}),
-and $G_Q$ the average of $G$ over $Q$. Throughout, $G : V \to [0, \infty]$ and
-$t \in [0, \infty]$; a cube $Q$ is \emph{big} if $G_Q > t$.
+In this section $V$ is a finite-dimensional real inner product space of dimension $n$ with
+Lebesgue measure $|\cdot|$ and coordinates $x_i = \langle b_i, x \rangle$ in a fixed orthonormal
+basis $(b_i)_{i=1}^n$, $G : V \to [0, \infty]$ and $t \in [0, \infty]$. The dyadic cube of
+level $k \in \Z$ and index $m \in \Z^n$ is
+$Q_{k,m} = \{x \in V : \lfloor 2^k x_i \rfloor = m_i \text{ for all } i\}$, with centre $c_{k,m}$
+(\Cref{def:dyadic-cubes}), $m^{(l)}$ is the index of its ancestor $l$ levels up
+(\Cref{lem:dyadic-cubes-nested}), and $G_Q = |Q|^{-1} \int_Q G$ is the average of $G$ over $Q$;
+a cube $Q$ is \emph{big} if $G_Q > t$. The Calder\'on--Zygmund decomposition splits $V$ at the
+height $t$ into a union $\Omega$ of disjoint dyadic cubes, on which $G$ has average comparable
+to $t$, and its complement, on which $G \leq t$ almost everywhere if $n \geq 1$, $t > 0$ and $G$
+is almost everywhere measurable with $\int G < \infty$. The Fefferman--Stein inequality applies
+it to the $\ell_q$ norm of a family of functions.
 
 \begin{lemma}[Coarse cubes are not big]
 \label{lem:coarse-cubes-not-big}
 \lean{Rd.lt_setLAverage_zcell_iff, Rd.exists_forall_setLAverage_zcell_sub_le}
 \leanok
 \uses{def:dyadic-cubes, lem:dyadic-cubes, lem:dyadic-cubes-nested}
-For every $G : V \to [0, \infty]$, every $t \in [0, \infty]$ and every cube $Q$, $G_Q > t$ holds
-if and only if $t \, |Q| < \int_Q G$. If $n \geq 1$, then for every $G : V \to [0, \infty]$ with
-$\int G < \infty$, every $t \in (0, \infty]$ and every $k \in \Z$ there is $B \in \N$ such that
-$G_{Q_{k-l,m'}} \leq t$ for every integer $l > B$ and every $m' \in \Z^n$.
+\begin{enumerate}
+  \item For every $G : V \to [0, \infty]$, every $t \in [0, \infty]$ and every cube $Q$,
+  $G_Q > t$ holds if and only if $t \, |Q| < \int_Q G$.
+  \item Let $n \geq 1$, let $G : V \to [0, \infty]$ with $\int G < \infty$, and let
+  $t \in (0, \infty]$. For every $k \in \Z$ there is $B \in \N$ such that
+  $G_{Q_{k-l,m'}} \leq t$ for every integer $l > B$ and every $m' \in \Z^n$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1468,14 +1604,18 @@ $n \geq 1$.
   Rd.measurableSet_czEnlarged, Rd.zcell_subset_czSet, Rd.czSet_subset_czEnlarged}
 \leanok
 \uses{def:dyadic-cubes, lem:dyadic-cubes, lem:dyadic-cubes-nested}
-A pair $(k, m) \in \Z \times \Z^n$ is a maximal big cube of $G$ at height $t$ if
+Let $G : V \to [0, \infty]$ and $t \in [0, \infty]$. A pair $(k, m) \in \Z \times \Z^n$ is a
+maximal big cube of $G$ at height $t$ if $Q_{k,m}$ is big and none of its ancestors is big:
 $G_{Q_{k,m}} > t$ and $G_{Q_{k-l,m^{(l)}}} \leq t$ for every integer $l \geq 1$. The exceptional
 set $\Omega$ is the union of the maximal big cubes $Q_{k,m}$, and the enlarged exceptional set is
 \[
   \Omega^* = \bigcup_{(k, m) \text{ maximal big}} \bar B\bigl(c_{k,m}, 2 n 2^{-k}\bigr) .
 \]
-There are countably many maximal big cubes, $\Omega$ and $\Omega^*$ are measurable, and every
-maximal big cube lies in $\Omega \subseteq \Omega^*$.
+\begin{enumerate}
+  \item There are countably many maximal big cubes.
+  \item $\Omega$ and $\Omega^*$ are measurable.
+  \item Every maximal big cube lies in $\Omega$, and $\Omega \subseteq \Omega^*$.
+\end{enumerate}
 \end{definition}
 
 The inclusion $\Omega \subseteq \Omega^*$ holds since $Q_{k,m} \subseteq \bar B(c_{k,m}, n 2^{-k})$
@@ -1490,16 +1630,21 @@ a distance greater than $n 2^{-k}$ from each maximal big cube $Q_{k,m}$.
 \leanok
 \uses{def:dyadic-cubes, lem:dyadic-cubes, lem:dyadic-cubes-nested, def:calderon-zygmund-cubes,
   lem:coarse-cubes-not-big, thm:lebesgue-differentiation-cubes}
-For every $G : V \to [0, \infty]$ and every $t \in [0, \infty]$, with $0^{-1} = \infty$, the
-maximal big cubes of $G$ at height $t$ are pairwise disjoint, every point of $V$ lies in at most
-one of them, every maximal big cube $Q$ satisfies
-\[
-  t < G_Q \leq 2^n t, \qquad |Q| \leq t^{-1} \int_Q G,
-\]
-and $|\Omega| \leq t^{-1} \int G$. If moreover $n \geq 1$, $\int G < \infty$ and $t > 0$, then
-every big cube $Q_{k,m}$ lies in a maximal big cube $Q_{k-l,m^{(l)}}$ for some $l \in \N$, and if
-in addition $G$ is almost everywhere measurable, then $G(x) \leq t$ for almost every
-$x \in V \setminus \Omega$.
+Let $G : V \to [0, \infty]$ and $t \in [0, \infty]$, with the convention $0^{-1} = \infty$, and
+let $\Omega$ be the union of the maximal big cubes of $G$ at height $t$.
+\begin{enumerate}
+  \item The maximal big cubes are pairwise disjoint, and every point of $V$ lies in at most one
+  of them.
+  \item Every maximal big cube $Q$ satisfies
+  \[
+    t < G_Q \leq 2^n t, \qquad |Q| \leq t^{-1} \int_Q G .
+  \]
+  \item $|\Omega| \leq t^{-1} \int G$.
+  \item If $n \geq 1$, $\int G < \infty$ and $t > 0$, then every big cube $Q_{k,m}$ lies in a
+  maximal big cube $Q_{k-l,m^{(l)}}$ for some $l \in \N$.
+  \item If $n \geq 1$, $\int G < \infty$, $t > 0$ and $G$ is almost everywhere measurable, then
+  $G(x) \leq t$ for almost every $x \in V \setminus \Omega$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -1525,14 +1670,23 @@ such $x$.
 
 \section{The Fefferman--Stein inequality}
 
-The Fefferman--Stein inequality bounds the $L_p(\ell_q)$ norm of a family of maximal functions
-by the $L_p(\ell_q)$ norm of the family. As in the previous sections, $V$ has dimension $n$, all
-functions take values in $[0, \infty]$, and $g = (g_j)_{j \in \N}$ is a family of almost
-everywhere measurable functions $g_j : V \to [0, \infty]$. Write
+In this section $V$ is a finite-dimensional real inner product space of dimension $n$ with
+Lebesgue measure $|\cdot|$, all functions take values in $[0, \infty]$, and
+$g = (g_j)_{j \in \N}$ is a family of almost everywhere measurable functions
+$g_j : V \to [0, \infty]$. The Hardy--Littlewood maximal function is
+$M g(x) = \sup_{r > 0} |B(0, r)|^{-1} \int_{B(x, r)} g$ (\Cref{def:maximal-function}), and for
+$1 \leq q \leq \infty$
 \[
   G(x) = \|(g_j(x))_j\|_{\ell_q}, \qquad \overline M g(x) = \|(M g_j(x))_j\|_{\ell_q}
 \]
-for the pointwise $\ell_q$ norms of the family and of its maximal functions.
+are the pointwise $\ell_q$ norms of the family and of its maximal functions. For
+$G' : V \to [0, \infty]$ and a height $t$, a dyadic cube $Q$ is big if $G'_Q > t$, the maximal
+big cubes are the big cubes none of whose ancestors is big, $\Omega$ is their union, and
+$\Omega^*$ is the union of the closed balls $\bar B(c_{k,m}, 2 n 2^{-k})$ around the maximal big
+cubes $Q_{k,m}$ (\Cref{def:calderon-zygmund-cubes}).
+
+The Fefferman--Stein inequality bounds the $L_p(\ell_q)$ norm of a family of maximal functions
+by the $L_p(\ell_q)$ norm of the family.
 The cases $q = \infty$ and $q = p$ follow from the maximal theorem one function at a time. The
 case $q < p$ is a duality argument with the weighted strong type, and the case $p < q$ an
 interpolation between the case $q = p$ and a vector-valued weak type $(1,1)$, whose proof
@@ -1546,8 +1700,8 @@ pattern of the original proof by Fefferman and Stein~\cite{FeffermanStein}.
 \leanok
 \uses{def:maximal-function}
 Let $I$ be a countable set, and for every $i \in I$ let $Q_i \subseteq \bar B(c_i, \rho_i)$ be
-a measurable set with $0 < |Q_i| < \infty$. For every $g : V \to [0, \infty]$ and every
-$x \in V$ with $x \notin \bar B(c_i, 2 \rho_i)$ for all $i \in I$,
+a measurable set with $0 < |Q_i| < \infty$. Let $g : V \to [0, \infty]$, and let $x \in V$ lie
+outside $\bar B(c_i, 2 \rho_i)$ for every $i \in I$. Then
 \[
   M\bigl(\mathbf 1_{\bigcup_i Q_i} \, g\bigr)(x)
   \leq 3^n \, M\Bigl( \sum_{i \in I} \Bigl( \frac{1}{|Q_i|} \int_{Q_i} g \Bigr)
@@ -1590,8 +1744,8 @@ Calder\'on--Zygmund averages and the good part of $h$ are
   \qquad
   \mathcal G h = \mathbf 1_{V \setminus \Omega} \, h + A h,
 \]
-with the means $h_Q$ of $h$ over the cubes. The function $A h$ is measurable, and $\mathcal G h$
-is almost everywhere measurable if $h$ is.
+with the means $h_Q = |Q|^{-1} \int_Q h$ of $h$ over the maximal big cubes $Q$. The function
+$A h$ is measurable, and $\mathcal G h$ is almost everywhere measurable if $h$ is.
 \end{definition}
 
 \begin{lemma}[Properties of the averages]
@@ -1632,13 +1786,16 @@ maximal big cubes is $(2n)^n |B(0,1)| \, |\Omega| \leq (2n)^n |B(0,1)| \, t^{-1}
 \lean{MeasureTheory.lqNorm_laverage_le, MeasureTheory.measurable_lqNorm_comp}
 \leanok
 \uses{lem:minkowski-integral-lq, lem:lp-norm-nonnegative}
-For every measure space $(X, \mu)$, every $1 \leq u \leq \infty$, every countable set $I$ and
-every family of almost everywhere measurable functions $g_i : X \to [0, \infty]$, $i \in I$,
-\[
-  \Bigl\| \Bigl( \frac{1}{\mu(X)} \int g_i \, d\mu \Bigr)_i \Bigr\|_{\ell_u}
-  \leq \frac{1}{\mu(X)} \int \|(g_i(x))_i\|_{\ell_u} \, d\mu(x) .
-\]
-If every $g_i$ is measurable, then so is $x \mapsto \|(g_i(x))_i\|_{\ell_u}$.
+Let $(X, \mu)$ be a measure space, $1 \leq u \leq \infty$, $I$ a countable set, and
+$g_i : X \to [0, \infty]$, $i \in I$, almost everywhere measurable functions.
+\begin{enumerate}
+  \item The means satisfy
+  \[
+    \Bigl\| \Bigl( \frac{1}{\mu(X)} \int g_i \, d\mu \Bigr)_i \Bigr\|_{\ell_u}
+    \leq \frac{1}{\mu(X)} \int \|(g_i(x))_i\|_{\ell_u} \, d\mu(x) .
+  \]
+  \item If every $g_i$ is measurable, then so is $x \mapsto \|(g_i(x))_i\|_{\ell_u}$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1656,29 +1813,34 @@ a series.
 \leanok
 \uses{def:calderon-zygmund-good-part, lem:calderon-zygmund-averages, lem:lq-norm-means,
   thm:calderon-zygmund, lem:maximal-function-basic, lem:lp-norm-nonnegative}
-Let $1 \leq q \leq \infty$ and let $\mathcal G$ be the good part for the decomposition of some
-$G' : V \to [0, \infty]$ at a height $t$. Every $h : V \to [0, \infty]$ satisfies
-$\int \mathcal G h = \int h$. If $n \geq 1$, $G'$ is almost everywhere measurable,
-$\int G' < \infty$ and $t > 0$, then $\mathcal G G'(x) \leq 2^n t$ for almost every $x \in V$.
-For every family of almost everywhere measurable
-$g_j : V \to [0, \infty]$, $j \in \N$, every $x \in V$ satisfies
-\[
-  \|(\mathcal G g_j(x))_j\|_{\ell_q} \leq \mathbf 1_{V \setminus \Omega}(x) \, G(x) + A G(x),
-\]
-and
-\[
-  \int \|(\mathcal G g_j(x))_j\|_{\ell_q} \, dx \leq \int G .
-\]
-For every almost everywhere measurable $h : V \to [0, \infty]$ and every
-$x \notin \Omega^*$, $M h(x) \leq (1 + 3^n) \, M(\mathcal G h)(x)$. If moreover $n \geq 1$,
-$G' = G$, $\int G < \infty$ and $t > 0$, then $\|(\mathcal G g_j(x))_j\|_{\ell_q} \leq 2^n t$
-for almost every $x$, and for $1 < q < \infty$
-\[
-  \int \|(\mathcal G g_j(x))_j\|_{\ell_q}^q \, dx \leq (2^n t)^{q-1} \int G .
-\]
-For every measure space $(X, \mu)$, every $r \geq 1$, every $c \in [0, \infty]$ and every
-almost everywhere measurable $u : X \to [0, \infty]$ with $u \leq c$ almost everywhere,
-$\int u^r \, d\mu \leq c^{r-1} \int u \, d\mu$.
+Let $1 \leq q \leq \infty$, let $G' : V \to [0, \infty]$ and $t \in [0, \infty]$, and let
+$\Omega$, $\Omega^*$, $A$ and $\mathcal G$ be the exceptional sets, the averages and the good
+part for the maximal big cubes of $G'$ at height $t$. Let $g_j : V \to [0, \infty]$,
+$j \in \N$, be almost everywhere measurable, with $G(x) = \|(g_j(x))_j\|_{\ell_q}$.
+\begin{enumerate}
+  \item Every $h : V \to [0, \infty]$ satisfies $\int \mathcal G h = \int h$.
+  \item If $n \geq 1$, $G'$ is almost everywhere measurable, $\int G' < \infty$ and $t > 0$,
+  then $\mathcal G G'(x) \leq 2^n t$ for almost every $x \in V$.
+  \item Every $x \in V$ satisfies
+  \[
+    \|(\mathcal G g_j(x))_j\|_{\ell_q} \leq \mathbf 1_{V \setminus \Omega}(x) \, G(x) + A G(x),
+  \]
+  and
+  \[
+    \int \|(\mathcal G g_j(x))_j\|_{\ell_q} \, dx \leq \int G .
+  \]
+  \item For every almost everywhere measurable $h : V \to [0, \infty]$ and every
+  $x \notin \Omega^*$, $M h(x) \leq (1 + 3^n) \, M(\mathcal G h)(x)$.
+  \item If $n \geq 1$, $G' = G$, $\int G < \infty$ and $t > 0$, then
+  $\|(\mathcal G g_j(x))_j\|_{\ell_q} \leq 2^n t$ for almost every $x$, and for
+  $1 < q < \infty$
+  \[
+    \int \|(\mathcal G g_j(x))_j\|_{\ell_q}^q \, dx \leq (2^n t)^{q-1} \int G .
+  \]
+  \item For every measure space $(X, \mu)$, every $r \geq 1$, every $c \in [0, \infty]$ and every
+  almost everywhere measurable $u : X \to [0, \infty]$ with $u \leq c$ almost everywhere,
+  $\int u^r \, d\mu \leq c^{r-1} \int u \, d\mu$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1704,13 +1866,16 @@ $q$-th power.
 \lean{Rd.lintegral_maximalFunction_rpow_le, Rd.lintegral_lqNorm_maximalFunction_rpow_le}
 \leanok
 \uses{thm:maximal-strong-type, lem:lp-norm-nonnegative, lem:maximal-function-measurable}
-For $r > 1$ let $C_{n,r} = r \, 2^r \, 5^n / (r - 1)$. For every $p > 1$ and every almost
-everywhere measurable $g : V \to [0, \infty]$, $\int (M g)^p \leq C_{n,p} \int g^p$. For every
-$1 < q < \infty$ and every family of almost everywhere measurable $g_j : V \to [0, \infty]$,
-$j \in \N$,
-\[
-  \int \|(M g_j(x))_j\|_{\ell_q}^q \, dx \leq C_{n,q} \int \|(g_j(x))_j\|_{\ell_q}^q \, dx .
-\]
+For $r > 1$ let $C_{n,r} = r \, 2^r \, 5^n / (r - 1)$.
+\begin{enumerate}
+  \item For every $p > 1$ and every almost everywhere measurable $g : V \to [0, \infty]$,
+  $\int (M g)^p \leq C_{n,p} \int g^p$.
+  \item For every $1 < q < \infty$ and every family of almost everywhere measurable
+  $g_j : V \to [0, \infty]$, $j \in \N$,
+  \[
+    \int \|(M g_j(x))_j\|_{\ell_q}^q \, dx \leq C_{n,q} \int \|(g_j(x))_j\|_{\ell_q}^q \, dx .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1729,7 +1894,8 @@ $\sum_j \int (\cdot)^q$ by Tonelli's theorem, and the first bound applies to eac
   lem:lq-norm-means}
 Let $n \geq 1$ and $1 < q < \infty$. There is a constant $C^{\mathrm w}_{n,q} < \infty$,
 depending only on $n$ and $q$, such that for every family of almost everywhere measurable
-$g_j : V \to [0, \infty]$ with $\int G < \infty$ and every $0 < t < \infty$,
+$g_j : V \to [0, \infty]$ with $\int G < \infty$, where $G(x) = \|(g_j(x))_j\|_{\ell_q}$, and
+every $0 < t < \infty$,
 \[
   \bigl|\{x : \|(M g_j(x))_j\|_{\ell_q} > t\}\bigr| \leq \frac{C^{\mathrm w}_{n,q}}{t} \int G .
 \]
@@ -1767,21 +1933,25 @@ and \Cref{lem:calderon-zygmund-averages} bounds $|\Omega^*|$.
 \uses{thm:vector-weak-type, lem:fefferman-stein-diagonal, lem:maximal-function-basic,
   lem:maximal-function-measurable, lem:lq-norm-means, lem:parts-above-below-level,
   lem:marcinkiewicz-level}
-Let $n \geq 1$ and $1 < q < \infty$. There are constants $W, D < \infty$, depending only on $n$
-and $q$, such that the following holds. For every family of almost everywhere measurable
-$g_j : V \to [0, \infty]$, $j \in \N$, every measurable $S \subseteq V$ with
-$\int_S G < \infty$ and every $0 < s < \infty$,
-\[
-  \bigl|\{\overline M g > s\}\bigr|
-  \leq \frac{W}{s} \int_S G + \frac{D}{s^q} \int_{V \setminus S} G^q .
-\]
-For every $p > 1$, every family of measurable
-$g_j : V \to [0, \infty]$, $j \in \N$, with $\int G^p < \infty$ and every $\tau > 0$,
-\[
-  \bigl|\{\overline M g > \tau\}\bigr| \, \tau^{p-1}
-  \leq W \, \tau^{p-2} \int_{\{G > \tau\}} G
-    + D \, \tau^{p-1-q} \int_{\{G \leq \tau\}} G^q .
-\]
+Let $n \geq 1$ and $1 < q < \infty$, and write $G(x) = \|(g_j(x))_j\|_{\ell_q}$ and
+$\overline M g(x) = \|(M g_j(x))_j\|_{\ell_q}$ for a family $g = (g_j)_{j \in \N}$. There are
+constants $W, D < \infty$, depending only on $n$ and $q$, such that the following holds.
+\begin{enumerate}
+  \item For every family of almost everywhere measurable $g_j : V \to [0, \infty]$,
+  $j \in \N$, every measurable $S \subseteq V$ with $\int_S G < \infty$ and every
+  $0 < s < \infty$,
+  \[
+    \bigl|\{\overline M g > s\}\bigr|
+    \leq \frac{W}{s} \int_S G + \frac{D}{s^q} \int_{V \setminus S} G^q .
+  \]
+  \item For every $p > 1$, every family of measurable $g_j : V \to [0, \infty]$, $j \in \N$,
+  with $\int G^p < \infty$ and every $\tau > 0$,
+  \[
+    \bigl|\{\overline M g > \tau\}\bigr| \, \tau^{p-1}
+    \leq W \, \tau^{p-2} \int_{\{G > \tau\}} G
+      + D \, \tau^{p-1-q} \int_{\{G \leq \tau\}} G^q .
+  \]
+\end{enumerate}
 \end{lemma}
 
 The constants are $W = 2 C^{\mathrm w}_{n,q}$, with the constant $C^{\mathrm w}_{n,q}$ of the
@@ -1815,7 +1985,7 @@ $(\tau/2)^{-1} \tau^{p-1} = 2 \tau^{p-2}$ and $(\tau/2)^{-q} \tau^{p-1} = 2^q \t
   lem:maximal-function-basic, lem:maximal-function-measurable, lem:lq-norm-means}
 Let $n \geq 1$ and $1 < p < q < \infty$. There is a constant $C^{\mathrm i}_{n,p,q} < \infty$,
 depending only on $n$, $p$ and $q$, such that for every family of almost everywhere measurable
-$g_j : V \to [0, \infty]$,
+$g_j : V \to [0, \infty]$, with $G(x) = \|(g_j(x))_j\|_{\ell_q}$,
 \[
   \int \|(M g_j(x))_j\|_{\ell_q}^p \, dx \leq C^{\mathrm i}_{n,p,q} \int G^p .
 \]
@@ -1849,16 +2019,19 @@ $r = q$ evaluates the two resulting integrals.
 \uses{thm:maximal-strong-type, lem:fefferman-stein-diagonal, lem:cancel-conjugate-power,
   lem:maximal-function-measurable}
 Let $1 < q < p < \infty$. There is a constant $C^{\mathrm d}_{n,p,q} < \infty$, depending only
-on $n$, $p$ and $q$, such that for every finite set $S \subseteq \N$ and every family of almost
-everywhere measurable $g_j : V \to [0, \infty]$,
-\[
-  \int \Bigl( \sum_{j \in S} (M g_j)^q \Bigr)^{p/q}
-  \leq C^{\mathrm d}_{n,p,q} \int \Bigl( \sum_{j \in S} g_j^q \Bigr)^{p/q}
-\]
-and
-\[
-  \int \|(M g_j(x))_j\|_{\ell_q}^p \, dx \leq C^{\mathrm d}_{n,p,q} \int G^p .
-\]
+on $n$, $p$ and $q$, such that every family of almost everywhere measurable
+$g_j : V \to [0, \infty]$, with $G(x) = \|(g_j(x))_j\|_{\ell_q}$, satisfies the following.
+\begin{enumerate}
+  \item For every finite set $S \subseteq \N$,
+  \[
+    \int \Bigl( \sum_{j \in S} (M g_j)^q \Bigr)^{p/q}
+    \leq C^{\mathrm d}_{n,p,q} \int \Bigl( \sum_{j \in S} g_j^q \Bigr)^{p/q} .
+  \]
+  \item For the whole family,
+  \[
+    \int \|(M g_j(x))_j\|_{\ell_q}^p \, dx \leq C^{\mathrm d}_{n,p,q} \int G^p .
+  \]
+\end{enumerate}
 \end{theorem}
 
 The constant is
@@ -1928,18 +2101,26 @@ blocks (\Cref{sec:bessel-potential-lifting}).
 \section{The signed Calder\'on--Zygmund decomposition}
 \label{sec:calderon-zygmund-signed}
 
+In this section $V$ is a finite-dimensional real inner product space of dimension $n$ with
+Lebesgue measure $|\cdot|$, and $E$ is a real normed space, such as $\C$. For a dyadic cube $Q$
+and $f : V \to E$ the mean is $f_Q = |Q|^{-1} \int_Q f$, the Bochner integral, which is $0$ when
+$f$ is not integrable on $Q$. For $G : V \to [0, \infty]$ and $t \in [0, \infty]$, a dyadic cube
+$Q$ is big if $G_Q > t$, the maximal big cubes are the big cubes none of whose ancestors is big,
+and $\Omega$ is their union (\Cref{def:calderon-zygmund-cubes}). For $h : V \to [0, \infty]$,
+the averages $A h = \sum_Q h_Q \mathbf 1_Q$, summed over the maximal big cubes, and the good part
+$\mathcal G h = \mathbf 1_{V \setminus \Omega} h + A h$ are those of
+\Cref{def:calderon-zygmund-good-part}.
+
 The Calder\'on--Zygmund decomposition of \Cref{thm:calderon-zygmund} selects the maximal big
 cubes of a function $G : V \to [0, \infty]$ at a height $t$. This section splits a function
-$f : V \to E$ with values in a real normed space $E$, such as $\C$, along these cubes into a
+$f : V \to E$ along these cubes into a
 good part, which is $f$ outside the exceptional set $\Omega$ and the mean of $f$ on each maximal
 big cube, and a bad part, which is a sum of pieces with mean zero, one on each cube. For
 $G = \|f\|$ the good part is bounded by $2^n t$; for a family $(g_j)_j$ the cubes of
 $G = \|(\|g_j\|)_j\|_{\ell_q}$ serve every $g_j$. The definitions and the bounds on the bad
 pieces hold for the cubes of every $G$. The bounds on the good part follow from a comparison
 with the nonnegative good part of \Cref{def:calderon-zygmund-good-part}, and those on the bad
-pieces from the bound of the norm of a mean in \Cref{lem:norm-mean-square-bound}. As there,
-$V$ has dimension $n$, and for a dyadic cube $Q$ and $f : V \to E$ the mean is
-$f_Q = |Q|^{-1} \int_Q f$, the Bochner integral, which is $0$ when $f$ is not integrable on $Q$.
+pieces from the bound of the norm of a mean in \Cref{lem:norm-mean-square-bound}.
 For scalar functions this is the decomposition of Calder\'on and
 Zygmund~\cite{CalderonZygmund1952}; see also Stein's book~\cite{SteinSingular}. The Carleson
 project
@@ -1955,28 +2136,34 @@ on doubling metric measure spaces.
   MeasureTheory.lintegral_sq_le_mul_lintegral_of_ae_le}
 \leanok
 \uses{lem:lq-norm-means, lem:lq-basic, lem:calderon-zygmund-good-parts}
-For every measure space $(X, \mu)$, every real normed space $E$ and every $f : X \to E$,
-\[
-  \Bigl\| \frac{1}{\mu(X)} \int f \, d\mu \Bigr\| \leq \frac{1}{\mu(X)} \int \|f\| \, d\mu
-\]
-in $[0, \infty]$. For every set $s \subseteq X$ with $\mu(s) < \infty$ and the mean
-$f_s = \mu(s)^{-1} \int_s f \, d\mu$,
-\[
-  \mu(s) \, \|f_s\| \leq \int_s \|f\| \, d\mu ,
-  \qquad
-  \int_s \|f - f_s\| \, d\mu \leq 2 \int_s \|f\| \, d\mu .
-\]
-For every $1 \leq q \leq \infty$, every such $s$ and every countable family of functions
-$g_i : X \to E$, $i \in I$, that are almost everywhere strongly measurable on $s$,
-\[
-  \mu(s) \, \|(\|(g_i)_s\|)_i\|_{\ell_q} \leq \int_s \|(\|g_i\|)_i\|_{\ell_q} \, d\mu
-\]
-and
-\[
-  \int_s \|(\|g_i - (g_i)_s\|)_i\|_{\ell_q} \, d\mu \leq 2 \int_s \|(\|g_i\|)_i\|_{\ell_q} \, d\mu .
-\]
-For every almost everywhere measurable $u : X \to [0, \infty]$ and every
-$c \in [0, \infty]$ with $u \leq c$ almost everywhere, $\int u^2 \, d\mu \leq c \int u \, d\mu$.
+Let $(X, \mu)$ be a measure space and $E$ a real normed space.
+\begin{enumerate}
+  \item For every $f : X \to E$,
+  \[
+    \Bigl\| \frac{1}{\mu(X)} \int f \, d\mu \Bigr\| \leq \frac{1}{\mu(X)} \int \|f\| \, d\mu
+  \]
+  in $[0, \infty]$.
+  \item For every $f : X \to E$, every set $s \subseteq X$ with $\mu(s) < \infty$ and the mean
+  $f_s = \mu(s)^{-1} \int_s f \, d\mu$,
+  \[
+    \mu(s) \, \|f_s\| \leq \int_s \|f\| \, d\mu ,
+    \qquad
+    \int_s \|f - f_s\| \, d\mu \leq 2 \int_s \|f\| \, d\mu .
+  \]
+  \item Let $1 \leq q \leq \infty$, let $s \subseteq X$ with $\mu(s) < \infty$, and let
+  $g_i : X \to E$, $i \in I$, be a countable family of functions that are almost everywhere
+  strongly measurable on $s$. Then
+  \[
+    \mu(s) \, \|(\|(g_i)_s\|)_i\|_{\ell_q} \leq \int_s \|(\|g_i\|)_i\|_{\ell_q} \, d\mu
+  \]
+  and
+  \[
+    \int_s \|(\|g_i - (g_i)_s\|)_i\|_{\ell_q} \, d\mu
+    \leq 2 \int_s \|(\|g_i\|)_i\|_{\ell_q} \, d\mu .
+  \]
+  \item For every almost everywhere measurable $u : X \to [0, \infty]$ and every
+  $c \in [0, \infty]$ with $u \leq c$ almost everywhere, $\int u^2 \, d\mu \leq c \int u \, d\mu$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2051,13 +2238,13 @@ $\int \|\mathcal G f\| \leq \int \mathcal G \|f\| = \int \|f\|$ by
 \leanok
 \uses{lem:calderon-zygmund-signed-good, lem:calderon-zygmund-good-parts,
   lem:norm-mean-square-bound}
-Let $n \geq 1$. For every real normed space $E$, every integrable $f : V \to E$ and every
-$t \in (0, \infty]$, the good part $\mathcal G f$ for the maximal big cubes of $\|f\|$ at
-height $t$ satisfies
-\[
-  \|\mathcal G f(x)\| \leq 2^n t \quad \text{for almost every } x \in V, \qquad
-  \int \|\mathcal G f\|^2 \leq 2^n t \int \|f\| .
-\]
+Let $n \geq 1$, let $E$ be a real normed space, $f : V \to E$ integrable and
+$t \in (0, \infty]$, and let $\mathcal G f$ be the good part of $f$ for the maximal big cubes of
+$\|f\|$ at height $t$.
+\begin{enumerate}
+  \item $\|\mathcal G f(x)\| \leq 2^n t$ for almost every $x \in V$.
+  \item $\int \|\mathcal G f\|^2 \leq 2^n t \int \|f\|$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -2106,15 +2293,17 @@ $\|\mathcal B f\| \leq \|f\| + \|\mathcal G f\|$, and
 \lean{Rd.integral_czBadPart, Rd.setIntegral_czBadC, Rd.tsum_lintegral_enorm_czBadPart_le}
 \leanok
 \uses{lem:calderon-zygmund-bad-pieces, lem:calderon-zygmund-averages, lem:dyadic-cubes}
-For every real normed space $E$, every $f : V \to E$ and every dyadic cube $Q$,
-\[
-  \int b_Q f = 0 ,
-\]
-and for every $G : V \to [0, \infty]$, every $t \in [0, \infty]$ and every maximal big cube
-$Q$ of $G$ at height $t$, $\int_Q \mathcal B f = 0$. Moreover
-\[
-  \sum_{Q \text{ maximal big}} \int \|b_Q f\| \leq 2 \int \|f\| .
-\]
+Let $E$ be a real normed space, $f : V \to E$, $G : V \to [0, \infty]$ and $t \in [0, \infty]$,
+and let $\mathcal B f$ be the bad part of $f$ for the maximal big cubes of $G$ at height $t$.
+\begin{enumerate}
+  \item For every dyadic cube $Q$, the bad piece $b_Q f = \mathbf 1_Q (f - f_Q)$ satisfies
+  $\int b_Q f = 0$.
+  \item For every maximal big cube $Q$ of $G$ at height $t$, $\int_Q \mathcal B f = 0$.
+  \item The bad pieces on the maximal big cubes satisfy
+  \[
+    \sum_{Q \text{ maximal big}} \int \|b_Q f\| \leq 2 \int \|f\| .
+  \]
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -2136,29 +2325,31 @@ $\int \|b_Q f\| \leq 2 \int_Q \|f\|$ for every maximal big cube $Q$, and
 \uses{lem:calderon-zygmund-signed-good, lem:calderon-zygmund-good-parts,
   lem:norm-mean-square-bound, lem:calderon-zygmund-averages, lem:dyadic-cubes}
 Let $1 \leq q \leq \infty$, let $E$ be a real normed space, and let $g_j : V \to E$, $j \in \N$,
-be almost everywhere strongly measurable, with $G(x) = \|(\|g_j(x)\|)_j\|_{\ell_q}$. For every
-$G' : V \to [0, \infty]$ and every $t \in [0, \infty]$, with the good parts $\mathcal G g_j$ and
-the maximal big cubes of $G'$ at height $t$,
-\[
-  \int \|(\|\mathcal G g_j(x)\|)_j\|_{\ell_q} \, dx \leq \int G ,
-\]
-every dyadic cube $Q$ satisfies
-\[
-  \int \|(\|b_Q g_j(x)\|)_j\|_{\ell_q} \, dx \leq 2 \int_Q G ,
-\]
-and
-\[
-  \sum_{Q \text{ maximal big}} \int \|(\|b_Q g_j(x)\|)_j\|_{\ell_q} \, dx \leq 2 \int G .
-\]
-If moreover $n \geq 1$, $\int G < \infty$ and $t > 0$, then the good parts for the maximal big
-cubes of $G$ at height $t$ satisfy
-\[
-  \|(\|\mathcal G g_j(x)\|)_j\|_{\ell_q} \leq 2^n t \quad \text{for almost every } x \in V
-\]
-and
-\[
-  \int \|(\|\mathcal G g_j(x)\|)_j\|_{\ell_q}^2 \, dx \leq 2^n t \int G .
-\]
+be almost everywhere strongly measurable, with $G(x) = \|(\|g_j(x)\|)_j\|_{\ell_q}$. Let
+$G' : V \to [0, \infty]$ and $t \in [0, \infty]$, and let $\mathcal G g_j$ be the good parts for
+the maximal big cubes of $G'$ at height $t$.
+\begin{enumerate}
+  \item The good parts satisfy
+  \[
+    \int \|(\|\mathcal G g_j(x)\|)_j\|_{\ell_q} \, dx \leq \int G .
+  \]
+  \item Every dyadic cube $Q$ satisfies
+  \[
+    \int \|(\|b_Q g_j(x)\|)_j\|_{\ell_q} \, dx \leq 2 \int_Q G .
+  \]
+  \item The bad pieces on the maximal big cubes satisfy
+  \[
+    \sum_{Q \text{ maximal big}} \int \|(\|b_Q g_j(x)\|)_j\|_{\ell_q} \, dx \leq 2 \int G .
+  \]
+  \item If $n \geq 1$, $\int G < \infty$, $t > 0$ and $G' = G$, then
+  \[
+    \|(\|\mathcal G g_j(x)\|)_j\|_{\ell_q} \leq 2^n t \quad \text{for almost every } x \in V .
+  \]
+  \item If $n \geq 1$, $\int G < \infty$, $t > 0$ and $G' = G$, then
+  \[
+    \int \|(\|\mathcal G g_j(x)\|)_j\|_{\ell_q}^2 \, dx \leq 2^n t \int G .
+  \]
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -2202,22 +2393,28 @@ space $(Y, \nu)$.
   MeasureTheory.MemWLp, MeasureTheory.HasWeakType, MeasureTheory.HasStrongType,
   MeasureTheory.AESubadditiveOn}
 \leanok
-For every $f : X \to E$ and every $t \in [0, \infty]$, the distribution function of $f$ is
-$d_f(t) = \mu\{x \in X : \|f(x)\| > t\}$. For every real $q \neq 0$,
-\[
-  w_q(f) = \sup_{t \geq 0} t \, d_f(t)^{1/q} ;
-\]
-for $p \in (0, \infty)$ the weak $L_p$ norm is $\|f\|_{p, \infty} = w_p(f)$, and
-$\|f\|_{\infty, \infty}$ is the essential supremum of $\|f\|$; for $p \in (0, \infty]$ the
-function $f$ lies in weak $L_p(\mu)$ if it is almost everywhere strongly measurable and
-$\|f\|_{p, \infty} < \infty$. For all $p, q \in (0, \infty]$ and $C \in [0, \infty]$, an
-operator $T$ has weak type $(p, q)$ with constant $C$ if for every $f \in L_p(\mu)$ the function
-$T f$ is almost everywhere strongly measurable and $\|T f\|_{q, \infty} \leq C \|f\|_p$, and
-strong type $(p, q)$ with constant $C$ if for every $f \in L_p(\mu)$ the function $T f$ is almost
-everywhere strongly measurable and $\|T f\|_q \leq C \|f\|_p$. For every property $P$ of
-functions on $X$ and every $A \in [0, \infty]$, $T$ is almost everywhere subadditive on $P$ with
-constant $A$ if for all $f, g$ with property $P$,
-$\|T(f + g)(y)\| \leq A (\|T f(y)\| + \|T g(y)\|)$ for $\nu$-almost every $y \in Y$.
+Let $T$ map functions on $X$ to functions on $Y$.
+\begin{enumerate}
+  \item The distribution function of $f : X \to E$ is $d_f(t) = \mu\{x \in X : \|f(x)\| > t\}$
+  for $t \in [0, \infty]$.
+  \item For $f : X \to E$ and every real $q \neq 0$,
+  \[
+    w_q(f) = \sup_{t \geq 0} t \, d_f(t)^{1/q} .
+  \]
+  For $p \in (0, \infty)$ the weak $L_p$ norm is $\|f\|_{p, \infty} = w_p(f)$, and
+  $\|f\|_{\infty, \infty}$ is the essential supremum of $\|f\|$.
+  \item For $p \in (0, \infty]$ a function $f : X \to E$ lies in weak $L_p(\mu)$ if it is
+  almost everywhere strongly measurable and $\|f\|_{p, \infty} < \infty$.
+  \item For $p, q \in (0, \infty]$ and $C \in [0, \infty]$, $T$ has weak type $(p, q)$ with
+  constant $C$ if for every $f \in L_p(\mu)$ the function $T f$ is almost everywhere strongly
+  measurable and $\|T f\|_{q, \infty} \leq C \|f\|_p$.
+  \item For $p, q \in (0, \infty]$ and $C \in [0, \infty]$, $T$ has strong type $(p, q)$ with
+  constant $C$ if for every $f \in L_p(\mu)$ the function $T f$ is almost everywhere strongly
+  measurable and $\|T f\|_q \leq C \|f\|_p$.
+  \item For every property $P$ of functions on $X$ and every $A \in [0, \infty]$, $T$ is
+  almost everywhere subadditive on $P$ with constant $A$ if for all $f, g$ with property $P$,
+  $\|T(f + g)(y)\| \leq A (\|T f(y)\| + \|T g(y)\|)$ for $\nu$-almost every $y \in Y$.
+\end{enumerate}
 \end{definition}
 
 \begin{lemma}[Elementary properties of distribution functions and weak type]
@@ -2230,25 +2427,30 @@ $\|T(f + g)(y)\| \leq A (\|T f(y)\| + \|T g(y)\|)$ for $\nu$-almost every $y \in
   MeasureTheory.HasStrongType.memLp, MeasureTheory.HasStrongType.hasWeakType}
 \leanok
 \uses{def:weak-type-operators}
-For all $f : X \to E$ and $s, t \in [0, \infty]$: $d_f(\infty) = 0$; if $s \leq t$, then
-$d_f(t) \leq d_f(s)$; for every type $E'$ with an extended norm and every $g : X \to E'$ with
-$\|f\| \leq \|g\|$ almost everywhere, $d_f(t) \leq d_g(t)$; for all types $E_1, E_2$ with
-extended norms, all $g_1 : X \to E_1$, $g_2 : X \to E_2$ and every $c \in [0, \infty]$ with
-$\|f\| \leq c (\|g_1\| + \|g_2\|)$ almost everywhere,
-\[
-  d_f(c (t + s)) \leq d_{g_1}(t) + d_{g_2}(s) ;
-\]
-and $t \, d_f(t) \leq \|f\|_{1, \infty}$. For every $p \in (0, \infty)$,
-$\|f\|_{p, \infty} = w_p(f)$, and for $t > 0$,
-\[
-  d_f(t) \leq t^{-p} \|f\|_p^p .
-\]
-For every almost everywhere strongly measurable $f$ and every $p \in (0, \infty]$,
-$\|f\|_{p, \infty} \leq \|f\|_p$, so $L_p(\mu)$ lies in weak $L_p(\mu)$. For all
-$p, q \in (0, \infty]$ and $C \in [0, \infty)$, an operator of weak type $(p, q)$ with constant
-$C$ maps $L_p(\mu)$ into weak $L_q(\nu)$, and one of strong type $(p, q)$ maps $L_p(\mu)$ into
-$L_q(\nu)$; strong type $(p, q)$ with constant $C$ implies weak type $(p, q)$ with constant
-$C$.
+Let $f : X \to E$ and $s, t \in [0, \infty]$.
+\begin{enumerate}
+  \item $d_f(\infty) = 0$.
+  \item If $s \leq t$, then $d_f(t) \leq d_f(s)$.
+  \item For every type $E'$ with an extended norm and every $g : X \to E'$ with
+  $\|f\| \leq \|g\|$ almost everywhere, $d_f(t) \leq d_g(t)$.
+  \item For all types $E_1, E_2$ with extended norms, all $g_1 : X \to E_1$,
+  $g_2 : X \to E_2$ and every $c \in [0, \infty]$ with $\|f\| \leq c (\|g_1\| + \|g_2\|)$
+  almost everywhere,
+  \[
+    d_f(c (t + s)) \leq d_{g_1}(t) + d_{g_2}(s) .
+  \]
+  \item $t \, d_f(t) \leq \|f\|_{1, \infty}$.
+  \item For every $p \in (0, \infty)$, $\|f\|_{p, \infty} = w_p(f)$, and if $t > 0$, then
+  \[
+    d_f(t) \leq t^{-p} \|f\|_p^p .
+  \]
+  \item If $f$ is almost everywhere strongly measurable, then $\|f\|_{p, \infty} \leq \|f\|_p$
+  for every $p \in (0, \infty]$; so $L_p(\mu)$ lies in weak $L_p(\mu)$.
+  \item Let $p, q \in (0, \infty]$ and $C \in [0, \infty)$. An operator of weak type $(p, q)$
+  with constant $C$ maps $L_p(\mu)$ into weak $L_q(\nu)$, and one of strong type $(p, q)$ maps
+  $L_p(\mu)$ into $L_q(\nu)$; strong type $(p, q)$ with constant $C$ implies weak type
+  $(p, q)$ with constant $C$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2265,6 +2467,17 @@ statements on operators follow.
 
 \section{Marcinkiewicz interpolation}
 \label{sec:marcinkiewicz}
+
+In this section $(X, \mu)$ and $(Y, \nu)$ are measure spaces, $\{F > t\}$ is the set of the
+points where $F > t$, and functions with values in $[0, \infty]$ are integrated in
+$[0, \infty]$, so every integral has a value. An operator $T$ from functions on $X$ to functions
+on $Y$ has weak type $(1,1)$ with constant $C_1$ if $\|T f\|_{1, \infty} \leq C_1 \|f\|_1$ for
+every $f \in L_1(\mu)$, where $\|h\|_{1, \infty} = \sup_{t \geq 0} t \, \nu\{\|h\| > t\}$, and
+strong type $(2,2)$ with constant $C_2$ if $\|T f\|_2 \leq C_2 \|f\|_2$ for every
+$f \in L_2(\mu)$; both include that $T f$ is almost everywhere strongly measurable
+(\Cref{def:weak-type-operators}). It is almost everywhere subadditive with constant $A$ on a
+class of functions if $\|T(f + g)\| \leq A (\|T f\| + \|T g\|)$ $\nu$-almost everywhere for all
+$f, g$ in the class.
 
 For $1 < p < 2$, an operator that is almost everywhere subadditive with constant $A$, of weak
 type $(1,1)$ with constant $C_1$ and of strong type $(2,2)$ with constant $C_2$ has strong type
@@ -2287,8 +2500,8 @@ this proof is classical; see Stein~\cite{SteinSingular} and Grafakos~\cite{Grafa
 \lean{ENNReal.lt_toReal_min_natCast_iff, MeasureTheory.lintegral_min_natCast_rpow_eq,
   ENNReal.iSup_min_natCast_rpow, MeasureTheory.lintegral_rpow_eq_lintegral_meas_lt_mul_ennreal}
 \leanok
-For every measure space $(X, \nu)$, every almost everywhere measurable
-$F : X \to [0, \infty]$ and every $p > 0$,
+Let $(X, \nu)$ be a measure space, $F : X \to [0, \infty]$ almost everywhere measurable and
+$p > 0$. Then
 \[
   \int F^p \, d\nu = p \int_0^\infty \nu(\{F > t\}) \, t^{p-1} \, dt .
 \]
@@ -2308,16 +2521,18 @@ side by the increasing union $\bigcup_N (0, N) = (0, \infty)$.
 \lean{MeasureTheory.lintegral_Ioo_rpow, MeasureTheory.lintegral_Ioi_rpow_eq_top,
   MeasureTheory.lintegral_Ioi_rpow_indicator_lt, MeasureTheory.lintegral_Ioi_rpow_indicator_ge}
 \leanok
-For every $r > -1$ and every $a \in [0, \infty]$,
-\[
-  \int_{(0, \infty)} \mathbf 1_{\{t < a\}} \, t^r \, dt = \frac{a^{r+1}}{r + 1} .
-\]
-For every $r < -1$ and every $a \in [0, \infty]$,
-\[
-  \int_{(0, \infty)} \mathbf 1_{\{t \geq a\}} \, t^r \, dt = \frac{a^{r+1}}{-(r + 1)} .
-\]
-Here $\infty^{r+1} = \infty$ and $0^{r+1} = 0$ for $r + 1 > 0$, and $\infty^{r+1} = 0$ and
-$0^{r+1} = \infty$ for $r + 1 < 0$.
+Let $a \in [0, \infty]$, and read $\infty^{r+1} = \infty$ and $0^{r+1} = 0$ for every $r > -1$,
+and $\infty^{r+1} = 0$ and $0^{r+1} = \infty$ for every $r < -1$.
+\begin{enumerate}
+  \item For every $r > -1$,
+  \[
+    \int_{(0, \infty)} \mathbf 1_{\{t < a\}} \, t^r \, dt = \frac{a^{r+1}}{r + 1} .
+  \]
+  \item For every $r < -1$,
+  \[
+    \int_{(0, \infty)} \mathbf 1_{\{t \geq a\}} \, t^r \, dt = \frac{a^{r+1}}{-(r + 1)} .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2334,8 +2549,8 @@ integral vanishes.
 \label{lem:chebyshev-power}
 \lean{MeasureTheory.measure_lt_le_inv_rpow_mul_lintegral}
 \leanok
-For every measure space $(X, \mu)$, every almost everywhere measurable $F : X \to [0, \infty]$,
-every $r > 0$ and every $t \in (0, \infty)$,
+Let $(X, \mu)$ be a measure space, $F : X \to [0, \infty]$ almost everywhere measurable,
+$r > 0$ and $t \in (0, \infty)$. Then
 \[
   \mu\{F > t\} \leq t^{-r} \int F^r \, d\mu .
 \]
@@ -2351,9 +2566,11 @@ On $\{F > t\}$, $t^r \leq F^r$, and Markov's inequality for $F^r$ at height $t^r
 \lean{ENNReal.half_lt_or_half_lt_of_lt_add,
   MeasureTheory.memLp_two_of_lintegral_enorm_sq_ne_top}
 \leanok
-For all $t, a, b \in [0, \infty]$ with $t < a + b$, $t/2 < a$ or $t/2 < b$. For every measure
-space $(X, \mu)$, every normed group $E$ and every almost everywhere strongly measurable
-$f : X \to E$ with $\int \|f\|^2 \, d\mu < \infty$, $f \in L_2(\mu)$.
+\begin{enumerate}
+  \item For all $t, a, b \in [0, \infty]$ with $t < a + b$, $t/2 < a$ or $t/2 < b$.
+  \item Let $(X, \mu)$ be a measure space, $E$ a normed group and $f : X \to E$ almost
+  everywhere strongly measurable. If $\int \|f\|^2 \, d\mu < \infty$, then $f \in L_2(\mu)$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2370,19 +2587,19 @@ lt\_\allowbreak add}). The second statement is the definition of the $L_2$ norm.
   MeasureTheory.measure_lt_le_of_ae_le_add}
 \leanok
 \uses{lem:weak-type-elementary}
-For every measure space $(X, \mu)$, every $t \in (0, \infty)$, all almost everywhere measurable
-$a, b : X \to [0, \infty]$ and every measurable set $S \subseteq X$,
-\[
-  \mu\{a > t/2\} \leq 4 t^{-2} \int a^2 \, d\mu , \qquad
-  \mu\{b > t/2\} \leq \mu(S) + 2 t^{-1} \int_{X \setminus S} b \, d\mu .
-\]
-For every $u : X \to [0, \infty]$ with $u \leq a + b$ almost everywhere and all
-$A, D, K, I \in [0, \infty]$ with
-\[
-  \int a^2 \, d\mu \leq A t I , \qquad \mu(S) \leq D t^{-1} I , \qquad
-  \int_{X \setminus S} b \, d\mu \leq K I ,
-\]
-$\mu\{u > t\} \leq (4A + D + 2K) \, t^{-1} I$.
+Let $(X, \mu)$ be a measure space, $t \in (0, \infty)$, $a, b : X \to [0, \infty]$ almost
+everywhere measurable and $S \subseteq X$ measurable.
+\begin{enumerate}
+  \item $\mu\{a > t/2\} \leq 4 t^{-2} \int a^2 \, d\mu$.
+  \item $\mu\{b > t/2\} \leq \mu(S) + 2 t^{-1} \int_{X \setminus S} b \, d\mu$.
+  \item Let $u : X \to [0, \infty]$ with $u \leq a + b$ almost everywhere, and let
+  $A, D, K, I \in [0, \infty]$ with
+  \[
+    \int a^2 \, d\mu \leq A t I , \qquad \mu(S) \leq D t^{-1} I , \qquad
+    \int_{X \setminus S} b \, d\mu \leq K I .
+  \]
+  Then $\mu\{u > t\} \leq (4A + D + 2K) \, t^{-1} I$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2401,16 +2618,18 @@ $\mu\{u > t\} \leq 4 t^{-2} A t I + D t^{-1} I + 2 t^{-1} K I$.
   MeasureTheory.lintegral_indicator_lt_ne_top,
   MeasureTheory.lintegral_indicator_compl_rpow_ne_top}
 \leanok
-For every measure space $(X, \mu)$, every $F : X \to [0, \infty]$, every $p \geq 1$ and every
-$s \in (0, \infty)$,
-\[
-  \int_{\{F > s\}} F \, d\mu \leq s^{1-p} \int F^p \, d\mu ,
-\]
-and for all real $p, r$ with $0 \leq p \leq r$ and $0 < r$ and every $s \in [0, \infty)$,
-\[
-  \int_{\{F \leq s\}} F^r \, d\mu \leq s^{r-p} \int F^p \, d\mu .
-\]
-In particular both left sides are finite if $\int F^p \, d\mu < \infty$.
+Let $(X, \mu)$ be a measure space and $F : X \to [0, \infty]$.
+\begin{enumerate}
+  \item For every $p \geq 1$ and every $s \in (0, \infty)$,
+  \[
+    \int_{\{F > s\}} F \, d\mu \leq s^{1-p} \int F^p \, d\mu .
+  \]
+  \item For all real $p, r$ with $0 \leq p \leq r$ and $0 < r$ and every $s \in [0, \infty)$,
+  \[
+    \int_{\{F \leq s\}} F^r \, d\mu \leq s^{r-p} \int F^p \, d\mu .
+  \]
+  \item In particular the left sides of (1) and (2) are finite if $\int F^p \, d\mu < \infty$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2425,17 +2644,19 @@ On $\{F > s\}$, $s^{p-1} F \leq F^p$; on $\{F \leq s\}$, $F^r = F^p F^{r-p} \leq
   MeasureTheory.lintegral_Ioi_lintegral_indicator_compl_mul_rpow_le}
 \leanok
 \uses{lem:power-integrals}
-For every s-finite measure space $(X, \mu)$, every measurable $F : X \to [0, \infty]$ and every
-$p > 1$,
-\[
-  \int_0^\infty \tau^{p-2} \int_{\{F > \tau\}} F \, d\mu \, d\tau
-  = \frac{1}{p - 1} \int F^p \, d\mu ,
-\]
-and for every $r > 0$ and every $p < r$,
-\[
-  \int_0^\infty \tau^{p-1-r} \int_{\{F \leq \tau\}} F^r \, d\mu \, d\tau
-  \leq \frac{1}{r - p} \int F^p \, d\mu .
-\]
+Let $(X, \mu)$ be an s-finite measure space and $F : X \to [0, \infty]$ measurable.
+\begin{enumerate}
+  \item For every $p > 1$,
+  \[
+    \int_0^\infty \tau^{p-2} \int_{\{F > \tau\}} F \, d\mu \, d\tau
+    = \frac{1}{p - 1} \int F^p \, d\mu .
+  \]
+  \item For every $r > 0$ and every real $p < r$,
+  \[
+    \int_0^\infty \tau^{p-1-r} \int_{\{F \leq \tau\}} F^r \, d\mu \, d\tau
+    \leq \frac{1}{r - p} \int F^p \, d\mu .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2452,9 +2673,9 @@ $[0, \infty]$, with equality where $0 < F < \infty$.
 \lean{MeasureTheory.lintegral_rpow_le_of_measure_lt_mul_rpow_le}
 \leanok
 \uses{lem:layer-cake, lem:tonelli-steps-measure-space}
-For every s-finite measure space $(X, \mu)$, every measure space $(Y, \nu)$, every almost
-everywhere measurable $F : Y \to [0, \infty]$, every measurable $G : X \to [0, \infty]$, all
-real $p, r$ with $1 < p < r$ and all $K_1, K_2 \in [0, \infty]$: if for every $\tau > 0$
+Let $(X, \mu)$ be an s-finite measure space, $(Y, \nu)$ a measure space,
+$F : Y \to [0, \infty]$ almost everywhere measurable, $G : X \to [0, \infty]$ measurable, $p, r$
+real with $1 < p < r$, and $K_1, K_2 \in [0, \infty]$. If for every $\tau > 0$
 \[
   \nu\{F > \tau\} \, \tau^{p-1}
   \leq K_1 \, \tau^{p-2} \int_{\{G > \tau\}} G \, d\mu
@@ -2479,19 +2700,20 @@ d\tau$. Bound the integrand by the hypothesis and evaluate the two integrals ove
   MeasureTheory.measure_lt_mul_rpow_le_of_le_add}
 \leanok
 \uses{lem:distribution-weak-norm-basic}
-For every $\tau > 0$ and all real $p, r$,
-\[
-  (\tau/2)^{-1} \tau^{p-1} = 2 \tau^{p-2} , \qquad
-  (\tau/2)^{-r} \tau^{p-1} = 2^r \tau^{p-1-r} .
-\]
-For every measure space $(Y, \nu)$, all $F, F_1, F_2 : Y \to [0, \infty]$ with $F_2$ almost
-everywhere measurable and $F \leq F_1 + F_2$ almost everywhere, every $\tau > 0$, every real
-$p$ and all $C_1, C_2, I_1, I_2 \in [0, \infty]$ with
-\[
-  \nu\{F_1 > \tau/2\} \leq C_1 (\tau/2)^{-1} I_1 , \qquad \int F_2^2 \, d\nu \leq C_2 I_2 ,
-\]
-the bound
-$\nu\{F > \tau\} \, \tau^{p-1} \leq 2 C_1 \tau^{p-2} I_1 + 4 C_2 \tau^{p-3} I_2$ holds.
+\begin{enumerate}
+  \item For every $\tau > 0$ and all real $p, r$,
+  \[
+    (\tau/2)^{-1} \tau^{p-1} = 2 \tau^{p-2} , \qquad
+    (\tau/2)^{-r} \tau^{p-1} = 2^r \tau^{p-1-r} .
+  \]
+  \item Let $(Y, \nu)$ be a measure space, $F, F_1, F_2 : Y \to [0, \infty]$ with $F_2$ almost
+  everywhere measurable and $F \leq F_1 + F_2$ almost everywhere, $\tau > 0$, $p$ real, and
+  $C_1, C_2, I_1, I_2 \in [0, \infty]$ with
+  \[
+    \nu\{F_1 > \tau/2\} \leq C_1 (\tau/2)^{-1} I_1 , \qquad \int F_2^2 \, d\nu \leq C_2 I_2 .
+  \]
+  Then $\nu\{F > \tau\} \, \tau^{p-1} \leq 2 C_1 \tau^{p-2} I_1 + 4 C_2 \tau^{p-3} I_2$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2522,19 +2744,17 @@ $A$, $C_1$, $C_2$.
 \lean{MeasureTheory.lintegral_rpow_le_of_forall_le_add}
 \leanok
 \uses{lem:power-integral-from-levels, lem:marcinkiewicz-level, def:marcinkiewicz-const}
-Let $(X, \mu)$ be an s-finite measure space, $(Y, \nu)$ a measure space and $1 < p < 2$. For
-every almost everywhere measurable $F : Y \to [0, \infty]$, every measurable
-$G : X \to [0, \infty]$, all $C_1, C_2 \in [0, \infty]$ and all families
-$F_{1, \tau}, F_{2, \tau} : Y \to [0, \infty]$, $\tau > 0$, with $F_{2, \tau}$ almost everywhere
-measurable, $F \leq F_{1, \tau} + F_{2, \tau}$ almost everywhere,
-\[
-  \nu\{F_{1, \tau} > \tau/2\} \leq C_1 (\tau/2)^{-1} \int_{\{G > \tau\}} G \, d\mu
-\]
-and
-\[
-  \int F_{2, \tau}^2 \, d\nu \leq C_2 \int_{\{G \leq \tau\}} G^2 \, d\mu
-\]
-for every $\tau > 0$,
+Let $(X, \mu)$ be an s-finite measure space, $(Y, \nu)$ a measure space, $1 < p < 2$ and
+$C_1, C_2 \in [0, \infty]$. Let $F : Y \to [0, \infty]$ be almost everywhere measurable and
+$G : X \to [0, \infty]$ measurable, and for every $\tau > 0$ let
+$F_{1, \tau}, F_{2, \tau} : Y \to [0, \infty]$, with $F_{2, \tau}$ almost everywhere measurable,
+satisfy
+\begin{itemize}
+  \item $F \leq F_{1, \tau} + F_{2, \tau}$ almost everywhere,
+  \item $\nu\{F_{1, \tau} > \tau/2\} \leq C_1 (\tau/2)^{-1} \int_{\{G > \tau\}} G \, d\mu$, and
+  \item $\int F_{2, \tau}^2 \, d\nu \leq C_2 \int_{\{G \leq \tau\}} G^2 \, d\mu$.
+\end{itemize}
+Then, with $C^{\mathrm M}_p(C_1, C_2) = p (2 C_1/(p - 1) + 4 C_2/(2 - p))$,
 \[
   \int F^p \, d\nu \leq C^{\mathrm M}_p(C_1, C_2) \int G^p \, d\mu .
 \]
@@ -2553,14 +2773,17 @@ with $r = 2$, $K_1 = 2 C_1$ and $K_2 = 4 C_2$.
   MeasureTheory.lintegral_enorm_sq_eq_eLpNorm_sq}
 \leanok
 \uses{lem:minkowski-avg, lem:lp-norm-nonnegative}
-For all measure spaces $(X, \mu)$, $(Y, \nu)$, all types $E, E'$ with an extended norm, every
-$p \in (0, \infty)$, every $C \in [0, \infty]$ and all almost everywhere strongly measurable
-$F : Y \to E$, $G : X \to E'$ with $\int \|F\|^p \, d\nu \leq C \int \|G\|^p \, d\mu$,
-\[
-  \|F\|_{L_p(\nu)} \leq C^{1/p} \, \|G\|_{L_p(\mu)} .
-\]
-For every almost everywhere strongly measurable $g : X \to E$,
-$\int \|g\|^2 \, d\mu = \|g\|_{L_2(\mu)}^2$.
+Let $(X, \mu)$ and $(Y, \nu)$ be measure spaces, and $E, E'$ types with an extended norm.
+\begin{enumerate}
+  \item Let $p \in (0, \infty)$, $C \in [0, \infty]$, and let $F : Y \to E$ and $G : X \to E'$
+  be almost everywhere strongly measurable with
+  $\int \|F\|^p \, d\nu \leq C \int \|G\|^p \, d\mu$. Then
+  \[
+    \|F\|_{L_p(\nu)} \leq C^{1/p} \, \|G\|_{L_p(\mu)} .
+  \]
+  \item For every almost everywhere strongly measurable $g : X \to E$,
+  $\int \|g\|^2 \, d\mu = \|g\|_{L_2(\mu)}^2$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2625,17 +2848,20 @@ bound into the second.
 \leanok
 \uses{def:weak-type-operators, lem:distribution-weak-norm-basic, lem:parts-above-below-level,
   lem:lp-norm-from-power-integrals}
-For every measure space $(Y, \nu)$, every $g : Y \to E$, every $A \geq 0$ and every
-$t \in (0, \infty)$, $\nu\{A \|g\| > t\} \leq A t^{-1} \|g\|_{1, \infty}$. For every operator
-$T$ of strong type $(2, 2)$ with constant $C_2$, every $g \in L_2(\mu)$ and every $A \geq 0$,
-$\int (A \|T g\|)^2 \, d\nu \leq A^2 C_2^2 \int \|g\|^2 \, d\mu$. Let $E$ be a monoid with an
-extended seminorm, $f : X \to E$ almost everywhere strongly measurable and
-$G : X \to [0, \infty]$ measurable with $\|f\| = G$ almost everywhere. Then for every
-$S \subseteq X$, $\|\mathbf 1_S f\| = \mathbf 1_S G$ almost everywhere, and
-$\int \|\mathbf 1_S f\|^r = \int (\mathbf 1_S G)^r$ for every real $r$. If
-$\int G^p \, d\mu < \infty$, then $\mathbf 1_{\{G > \tau\}} f \in L_1(\mu)$ for $p \geq 1$ and
-every $\tau > 0$, and $\mathbf 1_{\{G \leq \tau\}} f \in L_2(\mu)$ for $0 \leq p \leq 2$ and
-every real $\tau$.
+\begin{enumerate}
+  \item For every measure space $(Y, \nu)$, every $g : Y \to E$, every $A \geq 0$ and every
+  $t \in (0, \infty)$, $\nu\{A \|g\| > t\} \leq A t^{-1} \|g\|_{1, \infty}$.
+  \item For every operator $T$ of strong type $(2, 2)$ with constant $C_2$, every
+  $g \in L_2(\mu)$ and every $A \geq 0$,
+  $\int (A \|T g\|)^2 \, d\nu \leq A^2 C_2^2 \int \|g\|^2 \, d\mu$.
+  \item Let $E$ be a monoid with an extended seminorm, $f : X \to E$ almost everywhere strongly
+  measurable and $G : X \to [0, \infty]$ measurable with $\|f\| = G$ almost everywhere. Then
+  for every $S \subseteq X$, $\|\mathbf 1_S f\| = \mathbf 1_S G$ almost everywhere, and
+  $\int \|\mathbf 1_S f\|^r = \int (\mathbf 1_S G)^r$ for every real $r$.
+  \item Let $E$, $f$ and $G$ be as in (3), and let $\int G^p \, d\mu < \infty$. Then
+  $\mathbf 1_{\{G > \tau\}} f \in L_1(\mu)$ for $p \geq 1$ and every $\tau > 0$, and
+  $\mathbf 1_{\{G \leq \tau\}} f \in L_2(\mu)$ for $0 \leq p \leq 2$ and every real $\tau$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2657,16 +2883,25 @@ $\int_{\{G \leq \tau\}} G^2 \leq \tau^{2-p} \int G^p$ (\Cref{lem:parts-above-bel
   def:weak-type-operators, def:marcinkiewicz-const}
 Let $(X, \mu)$ be an s-finite measure space, $(Y, \nu)$ a measure space, $E$ a monoid with an
 extended seminorm, $Z$ a type with an extended norm, $A \geq 0$ and
-$C_1, C_2 \in [0, \infty]$. Let $T$ map functions $X \to E$ to functions $Y \to Z$, be almost
-everywhere subadditive with constant $A$ on the functions in $L_1(\mu)$ or $L_2(\mu)$, of weak
-type $(1, 1)$ with constant $C_1$ and of strong type $(2, 2)$ with constant $C_2$. Then for every
-real $p$ with $1 < p < 2$ and every almost everywhere strongly measurable $f : X \to E$ with
-$\int \|f\|^p \, d\mu < \infty$ and almost everywhere strongly measurable $T f$,
-\[
-  \int \|T f\|^p \, d\nu \leq C^{\mathrm M}_p(A C_1, A^2 C_2^2) \int \|f\|^p \, d\mu .
-\]
-If moreover $T f$ is almost everywhere strongly measurable for every $f \in L_p(\mu)$, then $T$
-has strong type $(p, p)$ with constant $N_p(A, C_1, C_2)$.
+$C_1, C_2 \in [0, \infty]$. Let $T$ map functions $X \to E$ to functions $Y \to Z$, and let
+\begin{itemize}
+  \item $T$ be almost everywhere subadditive with constant $A$ on the functions in $L_1(\mu)$ or
+  $L_2(\mu)$,
+  \item of weak type $(1, 1)$ with constant $C_1$, and
+  \item of strong type $(2, 2)$ with constant $C_2$.
+\end{itemize}
+Let $1 < p < 2$ be real, and let $C^{\mathrm M}_p$ and $N_p$ be the constants of
+\Cref{def:marcinkiewicz-const}.
+\begin{enumerate}
+  \item For every almost everywhere strongly measurable $f : X \to E$ with
+  $\int \|f\|^p \, d\mu < \infty$ and almost everywhere strongly measurable $T f$,
+  \[
+    \int \|T f\|^p \, d\nu \leq C^{\mathrm M}_p(A C_1, A^2 C_2^2) \int \|f\|^p \, d\mu .
+  \]
+  \item If $T f$ is almost everywhere strongly measurable for every $f \in L_p(\mu)$, then $T$
+  has strong type $(p, p)$ with constant
+  $N_p(A, C_1, C_2) = C^{\mathrm M}_p(A C_1, A^2 C_2^2)^{1/p}$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -2689,11 +2924,14 @@ $\int A^2 \|T(\mathbf 1_{\{G \leq \tau\}} f)\|^2 \leq A^2 C_2^2 \int_{\{G \leq \
 \section{\texorpdfstring{$L_p$}{L\_p} norms by duality}
 \label{sec:lp-norm-duality}
 
-For $1 < p < \infty$ with conjugate exponent $p' = p/(p - 1)$, a function in $L_p$ whose
-pairings with all functions of $L_{p'}$ are bounded by $A$ times their $L_{p'}$ norm has $L_p$
-norm at most $A$, and likewise for the mixed norm of $L_p(\ell_2)$ and families in $L_p$ that
-vanish outside a finite set. The proof tests the pairing on one explicit family, the norming
-family, and uses only H\"older's inequality. Throughout, $(X, \mu)$ is a measure space.
+In this section $(X, \mu)$ is a measure space, and for $1 < p < \infty$ the conjugate exponent
+is $q = p/(p - 1)$, so that $1/p + 1/q = 1$. For a family $u = (u_j)_{j \in \N}$ of functions
+$X \to \C$, $\|(u_j)_j\|_{\ell_2}$ is the function $x \mapsto (\sum_j |u_j(x)|^2)^{1/2}$ with
+values in $[0, \infty]$, and $\bigl\| \|(u_j)_j\|_{\ell_2} \bigr\|_{L_p(\mu)}$ is the norm of $u$
+in $L_p(\ell_2)$. A function in $L_p$ whose pairings with all functions of $L_q$ are bounded by
+$A$ times their $L_q$ norm has $L_p$ norm at most $A$, and likewise for the mixed norm of
+$L_p(\ell_2)$ and families in $L_p$ that vanish outside a finite set. The proof tests the
+pairing on one explicit family, the norming family, and uses only H\"older's inequality.
 
 \begin{lemma}[H\"older's inequality in $L_p$ norms]
 \label{lem:holder-lp-norms}
@@ -2722,13 +2960,15 @@ Lp\_\allowbreak mul\_\allowbreak Lq}) written with $\|F\|_p^p = \int F^p$
   MeasureTheory.memLp_of_lintegral_lqNorm_rpow_ne_top}
 \leanok
 \uses{def:lq-norm, lem:lq-basic, lem:lp-series-minkowski, lem:lp-norm-nonnegative}
-For every $p \geq 1$, every finite set $s \subseteq \N$ and all $u_j \in L_p(\mu)$, $j \in \N$,
-with $u_j = 0$ for $j \notin s$, the pointwise norm $\|(u_j(x))_j\|_{\ell_2}$ is finite at every
-$x \in X$ and $\bigl\| \|(u_j)_j\|_{\ell_2} \bigr\|_{L_p(\mu)} < \infty$; if moreover
-$p < \infty$, then $\int \|(u_j)_j\|_{\ell_2}^p \, d\mu < \infty$. For every
-$p \in (0, \infty)$, every family of functions $g_i : X \to \C$, $i \in \N$, and every $j \in \N$
-with $g_j$ almost everywhere strongly measurable and
-$\int \|(g_i)_i\|_{\ell_2}^p \, d\mu < \infty$, $g_j \in L_p(\mu)$.
+\begin{enumerate}
+  \item Let $p \geq 1$, let $s \subseteq \N$ be finite, and let $u_j \in L_p(\mu)$, $j \in \N$,
+  with $u_j = 0$ for $j \notin s$. Then the pointwise norm $\|(u_j(x))_j\|_{\ell_2}$ is finite
+  at every $x \in X$, and $\bigl\| \|(u_j)_j\|_{\ell_2} \bigr\|_{L_p(\mu)} < \infty$; if
+  moreover $p < \infty$, then $\int \|(u_j)_j\|_{\ell_2}^p \, d\mu < \infty$.
+  \item Let $p \in (0, \infty)$ and let $g_i : X \to \C$, $i \in \N$, be functions with
+  $\int \|(g_i)_i\|_{\ell_2}^p \, d\mu < \infty$. Then every $g_j$ that is almost everywhere
+  strongly measurable lies in $L_p(\mu)$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2761,20 +3001,24 @@ almost everywhere strongly measurable, so is every $N_j$.
   MeasureTheory.enorm_sum_integral_mul_conj_normingFamily}
 \leanok
 \uses{def:norming-family, lem:lq-basic, lem:finite-families-lp-l2, lem:lp-norm-nonnegative}
-For every real $p > 1$, every family $u$ of functions $X \to \C$ and every $x \in X$ with
-$\|(u_i(x))_i\|_{\ell_2} < \infty$,
-$\|(N_j(x))_j\|_{\ell_2} = \|(u_i(x))_i\|_{\ell_2}^{p-1}$. For every real $p > 0$, every finite
-set $s \subseteq \N$ and every $x \in X$ with $u_j(x) = 0$ for $j \notin s$,
-\[
-  \sum_{j \in s} u_j(x) \, \overline{N_j(x)} = \|(u_i(x))_i\|_{\ell_2}^p .
-\]
-For all $1 < p < \infty$ and $q$ with $1/p + 1/q = 1$, every finite set $s \subseteq \N$ and all
-$u_j \in L_p(\mu)$ with $u_j = 0$ for $j \notin s$, the integral
-$I_u = \int \|(u_j)_j\|_{\ell_2}^p \, d\mu$ is finite, every $N_j$ lies in $L_q(\mu)$,
-\[
-  \bigl\| \|(N_j)_j\|_{\ell_2} \bigr\|_{L_q(\mu)} = I_u^{1/q} \qquad\text{and}\qquad
-  \Bigl| \sum_{j \in s} \int u_j \, \overline{N_j} \, d\mu \Bigr| = I_u .
-\]
+Let $p$ be real, let $u$ be a family of functions $X \to \C$, and let $N_j$ be the norming
+family of $u$ for the exponent $p$.
+\begin{enumerate}
+  \item If $p > 1$, then $\|(N_j(x))_j\|_{\ell_2} = \|(u_i(x))_i\|_{\ell_2}^{p-1}$ for every
+  $x \in X$ with $\|(u_i(x))_i\|_{\ell_2} < \infty$.
+  \item If $p > 0$, then for every finite set $s \subseteq \N$ and every $x \in X$ with
+  $u_j(x) = 0$ for $j \notin s$,
+  \[
+    \sum_{j \in s} u_j(x) \, \overline{N_j(x)} = \|(u_i(x))_i\|_{\ell_2}^p .
+  \]
+  \item Let $1 < p < \infty$ and $1/p + 1/q = 1$, let $s \subseteq \N$ be finite, and let
+  $u_j \in L_p(\mu)$ with $u_j = 0$ for $j \notin s$. Then the integral
+  $I_u = \int \|(u_j)_j\|_{\ell_2}^p \, d\mu$ is finite, every $N_j$ lies in $L_q(\mu)$, and
+  \[
+    \bigl\| \|(N_j)_j\|_{\ell_2} \bigr\|_{L_q(\mu)} = I_u^{1/q} \qquad\text{and}\qquad
+    \Bigl| \sum_{j \in s} \int u_j \, \overline{N_j} \, d\mu \Bigr| = I_u .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2794,16 +3038,21 @@ nonnegative real function.
   MeasureTheory.eLpNorm_le_of_forall_enorm_integral_mul_conj_le}
 \leanok
 \uses{lem:norming-family, lem:cancel-conjugate-power, lem:lp-norm-nonnegative, lem:lq-basic}
-Let $1 < p < \infty$, $1/p + 1/q = 1$ and $A \in [0, \infty]$. For every finite set
-$s \subseteq \N$ and all $u_j \in L_p(\mu)$, $j \in \N$, with $u_j = 0$ for $j \notin s$: if
-\[
-  \Bigl| \sum_{j \in s} \int u_j \, \overline{g_j} \, d\mu \Bigr|
-  \leq A \, \bigl\| \|(g_j)_j\|_{\ell_2} \bigr\|_{L_q(\mu)}
-\]
-for every family of functions $g_j \in L_q(\mu)$, $j \in \N$, then
-$\bigl\| \|(u_j)_j\|_{\ell_2} \bigr\|_{L_p(\mu)} \leq A$. For every $v \in L_p(\mu)$: if
-$\bigl| \int v \, \overline g \, d\mu \bigr| \leq A \|g\|_{L_q(\mu)}$ for every
-$g \in L_q(\mu)$, then $\|v\|_{L_p(\mu)} \leq A$.
+Let $1 < p < \infty$, $1/p + 1/q = 1$ and $A \in [0, \infty]$.
+\begin{enumerate}
+  \item Let $s \subseteq \N$ be finite and $u_j \in L_p(\mu)$, $j \in \N$, with $u_j = 0$ for
+  $j \notin s$. If
+  \[
+    \Bigl| \sum_{j \in s} \int u_j \, \overline{g_j} \, d\mu \Bigr|
+    \leq A \, \bigl\| \|(g_j)_j\|_{\ell_2} \bigr\|_{L_q(\mu)}
+  \]
+  for every family of functions $g_j \in L_q(\mu)$, $j \in \N$, then
+  \[
+    \bigl\| \|(u_j)_j\|_{\ell_2} \bigr\|_{L_p(\mu)} \leq A .
+  \]
+  \item Let $v \in L_p(\mu)$. If $\bigl| \int v \, \overline g \, d\mu \bigr| \leq A
+  \|g\|_{L_q(\mu)}$ for every $g \in L_q(\mu)$, then $\|v\|_{L_p(\mu)} \leq A$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -2845,6 +3094,12 @@ $(K^m)^\perp = (K^\perp)^m$ for every subspace $K$, and the dual of $E^m$ is $(E
 \section{The pivot dual}
 \label{sec:gelfand-triples}
 
+In this section $X$ and $H$ are Hilbert spaces over $\R$ or $\C$, with inner products linear in
+the second argument as in Mathlib, $X^*$ is the space of bounded linear functionals on $X$, and
+$\iota : X \to H$ is a bounded linear operator with adjoint $\iota^* : H \to X$. For a subspace
+$K$ of a Hilbert space, $K^\perp$ is its orthogonal complement, and $\operatorname{ran} T$ is the
+range of an operator $T$.
+
 \begin{lemma}[Dense range by orthogonal complements]
 \label{lem:dense-range-orthogonal}
 \lean{ContinuousLinearMap.denseRange_iff_orthogonal_range_eq_bot}
@@ -2880,16 +3135,21 @@ and \texttt{InnerProductSpace.\allowbreak toDual}). It is conjugate-linear and b
   MeasureTheory.L2.pivotDual_apply_apply_eq_integral}
 \leanok
 \uses{def:pivot-dual, lem:dense-range-orthogonal}
-For all $g \in H$ and $v, w \in X$,
-\[
-  (\iota^\flat g)(v) = \langle g, \iota v \rangle_H \quad\text{and}\quad
-  (\iota^\flat \iota v)(w) = \langle \iota v, \iota w \rangle_H ,
-\]
-$\|\iota^\flat g\| = \|\iota^* g\| \leq \|\iota\| \, \|g\|$, and $\|\iota^\flat\| = \|\iota\|$. The
-kernel of $\iota^\flat$ is $(\operatorname{ran} \iota)^\perp$. The pivot dual $\iota^\flat$ is
-injective if and only if $\iota$ has dense range, and $\iota^\flat \circ \iota : X \to X^*$ is
-injective if and only if $\iota$ is injective. If $H = L_2(\mu)$ with scalar values, then
-$(\iota^\flat g)(v) = \int \overline{g} \, \iota v \, d\mu$.
+Let $\iota^\flat = R_X \circ \iota^* : H \to X^*$ be the pivot dual of $\iota$.
+\begin{enumerate}
+  \item For all $g \in H$ and $v, w \in X$,
+  \[
+    (\iota^\flat g)(v) = \langle g, \iota v \rangle_H \quad\text{and}\quad
+    (\iota^\flat \iota v)(w) = \langle \iota v, \iota w \rangle_H .
+  \]
+  \item $\|\iota^\flat g\| = \|\iota^* g\| \leq \|\iota\| \, \|g\|$ for every $g \in H$, and
+  $\|\iota^\flat\| = \|\iota\|$.
+  \item The kernel of $\iota^\flat$ is $(\operatorname{ran} \iota)^\perp$.
+  \item The pivot dual $\iota^\flat$ is injective if and only if $\iota$ has dense range.
+  \item $\iota^\flat \circ \iota : X \to X^*$ is injective if and only if $\iota$ is injective.
+  \item If $H = L_2(\mu)$ with scalar values, then
+  $(\iota^\flat g)(v) = \int \overline{g} \, \iota v \, d\mu$ for all $g \in H$ and $v \in X$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -2920,6 +3180,12 @@ inner product of $g$ and $\iota v$ in $H$.
 \section{Dense subspaces of \texorpdfstring{$L_2$}{L\_2}}
 \label{sec:l2-dense-smooth}
 
+In this section $\mu$ is a measure on a finite-dimensional real normed space $E$, and the
+complex-valued $L_2(\mu)$ is the Hilbert space of square-integrable functions $E \to \C$ modulo
+$\mu$-null sets, with $\langle f, g \rangle_{L_2(\mu)} = \int \overline f g \, d\mu$. A
+continuous linear operator into a Hilbert space has dense range if and only if the orthogonal
+complement of its range is $\{0\}$ (\Cref{lem:dense-range-orthogonal}).
+
 \begin{lemma}[Dense range in $L_2(\mu)$ by smooth functions]
 \label{lem:l2-dense-smooth}
 \lean{MeasureTheory.Lp.eq_zero_of_forall_integral_contDiff_smul_eq_zero,
@@ -2927,12 +3193,16 @@ inner product of $g$ and $\iota v$ in $H$.
 \leanok
 \uses{lem:dense-range-orthogonal}
 Let $E$ be a finite-dimensional real normed space, $\mu$ a locally finite Borel measure on $E$ and
-$U \subseteq E$ open with $\mu(E \setminus U) = 0$. Let $1 \leq p \leq \infty$ and $F$ a real
-Banach space. If $f \in L_p(\mu; F)$ satisfies $\int \psi f \, d\mu = 0$ for every smooth
-$\psi : E \to \R$ with compact support in $U$, then $f = 0$. Every continuous linear operator
-$T : Y \to L_2(\mu)$ from a complex topological vector space into the complex-valued
-$L_2(\mu)$ whose range contains, up to $\mu$-null sets, every smooth $\psi : E \to \R$ with
-compact support in $U$ has dense range.
+$U \subseteq E$ open with $\mu(E \setminus U) = 0$.
+\begin{enumerate}
+  \item Let $1 \leq p \leq \infty$ and $F$ a real Banach space. If $f \in L_p(\mu; F)$ satisfies
+  $\int \psi f \, d\mu = 0$ for every smooth $\psi : E \to \R$ with compact support in $U$, then
+  $f = 0$.
+  \item Let $T : Y \to L_2(\mu)$ be a continuous linear operator from a complex topological
+  vector space $Y$ into the complex-valued $L_2(\mu)$. If the range of $T$ contains, up to
+  $\mu$-null sets, every smooth $\psi : E \to \R$ with compact support in $U$, then $T$ has
+  dense range.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2989,10 +3259,15 @@ the semilinear isometric case, such as the conjugate-linear Riesz maps, is built
 \leanok
 \uses{def:pi-lp-maps}
 Let $f \colon X \to Y$ be a bounded linear operator and $K \subseteq X$ a subspace with the
-inclusion $j_K \colon K \to X$. Then $f^m$ is a bounded linear operator with
-$\|f^m\| \leq \|f\|$, it is isometric if $f$ is isometric, it is onto if $f$ is onto,
-$\ker f^m = (\ker f)^m$, and the range of $f^m$ is $(\operatorname{ran} f)^m$. In particular the
-range of $j_K^m$ is $K^m$.
+inclusion $j_K \colon K \to X$.
+\begin{enumerate}
+  \item $f^m$ is a bounded linear operator with $\|f^m\| \leq \|f\|$.
+  \item If $f$ is isometric, then $f^m$ is isometric.
+  \item If $f$ is onto, then $f^m$ is onto.
+  \item $\ker f^m = (\ker f)^m$.
+  \item The range of $f^m$ is $(\operatorname{ran} f)^m$. In particular the range of $j_K^m$ is
+  $K^m$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3016,11 +3291,15 @@ the kernel and the range (\texttt{LinearMap.\allowbreak compLeft},
 \leanok
 \uses{def:pi-lp-maps}
 For $i \in \{1, \dots, m\}$ and $a \in E$ let $\iota_i a \in E^m$ be the tuple with $a$ at $i$ and
-$0$ elsewhere. Then $\langle \iota_i a, x \rangle = \langle a, x_i \rangle$ and
-$\langle x, \iota_i a \rangle = \langle x_i, a \rangle$ for every $x \in E^m$. For every subspace
-$K \subseteq E$, closed or not, $(K^m)^\perp = (K^\perp)^m$. If $E$ is complete, then
-$\ell \mapsto (\ell \circ \iota_i)_i$ is a linear isometric isomorphism of the dual of $E^m$ onto
-$(E^*)^m$.
+$0$ elsewhere.
+\begin{enumerate}
+  \item $\langle \iota_i a, x \rangle = \langle a, x_i \rangle$ and
+  $\langle x, \iota_i a \rangle = \langle x_i, a \rangle$ for all $i$, $a \in E$ and
+  $x \in E^m$.
+  \item For every subspace $K \subseteq E$, closed or not, $(K^m)^\perp = (K^\perp)^m$.
+  \item If $E$ is complete, then $\ell \mapsto (\ell \circ \iota_i)_i$ is a linear isometric
+  isomorphism of the dual of $E^m$ onto $(E^*)^m$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
