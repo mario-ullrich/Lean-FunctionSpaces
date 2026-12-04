@@ -140,7 +140,8 @@ Let $1 \leq p < \infty$, $K, K', L \in L_1$ and $f, g \in L_p$.
 
 \begin{proof}
 \leanok
-The first three follow from the absolute convergence in \Cref{thm:young}. For the last, for
+The first three identities of (1) and (2) follow from the absolute convergence in
+\Cref{thm:young}. For the associativity in (1), for
 almost every $x$ the function $(y, z) \mapsto K(z) L(y - z) f(x - y)$ is integrable on
 $V \times V$, by \Cref{thm:young} applied to $|L| * |f|$, and Fubini's theorem exchanges the
 integrations. Commutativity is the substitution $y \mapsto x - y$.
@@ -1160,7 +1161,7 @@ the $L_p$ norm. The $q$-th power of the norm of the tail is $\sum_{k \geq N} a_k
 tail of a convergent series, and $a_N$ is at most the norm of the tail from $N$ on. The
 functions $G_N^p$ are at most
 $\|(g_j(x))_j\|_{\ell_q}^p$, which is integrable and hence finite almost everywhere; where it is
-finite, $G_N^p \to 0$ by the first part. Dominated convergence gives $\int G_N^p \to 0$, and
+finite, $G_N^p \to 0$ by (2). Dominated convergence gives $\int G_N^p \to 0$, and
 $\|G_N\|_p = (\int G_N^p)^{1/p}$ (\Cref{lem:lp-norm-nonnegative}).
 \end{proof}
 
