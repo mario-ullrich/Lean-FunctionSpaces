@@ -5,9 +5,7 @@ Authors: Mario Ullrich
 -/
 module
 
-public import ApproximationSpaces.Embedding
-public import ApproximationSpaces.Sequences.Hardy
-public import Mathlib.Analysis.Normed.Operator.NNNorm
+public import ApproximationSpaces.Decompositions.DelayedProjection
 
 /-!
 # Characterisation by dyadic blocks for projection schemes
@@ -33,6 +31,15 @@ basis `‖Δ_k f‖` is the `ℓ²` norm of the coefficients in the block; this 
 characterisations of Besov spaces arise.  The direction `≲` uses Hardy's inequality for tails;
 the density hypothesis is needed because the blocks see nothing outside the closure of
 `⋃ A n`.
+
+The projections `P (2^k)` form a delayed projection scheme with delay `0` and the same block
+quasi-norm (`ProjectionScheme.toDelayedProjectionScheme`,
+`ProjectionScheme.delayedBlockNorm_toDelayedProjectionScheme`), and `enorm_block_le`,
+`blockNorm_le_approxNormDyadic`, `enorm_sub_le_tsum_block` and
+`memApprox_iff_blockNorm_lt_top_of_dense` are the case of delay `0` of the delayed versions
+(`ApproximationSpaces.Decompositions.DelayedProjection`).  The Lebesgue inequality and
+`P n f → f` concern every complexity `n`, and `approxNormDyadic_le_blockNorm` holds for every `s`
+with the constant `1 + 2 C_s`, so these have their own proofs.
 -/
 
 @[expose] public section
@@ -113,47 +120,42 @@ theorem enorm_sub_le_approxError (n : ℕ) (f : X) :
 /-- The **dyadic block** `Δ_k f = P (2^(k+1)) f - P (2^k) f`. -/
 noncomputable def block (k : ℕ) (f : X) : X := PS.P (2 ^ (k + 1)) f - PS.P (2 ^ k) f
 
-/-- A block is controlled by the error: `‖Δ_k f‖ ≤ 2 (1 + M) E_{2^k}(f)`. -/
+/-- **A projection scheme is a delayed projection scheme with delay `0`**: its projections onto
+the approximants of the complexities `2^k`, `k ∈ ℕ`. Its blocks `P_{2^(k+1)} f - P_{2^k} f` are
+the dyadic blocks `Δ_k f`. -/
+def toDelayedProjectionScheme : A.DelayedProjectionScheme 0 where
+  P k := PS.P (2 ^ k)
+  mem k f := PS.mem (2 ^ k) f
+  proj k a ha := PS.proj (2 ^ k) a ha
+  bound := PS.bound
+  norm_le k := PS.norm_le (2 ^ k)
+
+/-- A block is controlled by the error: `‖Δ_k f‖ ≤ 2 (1 + M) E_{2^k}(f)`, the case of delay `0`
+of `ApproximationScheme.DelayedProjectionScheme.enorm_delayedBlock_le`. -/
 theorem enorm_block_le (k : ℕ) (f : X) :
-    ‖PS.block k f‖ₑ ≤ 2 * (1 + ENNReal.ofReal PS.bound) * A.approxError f (2 ^ k) := by
-  calc ‖PS.block k f‖ₑ = ‖(f - PS.P (2 ^ k) f) - (f - PS.P (2 ^ (k + 1)) f)‖ₑ := by
-        rw [block]; congr 1; abel
-    _ ≤ ‖f - PS.P (2 ^ k) f‖ₑ + ‖f - PS.P (2 ^ (k + 1)) f‖ₑ := eNorm_sub_le
-    _ ≤ (1 + ENNReal.ofReal PS.bound) * A.approxError f (2 ^ k) +
-          (1 + ENNReal.ofReal PS.bound) * A.approxError f (2 ^ k) := by
-        gcongr
-        · exact PS.enorm_sub_le_approxError _ f
-        · exact (PS.enorm_sub_le_approxError _ f).trans (by
-            gcongr; exact approxError_anti f (Nat.pow_le_pow_right two_pos (Nat.le_succ k)))
-    _ = _ := by ring
+    ‖PS.block k f‖ₑ ≤ 2 * (1 + ENNReal.ofReal PS.bound) * A.approxError f (2 ^ k) :=
+  PS.toDelayedProjectionScheme.enorm_delayedBlock_le k f
 
 /-- The **block quasi-norm** `‖P 1 f‖ + ‖(2^(ks) ‖Δ_k f‖)_k‖_{ℓ_q}`. -/
 noncomputable def blockNorm (s : ℝ) (q : ℝ≥0∞) (f : X) : ℝ≥0∞ :=
   ‖PS.P 1 f‖ₑ + lqNorm q (fun k => dyadicWeight s k * ‖PS.block k f‖ₑ)
 
+/-- The block quasi-norm of the restricted scheme is the block quasi-norm of the projection
+scheme: the restricted scheme starts with `P_1`, and its blocks are the dyadic blocks
+`P_{2^(k+1)} f - P_{2^k} f`. -/
+theorem delayedBlockNorm_toDelayedProjectionScheme (s : ℝ) (q : ℝ≥0∞) (f : X) :
+    PS.toDelayedProjectionScheme.delayedBlockNorm s q f = PS.blockNorm s q f :=
+  rfl
+
 variable {s : ℝ} {q : ℝ≥0∞}
 
 /-- **The blocks are controlled by the approximation norm**:
-`‖P 1 f‖ + ‖(2^(ks) ‖Δ_k f‖)_k‖_q ≤ (M + 2 (1 + M)) ‖f‖^dyadic`. -/
+`‖P 1 f‖ + ‖(2^(ks) ‖Δ_k f‖)_k‖_q ≤ (M + 2 (1 + M)) ‖f‖^dyadic`, the case of delay `0` of
+`ApproximationScheme.DelayedProjectionScheme.delayedBlockNorm_le_approxNormDyadic`. -/
 theorem blockNorm_le_approxNormDyadic (f : X) :
     PS.blockNorm s q f ≤
-      (ENNReal.ofReal PS.bound + 2 * (1 + ENNReal.ofReal PS.bound)) * A.approxNormDyadic s q f := by
-  set c := 2 * (1 + ENNReal.ofReal PS.bound)
-  have hlq : lqNorm q (fun k => dyadicWeight s k * ‖PS.block k f‖ₑ) ≤
-      c * lqNorm q (A.approxSeqDyadic s f) := by
-    rw [← ENNReal.lqNorm_const_mul]
-    refine ENNReal.lqNorm_mono fun k => ?_
-    rw [approxSeqDyadic, mul_left_comm]
-    gcongr
-    exact PS.enorm_block_le k f
-  calc PS.blockNorm s q f ≤ ENNReal.ofReal PS.bound * ‖f‖ₑ + c * lqNorm q (A.approxSeqDyadic s f) :=
-        add_le_add (PS.enorm_apply_le 1 f) hlq
-    _ ≤ (ENNReal.ofReal PS.bound + c) * ‖f‖ₑ + (ENNReal.ofReal PS.bound + c) *
-          lqNorm q (A.approxSeqDyadic s f) := by
-        gcongr
-        · exact le_self_add
-        · exact le_add_self
-    _ = _ := by rw [approxNormDyadic, mul_add]
+      (ENNReal.ofReal PS.bound + 2 * (1 + ENNReal.ofReal PS.bound)) * A.approxNormDyadic s q f :=
+  PS.toDelayedProjectionScheme.delayedBlockNorm_le_approxNormDyadic f
 
 /-- The blocks telescope: `∑_{i < N} Δ_{k+i} f = P (2^(k+N)) f - P (2^k) f`. -/
 theorem sum_block (k N : ℕ) (f : X) :
@@ -165,17 +167,13 @@ theorem sum_block (k N : ℕ) (f : X) :
     abel
 
 /-- If `P n f → f`, the error of `P (2^k)` is the norm of the tail of the blocks:
-`‖f - P (2^k) f‖ ≤ ∑_{i ≥ 0} ‖Δ_{k+i} f‖`. -/
+`‖f - P (2^k) f‖ ≤ ∑_{i ≥ 0} ‖Δ_{k+i} f‖`, the case of delay `0` of
+`ApproximationScheme.DelayedProjectionScheme.enorm_sub_le_tsum_delayedBlock`, applied to the
+subsequence `P (2^k) f → f`. -/
 theorem enorm_sub_le_tsum_block {f : X} (hf : Tendsto (fun n => PS.P n f) atTop (𝓝 f)) (k : ℕ) :
-    ‖f - PS.P (2 ^ k) f‖ₑ ≤ ∑' i, ‖PS.block (k + i) f‖ₑ := by
-  have hlim : Tendsto (fun N => PS.P (2 ^ (k + N)) f - PS.P (2 ^ k) f) atTop
-      (𝓝 (f - PS.P (2 ^ k) f)) := by
-    refine (hf.comp ?_).sub_const _
-    exact (tendsto_pow_atTop_atTop_of_one_lt Nat.one_lt_two).comp
-      (tendsto_atTop_atTop_of_monotone (fun _ _ h => by omega) fun b => ⟨b, by omega⟩)
-  refine le_of_tendsto' ((continuous_eNorm.tendsto _).comp hlim) fun N => ?_
-  rw [Function.comp_apply, ← PS.sum_block k N f]
-  exact (eNorm_sum_le _ _).trans (sum_le_tsum _)
+    ‖f - PS.P (2 ^ k) f‖ₑ ≤ ∑' i, ‖PS.block (k + i) f‖ₑ :=
+  PS.toDelayedProjectionScheme.enorm_sub_le_tsum_delayedBlock
+    (hf.comp (tendsto_pow_atTop_atTop_of_one_lt Nat.one_lt_two)) k
 
 /-- **The approximation norm is controlled by the blocks**: for `s > 0`, `1 ≤ q ≤ ∞` and
 `P n f → f`, `‖f‖^dyadic ≤ (1 + 2 C_s) (‖P 1 f‖ + ‖(2^(ks) ‖Δ_k f‖)_k‖_q)` with
@@ -227,19 +225,13 @@ theorem tendsto_of_dense (hd : closure (⋃ n, A n) = Set.univ) (f : X) :
 
 /-- **Characterisation of `A^s_q` by dyadic blocks**: for a projection scheme with dense
 `⋃ A n`, `s > 0` and `1 ≤ q ≤ ∞`, `f ∈ A^s_q` iff
-`‖P 1 f‖ + ‖(2^(ks) ‖Δ_k f‖)_k‖_q < ∞`. -/
+`‖P 1 f‖ + ‖(2^(ks) ‖Δ_k f‖)_k‖_q < ∞`. This is the case of delay `0` of
+`ApproximationScheme.DelayedProjectionScheme.memApprox_iff_delayedBlockNorm_lt_top`, since
+`P (2^k) f → f` by density (`ApproximationScheme.ProjectionScheme.tendsto_of_dense`). -/
 theorem memApprox_iff_blockNorm_lt_top_of_dense (hd : closure (⋃ n, A n) = Set.univ) (hs : 0 < s)
-    (hq : 1 ≤ q) {f : X} : A.MemApprox s q f ↔ PS.blockNorm s q f < ∞ := by
-  rw [memApprox_iff_approxNormDyadic_lt_top hq hs.le]
-  constructor
-  · intro h
-    exact (PS.blockNorm_le_approxNormDyadic f).trans_lt (ENNReal.mul_lt_top
-      (ENNReal.add_lt_top.2 ⟨ENNReal.ofReal_lt_top, ENNReal.mul_lt_top (by norm_num)
-        (ENNReal.add_lt_top.2 ⟨ENNReal.one_lt_top, ENNReal.ofReal_lt_top⟩)⟩) h)
-  · intro h
-    exact (PS.approxNormDyadic_le_blockNorm hq (PS.tendsto_of_dense hd f)).trans_lt
-      (ENNReal.mul_lt_top (ENNReal.add_lt_top.2 ⟨ENNReal.one_lt_top, ENNReal.mul_lt_top
-        (by norm_num) (ENNReal.one_sub_two_rpow_neg_inv_ne_top hs).lt_top⟩) h)
+    (hq : 1 ≤ q) {f : X} : A.MemApprox s q f ↔ PS.blockNorm s q f < ∞ :=
+  PS.toDelayedProjectionScheme.memApprox_iff_delayedBlockNorm_lt_top hs hq
+    ((PS.tendsto_of_dense hd f).comp (tendsto_pow_atTop_atTop_of_one_lt Nat.one_lt_two))
 
 end ProjectionScheme
 

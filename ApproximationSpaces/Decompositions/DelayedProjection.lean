@@ -5,7 +5,8 @@ Authors: Mario Ullrich
 -/
 module
 
-public import ApproximationSpaces.Decompositions.Projection
+public import ApproximationSpaces.Embedding
+public import ApproximationSpaces.Sequences.Hardy
 
 /-!
 # Characterisation by dyadic blocks for delayed projection schemes
@@ -41,13 +42,12 @@ For such a scheme:
   `P_k f → f` for every `f` in the closure of `⋃ A n`
   (`ApproximationScheme.DelayedProjectionScheme.tendsto_apply_of_mem_closure`).
 
-A projection scheme restricted to the complexities `2^k` is a delayed projection scheme with
-delay `0` and the same block quasi-norm
+The projection schemes are the case of delay `0`: restricted to the complexities `2^k`, a
+projection scheme is a delayed projection scheme with delay `0` and the same block quasi-norm
 (`ApproximationScheme.ProjectionScheme.toDelayedProjectionScheme`,
-`ApproximationScheme.ProjectionScheme.delayedBlockNorm_toDelayedProjectionScheme`). The
-characterisation for projection schemes (`ApproximationSpaces.Decompositions.Projection`) stays
-separate: a projection scheme has a projection for every complexity `n`, its hypothesis is the
-convergence `P_n f → f` along all `n`, and its constant is `1 + 2C_s`.
+`ApproximationScheme.ProjectionScheme.delayedBlockNorm_toDelayedProjectionScheme`), and the block
+lemmas of the projection schemes (`ApproximationSpaces.Decompositions.Projection`) are derived
+from the ones here.
 
 An example is the scheme of the smooth spectral cut-offs of diffusion polynomials
 (`ContinuousSpectralBasis.cutoffProjectionScheme`). For `1 ≤ p < ∞` the de la Vallée Poussin
@@ -344,27 +344,5 @@ theorem memApprox_iff_delayedBlockNorm_lt_top (hs : 0 < s) (hq : 1 ≤ q) {f : X
       (ENNReal.add_lt_top.2 ⟨ENNReal.one_lt_top, ENNReal.dyadicWeight_lt_top s m⟩)) h)
 
 end DelayedProjectionScheme
-
-namespace ProjectionScheme
-
-variable {A : ApproximationScheme X}
-
-/-- **A projection scheme is a delayed projection scheme with delay `0`**: its projections onto
-the approximants of the complexities `2^k`, `k ∈ ℕ`. -/
-def toDelayedProjectionScheme (PS : A.ProjectionScheme) : A.DelayedProjectionScheme 0 where
-  P k := PS.P (2 ^ k)
-  mem k f := PS.mem (2 ^ k) f
-  proj k a ha := PS.proj (2 ^ k) a ha
-  bound := PS.bound
-  norm_le k := PS.norm_le (2 ^ k)
-
-/-- The block quasi-norm of the restricted scheme is the block quasi-norm of the projection
-scheme: the restricted scheme starts with `P_1`, and its blocks are the dyadic blocks
-`P_{2^(k+1)} f - P_{2^k} f`. -/
-theorem delayedBlockNorm_toDelayedProjectionScheme (PS : A.ProjectionScheme) (s : ℝ)
-    (q : ℝ≥0∞) (f : X) : PS.toDelayedProjectionScheme.delayedBlockNorm s q f = PS.blockNorm s q f :=
-  rfl
-
-end ProjectionScheme
 
 end ApproximationScheme
