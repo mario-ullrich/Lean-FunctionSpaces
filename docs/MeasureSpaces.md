@@ -24,7 +24,8 @@ dense embedding `J : V → H` of Hilbert spaces gives such a scheme, from the ei
 `J J†` (`CompactDenseEmbedding.spectralScheme`). Orthonormal bases of continuous functions with
 levels (continuous spectral bases), modelled on the eigenfunctions of the Laplacian on a compact
 manifold, enter as a hypothesis; their smooth spectral multipliers are bounded on every `L_p`,
-`1 ≤ p ≤ ∞`, under a uniform `L_1` bound of their kernels, also a hypothesis. The trigonometric
+`1 ≤ p ≤ ∞`, under a uniform `L_1` bound of their kernels, also a hypothesis, and give a Bessel
+potential of every order `r > 0` on `L_p`, which for `p = 2` has the range `H^r`. The trigonometric
 polynomials on the torus and the dyadic step functions on `[0, 1)` are the concrete instances of
 the Nikolskii theory ([The torus](Torus.md),
 [Intervals, the cube, splines and wavelets](IntervalCube.md)), and the Fourier basis of the torus is
@@ -188,6 +189,29 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
   polynomials are dense in `L_p` (`ContinuousSpectralBasis.KernelBound.dense_basisScheme`); and for
   every `1 ≤ p ≤ ∞` an element of `L_p` is determined by its coefficients
   (`ContinuousSpectralBasis.KernelBound.spectralCoeff_injective`).
+* **The Bessel potential of a continuous spectral basis on `L_p`.** With the cut-off `η` and the
+  dyadic bump `φ(v) = η(v) - η(4v)`, `η(u) + ∑_{k=1}^K φ(u/4^k) = η(u/4^K)`, which is `1` for
+  `|u| ≤ 4^K` (`ContinuousSpectralBasis.dyadicBump`,
+  `ContinuousSpectralBasis.spectralCutoff_add_sum_dyadicBump`). The weight
+  `w_r(u) = η(u) + (1 - η(u)) |u|^(-r/2)` (`ContinuousSpectralBasis.potentialWeight`) is smooth and
+  positive, with `(1 + u)^(-r/2) ≤ w_r(u) ≤ 5^(r/2) (1 + u)^(-r/2)` for `u ≥ 0`, `r ≥ 0`, and with
+  the smooth compactly supported functions `h_r(v) = φ(v) |v|^(-r/2)`, `g_r(v) = φ(v) |v|^(r/2)`
+  (`ContinuousSpectralBasis.rpowBump`) and `g_0(u) = η(u/4) / w_r(u)`
+  (`ContinuousSpectralBasis.lowInvWeight`), `w_r(u) = η(u) + ∑_{k ≥ 1} 2^(-kr) h_r(u/4^k)` and
+  `w_r(u)⁻¹ = g_0(u) + ∑_{k ≥ 2} 2^(kr) g_r(u/4^k)`, sums with finitely many nonzero terms
+  (`ContinuousSpectralBasis.hasSum_potentialWeight`,
+  `ContinuousSpectralBasis.hasSum_inv_potentialWeight`). The Bessel potential
+  `J_r = T_{η,0} + ∑_{k ≥ 1} 2^(-kr) T_{h_r,k}` on `L_p`, `1 ≤ p ≤ ∞`
+  (`ContinuousSpectralBasis.spectralBesselPotential`), uses only these fixed multipliers. Under the
+  kernel bound and for `r > 0` the series converges in operator norm, `J_r` multiplies the
+  coefficients by `w_r(ν_i²)`, it is injective, and `f ∈ J_r(L_p)` iff some `g ∈ L_p` has the
+  coefficients `w_r(ν_i²)⁻¹ ⟨ẽ_i, f⟩`
+  (`ContinuousSpectralBasis.KernelBound.spectralCoeff_spectralBesselPotential`,
+  `ContinuousSpectralBasis.KernelBound.spectralBesselPotential_injective`,
+  `ContinuousSpectralBasis.KernelBound.mem_range_spectralBesselPotential_iff`). For `p = 2` the
+  range of `J_r` is the Sobolev space `H^r` of the spectral scheme, since
+  `w_r(ν_i²)⁻¹ ≍ (1 + λ(i))^r`
+  (`ContinuousSpectralBasis.KernelBound.range_spectralBesselPotential_two`).
 * **Martingale differences.** For a filtration `ℱ_0 ≤ ℱ_1 ≤ ⋯` on a finite measure space,
   let `A_n ⊆ L_p` be the `ℱ_⌊log₂ n⌋`-measurable functions (for the dyadic filtration of
   `[0, 1)`, the step functions of the Haar system). If these are dense in `L_p`, then for
@@ -214,6 +238,7 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | Compact dense embeddings: singular basis, eigenvalues of `J J†` and the singular value `1`, spectral scheme, Jackson and Bernstein, `(H, J(V))_{θ,q} = A^θ_q`, `A^s_2` by the singular values | ✅ | ✗ | `MeasureSpaces/Spectral/CompactEmbedding` |
 | Continuous spectral bases (hypothesis), `B^s_{2,2} = H^s`, local Weyl bound, Nikolskii for `0 < p ≤ 2`, Besov embeddings for `0 < p ≤ 2`, continuity of `H^s` for `s > D/2` | ✅ | ✗ | `MeasureSpaces/Spectral/ContinuousSpectralBasis`, `MeasureSpaces/Spectral/LocalWeyl` |
 | Spectral multipliers of a continuous spectral basis on `L_p`, `1 ≤ p ≤ ∞`: coefficients, kernels, the kernel bound (hypothesis), uniform bounds by Schur's test, convergence of the cut-off multipliers, density of diffusion polynomials, uniqueness of coefficients | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralMultipliers` |
+| The Bessel potential of a continuous spectral basis on `L_p`, `1 ≤ p ≤ ∞`: dyadic partition of unity, the potential weight and its dyadic expansions, convergence under the kernel bound, coefficients, injectivity, range, the range `H^r` for `p = 2` | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralBesselPotential` |
 | Conditional expectations on `L_p`, filtration schemes (Haar), martingale-difference characterisation | ✅ | ✗ | `MeasureSpaces/Martingales/Filtration` |
 | The conditional expectation onto a countable partition as the average over the cells | ✅ | ✗ | `MeasureSpaces/Martingales/Partition` |
 

@@ -7993,3 +7993,347 @@ the range of $\iota_{\infty,p}$, which is dense (\Cref{lem:linfty-dense}).
 is $0$, and so is $f$. For $p < 2$, $T_{\eta,k} f = 0$ for every $k$
 (\Cref{lem:spectral-multiplier}), and $T_{\eta,k} f \to f$ by (1).
 \end{proof}
+
+The multipliers above give a Bessel potential $\mathcal{J}_r$ of order $r > 0$ on every $L_p$,
+$1 \leq p \leq \infty$: the operator that multiplies the coefficients by a weight comparable to
+$(1 + \nu_i^2)^{-r/2}$. The weight is chosen so that $\mathcal{J}_r$ and the inverse of the weight
+expand into finitely many fixed multipliers at the dyadic scales $4^k$; so the kernel bound, which
+is qualitative in the multiplier, applies. The notation $\mathcal{J}_r$ distinguishes it from the
+Sobolev embedding $J_s$ of \Cref{def:sobolev-embed}; for $p = 2$ both have the same range
+(\Cref{cor:spectral-bessel-potential-two}).
+
+\begin{lemma}[Products with powers of the absolute value]
+\label{lem:smooth-mul-abs-rpow}
+\lean{ContinuousSpectralBasis.contDiff_mul_abs_rpow}
+\leanok
+Let $n \in \N \cup \{\infty\}$, let $f : \R \to \R$ be $n$ times continuously differentiable, and
+let $\delta > 0$ with $f(v) = 0$ for every $|v| < \delta$. Then for every $a \in \R$ the function
+$v \mapsto f(v) \, |v|^a$, which vanishes for $|v| < \delta$, is $n$ times continuously
+differentiable.
+\end{lemma}
+
+\begin{proof}
+\leanok
+At a point $x \neq 0$ the function $|\cdot|^a$ is smooth near $x$. At $x = 0$ the product vanishes
+on the neighbourhood $(-\delta, \delta)$.
+\end{proof}
+
+\begin{definition}[Dyadic bump]
+\label{def:dyadic-bump}
+\lean{ContinuousSpectralBasis.dyadicBump}
+\leanok
+\uses{def:spectral-cutoff}
+Let $\eta$ be the spectral cut-off of \Cref{def:spectral-cutoff}, a smooth function with values in
+$[0, 1]$, equal to $1$ for $|u| \leq 1$ and to $0$ for $|u| \geq 4$. The \emph{dyadic bump} is
+\[
+  \varphi(v) = \eta(v) - \eta(4v) \qquad (v \in \R) .
+\]
+\end{definition}
+
+\begin{lemma}[Dyadic partition of unity]
+\label{lem:dyadic-partition-unity}
+\lean{ContinuousSpectralBasis.abs_div_four_pow,
+  ContinuousSpectralBasis.dyadicBump_eq_zero_of_abs_le,
+  ContinuousSpectralBasis.dyadicBump_eq_zero_of_le_abs, ContinuousSpectralBasis.contDiff_dyadicBump,
+  ContinuousSpectralBasis.hasCompactSupport_dyadicBump, ContinuousSpectralBasis.sum_dyadicBump,
+  ContinuousSpectralBasis.spectralCutoff_add_sum_dyadicBump,
+  ContinuousSpectralBasis.spectralCutoff_add_sum_dyadicBump_eq_one,
+  ContinuousSpectralBasis.hasSum_dyadicBump}
+\leanok
+\uses{def:dyadic-bump}
+Let $\eta$ be the spectral cut-off and $\varphi$ the dyadic bump (\Cref{def:dyadic-bump}).
+\begin{enumerate}
+  \item $\varphi$ is smooth with compact support, and $\varphi(v) = 0$ for every $v \in \R$ with
+    $|v| \leq 1/4$ or $|v| \geq 4$.
+  \item For every $u \in \R$ and all $m, K \in \N$,
+    \[
+      \sum_{k=0}^{K-1} \varphi(u/4^{m+k+1}) = \eta(u/4^{m+K}) - \eta(u/4^m) ;
+    \]
+    in particular $\eta(u) + \sum_{k=1}^{K} \varphi(u/4^k) = \eta(u/4^K)$, and this is $1$ if
+    $|u| \leq 4^K$.
+  \item For every $u \in \R$ and $m \in \N$ only finitely many terms of the series
+    $\sum_{k \geq 0} \varphi(u/4^{m+k+1})$ are nonzero, and its sum is $1 - \eta(u/4^m)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) For $|v| \leq 1/4$ both $\eta(v)$ and $\eta(4v)$ are $1$, for $|v| \geq 4$ both are $0$.
+(2) $\varphi(u/4^{j+1}) = \eta(u/4^{j+1}) - \eta(u/4^j)$, so the sum telescopes; and
+$|u/4^K| = |u|/4^K \leq 1$. (3) Choose $K$ with $|u| < 4^K$. For $k \geq K$,
+$|u/4^{m+k+1}| \leq 1/4$, so the term vanishes by (1), and the sum of the first $K$ terms is
+$1 - \eta(u/4^m)$ by (2).
+\end{proof}
+
+\begin{definition}[Potential weight]
+\label{def:potential-weight}
+\lean{ContinuousSpectralBasis.potentialWeight}
+\leanok
+\uses{def:spectral-cutoff}
+For $r \in \R$ the \emph{potential weight} of order $r$ is
+\[
+  w_r(u) = \eta(u) + (1 - \eta(u)) \, |u|^{-r/2} \qquad (u \in \R) ,
+\]
+with the spectral cut-off $\eta$ of \Cref{def:spectral-cutoff}; the second summand is $0$ for
+$|u| \leq 1$, where $\eta(u) = 1$.
+\end{definition}
+
+\begin{lemma}[Properties of the potential weight]
+\label{lem:potential-weight}
+\lean{ContinuousSpectralBasis.potentialWeight_eq_one,
+  ContinuousSpectralBasis.potentialWeight_eq_rpow,
+  ContinuousSpectralBasis.potentialWeight_pos, ContinuousSpectralBasis.contDiff_potentialWeight,
+  ContinuousSpectralBasis.potentialWeight_le_one,
+  ContinuousSpectralBasis.rpow_neg_le_potentialWeight,
+  ContinuousSpectralBasis.potentialWeight_le_rpow_neg,
+  ContinuousSpectralBasis.inv_potentialWeight_le,
+  ContinuousSpectralBasis.rpow_le_inv_potentialWeight}
+\leanok
+\uses{def:potential-weight, lem:smooth-mul-abs-rpow}
+Let $r \in \R$ and let $w_r$ be the potential weight (\Cref{def:potential-weight}).
+\begin{enumerate}
+  \item $w_r$ is smooth and positive on $\R$; $w_r(u) = 1$ for $|u| \leq 1$ and
+    $w_r(u) = |u|^{-r/2}$ for $|u| \geq 4$.
+  \item If $r \geq 0$, then $w_r(u) \leq 1$ for every $u \in \R$, and for every $u \geq 0$
+    \[
+      (1 + u)^{-r/2} \leq w_r(u) \leq 5^{r/2} (1 + u)^{-r/2} ,
+    \]
+    equivalently $w_r(u)^{-1} \leq (1 + u)^{r/2} \leq 5^{r/2} w_r(u)^{-1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) $1 - \eta$ is smooth and vanishes on $(-1, 1)$, so the second summand is smooth by
+\Cref{lem:smooth-mul-abs-rpow}. Both summands are nonnegative, and if $\eta(u) = 0$, then
+$|u| > 1$ and the second summand is $|u|^{-r/2} > 0$. (2) For $|u| \geq 1$, $|u|^{-r/2} \leq 1$, so
+$w_r(u)$ is a convex combination of numbers at most $1$. Lower bound: for $u \leq 1$,
+$w_r(u) = 1 \geq (1 + u)^{-r/2}$; for $u > 1$, $w_r(u)$ is a convex combination of $1$ and
+$u^{-r/2}$, both at least $(1 + u)^{-r/2}$. Upper bound: for $u \leq 4$,
+$w_r(u) \leq 1 \leq (5/(1 + u))^{r/2}$; for $u \geq 4$, $w_r(u) = u^{-r/2}$ and $1 + u \leq 5u$.
+\end{proof}
+
+\begin{definition}[Fixed multipliers of the potential]
+\label{def:potential-multipliers}
+\lean{ContinuousSpectralBasis.rpowBump, ContinuousSpectralBasis.lowInvWeight}
+\leanok
+\uses{def:dyadic-bump, def:potential-weight}
+For $a \in \R$ let
+\[
+  \psi_a(v) = \varphi(v) \, |v|^a \qquad (v \in \R) ,
+\]
+with the dyadic bump $\varphi$ of \Cref{def:dyadic-bump}, read as $0$ for $|v| \leq 1/4$, where
+$\varphi(v) = 0$. For $r \in \R$ let $h_r = \psi_{-r/2}$, $g_r = \psi_{r/2}$, and
+\[
+  g_0(u) = \eta(u/4) \, w_r(u)^{-1} \qquad (u \in \R) ,
+\]
+with the potential weight $w_r$ of \Cref{def:potential-weight}.
+\end{definition}
+
+\begin{lemma}[Properties of the fixed multipliers]
+\label{lem:potential-multipliers}
+\lean{ContinuousSpectralBasis.rpowBump_eq_zero_of_abs_le,
+  ContinuousSpectralBasis.rpowBump_eq_zero_of_le_abs, ContinuousSpectralBasis.contDiff_rpowBump,
+  ContinuousSpectralBasis.hasCompactSupport_rpowBump,
+  ContinuousSpectralBasis.two_rpow_mul_rpowBump, ContinuousSpectralBasis.contDiff_lowInvWeight,
+  ContinuousSpectralBasis.hasCompactSupport_lowInvWeight}
+\leanok
+\uses{def:potential-multipliers, lem:dyadic-partition-unity, lem:potential-weight,
+  lem:smooth-mul-abs-rpow}
+Let $a, r \in \R$, and let $\psi_a$ and $g_0$ be as in \Cref{def:potential-multipliers}.
+\begin{enumerate}
+  \item $\psi_a$ is smooth with compact support, and $\psi_a(v) = 0$ for every $v \in \R$ with
+    $|v| \leq 1/4$ or $|v| \geq 4$.
+  \item $g_0$ is smooth with compact support; $g_0(u) = 0$ for $|u| \geq 16$.
+  \item For all $t, u \in \R$ and $k \in \N$,
+    $2^{kt} \, \psi_{t/2}(u/4^k) = \varphi(u/4^k) \, |u|^{t/2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) By \Cref{lem:dyadic-partition-unity}(1) and \Cref{lem:smooth-mul-abs-rpow} with
+$\delta = 1/4$. (2) $\eta(\cdot/4)$ is smooth and vanishes for $|u| \geq 16$, and $w_r$ is smooth
+and positive (\Cref{lem:potential-weight}). (3) $(4^k)^{t/2} = 2^{kt}$ and
+$|u/4^k|^{t/2} = |u|^{t/2} / (4^k)^{t/2}$.
+\end{proof}
+
+\begin{proposition}[Dyadic expansions of the weight and its inverse]
+\label{prop:potential-weight-expansion}
+\lean{ContinuousSpectralBasis.hasSum_potentialWeight,
+  ContinuousSpectralBasis.potentialWeight_eq_tsum,
+  ContinuousSpectralBasis.hasSum_inv_potentialWeight,
+  ContinuousSpectralBasis.inv_potentialWeight_eq_tsum,
+  ContinuousSpectralBasis.inv_potentialWeight_eq_sum}
+\leanok
+\uses{lem:potential-multipliers, lem:dyadic-partition-unity, lem:potential-weight}
+Let $r \in \R$, let $\eta$ be the spectral cut-off, $w_r$ the potential weight
+(\Cref{def:potential-weight}) and $h_r$, $g_r$, $g_0$ the functions of
+\Cref{def:potential-multipliers}. For every $u \in \R$ the two series below
+have only finitely many nonzero terms, and
+\[
+  w_r(u) = \eta(u) + \sum_{k \geq 1} 2^{-kr} \, h_r(u/4^k) ,
+  \qquad
+  w_r(u)^{-1} = g_0(u) + \sum_{k \geq 2} 2^{kr} \, g_r(u/4^k) .
+\]
+If moreover $K \in \N$ and $|u| \leq 4^{K+1}$, then
+$w_r(u)^{-1} = g_0(u) + \sum_{k=2}^{K+1} 2^{kr} \, g_r(u/4^k)$.
+\end{proposition}
+
+\begin{proof}
+\leanok
+By \Cref{lem:potential-multipliers}(3) the $k$-th term of the first series is
+$\varphi(u/4^k) |u|^{-r/2}$, and that of the second is $\varphi(u/4^k) |u|^{r/2}$. By
+\Cref{lem:dyadic-partition-unity}(3) the first series has the sum $(1 - \eta(u)) |u|^{-r/2}$, and
+the second the sum $(1 - \eta(u/4)) |u|^{r/2}$. Where $\eta(u/4) \neq 1$, $|u| > 4$, so
+$w_r(u)^{-1} = |u|^{r/2}$ (\Cref{lem:potential-weight}) and the second sum is
+$(1 - \eta(u/4)) w_r(u)^{-1} = w_r(u)^{-1} - g_0(u)$. For $|u| \leq 4^{K+1}$ and $k \geq K + 2$,
+$|u/4^k| \leq 1/4$, so the terms with $k \geq K + 2$ vanish.
+\end{proof}
+
+\begin{lemma}[The potential weight and the levels]
+\label{lem:potential-weight-levels}
+\lean{ContinuousSpectralBasis.one_add_sq_rpow_le, ContinuousSpectralBasis.one_add_rpow_le_sq,
+  ContinuousSpectralBasis.FrequencyBound.inv_potentialWeight_le_levelWeight,
+  ContinuousSpectralBasis.FrequencyBound.levelWeight_le_inv_potentialWeight,
+  ContinuousSpectralBasis.FrequencyBound.mem_lp_inv_potentialWeight_iff}
+\leanok
+\uses{def:frequency-bound, lem:potential-weight, def:spectral}
+Let $r \geq 0$, let $(\nu_i)$ be frequencies comparable to the levels with constant $c$
+(\Cref{def:frequency-bound}), and let $w_r$ be the potential weight
+(\Cref{def:potential-weight}). For every $i \in \iota$,
+\[
+  w_r(\nu_i^2)^{-1} \leq (2c)^r \, (1 + \lambda(i))^r
+  \qquad \text{and} \qquad
+  (1 + \lambda(i))^r \leq (2c)^r \, 10^{r/2} \, w_r(\nu_i^2)^{-1} .
+\]
+Hence for every $0 < q \leq \infty$ and every sequence $(a_i)_{i \in \iota}$ of complex numbers,
+$(w_r(\nu_i^2)^{-1} a_i)_i \in \ell_q(\iota)$ if and only if
+$((1 + \lambda(i))^r a_i)_i \in \ell_q(\iota)$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+For $x \geq 0$, $1 + x^2 \leq (1 + x)^2 \leq 2 (1 + x^2)$, so
+$(1 + x^2)^{r/2} \leq (1 + x)^r \leq 2^{r/2} (1 + x^2)^{r/2}$. By \Cref{lem:potential-weight}(2),
+$w_r(\nu_i^2)^{-1} \leq (1 + \nu_i^2)^{r/2}$ and
+$(1 + \nu_i^2)^{r/2} \leq 5^{r/2} w_r(\nu_i^2)^{-1}$.
+Since $c \geq 1$, \Cref{def:frequency-bound} gives $1 + \nu_i \leq 2c (1 + \lambda(i))$ and
+$1 + \lambda(i) \leq 2c (1 + \nu_i)$. Combine. The two sequences in $\ell_q$ are bounded by
+constant multiples of each other.
+\end{proof}
+
+\begin{definition}[Bessel potential]
+\label{def:spectral-bessel-potential}
+\lean{ContinuousSpectralBasis.spectralBesselPotential}
+\leanok
+\uses{def:spectral-multiplier, def:potential-multipliers}
+Let $\nu_i \in \R$ for $i \in \iota$, $r \in \R$ and $1 \leq p \leq \infty$. The \emph{Bessel
+potential} of order $r$ is the bounded linear operator on $L_p(\mu)$
+\[
+  \mathcal{J}_r = T_{\eta,0} + \sum_{k \geq 1} 2^{-kr} \, T_{h_r,k} ,
+\]
+with the spectral multipliers $T_{h,k}$ of \Cref{def:spectral-multiplier}, which multiply the
+coefficients by $h(\nu_i^2/4^k)$, the spectral cut-off $\eta$ and $h_r = \psi_{-r/2}$
+(\Cref{def:potential-multipliers}). The series is a series of operators; its sum is $0$ if it does
+not converge in operator norm.
+\end{definition}
+
+\begin{lemma}[Dyadic series of multipliers]
+\label{lem:dyadic-multiplier-series}
+\lean{ContinuousSpectralBasis.summable_two_rpow_neg_mul,
+  ContinuousSpectralBasis.hasSum_spectralCoeff_apply,
+  ContinuousSpectralBasis.KernelBound.summable_rpow_smul_multiplier,
+  ContinuousSpectralBasis.KernelBound.hasSum_spectralBesselPotential}
+\leanok
+\uses{thm:multiplier-uniform-bound, def:kernel-bound, def:spectral-multiplier,
+  def:spectral-bessel-potential, lem:potential-multipliers, def:basis-coefficients}
+Let $1 \leq p \leq \infty$.
+\begin{enumerate}
+  \item If operators $S_k$, $k \in \N$, on $L_p(\mu)$ have the sum $S$ in operator norm, then
+    $\sum_k \langle \tilde e_i, S_k g \rangle = \langle \tilde e_i, S g \rangle$ for every
+    $g \in L_p(\mu)$ and $i \in \iota$.
+  \item Let the continuous spectral basis and frequencies $(\nu_i)$ comparable to the levels
+    satisfy the kernel bound (\Cref{def:kernel-bound}), let $h : \R \to \R$ be smooth with compact
+    support and $r > 0$. Then the series $\sum_{k \geq 0} 2^{-kr} \, T_{h,k}$ of spectral
+    multipliers (\Cref{def:spectral-multiplier}) converges absolutely in the operator norm of
+    $L_p(\mu)$. In particular
+    $\sum_{k \geq 1} 2^{-kr} T_{h_r,k} = \mathcal{J}_r - T_{\eta,0}$ in operator norm, with the
+    spectral cut-off $\eta$, $h_r = \psi_{-r/2}$ (\Cref{def:potential-multipliers}) and the Bessel
+    potential $\mathcal{J}_r$ (\Cref{def:spectral-bessel-potential}).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) Evaluation at $g$ and the coefficient functional are bounded linear maps. (2) By
+\Cref{thm:multiplier-uniform-bound} there is $C$ with $\|T_{h,k}\|_{L_p \to L_p} \leq C$ for every
+$k$, and $\sum_k 2^{-kr} C$ is a geometric series with ratio $2^{-r} < 1$. The functions $h_r$ are
+smooth with compact support (\Cref{lem:potential-multipliers}).
+\end{proof}
+
+\begin{theorem}[The Bessel potential on $L_p$]
+\label{thm:spectral-bessel-potential}
+\lean{ContinuousSpectralBasis.KernelBound.spectralCoeff_spectralBesselPotential,
+  ContinuousSpectralBasis.KernelBound.spectralBesselPotential_injective,
+  ContinuousSpectralBasis.KernelBound.mem_range_spectralBesselPotential_iff}
+\leanok
+\uses{def:kernel-bound, def:spectral-bessel-potential, def:basis-coefficients,
+  lem:dyadic-multiplier-series, prop:potential-weight-expansion, lem:spectral-multiplier,
+  thm:cutoff-convergence-lp, lem:potential-weight}
+Let the continuous spectral basis and frequencies $(\nu_i)$ comparable to the levels satisfy the
+kernel bound (\Cref{def:kernel-bound}), and let $r > 0$ and $1 \leq p \leq \infty$. Let
+$\mathcal{J}_r$ be the Bessel potential of \Cref{def:spectral-bessel-potential} and $w_r$ the
+potential weight of \Cref{def:potential-weight}.
+\begin{enumerate}
+  \item For every $g \in L_p(\mu)$ and $i \in \iota$,
+    $\langle \tilde e_i, \mathcal{J}_r g \rangle = w_r(\nu_i^2) \, \langle \tilde e_i, g \rangle$.
+  \item $\mathcal{J}_r$ is injective on $L_p(\mu)$.
+  \item An element $f \in L_p(\mu)$ lies in $\mathcal{J}_r(L_p(\mu))$ if and only if there is
+    $g \in L_p(\mu)$ with
+    $\langle \tilde e_i, g \rangle = w_r(\nu_i^2)^{-1} \langle \tilde e_i, f \rangle$ for every
+    $i \in \iota$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\leanok
+(1) By \Cref{lem:dyadic-multiplier-series} and \Cref{lem:spectral-multiplier},
+$\langle \tilde e_i, \mathcal{J}_r g \rangle$ is
+$\bigl(\eta(\nu_i^2) + \sum_{k \geq 1} 2^{-kr} h_r(\nu_i^2/4^k)\bigr)
+\langle \tilde e_i, g \rangle$,
+and the factor is $w_r(\nu_i^2)$ by \Cref{prop:potential-weight-expansion}. (2) and (3): $w_r > 0$
+(\Cref{lem:potential-weight}), and an element of $L_p(\mu)$ is determined by its coefficients
+(\Cref{thm:cutoff-convergence-lp}); so $\mathcal{J}_r g = f$ if and only if $g$ has the
+coefficients $w_r(\nu_i^2)^{-1} \langle \tilde e_i, f \rangle$.
+\end{proof}
+
+The coefficient formula identifies $\mathcal{J}_r$ with the operator $w_r(L)$ of the functional
+calculus of $L e_i = \nu_i^2 e_i$, and $w_r(\nu^2)$ is comparable to $(1 + \nu^2)^{-r/2}$
+(\Cref{lem:potential-weight}); so $\mathcal{J}_r(L_p(\mu))$ is the space of the elements with
+``$r$ derivatives in $L_p$''.
+
+\begin{corollary}[The Bessel potential on $L_2$]
+\label{cor:spectral-bessel-potential-two}
+\lean{ContinuousSpectralBasis.KernelBound.range_spectralBesselPotential_two}
+\leanok
+\uses{thm:spectral-bessel-potential, lem:potential-weight-levels, def:sobolev-embed,
+  lem:sobolev-range, lem:basis-coefficients}
+Let the continuous spectral basis and frequencies $(\nu_i)$ comparable to the levels satisfy the
+kernel bound (\Cref{def:kernel-bound}), and let $r > 0$. Then the range of the Bessel potential
+$\mathcal{J}_r$ on $L_2(\mu)$ (\Cref{def:spectral-bessel-potential}) is the range
+$J_r(\ell_2(\iota))$ of the Sobolev embedding of order $r$ of the spectral scheme
+(\Cref{def:sobolev-embed}): the set of the $f \in L_2(\mu)$ with
+$\sum_i (1 + \lambda(i))^{2r} |\langle e_i, f \rangle|^2 < \infty$.
+\end{corollary}
+
+\begin{proof}
+\leanok
+On $L_2$ the coefficients are those of the Hilbert basis (\Cref{lem:basis-coefficients}), and
+every square summable sequence is the coefficient sequence of an element of $L_2(\mu)$. So by
+\Cref{thm:spectral-bessel-potential}(3), $f \in \mathcal{J}_r(L_2(\mu))$ if and only if
+$(w_r(\nu_i^2)^{-1} \langle e_i, f \rangle)_i \in \ell_2(\iota)$, which by
+\Cref{lem:potential-weight-levels} holds if and only if
+$((1 + \lambda(i))^r \langle e_i, f \rangle)_i \in \ell_2(\iota)$; this is the range of $J_r$ by
+\Cref{lem:sobolev-range}.
+\end{proof}
