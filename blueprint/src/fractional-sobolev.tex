@@ -35,6 +35,19 @@ functions, componentwise in Hilbert direct sums.
 \section{Inclusions of restriction spaces}
 \label{sec:restriction-inclusions}
 
+In this section $V$ is a finite-dimensional real inner product space with Lebesgue measure,
+$\Omega \subseteq V$ is open, and $H^s(V)$, $s \in \R$, is the Sobolev space of order $s$, whose
+elements are tempered distributions (\Cref{sec:sobolev-restriction-spaces}); Schwartz functions
+and test functions $\varphi \in \mathcal D(\Omega)$ are read as elements of every $H^s(V)$.
+$N^s(\Omega)$ is the space of the $U \in H^s(V)$ with $U(\varphi) = 0$ for every
+$\varphi \in \mathcal D(\Omega)$ (\Cref{def:sobolev-vanishing}), $H^s(\Omega) = N^s(\Omega)^\perp$,
+and the restriction $r_\Omega$ is the orthogonal projection of $H^s(V)$ onto $H^s(\Omega)$
+(\Cref{def:sobolev-restriction-space}). $T^s(\Omega)$ is the span of $\mathcal D(\Omega)$ in
+$H^s(V)$, and $H^s_0(\Omega)$ is the closure of $r_\Omega(T^s(\Omega))$ in $H^s(\Omega)$
+(\Cref{def:sobolev-tilde-zero-boundary}). For $t \leq s$, $\iota_{t,s} \colon H^s(V) \to H^t(V)$
+is the inclusion (\Cref{def:sobolev-inclusion}), and for $s \geq 0$, $\iota_s U \in L_2(V)$ is
+the $L_2$ function of $U \in H^s(V)$ (\Cref{def:sobolev-to-l2}).
+
 The inclusions $\iota_{t,s}$ keep the tempered distribution (\Cref{lem:sobolev-inclusion}), so
 they map Schwartz functions, test functions and elements vanishing on $\Omega$ in $H^s(V)$ to
 objects of the same kind in $H^t(V)$.
@@ -46,9 +59,12 @@ objects of the same kind in $H^t(V)$.
 \leanok
 \uses{lem:sobolev-inclusion, lem:sobolev-to-l2, lem:sobolev-of-schwartz,
   thm:sobolev-schwartz-dense, def:sobolev-tilde-zero-boundary}
-For all $t \leq s$, every Schwartz function $w$ and every $\varphi \in \mathcal D(\Omega)$,
-$\iota_{t,s} w = w$ and $\iota_{t,s} \varphi = \varphi$, and $\iota_{t,s}$ has dense range. For
-every $s \geq 0$ and every Schwartz function $w$, $\iota_s w = w$ in $L_2(V)$.
+\begin{enumerate}
+  \item For all real $t \leq s$, every Schwartz function $w$ and every
+  $\varphi \in \mathcal D(\Omega)$, $\iota_{t,s} w = w$ and $\iota_{t,s} \varphi = \varphi$.
+  \item For all real $t \leq s$, $\iota_{t,s} \colon H^s(V) \to H^t(V)$ has dense range.
+  \item For every $s \geq 0$ and every Schwartz function $w$, $\iota_s w = w$ in $L_2(V)$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -67,10 +83,14 @@ are dense in $H^t(V)$ (\Cref{thm:sobolev-schwartz-dense}).
 \leanok
 \uses{lem:sobolev-inclusion, def:sobolev-vanishing, lem:sobolev-inclusion-tests,
   def:sobolev-tilde-zero-boundary}
-For all $s, t \in \R$, every linear map $f : H^s(V) \to H^t(V)$ with $f \varphi \in T^t(\Omega)$
-for every $\varphi \in \mathcal D(\Omega)$ maps $T^s(\Omega)$ into $T^t(\Omega)$. Let $t \leq s$.
-For every $W \in H^s(V)$, $\iota_{t,s} W \in N^t(\Omega)$ if and only if $W \in N^s(\Omega)$,
-and $\iota_{t,s}(T^s(\Omega)) \subseteq T^t(\Omega)$.
+Let $s, t \in \R$.
+\begin{enumerate}
+  \item Every linear map $f \colon H^s(V) \to H^t(V)$ with $f \varphi \in T^t(\Omega)$ for every
+  $\varphi \in \mathcal D(\Omega)$ maps $T^s(\Omega)$ into $T^t(\Omega)$.
+  \item If $t \leq s$ and $W \in H^s(V)$, then $\iota_{t,s} W \in N^t(\Omega)$ if and only if
+  $W \in N^s(\Omega)$.
+  \item If $t \leq s$, then $\iota_{t,s}(T^s(\Omega)) \subseteq T^t(\Omega)$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -87,9 +107,11 @@ function of $\Omega$ if and only if the other does; and $\iota_{t,s} \varphi = \
 \lean{Rd.restrictionInclusion, Rd.restrictionInclusion_apply}
 \leanok
 \uses{def:sobolev-restriction-space, def:sobolev-inclusion}
-For $t \leq s$ and $u \in H^s(\Omega) \subseteq H^s(V)$, $\iota^\Omega_{t,s} u =
-r_\Omega(\iota_{t,s} u) \in H^t(\Omega)$; $\iota^\Omega_{t,s} : H^s(\Omega) \to H^t(\Omega)$ is a
-bounded linear operator.
+Let $t \leq s$ be real. The inclusion $\iota^\Omega_{t,s} \colon H^s(\Omega) \to H^t(\Omega)$ is
+\[
+  \iota^\Omega_{t,s} u = r_\Omega(\iota_{t,s} u) \qquad (u \in H^s(\Omega)),
+\]
+where $u$ is read as an element of $H^s(V)$. It is a bounded linear operator.
 \end{definition}
 
 \begin{lemma}[Properties of $\iota^\Omega_{t,s}$]
@@ -101,10 +123,13 @@ bounded linear operator.
 \uses{def:restriction-inclusion, lem:sobolev-restriction-basic, lem:sobolev-inclusion,
   lem:sobolev-inclusion-tests, lem:sobolev-inclusion-vanishing,
   lem:sobolev-tilde-zero-boundary-closed}
-Let $t \leq s$. For every $u \in H^s(\Omega)$, $\|\iota^\Omega_{t,s} u\| \leq \|u\|$. For every
-$U \in H^s(V)$, $\iota^\Omega_{t,s}(r_\Omega U) = r_\Omega(\iota_{t,s} U)$. The operator
-$\iota^\Omega_{t,s}$ is injective, has dense range and maps $H^s_0(\Omega)$ into
-$H^t_0(\Omega)$.
+Let $t \leq s$ be real.
+\begin{enumerate}
+  \item $\|\iota^\Omega_{t,s} u\| \leq \|u\|$ for every $u \in H^s(\Omega)$.
+  \item $\iota^\Omega_{t,s}(r_\Omega U) = r_\Omega(\iota_{t,s} U)$ for every $U \in H^s(V)$.
+  \item $\iota^\Omega_{t,s}$ is injective and has dense range.
+  \item $\iota^\Omega_{t,s}$ maps $H^s_0(\Omega)$ into $H^t_0(\Omega)$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -130,6 +155,18 @@ that contains $r_\Omega(T^s(\Omega))$, hence its closure $H^s_0(\Omega)$.
 \section{The zero extension bound}
 \label{sec:zero-extension-bound}
 
+In this section $\Omega$ is an open subset of $V$, and the norm of an element of a subspace of
+$H^s(V)$ is its norm in $H^s(V)$. $N^s(\Omega)$ is the space of the elements of $H^s(V)$ that
+vanish on every test function of $\Omega$ (\Cref{def:sobolev-vanishing}),
+$H^s(\Omega) = N^s(\Omega)^\perp$ with the orthogonal projection $r_\Omega$
+(\Cref{def:sobolev-restriction-space}), $T^s(\Omega)$ is the span of the test functions of
+$\Omega$ in $H^s(V)$, $\tilde H^s(\Omega)$ its closure in $H^s(V)$, and $H^s_0(\Omega)$ the
+closure of $r_\Omega(T^s(\Omega))$ in $H^s(\Omega)$ (\Cref{def:sobolev-tilde-zero-boundary}).
+The maps $\iota_{t,s} \colon H^s(V) \to H^t(V)$, $\iota_s \colon H^s(V) \to L_2(V)$ and
+$\partial_v \colon H^{s+1}(V) \to H^s(V)$ are the inclusion, the $L_2$ function and the
+derivative in the direction $v \in V$ (\Cref{def:sobolev-inclusion}, \Cref{def:sobolev-to-l2},
+\Cref{def:sobolev-line-derivative}).
+
 Restriction maps $\tilde H^s(\Omega)$ into $H^s_0(\Omega)$
 (\Cref{lem:sobolev-tilde-restriction-range}). For $s \geq 0$, Hewett and Moiola list four
 equivalent conditions for this map to be an isomorphism \cite[list after Lemma 2.9]{HewettMoiola},
@@ -145,11 +182,13 @@ $s$ to $s + 1$ through derivatives.
 \leanok
 \uses{lem:sobolev-line-derivative, lem:directional-derivatives-commute,
   def:sobolev-tilde-zero-boundary, def:sobolev-vanishing, lem:sobolev-inclusion-vanishing}
-For every $s \in \R$, every $v \in V$ and every $\varphi \in \mathcal D(\Omega)$, the derivative
-$\partial_v : H^{s+1}(V) \to H^s(V)$ maps $\varphi$ to the test function
-$\partial_v \varphi \in \mathcal D(\Omega)$. For every $s \in \R$ and every $v \in V$,
-$\partial_v(T^{s+1}(\Omega)) \subseteq T^s(\Omega)$ and
-$\partial_v(N^{s+1}(\Omega)) \subseteq N^s(\Omega)$.
+Let $s \in \R$ and $v \in V$, and let $\partial_v \colon H^{s+1}(V) \to H^s(V)$ be the derivative.
+\begin{enumerate}
+  \item For every $\varphi \in \mathcal D(\Omega)$, $\partial_v \varphi \in H^s(V)$ is the test
+  function $\partial_v \varphi \in \mathcal D(\Omega)$, the directional derivative of $\varphi$.
+  \item $\partial_v$ maps $T^{s+1}(\Omega)$ into $T^s(\Omega)$ and $N^{s+1}(\Omega)$ into
+  $N^s(\Omega)$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -169,9 +208,12 @@ $(\partial_v W)(\varphi) = -W(\partial_v \varphi) = 0$.
 \lean{Rd.exists_opens_sobolevToL2_ae_eq_zero, Rd.sobolevToL2_ae_eq_zero_of_mem_tildeSpace}
 \leanok
 \uses{lem:sobolev-test-span-schwartz, lem:sobolev-to-l2, def:sobolev-tilde-zero-boundary}
-Let $s \geq 0$. For every $U \in T^s(\Omega)$ there is an open set $O \supseteq V \setminus
-\Omega$ with $\iota_s U = 0$ almost everywhere on $O$. For every $U \in \tilde H^s(\Omega)$,
-$\iota_s U = 0$ almost everywhere outside $\Omega$.
+Let $s \geq 0$.
+\begin{enumerate}
+  \item For every $U \in T^s(\Omega)$ there is an open set $O \supseteq V \setminus \Omega$ with
+  $\iota_s U = 0$ almost everywhere on $O$.
+  \item For every $U \in \tilde H^s(\Omega)$, $\iota_s U = 0$ almost everywhere outside $\Omega$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -193,8 +235,8 @@ The next lemma is part of \cite[Lemma 2.2(iii)]{HewettMoiola}.
 \leanok
 \uses{lem:tilde-space-vanishes-outside-nonneg, prop:sobolev-vanishing-one,
   lem:sobolev-restriction-basic, lem:sobolev-to-l2}
-For every $s \geq 0$, every open $\Omega \subseteq V$ and every $U \in \tilde H^s(\Omega)$ with
-$r_\Omega U = 0$, $U = 0$.
+Let $s \geq 0$ and let $\Omega \subseteq V$ be open. If $U \in \tilde H^s(\Omega)$ and
+$r_\Omega U = 0$, then $U = 0$.
 \end{lemma}
 
 \begin{proof}
@@ -211,12 +253,13 @@ $\iota_s U = 0$ almost everywhere outside $\Omega$
 \lean{Rd.HasZeroExtensionBound}
 \leanok
 \uses{def:sobolev-tilde-zero-boundary, def:sobolev-vanishing}
-For $s \in \R$, an open set $\Omega \subseteq V$ and $C \in \R$, $\Omega$ has the zero extension
-bound with constant $C$ at $s$ if
+Let $s \in \R$, let $\Omega \subseteq V$ be open and $C \in \R$. The set $\Omega$ has the
+\emph{zero extension bound with constant $C$ at $s$} if
 \[
   \|U\| \leq C \|U + W\| \quad \text{for every } U \in T^s(\Omega)
-  \text{ and every } W \in N^s(\Omega) .
+  \text{ and every } W \in N^s(\Omega) ,
 \]
+with the norm of $H^s(V)$.
 \end{definition}
 
 Since $U + W$ runs through all extensions of $r_\Omega U$, the bound says
@@ -243,13 +286,17 @@ costs at most the factor $C$. It is condition (iv) of Hewett and Moiola
 \uses{def:zero-extension-bound, thm:sobolev-restriction-quotient, lem:sobolev-restriction-basic,
   lem:sobolev-tilde-zero-boundary-closed, lem:sobolev-tilde-restriction-range,
   def:sobolev-restriction-space}
-Let $s \in \R$, $\Omega \subseteq V$ open and $C \in \R$, and let $\Omega$ have the zero
-extension bound with constant $C$ at $s$. Then $\|U\| \leq C \|r_\Omega U\|$ for every
-$U \in \tilde H^s(\Omega)$, and $U \mapsto r_\Omega U$ is an isomorphism of $\tilde H^s(\Omega)$
-onto $H^s_0(\Omega)$ with $\|r_\Omega U\| \leq \|U\| \leq C \|r_\Omega U\|$. If $C = 1$, it is an
-isometry, $\tilde H^s(\Omega) \subseteq N^s(\Omega)^\perp = H^s(\Omega)$, $r_\Omega U = U$ for
-every $U \in \tilde H^s(\Omega)$, and $\tilde H^s(\Omega) = H^s_0(\Omega)$ as subspaces of
-$H^s(V)$.
+Let $s \in \R$, let $\Omega \subseteq V$ be open and $C \in \R$, and let $\Omega$ have the zero
+extension bound with constant $C$ at $s$ (\Cref{def:zero-extension-bound}).
+\begin{enumerate}
+  \item $\|U\| \leq C \|r_\Omega U\|$ for every $U \in \tilde H^s(\Omega)$.
+  \item The restriction $U \mapsto r_\Omega U$ is an isomorphism of $\tilde H^s(\Omega)$ onto
+  $H^s_0(\Omega)$, with $\|r_\Omega U\| \leq \|U\| \leq C \|r_\Omega U\|$ for every
+  $U \in \tilde H^s(\Omega)$.
+  \item If $C = 1$, then the restriction is an isometry,
+  $\tilde H^s(\Omega) \subseteq N^s(\Omega)^\perp = H^s(\Omega)$, $r_\Omega U = U$ for every
+  $U \in \tilde H^s(\Omega)$, and $\tilde H^s(\Omega) = H^s_0(\Omega)$ as subspaces of $H^s(V)$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -278,9 +325,9 @@ $H^s_0(\Omega)$.
 \leanok
 \uses{def:zero-extension-bound, thm:sobolev-norm-recursion, lem:derivative-tests,
   lem:sobolev-inclusion-vanishing, lem:sobolev-inclusion}
-Let $s \in \R$, $\Omega \subseteq V$ open and $C \in \R$. If $\Omega$ has the zero extension
-bound with constant $C$ at $s$, then it has the zero extension bound with constant $C$ at $s + 1$,
-and hence at $s + m$ for every $m \in \N$.
+Let $s \in \R$, let $\Omega \subseteq V$ be open and $C \in \R$. If $\Omega$ has the zero
+extension bound with constant $C$ at $s$, then it has the zero extension bound with the same
+constant $C$ at $s + 1$, and hence at $s + m$ for every $m \in \N$.
 \end{theorem}
 
 \begin{proof}
@@ -312,9 +359,9 @@ For integer smoothness the restriction is isometric on every open set
 \uses{thm:zero-extension-bound-iso, thm:zero-extension-bound-lift,
   lem:tilde-space-vanishes-outside-nonneg, prop:sobolev-vanishing-one,
   lem:norm-disjoint-supports, lem:sobolev-to-l2}
-Every open set $\Omega \subseteq V$ has the zero extension bound with constant $1$ at every
-$m \in \N$. For every open $\Omega \subseteq V$ and every $m \in \N$, $U \mapsto r_\Omega U$ is
-an isometric isomorphism of $\tilde H^m(\Omega)$ onto $H^m_0(\Omega)$.
+Let $\Omega \subseteq V$ be open and $m \in \N$. Then $\Omega$ has the zero extension bound with
+constant $1$ at $m$, and the restriction $U \mapsto r_\Omega U$ is an isometric isomorphism of
+$\tilde H^m(\Omega)$ onto $H^m_0(\Omega)$.
 \end{theorem}
 
 \begin{proof}
@@ -335,11 +382,14 @@ constant $1$ to every $m$, and \Cref{thm:zero-extension-bound-iso} gives the iso
 \leanok
 \uses{thm:tilde-zero-boundary-integer, thm:zero-extension-bound-iso,
   def:sobolev-restriction-space, def:sobolev-tilde-zero-boundary}
-For every open $\Omega \subseteq V$ and every $m \in \N$:
-$\tilde H^m(\Omega) \subseteq N^m(\Omega)^\perp = H^m(\Omega)$; $r_\Omega U = U$ for every
-$U \in \tilde H^m(\Omega)$; for every $u \in H^m_0(\Omega)$, the element
-$\tilde u \in \tilde H^m(\Omega)$ with $r_\Omega \tilde u = u$ is $u$; and
-$\tilde H^m(\Omega) = H^m_0(\Omega)$ as subspaces of $H^m(V)$.
+Let $\Omega \subseteq V$ be open and $m \in \N$.
+\begin{enumerate}
+  \item $\tilde H^m(\Omega) \subseteq N^m(\Omega)^\perp = H^m(\Omega)$.
+  \item $r_\Omega U = U$ for every $U \in \tilde H^m(\Omega)$.
+  \item For every $u \in H^m_0(\Omega)$, the element $\tilde u \in \tilde H^m(\Omega)$ with
+  $r_\Omega \tilde u = u$ (\Cref{thm:tilde-zero-boundary-integer}) is $u$ itself.
+  \item $\tilde H^m(\Omega) = H^m_0(\Omega)$ as subspaces of $H^m(V)$.
+\end{enumerate}
 \end{corollary}
 
 \begin{proof}
@@ -360,14 +410,21 @@ $W$ have disjoint supports.
 \section{\texorpdfstring{$\tilde H^s(\Omega)$}{Tilde H\^{}s(Omega)} by supports}
 \label{sec:tilde-space-support}
 
+In this section $n = \dim V$, $\Phi_c(x) = c^n \Phi(c x)$ for $c > 0$ (\Cref{lem:dilate}),
+$\Omega' \subseteq V$ is open, and $\Omega$ is a bounded Lipschitz domain with boundary $\Gamma$:
+$\Gamma$ is covered by finitely many balls $B_j$, and $\Omega \cap B_j = \Omega_j \cap B_j$ for
+Lipschitz graph domains $\Omega_j$ with cones $K_j$ (\Cref{def:bounded-lipschitz},
+\Cref{lem:graph-cone}). A resolution of unity $\psi$ on $\Gamma$ consists of smooth $\psi_j$ with
+$\operatorname{supp} \psi_j \subseteq B_j$ and $\sum_j \psi_j = 1$ on $\Gamma$
+(\Cref{def:boundary-partition}). $\tilde H^s(\Omega')$ is the closure of the span of the test
+functions of $\Omega'$ in $H^s(V)$ (\Cref{def:sobolev-tilde-zero-boundary}), and for $s \geq 0$,
+$\iota_s U \in L_2(V)$ is the $L_2$ function of $U \in H^s(V)$ (\Cref{def:sobolev-to-l2}).
+
 For $s \geq 0$ the elements of $\tilde H^s(\Omega)$ vanish outside $\Omega$
 (\Cref{lem:tilde-space-vanishes-outside-nonneg}). On a bounded Lipschitz domain the converse
 holds, by mollification in $H^s(V)$, which converges for every real $s$
 (\Cref{thm:sobolev-mollification}), and smooth cut-offs, which keep $H^s(V)$ for $s \geq 0$
-(\Cref{lem:sobolev-cutoff}); its case $s = 1$ is \Cref{thm:tilde-space-supports}. In this
-section $\Phi_c(x) = c^n \Phi(c x)$, $n = \dim V$ (\Cref{lem:dilate}), $\Omega' \subseteq V$ is
-open, and $\Omega$ is a bounded Lipschitz domain with boundary $\Gamma$, boundary balls $B_j$ and
-graph domains $\Omega_j$ with cones $K_j$ (\Cref{def:bounded-lipschitz}, \Cref{lem:graph-cone}).
+(\Cref{lem:sobolev-cutoff}); its case $s = 1$ is \Cref{thm:tilde-space-supports}.
 
 \begin{lemma}[Localised functions in $H^s(V)$]
 \label{lem:sobolev-localize}
@@ -375,7 +432,7 @@ graph domains $\Omega_j$ with cones $K_j$ (\Cref{def:bounded-lipschitz}, \Cref{l
 \leanok
 \uses{lem:sobolev-cutoff, def:boundary-partition, def:bounded-lipschitz,
   def:trace-space-setting}
-Let $s \geq 0$. For every resolution of unity $\psi$ on $\Gamma$, every $j$ and every
+Let $s \geq 0$, let $\psi$ be a resolution of unity on $\Gamma$ and $j$ an index. For every
 $U \in H^s(V)$ there is $W \in H^s(V)$ with $\iota_s W = \psi_j \, \iota_s U$.
 \end{lemma}
 
@@ -392,9 +449,9 @@ At $s = 1$ this is part of \Cref{lem:sobolev-one-products}.
 \lean{Rd.exists_schwartz_eq_conv}
 \leanok
 \uses{lem:conv-derivatives, def:conv}
-For every smooth $K \colon V \to \C$ with compact support, every compact $S \subseteq V$ and
-every locally integrable $f$ vanishing outside $S$, $K * f$ is a Schwartz function with compact
-support in $\operatorname{supp} K + S$.
+Let $K \colon V \to \C$ be smooth with compact support, $S \subseteq V$ compact and $f$ locally
+integrable with $f = 0$ outside $S$. Then $K * f$ is a Schwartz function with compact support in
+$\operatorname{supp} K + S$.
 \end{lemma}
 
 \begin{proof}
@@ -409,9 +466,10 @@ $\operatorname{supp} K + S$, which is compact, hence closed.
   Rd.LipschitzGraph.tsupport_coneMollifier_subset}
 \leanok
 \uses{def:bump-mollifier, lem:graph-cone}
-For every Lipschitz graph domain with Lipschitz constant $M$, unit vector $e$ and cone $K$, and
-$\rho = 1/(8(M + 1))$, the cone mollifier is the bump mollifier of the smooth bump around $e/4$
-with radii $\rho/4$ and $\rho/2$. Its support lies in $K \cap \bar B(0, 1/2)$.
+Let a Lipschitz graph domain have unit vector $e$, Lipschitz constant $M$ and cone $K$
+(\Cref{def:lipschitz-graph}), and let $\rho = 1/(8(M + 1))$. The cone mollifier of the domain is
+the bump mollifier (\Cref{def:bump-mollifier}) of the smooth bump around $e/4$ with radii
+$\rho/4$ and $\rho/2$. Its support lies in $K \cap \bar B(0, 1/2)$.
 \end{definition}
 
 The support is $\bar B(e/4, \rho/2) \subseteq B(e/4, \rho) \subseteq K$ (\Cref{lem:graph-cone}),
@@ -425,12 +483,14 @@ and $\|e/4\| + \rho/2 \leq 1/2$.
   def:bump-mollifier, def:sobolev-tilde-zero-boundary, thm:sobolev-schwartz-dense,
   lem:sobolev-inclusion-tests, lem:sobolev-to-l2, lem:dilate, lem:dual-kernel-derivatives,
   lem:conv-op, def:conv}
-Let $s \geq 0$. For every open $\Omega' \subseteq V$, every $U \in H^s(V)$, every compact
-$S \subseteq V$ with $\iota_s U = 0$ almost everywhere outside $S$, and every smooth $\eta$ with
-compact support and $\int \eta = 1$ such that $\operatorname{supp} \eta_{2^k} + S \subseteq
-\Omega'$ for all large $k$, $U \in \tilde H^s(\Omega')$. For every open $\Omega' \subseteq V$,
-every compact $S \subseteq \Omega'$ and every $U \in H^s(V)$ with $\iota_s U = 0$ almost
-everywhere outside $S$, $U \in \tilde H^s(\Omega')$.
+Let $s \geq 0$, let $\Omega' \subseteq V$ be open and $S \subseteq V$ compact, and let
+$U \in H^s(V)$ with $\iota_s U = 0$ almost everywhere outside $S$.
+\begin{enumerate}
+  \item If there is a smooth $\eta$ with compact support and $\int \eta = 1$ such that
+  $\operatorname{supp} \eta_{2^k} + S \subseteq \Omega'$ for all large $k$, where
+  $\eta_{2^k}(x) = 2^{kn} \eta(2^k x)$, then $U \in \tilde H^s(\Omega')$.
+  \item If $S \subseteq \Omega'$, then $U \in \tilde H^s(\Omega')$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -459,15 +519,20 @@ At $s = 1$ this is \Cref{thm:tilde-space-mollified}.
 \uses{thm:tilde-space-mollified-general, def:cone-mollifier, lem:graph-domain-closure-cone,
   lem:dilate, def:bounded-lipschitz, lem:product-modulus, lem:sobolev-to-l2,
   def:trace-space-setting, def:boundary-partition}
-Let $s \geq 0$. For every $j$, every $U \in H^s(V)$ with $\iota_s U = 0$ almost everywhere
-outside $\Omega$, every continuous bounded real $\zeta$ with $\operatorname{supp} \zeta \subseteq
-B_j$ and every $W \in H^s(V)$ with $\iota_s W = \zeta \, \iota_s U$, $W \in \tilde H^s(\Omega)$.
-For every resolution of unity $\psi$ on $\Gamma$ and every continuous bounded real $\chi$ with
-$\chi + \sum_j \psi_j = 1$ on $\Omega$, every $F \in L_2(V)$ with $F = 0$ almost everywhere
-outside $\Omega$ satisfies $F = \sum_j \psi_j F + \chi F$, and for every $U \in H^s(V)$ with
-$\iota_s U = 0$ almost everywhere outside $\Omega$ and all $W_j, W_0 \in H^s(V)$ with
-$\iota_s W_j = \psi_j \, \iota_s U$ and $\iota_s W_0 = \chi \, \iota_s U$,
-$U = \sum_j W_j + W_0$.
+Let $s \geq 0$.
+\begin{enumerate}
+  \item Let $j$ be an index, $\zeta \colon V \to \R$ continuous and bounded with
+  $\operatorname{supp} \zeta \subseteq B_j$, and $U \in H^s(V)$ with $\iota_s U = 0$ almost
+  everywhere outside $\Omega$. Then every $W \in H^s(V)$ with $\iota_s W = \zeta \, \iota_s U$
+  lies in $\tilde H^s(\Omega)$.
+  \item Let $\psi$ be a resolution of unity on $\Gamma$ and $\chi \colon V \to \R$ continuous and
+  bounded with $\chi + \sum_j \psi_j = 1$ on $\Omega$. Then $F = \sum_j \psi_j F + \chi F$ for
+  every $F \in L_2(V)$ with $F = 0$ almost everywhere outside $\Omega$.
+  \item Let $\psi$ and $\chi$ be as in (2), and $U \in H^s(V)$ with $\iota_s U = 0$ almost
+  everywhere outside $\Omega$. If $W_j, W_0 \in H^s(V)$ satisfy
+  $\iota_s W_j = \psi_j \, \iota_s U$ for every $j$ and $\iota_s W_0 = \chi \, \iota_s U$, then
+  $U = \sum_j W_j + W_0$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -499,8 +564,8 @@ The description of $\tilde H^s(\Omega)$ by supports is in Chandler-Wilde, Hewett
 \uses{lem:tilde-space-chart-pieces-general, thm:tilde-space-mollified-general,
   lem:sobolev-cutoff, lem:sobolev-localize, lem:boundary-partition-nhds,
   lem:tilde-space-vanishes-outside-nonneg, lem:product-modulus, def:boundary-partition}
-Let $s \geq 0$. For every $U \in H^s(V)$, $U \in \tilde H^s(\Omega)$ if and only if
-$\iota_s U = 0$ almost everywhere outside $\Omega$.
+Let $\Omega \subseteq V$ be a bounded Lipschitz domain, $s \geq 0$ and $U \in H^s(V)$. Then
+$U \in \tilde H^s(\Omega)$ if and only if $\iota_s U = 0$ almost everywhere outside $\Omega$.
 \end{theorem}
 
 \begin{proof}
@@ -526,24 +591,31 @@ Moiola state for every real $s$. At $s = 1$ it is \Cref{thm:tilde-space-supports
 \section{The indicator of a domain as a multiplier}
 \label{sec:indicator-multiplier}
 
+In this section $n = \dim V$, $|S|$ is the Lebesgue measure of $S \subseteq V$,
+$\beta = |B(0, 1)|$, and $\overline B(c, \rho)$ is the closed ball. $\Omega$ is a bounded
+Lipschitz domain with boundary $\Gamma$, boundary balls $B_i = B(c_i, \rho_i)$ and graph domains
+$\Omega_i$ with Lipschitz constants $M_i$ and hyperplanes $H_i$, so that
+$\Omega \cap B_i = \Omega_i \cap B_i$ (\Cref{def:bounded-lipschitz}, \Cref{def:graph-map}); a
+Lipschitz graph domain is a set $\{x : \varphi(x) < \langle x, e \rangle\}$ with a unit vector $e$
+and a Lipschitz function $\varphi$ constant along $e$ (\Cref{def:lipschitz-graph}). For a function
+$F$ on $V$ and $h \in V$, $\Delta_h F = F(\cdot + h) - F$, and
+$\omega_1(F, t)_p = \sup_{\|h\| \leq t} \|\Delta_h F\|_p$ is the first modulus of smoothness
+(\Cref{def:rd-modulus}).
+
 For $1 \leq p < \infty$, $1 \leq q \leq \infty$ and $0 < s < 1/p$, multiplication by the
 indicator $\mathbf 1_\Omega$ of a bounded Lipschitz domain is bounded on $B^s_{p,q}(V)$
 (\Cref{thm:indicator-multiplier}). The proof follows the mechanism of Schneider and Vybíral
 \cite[Theorem 5.4(i)]{SchneiderVybiral}: the product of a smooth atom with $\mathbf 1_\Omega$ is
 a non-smooth atom (\Cref{lem:indicator-atoms}), and the atomic synthesis sums these atoms. The
 exponent $1/p$ of the new atoms comes from the volume of the boundary layer that a step $h$ sees
-(\Cref{lem:boundary-layer-volume}). In this section $n = \dim V$, $|S|$ is the Lebesgue measure
-of $S \subseteq V$, $\beta = |B(0, 1)|$, $\overline B(c, \rho)$ is the closed ball, and $\Omega$
-is a bounded Lipschitz domain with boundary $\Gamma$, boundary balls $B_i = B(c_i, \rho_i)$ and
-graph domains $\Omega_i$ with Lipschitz constants $M_i$ and hyperplanes $H_i$
-(\Cref{def:bounded-lipschitz}, \Cref{def:graph-map}).
+(\Cref{lem:boundary-layer-volume}).
 
 \begin{definition}[Switch sets]
 \label{def:switch-set}
 \lean{Rd.switchSet, Rd.switchSet_zero}
 \leanok
-For $U \subseteq V$ and $h \in V$, the switch set $S_h(U)$ is the set of the $x \in V$ for which
-exactly one of $x$ and $x + h$ lies in $U$. In particular $S_0(U) = \emptyset$.
+Let $U \subseteq V$ and $h \in V$. The switch set $S_h(U)$ is the set of the $x \in V$ for which
+exactly one of the two points $x$ and $x + h$ lies in $U$. In particular $S_0(U) = \emptyset$.
 \end{definition}
 
 Thus $\mathbf 1_U(x + h) - \mathbf 1_U(x) \neq 0$ if and only if $x \in S_h(U)$.
@@ -554,11 +626,14 @@ Thus $\mathbf 1_U(x + h) - \mathbf 1_U(x) \neq 0$ if and only if $x \in S_h(U)$.
   Rd.exists_mem_frontier_of_mem_switchSet, Rd.measurableSet_switchSet, Rd.volume_switchSet_le}
 \leanok
 \uses{def:switch-set}
-Let $X$ be a topological space and $S, U \subseteq X$ with $S$ preconnected. If $S$ meets both $U$
-and $X \setminus U$, then $S$ meets $\partial U$. For all $U \subseteq V$ and $h \in V$,
-$S_h(U) = U \mathbin{\triangle} (U - h)$, and for every $x \in S_h(U)$ the segment
-$[x, x + h]$ contains a point of $\partial U$. For all $U \subseteq V$ and $h \in V$,
-$|S_h(U)| \leq 2 |U|$, and $S_h(U)$ is measurable if $U$ is.
+\begin{enumerate}
+  \item Let $X$ be a topological space and $S, U \subseteq X$ with $S$ preconnected. If $S$ meets
+  both $U$ and $X \setminus U$, then $S$ meets $\partial U$.
+  \item Let $U \subseteq V$ and $h \in V$. Then $S_h(U) = U \mathbin{\triangle} (U - h)$, and for
+  every $x \in S_h(U)$ the segment $[x, x + h]$ contains a point of $\partial U$.
+  \item Let $U \subseteq V$ and $h \in V$. Then $|S_h(U)| \leq 2 |U|$, and $S_h(U)$ is measurable
+  if $U$ is.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -579,9 +654,13 @@ preserve the Lebesgue measure.
 \lean{Rd.LipschitzGraph.graphHeight, Rd.LipschitzGraph.continuous_graphHeight}
 \leanok
 \uses{def:lipschitz-graph}
-For a Lipschitz graph domain $\Omega' = \{x : \varphi(x) < \langle x, e \rangle\}$, the height of
-$x \in V$ above its graph is $\eta(x) = \langle x, e \rangle - \varphi(x)$. It is continuous, as
-the difference of a continuous linear form and the Lipschitz function $\varphi$.
+Let $\Omega' = \{x \in V : \varphi(x) < \langle x, e \rangle\}$ be a Lipschitz graph domain. The
+height of a point $x \in V$ above the graph of $\varphi$ is
+\[
+  \eta(x) = \langle x, e \rangle - \varphi(x) .
+\]
+It is continuous, as the difference of a continuous linear form and the Lipschitz function
+$\varphi$.
 \end{definition}
 
 \begin{lemma}[Properties of the height]
@@ -592,13 +671,17 @@ the difference of a continuous linear form and the Lipschitz function $\varphi$.
   Rd.LipschitzGraph.abs_graphHeight_le_of_mem_switchSet}
 \leanok
 \uses{def:graph-height, def:graph-map, lem:flattening, def:switch-set}
-Let $\eta$ be the height of a Lipschitz graph domain $\Omega'$ with Lipschitz constant $M$, $P$
-the orthogonal projection onto its hyperplane $H = e^\perp$ and $\gamma$ its graph map
-(\Cref{def:graph-map}). For all $x, h \in V$, $r, t \in \R$ and $x' \in H$:
-$x \in \Omega'$ if and only if $\eta(x) > 0$; $\eta(x + r e) = \eta(x) + r$;
-$\eta(\gamma(x')) = 0$, $\eta(\gamma(x') + t e) = t$ and $P(\gamma(x') + t e) = x'$;
-$|\eta(x + h) - \eta(x)| \leq (1 + M) \|h\|$; and if $x \in S_h(\Omega')$, then
-$|\eta(x)| \leq (1 + M) \|h\|$.
+Let $\Omega' = \{x : \varphi(x) < \langle x, e \rangle\}$ be a Lipschitz graph domain with
+Lipschitz constant $M$ and height $\eta$. Let $P x = x - \langle x, e \rangle e$ be the orthogonal
+projection onto the hyperplane $H = e^\perp$ and $\gamma(x') = x' + \varphi(x') e$, $x' \in H$,
+the graph map (\Cref{def:graph-map}). For all $x, h \in V$, $r, t \in \R$ and $x' \in H$:
+\begin{enumerate}
+  \item $x \in \Omega'$ if and only if $\eta(x) > 0$;
+  \item $\eta(x + r e) = \eta(x) + r$;
+  \item $\eta(\gamma(x')) = 0$, $\eta(\gamma(x') + t e) = t$ and $P(\gamma(x') + t e) = x'$;
+  \item $|\eta(x + h) - \eta(x)| \leq (1 + M) \|h\|$;
+  \item if $x \in S_h(\Omega')$, then $|\eta(x)| \leq (1 + M) \|h\|$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -617,8 +700,9 @@ $0 < \eta(x) \leq \eta(x) - \eta(x + h)$ or $0 \leq -\eta(x) < \eta(x + h) - \et
 \lean{Rd.LipschitzGraph.volume_abs_graphHeight_le_inter_closedBall}
 \leanok
 \uses{lem:graph-height, lem:flattening, def:graph-map}
-Let $\eta$ be the height of a Lipschitz graph domain with hyperplane $H$, and $\beta_H$ the volume
-of the unit ball of $H$. For all $c \in V$, $\rho \geq 0$ and $\delta \in \R$,
+Let $\eta$ be the height of a Lipschitz graph domain with hyperplane $H$, and $\beta_H$ the
+$(n-1)$-dimensional volume of the unit ball of $H$. For all $c \in V$, $\rho \geq 0$ and
+$\delta \in \R$,
 \[
   \bigl|\{x : |\eta(x)| \leq \delta\} \cap \overline B(c, \rho)\bigr|
   \leq 2 \delta_+ \rho^{n-1} \beta_H ,
@@ -646,10 +730,10 @@ since $\dim H = n - 1$; for $\delta < 0$ it is empty.
 \leanok
 \uses{lem:switch-set-crossing, lem:graph-height, lem:graph-slab, lem:flattening,
   lem:bounded-lipschitz-geometry, def:bounded-lipschitz}
-There is $C_\Gamma < \infty$ with
+Let $\Omega$ be a bounded Lipschitz domain with boundary $\Gamma$. There is $C_\Gamma < \infty$
+such that for all $c, h \in V$ and every $\rho \geq \|h\|$,
 \[
-  |S_h(\Omega) \cap \overline B(c, \rho)| \leq C_\Gamma \|h\| \rho^{n-1}
-  \qquad (c, h \in V,\ \rho \geq \|h\|) .
+  |S_h(\Omega) \cap \overline B(c, \rho)| \leq C_\Gamma \|h\| \rho^{n-1} .
 \]
 \end{lemma}
 
@@ -682,12 +766,15 @@ several chart balls.
   Rd.BoundedLipschitzDomain.exists_volume_switchSet_inter_closedBall_div_two_pow_le}
 \leanok
 \uses{lem:boundary-layer-volume, lem:dyadic-ball-volume}
-For all $t \geq 0$, $d \geq 1$, $j \in \N$ and $n' \geq 1$ with $t \leq d 2^{-j}$,
-$t (d 2^{-j})^{n'-1} \leq d^{n'} 2^{-jn'} \min(1, 2^j t)$. There is $C < \infty$ with
-\[
-  |S_h(\Omega) \cap \overline B(c, d 2^{-j})| \leq C d^n 2^{-jn} \min(1, 2^j \|h\|)
-  \qquad (c, h \in V,\ d \geq 1,\ j \in \N) .
-\]
+\begin{enumerate}
+  \item For all real $t \geq 0$ and $d \geq 1$ and all $j, n' \in \N$ with $n' \geq 1$ and
+  $t \leq d 2^{-j}$, $t (d 2^{-j})^{n'-1} \leq d^{n'} 2^{-jn'} \min(1, 2^j t)$.
+  \item Let $\Omega$ be a bounded Lipschitz domain. There is $C < \infty$ such that for all
+  $c, h \in V$, $d \geq 1$ and $j \in \N$,
+  \[
+    |S_h(\Omega) \cap \overline B(c, d 2^{-j})| \leq C d^n 2^{-jn} \min(1, 2^j \|h\|) .
+  \]
+\end{enumerate}
 \end{corollary}
 
 \begin{proof}
@@ -705,16 +792,19 @@ So $C = C_\Gamma + \beta$ will do.
 \lean{Rd.enorm_indicator_add_sub_le, Rd.eLpNorm_le_of_enorm_le_indicator_add}
 \leanok
 \uses{def:switch-set}
-Let $X$ be a set with an addition, $E$ a normed abelian group, and $S_h(U)$ as in
-\Cref{def:switch-set} for $U \subseteq X$. For all $U \subseteq X$, $a : X \to E$
-and $h, x \in X$,
-\[
-  |\mathbf 1_U a(x + h) - \mathbf 1_U a(x)| \leq |a(x + h) - a(x)| + \mathbf 1_{S_h(U)}(x) |a(x)| .
-\]
-Let $\mu$ be a measure, $1 \leq p \leq \infty$, $S_1, S_2$ measurable sets and
-$B_1, B_2 \in [0, \infty]$. For every measurable $f$ with values in $E$ and
-$|f| \leq B_1 \mathbf 1_{S_1} + B_2 \mathbf 1_{S_2}$,
-$\|f\|_p \leq B_1 \mu(S_1)^{1/p} + B_2 \mu(S_2)^{1/p}$.
+Let $E$ be a normed abelian group.
+\begin{enumerate}
+  \item Let $X$ be a set with an addition, and $S_h(U)$ as in \Cref{def:switch-set} for
+  $U \subseteq X$. For all $U \subseteq X$, $a : X \to E$ and $h, x \in X$,
+  \[
+    |(\mathbf 1_U a)(x + h) - (\mathbf 1_U a)(x)|
+    \leq |a(x + h) - a(x)| + \mathbf 1_{S_h(U)}(x) |a(x)| .
+  \]
+  \item Let $\mu$ be a measure, $1 \leq p \leq \infty$, $S_1, S_2$ measurable sets and
+  $B_1, B_2 \in [0, \infty]$. For every measurable $f$ with values in $E$ and
+  $|f| \leq B_1 \mathbf 1_{S_1} + B_2 \mathbf 1_{S_2}$,
+  $\|f\|_p \leq B_1 \mu(S_1)^{1/p} + B_2 \mu(S_2)^{1/p}$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -724,6 +814,14 @@ $a(x + h) - a(x)$ or $0$. If $x \in S_h(U)$, it is $-a(x)$ or
 $a(x + h) = (a(x + h) - a(x)) + a(x)$. The second statement is Minkowski's inequality with
 $\|\mathbf 1_S\|_p = \mu(S)^{1/p}$.
 \end{proof}
+
+In the next lemma a smooth atom on $V$ of level $j$ and order $1$ with centre $c$, radius factor
+$d$ and constant $A$ is a continuously differentiable function that vanishes outside
+$\overline B(c, d 2^{-j})$, with $|a| \leq A$ and $\|D a\| \leq A 2^j$ (\Cref{def:smooth-atoms}).
+A regular atom of level $j$, exponent $\sigma$ and order $1$, with the same centre and radius
+factor and with constant $C$, is a measurable function that vanishes outside the same ball, with
+$\|a\|_p \leq C 2^{-jn/p}$ and $\|\Delta_h a\|_p \leq C 2^{-jn/p} \min(1, (2^j \|h\|)^\sigma)$
+for every $h \in V$ (\Cref{def:regular-atoms}).
 
 \begin{lemma}[Indicators of smooth atoms]
 \label{lem:indicator-atoms}
@@ -735,11 +833,14 @@ $\|\mathbf 1_S\|_p = \mu(S)^{1/p}$.
 \uses{cor:boundary-layer-atoms, lem:cut-off-differences, lem:smooth-atoms-regular,
   def:smooth-atoms, lem:smooth-atoms-basic, def:regular-atoms, lem:dyadic-ball-volume,
   lem:pointwise-atoms, lem:switch-set-crossing}
-For all $x \in [1, \infty]$ and $z \leq 1$, $x^z \leq x$. Let $1 \leq p \leq \infty$, with
-$1/\infty = 0$. There is $K < \infty$ such that for all $d \geq 1$, $j \in \N$, $c \in V$ and
-every smooth atom $a$ on $V$ of level $j$ and order $1$ with centre $c$, radius factor $d$ and
-constant $A$, the function $\mathbf 1_\Omega a$ is a regular atom of level $j$, exponent $1/p$
-and order $1$ with centre $c$, radius factor $d$ and constant $K A d^n$.
+\begin{enumerate}
+  \item For all $x \in [1, \infty]$ and $z \leq 1$, $x^z \leq x$.
+  \item Let $\Omega$ be a bounded Lipschitz domain and $1 \leq p \leq \infty$, with
+  $1/\infty = 0$. There is $K < \infty$ such that for all $d \geq 1$, $j \in \N$, $c \in V$ and
+  every smooth atom $a$ on $V$ of level $j$ and order $1$ with centre $c$, radius factor $d$ and
+  constant $A$, the function $\mathbf 1_\Omega a$ is a regular atom of level $j$, exponent $1/p$
+  and order $1$ with centre $c$, radius factor $d$ and constant $K A d^n$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -779,13 +880,13 @@ theorem for characteristic functions \cite[Proposition 5.3 and Remark 5.4]{Trieb
 \leanok
 \uses{lem:indicator-atoms, thm:smooth-atomic-decomposition, lem:reproducing-formula,
   thm:rd-atomic-synthesis, lem:local-means-upper, lem:cells-partition, lem:indicator-lp}
-Let $1 \leq p < \infty$ and $0 < s < 1/p$. There is $C < \infty$ such that for every
-$1 \leq q \leq \infty$ and every $F \in L_p(V)$
+Let $\Omega \subseteq V$ be a bounded Lipschitz domain, $1 \leq p < \infty$ and $0 < s < 1/p$.
+For $1 \leq q \leq \infty$ and $G \in L_p(V)$ let
 \[
-  \|\mathbf 1_\Omega F\|_p
-  + \bigl\|\bigl(2^{ks} \omega_1(\mathbf 1_\Omega F, 2^{-k})_p\bigr)_k\bigr\|_{\ell_q}
-  \leq C \Bigl(\|F\|_p + \bigl\|\bigl(2^{ks} \omega_1(F, 2^{-k})_p\bigr)_k\bigr\|_{\ell_q}\Bigr) .
+  N_q(G) = \|G\|_p + \bigl\|\bigl(2^{ks} \omega_1(G, 2^{-k})_p\bigr)_{k \in \N}\bigr\|_{\ell_q} .
 \]
+There is $C < \infty$ such that $N_q(\mathbf 1_\Omega F) \leq C N_q(F)$ for every
+$1 \leq q \leq \infty$ and every $F \in L_p(V)$.
 \end{theorem}
 
 \begin{proof}
@@ -819,12 +920,23 @@ $q = \infty$ is in both sources, and the proof here treats all $q$ alike.
 \section{Small smoothness}
 \label{sec:zero-extension-small}
 
+In this section $\Omega' \subseteq V$ is open, $\Omega$ is a bounded Lipschitz domain
+(\Cref{def:bounded-lipschitz}), and
+$N_s(F) = \|F\|_2 + \|(2^{ks} \omega_1(F, 2^{-k})_2)_k\|_{\ell_2}$ for $F \in L_2(V)$, with the
+first modulus of smoothness $\omega_1$ (\Cref{def:rd-modulus}). For an open set $\Omega'$,
+$N^s(\Omega')$ consists of the elements of $H^s(V)$ that vanish on every test function of
+$\Omega'$, $H^s(\Omega') = N^s(\Omega')^\perp$ with the orthogonal projection $r_{\Omega'}$,
+$\tilde H^s(\Omega')$ is the closure of the span of the test functions of $\Omega'$ in $H^s(V)$,
+and $H^s_0(\Omega')$ the closure of the span of their restrictions in $H^s(\Omega')$
+(\Cref{def:sobolev-vanishing}, \Cref{def:sobolev-restriction-space},
+\Cref{def:sobolev-tilde-zero-boundary}). For $s \geq 0$, $\iota_s U \in L_2(V)$ is the $L_2$
+function of $U \in H^s(V)$ (\Cref{def:sobolev-to-l2}), and $\mathbf 1_\Omega \iota_s U$ is the
+extension by zero of its restriction to $\Omega$.
+
 For $0 \leq s < 1/2$ the multiplier theorem at $p = q = 2$ and the description of $H^s(V)$ by
 differences with constants (\Cref{thm:sobolev-besov-constants}) show that multiplication by
 $\mathbf 1_\Omega$ keeps $H^s(V)$. This gives the zero extension bound and
-$\tilde H^s(\Omega) \cong H^s_0(\Omega) = H^s(\Omega)$. In this section $\Omega' \subseteq V$ is
-open, $\Omega$ is a bounded Lipschitz domain, and
-$N_s(F) = \|F\|_2 + \|(2^{ks} \omega_1(F, 2^{-k})_2)_k\|_{\ell_2}$ for $F \in L_2(V)$.
+$\tilde H^s(\Omega) \cong H^s_0(\Omega) = H^s(\Omega)$.
 
 \begin{lemma}[Restrictions through the $L_2$ functions]
 \label{lem:restriction-l2-functions}
@@ -833,11 +945,15 @@ $N_s(F) = \|F\|_2 + \|(2^{ks} \omega_1(F, 2^{-k})_2)_k\|_{\ell_2}$ for $F \in L_
 \leanok
 \uses{lem:sobolev-restriction-basic, prop:sobolev-vanishing-one,
   lem:tilde-space-vanishes-outside-nonneg, lem:sobolev-to-l2, lem:indicator-lp}
-Let $s \geq 0$. For all $U, U' \in H^s(V)$ with $\iota_s U = \iota_s U'$ almost everywhere on
-$\Omega'$, $r_{\Omega'} U = r_{\Omega'} U'$; for every $U \in H^s(V)$ and every
-$u \in H^s(\Omega')$ with $\iota_s U = \iota_s u$ almost everywhere on $\Omega'$,
-$r_{\Omega'} U = u$. For every $U \in \tilde H^s(\Omega')$ and every $W \in N^s(\Omega')$,
-$\iota_s U = \mathbf 1_{\Omega'} \iota_s(U + W)$.
+Let $s \geq 0$ and let $\Omega' \subseteq V$ be open.
+\begin{enumerate}
+  \item If $U, U' \in H^s(V)$ and $\iota_s U = \iota_s U'$ almost everywhere on $\Omega'$, then
+  $r_{\Omega'} U = r_{\Omega'} U'$.
+  \item If $U \in H^s(V)$, $u \in H^s(\Omega')$ and $\iota_s U = \iota_s u$ almost everywhere on
+  $\Omega'$, then $r_{\Omega'} U = u$.
+  \item If $U \in \tilde H^s(\Omega')$ and $W \in N^s(\Omega')$, then
+  $\iota_s U = \mathbf 1_{\Omega'} \iota_s(U + W)$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -857,8 +973,10 @@ At $s = 1$ the second statement is part of \Cref{prop:sobolev-restriction-l2}.
 \leanok
 \uses{thm:indicator-multiplier, thm:sobolev-besov-constants, lem:restriction-l2-functions,
   def:zero-extension-bound, thm:tilde-zero-boundary-integer}
-For every $0 \leq s < 1/2$ there is $C \in \R$ such that $\Omega$ has the zero extension bound
-with constant $C$ at $s$.
+Let $\Omega \subseteq V$ be a bounded Lipschitz domain and $0 \leq s < 1/2$. There is $C \in \R$
+such that $\Omega$ has the zero extension bound with constant $C$ at $s$
+(\Cref{def:zero-extension-bound}), that is, $\|U\| \leq C \|U + W\|$ in $H^s(V)$ for every
+$U \in T^s(\Omega)$ and every $W \in N^s(\Omega)$.
 \end{theorem}
 
 \begin{proof}
@@ -890,11 +1008,15 @@ $H^s_0(\Omega) = H^s(\Omega)$ holds for $0 \leq s \leq 1/2$ \cite[Theorem 1.4.2.
 \uses{thm:indicator-multiplier, thm:sobolev-besov-constants, lem:sobolev-from-differences,
   lem:sobolev-to-l2, thm:tilde-space-supports-general, lem:restriction-l2-functions,
   lem:sobolev-tilde-restriction-range}
-Let $s \geq 0$ and $U, U' \in H^s(V)$ with $\iota_s U' = \mathbf 1_\Omega \iota_s U$. Then
-$U' \in \tilde H^s(\Omega)$ and $r_\Omega U' = r_\Omega U$. For every $u \in H^s(\Omega)$ and
-every $U' \in H^s(V)$ with $\iota_s U' = \mathbf 1_\Omega \iota_s u$, $u \in H^s_0(\Omega)$. If
-$s < 1/2$, then for every $U \in H^s(V)$ there is $U' \in H^s(V)$ with
-$\iota_s U' = \mathbf 1_\Omega \iota_s U$, and $H^s_0(\Omega) = H^s(\Omega)$.
+Let $\Omega \subseteq V$ be a bounded Lipschitz domain and $s \geq 0$.
+\begin{enumerate}
+  \item If $U, U' \in H^s(V)$ and $\iota_s U' = \mathbf 1_\Omega \iota_s U$, then
+  $U' \in \tilde H^s(\Omega)$ and $r_\Omega U' = r_\Omega U$.
+  \item If $u \in H^s(\Omega)$ and $\iota_s U' = \mathbf 1_\Omega \iota_s u$ for some
+  $U' \in H^s(V)$, then $u \in H^s_0(\Omega)$.
+  \item If $s < 1/2$, then for every $U \in H^s(V)$ there is $U' \in H^s(V)$ with
+  $\iota_s U' = \mathbf 1_\Omega \iota_s U$, and $H^s_0(\Omega) = H^s(\Omega)$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -930,8 +1052,8 @@ The next corollary is the case $0 \leq s < 1/2$ of Hewett and Moiola
   Rd.BoundedLipschitzDomain.tildeEquivRestrictionSpaceOfLtHalf_apply}
 \leanok
 \uses{thm:zero-extension-small, thm:zero-boundary-small, thm:zero-extension-bound-iso}
-For every $0 \leq s < 1/2$, $U \mapsto r_\Omega U$ is an isomorphism of $\tilde H^s(\Omega)$ onto
-$H^s(\Omega)$.
+Let $\Omega \subseteq V$ be a bounded Lipschitz domain and $0 \leq s < 1/2$. Then the restriction
+$U \mapsto r_\Omega U$ is an isomorphism of $\tilde H^s(\Omega)$ onto $H^s(\Omega)$.
 \end{corollary}
 
 \begin{proof}
@@ -947,6 +1069,19 @@ classical \cite[Theorem 3.33]{McLean}.
 \section{A Hardy inequality on Lipschitz domains}
 \label{sec:fractional-hardy}
 
+In this section all integrals of functions with values in $[0, \infty]$ are taken in
+$[0, \infty]$, and $I_k = (2^{-k-1}, 2^{-k}]$ for $k \in \N$. For $U \subseteq V$ and $h \in V$,
+$U_h = \{x : x \in U,\ x + h \in U\}$, and
+$\omega_1(G, t, U)_2 = \sup_{\|h\| \leq t} \|\Delta_h G\|_{L_2(U_h)}$, with
+$\Delta_h G = G(\cdot + h) - G$, is the first modulus of smoothness of $G$ on $U$
+(\Cref{def:rd-modulus-on}). For a measurable $U \subseteq V$ and
+$G \in L_2(V)$, $N_{s,U}(G) = \|G\|_{L_2(U)} + \|(2^{ks} \omega_1(G, 2^{-k}, U)_2)_k\|_{\ell_2}$
+is the intrinsic quantity of \Cref{lem:modnorm-on}, and $N_s = N_{s,V}$. The set
+$\Omega' = \{x : \varphi(x) < \langle x, e \rangle\}$ is a Lipschitz graph domain with Lipschitz
+constant $M$ (\Cref{def:lipschitz-graph}), $\eta(x) = \langle x, e \rangle - \varphi(x)$ is its
+height (\Cref{def:graph-height}), $H = e^\perp$ its hyperplane and
+$\gamma(x') = x' + \varphi(x') e$, $x' \in H$, its graph map (\Cref{def:graph-map}).
+
 For $1/2 < s < 1$ the zero extension bound rests on a Hardy inequality: a function that vanishes
 near the boundary of a Lipschitz graph domain, divided by the $s$-th power of its height above
 the graph, is controlled by its first differences in the domain (\Cref{thm:graph-hardy}). Along
@@ -957,14 +1092,7 @@ Extension by zero from a graph domain then costs a constant on such functions
 extension bound (\Cref{thm:zero-extension-hardy}). The resulting isomorphism
 $\tilde H^s(\Omega) \cong H^s_0(\Omega)$ is classical \cite[Theorem 3.33]{McLean}; the proof here
 follows the standard route through a Hardy inequality, with moduli of smoothness in place of the
-Gagliardo form. In this section all integrals of functions with values in $[0, \infty]$ are
-taken in $[0, \infty]$, $I_k = (2^{-k-1}, 2^{-k}]$ for $k \in \N$, and for a measurable
-$U \subseteq V$ and $G \in L_2(V)$,
-$N_{s,U}(G) = \|G\|_{L_2(U)} + \|(2^{ks} \omega_1(G, 2^{-k}, U)_2)_k\|_{\ell_2}$ is the
-intrinsic quantity of \Cref{lem:modnorm-on} and $N_s = N_{s,V}$. For a Lipschitz graph
-domain $\Omega' = \{x : \varphi(x) < \langle x, e \rangle\}$ with Lipschitz constant $M$, $\eta$
-is its height (\Cref{def:graph-height}), $H = e^\perp$ its hyperplane and $\gamma$ its graph map
-(\Cref{def:graph-map}).
+Gagliardo form.
 
 \begin{lemma}[Two Minkowski steps]
 \label{lem:two-set-l2-comparison}
@@ -995,12 +1123,16 @@ $\mu(B)^{1/2} (\int_A |u|^2 \, d\mu)^{1/2} \leq (\int_A e^2 \, d\mu)^{1/2} + \mu
 \leanok
 \uses{def:lq-norm}
 Let $m, b \colon \N \to [0, \infty]$ and $K \in \N$ with $m_k \leq m_{k+1} + b_k$ for all $k$
-and $m_k = 0$ for all $k \geq K$. Then $m_k \leq \sum_{i \geq 0} b_{k+i}$ for every $k$, and for
-every real $\alpha$
-\[
-  \sum_k (2^{k\alpha} m_k)^2 \leq \bigl((1 - 2^{-\alpha})^{-1}\bigr)^2 \sum_k (2^{k\alpha} b_k)^2 ,
-\]
-where $(1 - 2^{-\alpha})^{-1} = \infty$ for $\alpha \leq 0$.
+and $m_k = 0$ for all $k \geq K$.
+\begin{enumerate}
+  \item $m_k \leq \sum_{i \geq 0} b_{k+i}$ for every $k$.
+  \item For every real $\alpha$,
+  \[
+    \sum_k (2^{k\alpha} m_k)^2
+    \leq \bigl((1 - 2^{-\alpha})^{-1}\bigr)^2 \sum_k (2^{k\alpha} b_k)^2 ,
+  \]
+  where $(1 - 2^{-\alpha})^{-1} = \infty$ for $\alpha \leq 0$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1032,13 +1164,13 @@ $0 < t \leq c$ some $k$ has $2^{-k-1} < t/c \leq 2^{-k}$, since $0 < t/c \leq 1$
   Rd.halfLineForm, Rd.halfLineHardyConst, Rd.halfLineHardyConst_ne_top}
 \leanok
 \uses{lem:scaled-dyadic-intervals}
-For $u \colon \R \to \C$ and real $s$,
+For $u \colon \R \to \C$ and real $s$, the Gagliardo form of $u$ on $(0, 1]$ is
 \[
   \Phi_s(u) = \int_0^1 \int_0^1 \frac{|u(t) - u(\tau)|^2}{|t - \tau|^{1+2s}} \, d\tau \, dt ,
 \]
 and $K_s = 2^{2s+2} (1 - 2^{-(s-1/2)})^{-2}$, which is finite for $s > 1/2$. The dyadic intervals
-$I_k$ are measurable and pairwise disjoint, have length $2^{-k-1}$ and cover $(0, 1]$
-(\Cref{lem:scaled-dyadic-intervals} with $c = 1$).
+$I_k = (2^{-k-1}, 2^{-k}]$, $k \in \N$, are measurable and pairwise disjoint, have length
+$2^{-k-1}$ and cover $(0, 1]$ (\Cref{lem:scaled-dyadic-intervals} with $c = 1$).
 \end{definition}
 
 \begin{lemma}[{The interval $(0, 1]$ by dyadic blocks}]
@@ -1048,8 +1180,10 @@ $I_k$ are measurable and pairwise disjoint, have length $2^{-k-1}$ and cover $(0
   Rd.dyadicWeight_mul_lintegral_halfLineBlock_le_add}
 \leanok
 \uses{def:half-line-form}
-Let $u \colon \R \to \C$, $a_k = (\int_{I_k} |u|^2)^{1/2}$ and
-$\delta_k = (\int_{I_k} \int_{I_{k+1}} |u(t) - u(\tau)|^2 \, d\tau \, dt)^{1/2}$.
+Let $u \colon \R \to \C$, and for the dyadic intervals $I_k = (2^{-k-1}, 2^{-k}]$ let
+$a_k = (\int_{I_k} |u|^2)^{1/2}$ and
+$\delta_k = (\int_{I_k} \int_{I_{k+1}} |u(t) - u(\tau)|^2 \, d\tau \, dt)^{1/2}$. Let $\Phi_s$ be
+the Gagliardo form on $(0, 1]$ (\Cref{def:half-line-form}).
 \begin{enumerate}
   \item For $s \geq 0$, $\int_0^1 |u(t)|^2 t^{-2s} \, dt \leq \sum_k 2^{2s(k+1)} a_k^2$.
   \item For $s \geq -1/2$, $\sum_k 2^{k(1+2s)} \delta_k^2 \leq \Phi_s(u)$.
@@ -1076,8 +1210,10 @@ $|I_{k+1}| = 2^{-k-2}$, multiplied by $2^{(k+2)/2} 2^{(k+1)/2}$.
 Let $s > 1/2$, $u \colon \R \to \C$ measurable and $\varepsilon > 0$ with $u = 0$ almost
 everywhere on $(0, \varepsilon)$. Then
 \[
-  \int_0^1 \frac{|u(t)|^2}{t^{2s}} \, dt \leq K_s \, \Phi_s(u) .
+  \int_0^1 \frac{|u(t)|^2}{t^{2s}} \, dt \leq K_s \, \Phi_s(u) ,
 \]
+where $\Phi_s(u)$ is the Gagliardo form of $u$ on $(0, 1]$ and
+$K_s = 2^{2s+2} (1 - 2^{-(s-1/2)})^{-2}$ (\Cref{def:half-line-form}).
 \end{lemma}
 
 \begin{proof}
@@ -1123,13 +1259,17 @@ length at most $2^{-k} |(-1, 1)| = 2 \cdot 2^{-k}$ (\Cref{lem:dyadic-annuli}).
 \leanok
 \uses{def:lq-norm}
 Let $\mu$ be a measure on a measurable space $X$, $\eta \colon X \to \R$ measurable,
-$g \colon X \to [0, \infty]$, $c > 0$ and $s > 0$. For every $k$,
-$\int_{\{0 < \eta \leq c 2^{-k}\}} g \, d\mu \leq \sum_{i \geq 0} \int_{A_{k+i}} g \, d\mu$ with
-$A_j = \{c 2^{-j-1} < \eta \leq c 2^{-j}\}$, and
-\[
-  \sum_k 2^{2ks} \int_{\{0 < \eta \leq c 2^{-k}\}} g \, d\mu
-  \leq (1 - 2^{-2s})^{-1} c^{2s} \int_{\{\eta > 0\}} \frac{g}{\min(\eta, 1)^{2s}} \, d\mu .
-\]
+$g \colon X \to [0, \infty]$, $c > 0$ and $s > 0$, and let
+$A_j = \{c 2^{-j-1} < \eta \leq c 2^{-j}\}$ for $j \in \N$.
+\begin{enumerate}
+  \item For every $k \in \N$,
+  $\int_{\{0 < \eta \leq c 2^{-k}\}} g \, d\mu \leq \sum_{i \geq 0} \int_{A_{k+i}} g \, d\mu$.
+  \item The integrals over the layers $\{0 < \eta \leq c 2^{-k}\}$ satisfy
+  \[
+    \sum_k 2^{2ks} \int_{\{0 < \eta \leq c 2^{-k}\}} g \, d\mu
+    \leq (1 - 2^{-2s})^{-1} c^{2s} \int_{\{\eta > 0\}} \frac{g}{\min(\eta, 1)^{2s}} \, d\mu .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1147,10 +1287,14 @@ the $A_j$ are disjoint subsets of $\{\eta > 0\}$ (\Cref{lem:scaled-dyadic-interv
 \lean{Rd.LipschitzGraph.lintegral_eq_lintegral_graphEquiv, Rd.LipschitzGraph.ae_ae_graphEquiv}
 \leanok
 \uses{def:graph-map}
-For every measurable $F \colon V \to [0, \infty]$,
-$\int_V F = \int_H \int_\R F(\gamma(x') + t e) \, dt \, dx'$, and a property that holds almost
-everywhere on $V$ holds, for almost every $x' \in H$, at $\gamma(x') + t e$ for almost every
-$t \in \R$.
+Let a Lipschitz graph domain have unit vector $e$, hyperplane $H = e^\perp$ and graph map
+$\gamma$.
+\begin{enumerate}
+  \item For every measurable $F \colon V \to [0, \infty]$,
+  $\int_V F = \int_H \int_\R F(\gamma(x') + t e) \, dt \, dx'$.
+  \item A property that holds almost everywhere on $V$ holds, for almost every $x' \in H$, at
+  $\gamma(x') + t e$ for almost every $t \in \R$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1169,15 +1313,22 @@ of\_\allowbreak ae\_\allowbreak prod}, finish the proof.
   Rd.LipschitzGraph.measurable_verticalQuotient}
 \leanok
 \uses{def:graph-height}
-For $G \colon V \to \C$, real $s$ and $x \in V$, the vertical form of $G$ at $x$ is
+Let $\Omega'$ be a Lipschitz graph domain with unit vector $e$ and height $\eta$. For
+$G \colon V \to \C$, real $s$ and $x \in V$, the vertical form of $G$ at $x$ is
 \[
   \Psi_s G(x) = \int_0^1 \frac{|G(x) - G(x + (\tau - \eta(x)) e)|^2}{|\eta(x) - \tau|^{1+2s}}
   \, d\tau ,
 \]
-and the vertical difference quotient is
-$q_s G(x, r) = |G(x + r e) - G(x)|^2 |r|^{-1-2s}$ on the pairs of heights
-$\{(x, r) : \eta(x) \in (0, 1], \eta(x) + r \in (0, 1]\}$ and $0$ elsewhere. Both are measurable
-if $G$ is.
+and the vertical difference quotient is, for $x \in V$ and $r \in \R$,
+\[
+  q_s G(x, r) =
+  \begin{cases}
+    |G(x + r e) - G(x)|^2 \, |r|^{-1-2s} & \text{if } \eta(x), \eta(x) + r \in (0, 1], \\
+    0 & \text{otherwise.}
+  \end{cases}
+\]
+The pairs $(x, r)$ of the first case are the pairs of heights. Both functions are measurable if
+$G$ is.
 \end{definition}
 
 For $x = \gamma(x') + t e$ the points $x + (\tau - \eta(x)) e = \gamma(x') + \tau e$ run through
@@ -1189,13 +1340,18 @@ $t \mapsto G(\gamma(x') + t e)$.
 \lean{Rd.LipschitzGraph.halfLineForm_graphEquiv, Rd.LipschitzGraph.lintegral_Ioc_graphHeight_le}
 \leanok
 \uses{def:vertical-form, def:half-line-form}
-For $G \colon V \to \C$, $x' \in H$ and real $s$,
-$\Phi_s(t \mapsto G(\gamma(x') + t e)) = \int_0^1 \Psi_s G(\gamma(x') + t e) \, dt$. If
-$s > 1/2$, $G$ is measurable and $G = 0$ almost everywhere on $\{x \in \Omega' : \eta(x) <
-\varepsilon\}$ for some $\varepsilon > 0$, then
-\[
-  \int_{\{0 < \eta \leq 1\}} \frac{|G|^2}{\eta^{2s}} \leq K_s \int_{\{0 < \eta \leq 1\}} \Psi_s G .
-\]
+Let $\Phi_s$ and $K_s$ be as in \Cref{def:half-line-form} and $\Psi_s$ as in
+\Cref{def:vertical-form}.
+\begin{enumerate}
+  \item For $G \colon V \to \C$, $x' \in H$ and real $s$,
+  $\Phi_s(t \mapsto G(\gamma(x') + t e)) = \int_0^1 \Psi_s G(\gamma(x') + t e) \, dt$.
+  \item Let $s > 1/2$ and let $G$ be measurable with $G = 0$ almost everywhere on
+  $\{x \in \Omega' : \eta(x) < \varepsilon\}$ for some $\varepsilon > 0$. Then
+  \[
+    \int_{\{0 < \eta \leq 1\}} \frac{|G|^2}{\eta^{2s}}
+    \leq K_s \int_{\{0 < \eta \leq 1\}} \Psi_s G .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1214,14 +1370,18 @@ $\gamma(x') + t e \in \Omega'$ exactly for $t > 0$, and \Cref{lem:half-line-hard
   Rd.LipschitzGraph.lintegral_verticalForm_le}
 \leanok
 \uses{def:vertical-form, def:rd-modulus-on}
-Let $s \geq -1/2$ and $G \in L_2(V)$. Then
-$\int_{\{0 < \eta \leq 1\}} \Psi_s G = \int_V \int_\R q_s G(x, r) \, dr \, dx$; for every
-$k \in \N$ and every $r$ with $2^{-k-1} < |r| \leq 2^{-k}$,
-$\int_V q_s G(x, r) \, dx \leq 2^{(k+1)(1+2s)} \omega_1(G, 2^{-k}, \Omega')_2^2$; and
-\[
-  \int_{\{0 < \eta \leq 1\}} \Psi_s G
-  \leq 2^{2s+2} \sum_k \bigl(2^{ks} \omega_1(G, 2^{-k}, \Omega')_2\bigr)^2 .
-\]
+Let $s \geq -1/2$ and $G \in L_2(V)$, and let $\Psi_s$ and $q_s$ be as in
+\Cref{def:vertical-form}.
+\begin{enumerate}
+  \item $\int_{\{0 < \eta \leq 1\}} \Psi_s G = \int_V \int_\R q_s G(x, r) \, dr \, dx$.
+  \item For every $k \in \N$ and every $r$ with $2^{-k-1} < |r| \leq 2^{-k}$,
+  $\int_V q_s G(x, r) \, dx \leq 2^{(k+1)(1+2s)} \omega_1(G, 2^{-k}, \Omega')_2^2$.
+  \item In particular,
+  \[
+    \int_{\{0 < \eta \leq 1\}} \Psi_s G
+    \leq 2^{2s+2} \sum_k \bigl(2^{ks} \omega_1(G, 2^{-k}, \Omega')_2\bigr)^2 .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1247,13 +1407,18 @@ $2 \cdot 2^{-k} 2^{(k+1)(1+2s)} = 2^{2s+2} 2^{2ks}$.
   Rd.LipschitzGraph.exists_lintegral_div_graphHeight_le}
 \leanok
 \uses{def:graph-height, lem:modnorm-on, def:half-line-form}
-Let $s > 1/2$, $G \in L_2(V)$ and $\varepsilon > 0$ with $G = 0$ almost everywhere on
-$\{x \in \Omega' : \eta(x) < \varepsilon\}$. Then
+Let $\Omega' = \{x : \varphi(x) < \langle x, e \rangle\}$ be a Lipschitz graph domain with height
+$\eta(x) = \langle x, e \rangle - \varphi(x)$. Let $s > 1/2$, $G \in L_2(V)$ and
+$\varepsilon > 0$ with $G = 0$ almost everywhere on $\{x \in \Omega' : \eta(x) < \varepsilon\}$.
+Then
 \begin{align*}
   \int_{\Omega'} \frac{|G|^2}{\min(\eta, 1)^{2s}} &\leq \int_{\Omega'} |G|^2
   + K_s 2^{2s+2} \sum_k \bigl(2^{ks} \omega_1(G, 2^{-k}, \Omega')_2\bigr)^2 \\
-  &\leq (1 + K_s 2^{2s+2}) N_{s,\Omega'}(G)^2 .
+  &\leq (1 + K_s 2^{2s+2}) N_{s,\Omega'}(G)^2 ,
 \end{align*}
+where $K_s = 2^{2s+2} (1 - 2^{-(s-1/2)})^{-2}$ (\Cref{def:half-line-form}) and
+$N_{s,\Omega'}(G) = \|G\|_{L_2(\Omega')}
++ \|(2^{ks} \omega_1(G, 2^{-k}, \Omega')_2)_k\|_{\ell_2}$.
 \end{theorem}
 
 \begin{proof}
@@ -1289,20 +1454,27 @@ content of \Cref{thm:graph-hardy} thus lies in $1/2 < s < 1$.
   Rd.LipschitzGraph.lpModulus_indicatorLp_le, Rd.LipschitzGraph.tsum_sq_eLpNorm_layer_le}
 \leanok
 \uses{def:graph-height, def:rd-modulus, def:rd-modulus-on, lem:indicator-lp}
-For $\rho \in \R$ let $L(\rho) = \{x : 0 < \eta(x) \leq \rho\}$. For every measurable
-$G \colon V \to \C$ and $y, x \in V$,
-\[
-  |\Delta_y(\mathbf 1_{\Omega'} G)(x)| \leq |\mathbf 1_{\Omega'_y} \Delta_y G(x)|
-  + |\mathbf 1_{L((1+M)\|y\|)} G(x)| + |\mathbf 1_{L((1+M)\|y\|)} G(x + y)| ,
-\]
-hence $\|\Delta_y(\mathbf 1_{\Omega'} G)\|_2 \leq \|\mathbf 1_{\Omega'_y} \Delta_y G\|_2
-+ 2 \|\mathbf 1_{L((1+M)\|y\|)} G\|_2$. For $G \in L_2(V)$, $k \in \N$ and $s > 0$, with
-$\lambda_k = \|\mathbf 1_{L((1+M) 2^{-k})} G\|_2$,
-$\omega_1(\mathbf 1_{\Omega'} G, 2^{-k})_2 \leq \omega_1(G, 2^{-k}, \Omega')_2 + 2 \lambda_k$ and
-\[
-  \sum_k (2^{ks} \lambda_k)^2 \leq (1 - 2^{-2s})^{-1} (1 + M)^{2s}
-  \int_{\Omega'} \frac{|G|^2}{\min(\eta, 1)^{2s}} .
-\]
+Let $\Omega'$ be a Lipschitz graph domain with Lipschitz constant $M$ and height $\eta$. For
+$\rho \in \R$ let $L(\rho) = \{x : 0 < \eta(x) \leq \rho\}$ be the layer of height $\rho$ above the
+graph, and for $y \in V$ let $\Omega'_y = \{x : x \in \Omega',\ x + y \in \Omega'\}$.
+\begin{enumerate}
+  \item For every measurable $G \colon V \to \C$ and all $x, y \in V$,
+  \begin{align*}
+    |\Delta_y(\mathbf 1_{\Omega'} G)(x)| &\leq |\mathbf 1_{\Omega'_y} \Delta_y G(x)| \\
+    &\quad + |\mathbf 1_{L((1+M)\|y\|)} G(x)| + |\mathbf 1_{L((1+M)\|y\|)} G(x + y)| .
+  \end{align*}
+  \item For every measurable $G \colon V \to \C$ and every $y \in V$,
+  $\|\Delta_y(\mathbf 1_{\Omega'} G)\|_2 \leq \|\mathbf 1_{\Omega'_y} \Delta_y G\|_2
+  + 2 \|\mathbf 1_{L((1+M)\|y\|)} G\|_2$.
+  \item Let $G \in L_2(V)$ and $s > 0$, and let
+  $\lambda_k = \|\mathbf 1_{L((1+M) 2^{-k})} G\|_2$ for $k \in \N$. Then
+  $\omega_1(\mathbf 1_{\Omega'} G, 2^{-k})_2 \leq \omega_1(G, 2^{-k}, \Omega')_2 + 2 \lambda_k$
+  for every $k \in \N$, and
+  \[
+    \sum_k (2^{ks} \lambda_k)^2 \leq (1 - 2^{-2s})^{-1} (1 + M)^{2s}
+    \int_{\Omega'} \frac{|G|^2}{\min(\eta, 1)^{2s}} .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1324,13 +1496,15 @@ $\{\eta > 0\} = \Omega'$.
 \lean{Rd.LipschitzGraph.exists_modNorm_indicatorLp_le_of_vanish}
 \leanok
 \uses{def:graph-height, lem:modnorm-on, def:rd-modulus, lem:indicator-lp}
-Let $s > 1/2$. There is $C < \infty$ such that for every $G \in L_2(V)$ that vanishes almost
-everywhere on $\{x \in \Omega' : \eta(x) < \varepsilon\}$ for some $\varepsilon > 0$,
+Let $\Omega'$ be a Lipschitz graph domain with height $\eta$, and let $s > 1/2$. There is
+$C < \infty$ such that for every $G \in L_2(V)$ that vanishes almost everywhere on
+$\{x \in \Omega' : \eta(x) < \varepsilon\}$ for some $\varepsilon > 0$,
 \[
   \|\mathbf 1_{\Omega'} G\|_2
   + \bigl\|\bigl(2^{ks} \omega_1(\mathbf 1_{\Omega'} G, 2^{-k})_2\bigr)_k\bigr\|_{\ell_2}
-  \leq C \, N_{s,\Omega'}(G) .
+  \leq C \, N_{s,\Omega'}(G) ,
 \]
+with $N_{s,\Omega'}$ as in \Cref{thm:graph-hardy}.
 \end{theorem}
 
 \begin{proof}
@@ -1347,8 +1521,13 @@ $\ell_2$ and $\omega_1(\mathbf 1_{\Omega'} G, 2^{-k})_2 \leq \omega_1(G, 2^{-k},
 Since $N_{s,\Omega'}(G) \leq N_s(G)$ (\Cref{lem:restriction-moduli}), the zero extension is also
 bounded by the quantity of $G$ on $V$. On a bounded Lipschitz domain the charts reduce the zero
 extension bound to \Cref{thm:graph-indicator-hardy}. In the rest of the section $\Omega$ is a
-bounded Lipschitz domain with boundary balls $B_j$ and graph domains $\Omega_j$ of heights
-$\eta_j$ (\Cref{def:bounded-lipschitz}).
+bounded Lipschitz domain with boundary $\Gamma$, boundary balls $B_j$ and graph domains
+$\Omega_j$ of heights $\eta_j$, so that $\Omega \cap B_j = \Omega_j \cap B_j$
+(\Cref{def:bounded-lipschitz}). $T^s(\Omega)$ is the span of the test functions of $\Omega$ in
+$H^s(V)$, $N^s(\Omega)$ the space of the elements of $H^s(V)$ that vanish on every test function
+of $\Omega$, and $\iota_s U \in L_2(V)$ the $L_2$ function of $U \in H^s(V)$, $s \geq 0$
+(\Cref{def:sobolev-tilde-zero-boundary}, \Cref{def:sobolev-vanishing},
+\Cref{def:sobolev-to-l2}).
 
 \begin{lemma}[The charts and the vanishing near the graphs]
 \label{lem:zero-extension-charts}
@@ -1358,16 +1537,19 @@ $\eta_j$ (\Cref{def:bounded-lipschitz}).
 \leanok
 \uses{def:bounded-lipschitz, def:boundary-partition, lem:indicator-lp, def:graph-height,
   def:sobolev-tilde-zero-boundary, def:sobolev-vanishing, def:sobolev-to-l2}
+Let $\psi$ be a resolution of unity on $\Gamma$: smooth functions $\psi_j$ with
+$\operatorname{supp} \psi_j \subseteq B_j$ and $\sum_j \psi_j = 1$ on $\Gamma$
+(\Cref{def:boundary-partition}).
 \begin{enumerate}
-  \item Let $\psi$ be a resolution of unity on $\Gamma$ and $\chi$ a real function with $\chi = 0$
-  outside $\Omega$ and $\chi + \sum_j \psi_j = 1$ on $\Omega$. For $F \in L_2(V)$ and
-  $G_j, G_0 \in L_2(V)$ with $G_j = \psi_j F$ and $G_0 = \chi F$ almost everywhere,
+  \item Let $\chi$ be a real function with $\chi = 0$ outside $\Omega$ and
+  $\chi + \sum_j \psi_j = 1$ on $\Omega$. For $F \in L_2(V)$ and $G_j, G_0 \in L_2(V)$ with
+  $G_j = \psi_j F$ and $G_0 = \chi F$ almost everywhere,
   $\mathbf 1_\Omega F = \sum_j \mathbf 1_{\Omega_j} G_j + G_0$.
   \item For $s \geq 0$, $U \in T^s(\Omega)$ and $W \in N^s(\Omega)$ there is a compact
   $K \subseteq \Omega$ with $\iota_s(U + W) = 0$ almost everywhere on $\Omega \setminus K$.
-  \item If $K \subseteq \Omega$ is compact and $F = 0$ almost everywhere on $\Omega \setminus K$,
-  then for every chart $j$ there is $\varepsilon > 0$ with $\psi_j F = 0$ almost everywhere on
-  $\{x \in \Omega_j : \eta_j(x) < \varepsilon\}$.
+  \item Let $K \subseteq \Omega$ be compact and $F \colon V \to \C$ with $F = 0$ almost everywhere
+  on $\Omega \setminus K$. Then for every chart $j$ there is $\varepsilon > 0$ with
+  $\psi_j F = 0$ almost everywhere on $\{x \in \Omega_j : \eta_j(x) < \varepsilon\}$.
 \end{enumerate}
 \end{lemma}
 
@@ -1393,8 +1575,10 @@ $x \notin K$; so $F(x) = 0$ for almost all such $x$.
 \lean{Rd.BoundedLipschitzDomain.exists_hasZeroExtensionBound_of_half_lt}
 \leanok
 \uses{def:zero-extension-bound, def:bounded-lipschitz}
-For every $1/2 < s < 1$ there is $C \in \R$ such that $\Omega$ has the zero extension bound with
-constant $C$ at $s$.
+Let $\Omega \subseteq V$ be a bounded Lipschitz domain and $1/2 < s < 1$. There is $C \in \R$
+such that $\Omega$ has the zero extension bound with constant $C$ at $s$
+(\Cref{def:zero-extension-bound}), that is, $\|U\| \leq C \|U + W\|$ in $H^s(V)$ for every
+$U \in T^s(\Omega)$ and every $W \in N^s(\Omega)$.
 \end{theorem}
 
 \begin{proof}
@@ -1427,11 +1611,20 @@ $\tilde H^s(\Omega)$ onto $H^s_0(\Omega)$ for $1/2 < s < 1$, the case $1/2 < s <
 \section{\texorpdfstring{$\tilde H^s(\Omega) \cong H^s_0(\Omega)$}{H̃\^{}s ≅ H\^{}s\_0}}
 \label{sec:tilde-zero-boundary}
 
+In this section $\Omega$ is a bounded Lipschitz domain (\Cref{def:bounded-lipschitz}). The space
+$\tilde H^s(\Omega)$ is the closure in $H^s(V)$ of the span $T^s(\Omega)$ of the test functions
+of $\Omega$, and $H^s_0(\Omega)$ is the closure of $r_\Omega(T^s(\Omega))$ in
+$H^s(\Omega) = N^s(\Omega)^\perp$, where $N^s(\Omega)$ consists of the elements of $H^s(V)$ that
+vanish on every test function of $\Omega$ and $r_\Omega$ is the orthogonal projection onto
+$H^s(\Omega)$ (\Cref{def:sobolev-vanishing}, \Cref{def:sobolev-restriction-space},
+\Cref{def:sobolev-tilde-zero-boundary}). $\Omega$ has the zero extension bound with constant $C$
+at $s$ if $\|U\| \leq C \|U + W\|$ in $H^s(V)$ for every $U \in T^s(\Omega)$ and every
+$W \in N^s(\Omega)$ (\Cref{def:zero-extension-bound}).
+
 On a bounded Lipschitz domain the zero extension bound holds for $0 \leq s < 1/2$
 (\Cref{thm:zero-extension-small}) and for $1/2 < s < 1$ (\Cref{thm:zero-extension-hardy}).
 Lifting it through derivatives with the same constant (\Cref{thm:zero-extension-bound-lift})
-covers every $s \geq 0$ whose fractional part is not $1/2$. In this section $\Omega$ is a bounded
-Lipschitz domain.
+covers every $s \geq 0$ whose fractional part is not $1/2$.
 
 \begin{theorem}[The zero extension bound off $1/2 + \N$]
 \label{thm:zero-extension-bound-all}
@@ -1440,8 +1633,9 @@ Lipschitz domain.
 \leanok
 \uses{def:zero-extension-bound, thm:zero-extension-bound-lift, thm:zero-extension-small,
   thm:zero-extension-hardy}
-For every $s \geq 0$ with $s \neq k + 1/2$ for all $k \in \N$ there is $C \in \R$ such that
-$\Omega$ has the zero extension bound with constant $C$ at $s$.
+Let $\Omega \subseteq V$ be a bounded Lipschitz domain and $s \geq 0$ with
+$s \notin \{1/2, 3/2, 5/2, \dots\}$. There is $C \in \R$ such that $\Omega$ has the zero
+extension bound with constant $C$ at $s$.
 \end{theorem}
 
 \begin{proof}
@@ -1461,9 +1655,12 @@ $s \geq 0$ of Hewett and Moiola's \cite[Lemma 2.1]{HewettMoiola}.
   Rd.BoundedLipschitzDomain.coe_tildeEquivZeroBoundaryOfNeHalf_apply}
 \leanok
 \uses{thm:zero-extension-bound-all, thm:zero-extension-bound-iso}
-Let $s \geq 0$ with $s \neq k + 1/2$ for all $k \in \N$. Then $U \mapsto r_\Omega U$ is an
+Let $\Omega \subseteq V$ be a bounded Lipschitz domain and $s \geq 0$ with
+$s \notin \{1/2, 3/2, 5/2, \dots\}$. Then the restriction $U \mapsto r_\Omega U$ is an
 isomorphism of $\tilde H^s(\Omega)$ onto $H^s_0(\Omega)$, and there is $C \in \R$ with
-$\|r_\Omega U\| \leq \|U\| \leq C \|r_\Omega U\|$ for every $U \in \tilde H^s(\Omega)$.
+\[
+  \|r_\Omega U\| \leq \|U\| \leq C \|r_\Omega U\| \qquad (U \in \tilde H^s(\Omega)) .
+\]
 \end{theorem}
 
 \begin{proof}
@@ -1483,16 +1680,25 @@ $H^s_0(\Omega) \subseteq L_2(\Omega) \subseteq H^{-s}(\Omega)$ up to equivalent 
 \label{sec:sobolev-trace-kernel}
 
 In this section $\Omega$ is a bounded Lipschitz domain with boundary $\Gamma$, $\Omega' \subseteq V$
-is open, $N^s_\Gamma$ is the trace kernel of $H^s(\Omega)$ and $(N^s_\Gamma)^\perp$ the trace
-space with the trace $\gamma_s$ and the extension $E_s$, $1/2 < s < 3/2$
-(\Cref{def:trace-kernel}, \Cref{def:trace-space}),
-$\gamma^H_s \colon H^s(\Omega) \to H^{s-1/2}(\Gamma)$ is the trace of
-\Cref{thm:trace-space-boundary-sobolev}, and $D_v \colon H^1(V) \to L_2(V)$ is the weak
-derivative of \Cref{lem:sobolev-one-weak-derivative-operator}. For $1/2 < s \leq 1$ the kernel is
-$H^s_0(\Omega)$ by approximation from the level $1$ (\Cref{thm:sobolev-trace-kernel-small}). For
-$1 \leq s < 3/2$ the zero extension of $u \in N^s_\Gamma$ lies in $H^s(V)$: its derivatives are the
-zero extensions of the derivatives of $u$, by Green's formula at the level $1$, and they lie in
-$H^{s-1}(V)$, since $s - 1 < 1/2$ and the indicator of $\Omega$ keeps $H^{s-1}(V)$.
+is open, and $1/2 < s < 3/2$ wherever traces occur. The trace kernel $N^s_\Gamma$ is the closed
+subspace of the $u \in H^s(\Omega)$ with trace zero on $\Gamma$ (\Cref{def:trace-kernel},
+\Cref{thm:trace-kernel-boundary}); the trace space is its orthogonal complement
+$(N^s_\Gamma)^\perp$, with the trace $\gamma_s$, the orthogonal projection onto it, and the
+extension $E_s$, the inclusion (\Cref{def:trace-space}). The trace with values in the Sobolev space
+of the boundary is $\gamma^H_s \colon H^s(\Omega) \to H^{s-1/2}(\Gamma)$
+(\Cref{thm:trace-space-boundary-sobolev}), and $D_v \colon H^1(V) \to L_2(V)$ is the weak
+derivative in the direction $v$ (\Cref{lem:sobolev-one-weak-derivative-operator}). The space
+$H^s_0(\Omega)$ is the closure in $H^s(\Omega)$ of the span of the restrictions of the test
+functions of $\Omega$ (\Cref{def:sobolev-tilde-zero-boundary}), and $\iota_s U \in L_2(V)$ is
+the $L_2$ function of $U \in H^s(V)$, $s \geq 0$ (\Cref{def:sobolev-to-l2}); the inclusions
+$\iota_{t,s}$ and $\iota^\Omega_{t,s}$ are those of \Cref{def:sobolev-inclusion} and
+\Cref{def:restriction-inclusion}.
+
+For $1/2 < s \leq 1$ the kernel is $H^s_0(\Omega)$ by approximation from the level $1$
+(\Cref{thm:sobolev-trace-kernel-small}). For $1 \leq s < 3/2$ the zero extension of
+$u \in N^s_\Gamma$ lies in $H^s(V)$: its derivatives are the zero extensions of the derivatives
+of $u$, by Green's formula at the level $1$, and they lie in $H^{s-1}(V)$, since $s - 1 < 1/2$
+and the indicator of $\Omega$ keeps $H^{s-1}(V)$.
 
 \begin{lemma}[Weak derivatives and restrictions]
 \label{lem:sobolev-l2-weak-derivatives}
@@ -1502,12 +1708,16 @@ $H^{s-1}(V)$, since $s - 1 < 1/2$ and the indicator of $\Omega$ keeps $H^{s-1}(V
 \uses{lem:sobolev-to-l2, lem:sobolev-one-to-l2, lem:sobolev-one-weak-derivative-operator,
   thm:weak-derivative-tempered, lem:sobolev-inclusion, lem:sobolev-restriction-basic,
   prop:sobolev-vanishing-one, lem:sobolev-one-weak-derivative-local}
-For every $U \in H^1(V)$ and every $v \in V$, the tempered distribution of
-$D_v U \in L_2(V)$ is $\partial_v U$. For every $s \geq 1$, every $U \in H^s(V)$ and every
-$v \in V$, $D_v \iota_{1,s} U \in L_2(V)$ lies in $H^{s-1}(V)$ as a tempered distribution. For
-every $s \geq 0$ and every $U \in H^s(V)$, $\iota_s r_{\Omega'} U = \iota_s U$ almost everywhere
-on $\Omega'$, and for every $U \in H^1(V)$ and every $v \in V$, $D_v r_{\Omega'} U = D_v U$
-almost everywhere on $\Omega'$.
+Let $v \in V$ and let $\Omega' \subseteq V$ be open.
+\begin{enumerate}
+  \item For every $U \in H^1(V)$, the tempered distribution of $D_v U \in L_2(V)$ is
+  $\partial_v U$.
+  \item For every $s \geq 1$ and every $U \in H^s(V)$, the function
+  $D_v \iota_{1,s} U \in L_2(V)$ lies in $H^{s-1}(V)$ as a tempered distribution.
+  \item For every $s \geq 0$ and every $U \in H^s(V)$, $\iota_s r_{\Omega'} U = \iota_s U$ almost
+  everywhere on $\Omega'$.
+  \item For every $U \in H^1(V)$, $D_v r_{\Omega'} U = D_v U$ almost everywhere on $\Omega'$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1531,9 +1741,14 @@ $U$ then agree almost everywhere on $\Omega'$ (\Cref{lem:sobolev-one-weak-deriva
 \uses{lem:sobolev-l2-weak-derivatives, lem:ambient-trace-inclusion, lem:green-trace-kernel,
   lem:indicator-lp-eq-iff, lem:sobolev-to-l2, thm:zero-boundary-small,
   thm:bessel-potential-derivatives, def:restriction-inclusion}
-Let $1 \leq s < 3/2$ and $u \in N^s_\Gamma$. For every $v \in V$,
-$\partial_v(\mathbf 1_\Omega \iota_s u) = \mathbf 1_\Omega D_v \iota_{1,s} u$ as tempered
-distributions, and there is $U' \in H^s(V)$ with $\iota_s U' = \mathbf 1_\Omega \iota_s u$.
+Let $\Omega \subseteq V$ be a bounded Lipschitz domain with boundary $\Gamma$, let
+$1 \leq s < 3/2$, and let $u \in N^s_\Gamma$ be an element of $H^s(\Omega)$ with trace zero.
+\begin{enumerate}
+  \item For every $v \in V$,
+  $\partial_v(\mathbf 1_\Omega \iota_s u) = \mathbf 1_\Omega D_v \iota_{1,s} u$ as tempered
+  distributions.
+  \item There is $U' \in H^s(V)$ with $\iota_s U' = \mathbf 1_\Omega \iota_s u$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1567,8 +1782,11 @@ The next theorem is McLean's \cite[Theorem 3.40]{McLean} for $1/2 < s < 3/2$.
 \leanok
 \uses{lem:zero-extension-trace-kernel, thm:sobolev-trace-kernel-small,
   lem:zero-boundary-trace-kernel, thm:trace-space-boundary-sobolev, thm:zero-boundary-small}
-Let $1/2 < s < 3/2$. Then $N^s_\Gamma = H^s_0(\Omega)$, and the kernel of
-$\gamma^H_s \colon H^s(\Omega) \to H^{s-1/2}(\Gamma)$ is $H^s_0(\Omega)$.
+Let $\Omega \subseteq V$ be a bounded Lipschitz domain with boundary $\Gamma$ and
+$1/2 < s < 3/2$. Then the trace kernel $N^s_\Gamma$ (\Cref{def:trace-kernel}) is
+$H^s_0(\Omega)$, and the kernel of the trace
+$\gamma^H_s \colon H^s(\Omega) \to H^{s-1/2}(\Gamma)$ (\Cref{thm:trace-space-boundary-sobolev}) is
+$H^s_0(\Omega)$.
 \end{theorem}
 
 \begin{proof}
@@ -1593,7 +1811,8 @@ derivatives.
 \leanok
 \uses{thm:sobolev-trace-kernel, thm:zero-boundary-small, lem:zero-boundary-trace-kernel,
   thm:tilde-zero-boundary, lem:sobolev-restriction-basic, lem:restriction-l2-functions}
-Let $1/2 < s < 3/2$ and $u \in H^s(\Omega)$. Then $u \in N^s_\Gamma$ if and only if
+Let $\Omega \subseteq V$ be a bounded Lipschitz domain with boundary $\Gamma$, $1/2 < s < 3/2$ and
+$u \in H^s(\Omega)$. Then $u \in N^s_\Gamma$ if and only if
 $\mathbf 1_\Omega \iota_s u = \iota_s U'$ for some $U' \in H^s(V)$.
 \end{corollary}
 
@@ -1621,10 +1840,15 @@ $\Sob{1}{2}(V)$.
   Rd.BoundedLipschitzDomain.quotientZeroBoundaryEquivBoundarySobolev_mk}
 \leanok
 \uses{thm:sobolev-trace-kernel, thm:trace-space-operators, thm:trace-space-boundary-sobolev}
-Let $1/2 < s < 3/2$. The map $[u] \mapsto \gamma_s u$ is an isometric isomorphism of
-$H^s(\Omega) / H^s_0(\Omega)$ onto the trace space $(N^s_\Gamma)^\perp$, and
-$[u] \mapsto \gamma^H_s u$ is an isomorphism of normed spaces of $H^s(\Omega) / H^s_0(\Omega)$
-onto $H^{s-1/2}(\Gamma)$.
+Let $\Omega \subseteq V$ be a bounded Lipschitz domain with boundary $\Gamma$ and
+$1/2 < s < 3/2$, and let $[u]$ be the class of $u \in H^s(\Omega)$ in
+$H^s(\Omega) / H^s_0(\Omega)$.
+\begin{enumerate}
+  \item The map $[u] \mapsto \gamma_s u$ is an isometric isomorphism of
+  $H^s(\Omega) / H^s_0(\Omega)$ onto the trace space $(N^s_\Gamma)^\perp$.
+  \item The map $[u] \mapsto \gamma^H_s u$ is an isomorphism of normed spaces of
+  $H^s(\Omega) / H^s_0(\Omega)$ onto $H^{s-1/2}(\Gamma)$.
+\end{enumerate}
 \end{corollary}
 
 \begin{proof}
@@ -1647,17 +1871,28 @@ $H^{s-1/2}(\Gamma)$ is the classical $H^{1/2}(\Gamma)$.
 \section{Vector-valued spaces}
 \label{sec:vector-sobolev}
 
+In this section $\Omega' \subseteq V$ is open, and $\Omega$ is a bounded Lipschitz domain with
+boundary $\Gamma$. $H^s(\Omega') = N^s(\Omega')^\perp$ carries the restriction $r_{\Omega'}$, the
+orthogonal projection of $H^s(V)$ onto it, $\tilde H^s(\Omega')$ is the closure in $H^s(V)$ of
+the span of the test functions of $\Omega'$, and $H^s_0(\Omega')$ the closure in $H^s(\Omega')$
+of the span of their restrictions (\Cref{def:sobolev-restriction-space},
+\Cref{def:sobolev-tilde-zero-boundary}). For a normed space $X$ and $m \in \N$, $X^m$ is the
+space of the tuples $x = (x_1, \dots, x_m)$ with $\|x\|^2 = \sum_i \|x_i\|^2$; for a Hilbert
+space $X$ it is the Hilbert direct sum of $m$ copies of $X$, with
+$\langle x, y \rangle = \sum_i \langle x_i, y_i \rangle$, and operators, isomorphisms and
+subspaces act componentwise (\Cref{sec:pi-lp-sums}, \Cref{def:pi-lp-maps}). For
+$1/2 < s < 3/2$, $N^s_\Gamma \subseteq H^s(\Omega)$ is the trace kernel, $\gamma_s$ the
+orthogonal projection onto the trace space $(N^s_\Gamma)^\perp$ and $E_s$ its inclusion
+(\Cref{def:trace-kernel}, \Cref{def:trace-space}); $\tau^H_s$ is the isomorphism of the trace
+space onto $H^{s-1/2}(\Gamma)$, $\gamma^H_s = \tau^H_s \circ \gamma_s$ and
+$E^H_s = E_s \circ (\tau^H_s)^{-1}$ (\Cref{thm:trace-space-boundary-sobolev}). For $0 < t < 1$,
+$H^t(\Gamma)$ is the space $B^t_{2,2}(\Gamma)$ of the boundary with the inner product of the
+Gagliardo embedding (\Cref{def:boundary-sobolev}).
+
 Systems of equations and differential forms need $\C^m$-valued functions. As in McLean
 \cite[Chapter 4]{McLean}, their spaces are taken componentwise, as the finite $L_2$ sums of
-\Cref{sec:pi-lp-sums}: for a normed space $X$ and $m \in \N$, $X^m$ is the space of the tuples
-$x = (x_1, \dots, x_m)$ with $\|x\|^2 = \sum_i \|x_i\|^2$, and for a Hilbert space $X$ it is the
-Hilbert direct sum of $m$ copies of $X$ with
-$\langle x, y \rangle = \sum_i \langle x_i, y_i \rangle$; operators, isomorphisms and subspaces
-act componentwise (\Cref{def:pi-lp-maps}). The spaces $H^s\Lambda^k$ of differential $k$-forms
-are such sums in the basis $dx_I$. In this section $\Omega' \subseteq V$ is open, and $\Omega$ is
-a bounded Lipschitz domain with boundary $\Gamma$; $N^s_\Gamma$, $\gamma_s$, $E_s$ and
-$\gamma^H_s$ are as in \Cref{sec:sobolev-trace-kernel}, and $\tau^H_s$ and $E^H_s$ as in
-\Cref{thm:trace-space-boundary-sobolev}.
+\Cref{sec:pi-lp-sums}. The spaces $H^s\Lambda^k$ of differential $k$-forms are such sums in the
+basis $dx_I$.
 
 \begin{definition}[Vector-valued Sobolev spaces]
 \label{def:vector-sobolev-spaces}
@@ -1668,14 +1903,19 @@ $\gamma^H_s$ are as in \Cref{sec:sobolev-trace-kernel}, and $\tau^H_s$ and $E^H_
   Rd.BoundedLipschitzDomain.inner_vecBoundarySobolev}
 \leanok
 \uses{def:sobolev-tilde-zero-boundary, def:trace-space, def:boundary-sobolev, def:pi-lp-maps}
-Let $m \in \N$ and $s \in \R$. The Hilbert spaces $H^s(\Omega')^m$, $\tilde H^s(\Omega')^m$ and
-$H^s_0(\Omega')^m$ are the Hilbert direct sums of $m$ copies of $H^s(\Omega')$,
-$\tilde H^s(\Omega')$ and $H^s_0(\Omega')$. Let $1/2 < s < 3/2$. The vector trace kernel is
-$(N^s_\Gamma)^m \subseteq H^s(\Omega)^m$, the trace space of $H^s(\Omega)^m$ is the Hilbert
-direct sum $((N^s_\Gamma)^\perp)^m$, the vector trace is $\gamma_s^m$ and the vector extension is
-$E_s^m$. For $0 < t < 1$, $H^t(\Gamma)^m$ is the Hilbert direct sum of $m$ copies of
-$H^t(\Gamma)$, with $\langle g, h \rangle = \sum_i \langle \Phi g_i, \Phi h_i \rangle$ for the
-Gagliardo embedding $\Phi$ of \Cref{def:boundary-sobolev}.
+Let $m \in \N$.
+\begin{enumerate}
+  \item For $s \in \R$, the Hilbert spaces $H^s(\Omega')^m$, $\tilde H^s(\Omega')^m$ and
+  $H^s_0(\Omega')^m$ are the Hilbert direct sums of $m$ copies of $H^s(\Omega')$,
+  $\tilde H^s(\Omega')$ and $H^s_0(\Omega')$.
+  \item For $1/2 < s < 3/2$, the vector trace kernel is $(N^s_\Gamma)^m \subseteq H^s(\Omega)^m$,
+  the trace space of $H^s(\Omega)^m$ is the Hilbert direct sum $((N^s_\Gamma)^\perp)^m$, the
+  vector trace $\gamma_s^m$ applies $\gamma_s$ in each component, and the vector extension
+  $E_s^m$ applies $E_s$ in each component.
+  \item For $0 < t < 1$, $H^t(\Gamma)^m$ is the Hilbert direct sum of $m$ copies of
+  $H^t(\Gamma)$, with $\langle g, h \rangle = \sum_i \langle \Phi g_i, \Phi h_i \rangle$ for the
+  Gagliardo embedding $\Phi$ of \Cref{def:boundary-sobolev}.
+\end{enumerate}
 \end{definition}
 
 \begin{theorem}[Traces of vector functions]
@@ -1692,14 +1932,20 @@ Gagliardo embedding $\Phi$ of \Cref{def:boundary-sobolev}.
 \leanok
 \uses{def:vector-sobolev-spaces, lem:pi-lp-map-properties, lem:pi-lp-orthogonal,
   thm:trace-space-operators, thm:trace-space-boundary-sobolev, thm:sobolev-trace-kernel}
-Let $1/2 < s < 3/2$ and $m \in \N$. Then $\gamma_s^m E_s^m w = w$ and $\|E_s^m w\| = \|w\|$ for
-every $w$ in the trace space of $H^s(\Omega)^m$, and the kernel of $\gamma_s^m$ is
-$(N^s_\Gamma)^m$, whose orthogonal
-complement in $H^s(\Omega)^m$ is $((N^s_\Gamma)^\perp)^m$, the range of $E_s^m$. The vector trace
-$(\gamma^H_s)^m \colon H^s(\Omega)^m \to H^{s-1/2}(\Gamma)^m$ is a bounded linear operator onto
-$H^{s-1/2}(\Gamma)^m$ with kernel $H^s_0(\Omega)^m$ and the bounded linear right inverse
-$(E^H_s)^m$, and $(\tau^H_s)^m$ is an isomorphism of normed spaces of the trace space of
-$H^s(\Omega)^m$ onto $H^{s-1/2}(\Gamma)^m$ with $(\gamma^H_s)^m = (\tau^H_s)^m \circ \gamma_s^m$.
+Let $\Omega \subseteq V$ be a bounded Lipschitz domain with boundary $\Gamma$, $1/2 < s < 3/2$
+and $m \in \N$, and let $((N^s_\Gamma)^\perp)^m$ be the trace space of $H^s(\Omega)^m$
+(\Cref{def:vector-sobolev-spaces}).
+\begin{enumerate}
+  \item $\gamma_s^m E_s^m w = w$ and $\|E_s^m w\| = \|w\|$ for every
+  $w \in ((N^s_\Gamma)^\perp)^m$.
+  \item The kernel of $\gamma_s^m$ is $(N^s_\Gamma)^m$. Its orthogonal complement in
+  $H^s(\Omega)^m$ is $((N^s_\Gamma)^\perp)^m$, the range of $E_s^m$.
+  \item The vector trace $(\gamma^H_s)^m \colon H^s(\Omega)^m \to H^{s-1/2}(\Gamma)^m$ is a
+  bounded linear operator onto $H^{s-1/2}(\Gamma)^m$ with kernel $H^s_0(\Omega)^m$ and the
+  bounded linear right inverse $(E^H_s)^m$.
+  \item $(\tau^H_s)^m$ is an isomorphism of normed spaces of $((N^s_\Gamma)^\perp)^m$ onto
+  $H^{s-1/2}(\Gamma)^m$, and $(\gamma^H_s)^m = (\tau^H_s)^m \circ \gamma_s^m$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -1724,16 +1970,22 @@ componentwise convention.
 \leanok
 \uses{def:pi-lp-maps, lem:pi-lp-map-properties, thm:besov-trace-operator,
   thm:besov-trace-right-inverse}
-Let $1 \leq p < \infty$, $1 \leq q \leq \infty$ and $m \in \N$, let $B^s_{p,q}(\Omega)$ be the
-space of \Cref{def:domain-besov-space} with differences of order $2$, and let $B^t_{p,q}(\Gamma)$
-be the space of \Cref{def:boundary-besov-space}. For $1/p < s < 1 + 1/p$ the componentwise Besov
-trace $\operatorname{Tr}$ of \Cref{thm:besov-trace-operator},
-$B^s_{p,q}(\Omega)^m \to B^{s-1/p}_{p,q}(\Gamma)^m$, is a bounded linear operator onto
-$B^{s-1/p}_{p,q}(\Gamma)^m$. For $0 < t < 1$ the componentwise extension
-$\operatorname{Ext} g = \mathbf 1_\Omega E_\Gamma g$ of \Cref{thm:besov-trace-right-inverse},
-$B^t_{p,q}(\Gamma)^m \to B^{t+1/p}_{p,q}(\Omega)^m$, with $E_\Gamma$ of
-\Cref{def:boundary-extension-operator}, is a bounded linear operator, and the componentwise trace
-of the extension of $g$ is $g$.
+Let $\Omega \subseteq V$ be a bounded Lipschitz domain with boundary $\Gamma$, let
+$1 \leq p < \infty$, $1 \leq q \leq \infty$ and $m \in \N$, let $B^s_{p,q}(\Omega)$ be the space
+of \Cref{def:domain-besov-space} with differences of order $2$, and let $B^t_{p,q}(\Gamma)$ be
+the space of \Cref{def:boundary-besov-space}.
+\begin{enumerate}
+  \item Let $1/p < s < 1 + 1/p$. The componentwise Besov trace
+  $\operatorname{Tr} \colon B^s_{p,q}(\Omega)^m \to B^{s-1/p}_{p,q}(\Gamma)^m$, which applies the
+  trace of \Cref{thm:besov-trace-operator} in each component, is a bounded linear operator onto
+  $B^{s-1/p}_{p,q}(\Gamma)^m$.
+  \item Let $0 < t < 1$. The componentwise extension
+  $\operatorname{Ext} \colon B^t_{p,q}(\Gamma)^m \to B^{t+1/p}_{p,q}(\Omega)^m$,
+  $(\operatorname{Ext} g)_i = \mathbf 1_\Omega E_\Gamma g_i$, with the extension $E_\Gamma$ of
+  \Cref{def:boundary-extension-operator} (\Cref{thm:besov-trace-right-inverse}), is a bounded
+  linear operator, and the componentwise trace of $\operatorname{Ext} g$ is $g$ for every
+  $g \in B^t_{p,q}(\Gamma)^m$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -1754,10 +2006,14 @@ convenience.
   Rd.BoundedLipschitzDomain.coe_vecTildeEquivZeroBoundaryOfNeHalf_apply}
 \leanok
 \uses{def:vector-sobolev-spaces, thm:tilde-zero-boundary, thm:tilde-zero-boundary-integer}
-Let $m \in \N$. For every $l \in \N$, $U \mapsto (r_{\Omega'} U_i)_i$ is an isometric
-isomorphism of $\tilde H^l(\Omega')^m$ onto $H^l_0(\Omega')^m$. For every $s \geq 0$ with
-$s \neq k + 1/2$ for all $k \in \N$, $U \mapsto (r_\Omega U_i)_i$ is an isomorphism of normed
-spaces of $\tilde H^s(\Omega)^m$ onto $H^s_0(\Omega)^m$.
+Let $m \in \N$.
+\begin{enumerate}
+  \item Let $\Omega' \subseteq V$ be open and $l \in \N$. Then $U \mapsto (r_{\Omega'} U_i)_i$ is
+  an isometric isomorphism of $\tilde H^l(\Omega')^m$ onto $H^l_0(\Omega')^m$.
+  \item Let $\Omega \subseteq V$ be a bounded Lipschitz domain and $s \geq 0$ with
+  $s \notin \{1/2, 3/2, 5/2, \dots\}$. Then $U \mapsto (r_\Omega U_i)_i$ is an isomorphism of
+  normed spaces of $\tilde H^s(\Omega)^m$ onto $H^s_0(\Omega)^m$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -1775,15 +2031,20 @@ spaces of $\tilde H^s(\Omega)^m$ onto $H^s_0(\Omega)^m$.
 \uses{def:vector-sobolev-spaces, lem:pi-lp-orthogonal, thm:sobolev-duality,
   thm:tilde-restriction-shift, prop:sobolev-pairing, def:dual-boundary-sobolev,
   thm:dual-boundary-sobolev, thm:boundary-sobolev-norm}
-Let $m \in \N$ and $s \in \R$. For every bounded linear functional $\ell$ on
-$\tilde H^s(\Omega')^m$ there is exactly one $W \in H^{-s}(\Omega')^m$ with
-$\ell(U) = \sum_i [W_i, U_i]$ for every $U \in \tilde H^s(\Omega')^m$, and $\ell \mapsto W$ is a
-conjugate-linear isometric isomorphism of the dual of $\tilde H^s(\Omega')^m$ onto
-$H^{-s}(\Omega')^m$. Let $0 < t < 1$. For every bounded linear functional $\ell$ on
-$H^t(\Gamma)^m$ there is exactly one $g_\ell \in H^t(\Gamma)^m$ with
-$\ell(g) = \sum_i \langle (g_\ell)_i, g_i \rangle_{H^t(\Gamma)}$ for every $g \in H^t(\Gamma)^m$,
-and $\ell \mapsto g_\ell$ is a conjugate-linear isometric isomorphism of the dual of
-$H^t(\Gamma)^m$ onto $H^t(\Gamma)^m$.
+Let $m \in \N$.
+\begin{enumerate}
+  \item Let $\Omega' \subseteq V$ be open and $s \in \R$. For every bounded linear functional
+  $\ell$ on $\tilde H^s(\Omega')^m$ there is exactly one $W \in H^{-s}(\Omega')^m$ with
+  $\ell(U) = \sum_i [W_i, U_i]$ for every $U \in \tilde H^s(\Omega')^m$, where $[\cdot, \cdot]$
+  is the pairing of $H^{-s}(V)$ and $H^s(V)$ (\Cref{def:sobolev-pairing}). The map
+  $\ell \mapsto W$ is a conjugate-linear isometric isomorphism of the dual of
+  $\tilde H^s(\Omega')^m$ onto $H^{-s}(\Omega')^m$.
+  \item Let $\Omega$ be a bounded Lipschitz domain with boundary $\Gamma$ and $0 < t < 1$. For
+  every bounded linear functional $\ell$ on $H^t(\Gamma)^m$ there is exactly one
+  $g_\ell \in H^t(\Gamma)^m$ with $\ell(g) = \sum_i \langle (g_\ell)_i, g_i \rangle_{H^t(\Gamma)}$
+  for every $g \in H^t(\Gamma)^m$. The map $\ell \mapsto g_\ell$ is a conjugate-linear isometric
+  isomorphism of the dual of $H^t(\Gamma)^m$ onto $H^t(\Gamma)^m$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
