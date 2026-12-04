@@ -40,22 +40,30 @@ the real interpolation spaces of Triebel--Lizorkin and of Bessel potential space
 \section{The spaces \texorpdfstring{$\TL{s}{p}{q}$}{F\^{}s\_\{p,q\}} and the Besov sandwich}
 \label{sec:tl-besov-sandwich}
 
-As in \Cref{ch:rd}, $V$ is a finite-dimensional real inner product space with Lebesgue measure
-and $L_p = L_p(V)$ for $1 \leq p < \infty$. The Littlewood--Paley kernels $\psi_j$ are those of
-\Cref{def:lp-kernels}, and the Besov space $\Besov{s}{p}{q}$ is the approximation space $A^s_q$
-of the band-limited scheme in $L_p$ (\Cref{thm:lp-band}).
+In this section $V$ is a finite-dimensional real inner product space of dimension $n$ with
+Lebesgue measure, as in \Cref{ch:rd}, and $L_p = L_p(V)$ for $1 \leq p < \infty$. The
+Littlewood--Paley kernels are $\psi_0 = \Phi$ and $\psi_j = \Phi_j - \Phi_{j-1}$ for $j \geq 1$,
+where $\Phi$ is the inverse Fourier transform of a smooth cut-off that is $1$ on the unit ball
+and $0$ outside the ball of radius $2$, and $\Phi_j(x) = 2^{jn} \Phi(2^j x)$
+(\Cref{def:lp-kernels}). The Besov space $\Besov{s}{p}{q}$ is the approximation space $A^s_q$
+of the band-limited scheme in $L_p$ (\Cref{thm:lp-band}), with the dyadic quasi-norm
+$\|f\|^{\mathrm{dy}}_{A^s_q} = \|f\|_p + \|(2^{ks} E_{2^k}(f))_{k \in \N}\|_{\ell_q}$ built from
+the errors $E_{2^k}(f)$ of best approximation by band-limited functions (\Cref{def:dyadic-norm}).
 
 \begin{lemma}[Pointwise bound of a convolution]
 \label{lem:conv-pointwise-bound}
 \lean{Rd.iSup_enorm_lt_top_of_bddAbove, Rd.enorm_conv_le_of_enorm_le}
 \leanok
 \uses{def:conv, lem:weighted-jensen}
-For every $1 \leq p < \infty$, every measurable $K : V \to \C$ and every $B \in [0, \infty]$ with
-$|K(y)| \leq B$ for all $y \in V$, every measurable $f : V \to \C$ and every $x \in V$,
-\[
-  |(K * f)(x)| \leq \|K\|_1^{1 - 1/p} \, B^{1/p} \, \|f\|_p .
-\]
-For bounded $K$, the supremum $B = \sup_{y \in V} |K(y)|$ is finite.
+Let $1 \leq p < \infty$, let $K \colon V \to \C$ and $f \colon V \to \C$ be measurable, and let
+$B \in [0, \infty]$ with $|K(y)| \leq B$ for every $y \in V$.
+\begin{enumerate}
+  \item For every $x \in V$,
+  \[
+    |(K * f)(x)| \leq \|K\|_1^{1 - 1/p} \, B^{1/p} \, \|f\|_p .
+  \]
+  \item If $K$ is bounded, then the supremum $\sup_{y \in V} |K(y)|$ is finite.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -105,16 +113,21 @@ $\|f\|^{\mathrm{LP}}_{s,q}$ an $\ell_q(L_p)$ norm of the same family.
 \leanok
 \uses{def:triebel-lizorkin, lem:conv-pointwise-bound, lem:lp-kernels-basic, lem:conv-assoc,
   thm:young, def:conv}
-For every $1 \leq p < \infty$, all $f, g \in L_p$, every $c \in \C$, every $j \in \N$ and every
-$x \in V$, $\psi_j * f \in L_p$, $\|\psi_0 * f\|_p \leq \|\Phi\|_1 \, \|f\|_p$,
-\[
-  |(\psi_j * f)(x)| \leq \|\psi_j\|_1^{1 - 1/p} \bigl( \sup |\psi_j| \bigr)^{1/p} \|f\|_p
-\]
-with $\|\psi_j\|_1^{1 - 1/p} ( \sup |\psi_j| )^{1/p} < \infty$, and
-$(\psi_j * (c f))(x) = c \, (\psi_j * f)(x)$. For almost every $x \in V$,
-$(\psi_j * (f + g))(x) = (\psi_j * f)(x) + (\psi_j * g)(x)$ for all $j \in \N$. For every
-$1 \leq r \leq \infty$ and every $h \in L_r$ with $h = f$ almost everywhere,
-$\psi_j * h = \psi_j * f$.
+Let $1 \leq p < \infty$, $f, g \in L_p$ and $c \in \C$.
+\begin{enumerate}
+  \item For every $j \in \N$, $\psi_j * f \in L_p$, and $\|\psi_0 * f\|_p \leq \|\Phi\|_1 \,
+  \|f\|_p$.
+  \item For every $j \in \N$ and every $x \in V$,
+  \[
+    |(\psi_j * f)(x)| \leq \|\psi_j\|_1^{1 - 1/p} \bigl( \sup |\psi_j| \bigr)^{1/p} \|f\|_p ,
+  \]
+  and the constant $\|\psi_j\|_1^{1 - 1/p} ( \sup |\psi_j| )^{1/p}$ is finite.
+  \item For every $j \in \N$ and every $x \in V$, $(\psi_j * (c f))(x) = c \, (\psi_j * f)(x)$.
+  \item For almost every $x \in V$, $(\psi_j * (f + g))(x) = (\psi_j * f)(x) + (\psi_j * g)(x)$
+  for all $j \in \N$.
+  \item For every $j \in \N$, every $1 \leq r \leq \infty$ and every $h \in L_r$ with $h = f$
+  almost everywhere, $\psi_j * h = \psi_j * f$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -138,18 +151,16 @@ the class of a function (\Cref{def:conv}).
 \leanok
 \uses{def:triebel-lizorkin, lem:tl-pointwise-blocks, lem:lq-basic, lem:lp-norm-homogeneity,
   lem:mixed-norm-dyadic-family}
-For every $1 \leq p < \infty$, all $s \leq t$ in $\R$, all $1 \leq q \leq r \leq \infty$, all
-$f, g \in L_p$ and every $c \in \C$,
-\[
-  \|f + g\|_{F^s_{p,q}} \leq \|f\|_{F^s_{p,q}} + \|g\|_{F^s_{p,q}}, \qquad
-  \|c f\|_{F^s_{p,q}} = |c| \, \|f\|_{F^s_{p,q}},
-\]
-\[
-  \|f\|_{F^s_{p,r}} \leq \|f\|_{F^s_{p,q}}, \qquad \|f\|_{F^s_{p,q}} \leq \|f\|_{F^t_{p,q}} ,
-\]
-and $\|f\|_{F^0_{p,q}} = \bigl\| x \mapsto \|((\psi_j * f)(x))_j\|_{\ell_q} \bigr\|_{L_p}$.
-In particular $\TL{s}{p}{q}$ is a linear subspace of $L_p$,
-$\TL{s}{p}{q} \subseteq \TL{s}{p}{r}$ and $\TL{t}{p}{q} \subseteq \TL{s}{p}{q}$.
+Let $1 \leq p < \infty$, let $s \leq t$ be real and $1 \leq q \leq r \leq \infty$, and let
+$f, g \in L_p$ and $c \in \C$.
+\begin{enumerate}
+  \item $\|f + g\|_{F^s_{p,q}} \leq \|f\|_{F^s_{p,q}} + \|g\|_{F^s_{p,q}}$.
+  \item $\|c f\|_{F^s_{p,q}} = |c| \, \|f\|_{F^s_{p,q}}$.
+  \item $\|f\|_{F^s_{p,r}} \leq \|f\|_{F^s_{p,q}}$ and $\|f\|_{F^s_{p,q}} \leq \|f\|_{F^t_{p,q}}$.
+  \item $\|f\|_{F^0_{p,q}} = \bigl\| x \mapsto \|((\psi_j * f)(x))_j\|_{\ell_q} \bigr\|_{L_p}$.
+  \item $\TL{s}{p}{q}$ is a linear subspace of $L_p$, $\TL{s}{p}{q} \subseteq \TL{s}{p}{r}$ and
+  $\TL{t}{p}{q} \subseteq \TL{s}{p}{q}$.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
@@ -170,18 +181,21 @@ $(|\psi_j * f|)_j$.
 \lean{Rd.eLpNorm_lqNorm_ite_blockFun_le, Rd.tendsto_eLpNorm_lqNorm_blockFun_tail}
 \leanok
 \uses{def:triebel-lizorkin, lem:mixed-norm-tails}
-Let $1 \leq p < \infty$, $s \in \R$, $1 \leq q \leq \infty$ and $f \in L_p(V)$. For every set
-$P \subseteq \N$,
-\[
-  \bigl\| \|(\mathbf 1_P(j) \, 2^{js} |(\psi_j * f)(x)|)_j\|_{\ell_q} \bigr\|_p
-  \leq \|f\|_{\TL{s}{p}{q}} .
-\]
-If $q < \infty$ and $f \in \TL{s}{p}{q}$, then
-\[
-  \bigl\| \|(2^{js} |(\psi_j * f)(x)|)_{j \geq N}\|_{\ell_q} \bigr\|_p \to 0 \qquad
-  (N \to \infty) ,
-\]
-where the $\ell_q$ norm is taken of the sequence with the terms $j < N$ replaced by $0$.
+Let $1 \leq p < \infty$, $s \in \R$, $1 \leq q \leq \infty$ and $f \in L_p(V)$.
+\begin{enumerate}
+  \item For every set $P \subseteq \N$,
+  \[
+    \bigl\| \|(\mathbf 1_P(j) \, 2^{js} |(\psi_j * f)(x)|)_j\|_{\ell_q} \bigr\|_p
+    \leq \|f\|_{\TL{s}{p}{q}} ,
+  \]
+  where the inner norm is taken at every $x \in V$ and the outer one over $x$.
+  \item If $q < \infty$ and $f \in \TL{s}{p}{q}$, then
+  \[
+    \bigl\| \|(2^{js} |(\psi_j * f)(x)|)_{j \geq N}\|_{\ell_q} \bigr\|_p \to 0 \qquad
+    (N \to \infty) ;
+  \]
+  this is the left side of (1) for $P = \{j \in \N : j \geq N\}$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -197,10 +211,14 @@ $g_j = 2^{js} |\psi_j * f|$, whose mixed norm is $\|f\|_{\TL{s}{p}{q}}$
   Rd.memTriebelLizorkin_iff_modulus}
 \leanok
 \uses{def:triebel-lizorkin, cor:mixed-norm-sandwich, thm:lp-band, thm:rd-besov}
-For every $1 \leq p < \infty$, every $s \in \R$ and every $f \in L_p$,
-$\|f\|_{F^s_{p,p}} = \|f\|^{\mathrm{LP}}_{s,p}$. If moreover $s > 0$, then $f \in \TL{s}{p}{p}$ if
-and only if $f \in \Besov{s}{p}{p}$, and for every $r \in \N$ with $s < r$, $f \in \TL{s}{p}{p}$ if
-and only if $\|f\|_p + \|(2^{ks} \omega_r(f, 2^{-k})_p)_k\|_{\ell_p} < \infty$.
+Let $1 \leq p < \infty$, $s \in \R$ and $f \in L_p$.
+\begin{enumerate}
+  \item $\|f\|_{F^s_{p,p}} = \|f\|^{\mathrm{LP}}_{s,p}$.
+  \item If $s > 0$, then $f \in \TL{s}{p}{p}$ if and only if $f \in \Besov{s}{p}{p}$.
+  \item If $s > 0$ and $r \in \N$ with $s < r$, then $f \in \TL{s}{p}{p}$ if and only if
+  $\|f\|_p + \|(2^{ks} \omega_r(f, 2^{-k})_p)_k\|_{\ell_p} < \infty$, where $\omega_r$ is the
+  modulus of smoothness of order $r$ (\Cref{def:rd-modulus}).
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -219,23 +237,27 @@ $\|g\|_{L_p(\ell_p)} = \|g\|_{\ell_p(L_p)}$ for $g_j = 2^{js} |\psi_j * f|$
   Rd.memTriebelLizorkin_of_memApprox}
 \leanok
 \uses{def:triebel-lizorkin, cor:mixed-norm-sandwich, thm:lp-band, def:dyadic-norm}
-For every $1 \leq p < \infty$, every $s \in \R$, every $1 \leq q \leq \infty$ and every
-$f \in L_p$,
-\[
-  \|f\|^{\mathrm{LP}}_{s,\max(p,q)} \leq \|f\|_{F^s_{p,q}} \leq \|f\|^{\mathrm{LP}}_{s,\min(p,q)} .
-\]
-If $s \geq 0$, then
-\[
-  \|f\|_{F^s_{p,q}} \leq 8 \cdot 8^s \, \|\Phi\|_1 \, \|f\|^{\mathrm{dy}}_{A^s_{\min(p,q)}}
-\]
-with the band-limited scheme. If $s > 0$, then
-\[
-  \|f\|^{\mathrm{dy}}_{A^s_{\max(p,q)}} \leq 2 (1 - 2^{-s})^{-1} \, \|f\|_{F^s_{p,q}}
-\]
-and
-\[
-  \Besov{s}{p}{\min(p,q)} \subseteq \TL{s}{p}{q} \subseteq \Besov{s}{p}{\max(p,q)} .
-\]
+Let $1 \leq p < \infty$, $s \in \R$, $1 \leq q \leq \infty$ and $f \in L_p$, and let the dyadic
+quasi-norms be those of the band-limited scheme.
+\begin{enumerate}
+  \item The Littlewood--Paley quasi-norms bound the Triebel--Lizorkin quasi-norm:
+  \[
+    \|f\|^{\mathrm{LP}}_{s,\max(p,q)} \leq \|f\|_{F^s_{p,q}} \leq
+    \|f\|^{\mathrm{LP}}_{s,\min(p,q)} .
+  \]
+  \item If $s \geq 0$, then
+  \[
+    \|f\|_{F^s_{p,q}} \leq 8 \cdot 8^s \, \|\Phi\|_1 \, \|f\|^{\mathrm{dy}}_{A^s_{\min(p,q)}} .
+  \]
+  \item If $s > 0$, then
+  \[
+    \|f\|^{\mathrm{dy}}_{A^s_{\max(p,q)}} \leq 2 (1 - 2^{-s})^{-1} \, \|f\|_{F^s_{p,q}}
+  \]
+  and
+  \[
+    \Besov{s}{p}{\min(p,q)} \subseteq \TL{s}{p}{q} \subseteq \Besov{s}{p}{\max(p,q)} .
+  \]
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -253,16 +275,27 @@ $p \leq 2$ between $\Besov{s}{p}{p}$ and $\Besov{s}{p}{2}$.
 \section{Triebel--Lizorkin spaces of tempered distributions}
 \label{sec:tl-distributions}
 
+In this section $V$ is a finite-dimensional real inner product space of dimension $n$ with
+Lebesgue measure, $\mathcal S'(V)$ is the space of tempered distributions on $V$, and every
+$f \in L_p(V)$, $1 \leq p \leq \infty$, is read as the tempered distribution
+$\varphi \mapsto \int \varphi f$. For a function $m$ on $V$ that is smooth with polynomially
+bounded derivatives, $m(D) u = \mathcal F^{-1}(m \, \widehat u)$ is the Fourier multiplier on
+Schwartz functions and on tempered distributions (paragraph before
+\Cref{lem:fourier-multiplier-fourier}). For a Schwartz function $G$ and $c > 0$,
+$\delta_c G = G_c$ is the dilation $G_c(x) = c^n G(c x)$ (\Cref{def:schwartz-dilate}). The
+Littlewood--Paley kernels are the Schwartz functions $\psi_0 = \Phi$ and
+$\psi_j = \Phi_{2^j} - \Phi_{2^{j-1}}$ for $j \geq 1$, where $\Phi = \mathcal F^{-1} \chi_{1,2}$
+for a smooth cut-off $\chi_{1,2}$ that is $1$ on the unit ball and $0$ outside the ball of
+radius $2$ (\Cref{def:lp-kernels}); equivalently $\psi_j = (G^\psi_j)_{2^j}$ with
+$G^\psi_0 = \Phi$ and $G^\psi_j = \Phi - \delta_{1/2} \Phi$ for $j \geq 1$ (\Cref{lem:psi-base}).
+
 The quasi-norm of \Cref{def:triebel-lizorkin} is defined on $L_p$. Here the Littlewood--Paley
 blocks act on tempered distributions as Fourier multipliers, $\Delta_j u = (\widehat{\psi_j})(D) u$,
 and a tempered distribution lies in $\TL{s}{p}{q}$ when every block is an $L_p$ function and the
 mixed norm of the weighted blocks is finite; for $p < \infty$ this describes $\TL{s}{p}{q}$ for
 every real $s$ (Triebel defines $F^s_{p,q}$ for $p < \infty$; the standard space
-$F^s_{\infty,q}$, $q < \infty$, of Frazier and Jawerth has a different quasi-norm). The
-blocks need the kernels $\psi_j = (G^\psi_j)_{2^j}$ as Schwartz functions (\Cref{lem:psi-base},
-\Cref{def:schwartz-dilate}). The Fourier multiplier $m(D)$ of a tempered distribution is defined
-in the paragraph before \Cref{lem:fourier-multiplier-fourier}; Fourier multipliers on these spaces
-are the subject of \Cref{sec:tl-multipliers}.
+$F^s_{\infty,q}$, $q < \infty$, of Frazier and Jawerth has a different quasi-norm). Fourier
+multipliers on these spaces are the subject of \Cref{sec:tl-multipliers}.
 
 \paragraph{Convolutions as Fourier multipliers.}
 
@@ -272,13 +305,15 @@ are the subject of \Cref{sec:tl-multipliers}.
   Rd.fourierMultiplierCLM_fourier_toLp_eq_conv, Rd.coeFn_sum_convLp_ae}
 \leanok
 \uses{def:conv, lem:conv-op, lem:ae-equal-classes-distribution, lem:lp-kernels-basic}
-For all Schwartz functions $\eta, \varphi \colon V \to \C$,
-$(\widehat\eta)(D) \varphi = \eta * \varphi$, Mathlib's convolution of Schwartz functions. For
-every $1 \leq r < \infty$, every Schwartz function $\eta$ and every $G \in L_r(V)$,
-$(\widehat\eta)(D) G = \eta * G$ as tempered distributions. For every $1 \leq r < \infty$, all
-Schwartz functions $K_j$, all $g_j \in L_r(V)$ and every finite set $t \subseteq \N$, the sum
-$\sum_{j \in t} K_j * g_j$ of the classes in $L_r(V)$ is almost everywhere the pointwise sum of
-the convolutions.
+\begin{enumerate}
+  \item If $\eta, \varphi \colon V \to \C$ are Schwartz functions, then
+  $(\widehat\eta)(D) \varphi = \eta * \varphi$, Mathlib's convolution of Schwartz functions.
+  \item For every $1 \leq r < \infty$, every Schwartz function $\eta$ and every $G \in L_r(V)$,
+  $(\widehat\eta)(D) G = \eta * G$ as tempered distributions.
+  \item For every $1 \leq r < \infty$, all Schwartz functions $K_j$, all $g_j \in L_r(V)$ and
+  every finite set $t \subseteq \N$, the sum $\sum_{j \in t} K_j * g_j$ of the classes in
+  $L_r(V)$ is almost everywhere the pointwise sum of the convolutions.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -302,9 +337,12 @@ into a Hausdorff space that agree on a dense set are equal.
 \lean{Rd.fourier_lpBlockKernelS_apply, Rd.distribBlock}
 \leanok
 \uses{def:psi-base, lem:psi-base, def:schwartz-dilate, def:lp-kernels}
-For every $j \in \N$ and every tempered distribution $u$ on $V$ let
-$\Delta_j u = (\widehat{\psi_j})(D) u$, with the Schwartz function $\psi_j = (G^\psi_j)_{2^j}$
-of \Cref{lem:psi-base}.
+For every $j \in \N$ and every tempered distribution $u$ on $V$, the block of $u$ of level $j$
+is the Fourier multiplier
+\[
+  \Delta_j u = (\widehat{\psi_j})(D) u ,
+\]
+with the Schwartz function $\psi_j = (G^\psi_j)_{2^j}$ of \Cref{lem:psi-base}.
 \end{definition}
 
 \begin{lemma}[Blocks of $L_r$ functions]
@@ -312,9 +350,9 @@ of \Cref{lem:psi-base}.
 \lean{Rd.distribBlock_toTemperedDistribution}
 \leanok
 \uses{def:distrib-block, lem:conv-fourier-multiplier, def:lp-blocks, def:triebel-lizorkin}
-For every $1 \leq r < \infty$, every $f \in L_r(V)$ and every $j \in \N$, the block $\Delta_j f$
-of the tempered distribution of $f$ is the tempered distribution of the block
-$\psi_j * f \in L_r(V)$ of \Cref{def:lp-blocks}.
+Let $1 \leq r < \infty$, $f \in L_r(V)$ and $j \in \N$. Then the block $\Delta_j f$ of the
+tempered distribution of $f$ is the tempered distribution of the block $\psi_j * f \in L_r(V)$
+of \Cref{def:lp-blocks}.
 \end{lemma}
 
 \begin{proof}
@@ -329,15 +367,19 @@ $\psi_j * f \in L_r(V)$ of \Cref{def:lp-blocks}.
 \leanok
 \uses{def:distrib-block, lem:fourier-psi-window, lem:lp-kernels-frequency, def:schwartz-cutoff,
   lem:schwartz-cutoff-tendsto}
-For every $J \in \N$ and every $\xi \in V$, $\sum_{j \leq J} \widehat{\psi_j}(\xi) =
-\chi(2^{-J} \xi)$ with the cut-off $\chi = \chi_{1,2}$ of \Cref{def:lp-kernels}, so
-$\sum_{j \leq J} \Delta_j u$ is the Fourier multiplier with $\chi(2^{-J} \cdot)$ for every
-tempered distribution $u$. For every tempered distribution $u$ on $V$,
-\[
-  \sum_{j < J} \Delta_j u \to u \qquad (J \to \infty)
-\]
-in $\mathcal S'(V)$, that is, $\sum_{j < J} \Delta_j u(\varphi) \to u(\varphi)$ for every
-Schwartz function $\varphi$.
+Let $u$ be a tempered distribution on $V$ and $\chi = \chi_{1,2}$ the cut-off of
+\Cref{def:lp-kernels}.
+\begin{enumerate}
+  \item For every $J \in \N$ and every $\xi \in V$,
+  $\sum_{j \leq J} \widehat{\psi_j}(\xi) = \chi(2^{-J} \xi)$; hence $\sum_{j \leq J} \Delta_j u$
+  is the Fourier multiplier with the symbol $\chi(2^{-J} \cdot)$, applied to $u$.
+  \item The partial sums converge to $u$ in $\mathcal S'(V)$:
+  \[
+    \sum_{j < J} \Delta_j u \to u \qquad (J \to \infty) ,
+  \]
+  that is, $\sum_{j < J} \Delta_j u(\varphi) \to u(\varphi)$ for every Schwartz function
+  $\varphi$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -357,9 +399,9 @@ $\mathcal F$ and $u$ are continuous, so the values converge to $u(\mathcal F w) 
 \lean{Rd.eq_of_tendsto_sum_distribBlock}
 \leanok
 \uses{thm:distrib-block-decomposition}
-Let $1 \leq p \leq \infty$, $w$ a tempered distribution on $V$, $G_j \in L_p(V)$ with
-$\Delta_j w = G_j$ for every $j \in \N$, and $h \in L_p(V)$. If $\sum_{j < J} G_j \to h$ in
-$L_p(V)$, then $w = h$ as tempered distributions.
+Let $1 \leq p \leq \infty$, let $w$ be a tempered distribution on $V$ and $h \in L_p(V)$, and let
+$G_j \in L_p(V)$ with $\Delta_j w = G_j$ for every $j \in \N$. If $\sum_{j < J} G_j \to h$ in
+$L_p(V)$ as $J \to \infty$, then $w = h$ as tempered distributions.
 \end{lemma}
 
 \begin{proof}
@@ -384,8 +426,9 @@ gives the same spaces for $1 < p < \infty$ and $1 < q \leq \infty$
 An \emph{admissible kernel} $K$ is a Schwartz function $\Phi' \colon V \to \C$ with reals
 $0 < a < b$ such that $\widehat{\Phi'}(\xi) = 1$ for $\|\xi\| \leq a$ and
 $\widehat{\Phi'}(\xi) = 0$ for $\|\xi\| \geq b$. Its bases are $G'_0 = \Phi'$ and
-$G'_j = \Phi' - \delta_{1/2} \Phi'$ for $j \geq 1$, its blocks are $\psi'_j = (G'_j)_{2^j}$, and
-for every tempered distribution $u$ its blocks are $\Delta'_j u = (\widehat{\psi'_j})(D) u$. The
+$G'_j = \Phi' - \delta_{1/2} \Phi'$ for $j \geq 1$, with the dilation $\delta_c G = G_c$, its
+blocks are $\psi'_j = (G'_j)_{2^j}$, and for every tempered distribution $u$ its blocks are
+$\Delta'_j u = (\widehat{\psi'_j})(D) u$. The
 kernel $\Phi$ of \Cref{def:lp-kernels}, with $\widehat\Phi = \chi_{1,2}$, $a = 1$ and $b = 2$, is
 the \emph{standard} admissible kernel.
 \end{definition}
@@ -437,12 +480,16 @@ $x \mapsto \| (2^{js} |g_j(x)|)_j \|_{\ell_q}$ is almost everywhere measurable.
 \leanok
 \uses{def:tl-distr, lem:lp-distribution-determined, lem:lp-kernel-standard-blocks}
 Let $K$ be an admissible kernel, $1 \leq p \leq \infty$, $s \in \R$, $1 \leq q \leq \infty$ and
-$u$ a tempered distribution. For every family $(g_j)$ in $L_p(V)$ with $\Delta'_j u = g_j$ for
-every $j$, $\|u\|_{F^s_{p,q}, K} = \| x \mapsto \| (2^{js} |g_j(x)|)_j \|_{\ell_q} \|_{L_p}$. If
-there is no such family, $\|u\|_{F^s_{p,q}, K} = \infty$; so for every $u \in \TL{s}{p}{q}$ there
-is such a family for the standard kernel. Hence, for every $X \in [0, \infty]$ and every
-$C \in (0, \infty]$ such that $X \leq C \| x \mapsto \| (2^{js} |g_j(x)|)_j \|_{\ell_q} \|_{L_p}$
-for every such family, $X \leq C \|u\|_{F^s_{p,q}, K}$.
+$u$ a tempered distribution. Call a family $g = (g_j)_{j \in \N}$ in $L_p(V)$ with
+$\Delta'_j u = g_j$ for every $j$ a \emph{representing family} of $u$, and let
+$M(g) = \| x \mapsto \| (2^{js} |g_j(x)|)_j \|_{\ell_q} \|_{L_p}$.
+\begin{enumerate}
+  \item For every representing family $g$ of $u$, $\|u\|_{F^s_{p,q}, K} = M(g)$.
+  \item If $u$ has no representing family, then $\|u\|_{F^s_{p,q}, K} = \infty$. In particular
+  every $u \in \TL{s}{p}{q}$ has a representing family for the standard kernel.
+  \item Let $X \in [0, \infty]$ and $C \in (0, \infty]$. If $X \leq C \, M(g)$ for every
+  representing family $g$ of $u$, then $X \leq C \|u\|_{F^s_{p,q}, K}$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -499,7 +546,7 @@ the expression of \Cref{def:triebel-lizorkin}.
   Rd.memTriebelLizorkinDistr_toTemperedDistribution_iff}
 \leanok
 \uses{lem:lp-kernel-tl-norm-basic, def:triebel-lizorkin}
-For every $1 \leq p < \infty$, $s \in \R$, $1 \leq q \leq \infty$ and $f \in L_p(V)$, the
+Let $1 \leq p < \infty$, $s \in \R$, $1 \leq q \leq \infty$ and $f \in L_p(V)$. Then the
 quasi-norm of the tempered distribution of $f$ (\Cref{def:tl-distr}) is the quasi-norm
 $\|f\|_{F^s_{p,q}}$ of \Cref{def:triebel-lizorkin}. In particular the two definitions of
 $f \in \TL{s}{p}{q}$ agree.
@@ -518,11 +565,13 @@ This is \Cref{lem:lp-kernel-tl-norm-basic} for the standard kernel.
   Rd.MemTriebelLizorkinDistr.mono_exponent, Rd.MemTriebelLizorkinDistr.mono_smoothness}
 \leanok
 \uses{def:tl-distr, lem:tl-distr-eq, lem:mixed-norm-dyadic-family}
-Let $K$ be an admissible kernel, $1 \leq p \leq \infty$ and $u$ a tempered distribution. For all
-$1 \leq q \leq r \leq \infty$ and every real $s$, $\|u\|_{F^s_{p,r}, K} \leq \|u\|_{F^s_{p,q}, K}$,
-so $\TL{s}{p}{q} \subseteq \TL{s}{p}{r}$. For all reals $s \leq t$ and every
-$1 \leq q \leq \infty$, $\|u\|_{F^s_{p,q}, K} \leq \|u\|_{F^t_{p,q}, K}$, so
-$\TL{t}{p}{q} \subseteq \TL{s}{p}{q}$.
+Let $K$ be an admissible kernel, $1 \leq p \leq \infty$ and $u$ a tempered distribution.
+\begin{enumerate}
+  \item For all $1 \leq q \leq r \leq \infty$ and every real $s$,
+  $\|u\|_{F^s_{p,r}, K} \leq \|u\|_{F^s_{p,q}, K}$; hence $\TL{s}{p}{q} \subseteq \TL{s}{p}{r}$.
+  \item For all reals $s \leq t$ and every $1 \leq q \leq \infty$,
+  $\|u\|_{F^s_{p,q}, K} \leq \|u\|_{F^t_{p,q}, K}$; hence $\TL{t}{p}{q} \subseteq \TL{s}{p}{q}$.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
@@ -534,9 +583,16 @@ $2^{js} \leq 2^{jt}$ at every point.
 \section{Triebel--Lizorkin spaces on the torus}
 \label{sec:torus-triebel-lizorkin}
 
-The Littlewood--Paley blocks on the torus are those of \Cref{def:torus-lp-blocks}, and
-$\Besov{s}{p}{q}(\T^d)$ is the approximation space of the trigonometric polynomials in
-$L_p(\T^d)$, $1 \leq p < \infty$.
+In this section $d$ is a finite index set with $\#d$ elements, $\T^d = (\R/\Z)^d$ carries its
+Haar probability measure, $\pi \colon \R^d \to \T^d$ is the quotient map (\Cref{lem:torus-proj}),
+and $1 \leq p < \infty$. A function $K$ on $\R^d$ acts on a function $f$ on $\T^d$ by
+$(K * f)(t) = \int_{\R^d} K(y) f(t - \pi y) \, dy$ (\Cref{def:torus-econv}). The
+Littlewood--Paley blocks of $f \in L_p(\T^d)$ are $\Delta_j f = \psi_j * f$ with the kernels
+$\psi_j$ of \Cref{def:lp-kernels} on $\R^d$, and
+$\|f\|^{\mathrm{LP}}_{s,q} = \|(2^{js} \|\Delta_j f\|_p)_j\|_{\ell_q}$ is the Littlewood--Paley
+quasi-norm (\Cref{def:torus-lp-blocks}). The Besov space $\Besov{s}{p}{q}(\T^d)$ is the
+approximation space $A^s_q$ of the trigonometric polynomials in $L_p(\T^d)$, with the dyadic
+quasi-norm $\|f\|^{\mathrm{dy}}_{A^s_q}$ of \Cref{def:dyadic-norm}.
 
 \begin{definition}[Triebel--Lizorkin spaces on the torus]
 \label{def:torus-triebel-lizorkin}
@@ -571,25 +627,24 @@ and $\TL{s}{p}{q}(\T^d)$ consists of the $f \in L_p(\T^d)$ with $\|f\|_{F^s_{p,q
 \leanok
 \uses{def:torus-triebel-lizorkin, lem:torus-econv-young, lem:lp-kernels-basic, lem:lq-basic,
   lem:lp-norm-homogeneity, lem:mixed-norm-dyadic-family}
-For every $1 \leq p < \infty$, all $s \leq t$ in $\R$, all $1 \leq q \leq r \leq \infty$, all
-$f, g \in L_p(\T^d)$ and every $c \in \C$, for almost every $x \in \T^d$ and all $j \in \N$,
-\[
-  (\psi_j * (f + g))(x) = (\psi_j * f)(x) + (\psi_j * g)(x), \qquad
-  (\psi_j * (c f))(x) = c \, (\psi_j * f)(x),
-\]
-$\|\psi_0 * f\|_p \leq \|\Phi\|_1 \, \|f\|_p$, and
-\[
-  \|f + g\|_{F^s_{p,q}} \leq \|f\|_{F^s_{p,q}} + \|g\|_{F^s_{p,q}}, \qquad
-  \|c f\|_{F^s_{p,q}} = |c| \, \|f\|_{F^s_{p,q}},
-\]
-\[
-  \|f\|_{F^s_{p,r}} \leq \|f\|_{F^s_{p,q}}, \qquad \|f\|_{F^s_{p,q}} \leq \|f\|_{F^t_{p,q}} .
-\]
-In particular $\TL{s}{p}{q}(\T^d)$ is a linear subspace of $L_p(\T^d)$,
-$\TL{s}{p}{q}(\T^d) \subseteq \TL{s}{p}{r}(\T^d)$ and
-$\TL{t}{p}{q}(\T^d) \subseteq \TL{s}{p}{q}(\T^d)$. For every $0 < q \leq \infty$ and every
-$f \in L_p(\T^d)$,
-$\|f\|_{F^0_{p,q}} = \bigl\| t \mapsto \|((\psi_j * f)(t))_j\|_{\ell_q} \bigr\|_{L_p(\T^d)}$.
+Let $1 \leq p < \infty$, let $s \leq t$ be real and $1 \leq q \leq r \leq \infty$, and let
+$f, g \in L_p(\T^d)$ and $c \in \C$.
+\begin{enumerate}
+  \item For almost every $x \in \T^d$ and all $j \in \N$,
+  \[
+    (\psi_j * (f + g))(x) = (\psi_j * f)(x) + (\psi_j * g)(x), \qquad
+    (\psi_j * (c f))(x) = c \, (\psi_j * f)(x).
+  \]
+  \item $\|\psi_0 * f\|_p \leq \|\Phi\|_1 \, \|f\|_p$.
+  \item $\|f + g\|_{F^s_{p,q}} \leq \|f\|_{F^s_{p,q}} + \|g\|_{F^s_{p,q}}$ and
+  $\|c f\|_{F^s_{p,q}} = |c| \, \|f\|_{F^s_{p,q}}$.
+  \item $\|f\|_{F^s_{p,r}} \leq \|f\|_{F^s_{p,q}}$ and $\|f\|_{F^s_{p,q}} \leq \|f\|_{F^t_{p,q}}$.
+  \item $\TL{s}{p}{q}(\T^d)$ is a linear subspace of $L_p(\T^d)$,
+  $\TL{s}{p}{q}(\T^d) \subseteq \TL{s}{p}{r}(\T^d)$ and
+  $\TL{t}{p}{q}(\T^d) \subseteq \TL{s}{p}{q}(\T^d)$.
+  \item $\|f\|_{F^0_{p,q}} = \bigl\| t \mapsto \|((\psi_j * f)(t))_j\|_{\ell_q}
+  \bigr\|_{L_p(\T^d)}$, and this identity holds for every $0 < q \leq \infty$.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
@@ -609,18 +664,21 @@ $2^{j \cdot 0}$ are $1$.
   Torus.tendsto_eLpNorm_lqNorm_periodicBlockFun_tail}
 \leanok
 \uses{def:torus-triebel-lizorkin, lem:mixed-norm-tails}
-Let $1 \leq p < \infty$, $s \in \R$, $1 \leq q \leq \infty$ and $f \in L_p(\T^d)$. For every set
-$P \subseteq \N$,
-\[
-  \bigl\| \|(\mathbf 1_P(j) \, 2^{js} |(\psi_j * f)(t)|)_j\|_{\ell_q} \bigr\|_p
-  \leq \|f\|_{\TL{s}{p}{q}(\T^d)} .
-\]
-If $q < \infty$ and $f \in \TL{s}{p}{q}(\T^d)$, then
-\[
-  \bigl\| \|(2^{js} |(\psi_j * f)(t)|)_{j \geq N}\|_{\ell_q} \bigr\|_p \to 0 \qquad
-  (N \to \infty) ,
-\]
-where the $\ell_q$ norm is taken of the sequence with the terms $j < N$ replaced by $0$.
+Let $1 \leq p < \infty$, $s \in \R$, $1 \leq q \leq \infty$ and $f \in L_p(\T^d)$.
+\begin{enumerate}
+  \item For every set $P \subseteq \N$,
+  \[
+    \bigl\| \|(\mathbf 1_P(j) \, 2^{js} |(\psi_j * f)(t)|)_j\|_{\ell_q} \bigr\|_p
+    \leq \|f\|_{\TL{s}{p}{q}(\T^d)} ,
+  \]
+  where the inner norm is taken at every $t \in \T^d$ and the outer one over $t$.
+  \item If $q < \infty$ and $f \in \TL{s}{p}{q}(\T^d)$, then
+  \[
+    \bigl\| \|(2^{js} |(\psi_j * f)(t)|)_{j \geq N}\|_{\ell_q} \bigr\|_p \to 0 \qquad
+    (N \to \infty) ;
+  \]
+  this is the left side of (1) for $P = \{j \in \N : j \geq N\}$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -642,28 +700,34 @@ $g_j = 2^{js} |\psi_j * f|$ on $\T^d$, whose mixed norm is $\|f\|_{\TL{s}{p}{q}(
 \leanok
 \uses{def:torus-triebel-lizorkin, cor:mixed-norm-sandwich, thm:torus-lp-besov, def:dyadic-norm,
   thm:torus-lp-moduli}
-For every $1 \leq p < \infty$, every $s \in \R$, every $1 \leq q \leq \infty$ and every
-$f \in L_p(\T^d)$,
-\[
-  \|f\|^{\mathrm{LP}}_{s,\max(p,q)} \leq \|f\|_{F^s_{p,q}} \leq \|f\|^{\mathrm{LP}}_{s,\min(p,q)} ,
-  \qquad \|f\|_{F^s_{p,p}} = \|f\|^{\mathrm{LP}}_{s,p} .
-\]
-Let $A$ be the scheme of trigonometric polynomials in $L_p(\T^d)$. If $s \geq 0$, then
-\[
-  \|f\|_{F^s_{p,q}} \leq 2 (\#d + 1) \, 2^{(\#d + 1) s} \, \|\Phi\|_1 \,
-  \|f\|^{\mathrm{dy}}_{A^s_{\min(p,q)}} .
-\]
-If $s > 0$, then
-\[
-  \|f\|^{\mathrm{dy}}_{A^s_{\max(p,q)}} \leq 2 \cdot 2^s (1 - 2^{-s})^{-1} \, \|f\|_{F^s_{p,q}} ,
-\]
-$f \in \TL{s}{p}{p}(\T^d)$ if and only if $f \in \Besov{s}{p}{p}(\T^d)$, for every $r \in \N$ with
-$s < r$, $f \in \TL{s}{p}{p}(\T^d)$ if and only if
-$\|f\|_p + \|(2^{ks} \omega_r(f, 2^{-k})_p)_k\|_{\ell_p} < \infty$, and
-\[
-  \Besov{s}{p}{\min(p,q)}(\T^d) \subseteq \TL{s}{p}{q}(\T^d)
-  \subseteq \Besov{s}{p}{\max(p,q)}(\T^d) .
-\]
+Let $1 \leq p < \infty$, $s \in \R$, $1 \leq q \leq \infty$ and $f \in L_p(\T^d)$, and let $A$
+be the scheme of trigonometric polynomials in $L_p(\T^d)$.
+\begin{enumerate}
+  \item The Littlewood--Paley quasi-norms bound the Triebel--Lizorkin quasi-norm:
+  \[
+    \|f\|^{\mathrm{LP}}_{s,\max(p,q)} \leq \|f\|_{F^s_{p,q}} \leq
+    \|f\|^{\mathrm{LP}}_{s,\min(p,q)} , \qquad \|f\|_{F^s_{p,p}} = \|f\|^{\mathrm{LP}}_{s,p} .
+  \]
+  \item If $s \geq 0$, then
+  \[
+    \|f\|_{F^s_{p,q}} \leq 2 (\#d + 1) \, 2^{(\#d + 1) s} \, \|\Phi\|_1 \,
+    \|f\|^{\mathrm{dy}}_{A^s_{\min(p,q)}} .
+  \]
+  \item If $s > 0$, then
+  \[
+    \|f\|^{\mathrm{dy}}_{A^s_{\max(p,q)}} \leq 2 \cdot 2^s (1 - 2^{-s})^{-1} \,
+    \|f\|_{F^s_{p,q}} .
+  \]
+  \item If $s > 0$, then $f \in \TL{s}{p}{p}(\T^d)$ if and only if $f \in \Besov{s}{p}{p}(\T^d)$,
+  and for every $r \in \N$ with $s < r$, $f \in \TL{s}{p}{p}(\T^d)$ if and only if
+  $\|f\|_p + \|(2^{ks} \omega_r(f, 2^{-k})_p)_k\|_{\ell_p} < \infty$, with the modulus of
+  smoothness $\omega_r$ of order $r$.
+  \item If $s > 0$, then
+  \[
+    \Besov{s}{p}{\min(p,q)}(\T^d) \subseteq \TL{s}{p}{q}(\T^d)
+    \subseteq \Besov{s}{p}{\max(p,q)}(\T^d) .
+  \]
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -681,14 +745,26 @@ $\Besov{s}{p}{\min(p,2)}(\T^d)$ and $\Besov{s}{p}{\max(p,2)}(\T^d)$.
 
 \section{Kernel majorants}
 
+In this section $V$ is a finite-dimensional real inner product space of dimension $n$ with
+Lebesgue measure, $G_c(x) = c^n G(c x)$ is the dilation of a function $G$ on $V$ by $c > 0$
+(\Cref{lem:dilate}), $\Delta_h F = F(\cdot + h) - F$ for $h \in V$, with $r$-th power
+$\Delta_h^r$, and $M h(x) = \sup_{r > 0} |B(0, r)|^{-1} \int_{B(x, r)} h$ is the maximal function
+of $h \geq 0$ (\Cref{def:maximal-function}). The kernels are $\Phi = \mathcal F^{-1} \chi_{1,2}$ and
+$\Theta = \mathcal F^{-1} \chi_{2,4}$, for smooth cut-offs $\chi_{a,b}$ that are $1$ on the ball of
+radius $a$ and $0$ outside the ball of radius $b$, their dilations $\Phi_j = \Phi_{2^j}$ and
+$\Theta_j = \Theta_{2^j}$, and the blocks $\psi_0 = \Phi_0$ and $\psi_j = \Phi_j - \Phi_{j-1}$ for
+$j \geq 1$ (\Cref{def:lp-kernels}). The moment kernel of order $L$ of an integrable $h$ is
+$m^h = \sum_{l=1}^L (-1)^{l+1} \binom{L}{l} h_{1/l}$ (\Cref{def:moment-kernel}). The bump $g$ is
+smooth with $\int_V g = 1$ and $g = 0$ outside the ball of radius $R$, $m = m^g$ is its moment
+kernel of order $L$, and $k_0 = \eta_0 = m$, $k_j = m_{2^j} - m_{2^{j-1}}$ and
+$\eta_j = m_{2^j} + m_{2^{j-1}}$ for $j \geq 1$ are the local means kernels and the dual kernels
+(\Cref{def:local-means}).
+
 The characterisations of the spaces $\TL{s}{p}{q}$ compare two kinds of blocks pointwise: a block of
 one kind is a sum of blocks of the other kind, each convolved with a cross kernel. This section
 bounds the cross kernels by the Peetre weights $2^{\nu n} (1 + 2^\nu \|y\|)^{-N}$ times a factor
 $c_{ji}$, a power $2^{-(j-i)L}$ that decays geometrically in $j - i$ for $i \leq j$ and $1$ for
-$i > j$, and such kernels act below the maximal function. As throughout this chapter, $V$ has
-dimension $n$; the kernels $\Phi$, $\Theta$, $\psi_j$ are those of \Cref{def:lp-kernels}, $g$ is
-a bump of radius $R$ with the kernels $m$, $k_j$, $\eta_j$ of \Cref{def:local-means}, and every
-constant is explicit.
+$i > j$, and such kernels act below the maximal function. Every constant is explicit.
 
 \begin{lemma}[Peetre weights]
 \label{lem:peetre-weights}
@@ -700,8 +776,8 @@ constant is explicit.
   ENNReal.one_le_ofReal_mul_inv_of_le, Rd.inv_one_add_ofReal_half_pow_le,
   Rd.inv_one_add_ofReal_div_pow_le, ENNReal.inv_one_add_pow_two_mul_mul_pow}
 \leanok
-For every $N \in \N$, all $i, j, j', L \in \N$, all $0 \leq a \leq b < \infty$, every
-$u \in [0, \infty]$ and all $y, w \in V$:
+Let $N, i, j, j', L \in \N$, $0 \leq a \leq b < \infty$, $u \in [0, \infty]$ and $y, w \in V$.
+Then:
 \begin{enumerate}
   \item $(1 + a \|y - w\|)^{-N} \leq (1 + a \|w\|)^N (1 + a \|y\|)^{-N}$;
   \item $(1 + b u)^{-N} \leq (1 + a u)^{-N}$ and $(1 + a u)^{-N} \leq 2^N (1 + 2 a u)^{-N}$;
@@ -732,18 +808,21 @@ for $0 < c < \infty$.
 \leanok
 \uses{lem:differences-segment, lem:peetre-weights, lem:dilate, lem:rd-differences,
   thm:band-jackson}
-For every Schwartz function $G : V \to \C$ and all $r, N \in \N$ let
+Let $G \colon V \to \C$ be a Schwartz function and $r, N \in \N$, and let
 \[
   C_{G,r,N} = 2^N \Bigl( \sup_x \|D^r G(x)\| + \sup_x \|x\|^N \|D^r G(x)\| \Bigr) < \infty .
 \]
-For all $v, y, h \in V$ and $j \in \N$,
-\[
-  |\Delta_v^r G(y)| \leq C_{G,r,N} \|v\|^r (1 + r \|v\|)^N (1 + \|y\|)^{-N},
-\]
-\[
-  |\Delta_h^r G_{2^j}(y)| \leq C_{G,r,N} \|2^j h\|^r (1 + r \|2^j h\|)^N \, 2^{jn}
-  (1 + 2^j \|y\|)^{-N} .
-\]
+\begin{enumerate}
+  \item For all $v, y \in V$,
+  \[
+    |\Delta_v^r G(y)| \leq C_{G,r,N} \|v\|^r (1 + r \|v\|)^N (1 + \|y\|)^{-N}.
+  \]
+  \item For all $h, y \in V$ and $j \in \N$,
+  \[
+    |\Delta_h^r G_{2^j}(y)| \leq C_{G,r,N} \|2^j h\|^r (1 + r \|2^j h\|)^N \, 2^{jn}
+    (1 + 2^j \|y\|)^{-N} .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -767,17 +846,21 @@ $|G_{2^j}(y)| \leq C_{G,0,N} \, 2^{jn} (1 + 2^j \|y\|)^{-N}$.
   Rd.setLIntegral_enorm_dilate_schwartz_le}
 \leanok
 \uses{lem:schwartz-decay, lem:peetre-weights, lem:change-of-scale}
-For every $M \in \N$ let $I_M = \int_V (1 + \|u\|)^{-M} \, du$; then $I_M < \infty$ for $M > n$.
-For every Schwartz function $G$ and all $r, N \in \N$ let
-$T_{G,r,N} = C_{G,0,N+r+n+1} \, I_{n+1} < \infty$, and write $t_+ = \max(t, 0)$. For all
-$\rho, a \in \R$ and $j \in \N$,
-\[
-  \int_{\{\|z\| \geq \rho\}} |G(z)| \, \|z\|^r \, dz \leq T_{G,r,N} (1 + \rho_+)^{-N},
-\]
-\[
-  \int_{\{\|z\| \geq a\}} |G_{2^j}(z)| \, dz \leq T_{G,0,N} (1 + (2^j a)_+)^{-N},
-\]
-and $\int_V 2^{jn} (1 + 2^j \|u\|)^{-N} \, du = I_N$.
+For $M \in \N$ let $I_M = \int_V (1 + \|u\|)^{-M} \, du$. For a Schwartz function $G$ and
+$r, N \in \N$ let $T_{G,r,N} = C_{G,0,N+r+n+1} \, I_{n+1}$, with the constant
+$C_{G,0,N+r+n+1}$ of \Cref{lem:schwartz-decay}, and write $t_+ = \max(t, 0)$.
+\begin{enumerate}
+  \item $I_M < \infty$ for every $M > n$, and $T_{G,r,N} < \infty$.
+  \item For every $\rho \in \R$,
+  \[
+    \int_{\{\|z\| \geq \rho\}} |G(z)| \, \|z\|^r \, dz \leq T_{G,r,N} (1 + \rho_+)^{-N}.
+  \]
+  \item For every $a \in \R$ and every $j \in \N$,
+  \[
+    \int_{\{\|z\| \geq a\}} |G_{2^j}(z)| \, dz \leq T_{G,0,N} (1 + (2^j a)_+)^{-N}.
+  \]
+  \item For every $j \in \N$, $\int_V 2^{jn} (1 + 2^j \|u\|)^{-N} \, du = I_N$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -794,11 +877,12 @@ of $G$ beyond $2^j a$.
 \lean{Rd.peetre_mul_peetre_le, Rd.lintegral_peetre_mul_le}
 \leanok
 \uses{lem:peetre-weights, lem:schwartz-tails}
-For all $i \leq j$ in $\N$, every $N \in \N$ and every $y \in V$,
+Let $i \leq j$ and $N$ be natural numbers and $y \in V$. Then
 \[
   \int_V 2^{jn} (1 + 2^j \|y - w\|)^{-2N} \, 2^{in} (1 + 2^i \|w\|)^{-N} \, dw
-  \leq I_N \, 2^{in} (1 + 2^i \|y\|)^{-N} .
+  \leq I_N \, 2^{in} (1 + 2^i \|y\|)^{-N} ,
 \]
+with $I_N = \int_V (1 + \|u\|)^{-N} \, du$ (\Cref{lem:schwartz-tails}).
 \end{lemma}
 
 \begin{proof}
@@ -817,9 +901,13 @@ The bound holds for every $N$; it is useful for $N > n$, where $I_N < \infty$.
   ENNReal.dyadicWeight_mul_dyadicWeight_neg_eq}
 \leanok
 \uses{def:lq-norm}
-For all $L, i, j', k, m \in \N$: $2^{-mL} = (2^m)^{-L}$; if $i \leq j' \leq k$, then
-$2^{-(k-i)L} \leq 2^L \, 2^{-(j'+1-i)L}$; if $m \leq 1$, then $1 \leq 2^L 2^{-mL}$; and if
-$i \leq j' + 2$, then $2^{iL} 2^{-j'L} = 4^L \, 2^{-(j'+2-i)L}$.
+Let $L, i, j', k, m \in \N$.
+\begin{enumerate}
+  \item $2^{-mL} = (2^m)^{-L}$.
+  \item If $i \leq j' \leq k$, then $2^{-(k-i)L} \leq 2^L \, 2^{-(j'+1-i)L}$.
+  \item If $m \leq 1$, then $1 \leq 2^L 2^{-mL}$.
+  \item If $i \leq j' + 2$, then $2^{iL} 2^{-j'L} = 4^L \, 2^{-(j'+2-i)L}$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -832,16 +920,19 @@ The exponents add: $2^{-(j'+2-i)L} 2^{-iL} = 2^{-j'L} 2^{-2L}$.
 \lean{Rd.conv_sub_ae, Rd.conv_finsetSum_ae, Rd.ae_enorm_sub_conv_dilate_momentKernel_le}
 \leanok
 \uses{lem:conv-assoc, lem:averaged-differences}
-Let $1 \leq p < \infty$ and $K \in L_1$. For all $f, f' \in L_p$ and every finite family
-$(f_i)_{i \in S}$ in $L_p$, almost everywhere on $V$,
-\[
-  K * (f - f') = K * f - K * f', \qquad K * \sum_{i \in S} f_i = \sum_{i \in S} K * f_i .
-\]
-For every $L \in \N$, every $g \in L_1$ with $\int_V g = 1$ and its moment kernel $m^g$ of
-order $L$, every $c > 0$, every $f \in L_p$ and almost every $x \in V$,
-\[
-  |f(x) - (m^g_c * f)(x)| \leq \int_V |g(z)| \, |\Delta^L_{-c^{-1} z} f(x)| \, dz .
-\]
+Let $1 \leq p < \infty$ and $K \in L_1$.
+\begin{enumerate}
+  \item For all $f, f' \in L_p$ and every finite family $(f_i)_{i \in S}$ in $L_p$, almost
+  everywhere on $V$,
+  \[
+    K * (f - f') = K * f - K * f', \qquad K * \sum_{i \in S} f_i = \sum_{i \in S} K * f_i .
+  \]
+  \item Let $L \in \N$, let $g \in L_1$ with $\int_V g = 1$, and let $m^g$ be its moment kernel
+  of order $L$. For every $c > 0$, every $f \in L_p$ and almost every $x \in V$,
+  \[
+    |f(x) - (m^g_c * f)(x)| \leq \int_V |g(z)| \, |\Delta^L_{-c^{-1} z} f(x)| \, dz .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -858,9 +949,11 @@ the integral.
   Rd.LocalMeansBump.meansKernel_eq_zero_of_lt, Rd.LocalMeansBump.enorm_meansKernel_le}
 \leanok
 \uses{def:local-means, lem:dual-kernel-bounds}
-Let $L \in \N$ and $A_L = 2 \sup_V |m|$. For all $j \in \N$ and $y \in V$,
-$|m_{2^j}(y)| \leq 2^{jn} \sup_V |m|$ and $|k_j(y)| \leq A_L 2^{jn}$, and $k_j(y) = 0$ if
-$\|y\| > 2 L R \, 2^{-j}$.
+Let $L \in \N$ and $A_L = 2 \sup_V |m|$. For all $j \in \N$ and $y \in V$:
+\begin{enumerate}
+  \item $|m_{2^j}(y)| \leq 2^{jn} \sup_V |m|$ and $|k_j(y)| \leq A_L 2^{jn}$;
+  \item $k_j(y) = 0$ if $\|y\| > 2 L R \, 2^{-j}$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -874,11 +967,15 @@ $\overline B(0, L R \, 2^{-(j-1)})$ by \Cref{lem:dual-kernel-bounds}.
 \lean{Rd.LocalMeansBump.ae_enorm_conv_meansKernel_le_of_scaledMoment}
 \leanok
 \uses{def:local-means, lem:conv-assoc, lem:dyadic-weights-integer}
-For every $L \in \N$, all $j < i$, every $f \in L_1$, every $C \in [0, \infty]$ and every
-$u : V \to [0, \infty]$ such that for every $k \geq j$ almost everywhere
-$|f(x) - (m_{2^k} * f)(x)| \leq C \, 2^{-(k-j)L} u(x)$, almost everywhere
+Let $L \in \N$, let $j < i$ be natural numbers, $f \in L_1$, $C \in [0, \infty]$ and
+$u \colon V \to [0, \infty]$. If for every $k \geq j$
 \[
-  |(k_i * f)(x)| \leq 2 \cdot 2^L \, C \, 2^{-(i-j)L} u(x) .
+  |f(x) - (m_{2^k} * f)(x)| \leq C \, 2^{-(k-j)L} u(x) \qquad \text{for almost every } x \in V,
+\]
+then
+\[
+  |(k_i * f)(x)| \leq 2 \cdot 2^L \, C \, 2^{-(i-j)L} u(x) \qquad \text{for almost every }
+  x \in V.
 \]
 \end{lemma}
 
@@ -906,10 +1003,10 @@ and $2^{-(k-j)L} \leq 2^L \, 2^{-(i-j)L}$ for $k \in \{i - 1, i\}$
 \uses{lem:local-means-kernel-bounds, lem:local-means-one-scale, lem:conv-second-argument,
   lem:schwartz-decay, lem:schwartz-tails, lem:peetre-weights, lem:dyadic-weights-integer,
   lem:lp-kernels-basic, lem:conv-assoc, lem:weighted-jensen}
-Let $L, N \in \N$. There is a constant $C^\Theta_{L,N} < \infty$, depending only on $n$, $L$,
-$N$ and the bump $g$, such that for all $i, j \in \N$, with $\nu = \min(i, j)$,
-$c_{ji} = 2^{-(j-i)L}$ for $i \leq j$ and $c_{ji} = 1$ for $i > j$, and for almost every
-$y \in V$,
+Let $L, N \in \N$. For $i, j \in \N$ let $\nu = \min(i, j)$, and let $c_{ji} = 2^{-(j-i)L}$ for
+$i \leq j$ and $c_{ji} = 1$ for $i > j$. There is a constant $C^\Theta_{L,N} < \infty$,
+depending only on $n$, $L$, $N$ and the bump $g$, such that for all $i, j \in \N$ and almost
+every $y \in V$,
 \[
   |(k_j * \Theta_i)(y)| \leq C^\Theta_{L,N} \, c_{ji} \, 2^{\nu n} (1 + 2^\nu \|y\|)^{-N} .
 \]
@@ -960,13 +1057,17 @@ for every bump $g$ and every order $L$.
 \leanok
 \uses{def:moment-kernel, lem:fourier-dilate, lem:lp-kernels-basic, lem:lp-kernels-frequency,
   lem:conv-of-fourier}
-For every integrable $h : V \to \C$, every $L \in \N$, every $c > 0$ and every $\xi \in V$, the
-moment kernel $m^h$ of order $L$ of $h$ satisfies
-\[
-  \widehat{(m^h)_c}(\xi) = \sum_{l=1}^L (-1)^{l+1} \binom{L}{l} \, \widehat h(l c^{-1} \xi) .
-\]
-Let $\mu$ be the moment kernel of order $L$ of $\Phi$. For all $j \in \N$ and $\xi \in V$ with
-$\|\xi\| \geq 2^{j+1}$, $\widehat{\mu_{2^j}}(\xi) = 0$, and $\psi_{j+2} * \mu_{2^j} = 0$.
+Let $L \in \N$, and let $\mu$ be the moment kernel of order $L$ of $\Phi$.
+\begin{enumerate}
+  \item For every integrable $h \colon V \to \C$, every $c > 0$ and every $\xi \in V$, the moment
+  kernel $m^h$ of order $L$ of $h$ satisfies
+  \[
+    \widehat{(m^h)_c}(\xi) = \sum_{l=1}^L (-1)^{l+1} \binom{L}{l} \, \widehat h(l c^{-1} \xi) .
+  \]
+  \item For all $j \in \N$ and $\xi \in V$ with $\|\xi\| \geq 2^{j+1}$,
+  $\widehat{\mu_{2^j}}(\xi) = 0$.
+  \item For every $j \in \N$, $\psi_{j+2} * \mu_{2^j} = 0$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -983,8 +1084,9 @@ and \Cref{lem:conv-of-fourier} applies to the bounded continuous kernel $\mu_{2^
 \lean{Rd.lpBlockKernelDecayConst, Rd.lpBlockKernelDecayConst_ne_top, Rd.enorm_lpBlockKernel_le}
 \leanok
 \uses{lem:schwartz-decay, lem:peetre-weights, def:lp-kernels}
-For every $N \in \N$ let $P_N = (1 + 2^N) C_{\Phi,0,N} < \infty$. For every $j \in \N$ and every
-$y \in V$, $|\psi_j(y)| \leq P_N 2^{jn} (1 + 2^j \|y\|)^{-N}$.
+Let $N \in \N$ and $P_N = (1 + 2^N) C_{\Phi,0,N}$, with the constant $C_{\Phi,0,N}$ of
+\Cref{lem:schwartz-decay}. Then $P_N < \infty$, and
+$|\psi_j(y)| \leq P_N 2^{jn} (1 + 2^j \|y\|)^{-N}$ for every $j \in \N$ and every $y \in V$.
 \end{lemma}
 
 \begin{proof}
@@ -998,9 +1100,10 @@ and $(1 + 2^{j-1} \|y\|)^{-N} \leq 2^N (1 + 2^j \|y\|)^{-N}$.
 \lean{Rd.lintegral_mul_peetre_le_of_support}
 \leanok
 \uses{lem:peetre-weights}
-Let $k, N \in \N$, $\rho \geq 0$, $C \in [0, \infty]$, and let $\eta, \psi : V \to \C$ with
-$\eta$ almost everywhere strongly measurable, $\eta = 0$ outside $\overline B(0, \rho 2^{-k})$
-and $|\psi(z)| \leq C 2^{kn} (1 + 2^k \|z\|)^{-N}$ for all $z$. For every $y \in V$,
+Let $k, N \in \N$, $\rho \geq 0$ and $C \in [0, \infty]$, and let $\eta, \psi \colon V \to \C$,
+where $\eta$ is almost everywhere strongly measurable with $\eta = 0$ outside
+$\overline B(0, \rho 2^{-k})$, and $|\psi(z)| \leq C 2^{kn} (1 + 2^k \|z\|)^{-N}$ for every
+$z \in V$. Then for every $y \in V$,
 \[
   \int_V |\eta(w)| \, |\psi(y - w)| \, dw \leq \|\eta\|_1 \, C (1 + \rho)^N 2^{kn}
   (1 + 2^k \|y\|)^{-N} .
@@ -1071,10 +1174,10 @@ $2^{iL'} 2^{-j'L'} = 4^{L'} 2^{-(j'+2-i)L'}$ (\Cref{lem:dyadic-weights-integer})
 \uses{lem:lp-blocks-decay, lem:small-support-decay, lem:dual-averaged-differences,
   lem:lp-moment-kernels, lem:two-decay-bumps, lem:dual-kernel-bounds, lem:dual-kernel-moduli,
   lem:dyadic-weights-integer, lem:conv-assoc, lem:conv-second-argument, lem:weighted-jensen}
-Let $L \in \N$, $L' \geq 1$ and let $N > n$ be an integer. There is a constant
-$C_{L,L',N} < \infty$, depending only on $n$, $L$, $L'$, $N$ and the bump $g$, such that for all
-$i, j \in \N$, with $\nu = \min(i, j)$, $c_{ji} = 2^{-(j-i)L'}$ for $i \leq j$ and $c_{ji} = 1$
-for $i > j$, and for almost every $y \in V$,
+Let $L \in \N$, $L' \geq 1$ and let $N > n$ be an integer. For $i, j \in \N$ let
+$\nu = \min(i, j)$, and let $c_{ji} = 2^{-(j-i)L'}$ for $i \leq j$ and $c_{ji} = 1$ for $i > j$.
+There is a constant $C_{L,L',N} < \infty$, depending only on $n$, $L$, $L'$, $N$ and the bump $g$,
+such that for all $i, j \in \N$ and almost every $y \in V$,
 \[
   |(\psi_j * \eta_i)(y)| \leq C_{L,L',N} \, c_{ji} \, 2^{\nu n} (1 + 2^\nu \|y\|)^{-N} .
 \]
@@ -1143,11 +1246,20 @@ The bound holds for every function $h$, periodic functions included.
 \section{The local means characterisation}
 \label{sec:tl-local-means}
 
+In this section $V$ is a finite-dimensional real inner product space of dimension $n$ with
+Lebesgue measure, $L_p = L_p(V)$, $\psi_j$ are the Littlewood--Paley kernels and
+$\Theta_i = \Theta_{2^i}$ the dilated band-limiting kernels of \Cref{def:lp-kernels}, and
+$\|f\|_{F^s_{p,q}} = \|x \mapsto \|(2^{js} |(\psi_j * f)(x)|)_j\|_{\ell_q}\|_{L_p}$
+(\Cref{def:triebel-lizorkin}). A bump $g$ is smooth with $\int_V g = 1$ and $g = 0$ outside the
+ball of radius $R$; with its moment kernel $m$ of order $L$ and the dilations
+$m_c(x) = c^n m(c x)$, the local means kernels and the dual kernels are $k_0 = \eta_0 = m$,
+$k_j = m_{2^j} - m_{2^{j-1}}$ and $\eta_j = m_{2^j} + m_{2^{j-1}}$ for $j \geq 1$
+(\Cref{def:local-means}). $M h(x) = \sup_{r > 0} |B(0, r)|^{-1} \int_{B(x, r)} h$ is the maximal
+function of $h \geq 0$ (\Cref{def:maximal-function}). For a real $L$ the weights are
+$c^L_{ji} = 2^{-(j-i)L}$ for $i \leq j$ and $c^L_{ji} = 1$ for $i > j$.
+
 This section describes $\TL{s}{p}{q}$ by the local means of \Cref{def:local-means}, in the range
-$1 < p < \infty$, $1 < q \leq \infty$, $0 < s < L$. As in the previous section, $g$ is a bump of
-radius $R$, $m$ its moment kernel of order $L$, and $k_j$, $\eta_j$ are the local means kernels
-and the dual kernels; $M$ is the maximal function of \Cref{def:maximal-function}. For a real
-$L$ the weights are $c^L_{ji} = 2^{-(j-i)L}$ for $i \leq j$ and $c^L_{ji} = 1$ for $i > j$.
+$1 < p < \infty$, $1 < q \leq \infty$, $0 < s < L$.
 Both directions of the characterisation are pointwise bounds by the cross kernels of the
 previous section, summed in $\ell_q$ by the almost diagonal estimate and integrated by the
 Fefferman--Stein inequality. Rychkov~\cite{Rychkov} describes $\TL{s}{p}{q}$ by local means for
@@ -1179,9 +1291,11 @@ the other order.
 \lean{Rd.ite_dyadicWeight_ne_top, Rd.dyadicWeight_mul_maximalFunction}
 \leanok
 \uses{lem:almost-diagonal, lem:maximal-function-basic}
-For every $L \in \R$ and all $i, j \in \N$, $c^L_{ji} < \infty$. For every $s \in \R$, every
-$h : V \to [0, \infty]$, every $i \in \N$ and every $x \in V$,
-$2^{is} M h(x) = M(2^{is} h)(x)$.
+\begin{enumerate}
+  \item For every $L \in \R$ and all $i, j \in \N$, $c^L_{ji} < \infty$.
+  \item For every $s \in \R$, every $h \colon V \to [0, \infty]$, every $i \in \N$ and every
+  $x \in V$, $2^{is} M h(x) = M(2^{is} h)(x)$.
+\end{enumerate}
 \end{lemma}
 
 With the constant $A_{s,L}$ of \Cref{lem:almost-diagonal}, a family with
@@ -1202,10 +1316,10 @@ The weights are powers of $2$ or $1$. The second claim is part (3) of
 \uses{thm:fefferman-stein, lem:lp-norm-nonnegative, lem:lp-norm-homogeneity,
   lem:maximal-function-measurable}
 Let $1 < p < \infty$ and $1 < q \leq \infty$. There is a constant $C_{n,p,q} < \infty$,
-depending only on $n$, $p$ and $q$, such that for every $C \in [0, \infty]$, every almost
-everywhere measurable $F : V \to [0, \infty]$ and every family of almost everywhere measurable
-$h_i : V \to [0, \infty]$, $i \in \N$, with $F(x) \leq C \|(M h_i(x))_i\|_{\ell_q}$ for almost
-every $x$,
+depending only on $n$, $p$ and $q$, with the following property. Let $C \in [0, \infty]$, and
+let $F \colon V \to [0, \infty]$ and $h_i \colon V \to [0, \infty]$, $i \in \N$, be almost
+everywhere measurable with $F(x) \leq C \|(M h_i(x))_i\|_{\ell_q}$ for almost every $x \in V$.
+Then
 \[
   \|F\|_p \leq C \, C_{n,p,q} \Bigl\| x \mapsto \|(h_i(x))_i\|_{\ell_q} \Bigr\|_p .
 \]
@@ -1230,16 +1344,18 @@ Monotonicity and homogeneity of the $L_p$ norm, then \Cref{thm:fefferman-stein}.
   lem:reproducing-formula, lem:lp-limits-pointwise, lem:conv-op, lem:almost-diagonal-pointwise,
   def:triebel-lizorkin, def:tl-local-means}
 Let $L \in \N$ and $L' \geq 1$. There is a constant $B_{L,L'} < \infty$, depending only on $n$,
-$L$, $L'$ and the bump $g$, such that for every $h : V \to \C$, all $i, j \in \N$ and every
-$x \in V$,
-\[
-  |((\psi_j * \eta_i) * h)(x)| \leq B_{L,L'} \, c^{L'}_{ji} \, M|h|(x) ,
-\]
-and, if $L \geq 1$ and $1 \leq p < \infty$, for every $f \in L_p$, almost every $x \in V$ and
-every $j \in \N$,
-\[
-  |(\psi_j * f)(x)| \leq B_{L,L'} \sum_{i \in \N} c^{L'}_{ji} \, M|k_i * f|(x) .
-\]
+$L$, $L'$ and the bump $g$, such that:
+\begin{enumerate}
+  \item for every $h \colon V \to \C$, all $i, j \in \N$ and every $x \in V$,
+  \[
+    |((\psi_j * \eta_i) * h)(x)| \leq B_{L,L'} \, c^{L'}_{ji} \, M|h|(x) ;
+  \]
+  \item if $L \geq 1$ and $1 \leq p < \infty$, then for every $f \in L_p$, almost every
+  $x \in V$ and every $j \in \N$,
+  \[
+    |(\psi_j * f)(x)| \leq B_{L,L'} \sum_{i \in \N} c^{L'}_{ji} \, M|k_i * f|(x) .
+  \]
+\end{enumerate}
 \end{theorem}
 
 The constant is $B_{L,L'} = C_{L,L',n+1} \, C_{n,n+1}$: the bound $C_{L,L',n+1}$ of the cross
@@ -1272,15 +1388,17 @@ bound to $f$.
   lem:lp-blocks, thm:kernel-identities, lem:lp-limits-pointwise, lem:conv-op,
   lem:almost-diagonal-pointwise, def:triebel-lizorkin, def:tl-local-means}
 Let $L \in \N$ and $1 \leq p < \infty$. There is a constant $B^\Theta_L < \infty$, depending only
-on $n$, $L$ and the bump $g$, such that for every $h : V \to \C$, all $i, j \in \N$ and every
-$x \in V$,
-\[
-  |((k_j * \Theta_i) * h)(x)| \leq B^\Theta_L \, c^L_{ji} \, M|h|(x) ,
-\]
-and for every $f \in L_p$, almost every $x \in V$ and every $j \in \N$,
-\[
-  |(k_j * f)(x)| \leq B^\Theta_L \sum_{i \in \N} c^L_{ji} \, M|\psi_i * f|(x) .
-\]
+on $n$, $L$ and the bump $g$, such that:
+\begin{enumerate}
+  \item for every $h \colon V \to \C$, all $i, j \in \N$ and every $x \in V$,
+  \[
+    |((k_j * \Theta_i) * h)(x)| \leq B^\Theta_L \, c^L_{ji} \, M|h|(x) ;
+  \]
+  \item for every $f \in L_p$, almost every $x \in V$ and every $j \in \N$,
+  \[
+    |(k_j * f)(x)| \leq B^\Theta_L \sum_{i \in \N} c^L_{ji} \, M|\psi_i * f|(x) .
+  \]
+\end{enumerate}
 \end{theorem}
 
 The constant is $B^\Theta_L = C^\Theta_{L,n+1} \, C_{n,n+1}$: the bound $C^\Theta_{L,n+1}$ of the
@@ -1356,9 +1474,9 @@ Let $1 < p < \infty$, $1 < q \leq \infty$, $s \in \R$ and $L \in \N$.
   \item If $s > 0$ and $L \geq 1$, there is a constant $U < \infty$, depending only on $n$, $p$,
     $q$, $s$, $L$ and $g$, such that $\|f\|_{F^s_{p,q}} \leq U \, \|f\|^{g,L}_{F^s_{p,q}}$ for
     every $f \in L_p$.
+  \item In particular, if $0 < s < L$, then for every $f \in L_p$, $f \in \TL{s}{p}{q}$ if and
+    only if $\|f\|^{g,L}_{F^s_{p,q}} < \infty$.
 \end{enumerate}
-In particular, for $0 < s < L$, $f \in \TL{s}{p}{q}$ if and only if
-$\|f\|^{g,L}_{F^s_{p,q}} < \infty$.
 \end{theorem}
 
 Each constant is a product of three factors, one for each step of the proof:
@@ -1397,8 +1515,8 @@ $A_{s,L_s} < \infty$ for $s > 0$ and $A_{s,L} < \infty$ for $0 < s < L$.
   lem:almost-diagonal-pointwise, lem:maximal-bounds-mixed-norm}
 Let $g$ be a bump with the dual kernels $\eta_i$ of order $L$, let $1 < p < \infty$,
 $1 < q \leq \infty$ and $s > 0$. There is a constant $C < \infty$, depending only on $n$, $p$, $q$,
-$s$, $L$ and $g$, such that for every family $h_i \in L_p$ and every $F \in L_p$ with
-$\sum_{i \leq J} \eta_i * h_i \to F$ in $L_p$,
+$s$, $L$ and $g$, such that for every family $(h_i)_{i \in \N}$ in $L_p$ and every $F \in L_p$
+with $\sum_{i \leq J} \eta_i * h_i \to F$ in $L_p$ as $J \to \infty$,
 \[
   \|F\|_{F^s_{p,q}} \leq C \, \bigl\| x \mapsto \|(2^{is} |h_i(x)|)_i\|_{\ell_q} \bigr\|_p .
 \]
@@ -1422,14 +1540,17 @@ and the Fefferman--Stein inequality (\Cref{lem:maximal-bounds-mixed-norm}) finis
   Rd.LocalMeansBump.tlLocalMeansNorm_lt_top_iff}
 \leanok
 \uses{thm:tl-local-means}
-Let $1 < p < \infty$, $1 < q \leq \infty$, let $g, g'$ be two bumps with orders
-$L, L' \in \N$, $L \geq 1$, and let $0 < s < L'$. There is a constant $C < \infty$, depending only
-on $n$, $p$, $q$, $s$, $L$, $L'$, $g$ and $g'$, such that for every $f \in L_p$,
-\[
-  \|f\|^{g',L'}_{F^s_{p,q}} \leq C \, \|f\|^{g,L}_{F^s_{p,q}} .
-\]
-If $0 < s < \min(L, L')$, then $\|f\|^{g,L}_{F^s_{p,q}} < \infty$ if and only if
-$\|f\|^{g',L'}_{F^s_{p,q}} < \infty$.
+Let $1 < p < \infty$ and $1 < q \leq \infty$, let $g, g'$ be two bumps with orders
+$L, L' \in \N$, $L \geq 1$, and let $0 < s < L'$.
+\begin{enumerate}
+  \item There is a constant $C < \infty$, depending only on $n$, $p$, $q$, $s$, $L$, $L'$, $g$
+  and $g'$, such that for every $f \in L_p$,
+  \[
+    \|f\|^{g',L'}_{F^s_{p,q}} \leq C \, \|f\|^{g,L}_{F^s_{p,q}} .
+  \]
+  \item If $0 < s < \min(L, L')$, then for every $f \in L_p$, $\|f\|^{g,L}_{F^s_{p,q}} < \infty$
+  if and only if $\|f\|^{g',L'}_{F^s_{p,q}} < \infty$.
+\end{enumerate}
 \end{corollary}
 
 The constant is $C = D' U$, with $U$ of \Cref{thm:tl-local-means} for $g$ and $L$ and $D'$ for
@@ -1446,12 +1567,26 @@ the Littlewood--Paley blocks.
 \section{Independence of the Littlewood--Paley family}
 \label{sec:lp-family-independence}
 
+In this section $V$ is a finite-dimensional real inner product space of dimension $n$ with
+Lebesgue measure, $\delta_c G = G_c$ with $G_c(x) = c^n G(c x)$ is the dilation, and $M$ is the
+maximal function (\Cref{def:maximal-function}). An admissible kernel $K$ is a Schwartz function
+$\Phi'$ with radii $0 < a < b$ such that $\widehat{\Phi'}(\xi) = 1$ for $\|\xi\| \leq a$ and
+$\widehat{\Phi'}(\xi) = 0$ for $\|\xi\| \geq b$; its bases are $G'_0 = \Phi'$ and
+$G'_j = \Phi' - \delta_{1/2} \Phi'$ for $j \geq 1$, its blocks are $\psi'_j = (G'_j)_{2^j}$, and
+$\Delta'_j u = (\widehat{\psi'_j})(D) u$ for every tempered distribution $u$
+(\Cref{def:lp-kernel-admissible}). The quasi-norm $\|u\|_{F^s_{p,q}, K}$ is
+$\|x \mapsto \|(2^{js} |g_j(x)|)_j\|_{\ell_q}\|_{L_p}$ if $\Delta'_j u = g_j \in L_p(V)$ for every
+$j$, and $\infty$ otherwise (\Cref{def:tl-distr}, \Cref{lem:tl-distr-eq}); for $f \in L_p(V)$,
+$\|f\|_{F^s_{p,q}, K}$ is the same expression with $g_j = \psi'_j * f$
+(\Cref{def:lp-kernel-tl-norm}). The standard kernel $\Phi$, with $a = 1$, $b = 2$ and the blocks
+$\psi_j$ and $\Delta_j$, defines $\TL{s}{p}{q}$; when two admissible kernels $K$ and $K'$ are
+compared, $\psi_j$ and $\Delta_j$ denote the blocks of $K$, and $\psi'_k$ and $\Delta'_k$ those of
+$K'$.
+
 The spaces $\TL{s}{p}{q}$ of this chapter use the standard kernel $\Phi$ of
-\Cref{def:lp-kernels}. An admissible kernel (\Cref{def:lp-kernel-admissible}) is a Schwartz
-function $\Phi'$ with $\widehat{\Phi'} = 1$ on a ball and $\widehat{\Phi'} = 0$ outside a larger
-ball; its blocks are generated by dilation, as in Triebel's standard example of a system in his
-class $\Phi(\R^n)$~\cite[Section~2.3.1]{Triebel}, and it defines the quasi-norm
-$\|u\|_{F^s_{p,q}, K}$ of \Cref{def:tl-distr}. Triebel proves independence for his whole class
+\Cref{def:lp-kernels}. The blocks of an admissible kernel are generated by dilation, as in
+Triebel's standard example of a system in his class $\Phi(\R^n)$~\cite[Section~2.3.1]{Triebel}.
+Triebel proves independence for his whole class
 $\Phi(\R^n)$~\cite[Section~2.3.2]{Triebel}. This section proves it for the families generated by
 one admissible kernel, with arbitrary radii $0 < a < b$: any two admissible kernels give
 equivalent Triebel--Lizorkin quasi-norms, on tempered distributions and on $L_p$, for every real
@@ -1484,15 +1619,19 @@ $\sup_x \|x\|^k \|D^l (\Phi' - \delta_{1/2} \Phi')(x)\|$.
 \leanok
 \uses{def:lp-kernel-admissible, def:lp-kernel-base-bound, lem:fourier-dilate,
   def:uniform-schwartz}
-Let $K$ be an admissible kernel with $\Phi'$, $a$, $b$. The bases $(G'_j)$ are uniformly Schwartz
-with bounds $A^K$. For every $\xi \in V$, $\widehat{\psi'_0}(\xi) = \widehat{\Phi'}(\xi)$,
-\[
-  \widehat{\psi'_{j+1}}(\xi) = \widehat{\Phi'}(2^{-j-1} \xi) - \widehat{\Phi'}(2^{-j} \xi)
-  \quad \text{and} \quad
-  \sum_{j \leq J} \widehat{\psi'_j}(\xi) = \widehat{\Phi'}(2^{-J} \xi)
-\]
-for all $j, J \in \N$. If $\widehat{\psi'_j}(\xi) \neq 0$, then $\|\xi\| < 2^j b$, and if
-$\widehat{\psi'_{j+1}}(\xi) \neq 0$, then $2^j a < \|\xi\|$.
+Let $K$ be an admissible kernel with $\Phi'$, $a$, $b$.
+\begin{enumerate}
+  \item The bases $(G'_j)$ are uniformly Schwartz with bounds $A^K$ (\Cref{def:uniform-schwartz}).
+  \item For all $j, J \in \N$ and every $\xi \in V$,
+  $\widehat{\psi'_0}(\xi) = \widehat{\Phi'}(\xi)$,
+  \[
+    \widehat{\psi'_{j+1}}(\xi) = \widehat{\Phi'}(2^{-j-1} \xi) - \widehat{\Phi'}(2^{-j} \xi)
+    \quad \text{and} \quad
+    \sum_{j \leq J} \widehat{\psi'_j}(\xi) = \widehat{\Phi'}(2^{-J} \xi) .
+  \]
+  \item For every $j \in \N$ and every $\xi \in V$: if $\widehat{\psi'_j}(\xi) \neq 0$, then
+  $\|\xi\| < 2^j b$, and if $\widehat{\psi'_{j+1}}(\xi) \neq 0$, then $2^j a < \|\xi\|$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1510,19 +1649,23 @@ $\widehat{\psi'_{j+1}}(\xi)$ are $1$.
   Rd.LPKernel.kernelDistribBlock_eq_sum_convLp}
 \leanok
 \uses{lem:lp-kernel-blocks, lem:conv-fourier-multiplier}
-Let $K$, $K'$ be admissible kernels with $a, b$ and $a', b'$. There is $c \in \N$ with
-$b \leq 2^c a'$ and $b' \leq 2^c a$. For every such $c$, every $j \in \N$ and every $\xi \in V$
-with $\widehat{\psi_j}(\xi) \neq 0$,
-\[
-  \sum_{k = j - c}^{j + c} \widehat{\psi'_k}(\xi) = 1 ,
-\]
-so $\widehat{\psi_j} \sum_{k = j - c}^{j + c} \widehat{\psi'_k} = \widehat{\psi_j}$, with the
-blocks $\psi_j$ of $K$ and $\psi'_k$ of $K'$. For every tempered distribution $u$ and every $j$,
-\[
-  \Delta_j u = \sum_{k = j - c}^{j + c} (\widehat{\psi_j})(D) \, \Delta'_k u ,
-\]
-and if $1 \leq p < \infty$ and $\Delta'_k u = g_k \in L_p(V)$ for every $k$, then $\Delta_j u$ is
-the tempered distribution of $\sum_{k = j - c}^{j + c} \psi_j * g_k \in L_p(V)$.
+Let $K$, $K'$ be admissible kernels with radii $a, b$ and $a', b'$, with the blocks $\psi_j$,
+$\Delta_j$ of $K$ and $\psi'_k$, $\Delta'_k$ of $K'$.
+\begin{enumerate}
+  \item There is $c \in \N$ with $b \leq 2^c a'$ and $b' \leq 2^c a$.
+  \item For every such $c$, every $j \in \N$ and every $\xi \in V$ with
+  $\widehat{\psi_j}(\xi) \neq 0$,
+  \[
+    \sum_{k = j - c}^{j + c} \widehat{\psi'_k}(\xi) = 1 ;
+  \]
+  hence $\widehat{\psi_j} \sum_{k = j - c}^{j + c} \widehat{\psi'_k} = \widehat{\psi_j}$.
+  \item For every such $c$, every tempered distribution $u$ and every $j \in \N$,
+  \[
+    \Delta_j u = \sum_{k = j - c}^{j + c} (\widehat{\psi_j})(D) \, \Delta'_k u .
+  \]
+  \item If moreover $1 \leq p < \infty$ and $\Delta'_k u = g_k \in L_p(V)$ for every $k$, then
+  $\Delta_j u$ is the tempered distribution of $\sum_{k = j - c}^{j + c} \psi_j * g_k \in L_p(V)$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1545,17 +1688,21 @@ The last claim follows with \Cref{lem:conv-fourier-multiplier}.
 \leanok
 \uses{lem:lp-kernel-blocks, thm:uniform-family-maximal, lem:window-sums,
   lem:almost-diagonal-pointwise}
-Let $K$ be an admissible kernel, $N > n$, $c, j \in \N$ and $s$ real, let
-$C_{n,N} = |B(0, 1)| \, 2^n (1 - 2^{-(N - n)})^{-1}$, and let
+Let $K$ be an admissible kernel with the blocks $\psi_j$, $N > n$, $c, j \in \N$ and $s$ real,
+let $C_{n,N} = |B(0, 1)| \, 2^n (1 - 2^{-(N - n)})^{-1}$, and let
 $C_{A^K,0,N} = 2^N (A^K_{0,0} + A^K_{N,0})$ be the decay constant (\Cref{def:uniform-schwartz})
 of the seminorm bounds $A^K$ of the bases of the blocks of $K$ (\Cref{def:lp-kernel-base-bound},
-\Cref{lem:lp-kernel-blocks}). For every family $g_k \colon V \to \C$ and every $x \in V$,
-\[
-  2^{js} \Bigl| \sum_{k = j - c}^{j + c} (\psi_j * g_k)(x) \Bigr|
-  \leq 2^{c|s|} \, C_{n,N} \, C_{A^K,0,N} \sum_{k = j - c}^{j + c} M\bigl(2^{ks} |g_k|\bigr)(x) .
-\]
-The comparison constant $C_{K,N,c,s} = 2^{c|s|} \, C_{n,N} \, C_{A^K,0,N} \, (2c + 1)$ is
-finite.
+\Cref{lem:lp-kernel-blocks}).
+\begin{enumerate}
+  \item For every family $g_k \colon V \to \C$ and every $x \in V$,
+  \[
+    2^{js} \Bigl| \sum_{k = j - c}^{j + c} (\psi_j * g_k)(x) \Bigr|
+    \leq 2^{c|s|} \, C_{n,N} \, C_{A^K,0,N}
+    \sum_{k = j - c}^{j + c} M\bigl(2^{ks} |g_k|\bigr)(x) .
+  \]
+  \item The comparison constant $C_{K,N,c,s} = 2^{c|s|} \, C_{n,N} \, C_{A^K,0,N} \, (2c + 1)$ is
+  finite.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1576,7 +1723,7 @@ $2^{js} \leq 2^{c|s|} 2^{ks}$ (\Cref{lem:window-sums}), and $2^{ks} M|g_k| = M(2
 \leanok
 \uses{lem:lp-kernel-finite-identity, lem:tl-distr-eq, lem:lp-kernel-pointwise,
   lem:window-sums, lem:maximal-bounds-mixed-norm, thm:fefferman-stein, lem:conv-fourier-multiplier}
-Let $K$, $K'$ be admissible kernels with $a, b$ and $a', b'$, $1 < p < \infty$,
+Let $K$, $K'$ be admissible kernels with radii $a, b$ and $a', b'$, let $1 < p < \infty$,
 $1 < q \leq \infty$, $s$ real, $N > n$ and $c \in \N$ with $b \leq 2^c a'$ and $b' \leq 2^c a$.
 There is a constant $C < \infty$, depending only on $n$, $p$, $q$, $s$, $N$, $c$ and $K$, such
 that:
@@ -1641,9 +1788,13 @@ $C = \max(1, C')$ with the constant $C' < \infty$ of \Cref{lem:lp-kernel-compari
 \lean{Rd.LPKernel.memTriebelLizorkinDistr_iff, Rd.LPKernel.memTriebelLizorkin_iff}
 \leanok
 \uses{thm:lp-family-independence, lem:lp-kernel-tl-norm-basic, thm:tl-distr-lp}
-Let $K$ be an admissible kernel, $1 < p < \infty$, $1 < q \leq \infty$ and $s$ real. A tempered
-distribution $u$ has $\|u\|_{F^s_{p,q}, K} < \infty$ if and only if $u \in \TL{s}{p}{q}$, and
-$f \in L_p(V)$ has $\|f\|_{F^s_{p,q}, K} < \infty$ if and only if $f \in \TL{s}{p}{q}$.
+Let $K$ be an admissible kernel, $1 < p < \infty$, $1 < q \leq \infty$ and $s$ real.
+\begin{enumerate}
+  \item A tempered distribution $u$ has $\|u\|_{F^s_{p,q}, K} < \infty$ if and only if
+  $u \in \TL{s}{p}{q}$.
+  \item A function $f \in L_p(V)$ has $\|f\|_{F^s_{p,q}, K} < \infty$ if and only if
+  $f \in \TL{s}{p}{q}$.
+\end{enumerate}
 \end{corollary}
 
 \begin{proof}
@@ -1655,17 +1806,29 @@ $f \in L_p(V)$ has $\|f\|_{F^s_{p,q}, K} < \infty$ if and only if $f \in \TL{s}{
 \section{Local means on the torus}
 \label{sec:torus-tl-local-means}
 
+In this section $d$ is a finite index set with $\#d$ elements, $\T^d = (\R/\Z)^d$ carries its
+Haar probability measure, $\pi \colon \R^d \to \T^d$ is the quotient map (\Cref{lem:torus-proj}),
+$|\cdot|$ is the Lebesgue measure on $\R^d$, and a function $K$ on $\R^d$ acts on a function $f$
+on $\T^d$ by $(K * f)(t) = \int_{\R^d} K(y) f(t - \pi y) \, dy$ (\Cref{def:torus-econv}). The
+kernels on $\R^d$ are the Littlewood--Paley kernels $\psi_j$ and the band-limiting kernels
+$\Theta_j$ (\Cref{def:lp-kernels}) and, for a bump $g$ (smooth, $\int g = 1$, $g = 0$ outside the
+ball of radius $R$) with moment kernel $m$ of order $L$, the local means kernels $k_0 = m$,
+$k_j = m_{2^j} - m_{2^{j-1}}$ and the dual kernels $\eta_0 = m$, $\eta_j = m_{2^j} + m_{2^{j-1}}$
+(\Cref{def:local-means}); $\Delta_j f = \psi_j * f$ are the blocks on the torus, and
+$\|f\|_{F^s_{p,q}(\T^d)}$ is the $L_p(\T^d)$ norm of
+$t \mapsto \|(2^{js} |(\psi_j * f)(t)|)_j\|_{\ell_q}$ (\Cref{def:torus-triebel-lizorkin}).
+$M h(x) = \sup_{r > 0} |B(0, r)|^{-1} \int_{B(x, r)} h$ is the maximal function on $\R^d$
+(\Cref{def:maximal-function}). The weights are $c^L_{ji} = 2^{-(j-i)L}$ for $i \leq j$ and
+$c^L_{ji} = 1$ for $i > j$, and $A_{s,L} = (1 - 2^{-(L-s)})^{-1} + (1 - 2^{-s})^{-1}$
+(\Cref{lem:almost-diagonal}).
+
 This section transfers the local means characterisation to the torus $\T^d$. The kernels $k_j$,
 $\eta_j$, $\psi_j$ and $\Theta_j$ on $\R^d$ act on $L_p(\T^d)$ by convolution
 (\Cref{def:torus-econv}), and the operator identities between them hold on the torus as
 identities of Fourier multipliers (\Cref{lem:torus-econv-identities}). For the pointwise bounds,
-a function $h$ on $\T^d$ is lifted to the $\Z^d$-periodic function $h \circ \pi$ on $\R^d$, with
-the quotient map $\pi$ of \Cref{lem:torus-proj}: since $(K * h)(\pi x) = (K * (h \circ \pi))(x)$,
-the bounds of the cross kernels on $\R^d$ apply to lifts, and the Fefferman--Stein inequality
-transfers by localisation. Throughout, $\#d$ is the dimension of the torus, $|\cdot|$ the
-Lebesgue measure on $\R^d$ and $M$ the maximal function of \Cref{def:maximal-function} on $\R^d$.
-The weights $c^L_{ji}$ are those of the previous section (\Cref{lem:almost-diagonal-pointwise})
-and the constants $A_{s,L}$ those of \Cref{lem:almost-diagonal}.
+a function $h$ on $\T^d$ is lifted to the $\Z^d$-periodic function $h \circ \pi$ on $\R^d$: since
+$(K * h)(\pi x) = (K * (h \circ \pi))(x)$, the bounds of the cross kernels on $\R^d$ apply to
+lifts, and the Fefferman--Stein inequality transfers by localisation.
 
 \begin{definition}[Period boxes]
 \label{def:period-box}
@@ -1673,13 +1836,17 @@ and the constants $A_{s,L}$ those of \Cref{lem:almost-diagonal}.
   Torus.measurableSet_tripleBox, Torus.mem_periodBox_intCast_iff, Torus.mem_periodBox_ceil,
   Torus.pairwise_disjoint_periodBox, Torus.tripleBox_eq_biUnion}
 \leanok
-For $a \in \R^d$ the period box is
+For $a \in \R^d$ the \emph{period box} is
 $P_a = \{x \in \R^d : a_i < x_i \leq a_i + 1 \text{ for every } i\}$, and
-$T = \{y \in \R^d : -1 < y_i \leq 2 \text{ for every } i\}$ is the box of side $3$. Both are
-measurable. For every $m \in \Z^d$ and every $x \in \R^d$, $x \in P_m$ if and only if
-$\lceil x_i \rceil = m_i + 1$ for every $i$; in particular $x \in P_m$ for
-$m_i = \lceil x_i \rceil - 1$, the boxes $P_m$, $m \in \Z^d$, are pairwise disjoint, and $T$ is
-the union of the $P_m$ with $m \in \{-1, 0, 1\}^d$.
+$T = \{y \in \R^d : -1 < y_i \leq 2 \text{ for every } i\}$ is the box of side $3$.
+\begin{enumerate}
+  \item $P_a$ and $T$ are measurable.
+  \item For every $m \in \Z^d$ and every $x \in \R^d$, $x \in P_m$ if and only if
+  $\lceil x_i \rceil = m_i + 1$ for every $i$; in particular $x \in P_m$ for
+  $m_i = \lceil x_i \rceil - 1$.
+  \item The boxes $P_m$, $m \in \Z^d$, are pairwise disjoint, and $T$ is the union of the $P_m$
+  with $m \in \{-1, 0, 1\}^d$.
+\end{enumerate}
 \end{definition}
 
 \begin{lemma}[Period boxes are fundamental domains]
@@ -1689,15 +1856,18 @@ the union of the $P_m$ with $m \in \{-1, 0, 1\}^d$.
   Torus.quasiMeasurePreserving_quotientProj, Torus.ae_comp_quotientProj}
 \leanok
 \uses{def:period-box, lem:torus-proj}
-For every $a \in \R^d$ and every $u : \T^d \to [0, \infty]$,
-\[
-  \int_{P_a} u(\pi x) \, dx = \int_{\T^d} u ,
-\]
-so $\pi$ maps the Lebesgue measure on $P_a$ to the Haar measure of $\T^d$, $|P_a| = 1$, and
-$\|F \circ \pi\|_{L_p(P_a)} = \|F\|_{L_p(\T^d)}$ for every $0 < p \leq \infty$ and every almost
-everywhere measurable $F$ on $\T^d$. For every null set $N \subseteq \T^d$, $\pi^{-1}(N)$ is a
-null set; hence for every property $P$ that holds at almost every point of $\T^d$, $P(\pi x)$
-holds for almost every $x \in \R^d$.
+\begin{enumerate}
+  \item For every $a \in \R^d$ and every $u \colon \T^d \to [0, \infty]$,
+  \[
+    \int_{P_a} u(\pi x) \, dx = \int_{\T^d} u ;
+  \]
+  so $\pi$ maps the Lebesgue measure on $P_a$ to the Haar measure of $\T^d$, and $|P_a| = 1$.
+  \item For every $a \in \R^d$, every $0 < p \leq \infty$ and every almost everywhere measurable
+  $F$ on $\T^d$, $\|F \circ \pi\|_{L_p(P_a)} = \|F\|_{L_p(\T^d)}$.
+  \item For every null set $N \subseteq \T^d$, $\pi^{-1}(N)$ is a null set; hence for every
+  property $P$ that holds at almost every point of $\T^d$, $P(\pi x)$ holds for almost every
+  $x \in \R^d$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1716,13 +1886,15 @@ $|\pi^{-1}(N) \cap P_m| = |N| = 0$ for each of the countably many $m$.
   Torus.ball_subset_tripleBox, Torus.setLIntegral_tripleBox}
 \leanok
 \uses{lem:period-box-measure, def:period-box}
-For every $u : \T^d \to [0, \infty]$, every $x \in \R^d$ and every $r > 0$,
-\[
-  \int_{B(x, r)} u(\pi y) \, dy \leq (2r + 2)^{\#d} \int_{\T^d} u, \qquad
-  \int_T u(\pi y) \, dy = 3^{\#d} \int_{\T^d} u .
-\]
-For every $h \in L_1(\T^d)$, the lift $h \circ \pi$ is locally integrable on $\R^d$. For every
-$x \in P_0$ and every $r \leq 1$, $B(x, r) \subseteq T$.
+\begin{enumerate}
+  \item For every $u \colon \T^d \to [0, \infty]$, every $x \in \R^d$ and every $r > 0$,
+  \[
+    \int_{B(x, r)} u(\pi y) \, dy \leq (2r + 2)^{\#d} \int_{\T^d} u, \qquad
+    \int_T u(\pi y) \, dy = 3^{\#d} \int_{\T^d} u .
+  \]
+  \item For every $h \in L_1(\T^d)$, the lift $h \circ \pi$ is locally integrable on $\R^d$.
+  \item For every $x \in P_0$ and every $r \leq 1$, $B(x, r) \subseteq T$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1743,12 +1915,15 @@ For $r \leq 0$ the ball is empty, and the Lean statement of the first bound cove
   Torus.memLp_indicator_tripleBox_comp_quotientProj}
 \leanok
 \uses{lem:period-box-counting, def:period-box}
-For every $0 < p < \infty$ and every almost everywhere strongly measurable $F$ on $\T^d$ with
-values in a space with an extended norm (for example $\C$ or $[0, \infty]$),
-\[
-  \|\mathbf 1_T (F \circ \pi)\|_{L_p(\R^d)} = 3^{\#d/p} \|F\|_{L_p(\T^d)} .
-\]
-For every $0 < p < \infty$ and every $f \in L_p(\T^d)$, $\mathbf 1_T (f \circ \pi) \in L_p(\R^d)$.
+Let $0 < p < \infty$, and let $T = (-1, 2]^d$ be the box of side $3$ (\Cref{def:period-box}).
+\begin{enumerate}
+  \item For every almost everywhere strongly measurable $F$ on $\T^d$ with values in a space with
+  an extended norm (for example $\C$ or $[0, \infty]$),
+  \[
+    \|\mathbf 1_T (F \circ \pi)\|_{L_p(\R^d)} = 3^{\#d/p} \|F\|_{L_p(\T^d)} .
+  \]
+  \item For every $f \in L_p(\T^d)$, $\mathbf 1_T (f \circ \pi) \in L_p(\R^d)$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1763,7 +1938,7 @@ $u = |F|^p$.
 \lean{Torus.periodicEconv_quotientProj, Torus.higherDiff_comp_quotientProj}
 \leanok
 \uses{def:torus-econv, lem:torus-proj, def:iter-diff}
-For every $\Phi : \R^d \to \C$, every $h : \T^d \to \C$, every $L \in \N$ and all
+Let $\Phi \colon \R^d \to \C$, $h \colon \T^d \to \C$ and $L \in \N$. Then for all
 $x, z \in \R^d$,
 \[
   (\Phi * h)(\pi x) = (\Phi * (h \circ \pi))(x), \qquad
@@ -1786,19 +1961,24 @@ $h(\pi x + l \pi z) = (h \circ \pi)(x + l z)$.
 \leanok
 \uses{def:maximal-function, lem:period-box-counting, def:period-box, lem:lq-basic,
   lem:period-box-measure, lem:maximal-function-basic}
-For every $u : \T^d \to [0, \infty]$ and every $x \in P_0$,
-\[
-  M(u \circ \pi)(x) \leq M(\mathbf 1_T (u \circ \pi))(x) + 4^{\#d} |B(0,1)|^{-1}
-  \int_{\T^d} u .
-\]
-For every $1 \leq q \leq \infty$, every family $u_j : \T^d \to [0, \infty]$, $j \in \N$, and every
-$x \in P_0$,
-\begin{multline*}
-  \|(M(u_j \circ \pi)(x))_j\|_{\ell_q} \leq \|(M(\mathbf 1_T (u_j \circ \pi))(x))_j\|_{\ell_q} \\
-  + 4^{\#d} |B(0,1)|^{-1} \Bigl\| \Bigl(\int_{\T^d} u_j\Bigr)_j \Bigr\|_{\ell_q} .
-\end{multline*}
-For all $v, w : \T^d \to \C$ with $v = w$ almost everywhere,
-$M(|v| \circ \pi) = M(|w| \circ \pi)$.
+Let $P_0 = (0, 1]^d$ be the period box and $T = (-1, 2]^d$ the box of side $3$
+(\Cref{def:period-box}).
+\begin{enumerate}
+  \item For every $u \colon \T^d \to [0, \infty]$ and every $x \in P_0$,
+  \[
+    M(u \circ \pi)(x) \leq M(\mathbf 1_T (u \circ \pi))(x) + 4^{\#d} |B(0,1)|^{-1}
+    \int_{\T^d} u .
+  \]
+  \item For every $1 \leq q \leq \infty$, every family $u_j \colon \T^d \to [0, \infty]$,
+  $j \in \N$, and every $x \in P_0$,
+  \begin{multline*}
+    \|(M(u_j \circ \pi)(x))_j\|_{\ell_q} \leq \|(M(\mathbf 1_T (u_j \circ \pi))(x))_j\|_{\ell_q}
+    \\
+    + 4^{\#d} |B(0,1)|^{-1} \Bigl\| \Bigl(\int_{\T^d} u_j\Bigr)_j \Bigr\|_{\ell_q} .
+  \end{multline*}
+  \item For all $v, w \colon \T^d \to \C$ with $v = w$ almost everywhere,
+  $M(|v| \circ \pi) = M(|w| \circ \pi)$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -1854,10 +2034,10 @@ gives $\|(\int u_j)_j\|_{\ell_q} \leq \|G\|_{L_p(\T^d)}$.
 \uses{thm:fefferman-stein-periodic, lem:period-box-measure, lem:lp-norm-homogeneity,
   lem:maximal-function-measurable}
 Let $1 < p < \infty$ and $1 < q \leq \infty$. There is a constant $C^{\T}_{p,q} < \infty$,
-depending only on $\#d$, $p$ and $q$, such that for every $C \in [0, \infty]$, every almost
-everywhere measurable $F : \T^d \to [0, \infty]$ and every family of almost everywhere measurable
-$h_i : \T^d \to [0, \infty]$, $i \in \N$, with
-$F(\pi x) \leq C \|(M(h_i \circ \pi)(x))_i\|_{\ell_q}$ for almost every $x \in P_0$,
+depending only on $\#d$, $p$ and $q$, with the following property. Let $C \in [0, \infty]$, and
+let $F \colon \T^d \to [0, \infty]$ and $h_i \colon \T^d \to [0, \infty]$, $i \in \N$, be almost
+everywhere measurable with $F(\pi x) \leq C \|(M(h_i \circ \pi)(x))_i\|_{\ell_q}$ for almost
+every $x \in P_0$. Then
 \[
   \|F\|_{L_p(\T^d)} \leq C \, C^{\T}_{p,q} \Bigl\| t \mapsto \|(h_i(t))_i\|_{\ell_q}
   \Bigr\|_{L_p(\T^d)} .
@@ -1898,13 +2078,17 @@ and the local means quasi-norm of Triebel--Lizorkin type on the torus is
 \uses{lem:torus-econv-identities, thm:torus-approx-identity, def:local-means,
   lem:reproducing-formula, thm:kernel-identities, def:torus-lp-blocks}
 Let $1 \leq p < \infty$, $L \in \N$ and let $m$, $k_j$, $\eta_j$ be the moment kernel, the local
-means kernels and the dual kernels on $\R^d$ of a bump $g$ and the order $L$. For every
-$f \in L_p(\T^d)$ and every $J \in \N$,
-\[
-  \sum_{j \leq J} \eta_j * k_j * f = m_{2^J} * m_{2^J} * f ,
-\]
-and if $L \geq 1$, then $\sum_{j \leq J} \eta_j * k_j * f \to f$ in $L_p(\T^d)$ as $J \to \infty$.
-For all $i, j \in \N$, $k_j * \Delta_i f = (k_j * \Theta_i) * \Delta_i f$.
+means kernels and the dual kernels on $\R^d$ of a bump $g$ and the order $L$. Let
+$f \in L_p(\T^d)$.
+\begin{enumerate}
+  \item For every $J \in \N$,
+  \[
+    \sum_{j \leq J} \eta_j * k_j * f = m_{2^J} * m_{2^J} * f .
+  \]
+  \item If $L \geq 1$, then $\sum_{j \leq J} \eta_j * k_j * f \to f$ in $L_p(\T^d)$ as
+  $J \to \infty$.
+  \item For all $i, j \in \N$, $k_j * \Delta_i f = (k_j * \Theta_i) * \Delta_i f$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2039,9 +2223,9 @@ Let $1 < p < \infty$, $1 < q \leq \infty$, $s \in \R$ and $L \in \N$.
     $q$, $s$, $L$ and $g$, such that
     $\|f\|_{F^s_{p,q}(\T^d)} \leq U \, \|f\|^{g,L}_{F^s_{p,q}(\T^d)}$ for every
     $f \in L_p(\T^d)$.
+  \item In particular, if $0 < s < L$, then for every $f \in L_p(\T^d)$,
+    $f \in \TL{s}{p}{q}(\T^d)$ if and only if $\|f\|^{g,L}_{F^s_{p,q}(\T^d)} < \infty$.
 \end{enumerate}
-In particular, for $0 < s < L$, $f \in \TL{s}{p}{q}(\T^d)$ if and only if
-$\|f\|^{g,L}_{F^s_{p,q}(\T^d)} < \infty$.
 \end{theorem}
 
 The constants are those of \Cref{thm:tl-local-means} with the Fefferman--Stein constant for
@@ -2065,12 +2249,22 @@ $C^{\T}_{p,q} < \infty$ by \Cref{thm:fefferman-stein-periodic}.
 \section{Ball means of differences}
 \label{sec:tl-ball-means}
 
+In this section $V$ is a finite-dimensional real inner product space of dimension $n$ with
+Lebesgue measure, $L_p = L_p(V)$, $\Delta_h F = F(\cdot + h) - F$ for $h \in V$, with $L$-th
+power $\Delta_h^L$, and $M$ is the maximal function (\Cref{def:maximal-function}). A bump $g$ is
+smooth with $\int_V g = 1$ and $g = 0$ outside the ball of radius $R$; with its moment kernel $m$
+of order $L$ and $m_c(x) = c^n m(c x)$, the local means kernels are $k_0 = m$,
+$k_j = m_{2^j} - m_{2^{j-1}}$ and the dual kernels are $\eta_0 = m$,
+$\eta_j = m_{2^j} + m_{2^{j-1}}$ for $j \geq 1$ (\Cref{def:local-means}), and
+$\|f\|^{g,L}_{F^s_{p,q}}$ is the $L_p$ norm of $x \mapsto \|(2^{js} |(k_j * f)(x)|)_j\|_{\ell_q}$
+(\Cref{def:tl-local-means}). $A_{L,K}$ is the constant with
+$\|D^l \eta_j\| \leq A_{L,K} 2^{j(n+l)}$ for $l \leq K$ (\Cref{lem:dual-kernel-derivatives}), and
+$c^L_{ji} = 2^{-(j-i)L}$ for $i \leq j$,
+$c^L_{ji} = 1$ for $i > j$. Let $r = \lceil R \rceil$, the least natural number at least
+$R \geq 0$, so that $R < 2^r$, and $B_j = B(0, 2^{-j})$.
+
 This section describes $\TL{s}{p}{q}$ on $V$ by ball means of differences, in the range
-$1 < p < \infty$, $1 < q \leq \infty$, $0 < s < L$. As in the previous sections, $g$ is a bump of
-radius $R$, $m$ its moment kernel of order $L$, $k_j$ and $\eta_j$ are the local means kernels and
-the dual kernels, $A_{L,K}$ are the constants of \Cref{lem:dual-kernel-derivatives}, and
-$c^L_{ji} = 2^{-(j-i)L}$ for $i \leq j$, $c^L_{ji} = 1$ for $i > j$. Let $r = \lceil R \rceil$,
-the least natural number at least $R \geq 0$, so that $R < 2^r$, and $B_j = B(0, 2^{-j})$. Local
+$1 < p < \infty$, $1 < q \leq \infty$, $0 < s < L$. Local
 means are differences of averaged differences, so they are bounded by ball means; conversely the
 differences of $\eta_i * u$ are bounded by the maximal function of $u$, and the reproducing
 formula, the almost diagonal estimate and the Fefferman--Stein inequality finish as for local
@@ -2106,7 +2300,7 @@ and $x \mapsto \|(2^{js} d_j f(x))_j\|_{\ell_q}$ is measurable.
   Rd.ballMeanDiff_zero, Rd.ballMeanDiff_finsetSum_le}
 \leanok
 \uses{def:ball-means-differences, lem:rd-differences}
-For all $f, f' : V \to \C$, all $L, j, k \in \N$, every $x \in V$ and every $c \in [0, \infty]$:
+Let $f, f' \colon V \to \C$, $L, j, k \in \N$, $x \in V$ and $c \in [0, \infty]$. Then:
 \begin{enumerate}
   \item if $|\Delta^L_h f(x)| \leq c$ for every $h \in B_j$, then $d_j f(x) \leq c$;
   \item $d_{j+k} f(x) \leq 2^{kn} d_j f(x)$;
@@ -2136,10 +2330,13 @@ induction.
   Rd.eLpNorm_ballMeanDiff_le}
 \leanok
 \uses{lem:ball-means-basic, lem:weighted-jensen, lem:rd-differences, lem:lp-norm-nonnegative}
-For every measurable $f : V \to \C$, all $L, j \in \N$, every $P \geq 1$ and every $x \in V$,
-$(d_j f(x))^P \leq |B_j|^{-1} \int_{B_j} |\Delta^L_h f(x)|^P \, dh$. For all $L, j \in \N$,
-every $1 \leq p < \infty$ and every almost everywhere strongly measurable $f : V \to \C$,
-$\|d_j f\|_p \leq 2^L \|f\|_p$.
+Let $L, j \in \N$.
+\begin{enumerate}
+  \item For every measurable $f \colon V \to \C$, every $P \geq 1$ and every $x \in V$,
+  $(d_j f(x))^P \leq |B_j|^{-1} \int_{B_j} |\Delta^L_h f(x)|^P \, dh$.
+  \item For every $1 \leq p < \infty$ and every almost everywhere strongly measurable
+  $f \colon V \to \C$, $\|d_j f\|_p \leq 2^L \|f\|_p$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2161,15 +2358,18 @@ $\int (d_j f)^p \leq |B_j|^{-1} \int_{B_j} \|\Delta^L_h f\|_p^p \, dh \leq (2^L 
 \leanok
 \uses{def:local-means, def:ball-means-differences, lem:conv-second-argument, lem:conv-assoc,
   lem:change-of-scale}
-Let
+Let $r = \lceil R \rceil$ and
 \[
-  C^\Delta = \sup |g| \, |B(0,1)| \, 2^{rn} (1 + 2^n);
+  C^\Delta = \sup |g| \, |B(0,1)| \, 2^{rn} (1 + 2^n) .
 \]
-then $C^\Delta < \infty$. For every $L \in \N$, every $1 \leq p < \infty$, every $f \in L_p$,
-almost every $x \in V$ and every $j \in \N$,
-\[
-  |(k_{j+r+1} * f)(x)| \leq C^\Delta \, d_j f(x) .
-\]
+\begin{enumerate}
+  \item $C^\Delta < \infty$.
+  \item For every $L \in \N$, every $1 \leq p < \infty$, every $f \in L_p$, almost every
+  $x \in V$ and every $j \in \N$, with the ball means $d_j$ of order $L$,
+  \[
+    |(k_{j+r+1} * f)(x)| \leq C^\Delta \, d_j f(x) .
+  \]
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -2195,19 +2395,23 @@ Young's inequality bounds the first $r + 1$ local means by $\|f\|_p$
   Rd.setLIntegral_indicator_ball_add_smul_le, Rd.setLIntegral_setLIntegral_ball_le}
 \leanok
 \uses{def:ball-means-differences}
-For every $j \in \N$, every $h \in B_j$ has $|h| \leq 2^{-j}$. For all $i, j \in \N$ with
-$i \leq j$ and every $L \in \R$, $2^{iL} 2^{-jL} = 2^{-(j-i)L}$. For every real $l \geq 1$, all
-$a, \rho \in \R$, all $x, w \in V$ and every $G : V \to [0, \infty]$,
-$|\{v : |x + l v - w| < \rho\}| \leq |B(0, \rho)|$ and
-\[
-  \int_{B(0,a)} 1_{B(x + l v, \rho)}(w) \, G(w) \, dv \leq |B(0, \rho)| \,
-  1_{B(x, \rho + l a)}(w) \, G(w) ;
-\]
-if $G$ is almost everywhere measurable, then
-\[
-  \int_{B(0,a)} \int_{B(x + l v, \rho)} G(w) \, dw \, dv \leq |B(0, \rho)|
-  \int_{B(x, \rho + l a)} G .
-\]
+\begin{enumerate}
+  \item For every $j \in \N$, every $h \in B_j$ has $|h| \leq 2^{-j}$.
+  \item For all $i, j \in \N$ with $i \leq j$ and every $L \in \R$,
+  $2^{iL} 2^{-jL} = 2^{-(j-i)L}$.
+  \item For every real $l \geq 1$, all $a, \rho \in \R$, all $x, w \in V$ and every
+  $G \colon V \to [0, \infty]$, $|\{v : |x + l v - w| < \rho\}| \leq |B(0, \rho)|$ and
+  \[
+    \int_{B(0,a)} 1_{B(x + l v, \rho)}(w) \, G(w) \, dv \leq |B(0, \rho)| \,
+    1_{B(x, \rho + l a)}(w) \, G(w) .
+  \]
+  \item With $l$, $a$, $\rho$ and $x$ as in (3), if $G \colon V \to [0, \infty]$ is almost
+  everywhere measurable, then
+  \[
+    \int_{B(0,a)} \int_{B(x + l v, \rho)} G(w) \, dw \, dv \leq |B(0, \rho)|
+    \int_{B(x, \rho + l a)} G .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2239,13 +2443,15 @@ every $w$.
 Let $L \in \N$ and
 \[
   E_L = |B(0,1)| \max\bigl( A_{L,L} (2LR + L + 1)^n, \;
-  2^L A_{L,0} (2LR + 1)^n (2LR + L + 1)^n \bigr);
+  2^L A_{L,0} (2LR + 1)^n (2LR + L + 1)^n \bigr) .
 \]
-then $E_L < \infty$. For every locally integrable $u : V \to \C$, all $i, j \in \N$ and every
-$x \in V$,
-\[
-  d_j(\eta_i * u)(x) \leq E_L \, c^L_{ji} \, M|u|(x) .
-\]
+\begin{enumerate}
+  \item $E_L < \infty$.
+  \item For every locally integrable $u \colon V \to \C$, all $i, j \in \N$ and every $x \in V$,
+  \[
+    d_j(\eta_i * u)(x) \leq E_L \, c^L_{ji} \, M|u|(x) .
+  \]
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -2372,8 +2578,8 @@ almost everywhere, and \Cref{lem:maximal-bounds-mixed-norm} finishes.
 \lean{Rd.memTriebelLizorkin_iff_tlDiffNorm_lt_top}
 \leanok
 \uses{thm:tl-ball-means, thm:tl-local-means, thm:smooth-atomic-decomposition}
-For every $1 < p < \infty$, every $1 < q \leq \infty$, every $L \in \N$, every $0 < s < L$ and
-every $f \in L_p$, $f \in \TL{s}{p}{q}$ if and only if $\|f\|^{L}_{F^s_{p,q}, \Delta} < \infty$.
+Let $1 < p < \infty$, $1 < q \leq \infty$, $L \in \N$, $0 < s < L$ and $f \in L_p$. Then
+$f \in \TL{s}{p}{q}$ if and only if $\|f\|^{L}_{F^s_{p,q}, \Delta} < \infty$.
 \end{corollary}
 
 \begin{proof}
@@ -2386,15 +2592,25 @@ quasi-norm of the standard bump (\Cref{thm:smooth-atomic-decomposition}), by
 \section{The atomic characterisation}
 \label{sec:tl-atomic}
 
+In this section $V$ is a finite-dimensional real inner product space of dimension $n$ with
+Lebesgue measure, $L_p = L_p(V)$, $|B_1|$ is the volume of the unit ball, $M$ is the maximal
+function (\Cref{def:maximal-function}), and $A_+ = \max(A, 0)$ for $A \in \R$. A bump $g$ is
+smooth with $\int_V g = 1$ and $g = 0$ outside the ball of radius $R$; with its moment kernel
+$m^g$ of order $L$, the local means kernels are $k_0 = m^g$, $k_j = m^g_{2^j} - m^g_{2^{j-1}}$
+and the dual kernels are $\eta_0 = m^g$, $\eta_j = m^g_{2^j} + m^g_{2^{j-1}}$ for $j \geq 1$
+(\Cref{def:local-means}), $A_L = 2 \sup_V |m^g|$ (\Cref{lem:local-means-kernel-bounds}), and
+$\|F\|^{g,L}_{F^s_{p,q}}$ is the $L_p$ norm of $x \mapsto \|(2^{js} |(k_j * F)(x)|)_j\|_{\ell_q}$
+(\Cref{def:tl-local-means}). The weights are $c^L_{ij} = 2^{-(i-j)L}$ for $j \leq i$ and
+$c^L_{ij} = 1$ for $j > i$. The dyadic cell $P_{j,m}$, $j \in \N$, $m \in \Z^n$, is a cube of
+side $2^{-j}$ with centre $c_{j,m}$, and the cells of level $j$ partition $V$
+(\Cref{def:dyadic-cells}). A smooth atom on $V$ of level $j$ and order $K$ with centre $c$, radius
+factor $d$ and constant $A$ is a measurable function $a$ with $a = 0$ outside
+$\overline B(c, d 2^{-j})$ that is $K$ times continuously differentiable with
+$\|D^l a\| \leq A 2^{jl}$ for $l \leq K$ (\Cref{def:smooth-atoms}).
+
 This section describes $\TL{s}{p}{q}$ by atomic decompositions, in the range $1 < p < \infty$,
-$1 < q \leq \infty$, $0 < s < L$. As in the previous sections, $g$ is a bump of radius $R$,
-$m^g$ its moment kernel of order $L$, $A_L = 2 \sup_V |m^g|$ the constant of
-\Cref{lem:local-means-kernel-bounds}, $k_j$ and $\eta_j$ are the local means kernels and the dual
-kernels, and $c^L_{ij} = 2^{-(i-j)L}$ for $j \leq i$, $c^L_{ij} = 1$ for $j > i$. The cells
-$P_{j,m}$ and their centres $c_{j,m}$ are those of \Cref{def:dyadic-cells}, $|B_1|$ is the
-volume of the unit ball, and $A_+ = \max(A, 0)$ for $A \in \R$. The atoms are the smooth atoms
-of \Cref{def:smooth-atoms}, normalised in $L_\infty$; their constants are nonnegative
-(\Cref{lem:smooth-atoms-basic}), so $A_+ = A$ for them. The coefficient of a cell in the
+$1 < q \leq \infty$, $0 < s < L$. The atoms are normalised in $L_\infty$; their constants are
+nonnegative (\Cref{lem:smooth-atoms-basic}), so $A_+ = A$ for them. The coefficient of a cell in the
 decomposition of $F$ is the mean of $|k_j * F|$ over the cell, at most a multiple of
 $M(k_j * F)$ at every point of the cell. The Besov spaces use atoms normalised in $L_p$
 (\Cref{thm:atomic-characterisation}); here the maximal function bounds means in $L_1$, so the
@@ -2472,9 +2688,12 @@ termwise.
 \leanok
 \uses{def:smooth-atoms, lem:pointwise-atoms}
 Let $a$ be a smooth atom on a set $\Omega$ of level $j$ with centre $c$, radius factor $d$ and
-constant $A$. Then $|a| \leq A$ on $\Omega$, and $a$ has compact support. If $\Omega = V$, then
-$A \geq 0$, $a$ is continuous and integrable, and for $d \geq 0$,
-$\int_V |a| \leq A \, d^n |B_1| \, 2^{-jn}$.
+constant $A$.
+\begin{enumerate}
+  \item $|a| \leq A$ on $\Omega$, and $a$ has compact support.
+  \item If $\Omega = V$, then $A \geq 0$, and $a$ is continuous and integrable.
+  \item If $\Omega = V$ and $d \geq 0$, then $\int_V |a| \leq A \, d^n |B_1| \, 2^{-jn}$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2490,14 +2709,17 @@ $d^n |B_1| 2^{-jn}$ (\Cref{lem:pointwise-atoms}).
 \leanok
 \uses{lem:smooth-atoms-basic, lem:cells-partition, lem:bounded-overlap, lem:cell-decomposition,
   def:conv}
-Let $K$ be continuous with $K = 0$ outside $\overline B(0, \rho)$, $\rho \geq 0$, let $d \geq 0$,
-and for every $m \in \Z^n$ let $a_m$ be a smooth atom on $V$ of level $j$ with centre $c_{j,m}$,
-radius factor $d$ and constant $A$. For all complex $\lambda_m$ and every $x \in V$,
-\[
-  \Bigl(K * \sum_m \lambda_m a_m\Bigr)(x) = \sum_m \lambda_m (K * a_m)(x) ,
-\]
-and for every $f : V \to \C$ with $f = \sum_m \lambda_m a_m$ almost everywhere,
-$|(K * f)(x)| \leq \sum_m |\lambda_m| \, |(K * a_m)(x)|$ for every $x \in V$.
+Let $\rho \geq 0$ and let $K$ be continuous with $K = 0$ outside $\overline B(0, \rho)$, let
+$d \geq 0$ and $j \in \N$, and for every $m \in \Z^n$ let $a_m$ be a smooth atom on $V$ of level
+$j$ with centre $c_{j,m}$, radius factor $d$ and constant $A$. Let $\lambda_m$ be complex numbers.
+\begin{enumerate}
+  \item For every $x \in V$,
+  \[
+    \Bigl(K * \sum_m \lambda_m a_m\Bigr)(x) = \sum_m \lambda_m (K * a_m)(x) .
+  \]
+  \item For every $f \colon V \to \C$ with $f = \sum_m \lambda_m a_m$ almost everywhere,
+  $|(K * f)(x)| \leq \sum_m |\lambda_m| \, |(K * a_m)(x)|$ for every $x \in V$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2518,20 +2740,23 @@ $K * f = K * \sum_m \lambda_m a_m$ (\Cref{def:conv}).
   lem:smooth-atoms-basic, lem:conv-atom-series, lem:coefficients-maximal, lem:weighted-jensen}
 Let $L \in \N$, $d \geq 0$ and $A \in \R$, and let
 \[
-  C^{\mathrm c}_{L,d,A} = A_L \, A_+ \, d^n |B_1| \, (2LR + d + n + 1)^n |B_1| ;
+  C^{\mathrm c}_{L,d,A} = A_L \, A_+ \, d^n |B_1| \, (2LR + d + n + 1)^n |B_1| .
 \]
-then $C^{\mathrm c}_{L,d,A} < \infty$. For all $i \leq j$, every smooth atom $a$ on $V$ of level
-$j$ with centre $c$, radius factor $d$ and constant $A$, and every $x \in V$,
-\[
-  \int_V |k_i(y)| \, |a(x - y)| \, dy \leq A_L \, A_+ \, d^n |B_1| \, 2^{in} 2^{-jn}
-  \mathbf 1_{\|x - c\| \leq (2LR + d) 2^{-i}} .
-\]
-For all $i \leq j$, all coefficients $\lambda$, smooth atoms $a_{j,m}$ on $V$ of level $j$ with
-centres $c_{j,m}$, radius factor $d$ and constant $A$, every $f : V \to \C$ with
-$f = \sum_m \lambda_{j,m} a_{j,m}$ almost everywhere and every $x \in V$,
-\[
-  |(k_i * f)(x)| \leq C^{\mathrm c}_{L,d,A} \, M \lambda_j(x) .
-\]
+\begin{enumerate}
+  \item $C^{\mathrm c}_{L,d,A} < \infty$.
+  \item For all $i \leq j$, every smooth atom $a$ on $V$ of level $j$ with centre $c$, radius
+  factor $d$ and constant $A$, and every $x \in V$,
+  \[
+    \int_V |k_i(y)| \, |a(x - y)| \, dy \leq A_L \, A_+ \, d^n |B_1| \, 2^{in} 2^{-jn}
+    \mathbf 1_{\|x - c\| \leq (2LR + d) 2^{-i}} .
+  \]
+  \item For all $i \leq j$, all coefficients $\lambda$, smooth atoms $a_{j,m}$ on $V$ of level $j$
+  with centres $c_{j,m}$, radius factor $d$ and constant $A$, every $f \colon V \to \C$ with
+  $f = \sum_m \lambda_{j,m} a_{j,m}$ almost everywhere and every $x \in V$,
+  \[
+    |(k_i * f)(x)| \leq C^{\mathrm c}_{L,d,A} \, M \lambda_j(x) .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2563,19 +2788,23 @@ $(2LR + d + n + 1)^n |B_1| 2^{-in} M \lambda_j(x)$.
 Let $L \in \N$ with $L \geq 1$, $d \geq 0$ and $A \in \R$, and let
 \[
   D_{L,A} = 2 \|g\|_1 \, 2^L L^{L+1} A_+ \, (2R)^L , \qquad
-  C^{\mathrm f}_{L,d,A} = D_{L,A} \, (d + LR + n + 1)^n |B_1| ;
+  C^{\mathrm f}_{L,d,A} = D_{L,A} \, (d + LR + n + 1)^n |B_1| .
 \]
-then both are finite. For all $j < i$ and every smooth atom $a$ on $V$ of level $j$ and order
-$L$ with centre $c$, radius factor $d$ and constant $A$, almost everywhere
-\[
-  |(k_i * a)(x)| \leq D_{L,A} \, 2^{-(i-j)L} \, \mathbf 1_{\|x - c\| \leq (d + LR) 2^{-j}} .
-\]
-For all $j < i$, all coefficients $\lambda$, smooth atoms $a_{j,m}$ on $V$ of level $j$ and order
-$L$ with centres $c_{j,m}$, radius factor $d$ and constant $A$, and every $f : V \to \C$ with
-$f = \sum_m \lambda_{j,m} a_{j,m}$ almost everywhere, almost everywhere
-\[
-  |(k_i * f)(x)| \leq C^{\mathrm f}_{L,d,A} \, 2^{-(i-j)L} \, M \lambda_j(x) .
-\]
+\begin{enumerate}
+  \item $D_{L,A}$ and $C^{\mathrm f}_{L,d,A}$ are finite.
+  \item For all $j < i$ and every smooth atom $a$ on $V$ of level $j$ and order $L$ with centre
+  $c$, radius factor $d$ and constant $A$, for almost every $x \in V$,
+  \[
+    |(k_i * a)(x)| \leq D_{L,A} \, 2^{-(i-j)L} \, \mathbf 1_{\|x - c\| \leq (d + LR) 2^{-j}} .
+  \]
+  \item For all $j < i$, all coefficients $\lambda$, smooth atoms $a_{j,m}$ on $V$ of level $j$
+  and order $L$ with centres $c_{j,m}$, radius factor $d$ and constant $A$, and every
+  $f \colon V \to \C$ with $f = \sum_m \lambda_{j,m} a_{j,m}$ almost everywhere, for almost every
+  $x \in V$,
+  \[
+    |(k_i * f)(x)| \leq C^{\mathrm f}_{L,d,A} \, 2^{-(i-j)L} \, M \lambda_j(x) .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2659,16 +2888,18 @@ $2^{js} \lambda_j$ finish.
 \lean{Rd.enorm_cellCoef_one_le, Rd.lqNorm_cellCoefFun_le_lqNorm_maximalFunction}
 \leanok
 \uses{def:cell-atoms, lem:coefficients-maximal, lem:almost-diagonal-pointwise, lem:lq-basic}
-For every almost everywhere strongly measurable $u : V \to \C$, every $j \in \N$ and every
-$m \in \Z^n$, the coefficient $\lambda_{j,m}$ of $u$ with exponent $p = 1$
-(\Cref{def:cell-atoms}) satisfies $|\lambda_{j,m}| \leq 2^{jn} \int_{P_{j,m}} |u|$. For all
-almost everywhere strongly measurable $u_j : V \to \C$, $j \in \N$, the coefficients
-$\lambda_{j,m}$ of $u_j$ with exponent one satisfy, for every $0 < q \leq \infty$, every
-$s \in \R$ and every $x \in V$,
-\[
-  \|(2^{js} \lambda_j(x))_j\|_{\ell_q} \leq (2n + 1)^n |B_1| \,
-  \|(M(2^{js} |u_j|)(x))_j\|_{\ell_q} .
-\]
+\begin{enumerate}
+  \item For every almost everywhere strongly measurable $u \colon V \to \C$, every $j \in \N$ and
+  every $m \in \Z^n$, the coefficient $\lambda_{j,m}$ of $u$ with exponent $p = 1$
+  (\Cref{def:cell-atoms}) satisfies $|\lambda_{j,m}| \leq 2^{jn} \int_{P_{j,m}} |u|$.
+  \item Let $u_j \colon V \to \C$, $j \in \N$, be almost everywhere strongly measurable, and let
+  $\lambda_{j,m}$ be the coefficients of $u_j$ with exponent one. Then for every
+  $0 < q \leq \infty$, every $s \in \R$ and every $x \in V$,
+  \[
+    \|(2^{js} \lambda_j(x))_j\|_{\ell_q} \leq (2n + 1)^n |B_1| \,
+    \|(M(2^{js} |u_j|)(x))_j\|_{\ell_q} .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2731,12 +2962,15 @@ The bound (4) uses neither $L \geq 1$ nor the order $K$.
 \leanok
 \uses{thm:tl-atomic-synthesis, thm:tl-atomic-decomposition, thm:tl-local-means,
   thm:smooth-atomic-decomposition}
-For every $1 < p < \infty$, every $1 < q \leq \infty$, every $L \in \N$, every $0 < s < L$ and
-every $F \in L_p$, $F \in \TL{s}{p}{q}$ if and only if there are $\rho \geq 0$, $A \in \R$,
-complex coefficients $\lambda_{j,m}$, smooth atoms $a_{j,m}$ on $V$ of level $j$ and order $L$
-with centres $c_{j,m}$, radius factor $\rho$ and constant $A$, and $f_j \in L_p$ with
-$f_j = \sum_m \lambda_{j,m} a_{j,m}$ almost everywhere, $\sum_{j \leq J} f_j \to F$ in $L_p$ and
-$\|\lambda\|_{f^s_{p,q}} < \infty$.
+Let $1 < p < \infty$, $1 < q \leq \infty$, $L \in \N$, $0 < s < L$ and $F \in L_p$. Then
+$F \in \TL{s}{p}{q}$ if and only if there are $\rho \geq 0$, $A \in \R$, complex coefficients
+$\lambda_{j,m}$, smooth atoms $a_{j,m}$ on $V$ of level $j$ and order $L$ with centres $c_{j,m}$,
+radius factor $\rho$ and constant $A$, and functions $f_j \in L_p$ such that
+\begin{enumerate}
+  \item $f_j = \sum_m \lambda_{j,m} a_{j,m}$ almost everywhere, for every $j \in \N$;
+  \item $\sum_{j \leq J} f_j \to F$ in $L_p$ as $J \to \infty$;
+  \item $\|\lambda\|_{f^s_{p,q}} < \infty$.
+\end{enumerate}
 \end{corollary}
 
 \begin{proof}
@@ -2754,21 +2988,28 @@ the atoms of the decomposition are smooth of every order.
 \section{Triebel--Lizorkin spaces as interpolation spaces}
 \label{sec:tl-interpolation}
 
+In this section $V$ is a finite-dimensional real inner product space with Lebesgue measure,
+$1 \leq p < \infty$ and $L_p = L_p(V)$. $\TL{s}{p}{q}$ consists of the $f \in L_p$ with finite
+Triebel--Lizorkin quasi-norm $\|f\|_{F^s_{p,q}}$, built from the Littlewood--Paley kernels of
+the kernel $\Phi$ (\Cref{def:triebel-lizorkin}), and $\Besov{s}{p}{q}$ is the approximation space
+$A^s_q$ of the band-limited scheme in $L_p$ (\Cref{thm:lp-band}). A couple on $L_p$ is a pair
+$(N_0, N_1)$ of functions $L_p \to [0, \infty]$ (\Cref{def:couple}), and for $0 < \eta < 1$ and
+$1 \leq q \leq \infty$, $(N_0, N_1)_{\eta, q}$ is its real interpolation space of the continuous
+$K$-method, with $K(t, f) = \inf_{b} (N_0(f - b) + t N_1(b))$ (\Cref{def:couple-k-method}).
+
 The Besov sandwich (\Cref{thm:tl-besov-sandwich}) places the quasi-norm of $\TL{s}{p}{q}$
 between two Besov quasi-norms of the same smoothness, so the sandwich principle
 (\Cref{cor:approximation-space-sandwich}) identifies the real interpolation spaces of two
 Triebel--Lizorkin spaces, and of $L_p$ and one Triebel--Lizorkin space, with Besov spaces; see
 Triebel~\cite[Section~2.4]{TriebelInterpolation}. \Cref{sec:bessel-potential-interpolation}
-draws the same conclusion for the Bessel potential spaces in their own norms. In this section
-$1 \leq p < \infty$, and $\Besov{s}{p}{q}$ is the approximation space of the band-limited scheme
-in $L_p = L_p(V)$.
+draws the same conclusion for the Bessel potential spaces in their own norms.
 
 \begin{lemma}[The upper constant of the Besov sandwich is finite]
 \label{lem:tl-sandwich-constants}
 \lean{Rd.eight_mul_dyadicWeight_mul_eLpNorm_lpKernel_ne_top}
 \leanok
 \uses{thm:tl-besov-sandwich, lem:lp-kernels-basic}
-For every $s \in \R$, $8 \cdot 8^s \, \|\Phi\|_1 < \infty$.
+Let $s \in \R$. Then $8 \cdot 8^s \, \|\Phi\|_1 < \infty$.
 \end{lemma}
 
 \begin{proof}
@@ -2786,7 +3027,7 @@ The lower constant $2 (1 - 2^{-s})^{-1}$ is finite for every $s > 0$, since $2^{
   Rd.lpTriebelLizorkinCouple_norm1}
 \leanok
 \uses{def:couple, def:triebel-lizorkin}
-For all $s_0, s_1 \in \R$ and $q_0, q_1 \in [1, \infty]$, the couple
+Let $s_0, s_1 \in \R$ and $q_0, q_1 \in [1, \infty]$. The couple
 $(\TL{s_0}{p}{q_0}, \TL{s_1}{p}{q_1})$ on $L_p$ is
 $(\|\cdot\|_{F^{s_0}_{p,q_0}}, \|\cdot\|_{F^{s_1}_{p,q_1}})$, and the couple
 $(L_p, \TL{s_1}{p}{q_1})$ is $(\|\cdot\|_p, \|\cdot\|_{F^{s_1}_{p,q_1}})$.
@@ -2806,16 +3047,15 @@ Let $1 \leq p < \infty$, $0 < \eta < 1$, $q_0, q_1, q \in [1, \infty]$ and $f \i
     only if $f \in \Besov{(1 - \eta) s_0 + \eta s_1}{p}{q}$.
   \item For every $s_1 > 0$, $f \in (L_p, \TL{s_1}{p}{q_1})_{\eta, q}$ if and only if
     $f \in \Besov{\eta s_1}{p}{q}$.
-  \item For every $0 < s_0 < s_1$ and all $N_0, N_1 : L_p \to [0, \infty]$ and
+  \item Let $0 < s_0 < s_1$, and let $N_0, N_1 \colon L_p \to [0, \infty]$ be equivalent to the
+    quasi-norms of $\TL{s_0}{p}{q_0}$ and $\TL{s_1}{p}{q_1}$: there are
     $c_0, c_0', c_1, c_1' \in [0, \infty)$ with $N_i \leq c_i \|\cdot\|_{F^{s_i}_{p,q_i}}$ and
-    $\|\cdot\|_{F^{s_i}_{p,q_i}} \leq c_i' N_i$ for $i = 0, 1$, $f$ lies in the space of the
-    continuous $K$-method with $(\eta, q)$ of the couple $(N_0, N_1)$ if and only if
-    $f \in \Besov{(1 - \eta) s_0 + \eta s_1}{p}{q}$.
-  \item For every $s_1 > 0$ and all $N_1 : L_p \to [0, \infty]$ and $c_1, c_1' \in [0, \infty)$
-    with $N_1 \leq c_1 \|\cdot\|_{F^{s_1}_{p,q_1}}$ and
-    $\|\cdot\|_{F^{s_1}_{p,q_1}} \leq c_1' N_1$, $f$ lies in the space of the continuous
-    $K$-method with $(\eta, q)$ of the couple $(\|\cdot\|_p, N_1)$ if and only if
-    $f \in \Besov{\eta s_1}{p}{q}$.
+    $\|\cdot\|_{F^{s_i}_{p,q_i}} \leq c_i' N_i$ for $i = 0, 1$. Then
+    $f \in (N_0, N_1)_{\eta, q}$ if and only if $f \in \Besov{(1 - \eta) s_0 + \eta s_1}{p}{q}$.
+  \item Let $s_1 > 0$, and let $N_1 \colon L_p \to [0, \infty]$ and $c_1, c_1' \in [0, \infty)$
+    satisfy $N_1 \leq c_1 \|\cdot\|_{F^{s_1}_{p,q_1}}$ and
+    $\|\cdot\|_{F^{s_1}_{p,q_1}} \leq c_1' N_1$. Then $f \in (\|\cdot\|_p, N_1)_{\eta, q}$ if and
+    only if $f \in \Besov{\eta s_1}{p}{q}$.
 \end{enumerate}
 \end{theorem}
 
@@ -2832,6 +3072,15 @@ the same spaces (\Cref{cor:comparable-couples}).
 \section{Triebel--Lizorkin spaces on the torus as interpolation spaces}
 \label{sec:torus-tl-interpolation}
 
+In this section $d$ is a finite index set with $\#d$ elements, $\T^d = (\R/\Z)^d$ carries its
+Haar probability measure, and $1 \leq p < \infty$. $\TL{s}{p}{q}(\T^d)$ consists of the
+$f \in L_p(\T^d)$ with finite quasi-norm $\|f\|_{F^s_{p,q}}$, built from the Littlewood--Paley
+kernels of the kernel $\Phi$ (\Cref{def:torus-triebel-lizorkin}), and $\Besov{s}{p}{q}(\T^d)$ is
+the approximation space $A^s_q$ of the trigonometric polynomials in $L_p(\T^d)$. For a couple
+$(N_0, N_1)$ of functions $L_p(\T^d) \to [0, \infty]$ (\Cref{def:couple}), $0 < \eta < 1$ and
+$1 \leq q \leq \infty$, $(N_0, N_1)_{\eta, q}$ is the real interpolation space of the continuous
+$K$-method (\Cref{def:couple-k-method}).
+
 The Besov sandwich on the torus (\Cref{thm:torus-tl-besov-sandwich}) places the quasi-norm of
 $\TL{s}{p}{q}(\T^d)$ between two Besov quasi-norms of the trigonometric polynomials, and the
 sandwich principle (\Cref{cor:approximation-space-sandwich}) gives the torus form of
@@ -2842,13 +3091,13 @@ sandwich principle (\Cref{cor:approximation-space-sandwich}) gives the torus for
 \lean{Torus.periodicTriebelLizorkinBesovConst, Torus.periodicBesovTriebelLizorkinConst}
 \leanok
 \uses{thm:torus-tl-besov-sandwich}
-For every $s \in \R$,
+For $s \in \R$ let
 \[
   K_{d,s} = 2 (\#d + 1) \, 2^{(\#d + 1) s} \, \|\Phi\|_1
   \quad \text{and} \quad
   K'_s = 2 \cdot 2^s (1 - 2^{-s})^{-1} ,
 \]
-the constants of the two bounds of \Cref{thm:torus-tl-besov-sandwich}.
+the constants of the bounds (2) and (3) of \Cref{thm:torus-tl-besov-sandwich}.
 \end{definition}
 
 \begin{lemma}[The constants on the torus are finite]
@@ -2857,7 +3106,7 @@ the constants of the two bounds of \Cref{thm:torus-tl-besov-sandwich}.
   Torus.periodicBesovTriebelLizorkinConst_ne_top}
 \leanok
 \uses{def:torus-tl-sandwich-consts, lem:lp-kernels-basic}
-For every $s \in \R$, $K_{d,s} < \infty$, and for every $s > 0$, $K'_s < \infty$.
+Let $s \in \R$. Then $K_{d,s} < \infty$, and $K'_s < \infty$ if $s > 0$.
 \end{lemma}
 
 \begin{proof}
@@ -2872,7 +3121,7 @@ $\Phi$ is integrable (\Cref{lem:lp-kernels-basic}), and $2^{-s} < 1$ for $s > 0$
   Torus.periodicLpTriebelLizorkinCouple_norm0, Torus.periodicLpTriebelLizorkinCouple_norm1}
 \leanok
 \uses{def:couple, def:torus-triebel-lizorkin}
-For every $1 \leq p < \infty$, all $s_0, s_1 \in \R$ and $q_0, q_1 \in [1, \infty]$, the couple
+Let $1 \leq p < \infty$, $s_0, s_1 \in \R$ and $q_0, q_1 \in [1, \infty]$. The couple
 $(\TL{s_0}{p}{q_0}(\T^d), \TL{s_1}{p}{q_1}(\T^d))$ on $L_p(\T^d)$ is
 $(\|\cdot\|_{F^{s_0}_{p,q_0}}, \|\cdot\|_{F^{s_1}_{p,q_1}})$, and the couple
 $(L_p(\T^d), \TL{s_1}{p}{q_1}(\T^d))$ is $(\|\cdot\|_p, \|\cdot\|_{F^{s_1}_{p,q_1}})$.
@@ -2933,6 +3182,20 @@ $\Sob{1}{p}$ (\Cref{ch:sobolev-domains}).
 \section{Dilation families and the H\"ormander condition}
 \label{sec:dilation-families}
 
+In this section $V$ is a finite-dimensional real inner product space of dimension $n$ with
+Lebesgue measure, $\Delta_v F(x) = F(x + v) - F(x)$, and $\delta_c F = F_c$, with
+$F_c(x) = c^n F(c x)$, denotes the dilation by $c$, which keeps it apart from the kernels
+$\Phi_k = \delta_{2^k} \Phi$. The Littlewood--Paley kernel $\Phi$ has $\widehat\Phi = \chi_{1,2}$,
+a smooth cut-off with values in $[0, 1]$ that is $1$ on the closed unit ball and $0$ outside the
+ball of radius $2$, and $\psi_0 = \Phi_0$, $\psi_j = \Phi_j - \Phi_{j-1}$ for $j \geq 1$
+(\Cref{def:lp-kernels}). For a Schwartz function $G$ and $k, l, r, N, M \in \N$,
+$\|G\|_{k,l} = \sup_x \|x\|^k \|D^l G(x)\|$ are its seminorms,
+$C_{G,r,N} = 2^N (\|G\|_{0,r} + \|G\|_{N,r})$ is its decay constant (\Cref{lem:schwartz-decay}),
+$I_M = \int_V (1 + \|u\|)^{-M} \, du$, and $T_{G,r,N} = C_{G,0,N+r+n+1} \, I_{n+1}$ is its tail
+constant (\Cref{lem:schwartz-tails}). Inverses and minima of the quantities $2^j \|y\|$ are taken
+in $[0, \infty]$, with $0^{-1} = \infty$ and $\infty^{-1} = 0$; so at $y = 0$ the bounds below
+read $0 \leq 0$ or $0 \leq \infty$.
+
 The Sobolev spaces $\Sob{m}{p}(V)$ and the Bessel potential spaces for $1 < p < \infty$ rest on
 vector-valued singular integrals whose kernels are families $\theta_j = (G_j)_{2^j}$,
 $j \in \N$, of dilated Schwartz functions $G_j$ with Schwartz seminorms bounded uniformly in
@@ -2947,12 +3210,7 @@ function theorem are such families. The H\"ormander condition for kernels with v
 Hilbert space, here $\ell_2$, is the hypothesis of the theory of vector-valued singular
 integrals of Benedek, Calder\'on and Panzone~\cite{BenedekCalderonPanzone}, which extends
 H\"ormander's condition for scalar kernels~\cite{Hormander1960}; see also
-Stein~\cite{SteinSingular}. Throughout, $C_{G,r,N}$, $T_{G,r,N}$ and
-$I_M$ are the constants of \Cref{lem:schwartz-decay} and \Cref{lem:schwartz-tails},
-$\Delta_v F(x) = F(x + v) - F(x)$, and $\delta_c F = F_c$ denotes the dilation by $c$, which
-keeps it apart from the kernels $\Phi_k = \delta_{2^k} \Phi$. Inverses and minima of the
-quantities $2^j \|y\|$ are taken in $[0, \infty]$, with $0^{-1} = \infty$ and
-$\infty^{-1} = 0$; so at $y = 0$ the bounds below read $0 \leq 0$ or $0 \leq \infty$.
+Stein~\cite{SteinSingular}.
 
 \begin{definition}[Dilation, reflection and conjugation of Schwartz functions]
 \label{def:schwartz-dilate}
@@ -2974,12 +3232,15 @@ the real-linear conjugation with $G$ (Mathlib's \texttt{SchwartzMap.\allowbreak 
   Rd.iteratedLineDerivOp_schwartzDilate}
 \leanok
 \uses{def:schwartz-dilate}
-Let $c \neq 0$ be real. For every finite family $(G_i)$ of Schwartz functions,
-$(\sum_i G_i)_c = \sum_i (G_i)_c$. For every Schwartz function $G$, every $v \in V$, every
-$k \in \N$ and all $w \in V^k$,
-\[
-  \partial_v (G_c) = c \, (\partial_v G)_c , \qquad \partial^w (G_c) = c^k (\partial^w G)_c .
-\]
+Let $c \neq 0$ be real.
+\begin{enumerate}
+  \item For every finite family $(G_i)$ of Schwartz functions, $(\sum_i G_i)_c = \sum_i (G_i)_c$.
+  \item For every Schwartz function $G$, every $v \in V$, every $k \in \N$ and all $w \in V^k$,
+  with the iterated directional derivative $\partial^w$,
+  \[
+    \partial_v (G_c) = c \, (\partial_v G)_c , \qquad \partial^w (G_c) = c^k (\partial^w G)_c .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -2995,7 +3256,7 @@ Induction on $k$ gives the second identity; the first holds since $G \mapsto G_c
 \lean{Rd.dilate_sub}
 \leanok
 \uses{lem:dilate}
-For all functions $F, G : V \to \C$ and every real $c$, $(F - G)_c = F_c - G_c$.
+Let $F, G \colon V \to \C$ and $c \in \R$. Then $(F - G)_c = F_c - G_c$.
 \end{lemma}
 
 \begin{proof}
@@ -3009,9 +3270,9 @@ The identity holds pointwise.
   Rd.familyTailConst, Rd.familyTailConst_ne_top}
 \leanok
 \uses{lem:schwartz-decay, lem:schwartz-tails}
-A family $(G_j)_{j \in \N}$ of Schwartz functions is uniformly Schwartz with bounds
-$A = (A_{k,l})_{k, l \in \N}$ if $\sup_x \|x\|^k \|D^l G_j(x)\| \leq A_{k,l}$ for all
-$j, k, l \in \N$. For all $r, N \in \N$ let $C_{A,r,N} = 2^N (A_{0,r} + A_{N,r})$ and
+A family $(G_j)_{j \in \N}$ of Schwartz functions is \emph{uniformly Schwartz} with bounds
+$A = (A_{k,l})_{k, l \in \N}$ if $\|G_j\|_{k,l} = \sup_x \|x\|^k \|D^l G_j(x)\| \leq A_{k,l}$ for
+all $j, k, l \in \N$. For all $r, N \in \N$ let $C_{A,r,N} = 2^N (A_{0,r} + A_{N,r})$ and
 $T_{A,r,N} = C_{A,0,N+r+n+1} \, I_{n+1}$; both are finite.
 \end{definition}
 
@@ -3022,14 +3283,16 @@ $T_{A,r,N} = C_{A,0,N+r+n+1} \, I_{n+1}$; both are finite.
   Rd.tailConst_le_familyTailConst}
 \leanok
 \uses{def:uniform-schwartz}
-For every uniform family $(G_j)$ with bounds $A$ and all $j, r, N \in \N$,
-$C_{G_j,r,N} \leq C_{A,r,N}$ and $T_{G_j,r,N} \leq T_{A,r,N}$. For every Schwartz function $G$,
-the constant family $(G)_j$ is uniformly Schwartz with bounds
-$A_{k,l} = \sup_x \|x\|^k \|D^l G(x)\|$. For every finite nonempty set $S$
-of Schwartz functions and every family $(G_j)$ with $G_j \in S$ for every $j$, $(G_j)$ is
-uniformly Schwartz with bounds $A_{k,l} = \max_{g \in S} \sup_x \|x\|^k \|D^l g(x)\|$; in
-particular for $S = \{G^0, G^1\}$ with
-$A_{k,l} = \max(\sup_x \|x\|^k \|D^l G^0(x)\|, \sup_x \|x\|^k \|D^l G^1(x)\|)$.
+\begin{enumerate}
+  \item For every uniform family $(G_j)$ with bounds $A$ and all $j, r, N \in \N$,
+  $C_{G_j,r,N} \leq C_{A,r,N}$ and $T_{G_j,r,N} \leq T_{A,r,N}$.
+  \item For every Schwartz function $G$, the constant family $(G)_j$ is uniformly Schwartz with
+  bounds $A_{k,l} = \|G\|_{k,l}$.
+  \item For every finite nonempty set $S$ of Schwartz functions and every family $(G_j)$ with
+  $G_j \in S$ for every $j$, $(G_j)$ is uniformly Schwartz with bounds
+  $A_{k,l} = \max_{g \in S} \|g\|_{k,l}$; in particular for $S = \{G^0, G^1\}$ with
+  $A_{k,l} = \max(\|G^0\|_{k,l}, \|G^1\|_{k,l})$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3042,10 +3305,13 @@ The constants increase with the seminorms.
 \lean{Rd.IsUniformSchwartz.nonneg, Rd.IsUniformSchwartz.of_forall_ge_eq}
 \leanok
 \uses{def:uniform-schwartz}
-For every uniform family $(G_j)$ with bounds $A$, $A_{k,l} \geq 0$ for all $k, l \in \N$. For
-every $N \in \N$ and every family $(G'_j)$ of Schwartz functions with $G'_j = G_j$ for every
-$j \geq N$, $(G'_j)$ is uniformly Schwartz with bounds
-$\max \bigl( A_{k,l}, \sum_{i < N} \sup_x \|x\|^k \|D^l G'_i(x)\| \bigr)$.
+Let $(G_j)$ be a uniform family with bounds $A$.
+\begin{enumerate}
+  \item $A_{k,l} \geq 0$ for all $k, l \in \N$.
+  \item For every $N \in \N$ and every family $(G'_j)$ of Schwartz functions with $G'_j = G_j$
+  for every $j \geq N$, $(G'_j)$ is uniformly Schwartz with bounds
+  $\max \bigl( A_{k,l}, \sum_{i < N} \|G'_i\|_{k,l} \bigr)$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3071,9 +3337,13 @@ bounds $A$ let $M_A = C_{A,1,n+1} \, I_{n+1}$; both are finite.
 \leanok
 \uses{def:gradient-mass, lem:schwartz-decay, lem:schwartz-differences,
   lem:uniform-schwartz-constants}
-For every Schwartz function $G$, all $r, N \in \N$ and all $x, v \in V$,
-$\|D^r G(x)\| \leq C_{G,r,N} (1 + \|x\|)^{-N}$ and $\int |\partial_v G| \leq \|v\| \, M_G$. For
-every uniform family $(G_j)$ with bounds $A$ and every $j \in \N$, $M_{G_j} \leq M_A$.
+\begin{enumerate}
+  \item For every Schwartz function $G$, all $r, N \in \N$ and every $x \in V$,
+  $\|D^r G(x)\| \leq C_{G,r,N} (1 + \|x\|)^{-N}$.
+  \item For every Schwartz function $G$ and every $v \in V$,
+  $\int |\partial_v G| \leq \|v\| \, M_G$.
+  \item For every uniform family $(G_j)$ with bounds $A$ and every $j \in \N$, $M_{G_j} \leq M_A$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3089,7 +3359,7 @@ $N = n + 1$, integration gives the second. The third follows from
 \lean{Rd.lintegral_enorm_dilate_sub_le_mul}
 \leanok
 \uses{lem:gradient-mass, lem:dilate, lem:rd-differences, lem:schwartz-differences-lp}
-For every Schwartz function $G$, every $j \in \N$ and every $y \in V$,
+Let $G$ be a Schwartz function, $j \in \N$ and $y \in V$. Then
 \[
   \int_V |G_{2^j}(x - y) - G_{2^j}(x)| \, dx \leq M_G \, 2^j \|y\| .
 \]
@@ -3109,7 +3379,7 @@ $\|\partial_{-2^j y} G\|_1 \leq 2^j \|y\| \, M_G$ (\Cref{lem:gradient-mass}).
 \lean{Rd.inv_one_add_ofReal_two_pow_mul_le, Rd.setLIntegral_enorm_dilate_sub_le_inv}
 \leanok
 \uses{lem:schwartz-tails}
-For every Schwartz function $G$, every $j \in \N$ and every $y \in V$,
+Let $G$ be a Schwartz function, $j \in \N$ and $y \in V$. Then
 \[
   \int_{\{\|x\| > 2\|y\|\}} |G_{2^j}(x - y) - G_{2^j}(x)| \, dx \leq
   2 \, T_{G,0,1} \, (2^j \|y\|)^{-1} .
@@ -3140,12 +3410,14 @@ $A$ let $H_A = M_A + 2 \, T_{A,0,1}$; both are finite.
 \leanok
 \uses{def:hormander-const, lem:hormander-short, lem:hormander-long, lem:gradient-mass,
   lem:uniform-schwartz-constants}
-For every Schwartz function $G$, every $j \in \N$ and every $y \in V$,
-\[
-  \int_{\{\|x\| > 2\|y\|\}} |G_{2^j}(x - y) - G_{2^j}(x)| \, dx \leq
-  H_G \min\bigl(2^j \|y\|, (2^j \|y\|)^{-1}\bigr) .
-\]
-For every uniform family $(G_j)$ with bounds $A$ and every $j \in \N$, $H_{G_j} \leq H_A$.
+\begin{enumerate}
+  \item For every Schwartz function $G$, every $j \in \N$ and every $y \in V$,
+  \[
+    \int_{\{\|x\| > 2\|y\|\}} |G_{2^j}(x - y) - G_{2^j}(x)| \, dx \leq
+    H_G \min\bigl(2^j \|y\|, (2^j \|y\|)^{-1}\bigr) .
+  \]
+  \item For every uniform family $(G_j)$ with bounds $A$ and every $j \in \N$, $H_{G_j} \leq H_A$.
+\end{enumerate}
 \end{proposition}
 
 \begin{proof}
@@ -3161,7 +3433,7 @@ comparison of the constants follows from \Cref{lem:gradient-mass} and
 \lean{Rd.lintegral_lqNorm_sub_le}
 \leanok
 \uses{prop:hormander-one-dilate, lem:dyadic-min-sum, def:lq-norm, lem:lq-basic}
-For every uniform family $(G_j)$ with bounds $A$, $\theta_j = (G_j)_{2^j}$, and every
+Let $(G_j)$ be a uniform family with bounds $A$, and let $\theta_j = (G_j)_{2^j}$. Then for every
 $y \in V$,
 \[
   \int_{\{\|x\| > 2\|y\|\}} \|(\theta_j(x - y) - \theta_j(x))_j\|_{\ell_2} \, dx \leq 4 H_A .
@@ -3181,14 +3453,16 @@ the $j$-th integral is at most $H_A \min(2^j \|y\|, (2^j \|y\|)^{-1})$
 \lean{Rd.IsCZFamily}
 \leanok
 \uses{def:lq-norm}
-For all $B, H \in [0, \infty]$, a family $(\theta_j)_{j \in \N}$ of functions $V \to \C$ is a
-Calder\'on--Zygmund family with Fourier overlap $B$ and H\"ormander constant $H$ if every
-$\theta_j$ is integrable, continuous and bounded with integrable Fourier transform, if
-$\sum_j |\widehat{\theta_j}(\xi)|^2 \leq B$ for every $\xi \in V$, and if
-\[
-  \int_{\{\|x\| > 2\|y\|\}} \|(\theta_j(x - y) - \theta_j(x))_j\|_{\ell_2} \, dx \leq H
-\]
-for every $y \in V$.
+Let $B, H \in [0, \infty]$. A family $(\theta_j)_{j \in \N}$ of functions $V \to \C$ is a
+\emph{Calder\'on--Zygmund family with Fourier overlap $B$ and H\"ormander constant $H$} if
+\begin{enumerate}
+  \item every $\theta_j$ is integrable, continuous and bounded with integrable Fourier transform;
+  \item $\sum_j |\widehat{\theta_j}(\xi)|^2 \leq B$ for every $\xi \in V$;
+  \item for every $y \in V$,
+  \[
+    \int_{\{\|x\| > 2\|y\|\}} \|(\theta_j(x - y) - \theta_j(x))_j\|_{\ell_2} \, dx \leq H .
+  \]
+\end{enumerate}
 \end{definition}
 
 \begin{lemma}[Larger constants]
@@ -3196,7 +3470,7 @@ for every $y \in V$.
 \lean{Rd.IsCZFamily.mono}
 \leanok
 \uses{def:cz-family}
-For all $B \leq B'$ and $H \leq H'$ in $[0, \infty]$, every Calder\'on--Zygmund family with
+Let $B \leq B'$ and $H \leq H'$ in $[0, \infty]$. Then every Calder\'on--Zygmund family with
 overlap $B$ and H\"ormander constant $H$ is a Calder\'on--Zygmund family with overlap $B'$ and
 H\"ormander constant $H'$.
 \end{lemma}
@@ -3211,11 +3485,13 @@ Both conditions are upper bounds.
 \lean{Rd.fourier_conj_comp_neg, Rd.IsCZFamily.adjoint}
 \leanok
 \uses{def:cz-family, lem:fourier-conjugation}
-For every function $\theta : V \to \C$ and every $\xi \in V$, the Fourier transform of
-$x \mapsto \overline{\theta(-x)}$ at $\xi$ is $\overline{\widehat\theta(\xi)}$. For every
-Calder\'on--Zygmund family $(\theta_j)$ with overlap $B$ and H\"ormander constant $H$, the
-family $\theta_j^*(x) = \overline{\theta_j(-x)}$ is a Calder\'on--Zygmund family with overlap
-$B$ and H\"ormander constant $H$.
+\begin{enumerate}
+  \item For every function $\theta \colon V \to \C$ and every $\xi \in V$, the Fourier transform
+  of $x \mapsto \overline{\theta(-x)}$ at $\xi$ is $\overline{\widehat\theta(\xi)}$.
+  \item For every Calder\'on--Zygmund family $(\theta_j)$ with overlap $B$ and H\"ormander
+  constant $H$, the family $\theta_j^*(x) = \overline{\theta_j(-x)}$ is a Calder\'on--Zygmund
+  family with overlap $B$ and H\"ormander constant $H$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3236,10 +3512,9 @@ integral of $(\theta_j)$ at $-y$.
 \leanok
 \uses{def:cz-family, thm:hormander-dilation-family, lem:dilate, lem:fourier-dilate,
   lem:lp-kernels-basic}
-For every uniform family $(G_j)$ with bounds $A$ and every $B \in [0, \infty]$ such that
-$\theta_j = (G_j)_{2^j}$ satisfies $\sum_j |\widehat{\theta_j}(\xi)|^2 \leq B$ for every
-$\xi \in V$, $(\theta_j)$ is a Calder\'on--Zygmund family with overlap $B$ and H\"ormander
-constant $4 H_A$.
+Let $(G_j)$ be a uniform family with bounds $A$, let $\theta_j = (G_j)_{2^j}$, and let
+$B \in [0, \infty]$ with $\sum_j |\widehat{\theta_j}(\xi)|^2 \leq B$ for every $\xi \in V$. Then
+$(\theta_j)$ is a Calder\'on--Zygmund family with overlap $B$ and H\"ormander constant $4 H_A$.
 \end{theorem}
 
 \begin{proof}
@@ -3256,14 +3531,17 @@ H\"ormander condition is \Cref{thm:hormander-dilation-family}.
 \leanok
 \uses{lem:uniform-schwartz-exceptions, thm:cz-family-dilation, lem:fourier-dilate,
   def:cz-family, def:hormander-const, lem:tsum-changed-terms}
-For every Schwartz function
-$G$, every real $c > 0$ and every $\xi \in V$,
-$|\widehat{G_c}(\xi)| \leq \|\widehat G\|_{0,0}$. Let $(G_j)$ be a uniform family of Schwartz
-functions with bounds $A$ such that $\sum_j |\widehat{(G_j)_{2^j}}(\xi)|^2 \leq B$ for every
-$\xi \in V$, let $N \in \N$, and let $(G'_j)$ be Schwartz functions with $G'_j = G_j$ for every
-$j \geq N$. Then $((G'_j)_{2^j})_j$ is a Calder\'on--Zygmund family with overlap
-$B + \sum_{i < N} \|\widehat{G'_i}\|_{0,0}^2$ and H\"ormander constant $4 H_{A'}$, where
-$A'_{k,l} = \max\bigl(A_{k,l}, \sum_{i < N} \|G'_i\|_{k,l}\bigr)$.
+\begin{enumerate}
+  \item For every Schwartz function $G$, every real $c > 0$ and every $\xi \in V$,
+  $|\widehat{G_c}(\xi)| \leq \|\widehat G\|_{0,0} = \sup |\widehat G|$.
+  \item Let $B \in [0, \infty]$, let $(G_j)$ be a uniform family of Schwartz functions with
+  bounds $A$ such that
+  $\sum_j |\widehat{(G_j)_{2^j}}(\xi)|^2 \leq B$ for every $\xi \in V$, let $N \in \N$, and let
+  $(G'_j)$ be Schwartz functions with $G'_j = G_j$ for every $j \geq N$. Then
+  $((G'_j)_{2^j})_j$ is a Calder\'on--Zygmund family with overlap
+  $B + \sum_{i < N} \|\widehat{G'_i}\|_{0,0}^2$ and H\"ormander constant $4 H_{A'}$, where
+  $A'_{k,l} = \max\bigl(A_{k,l}, \sum_{i < N} \|G'_i\|_{k,l}\bigr)$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3283,10 +3561,13 @@ first claim and \Cref{lem:tsum-changed-terms} bound its overlap, and
   Rd.norm_fourier_dilatedLpKernel_sub_le_one}
 \leanok
 \uses{def:lp-kernels, lem:lp-kernels-frequency, lem:lp-kernels-basic}
-For all $k, l \in \N$ and every $\xi \in V$: $\widehat{\Phi_k}(\xi) = 1$ if
-$\|\xi\| \leq 2^k$, $\widehat{\Phi_k}(\xi) = 0$ if $\|\xi\| \geq 2^{k+1}$,
-$\widehat{\Phi_k}(\xi)$ is a real number in $[0, 1]$, $|\widehat{\Phi_k}(\xi)| \leq 1$ and
-$|\widehat{\Phi_k}(\xi) - \widehat{\Phi_l}(\xi)| \leq 1$.
+Let $k, l \in \N$ and $\xi \in V$.
+\begin{enumerate}
+  \item $\widehat{\Phi_k}(\xi) = 1$ if $\|\xi\| \leq 2^k$, and $\widehat{\Phi_k}(\xi) = 0$ if
+  $\|\xi\| \geq 2^{k+1}$.
+  \item $\widehat{\Phi_k}(\xi)$ is a real number in $[0, 1]$, and $|\widehat{\Phi_k}(\xi)| \leq 1$.
+  \item $|\widehat{\Phi_k}(\xi) - \widehat{\Phi_l}(\xi)| \leq 1$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3302,8 +3583,9 @@ vanishes outside the ball of radius $2$ (\Cref{lem:lp-kernels-basic}).
 \leanok
 \uses{def:lp-kernels, def:schwartz-dilate}
 Let $G^{\psi}_0 = \Phi$ and $G^{\psi}_j = \Phi - \delta_{1/2} \Phi$ for $j \geq 1$, and for
-all $k, l \in \N$ let $A^{\psi}_{k,l} \geq 0$ be the larger of the seminorms
-$\sup_x \|x\|^k \|D^l \Phi(x)\|$ and $\sup_x \|x\|^k \|D^l (\Phi - \delta_{1/2} \Phi)(x)\|$.
+all $k, l \in \N$ let
+$A^{\psi}_{k,l} = \max\bigl(\|\Phi\|_{k,l}, \|\Phi - \delta_{1/2} \Phi\|_{k,l}\bigr) \geq 0$, the
+larger of the two seminorms.
 \end{definition}
 
 \begin{lemma}[The blocks form a uniform family]
@@ -3312,8 +3594,10 @@ $\sup_x \|x\|^k \|D^l \Phi(x)\|$ and $\sup_x \|x\|^k \|D^l (\Phi - \delta_{1/2} 
   Rd.isUniformSchwartz_lpBlockKernelBase}
 \leanok
 \uses{def:psi-base, lem:dilate-sub-l1, def:moment-kernel, lem:uniform-schwartz-constants}
-For every $j \in \N$, $\psi_j = (G^{\psi}_j)_{2^j}$, a Schwartz function, and $(G^{\psi}_j)$ is
-uniformly Schwartz with bounds $A^{\psi}$.
+\begin{enumerate}
+  \item For every $j \in \N$, $\psi_j = (G^{\psi}_j)_{2^j}$, a Schwartz function.
+  \item The family $(G^{\psi}_j)$ is uniformly Schwartz with bounds $A^{\psi}$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3330,8 +3614,11 @@ $\Phi - \delta_{1/2} \Phi$ (\Cref{lem:uniform-schwartz-constants}).
 \lean{Rd.tsum_fourier_lpBlockKernel_sq_le, Rd.isCZFamily_lpBlockKernel}
 \leanok
 \uses{lem:psi-base, prop:bessel-lp-weights, thm:cz-family-dilation}
-For every $\xi \in V$, $\sum_j |\widehat{\psi_j}(\xi)|^2 \leq 2$, and $(\psi_j)$ is a
-Calder\'on--Zygmund family with overlap $2$ and H\"ormander constant $4 H_{A^{\psi}}$.
+\begin{enumerate}
+  \item For every $\xi \in V$, $\sum_j |\widehat{\psi_j}(\xi)|^2 \leq 2$.
+  \item $(\psi_j)$ is a Calder\'on--Zygmund family with overlap $2$ and H\"ormander constant
+  $4 H_{A^{\psi}}$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -3350,9 +3637,12 @@ nonzero at $\xi$, each of modulus at most $1$. \Cref{thm:cz-family-dilation} and
 Let $\tilde\psi_0 = \Phi_1$, $\tilde\psi_1 = \Phi_2$ and
 $\tilde\psi_j = \Phi_{j+1} - \Phi_{j-2}$ for $j \geq 2$. Let
 $\tilde G_0 = \tilde G_1 = \delta_2 \Phi$ and $\tilde G_j = \delta_2 \Phi - \delta_{1/4} \Phi$ for
-$j \geq 2$, and for all $k, l \in \N$ let $\tilde A_{k,l} \geq 0$ be the larger of the seminorms
-$\sup_x \|x\|^k \|D^l \delta_2 \Phi(x)\|$ and
-$\sup_x \|x\|^k \|D^l (\delta_2 \Phi - \delta_{1/4} \Phi)(x)\|$.
+$j \geq 2$, and for all $k, l \in \N$ let
+\[
+  \tilde A_{k,l} = \max\bigl(\|\delta_2 \Phi\|_{k,l},
+  \|\delta_2 \Phi - \delta_{1/4} \Phi\|_{k,l}\bigr) \geq 0 ,
+\]
+the larger of the two seminorms.
 \end{definition}
 
 \begin{lemma}[Properties of the synthesis kernels]
@@ -3364,10 +3654,14 @@ $\sup_x \|x\|^k \|D^l (\delta_2 \Phi - \delta_{1/4} \Phi)(x)\|$.
 \leanok
 \uses{def:psi-dual, lem:dilate-sub-l1, def:moment-kernel, lem:uniform-schwartz-constants,
   lem:dilate, lem:fourier-dilate, lem:lp-kernels-basic, lem:fourier-conv}
-For every $j \in \N$, $\tilde\psi_j = (\tilde G_j)_{2^j}$; $(\tilde G_j)$ is uniformly Schwartz with
-bounds $\tilde A$; $\tilde\psi_j$ is integrable, continuous and bounded with integrable Fourier
-transform; $\|\tilde\psi_j\|_1 \leq 2 \|\Phi\|_1$; and
-$\widehat{\tilde\psi_{j+2}} = \widehat{\Phi_{j+3}} - \widehat{\Phi_j}$.
+\begin{enumerate}
+  \item For every $j \in \N$, $\tilde\psi_j = (\tilde G_j)_{2^j}$.
+  \item $(\tilde G_j)$ is uniformly Schwartz with bounds $\tilde A$.
+  \item For every $j \in \N$, $\tilde\psi_j$ is integrable, continuous and bounded with integrable
+  Fourier transform, and $\|\tilde\psi_j\|_1 \leq 2 \|\Phi\|_1$.
+  \item For every $j \in \N$,
+  $\widehat{\tilde\psi_{j+2}} = \widehat{\Phi_{j+3}} - \widehat{\Phi_j}$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3404,11 +3698,14 @@ $\widehat{\tilde\psi_j}(\xi) = 1$. The convolution identity follows by \Cref{lem
   Rd.lt_norm_of_fourier_dualLpBlockKernel_ne_zero, Rd.mem_Icc_of_fourier_dualLpBlockKernel_ne_zero}
 \leanok
 \uses{lem:psi-dual-basic, lem:fourier-phi-values, lem:lp-kernels-frequency}
-For every $j \in \N$ and every $\xi \in V$, $|\widehat{\tilde\psi_j}(\xi)| \leq 1$, and if
-$\widehat{\tilde\psi_j}(\xi) \neq 0$, then $\|\xi\| < 2^{j+2}$, and $\|\xi\| > 2^{j-2}$ for
-$j \geq 2$. For all $a, j \in \N$ and every $\xi \in V$ with $\|\xi\| < 2^{a+1}$ and
-$\|\xi\| \geq 2^{i+1}$ for every $i < a$, if $\widehat{\tilde\psi_j}(\xi) \neq 0$, then
-$a - 1 \leq j \leq a + 2$.
+\begin{enumerate}
+  \item For every $j \in \N$ and every $\xi \in V$, $|\widehat{\tilde\psi_j}(\xi)| \leq 1$.
+  \item For every $j \in \N$ and every $\xi \in V$ with $\widehat{\tilde\psi_j}(\xi) \neq 0$,
+  $\|\xi\| < 2^{j+2}$, and $\|\xi\| > 2^{j-2}$ if $j \geq 2$.
+  \item Let $a \in \N$ and $\xi \in V$ with $\|\xi\| < 2^{a+1}$ and $\|\xi\| \geq 2^{i+1}$ for
+  every $i < a$. Then $a - 1 \leq j \leq a + 2$ for every $j \in \N$ with
+  $\widehat{\tilde\psi_j}(\xi) \neq 0$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3424,8 +3721,11 @@ minimality of $a$, and for $j \geq 2$, $2^{j-2} < \|\xi\| < 2^{a+1}$, so $j \leq
 \lean{Rd.tsum_fourier_dualLpBlockKernel_sq_le, Rd.isCZFamily_dualLpBlockKernel}
 \leanok
 \uses{lem:psi-dual-basic, lem:psi-dual-frequency, thm:cz-family-dilation}
-For every $\xi \in V$, $\sum_j |\widehat{\tilde\psi_j}(\xi)|^2 \leq 4$, and $(\tilde\psi_j)$ is a
-Calder\'on--Zygmund family with overlap $4$ and H\"ormander constant $4 H_{\tilde A}$.
+\begin{enumerate}
+  \item For every $\xi \in V$, $\sum_j |\widehat{\tilde\psi_j}(\xi)|^2 \leq 4$.
+  \item $(\tilde\psi_j)$ is a Calder\'on--Zygmund family with overlap $4$ and H\"ormander constant
+  $4 H_{\tilde A}$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -3439,20 +3739,27 @@ give the rest.
 \section{The adjoint of a convolution}
 \label{sec:convolution-adjoint}
 
+In this section $V$ is a finite-dimensional real inner product space with Lebesgue measure,
+$(K * f)(x) = \int_V K(y) f(x - y) \, dy$ is the convolution (\Cref{def:conv}), and for
+$v \in V^k$, $\partial^v$ is the iterated directional derivative in the directions
+$v_1, \dots, v_k$, the identity for $k = 0$ (\Cref{sec:schwartz-cutoff}). A function $g$ is the
+weak derivative $\partial^v f$ on an open set $\Omega$ if $f$ and $g$ are locally integrable on
+$\Omega$ and $\int_V \varphi \, g = (-1)^k \int_V (\partial^v \varphi) \, f$ for every test
+function $\varphi$ of $\Omega$ (\Cref{def:weak-line-derivative},
+\Cref{lem:weak-derivative-integral}).
+
 The strong type for $2 < p < \infty$ is proved by duality, through convolution with
 reflected kernels, and the weak derivatives of
 $\Sob{m}{p}(V)$ meet the Littlewood--Paley blocks through convolutions with Schwartz kernels.
 This section moves a convolution kernel to the other side of an integral, moves derivatives
 from a Schwartz kernel to the other Schwartz factor, and shows that weak derivatives commute
-with convolution by Schwartz functions. Throughout, $K * f$ is the convolution of
-\Cref{def:conv}, and for $v \in V^k$, $\partial^v$ is the iterated directional derivative of
-\Cref{sec:schwartz-cutoff}.
+with convolution by Schwartz functions.
 
 \begin{definition}[Reflection]
 \label{def:reflect}
 \lean{Rd.reflectNeg, Rd.reflectNeg_apply}
 \leanok
-For every function $K : V \to \C$, the reflection of $K$ is $K^\vee(x) = K(-x)$.
+For every function $K \colon V \to \C$, the \emph{reflection} of $K$ is $K^\vee(x) = K(-x)$.
 \end{definition}
 
 \begin{lemma}[Reflections and convolution integrals]
@@ -3461,13 +3768,16 @@ For every function $K : V \to \C$, the reflection of $K$ is $K^\vee(x) = K(-x)$.
   Rd.fourier_reflectNeg, Rd.conv_apply_eq_integral_sub, Rd.conv_reflectNeg_apply}
 \leanok
 \uses{def:reflect, def:conv}
-For every function $K : V \to \C$, $(K^\vee)^\vee = K$, $K^\vee$ is integrable if $K$ is,
-$K^\vee$ is continuous if $K$ is, and $\widehat{K^\vee}(\xi) = \widehat K(-\xi)$ for every
-$\xi \in V$. For all functions $K, u : V \to \C$ and all $x, y \in V$,
-\[
-  (K * u)(x) = \int_V K(x - z) \, u(z) \, dz , \qquad
-  (K^\vee * u)(y) = \int_V K(z - y) \, u(z) \, dz .
-\]
+\begin{enumerate}
+  \item For every function $K \colon V \to \C$, $(K^\vee)^\vee = K$, $K^\vee$ is integrable if $K$
+  is, $K^\vee$ is continuous if $K$ is, and $\widehat{K^\vee}(\xi) = \widehat K(-\xi)$ for every
+  $\xi \in V$.
+  \item For all functions $K, u \colon V \to \C$ and all $x, y \in V$,
+  \[
+    (K * u)(x) = \int_V K(x - z) \, u(z) \, dz , \qquad
+    (K^\vee * u)(y) = \int_V K(z - y) \, u(z) \, dz .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3485,9 +3795,9 @@ $K^\vee$.
 \lean{Rd.integrable_kernel_mul_mul, Rd.integral_conv_mul}
 \leanok
 \uses{lem:reflect-basic, thm:young}
-For all $1 \leq p < \infty$ and $1 < q \leq \infty$ with $1/p + 1/q = 1$, every $K \in L_1(V)$,
-every $f \in L_p(V)$ and every $g \in L_q(V)$, the function
-$(x, y) \mapsto K(x - y) f(y) g(x)$ is integrable on $V \times V$, and
+Let $1 \leq p < \infty$ and $1 < q \leq \infty$ with $1/p + 1/q = 1$, and let $K \in L_1(V)$,
+$f \in L_p(V)$ and $g \in L_q(V)$. Then the function $(x, y) \mapsto K(x - y) f(y) g(x)$ is
+integrable on $V \times V$, and
 \[
   \int_V (K * f)(x) \, g(x) \, dx = \int_V f(y) \, (K^\vee * g)(y) \, dy .
 \]
@@ -3513,14 +3823,17 @@ identity.
 \lean{Rd.conv_reflectNeg_conj, Rd.integral_conv_mul_conj}
 \leanok
 \uses{thm:convolution-adjoint, lem:reflect-basic}
-For all functions $K, u : V \to \C$ and every $x \in V$,
-$(K^\vee * \overline u)(x) = \overline{(K^* * u)(x)}$. For all $1 \leq p < \infty$ and
-$1 < q \leq \infty$ with $1/p + 1/q = 1$, every $K \in L_1(V)$, every $f \in L_p(V)$ and every
-$g \in L_q(V)$,
-\[
-  \int_V (K * f)(x) \, \overline{g(x)} \, dx
-  = \int_V f(y) \, \overline{(K^* * g)(y)} \, dy .
-\]
+For a function $K \colon V \to \C$, $K^*(z) = \overline{K(-z)}$ is its adjoint kernel.
+\begin{enumerate}
+  \item For all functions $K, u \colon V \to \C$ and every $x \in V$,
+  $(K^\vee * \overline u)(x) = \overline{(K^* * u)(x)}$.
+  \item For all $1 \leq p < \infty$ and $1 < q \leq \infty$ with $1/p + 1/q = 1$, every
+  $K \in L_1(V)$, every $f \in L_p(V)$ and every $g \in L_q(V)$,
+  \[
+    \int_V (K * f)(x) \, \overline{g(x)} \, dx
+    = \int_V f(y) \, \overline{(K^* * g)(y)} \, dy .
+  \]
+\end{enumerate}
 \end{corollary}
 
 \begin{proof}
@@ -3537,16 +3850,18 @@ L_q(V)$ and the first identity give the second.
   Rd.shiftReflect_apply, Rd.conv_eq_integral_shiftReflect, Rd.iteratedLineDerivOp_shiftReflect}
 \leanok
 \uses{def:schwartz-dilate, lem:reflect-basic}
-For every Schwartz function $\eta$, all $x, y \in V$ and every $w \in V^k$, the functions
-$z \mapsto \eta(z - y)$ and $z \mapsto \eta(x - z)$ are Schwartz functions,
-\begin{gather*}
-  \partial^w \bigl(\eta(\cdot - y)\bigr) = (\partial^w \eta)(\cdot - y), \qquad
-  \partial^w \bigl(\eta(-\,\cdot)\bigr) = (-1)^k (\partial^w \eta)(-\,\cdot), \\
-  \partial^w \bigl(\eta(x - \cdot)\bigr) = (-1)^k (\partial^w \eta)(x - \cdot),
-\end{gather*}
-and for every function $f : V \to \C$, $(\eta * f)(x)$ is the integral of $f$ against the
-Schwartz function $\eta(x - \cdot)$:
-$(\eta * f)(x) = \int_V \eta(x - z) \, f(z) \, dz$.
+Let $\eta$ be a Schwartz function, $x, y \in V$ and $w \in V^k$.
+\begin{enumerate}
+  \item The functions $z \mapsto \eta(z - y)$ and $z \mapsto \eta(x - z)$ are Schwartz functions,
+  and
+  \begin{gather*}
+    \partial^w \bigl(\eta(\cdot - y)\bigr) = (\partial^w \eta)(\cdot - y), \qquad
+    \partial^w \bigl(\eta(-\,\cdot)\bigr) = (-1)^k (\partial^w \eta)(-\,\cdot), \\
+    \partial^w \bigl(\eta(x - \cdot)\bigr) = (-1)^k (\partial^w \eta)(x - \cdot).
+  \end{gather*}
+  \item For every function $f \colon V \to \C$, $(\eta * f)(x)$ is the integral of $f$ against
+  the Schwartz function $\eta(x - \cdot)$: $(\eta * f)(x) = \int_V \eta(x - z) \, f(z) \, dz$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3564,14 +3879,15 @@ is \Cref{lem:reflect-basic}.
   Rd.integral_conv_iteratedLineDerivOp_mul}
 \leanok
 \uses{thm:convolution-adjoint, lem:schwartz-shift-reflect, lem:directional-derivatives-commute}
-For all Schwartz functions $\eta$, $u$ and all $v, y \in V$,
-$((\partial_v \eta)^\vee * u)(y) = -(\eta^\vee * \partial_v u)(y)$. For every
-$1 \leq p < \infty$, every $f \in L_p(V)$, all Schwartz functions $\eta$, $u$ and every
-$w \in V^k$,
-\[
-  \int_V \bigl((\partial^w \eta) * f\bigr)(x) \, u(x) \, dx
-  = (-1)^k \int_V (\eta * f)(x) \, \partial^w u(x) \, dx .
-\]
+Let $\eta$ and $u$ be Schwartz functions.
+\begin{enumerate}
+  \item For all $v, y \in V$, $((\partial_v \eta)^\vee * u)(y) = -(\eta^\vee * \partial_v u)(y)$.
+  \item For every $1 \leq p < \infty$, every $f \in L_p(V)$ and every $w \in V^k$,
+  \[
+    \int_V \bigl((\partial^w \eta) * f\bigr)(x) \, u(x) \, dx
+    = (-1)^k \int_V (\eta * f)(x) \, \partial^w u(x) \, dx .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3596,14 +3912,16 @@ $\partial_a \partial^w u = \partial^w \partial_a u$
 \uses{thm:weak-derivative-tempered, lem:distribution-transpose, lem:schwartz-shift-reflect,
   lem:conv-derivative-transfer, lem:weak-derivative-integral, lem:weak-derivative-basic,
   def:test-schwartz, thm:young}
-For all $1 \leq p, r \leq \infty$, every $f \in L_p(V)$, every $g \in L_r(V)$ and every
-$v \in V^k$ such that $g$ is the weak derivative $\partial^v f$ on $V$, every Schwartz
-function $\eta$ and every $x \in V$,
-\[
-  (\eta * g)(x) = \bigl((\partial^v \eta) * f\bigr)(x) .
-\]
-For every $1 \leq p < \infty$, every $f \in L_p(V)$, every Schwartz function $\eta$ and every
-$v \in V^k$, $(\partial^v \eta) * f$ is the weak derivative $\partial^v (\eta * f)$ on $V$.
+Let $\eta$ be a Schwartz function and $v \in V^k$.
+\begin{enumerate}
+  \item Let $1 \leq p, r \leq \infty$, $f \in L_p(V)$ and $g \in L_r(V)$, and let $g$ be the weak
+  derivative $\partial^v f$ on $V$. Then for every $x \in V$,
+  \[
+    (\eta * g)(x) = \bigl((\partial^v \eta) * f\bigr)(x) .
+  \]
+  \item For every $1 \leq p < \infty$ and every $f \in L_p(V)$, $(\partial^v \eta) * f$ is the
+  weak derivative $\partial^v (\eta * f)$ on $V$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -3627,9 +3945,9 @@ For the second statement, $\eta * f$ and $(\partial^v \eta) * f$ lie in $L_p$ by
 \lean{Rd.hasWeakLineDeriv_convLp}
 \leanok
 \uses{thm:weak-derivative-convolution, lem:conv-op}
-For all $1 \leq p, r < \infty$, every $k$, all directions $v = (v_1, \dots, v_k) \in V^k$, every
-Schwartz function $\eta$, every $f \in L_p(V)$ and every $g \in L_r(V)$ with $g = \partial^v f$
-weakly on $V$, $\eta * g = \partial^v (\eta * f)$ weakly on $V$.
+Let $1 \leq p, r < \infty$, $k \in \N$, $v = (v_1, \dots, v_k) \in V^k$, let $\eta$ be a
+Schwartz function, and let $f \in L_p(V)$ and $g \in L_r(V)$ with $g = \partial^v f$ weakly on
+$V$. Then $\eta * g = \partial^v (\eta * f)$ weakly on $V$.
 \end{lemma}
 
 \begin{proof}
@@ -3660,27 +3978,37 @@ $(\eta * g)(x) = \int \rho_x \eta \, g = (-1)^k \int (\partial^v \rho_x \eta) \,
 \section{Plancherel bounds}
 \label{sec:plancherel-bounds}
 
+In this section $V$ is a finite-dimensional real inner product space with Lebesgue measure,
+$T_K f = K * f$ is the convolution operator of an integrable kernel $K$ on $L_2(V)$
+(\Cref{lem:conv-op}), and $\widehat f$ is Plancherel's Fourier transform of $f \in L_2(V)$, an
+isometry of $L_2(V)$ (\Cref{sec:sobolev-two-littlewood-paley}). A Calder\'on--Zygmund family
+with Fourier overlap $B$ and H\"ormander constant $H$ is a family $(\theta_j)_{j \in \N}$ of
+integrable, continuous and bounded kernels with integrable Fourier transforms such that
+$\sum_j |\widehat{\theta_j}(\xi)|^2 \leq B$ for every $\xi$ and
+$\int_{\{\|x\| > 2\|y\|\}} \|(\theta_j(x - y) - \theta_j(x))_j\|_{\ell_2} \, dx \leq H$ for every
+$y$ (\Cref{def:cz-family}).
+
 A family $(\theta_j)_{j \in \N}$ of integrable kernels on $V$ defines the analysis operator
 $f \mapsto (\theta_j * f)_j$ and, for every finite set $s \subseteq \N$, the synthesis operator
 $(g_j)_j \mapsto \sum_{j \in s} \theta_j * g_j$. On $L_2(V)$ both are bounded by the Fourier
 overlap alone: Plancherel's theorem and the convolution theorem on $L_2$ turn them into
-multiplications by the functions $\widehat{\theta_j}$. Throughout, $T_K f = K * f$ is the
-convolution operator of \Cref{lem:conv-op} on $L_2(V)$, and $\widehat f$ the Fourier transform
-of $f \in L_2(V)$ of \Cref{sec:sobolev-two-littlewood-paley}.
+multiplications by the functions $\widehat{\theta_j}$.
 
 \begin{lemma}[Cauchy--Schwarz and squares of $L_2$ norms]
 \label{lem:l2-squares}
 \lean{enorm_sum_mul_sq_le, Rd.lintegral_enorm_conv_sq_eq}
 \leanok
 \uses{lem:plancherel-l2, lem:conv-op}
-For every seminormed ring $R$, such as $\C$, every finite set $s$ and all $a_j, b_j \in R$,
-$j \in s$,
-\[
-  \Bigl\|\sum_{j \in s} a_j b_j\Bigr\|^2 \leq \Bigl(\sum_{j \in s} \|a_j\|^2\Bigr)
-  \Bigl(\sum_{j \in s} \|b_j\|^2\Bigr).
-\]
-For every integrable $K$ on $V$ and every $f \in L_2(V)$,
-$\int_V |(K * f)(x)|^2 \, dx = \|T_K f\|_2^2$.
+\begin{enumerate}
+  \item For every seminormed ring $R$, such as $\C$, every finite set $s$ and all
+  $a_j, b_j \in R$, $j \in s$,
+  \[
+    \Bigl\|\sum_{j \in s} a_j b_j\Bigr\|^2 \leq \Bigl(\sum_{j \in s} \|a_j\|^2\Bigr)
+    \Bigl(\sum_{j \in s} \|b_j\|^2\Bigr).
+  \]
+  \item For every integrable $K$ on $V$ and every $f \in L_2(V)$,
+  $\int_V |(K * f)(x)|^2 \, dx = \|T_K f\|_2^2$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3697,9 +4025,9 @@ $T_K f = K * f$ almost everywhere (\Cref{lem:conv-op}).
 \leanok
 \uses{thm:convolution-theorem-l2, lem:plancherel-l2, lem:l2-squares, lem:fourier-integrable,
   def:lq-norm}
-For every $B \in [0, \infty]$, every family $(\theta_j)_{j \in \N}$ of integrable kernels on $V$
-with $\sum_j |\widehat{\theta_j}(\xi)|^2 \leq B$ for almost every $\xi \in V$, and every
-$f \in L_2(V)$,
+Let $B \in [0, \infty]$, let $(\theta_j)_{j \in \N}$ be integrable kernels on $V$ with
+$\sum_j |\widehat{\theta_j}(\xi)|^2 \leq B$ for almost every $\xi \in V$, and let
+$f \in L_2(V)$. Then
 \[
   \sum_j \|\theta_j * f\|_2^2 \leq B \, \|f\|_2^2 , \qquad
   \int_V \|((\theta_j * f)(x))_j\|_{\ell_2}^2 \, dx \leq B \int_V |f(x)|^2 \, dx .
@@ -3725,9 +4053,8 @@ class of $f$, written with $\|a\|_{\ell_2}^2 = \sum_j a_j^2$ (\Cref{def:lq-norm}
 \lean{Rd.fourier_sum_convLp}
 \leanok
 \uses{thm:convolution-theorem-l2}
-For every family $(\theta_j)_{j \in \N}$ of integrable kernels on $V$, all $g_j \in L_2(V)$ and
-every finite set $s \subseteq \N$,
-$\mathcal F\bigl(\sum_{j \in s} \theta_j * g_j\bigr)
+Let $(\theta_j)_{j \in \N}$ be integrable kernels on $V$, $g_j \in L_2(V)$ and $s \subseteq \N$
+finite. Then $\mathcal F\bigl(\sum_{j \in s} \theta_j * g_j\bigr)
 = \sum_{j \in s} \widehat{\theta_j} \, \widehat{g_j}$ almost everywhere.
 \end{lemma}
 
@@ -3744,9 +4071,9 @@ The Fourier transform on $L_2(V)$ is linear (Mathlib's
   Rd.lintegral_enorm_sum_conv_sq_le_of_fourier_bound}
 \leanok
 \uses{lem:fourier-sum-conv, lem:l2-squares, lem:plancherel-l2, def:lq-norm}
-For every $B \in [0, \infty]$, every family $(\theta_j)_{j \in \N}$ of integrable kernels on $V$
-with $\sum_j |\widehat{\theta_j}(\xi)|^2 \leq B$ for almost every $\xi \in V$, all
-$g_j \in L_2(V)$ and every finite set $s \subseteq \N$,
+Let $B \in [0, \infty]$, let $(\theta_j)_{j \in \N}$ be integrable kernels on $V$ with
+$\sum_j |\widehat{\theta_j}(\xi)|^2 \leq B$ for almost every $\xi \in V$, and let
+$g_j \in L_2(V)$ and $s \subseteq \N$ finite. Then
 \[
   \Bigl\|\sum_{j \in s} \theta_j * g_j\Bigr\|_2^2 \leq B \sum_{j \in s} \|g_j\|_2^2
 \]
@@ -3778,22 +4105,24 @@ $\sum_{j \in s} |g_j(x)|^2 \leq \|(g_j(x))_j\|_{\ell_2}^2$ (\Cref{def:lq-norm}).
   Rd.IsCZFamily.enorm_sum_convLp_sq_le, Rd.IsCZFamily.lintegral_enorm_sum_conv_sq_le}
 \leanok
 \uses{def:cz-family, thm:l2-analysis-bound, thm:l2-synthesis-bound}
-For all $B, H \in [0, \infty]$ and every Calder\'on--Zygmund family $(\theta_j)_{j \in \N}$ on
-$V$ with overlap $B$ and H\"ormander constant $H$,
-\[
-  \sum_j \|\theta_j * f\|_2^2 \leq B \, \|f\|_2^2 , \qquad
-  \int_V \|((\theta_j * f)(x))_j\|_{\ell_2}^2 \, dx \leq B \int_V |f(x)|^2 \, dx
-\]
-for every $f \in L_2(V)$, and
-\[
-  \Bigl\|\sum_{j \in s} \theta_j * g_j\Bigr\|_2^2 \leq B \sum_{j \in s} \|g_j\|_2^2
-\]
-and
-\[
-  \int_V \Bigl|\sum_{j \in s} (\theta_j * g_j)(x)\Bigr|^2 \, dx
-  \leq B \int_V \|(g_j(x))_j\|_{\ell_2}^2 \, dx
-\]
-for all $g_j \in L_2(V)$ and every finite set $s \subseteq \N$.
+Let $B, H \in [0, \infty]$ and let $(\theta_j)_{j \in \N}$ be a Calder\'on--Zygmund family on
+$V$ with overlap $B$ and H\"ormander constant $H$.
+\begin{enumerate}
+  \item For every $f \in L_2(V)$,
+  \[
+    \sum_j \|\theta_j * f\|_2^2 \leq B \, \|f\|_2^2 , \qquad
+    \int_V \|((\theta_j * f)(x))_j\|_{\ell_2}^2 \, dx \leq B \int_V |f(x)|^2 \, dx .
+  \]
+  \item For all $g_j \in L_2(V)$ and every finite set $s \subseteq \N$,
+  \[
+    \Bigl\|\sum_{j \in s} \theta_j * g_j\Bigr\|_2^2 \leq B \sum_{j \in s} \|g_j\|_2^2
+  \]
+  and
+  \[
+    \int_V \Bigl|\sum_{j \in s} (\theta_j * g_j)(x)\Bigr|^2 \, dx
+    \leq B \int_V \|(g_j(x))_j\|_{\ell_2}^2 \, dx .
+  \]
+\end{enumerate}
 \end{corollary}
 
 \begin{proof}
@@ -3806,17 +4135,30 @@ every $\xi$ (\Cref{def:cz-family}); apply \Cref{thm:l2-analysis-bound} and
 \section{The weak type \texorpdfstring{$(1,1)$}{(1,1)} of vector-valued singular integrals}
 \label{sec:vector-valued-weak-type}
 
-Let $(\theta_j)_{j \in \N}$ be a Calder\'on--Zygmund family on $V$ with overlap $B$ and
-H\"ormander constant $H$ (\Cref{def:cz-family}). This section proves the weak type $(1,1)$ of
+In this section $V$ is a finite-dimensional real inner product space of dimension $n$ with
+Lebesgue measure, and a Calder\'on--Zygmund family with Fourier overlap $B$ and H\"ormander
+constant $H$ is a family $(\theta_j)_{j \in \N}$ of integrable, continuous and bounded kernels
+with integrable Fourier transforms such that $\sum_j |\widehat{\theta_j}(\xi)|^2 \leq B$ for every
+$\xi$ and $\int_{\{\|x\| > 2\|y\|\}} \|(\theta_j(x - y) - \theta_j(x))_j\|_{\ell_2} \, dx \leq H$
+for every $y$ (\Cref{def:cz-family}). For $G \colon V \to [0, \infty]$ and a height $t$, a
+maximal big cube is a dyadic cube $Q$ on which the mean of $G$ exceeds $t$ while the means of $G$
+over all larger dyadic cubes containing $Q$ are at most $t$; the exceptional set $\Omega$ is the
+union of these cubes (\Cref{def:calderon-zygmund-cubes}). With the means
+$f_Q = |Q|^{-1} \int_Q f$, the good part of $f$ is
+$\mathcal G f = \mathbf 1_{V \setminus \Omega} f + \sum_Q f_Q \mathbf 1_Q$, the bad part is
+$\mathcal B f = f - \mathcal G f$, and $b_Q f = \mathbf 1_Q (f - f_Q)$ is the bad piece on $Q$
+(\Cref{def:calderon-zygmund-signed}). A maximal big cube $Q = Q_{k,m}$ has centre $c_Q$ and lies
+in the closed ball $\bar B(c_Q, \rho_Q)$ with $\rho_Q = n 2^{-k}$ (\Cref{lem:dyadic-cubes}), and
+the enlarged exceptional set $\Omega^*$ is the union of the balls $\bar B(c_Q, 2 \rho_Q)$
+(\Cref{def:calderon-zygmund-cubes}).
+
+This section proves the weak type $(1,1)$ of
 the analysis operator $f \mapsto (\theta_j * f)_j$ and of the synthesis operators
 $(g_j)_j \mapsto \sum_{j \in s} \theta_j * g_j$ for finite sets $s \subseteq \N$. At a height
 $t$, the signed Calder\'on--Zygmund decomposition of \Cref{sec:calderon-zygmund-signed} splits
 $f$ into the good part $\mathcal G f$, which the Plancherel bounds of
 \Cref{cor:cz-family-l2-bounds} control in $L_2$, and the bad part $\mathcal B f$, a sum of
-pieces $b_Q f$ with mean zero. A maximal big cube $Q = Q_{k,m}$ has centre $c_Q$ and lies in the
-closed ball $\bar B(c_Q, \rho_Q)$ with $\rho_Q = n 2^{-k}$ (\Cref{lem:dyadic-cubes}), and the
-enlarged exceptional set $\Omega^*$ is the union of the balls $\bar B(c_Q, 2 \rho_Q)$
-(\Cref{def:calderon-zygmund-cubes}). Off $\Omega^*$ the mean zero of the pieces lets the
+pieces $b_Q f$ with mean zero. Off $\Omega^*$ the mean zero of the pieces lets the
 H\"ormander condition act. This is the classical argument for singular integrals with values in a
 Hilbert space~\cite{BenedekCalderonPanzone}; see also Stein~\cite{SteinSingular} and
 Grafakos~\cite{Grafakos}.
@@ -3827,19 +4169,22 @@ Grafakos~\cite{Grafakos}.
   Rd.IsCZFamily.setLIntegral_compl_closedBall_setLIntegral_le}
 \leanok
 \uses{def:cz-family, def:lq-norm}
-For all $B, H \in [0, \infty]$, every Calder\'on--Zygmund family $(\theta_j)_j$ on $V$ with
-overlap $B$ and H\"ormander constant $H$, every $c \in V$, every $\rho \in \R$ and every
-$y \in V$ with $\|y - c\| \leq \rho$,
-\[
-  \int_{\{\|x - c\| > 2\rho\}} \|(\theta_j(x - y) - \theta_j(x - c))_j\|_{\ell_2} \, dx \leq H .
-\]
-The function $(x, y) \mapsto \|(\theta_j(x - y) - \theta_j(x - c))_j\|_{\ell_2}$ is measurable
-on $V \times V$, and for every measurable $Q \subseteq \bar B(c, \rho)$ and every almost
-everywhere measurable $m : V \to [0, \infty]$,
-\[
-  \int_{\{\|x - c\| > 2\rho\}} \int_Q \|(\theta_j(x - y) - \theta_j(x - c))_j\|_{\ell_2} \,
-  m(y) \, dy \, dx \leq H \int_Q m .
-\]
+Let $B, H \in [0, \infty]$, let $(\theta_j)_j$ be a Calder\'on--Zygmund family on $V$ with
+overlap $B$ and H\"ormander constant $H$, and let $c \in V$ and $\rho \in \R$.
+\begin{enumerate}
+  \item For every $y \in V$ with $\|y - c\| \leq \rho$,
+  \[
+    \int_{\{\|x - c\| > 2\rho\}} \|(\theta_j(x - y) - \theta_j(x - c))_j\|_{\ell_2} \, dx \leq H .
+  \]
+  \item The function $(x, y) \mapsto \|(\theta_j(x - y) - \theta_j(x - c))_j\|_{\ell_2}$ is
+  measurable on $V \times V$.
+  \item For every measurable $Q \subseteq \bar B(c, \rho)$ and every almost everywhere
+  measurable $m \colon V \to [0, \infty]$,
+  \[
+    \int_{\{\|x - c\| > 2\rho\}} \int_Q \|(\theta_j(x - y) - \theta_j(x - c))_j\|_{\ell_2} \,
+    m(y) \, dy \, dx \leq H \int_Q m .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3859,24 +4204,27 @@ last bound, and the inner integral is at most $H$ for every $y \in Q$.
 \leanok
 \uses{def:cz-family, lem:reflect-basic, lem:minkowski-integral-lq,
   lem:lq-cauchy-schwarz-sequences}
-For every continuous bounded $K : V \to \C$, every set $Q \subseteq V$, every integrable
-$b : V \to \C$ with $b = 0$ outside $Q$ and $\int b = 0$, and all $c, x \in V$,
-\[
-  |(K * b)(x)| \leq \int_Q |K(x - y) - K(x - c)| \, |b(y)| \, dy .
-\]
-For all $B, H \in [0, \infty]$, every Calder\'on--Zygmund family $(\theta_j)_j$ with overlap
-$B$ and H\"ormander constant $H$, every such $b$ and all $c, x \in V$,
-\[
-  \|((\theta_j * b)(x))_j\|_{\ell_2}
-  \leq \int_Q \|(\theta_j(x - y) - \theta_j(x - c))_j\|_{\ell_2} \, |b(y)| \, dy ,
-\]
-and for every finite set $s \subseteq \N$ and all integrable $b_j : V \to \C$ with $b_j = 0$
-outside $Q$ and $\int b_j = 0$,
-\[
-  \Bigl|\sum_{j \in s} (\theta_j * b_j)(x)\Bigr|
-  \leq \int_Q \|(\theta_j(x - y) - \theta_j(x - c))_j\|_{\ell_2} \,
-  \|(b_j(y))_j\|_{\ell_2} \, dy .
-\]
+Let $Q \subseteq V$ and $c, x \in V$, and call an integrable $b \colon V \to \C$ with $b = 0$
+outside $Q$ and $\int b = 0$ a \emph{mean-zero piece} on $Q$.
+\begin{enumerate}
+  \item For every continuous bounded $K \colon V \to \C$ and every mean-zero piece $b$ on $Q$,
+  \[
+    |(K * b)(x)| \leq \int_Q |K(x - y) - K(x - c)| \, |b(y)| \, dy .
+  \]
+  \item For all $B, H \in [0, \infty]$, every Calder\'on--Zygmund family $(\theta_j)_j$ with
+  overlap $B$ and H\"ormander constant $H$ and every mean-zero piece $b$ on $Q$,
+  \[
+    \|((\theta_j * b)(x))_j\|_{\ell_2}
+    \leq \int_Q \|(\theta_j(x - y) - \theta_j(x - c))_j\|_{\ell_2} \, |b(y)| \, dy .
+  \]
+  \item For every family $(\theta_j)_j$ as in (2), every finite set $s \subseteq \N$ and all
+  mean-zero pieces $b_j$ on $Q$,
+  \[
+    \Bigl|\sum_{j \in s} (\theta_j * b_j)(x)\Bigr|
+    \leq \int_Q \|(\theta_j(x - y) - \theta_j(x - c))_j\|_{\ell_2} \,
+    \|(b_j(y))_j\|_{\ell_2} \, dy .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3896,9 +4244,9 @@ Cauchy--Schwarz inequality of \Cref{lem:lq-cauchy-schwarz-sequences} applies at 
 \leanok
 \uses{def:calderon-zygmund-signed, lem:calderon-zygmund-bad-pieces,
   thm:calderon-zygmund-bad-pieces-mean-mass, lem:reflect-basic}
-For every $G : V \to [0, \infty]$ and every $t \in [0, \infty]$, with $Q$ running over the
-maximal big cubes of $G$ at height $t$: for every continuous bounded $K : V \to \C$, every
-integrable $f : V \to \C$ and every $x \in V$,
+Let $G \colon V \to [0, \infty]$ and $t \in [0, \infty]$, and let $Q$ run over the maximal big
+cubes of $G$ at height $t$. Then for every continuous bounded $K \colon V \to \C$, every
+integrable $f \colon V \to \C$ and every $x \in V$,
 \[
   (K * \mathcal B f)(x) = \sum_Q (K * b_Q f)(x) ,
 \]
@@ -3924,25 +4272,27 @@ are convolutions by \Cref{lem:reflect-basic}.
 \uses{lem:hormander-around-cube, lem:mean-zero-pieces-conv, lem:conv-bad-part,
   lem:lp-series-minkowski, thm:calderon-zygmund-bad-pieces-mean-mass,
   thm:calderon-zygmund-signed-family, lem:dyadic-cubes, def:calderon-zygmund-cubes}
-For all $B, H \in [0, \infty]$, every Calder\'on--Zygmund family $(\theta_j)_j$ with overlap
-$B$ and H\"ormander constant $H$, every $G : V \to [0, \infty]$ and every $t \in [0, \infty]$,
-with the enlarged exceptional set $\Omega^*$ of the maximal big cubes $Q$ of $G$ at height $t$:
-for every family of almost everywhere measurable $m_Q : V \to [0, \infty]$,
-\[
-  \int_{V \setminus \Omega^*} \sum_Q \int_Q
-  \|(\theta_j(x - y) - \theta_j(x - c_Q))_j\|_{\ell_2} \, m_Q(y) \, dy \, dx
-  \leq H \sum_Q \int_Q m_Q ;
-\]
-for every integrable $f : V \to \C$,
-\[
-  \int_{V \setminus \Omega^*} \|((\theta_j * \mathcal B f)(x))_j\|_{\ell_2} \, dx
-  \leq 2 H \int |f| ;
-\]
-and for every finite set $s \subseteq \N$ and all integrable $g_j : V \to \C$,
-\[
-  \int_{V \setminus \Omega^*} \Bigl|\sum_{j \in s} (\theta_j * \mathcal B g_j)(x)\Bigr| \, dx
-  \leq 2 H \int \|(g_j(x))_j\|_{\ell_2} \, dx .
-\]
+Let $B, H \in [0, \infty]$, let $(\theta_j)_j$ be a Calder\'on--Zygmund family with overlap
+$B$ and H\"ormander constant $H$, let $G \colon V \to [0, \infty]$ and $t \in [0, \infty]$, and
+let $\Omega^*$ be the enlarged exceptional set of the maximal big cubes $Q$ of $G$ at height $t$.
+\begin{enumerate}
+  \item For every family of almost everywhere measurable $m_Q \colon V \to [0, \infty]$,
+  \[
+    \int_{V \setminus \Omega^*} \sum_Q \int_Q
+    \|(\theta_j(x - y) - \theta_j(x - c_Q))_j\|_{\ell_2} \, m_Q(y) \, dy \, dx
+    \leq H \sum_Q \int_Q m_Q .
+  \]
+  \item For every integrable $f \colon V \to \C$,
+  \[
+    \int_{V \setminus \Omega^*} \|((\theta_j * \mathcal B f)(x))_j\|_{\ell_2} \, dx
+    \leq 2 H \int |f| .
+  \]
+  \item For every finite set $s \subseteq \N$ and all integrable $g_j \colon V \to \C$,
+  \[
+    \int_{V \setminus \Omega^*} \Bigl|\sum_{j \in s} (\theta_j * \mathcal B g_j)(x)\Bigr| \, dx
+    \leq 2 H \int \|(g_j(x))_j\|_{\ell_2} \, dx .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -3971,32 +4321,35 @@ way with $m_Q(y) = \|(b_Q g_j(y))_j\|_{\ell_2}$ and \Cref{thm:calderon-zygmund-s
 \uses{cor:cz-family-l2-bounds, thm:calderon-zygmund-signed-good-bounds,
   thm:calderon-zygmund-signed-family, lem:calderon-zygmund-signed-good,
   lem:calderon-zygmund-bad-pieces, lem:conv-assoc, lem:weak-type-elementary, lem:lq-basic}
-For all $B, H \in [0, \infty]$, every Calder\'on--Zygmund family $(\theta_j)_j$ with overlap
-$B$ and H\"ormander constant $H$, every $G : V \to [0, \infty]$ and every $t \in [0, \infty]$:
-for every integrable $f : V \to \C$ and almost every $x \in V$,
-\[
-  \|((\theta_j * f)(x))_j\|_{\ell_2} \leq \|((\theta_j * \mathcal G f)(x))_j\|_{\ell_2}
-  + \|((\theta_j * \mathcal B f)(x))_j\|_{\ell_2} ,
-\]
-and for every finite set $s \subseteq \N$, all integrable $g_j : V \to \C$ and almost every
-$x \in V$,
-\[
-  \Bigl|\sum_{j \in s} (\theta_j * g_j)(x)\Bigr|
-  \leq \Bigl|\sum_{j \in s} (\theta_j * \mathcal G g_j)(x)\Bigr|
-  + \Bigl|\sum_{j \in s} (\theta_j * \mathcal B g_j)(x)\Bigr| .
-\]
-If moreover $n \geq 1$ and $0 < t < \infty$, then for every integrable $f : V \to \C$ and the
-cubes of $|f|$ at height $t$,
-\[
-  \int \|((\theta_j * \mathcal G f)(x))_j\|_{\ell_2}^2 \, dx \leq B \, 2^n t \int |f| ,
-\]
-and for every finite set $s \subseteq \N$, all almost everywhere strongly measurable
-$g_j : V \to \C$ with $\int \|(g_j(x))_j\|_{\ell_2} \, dx < \infty$ and the cubes of
-$x \mapsto \|(g_j(x))_j\|_{\ell_2}$ at height $t$,
-\[
-  \int \Bigl|\sum_{j \in s} (\theta_j * \mathcal G g_j)(x)\Bigr|^2 \, dx
-  \leq B \, 2^n t \int \|(g_j(x))_j\|_{\ell_2} \, dx .
-\]
+Let $B, H \in [0, \infty]$, let $(\theta_j)_j$ be a Calder\'on--Zygmund family with overlap
+$B$ and H\"ormander constant $H$, and let $G \colon V \to [0, \infty]$ and $t \in [0, \infty]$.
+\begin{enumerate}
+  \item For every integrable $f \colon V \to \C$ and almost every $x \in V$,
+  \[
+    \|((\theta_j * f)(x))_j\|_{\ell_2} \leq \|((\theta_j * \mathcal G f)(x))_j\|_{\ell_2}
+    + \|((\theta_j * \mathcal B f)(x))_j\|_{\ell_2} .
+  \]
+  \item For every finite set $s \subseteq \N$, all integrable $g_j \colon V \to \C$ and almost
+  every $x \in V$,
+  \[
+    \Bigl|\sum_{j \in s} (\theta_j * g_j)(x)\Bigr|
+    \leq \Bigl|\sum_{j \in s} (\theta_j * \mathcal G g_j)(x)\Bigr|
+    + \Bigl|\sum_{j \in s} (\theta_j * \mathcal B g_j)(x)\Bigr| .
+  \]
+  \item If $n \geq 1$ and $0 < t < \infty$, then for every integrable $f \colon V \to \C$, with
+  the cubes of $|f|$ at height $t$,
+  \[
+    \int \|((\theta_j * \mathcal G f)(x))_j\|_{\ell_2}^2 \, dx \leq B \, 2^n t \int |f| .
+  \]
+  \item If $n \geq 1$ and $0 < t < \infty$, then for every finite set $s \subseteq \N$ and all
+  almost everywhere strongly measurable $g_j \colon V \to \C$ with
+  $\int \|(g_j(x))_j\|_{\ell_2} \, dx < \infty$, with the cubes of
+  $x \mapsto \|(g_j(x))_j\|_{\ell_2}$ at height $t$,
+  \[
+    \int \Bigl|\sum_{j \in s} (\theta_j * \mathcal G g_j)(x)\Bigr|^2 \, dx
+    \leq B \, 2^n t \int \|(g_j(x))_j\|_{\ell_2} \, dx .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -4031,20 +4384,21 @@ where $|B(0, 1)|$ is the volume of the unit ball of $V$. It is finite if $B$ and
 \leanok
 \uses{lem:level-sets-split-function, lem:good-part-split, lem:bad-part-off-enlarged,
   lem:calderon-zygmund-averages, def:vector-weak-const}
-Let $n \geq 1$. For all $B, H \in [0, \infty]$, every Calder\'on--Zygmund family
-$(\theta_j)_j$ on $V$ with overlap $B$ and H\"ormander constant $H$ and every
-$t \in (0, \infty)$:
-for every integrable $f : V \to \C$,
-\[
-  \bigl|\{x \in V : \|((\theta_j * f)(x))_j\|_{\ell_2} > t\}\bigr|
-  \leq C_V(B, H) \, t^{-1} \int |f| ,
-\]
-and for every finite set $s \subseteq \N$ and all almost everywhere strongly measurable
-$g_j : V \to \C$ with $\int \|(g_j(x))_j\|_{\ell_2} \, dx < \infty$,
-\[
-  \Bigl|\Bigl\{x \in V : \Bigl|\sum_{j \in s} (\theta_j * g_j)(x)\Bigr| > t\Bigr\}\Bigr|
-  \leq C_V(B, H) \, t^{-1} \int \|(g_j(x))_j\|_{\ell_2} \, dx .
-\]
+Let $n \geq 1$ and $B, H \in [0, \infty]$, let $(\theta_j)_j$ be a Calder\'on--Zygmund family
+on $V$ with overlap $B$ and H\"ormander constant $H$, and let $t \in (0, \infty)$.
+\begin{enumerate}
+  \item For every integrable $f \colon V \to \C$,
+  \[
+    \bigl|\{x \in V : \|((\theta_j * f)(x))_j\|_{\ell_2} > t\}\bigr|
+    \leq C_V(B, H) \, t^{-1} \int |f| .
+  \]
+  \item For every finite set $s \subseteq \N$ and all almost everywhere strongly measurable
+  $g_j \colon V \to \C$ with $\int \|(g_j(x))_j\|_{\ell_2} \, dx < \infty$,
+  \[
+    \Bigl|\Bigl\{x \in V : \Bigl|\sum_{j \in s} (\theta_j * g_j)(x)\Bigr| > t\Bigr\}\Bigr|
+    \leq C_V(B, H) \, t^{-1} \int \|(g_j(x))_j\|_{\ell_2} \, dx .
+  \]
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -4060,8 +4414,20 @@ and $b$ and with $S = \Omega^*$: \Cref{lem:good-part-split} gives the splitting 
 \section{The strong type of vector-valued singular integrals}
 \label{sec:vector-valued-strong-type}
 
+In this section $V$ is a finite-dimensional real inner product space of dimension $n$ with
+Lebesgue measure, and a Calder\'on--Zygmund family with overlap $B$ and H\"ormander constant $H$
+is a family $(\theta_j)_{j \in \N}$ of integrable, continuous and bounded kernels with integrable
+Fourier transforms such that $\sum_j |\widehat{\theta_j}(\xi)|^2 \leq B$ for every $\xi$ and
+$\int_{\{\|x\| > 2\|y\|\}} \|(\theta_j(x - y) - \theta_j(x))_j\|_{\ell_2} \, dx \leq H$ for every
+$y$ (\Cref{def:cz-family}). Its analysis operator is $f \mapsto \|((\theta_j * f)(x))_j\|_{\ell_2}$,
+its synthesis operators are $(g_j)_j \mapsto \sum_{j \in s} \theta_j * g_j$ for finite sets
+$s \subseteq \N$, and $C_V(B, H) = 4 \cdot 2^n B + (2n)^n |B(0, 1)| + 4 H$ is the constant of
+their weak type $(1,1)$ (\Cref{def:vector-weak-const}, \Cref{thm:vector-valued-weak-type}).
+For $1 < p < 2$, $C^{\mathrm M}_p(C_1, C_2)$ is the constant of the Marcinkiewicz interpolation
+theorem (\Cref{def:marcinkiewicz-const}).
+
 Let $(\theta_j)_{j \in \N}$ be a Calder\'on--Zygmund family on $V$ with overlap $B$ and
-H\"ormander constant $H$ (\Cref{def:cz-family}). This section proves, for every
+H\"ormander constant $H$. This section proves, for every
 $1 < p < \infty$, the strong type $(p, p)$ of the analysis operator
 $f \mapsto \|((\theta_j * f)(x))_j\|_{\ell_2}$ and of the synthesis operators
 $(g_j)_j \mapsto \sum_{j \in s} \theta_j * g_j$ for finite sets $s \subseteq \N$, with explicit
@@ -4083,15 +4449,18 @@ integrals~\cite{BenedekCalderonPanzone}; see also Stein~\cite{SteinSingular}.
 \leanok
 \uses{cor:cz-family-l2-bounds, lem:lp-norm-from-power-integrals, def:weak-type-operators,
   lem:lp-norm-nonnegative}
-For all $B, H \in [0, \infty]$, every Calder\'on--Zygmund family $(\theta_j)_j$ on $V$ with
-overlap $B$ and H\"ormander constant $H$, every $f \in L_2(V)$, every finite set
-$s \subseteq \N$ and all $g_j \in L_2(V)$,
-\[
-  \bigl\| \|((\theta_j * f)(x))_j\|_{\ell_2} \bigr\|_2 \leq B^{1/2} \|f\|_2 , \qquad
-  \Bigl\| \sum_{j \in s} \theta_j * g_j \Bigr\|_2
-  \leq B^{1/2} \bigl\| \|(g_j(x))_j\|_{\ell_2} \bigr\|_2 .
-\]
-In particular the analysis operator has strong type $(2, 2)$ with constant $B^{1/2}$.
+Let $B, H \in [0, \infty]$ and let $(\theta_j)_j$ be a Calder\'on--Zygmund family on $V$ with
+overlap $B$ and H\"ormander constant $H$.
+\begin{enumerate}
+  \item For every $f \in L_2(V)$,
+  $\bigl\| \|((\theta_j * f)(x))_j\|_{\ell_2} \bigr\|_2 \leq B^{1/2} \|f\|_2$; in particular the
+  analysis operator has strong type $(2, 2)$ with constant $B^{1/2}$.
+  \item For every finite set $s \subseteq \N$ and all $g_j \in L_2(V)$,
+  \[
+    \Bigl\| \sum_{j \in s} \theta_j * g_j \Bigr\|_2
+    \leq B^{1/2} \bigl\| \|(g_j(x))_j\|_{\ell_2} \bigr\|_2 .
+  \]
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -4107,11 +4476,13 @@ $C = B$ turns the integral bounds of \Cref{cor:cz-family-l2-bounds} into the nor
 \leanok
 \uses{def:cz-family, lem:conv-assoc, lem:lq-basic, thm:vector-valued-weak-type,
   def:weak-type-operators, def:vector-weak-const, lem:distribution-weak-norm-basic}
-For all $B, H \in [0, \infty]$ and every Calder\'on--Zygmund family $(\theta_j)_j$ on $V$ with
-overlap $B$ and H\"ormander constant $H$, the analysis operator
-$f \mapsto \|((\theta_j * f)(x))_j\|_{\ell_2}$ is almost everywhere subadditive with constant
-$1$ on the functions in $L_1(V)$ or $L_2(V)$. If $n \geq 1$, it has weak type $(1, 1)$ with
-constant $C_V(B, H)$.
+Let $B, H \in [0, \infty]$ and let $(\theta_j)_j$ be a Calder\'on--Zygmund family on $V$ with
+overlap $B$ and H\"ormander constant $H$.
+\begin{enumerate}
+  \item The analysis operator $f \mapsto \|((\theta_j * f)(x))_j\|_{\ell_2}$ is almost everywhere
+  subadditive with constant $1$ on the functions in $L_1(V)$ or $L_2(V)$.
+  \item If $n \geq 1$, the analysis operator has weak type $(1, 1)$ with constant $C_V(B, H)$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -4143,8 +4514,8 @@ It is finite if $B$ and $H$ are.
 \leanok
 \uses{thm:marcinkiewicz-interpolation, lem:analysis-subadditive-weak-type,
   thm:cz-strong-type-two, def:cz-const-below}
-Let $n \geq 1$ and $1 < p < 2$. For all $B, H \in [0, \infty]$ and every Calder\'on--Zygmund
-family $(\theta_j)_j$ on $V$ with overlap $B$ and H\"ormander constant $H$, the analysis
+Let $n \geq 1$, $1 < p < 2$ and $B, H \in [0, \infty]$, and let $(\theta_j)_j$ be a
+Calder\'on--Zygmund family on $V$ with overlap $B$ and H\"ormander constant $H$. Then the analysis
 operator has strong type $(p, p)$ with constant $S^-_{V,p}(B, H)$: for every $f \in L_p(V)$,
 \[
   \bigl\| \|((\theta_j * f)(x))_j\|_{\ell_2} \bigr\|_p \leq S^-_{V,p}(B, H) \, \|f\|_p .
@@ -4166,9 +4537,9 @@ $N_p(1, C_V(B, H), B^{1/2}) = S^-_{V,p}(B, H)$.
 \uses{thm:marcinkiewicz-abstract, thm:vector-valued-weak-type, cor:cz-family-l2-bounds,
   lem:finite-families-lp-l2, lem:fefferman-stein-split, lem:conv-assoc, def:conv,
   def:cz-const-below}
-Let $n \geq 1$ and $1 < p < 2$. For all $B, H \in [0, \infty]$, every Calder\'on--Zygmund family
-$(\theta_j)_j$ on $V$ with overlap $B$ and H\"ormander constant $H$, every finite set
-$s \subseteq \N$ and all $g_j \in L_p(V)$, $j \in \N$,
+Let $n \geq 1$, $1 < p < 2$ and $B, H \in [0, \infty]$, and let $(\theta_j)_j$ be a
+Calder\'on--Zygmund family on $V$ with overlap $B$ and H\"ormander constant $H$. Then for every
+finite set $s \subseteq \N$ and all $g_j \in L_p(V)$, $j \in \N$,
 \[
   \Bigl\| \sum_{j \in s} \theta_j * g_j \Bigr\|_p
   \leq S^-_{V,p}(B, H) \, \bigl\| \|(g_j(x))_j\|_{\ell_2} \bigr\|_p .
@@ -4200,18 +4571,21 @@ sum is unchanged (\Cref{def:conv}), the right side can only decrease, and it bec
 \uses{cor:convolution-adjoint-conj, lem:cz-family-adjoint, thm:cz-analysis-below-two,
   thm:cz-synthesis-below-two, lem:holder-lp-norms, lem:lq-cauchy-schwarz-sequences,
   thm:young}
-Let $n \geq 1$, $1 < q < 2$ and $p = q/(q - 1)$. For all $B, H \in [0, \infty]$, every
-Calder\'on--Zygmund family $(\theta_j)_j$ on $V$ with overlap $B$ and H\"ormander constant $H$
-and every finite set $s \subseteq \N$: for every $f \in L_p(V)$ and all $g_j \in L_q(V)$,
-\[
-  \Bigl| \sum_{j \in s} \int_V (\theta_j * f) \, \overline{g_j} \Bigr|
-  \leq S^-_{V,q}(B, H) \, \|f\|_p \, \bigl\| \|(g_j(x))_j\|_{\ell_2} \bigr\|_q ,
-\]
-and for all $g_j \in L_p(V)$ and every $u \in L_q(V)$,
-\[
-  \Bigl| \int_V \Bigl(\sum_{j \in s} \theta_j * g_j\Bigr) \overline u \Bigr|
-  \leq S^-_{V,q}(B, H) \, \bigl\| \|(g_j(x))_j\|_{\ell_2} \bigr\|_p \, \|u\|_q .
-\]
+Let $n \geq 1$, $1 < q < 2$, $p = q/(q - 1)$ and $B, H \in [0, \infty]$, let $(\theta_j)_j$ be a
+Calder\'on--Zygmund family on $V$ with overlap $B$ and H\"ormander constant $H$, and let
+$s \subseteq \N$ be finite.
+\begin{enumerate}
+  \item For every $f \in L_p(V)$ and all $g_j \in L_q(V)$,
+  \[
+    \Bigl| \sum_{j \in s} \int_V (\theta_j * f) \, \overline{g_j} \Bigr|
+    \leq S^-_{V,q}(B, H) \, \|f\|_p \, \bigl\| \|(g_j(x))_j\|_{\ell_2} \bigr\|_q .
+  \]
+  \item For all $g_j \in L_p(V)$ and every $u \in L_q(V)$,
+  \[
+    \Bigl| \int_V \Bigl(\sum_{j \in s} \theta_j * g_j\Bigr) \overline u \Bigr|
+    \leq S^-_{V,q}(B, H) \, \bigl\| \|(g_j(x))_j\|_{\ell_2} \bigr\|_p \, \|u\|_q .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -4233,17 +4607,20 @@ every point (\Cref{lem:lq-cauchy-schwarz-sequences}), H\"older's inequality and
 \leanok
 \uses{lem:cz-pairings-adjoint, thm:lp-norm-duality, lem:countable-minkowski, thm:young,
   lem:cancel-conjugate-power, lem:lp-series-minkowski, def:cz-const-below}
-Let $n \geq 1$, $2 < p < \infty$ and $p' = p/(p - 1)$. For all $B, H \in [0, \infty]$ and every
-Calder\'on--Zygmund family $(\theta_j)_j$ on $V$ with overlap $B$ and H\"ormander constant $H$:
-for every $f \in L_p(V)$,
-\[
-  \bigl\| \|((\theta_j * f)(x))_j\|_{\ell_2} \bigr\|_p \leq S^-_{V,p'}(B, H) \, \|f\|_p ,
-\]
-and for every finite set $s \subseteq \N$ and all $g_j \in L_p(V)$,
-\[
-  \Bigl\| \sum_{j \in s} \theta_j * g_j \Bigr\|_p
-  \leq S^-_{V,p'}(B, H) \, \bigl\| \|(g_j(x))_j\|_{\ell_2} \bigr\|_p .
-\]
+Let $n \geq 1$, $2 < p < \infty$, $p' = p/(p - 1)$ and $B, H \in [0, \infty]$, and let
+$(\theta_j)_j$ be a Calder\'on--Zygmund family on $V$ with overlap $B$ and H\"ormander constant
+$H$.
+\begin{enumerate}
+  \item For every $f \in L_p(V)$,
+  \[
+    \bigl\| \|((\theta_j * f)(x))_j\|_{\ell_2} \bigr\|_p \leq S^-_{V,p'}(B, H) \, \|f\|_p .
+  \]
+  \item For every finite set $s \subseteq \N$ and all $g_j \in L_p(V)$,
+  \[
+    \Bigl\| \sum_{j \in s} \theta_j * g_j \Bigr\|_p
+    \leq S^-_{V,p'}(B, H) \, \bigl\| \|(g_j(x))_j\|_{\ell_2} \bigr\|_p .
+  \]
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -4282,17 +4659,19 @@ It is finite if $B$ and $H$ are.
 \leanok
 \uses{thm:cz-strong-type-two, thm:cz-analysis-below-two, thm:cz-synthesis-below-two,
   thm:cz-above-two, def:cz-const}
-Let $n \geq 1$ and $1 < p < \infty$. For all $B, H \in [0, \infty]$, every
-Calder\'on--Zygmund family $(\theta_j)_j$ on $V$ with overlap $B$ and H\"ormander constant $H$,
-every $f \in L_p(V)$, every finite set $s \subseteq \N$ and all $g_j \in L_p(V)$,
-\[
-  \bigl\| \|((\theta_j * f)(x))_j\|_{\ell_2} \bigr\|_p \leq S_{V,p}(B, H) \, \|f\|_p
-\]
-and
-\[
-  \Bigl\| \sum_{j \in s} \theta_j * g_j \Bigr\|_p
-  \leq S_{V,p}(B, H) \, \bigl\| \|(g_j(x))_j\|_{\ell_2} \bigr\|_p .
-\]
+Let $n \geq 1$, $1 < p < \infty$ and $B, H \in [0, \infty]$, and let $(\theta_j)_j$ be a
+Calder\'on--Zygmund family on $V$ with overlap $B$ and H\"ormander constant $H$.
+\begin{enumerate}
+  \item For every $f \in L_p(V)$,
+  \[
+    \bigl\| \|((\theta_j * f)(x))_j\|_{\ell_2} \bigr\|_p \leq S_{V,p}(B, H) \, \|f\|_p .
+  \]
+  \item For every finite set $s \subseteq \N$ and all $g_j \in L_p(V)$,
+  \[
+    \Bigl\| \sum_{j \in s} \theta_j * g_j \Bigr\|_p
+    \leq S_{V,p}(B, H) \, \bigl\| \|(g_j(x))_j\|_{\ell_2} \bigr\|_p .
+  \]
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -4303,6 +4682,17 @@ and
 
 \section{The square function theorem}
 \label{sec:square-function}
+
+In this section $V$ is a finite-dimensional real inner product space of dimension $n$ with
+Lebesgue measure. The Littlewood--Paley blocks are $\psi_0 = \Phi_0$ and
+$\psi_j = \Phi_j - \Phi_{j-1}$ for $j \geq 1$, with the dilations $\Phi_j = \delta_{2^j} \Phi$ of
+the Littlewood--Paley kernel (\Cref{def:lp-kernels}), $\Delta_j f = \psi_j * f$, and the synthesis
+kernels are $\tilde\psi_0 = \Phi_1$, $\tilde\psi_1 = \Phi_2$ and
+$\tilde\psi_j = \Phi_{j+1} - \Phi_{j-2}$ for $j \geq 2$ (\Cref{def:psi-dual}). $A^\psi$ and
+$\tilde A$ are the Schwartz seminorm bounds of the bases of $\psi_j$ and $\tilde\psi_j$
+(\Cref{def:psi-base}, \Cref{def:psi-dual}), $H_A$ is the H\"ormander constant of bounds $A$
+(\Cref{def:hormander-const}), and $S_{V,p}(B, H)$ is the strong type constant of a
+Calder\'on--Zygmund family with overlap $B$ and H\"ormander constant $H$ (\Cref{def:cz-const}).
 
 For $f \in L_p(V)$ the square function $x \mapsto \|((\psi_j * f)(x))_j\|_{\ell_2}$ collects the
 Littlewood--Paley blocks at every point, and its $L_p$ norm is $\|f\|_{\TL{0}{p}{2}}$ by the
@@ -4340,7 +4730,7 @@ and synthesis kernels.
 \leanok
 \uses{def:triebel-lizorkin, prop:tl-elementary, thm:cz-family-psi,
   thm:vector-valued-strong-type, def:square-function-consts}
-For every $n \geq 1$, every $1 < p < \infty$ and every $f \in L_p(V)$,
+Let $n \geq 1$, $1 < p < \infty$ and $f \in L_p(V)$. Then
 \[
   \|f\|_{\TL{0}{p}{2}} \leq Q_{V,p} \, \|f\|_p ,
 \]
@@ -4362,14 +4752,16 @@ bounds its analysis operator.
 \leanok
 \uses{def:triebel-lizorkin, lem:conv-assoc, lem:psi-dual-reproduces, lem:lp-blocks,
   lem:lp-kernels-basic, lem:psi-dual-basic}
-Let $1 \leq p < \infty$ and $f \in L_p(V)$. For every $j \in \N$,
-$\tilde\psi_j * (\psi_j * f) = \psi_j * f$ almost everywhere. For every finite set
-$s \subseteq \N$,
-\[
-  \sum_{j \in s} \tilde\psi_j * (\psi_j * f) = \sum_{j \in s} \Delta_j f
-\]
-almost everywhere, and $\sum_{j < J} \tilde\psi_j * (\psi_j * f) \to f$ in $L_p(V)$ as
-$J \to \infty$.
+Let $1 \leq p < \infty$ and $f \in L_p(V)$.
+\begin{enumerate}
+  \item For every $j \in \N$, $\tilde\psi_j * (\psi_j * f) = \psi_j * f$ almost everywhere.
+  \item For every finite set $s \subseteq \N$,
+  \[
+    \sum_{j \in s} \tilde\psi_j * (\psi_j * f) = \sum_{j \in s} \Delta_j f
+  \]
+  almost everywhere.
+  \item $\sum_{j < J} \tilde\psi_j * (\psi_j * f) \to f$ in $L_p(V)$ as $J \to \infty$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -4388,7 +4780,7 @@ $\sum_{j < J} \Delta_j f$ tend to $f$ in $L_p(V)$ (\Cref{lem:lp-blocks}).
 \leanok
 \uses{lem:square-function-reproducing, thm:cz-family-psi-dual, thm:vector-valued-strong-type,
   thm:square-function-upper, def:square-function-consts, lem:lp-blocks, lem:tl-pointwise-blocks}
-Let $n \geq 1$ and $1 < p < \infty$. For every $f \in L_p(V)$,
+Let $n \geq 1$, $1 < p < \infty$ and $f \in L_p(V)$. Then
 \[
   \|f\|_p \leq \tilde Q_{V,p} \, \|f\|_{\TL{0}{p}{2}} .
 \]
@@ -4415,13 +4807,15 @@ and the left side tends to $\|f\|_p$ as $J \to \infty$ (\Cref{lem:lp-blocks}).
 \leanok
 \uses{thm:square-function-upper, thm:square-function-lower, prop:tl-elementary,
   thm:tl-besov-sandwich}
-Let $n \geq 1$ and $1 < p < \infty$. Then $\TL{0}{p}{2} = L_p(V)$, and for every
-$f \in L_p(V)$,
-\[
-  \|f\|_p \leq \tilde Q_{V,p} \, \|f\|_{\TL{0}{p}{2}} , \qquad
-  \|f\|_{\TL{0}{p}{2}} \leq Q_{V,p} \, \|f\|_p .
-\]
-For every $s \geq 0$, $\Besov{s}{p}{\min(p,2)} \subseteq \TL{s}{p}{2}$.
+Let $n \geq 1$ and $1 < p < \infty$.
+\begin{enumerate}
+  \item $\TL{0}{p}{2} = L_p(V)$, and for every $f \in L_p(V)$,
+  \[
+    \|f\|_p \leq \tilde Q_{V,p} \, \|f\|_{\TL{0}{p}{2}} , \qquad
+    \|f\|_{\TL{0}{p}{2}} \leq Q_{V,p} \, \|f\|_p .
+  \]
+  \item For every $s \geq 0$, $\Besov{s}{p}{\min(p,2)} \subseteq \TL{s}{p}{2}$.
+\end{enumerate}
 \end{corollary}
 
 \begin{proof}
@@ -4434,17 +4828,26 @@ $f \in L_p(V)$ lies in $\TL{0}{p}{2}$.
 \section{Vector-valued singular integrals on the torus}
 \label{sec:torus-singular-integrals}
 
+In this section $d$ is a finite index set with $\#d$ elements, the dimension of the torus
+$\T^d = (\R/\Z)^d$ with its Haar probability measure, and $\pi \colon \R^d \to \T^d$ is the
+quotient map (\Cref{lem:torus-proj}). Kernels $\theta_j$ on $\R^d$ act on functions $f$ on
+$\T^d$ by $(\theta_j * f)(t) = \int_{\R^d} \theta_j(y) f(t - \pi y) \, dy$
+(\Cref{def:torus-econv}). $P_0 = (0, 1]^d$ is the period box and $T = (-1, 2]^d$ the box of
+side $3$ (\Cref{def:period-box}), with indicator function $\mathbf 1_T$. A Calder\'on--Zygmund
+family with overlap $B$ and H\"ormander constant $H$ satisfies
+$\sum_j |\widehat{\theta_j}|^2 \leq B$ and the H\"ormander condition with constant $H$
+(\Cref{def:cz-family}), and $S_{\R^d,p}(B, H)$ is the constant of its strong type on $\R^d$
+(\Cref{def:cz-const}).
+
 This section transfers the strong type of vector-valued singular integrals
-(\Cref{thm:vector-valued-strong-type}) to the torus $\T^d$, on which kernels $\theta_j$ on
-$\R^d$ act by $(\theta_j * f)(t) = \int_{\R^d} \theta_j(y) f(t - \pi y) \, dy$
-(\Cref{def:torus-econv}). The transfer localises the periodic lift, as for the Fefferman--Stein
+(\Cref{thm:vector-valued-strong-type}) to the torus $\T^d$. The transfer localises the periodic
+lift, as for the Fefferman--Stein
 inequality (\Cref{thm:fefferman-stein-periodic}). At a point $x$ of the period box $P_0$,
 $(\theta_j * f)(\pi x) = (\theta_j * (f \circ \pi))(x)$ (\Cref{lem:torus-lift-conv}). The part
 $\mathbf 1_T (f \circ \pi)$ of the lift on the box $T = (-1, 2]^d$ is a function on $\R^d$ with
 $L_p$ norm $3^{\#d/p} \|f\|_p$, to which the bounds on $\R^d$ apply; the rest is seen by
 $\theta_j$ only at points $\|y\| \geq 1$, and the mass of the kernels there bounds it by Young's
-inequality. Throughout, $\#d$ is the dimension of the torus, and $\mathbf 1_T$ is the indicator
-function of $T$.
+inequality.
 
 \begin{definition}[The far mass and the far convolution]
 \label{def:torus-far-mass}
@@ -4471,13 +4874,16 @@ measurable $G$.
 \leanok
 \uses{def:torus-far-mass, def:uniform-schwartz, lem:schwartz-tails,
   lem:uniform-schwartz-constants, def:psi-base, lem:psi-base, def:psi-dual, lem:psi-dual-basic}
-For every uniform Schwartz family $(G_j)_j$ on $\R^d$ with bounds $A$, the dilates
-$\theta_j = (G_j)_{2^j}$ satisfy
-\[
-  M_\theta \leq 2 \, T_{A,0,1} .
-\]
-In particular $M_\psi \leq 2 T_{A^\psi,0,1}$ for the blocks and
-$M_{\tilde\psi} \leq 2 T_{\tilde A,0,1}$ for the synthesis kernels.
+\begin{enumerate}
+  \item For every uniform Schwartz family $(G_j)_j$ on $\R^d$ with bounds $A$ and tail constant
+  $T_{A,0,1}$ (\Cref{def:uniform-schwartz}), the dilates $\theta_j = (G_j)_{2^j}$ satisfy
+  \[
+    M_\theta \leq 2 \, T_{A,0,1} .
+  \]
+  \item In particular $M_\psi \leq 2 T_{A^\psi,0,1}$ for the blocks and
+  $M_{\tilde\psi} \leq 2 T_{\tilde A,0,1}$ for the synthesis kernels, with the bounds $A^\psi$
+  and $\tilde A$ of \Cref{def:psi-base} and \Cref{def:psi-dual}.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -4495,18 +4901,21 @@ synthesis kernels are such dilates by \Cref{lem:psi-base} and \Cref{lem:psi-dual
   Torus.tsum_setLIntegral_eq_farConv}
 \leanok
 \uses{def:torus-far-mass, lem:weighted-jensen, lem:lp-norm-nonnegative}
-For every $q \geq 1$, every s-finite measure $\nu$ on $\R^d$, every almost everywhere measurable
-$a : \R^d \to [0, \infty]$ and every measurable $G : \T^d \to [0, \infty]$,
-\[
-  \int_{\T^d} \Bigl( \int a(y) G(t - \pi y) \, d\nu(y) \Bigr)^q dt
-  \leq \Bigl( \int a \, d\nu \Bigr)^q \int_{\T^d} G^q .
-\]
-For every $1 \leq p < \infty$, every family $\theta$ of almost everywhere measurable functions and
-every measurable $G : \T^d \to [0, \infty]$, $\|F_\theta G\|_p \leq M_\theta \|G\|_p$ and, for
-every $t \in \T^d$,
-\[
-  \sum_j \int_{\{\|y\| \geq 1\}} |\theta_j(y)| \, G(t - \pi y) \, dy = F_\theta G(t) .
-\]
+\begin{enumerate}
+  \item For every $q \geq 1$, every s-finite measure $\nu$ on $\R^d$, every almost everywhere
+  measurable $a \colon \R^d \to [0, \infty]$ and every measurable $G \colon \T^d \to [0, \infty]$,
+  \[
+    \int_{\T^d} \Bigl( \int a(y) G(t - \pi y) \, d\nu(y) \Bigr)^q dt
+    \leq \Bigl( \int a \, d\nu \Bigr)^q \int_{\T^d} G^q .
+  \]
+  \item For every $1 \leq p < \infty$, every family $\theta$ of almost everywhere measurable
+  functions and every measurable $G \colon \T^d \to [0, \infty]$,
+  $\|F_\theta G\|_p \leq M_\theta \|G\|_p$.
+  \item For $\theta$ and $G$ as in (2) and every $t \in \T^d$,
+  \[
+    \sum_j \int_{\{\|y\| \geq 1\}} |\theta_j(y)| \, G(t - \pi y) \, dy = F_\theta G(t) .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -4524,7 +4933,7 @@ over $j$ is monotone convergence.
 \lean{Torus.one_le_norm_of_sub_notMem_tripleBox}
 \leanok
 \uses{def:period-box}
-For every $x \in P_0$ and every $y \in \R^d$ with $x - y \notin T$, $\|y\| \geq 1$.
+Let $x \in P_0$ and $y \in \R^d$ with $x - y \notin T$. Then $\|y\| \geq 1$.
 \end{lemma}
 
 \begin{proof}
@@ -4540,30 +4949,34 @@ $y_i \geq 1$ or $y_i < -1$, and $|y_i| \leq \|y\|$.
 \leanok
 \uses{lem:torus-triple-box, lem:torus-lift-conv, def:conv, lem:torus-econv-young,
   lem:period-box-measure, lem:lq-basic, lem:torus-far-conv-young, def:torus-far-mass}
-For every $\theta : \R^d \to \C$, every $f : \T^d \to \C$ and every $x \in P_0$ such that
-$y \mapsto \theta(y) f(\pi x - \pi y)$ is integrable,
-\[
-  \bigl| (\theta * f)(\pi x) - \bigl(\theta * (\mathbf 1_T (f \circ \pi))\bigr)(x) \bigr|
-  \leq \int_{\{\|y\| \geq 1\}} |\theta(y)| \, |f(\pi x - \pi y)| \, dy ,
-\]
-with the convolution on $\R^d$ in the second term. For every family of integrable
-$\theta_j : \R^d \to \C$ and every family of measurable $g_j \in L_1(\T^d)$, the functions
-$y \mapsto \theta_j(y) g_j(\pi x - \pi y)$ are integrable for almost every $x \in \R^d$ and all
-$j$ at once. For every family of almost everywhere measurable $\theta_j$, every measurable
-$f : \T^d \to \C$ and every $x \in P_0$ at which all these functions are integrable,
-\[
-  \|((\theta_j * f)(\pi x))_j\|_{\ell_2}
-  \leq \bigl\| \bigl(\bigl(\theta_j * (\mathbf 1_T (f \circ \pi))\bigr)(x)\bigr)_j \bigr\|_{\ell_2}
-  + F_\theta |f| (\pi x) ,
-\]
-and for every family of measurable $g_j : \T^d \to \C$, every finite set $s \subseteq \N$ and
-every $x \in P_0$ at which all the integrals for $g_j$ converge absolutely, with
-$G(t) = \|(g_j(t))_j\|_{\ell_2}$,
-\[
-  \Bigl| \sum_{j \in s} (\theta_j * g_j)(\pi x) \Bigr|
-  \leq \Bigl| \sum_{j \in s} \bigl(\theta_j * (\mathbf 1_T (g_j \circ \pi))\bigr)(x) \Bigr|
-  + F_\theta G (\pi x) .
-\]
+\begin{enumerate}
+  \item For every $\theta \colon \R^d \to \C$, every $f \colon \T^d \to \C$ and every
+  $x \in P_0$ such that $y \mapsto \theta(y) f(\pi x - \pi y)$ is integrable,
+  \[
+    \bigl| (\theta * f)(\pi x) - \bigl(\theta * (\mathbf 1_T (f \circ \pi))\bigr)(x) \bigr|
+    \leq \int_{\{\|y\| \geq 1\}} |\theta(y)| \, |f(\pi x - \pi y)| \, dy ,
+  \]
+  with the convolution on $\R^d$ in the second term.
+  \item For every family of integrable $\theta_j \colon \R^d \to \C$ and every family of
+  measurable $g_j \in L_1(\T^d)$, the functions $y \mapsto \theta_j(y) g_j(\pi x - \pi y)$ are
+  integrable for almost every $x \in \R^d$ and all $j$ at once.
+  \item For every family of almost everywhere measurable $\theta_j$, every measurable
+  $f \colon \T^d \to \C$ and every $x \in P_0$ at which all the functions
+  $y \mapsto \theta_j(y) f(\pi x - \pi y)$ are integrable,
+  \[
+    \|((\theta_j * f)(\pi x))_j\|_{\ell_2}
+    \leq \bigl\| \bigl(\bigl(\theta_j * (\mathbf 1_T (f \circ \pi))\bigr)(x)\bigr)_j
+    \bigr\|_{\ell_2} + F_\theta |f| (\pi x) .
+  \]
+  \item For a family $(\theta_j)$ as in (3), every family of measurable $g_j \colon \T^d \to \C$,
+  every finite set $s \subseteq \N$ and every $x \in P_0$ at which all the integrals for $g_j$
+  converge absolutely, with $G(t) = \|(g_j(t))_j\|_{\ell_2}$,
+  \[
+    \Bigl| \sum_{j \in s} (\theta_j * g_j)(\pi x) \Bigr|
+    \leq \Bigl| \sum_{j \in s} \bigl(\theta_j * (\mathbf 1_T (g_j \circ \pi))\bigr)(x) \Bigr|
+    + F_\theta G (\pi x) .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -4585,9 +4998,9 @@ over $j \in s$ are at most their sum over all $j$.
 \lean{Torus.eLpNorm_le_of_comp_quotientProj_le}
 \leanok
 \uses{lem:period-box-measure}
-For every $1 \leq p \leq \infty$, all almost everywhere measurable $F, G : \T^d \to [0, \infty]$
-and every $A : \R^d \to [0, \infty]$ with $F(\pi x) \leq A(x) + G(\pi x)$ for almost every
-$x \in P_0$,
+Let $1 \leq p \leq \infty$, let $F, G \colon \T^d \to [0, \infty]$ be almost everywhere
+measurable, and let $A \colon \R^d \to [0, \infty]$ with $F(\pi x) \leq A(x) + G(\pi x)$ for
+almost every $x \in P_0$. Then
 \[
   \|F\|_{L_p(\T^d)} \leq \|A\|_{L_p(\R^d)} + \|G\|_{L_p(\T^d)} .
 \]
@@ -4620,18 +5033,21 @@ are.
 \uses{thm:vector-valued-strong-type, def:periodic-cz-const, lem:torus-conv-localisation,
   lem:torus-period-box-split, lem:triple-box-norm, lem:torus-far-conv-young, def:cz-family,
   lem:torus-econv-young}
-Let $\#d \geq 1$ and $1 < p < \infty$. For all $B, H, D \in [0, \infty]$, every
-Calder\'on--Zygmund family $\theta = (\theta_j)_j$ on $\R^d$ with overlap $B$ and H\"ormander
-constant $H$ and with $M_\theta \leq D$, every $f \in L_p(\T^d)$,
-\[
-  \bigl\| t \mapsto \|((\theta_j * f)(t))_j\|_{\ell_2} \bigr\|_{L_p(\T^d)}
-  \leq S^{\T}_{p}(B, H, D) \, \|f\|_p ,
-\]
-and for every finite set $s \subseteq \N$ and all measurable $g_j \in L_p(\T^d)$,
-\[
-  \Bigl\| \sum_{j \in s} \theta_j * g_j \Bigr\|_{L_p(\T^d)}
-  \leq S^{\T}_{p}(B, H, D) \, \bigl\| t \mapsto \|(g_j(t))_j\|_{\ell_2} \bigr\|_{L_p(\T^d)} .
-\]
+Let $\#d \geq 1$, $1 < p < \infty$ and $B, H, D \in [0, \infty]$, and let
+$\theta = (\theta_j)_j$ be a Calder\'on--Zygmund family on $\R^d$ with overlap $B$, H\"ormander
+constant $H$ and far mass $M_\theta \leq D$.
+\begin{enumerate}
+  \item For every $f \in L_p(\T^d)$,
+  \[
+    \bigl\| t \mapsto \|((\theta_j * f)(t))_j\|_{\ell_2} \bigr\|_{L_p(\T^d)}
+    \leq S^{\T}_{p}(B, H, D) \, \|f\|_p .
+  \]
+  \item For every finite set $s \subseteq \N$ and all measurable $g_j \in L_p(\T^d)$,
+  \[
+    \Bigl\| \sum_{j \in s} \theta_j * g_j \Bigr\|_{L_p(\T^d)}
+    \leq S^{\T}_{p}(B, H, D) \, \bigl\| t \mapsto \|(g_j(t))_j\|_{\ell_2} \bigr\|_{L_p(\T^d)} .
+  \]
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -4651,6 +5067,18 @@ the norm of a far convolution, at most $M_\theta \|f\|_p$, respectively $M_\thet
 
 \section{The square function theorem on the torus}
 \label{sec:torus-square-function}
+
+In this section $d$ is a finite index set with $\#d$ elements, $\T^d = (\R/\Z)^d$ carries its
+Haar probability measure, and kernels $K$ on $\R^d$ act on functions $f$ on $\T^d$ by
+$(K * f)(t) = \int_{\R^d} K(y) f(t - \pi y) \, dy$ (\Cref{def:torus-econv}). The blocks
+$\Delta_j f = \psi_j * f$ and the synthesis kernels $\tilde\psi_j$ are those of
+\Cref{def:lp-kernels} and \Cref{def:psi-dual} on $\R^d$, $A^\psi$ and $\tilde A$ are the
+seminorm bounds of their bases (\Cref{def:psi-base}, \Cref{def:psi-dual}), $H_A$ and $T_{A,0,1}$
+are the H\"ormander constant and the tail constant of bounds $A$ (\Cref{def:hormander-const},
+\Cref{def:uniform-schwartz}), and $S^{\T}_p(B, H, D)$ is the strong type constant on the torus
+(\Cref{def:periodic-cz-const}). The norm $\|f\|_{\TL{0}{p}{2}(\T^d)}$ is the $L_p(\T^d)$ norm of
+the square function $t \mapsto \|((\psi_j * f)(t))_j\|_{\ell_2}$
+(\Cref{def:torus-triebel-lizorkin}, \Cref{prop:torus-tl-elementary}).
 
 The square function theorem of \Cref{sec:square-function} holds on the torus with the same
 proof: the blocks $\psi_j$ and the synthesis kernels $\tilde\psi_j$ are Calder\'on--Zygmund
@@ -4681,7 +5109,7 @@ Both are finite.
 \uses{def:torus-triebel-lizorkin, prop:torus-tl-elementary, thm:cz-family-psi,
   lem:torus-far-mass-dilate, thm:torus-vector-valued-strong-type,
   def:torus-square-function-consts}
-Let $\#d \geq 1$ and $1 < p < \infty$. For every $f \in L_p(\T^d)$,
+Let $\#d \geq 1$, $1 < p < \infty$ and $f \in L_p(\T^d)$. Then
 \[
   \|f\|_{\TL{0}{p}{2}(\T^d)} \leq Q^{\T}_{p} \, \|f\|_p ,
 \]
@@ -4705,13 +5133,16 @@ $2 T_{A^\psi,0,1}$ (\Cref{lem:torus-far-mass-dilate}), and
 \leanok
 \uses{lem:torus-econv-identities, lem:psi-dual-reproduces, def:torus-lp-blocks,
   lem:torus-econv-young, lem:psi-dual-basic}
-Let $1 \leq p < \infty$ and $f \in L_p(\T^d)$. For every $j \in \N$,
-$\tilde\psi_j * \Delta_j f = \Delta_j f$, and for every finite set $s \subseteq \N$,
-\[
-  \sum_{j \in s} \tilde\psi_j * \Delta_j f = \sum_{j \in s} \Delta_j f
-\]
-almost everywhere, with the convolution integrals of representatives of the $\Delta_j f$ on the
-left.
+Let $1 \leq p < \infty$ and $f \in L_p(\T^d)$.
+\begin{enumerate}
+  \item For every $j \in \N$, $\tilde\psi_j * \Delta_j f = \Delta_j f$.
+  \item For every finite set $s \subseteq \N$,
+  \[
+    \sum_{j \in s} \tilde\psi_j * \Delta_j f = \sum_{j \in s} \Delta_j f
+  \]
+  almost everywhere, with the convolution integrals of representatives of the $\Delta_j f$ on
+  the left.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
@@ -4728,7 +5159,7 @@ represents the operator of \Cref{lem:torus-econv-young}.
 \uses{lem:torus-square-function-reproducing, thm:cz-family-psi-dual, lem:torus-far-mass-dilate,
   thm:torus-vector-valued-strong-type, prop:torus-tl-elementary,
   def:torus-square-function-consts, lem:torus-lp-blocks, def:torus-triebel-lizorkin}
-Let $\#d \geq 1$ and $1 < p < \infty$. For every $f \in L_p(\T^d)$,
+Let $\#d \geq 1$, $1 < p < \infty$ and $f \in L_p(\T^d)$. Then
 \[
   \|f\|_p \leq \tilde Q^{\T}_{p} \, \|f\|_{\TL{0}{p}{2}(\T^d)} .
 \]
@@ -4758,13 +5189,15 @@ to $\|f\|_p$ as $J \to \infty$ (\Cref{lem:torus-lp-blocks}).
 \leanok
 \uses{thm:torus-square-function-upper, thm:torus-square-function-lower,
   prop:torus-tl-elementary, thm:torus-tl-besov-sandwich}
-Let $\#d \geq 1$ and $1 < p < \infty$. Then $\TL{0}{p}{2}(\T^d) = L_p(\T^d)$, and for every
-$f \in L_p(\T^d)$,
-\[
-  \|f\|_p \leq \tilde Q^{\T}_{p} \, \|f\|_{\TL{0}{p}{2}(\T^d)} , \qquad
-  \|f\|_{\TL{0}{p}{2}(\T^d)} \leq Q^{\T}_{p} \, \|f\|_p .
-\]
-For every $s \geq 0$, $\Besov{s}{p}{\min(p,2)}(\T^d) \subseteq \TL{s}{p}{2}(\T^d)$.
+Let $\#d \geq 1$ and $1 < p < \infty$.
+\begin{enumerate}
+  \item $\TL{0}{p}{2}(\T^d) = L_p(\T^d)$, and for every $f \in L_p(\T^d)$,
+  \[
+    \|f\|_p \leq \tilde Q^{\T}_{p} \, \|f\|_{\TL{0}{p}{2}(\T^d)} , \qquad
+    \|f\|_{\TL{0}{p}{2}(\T^d)} \leq Q^{\T}_{p} \, \|f\|_p .
+  \]
+  \item For every $s \geq 0$, $\Besov{s}{p}{\min(p,2)}(\T^d) \subseteq \TL{s}{p}{2}(\T^d)$.
+\end{enumerate}
 \end{corollary}
 
 \begin{proof}
