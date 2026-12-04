@@ -234,6 +234,7 @@ public import FunctionSpaces.Torus.LpJackson
 public import FunctionSpaces.Torus.LpBesovModuli
 public import FunctionSpaces.Torus.BesovInterpolation
 public import FunctionSpaces.Torus.EuclideanConvolutionIdentities
+public import FunctionSpaces.Torus.FourierMultiplierKernels
 public import FunctionSpaces.Torus.LittlewoodPaley
 public import FunctionSpaces.Torus.WeakDerivatives
 public import FunctionSpaces.Torus.Trace

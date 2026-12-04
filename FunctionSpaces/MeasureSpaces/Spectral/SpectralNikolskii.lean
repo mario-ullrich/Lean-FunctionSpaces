@@ -22,10 +22,13 @@ bound it holds for every `0 < p ≤ ∞`.
 * **The kernel is bounded by the local Weyl bound**
   (`ContinuousSpectralBasis.norm_multiplierKernel_le_of_localWeyl`): if `|h| ≤ H`, `h(u) = 0` for
   `u > R` and `c (√R 2^k + 1) < n`, then `|K_{h,k}(x, y)| ≤ H C n^D`, by the Cauchy–Schwarz
-  inequality over the finitely many indices of level `< n`.
+  inequality over the finitely many indices of level `< n`. For compactly supported `h` the kernel
+  is continuous in `y` (`ContinuousSpectralBasis.continuous_multiplierKernel_right`).
 * **Diffusion polynomials reproduce themselves**
   (`ContinuousSpectralBasis.multiplierBCF_spectralCutoff_toLp`,
-  `ContinuousSpectralBasis.apply_eq_integral_multiplierKernel`): for `a` in the span of level
+  `ContinuousSpectralBasis.apply_eq_integral_multiplierKernel`): a multiplier maps `ẽ_j` to
+  `h(ν_j²/4^k) ẽ_j` (`ContinuousSpectralBasis.multiplierBCF_toLp_basisFun`,
+  `ContinuousSpectralBasis.multiplier_toLp_basisFun`). For `a` in the span of level
   `< n` and `c n ≤ 2^k`, the cut-off multiplier gives `T_{η,k} a = a`, hence
   `a(x) = ∫ K_{η,k}(x, y) a(y) dμ(y)` at every point `x`. Every index of level `< n` has frequency
   `ν_i ≤ c n ≤ 2^k`, where `η(ν_i²/4^k) = 1`.
@@ -59,6 +62,19 @@ variable {ι : Type*} {μ : Measure M} [IsFiniteMeasure μ] {B : ContinuousSpect
   {ν : ι → ℝ} {c : ℝ}
 
 /-! ### The pointwise bound of the kernel -/
+
+/-- **The kernel is continuous in the second variable** for compactly supported `h`: for every
+point `x`, `y ↦ K_{h,k}(x, y)` is a finite sum of continuous functions of `y`
+(`ContinuousSpectralBasis.multiplierKernel_eq_sum_of_support_subset`). -/
+theorem continuous_multiplierKernel_right (hν : B.FrequencyBound ν c) {h : ℝ → ℝ}
+    (hh : HasCompactSupport h) (k : ℕ) (x : M) : Continuous (B.multiplierKernel ν h k x) := by
+  obtain ⟨n, hn⟩ := (hν.eventually_support_subset hh k).exists
+  have heq : B.multiplierKernel ν h k x = fun y => ∑ i ∈ B.spectralLevelSet n,
+      ((h (ν i ^ 2 / 4 ^ k) : ℝ) : ℂ) * (B.basisFun i x * conj (B.basisFun i y)) :=
+    funext fun y => multiplierKernel_eq_sum_of_support_subset hn x y
+  rw [heq]
+  exact continuous_finsetSum _ fun i _ => continuous_const.mul (continuous_const.mul
+    (Complex.continuous_conj.comp (B.basisFun i).continuous))
 
 /-- **The kernel is bounded by the local Weyl bound**: under the local Weyl bound of dimension `D`
 with constant `C`, if `|h(u)| ≤ H` for every `u`, `h(u) = 0` for `u > R`, `n ≥ 1` and
@@ -104,6 +120,37 @@ theorem spectralCoeffL1_toLp_basisFun [DecidableEq ι] (i j : ι) :
   filter_upwards [BoundedContinuousFunction.coeFn_toLp (E := ℂ) 1 μ ℂ (B.basisFun j)] with x hx
   rw [hx]
 
+/-- **The multiplier on a basis function**: for compactly supported `h`, the multiplier on `L_1`
+maps the class of `ẽ_j` to `h(ν_j²/4^k) ẽ_j`. In the finite sum defining the multiplier only the
+term `i = j` survives, by orthonormality
+(`ContinuousSpectralBasis.spectralCoeffL1_toLp_basisFun`); if `j` is not in the range of
+summation, then `h(ν_j²/4^k) = 0`. -/
+theorem multiplierBCF_toLp_basisFun (hν : B.FrequencyBound ν c) {h : ℝ → ℝ}
+    (hh : HasCompactSupport h) (k : ℕ) (j : ι) :
+    B.multiplierBCF ν h k (BoundedContinuousFunction.toLp 1 μ ℂ (B.basisFun j)) =
+      ((h (ν j ^ 2 / 4 ^ k) : ℝ) : ℂ) • B.basisFun j := by
+  classical
+  obtain ⟨N, hN⟩ := (hν.eventually_support_subset hh k).exists
+  rw [multiplierBCF_apply_eq_sum hN, Finset.sum_eq_single j]
+  · simp [B.spectralCoeffL1_toLp_basisFun]
+  · intro i _ hij
+    simp [B.spectralCoeffL1_toLp_basisFun, hij]
+  · intro hj
+    have h0 : h (ν j ^ 2 / 4 ^ k) = 0 := by
+      by_contra h0
+      exact hj (hN (mem_support.2 h0))
+    simp [h0]
+
+/-- **The multiplier on a basis function in `L_p`**: for compactly supported `h` and
+`1 ≤ p ≤ ∞`, `T_{h,k}` maps the class of `ẽ_j` in `L_p` to `h(ν_j²/4^k)` times it
+(`ContinuousSpectralBasis.multiplierBCF_toLp_basisFun`). -/
+theorem multiplier_toLp_basisFun {p : ℝ≥0∞} [Fact (1 ≤ p)] (hν : B.FrequencyBound ν c)
+    {h : ℝ → ℝ} (hh : HasCompactSupport h) (k : ℕ) (j : ι) :
+    B.multiplier ν h k (BoundedContinuousFunction.toLp p μ ℂ (B.basisFun j)) =
+      ((h (ν j ^ 2 / 4 ^ k) : ℝ) : ℂ) • BoundedContinuousFunction.toLp p μ ℂ (B.basisFun j) := by
+  rw [multiplier_apply, BoundedContinuousFunction.inclusionOfExponentLe_toLp,
+    multiplierBCF_toLp_basisFun hν hh, map_smul]
+
 /-- **The cut-off is `1` on the low levels**: if `c n ≤ 2^k`, every index of level `< n` has
 `η(ν_i²/4^k) = 1`, since `ν_i ≤ c n ≤ 2^k`. -/
 theorem FrequencyBound.spectralCutoff_eq_one_of_level_lt (hν : B.FrequencyBound ν c) {n k : ℕ}
@@ -117,14 +164,12 @@ theorem FrequencyBound.spectralCutoff_eq_one_of_level_lt (hν : B.FrequencyBound
 
 /-- **Diffusion polynomials reproduce themselves**: for `a` in the span of level `< n` and
 `c n ≤ 2^k`, the cut-off multiplier `T_{η,k}` maps the class of `a` in `L_1` to `a`. Both sides
-are linear in `a`, so it suffices to check the basis functions `ẽ_i` of level `< n`, which span; by
-orthonormality (`ContinuousSpectralBasis.spectralCoeffL1_toLp_basisFun`)
-`T_{η,k} ẽ_i = η(ν_i²/4^k) ẽ_i`, and `η(ν_i²/4^k) = 1`
-(`ContinuousSpectralBasis.FrequencyBound.spectralCutoff_eq_one_of_level_lt`). -/
+are linear in `a`, so it suffices to check the basis functions `ẽ_i` of level `< n`, which span;
+`T_{η,k} ẽ_i = η(ν_i²/4^k) ẽ_i` (`ContinuousSpectralBasis.multiplierBCF_toLp_basisFun`), and
+`η(ν_i²/4^k) = 1` (`ContinuousSpectralBasis.FrequencyBound.spectralCutoff_eq_one_of_level_lt`). -/
 theorem multiplierBCF_spectralCutoff_toLp (hν : B.FrequencyBound ν c) {n k : ℕ}
     (hnk : c * n ≤ 2 ^ k) {a : M →ᵇ ℂ} (ha : a ∈ B.basisSpan n) :
     B.multiplierBCF ν spectralCutoff k (BoundedContinuousFunction.toLp 1 μ ℂ a) = a := by
-  classical
   suffices hle : B.basisSpan n ≤ LinearMap.ker (((B.multiplierBCF ν spectralCutoff k).comp
       (BoundedContinuousFunction.toLp 1 μ ℂ) - ContinuousLinearMap.id ℂ (M →ᵇ ℂ) :
         (M →ᵇ ℂ) →L[ℂ] (M →ᵇ ℂ)) : (M →ᵇ ℂ) →ₗ[ℂ] (M →ᵇ ℂ)) by
@@ -135,15 +180,8 @@ theorem multiplierBCF_spectralCutoff_toLp (hν : B.FrequencyBound ν c) {n k : �
   rintro _ ⟨i, hi, rfl⟩
   rw [SetLike.mem_coe, LinearMap.mem_ker, ContinuousLinearMap.coe_coe,
     sub_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply,
-    sub_eq_zero]
-  have hone := hν.spectralCutoff_eq_one_of_level_lt hnk hi
-  obtain ⟨N, hN⟩ := (hν.eventually_support_subset hasCompactSupport_spectralCutoff k).exists
-  have hiN : i ∈ B.spectralLevelSet N :=
-    Finset.mem_coe.1 (hN (mem_support.2 (by rw [hone]; exact one_ne_zero)))
-  rw [multiplierBCF_apply_eq_sum hN, Finset.sum_eq_single_of_mem i hiN]
-  · simp [B.spectralCoeffL1_toLp_basisFun, hone]
-  · intro j _ hj
-    simp [B.spectralCoeffL1_toLp_basisFun, hj]
+    sub_eq_zero, multiplierBCF_toLp_basisFun hν hasCompactSupport_spectralCutoff,
+    hν.spectralCutoff_eq_one_of_level_lt hnk hi, Complex.ofReal_one, one_smul]
 
 /-- **The reproducing formula**: for `a` in the span of level `< n` and `c n ≤ 2^k`,
 `a(x) = ∫ K_{η,k}(x, y) a(y) dμ(y)` at every point `x`, by

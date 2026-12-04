@@ -7672,12 +7672,17 @@ $C N^D \leq C (6 c^2 n)^D$ as $D \geq 0$.
 \lean{ContinuousSpectralBasis.multiplierBCF_spectralCutoff_toLp,
   ContinuousSpectralBasis.apply_eq_integral_multiplierKernel,
   ContinuousSpectralBasis.spectralCoeffL1_toLp_basisFun,
+  ContinuousSpectralBasis.multiplierBCF_toLp_basisFun,
+  ContinuousSpectralBasis.multiplier_toLp_basisFun,
   ContinuousSpectralBasis.FrequencyBound.spectralCutoff_eq_one_of_level_lt}
 \leanok
 \uses{def:frequency-bound, def:spectral-multiplier, lem:spectral-multiplier,
   lem:basis-coefficients, lem:multiplier-kernel, def:spectral-cutoff, lem:frequency-bound-levels}
 Let $\nu_i \geq 0$ be frequencies comparable to the levels with constant $c \geq 1$
-(\Cref{def:frequency-bound}), and let $n, k \in \N$ with $c n \leq 2^k$. Then
+(\Cref{def:frequency-bound}). For every $h : \R \to \R$ with compact support, $k \in \N$,
+$1 \leq p \leq \infty$ and $j \in \iota$, the spectral multiplier $T_{h,k}$
+(\Cref{def:spectral-multiplier}) maps the class of $\tilde e_j$ in $L_p(\mu)$ to
+$h(\nu_j^2/4^k)$ times it. Let $n, k \in \N$ with $c n \leq 2^k$. Then
 $\eta(\nu_i^2/4^k) = 1$ for every $i$ with $\lambda(i) < n$, for the spectral cut-off $\eta$
 (\Cref{def:spectral-cutoff}). For every $a \in \mathcal{E}_n$ the spectral multiplier
 $T_{\eta,k}$ (\Cref{def:spectral-multiplier}) maps the class of $a$ in $L_1(\mu)$ to the bounded
@@ -7690,12 +7695,14 @@ continuous function $a$, and
 
 \begin{proof}
 \leanok
+The coefficients of the class of $\tilde e_j$ are $\langle \tilde e_i, \tilde e_j \rangle =
+\delta_{ij}$ (\Cref{lem:basis-coefficients}), so only the term $i = j$ of the sum defining
+$T_{h,k} \tilde e_j$ survives, and $h(\nu_j^2/4^k) = 0$ if $j$ is not in the range of summation.
 For $\lambda(i) < n$, $\nu_i \leq c n \leq 2^k$ (\Cref{lem:frequency-bound-levels}), so
 $\nu_i^2/4^k \leq 1$ and $\eta(\nu_i^2/4^k) = 1$. Both sides of $T_{\eta,k} a = a$ are linear in
-$a$, and $\mathcal{E}_n$ is spanned by the $\tilde e_i$ with $\lambda(i) < n$. The coefficients of
-the class of $\tilde e_i$ in $L_1$ are $\langle \tilde e_j, \tilde e_i \rangle = \delta_{ij}$
-(\Cref{lem:basis-coefficients}), so $T_{\eta,k} \tilde e_i = \eta(\nu_i^2/4^k) \, \tilde e_i =
-\tilde e_i$. The integral formula is \Cref{lem:multiplier-kernel}(4) at $f = a$.
+$a$, and $\mathcal{E}_n$ is spanned by the $\tilde e_i$ with $\lambda(i) < n$, for which
+$T_{\eta,k} \tilde e_i = \eta(\nu_i^2/4^k) \, \tilde e_i = \tilde e_i$. The integral formula is
+\Cref{lem:multiplier-kernel}(4) at $f = a$.
 \end{proof}
 
 \begin{theorem}[Nikolskii inequality from the kernel bound]
@@ -8006,7 +8013,8 @@ is $0$ otherwise.
   ContinuousSpectralBasis.multiplierKernel_eq_sum, ContinuousSpectralBasis.multiplierKernel_swap,
   ContinuousSpectralBasis.norm_multiplierKernel_symm,
   ContinuousSpectralBasis.measurable_multiplierKernel, ContinuousSpectralBasis.multiplierBCF_apply,
-  ContinuousSpectralBasis.coeFn_multiplier}
+  ContinuousSpectralBasis.coeFn_multiplier,
+  ContinuousSpectralBasis.continuous_multiplierKernel_right}
 \leanok
 \uses{def:multiplier-kernel, lem:spectral-multiplier}
 Let $\nu_i \in \R$ for $i \in \iota$, $h : \R \to \R$ and $k \in \N$. In (2)--(4) let moreover
@@ -8019,7 +8027,8 @@ support.
     $c (\sqrt{R} \, 2^k + 1) < n$, then
     $K_{h,k}(x, y) = \sum_{\lambda(i) < n} h(\nu_i^2/4^k) \, \tilde e_i(x) \,
     \overline{\tilde e_i(y)}$ for all $x, y \in M$.
-  \item $K_{h,k}$ is measurable on $M \times M$.
+  \item $K_{h,k}$ is measurable on $M \times M$, and $y \mapsto K_{h,k}(x, y)$ is continuous for
+    every $x \in M$.
   \item For every $f \in L_1(\mu)$ and every $x \in M$,
     \[
       T_{h,k} f(x) = \int_M K_{h,k}(x, y) \, f(y) \, d\mu(y) .
@@ -8034,7 +8043,7 @@ support.
 (1) Since $h$ is real, the term of index $i$ of $K_{h,k}(y, x)$ is the conjugate of the term of
 index $i$ of $K_{h,k}(x, y)$. (2) is \Cref{lem:frequency-bound-levels}(2). (3) By (2) the kernel is
 a finite sum of products of a continuous function of $x$ and a continuous function of $y$, each
-measurable on $M \times M$. (4) Exchange the finite sum with the integral:
+measurable on $M \times M$ and continuous in $y$. (4) Exchange the finite sum with the integral:
 $\int_M K_{h,k}(x, y) f(y) \, d\mu(y) = \sum_i h(\nu_i^2/4^k) \, \tilde e_i(x) \,
 \langle \tilde e_i, f \rangle$. For $f \in L_p$ the class of $T_{h,k} f$ agrees with this
 function almost everywhere.
