@@ -631,10 +631,10 @@ Let $1 \leq p < \infty$, let $s \leq t$ be real and $1 \leq q \leq r \leq \infty
 $f, g \in L_p(\T^d)$ and $c \in \C$.
 \begin{enumerate}
   \item For almost every $x \in \T^d$ and all $j \in \N$,
-  \[
-    (\psi_j * (f + g))(x) = (\psi_j * f)(x) + (\psi_j * g)(x), \qquad
-    (\psi_j * (c f))(x) = c \, (\psi_j * f)(x).
-  \]
+  \begin{align*}
+    (\psi_j * (f + g))(x) &= (\psi_j * f)(x) + (\psi_j * g)(x), \\
+    (\psi_j * (c f))(x) &= c \, (\psi_j * f)(x).
+  \end{align*}
   \item $\|\psi_0 * f\|_p \leq \|\Phi\|_1 \, \|f\|_p$.
   \item $\|f + g\|_{F^s_{p,q}} \leq \|f\|_{F^s_{p,q}} + \|g\|_{F^s_{p,q}}$ and
   $\|c f\|_{F^s_{p,q}} = |c| \, \|f\|_{F^s_{p,q}}$.
@@ -1014,10 +1014,10 @@ every $y \in V$,
 
 The constant is $C^\Theta_{L,N} = C^{\mathrm m}_{L,N} + C^{\mathrm s}_{L,N}$, one term for each
 case of the proof:
-\[
-  C^{\mathrm m}_{L,N} = 2 \|g\|_1 (2R)^L (1 + 2LR)^N C_{\Theta,L,N}, \qquad
-  C^{\mathrm s}_{L,N} = A_L \bigl( \|\Theta\|_1 (1 + 4LR)^N + 2^N T_{\Theta,0,N} \bigr) .
-\]
+\begin{align*}
+  C^{\mathrm m}_{L,N} &= 2 \|g\|_1 (2R)^L (1 + 2LR)^N C_{\Theta,L,N}, \\
+  C^{\mathrm s}_{L,N} &= A_L \bigl( \|\Theta\|_1 (1 + 4LR)^N + 2^N T_{\Theta,0,N} \bigr) .
+\end{align*}
 The moment term contains the decay constant $C_{\Theta,L,N}$ of the differences of order $L$ of
 $\Theta$ (\Cref{lem:schwartz-decay}). The support term contains the bound $A_L = 2 \sup_V |m|$
 of the local means kernels (\Cref{lem:local-means-kernel-bounds}) and the tail constant
@@ -1184,10 +1184,10 @@ such that for all $i, j \in \N$ and almost every $y \in V$,
 \end{theorem}
 
 The constant collects the bounds of the three cases of the proof:
-\[
-  C_{L,L',N} = (1 + 2^{n + L'}) S_{L,N} + D_{L,L',N} \, P_{2N} \, I_N , \qquad
-  S_{L,N} = 2 P_N (1 + 2LR)^N \|m\|_1 .
-\]
+\begin{align*}
+  C_{L,L',N} &= (1 + 2^{n + L'}) S_{L,N} + D_{L,L',N} \, P_{2N} \, I_N , \\
+  S_{L,N} &= 2 P_N (1 + 2LR)^N \|m\|_1 .
+\end{align*}
 Here $P_N$ is the decay constant of the blocks $\psi_j$ (\Cref{lem:lp-blocks-decay}),
 $D_{L,L',N}$ the constant of the averaged differences of the dual kernels
 (\Cref{lem:dual-averaged-differences}), and $I_N = \int_V (1 + \|u\|)^{-N} \, du$ the Peetre
@@ -2541,10 +2541,10 @@ Let $s \in \R$, $L \in \N$, $1 \leq p < \infty$ and $1 \leq q \leq \infty$.
 \end{theorem}
 
 The constants are
-\[
-  D^\Delta_{L,s} = 2 \|m\|_1 \sum_{j \leq r} 2^{js} + 2^{(r+1)s} C^\Delta , \qquad
-  U^\Delta_{L,p,q,s} = 2 \|m\|_1 (1 - 2^{-s})^{-1} + E_L A_{s,L} C_{n,p,q} .
-\]
+\begin{align*}
+  D^\Delta_{L,s} &= 2 \|m\|_1 \sum_{j \leq r} 2^{js} + 2^{(r+1)s} C^\Delta , \\
+  U^\Delta_{L,p,q,s} &= 2 \|m\|_1 (1 - 2^{-s})^{-1} + E_L A_{s,L} C_{n,p,q} .
+\end{align*}
 Here $r = \lceil R \rceil_+$ is the least natural number at least the bump radius $R$. In
 $D^\Delta_{L,s}$ the first term bounds the local means of the levels $j \leq r$ by Young's
 inequality, and the second the higher levels by the ball means, with the constant $C^\Delta$ of
@@ -3532,6 +3532,7 @@ H\"ormander condition is \Cref{thm:hormander-dilation-family}.
 \leanok
 \uses{lem:uniform-schwartz-exceptions, thm:cz-family-dilation, lem:fourier-dilate,
   def:cz-family, def:hormander-const, lem:tsum-changed-terms}
+\noindent
 \begin{enumerate}
   \item For every Schwartz function $G$, every real $c > 0$ and every $\xi \in V$,
   $|\widehat{G_c}(\xi)| \leq \|\widehat G\|_{0,0} = \sup |\widehat G|$.
@@ -3722,6 +3723,7 @@ minimality of $a$, and for $j \geq 2$, $2^{j-2} < \|\xi\| < 2^{a+1}$, so $j \leq
 \lean{Rd.tsum_fourier_dualLpBlockKernel_sq_le, Rd.isCZFamily_dualLpBlockKernel}
 \leanok
 \uses{lem:psi-dual-basic, lem:psi-dual-frequency, thm:cz-family-dilation}
+\noindent
 \begin{enumerate}
   \item For every $\xi \in V$, $\sum_j |\widehat{\tilde\psi_j}(\xi)|^2 \leq 4$.
   \item $(\tilde\psi_j)$ is a Calder\'on--Zygmund family with overlap $4$ and H\"ormander constant
@@ -3774,10 +3776,10 @@ For every function $K \colon V \to \C$, the \emph{reflection} of $K$ is $K^\vee(
   is, $K^\vee$ is continuous if $K$ is, and $\widehat{K^\vee}(\xi) = \widehat K(-\xi)$ for every
   $\xi \in V$.
   \item For all functions $K, u \colon V \to \C$ and all $x, y \in V$,
-  \[
-    (K * u)(x) = \int_V K(x - z) \, u(z) \, dz , \qquad
-    (K^\vee * u)(y) = \int_V K(z - y) \, u(z) \, dz .
-  \]
+  \begin{align*}
+    (K * u)(x) &= \int_V K(x - z) \, u(z) \, dz , \\
+    (K^\vee * u)(y) &= \int_V K(z - y) \, u(z) \, dz .
+  \end{align*}
 \end{enumerate}
 \end{lemma}
 
