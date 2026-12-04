@@ -660,18 +660,29 @@ Let $\alpha \in \R$, $1 \leq q \leq \infty$ and let $b$ be a sequence in $[0, \i
   \]
   \item In particular,
   $\sum_k b_k \leq (1 - 2^{-\alpha})^{-1} \, \|(2^{k\alpha} b_k)_k\|_{\ell_q}$.
+  \item For every $i \in \N$, the shifts of $b$ to the left and to the right do not increase the
+  norm: $\|(b_{k+i})_k\|_{\ell_q} \leq \|b\|_{\ell_q}$, and $\|c\|_{\ell_q} \leq \|b\|_{\ell_q}$
+  for $c_k = b_{k-i}$ if $k \geq i$ and $c_k = 0$ if $k < i$. Both bounds hold for every
+  $q \in (0, \infty]$.
+  \item $\sum_{k=0}^\infty 2^{-k\alpha} = (1 - 2^{-\alpha})^{-1}$ in $[0, \infty]$, which is
+  $\infty$ for $\alpha \leq 0$; in particular $\sum_k 2^{-k} = 2$ and
+  $\|(2^{-k})_k\|_{\ell_q} \leq 2$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \leanok
+\uses{lem:lq-reindex, lem:lq-basic}
 Write $2^{k\alpha} \sum_i b_{k+i} = \sum_i 2^{-i\alpha} \, 2^{(k+i)\alpha} b_{k+i}$. By
 \Cref{lem:countable-minkowski} the left side is at most
 $\sum_i 2^{-i\alpha} \|(2^{(k+i)\alpha} b_{k+i})_k\|_{\ell_q}$, a shift does not increase the
 norm, and $\sum_i 2^{-i\alpha} = (1 - 2^{-\alpha})^{-1}$. The second inequality is the same
 argument with $2^{-k\alpha} \sum_{j \leq k} b_j = \sum_{i \leq k} 2^{-i\alpha} \,
 2^{-(k-i)\alpha} b_{k-i}$ and the shift to the right. The term $k = 0$ of the first inequality
-gives the last one.
+gives the third. (4) The shifted sequences are $b$ composed with the injective map
+$k \mapsto k + i$ and the extension of $b$ by zero along it (\Cref{lem:lq-reindex}(2)). (5) is the
+geometric series, and $\|(2^{-k})_k\|_{\ell_q} \leq \|(2^{-k})_k\|_{\ell_1} = 2$
+(\Cref{lem:lq-basic}(4)).
 \end{proof}
 
 \begin{lemma}[Window sums]
@@ -908,6 +919,9 @@ $(a_j)_{j \in \N}$ be a sequence in $[0, \infty]$. Then
     \Bigl(\sup_{j} 2^{j\sigma_0} a_j\Bigr)^{\theta}
     \Bigl(\sup_{j} 2^{j\sigma_1} a_j\Bigr)^{1-\theta} .
 \end{align*}
+Moreover, $\sum_{j < N} r^j \leq r^N (r - 1)^{-1}$ in $[0, \infty]$ for every $r \in [1, \infty)$
+and every $N \in \N$, and for every $\delta > 0$ and all $X, Y \in [0, \infty]$ with $X < \infty$
+and $Y > 0$ there is $J \in \N$ with $2^{-J\delta} X \leq Y$.
 \end{lemma}
 
 \begin{proof}
@@ -915,15 +929,15 @@ $(a_j)_{j \in \N}$ be a sequence in $[0, \infty]$. Then
 Let $\delta = \sigma_0 - \sigma_1$, $X = \sup_j 2^{j\sigma_0} a_j$, $Y = \sup_j 2^{j\sigma_1} a_j$
 and $b_j = 2^{j(\theta\sigma_0 + (1-\theta)\sigma_1)} a_j$. Then $b_j \leq 2^{j\theta\delta} Y$
 and $b_j \leq 2^{-j(1-\theta)\delta} X$. If $Y = 0$, every $b_j$ is $0$; if $X = \infty$ and
-$Y > 0$, the right side is $\infty$. Otherwise $2^{-J\delta} X \to 0$, so there is a least
-$J \in \N$ with $2^{-J\delta} X \leq Y$. The indices $j \geq J$ contribute
+$Y > 0$, the right side is $\infty$. Otherwise $2^{-J\delta} X \to 0$, which is the last claim,
+so there is a least $J \in \N$ with $2^{-J\delta} X \leq Y$. The indices $j \geq J$ contribute
 \[
   \sum_{i \in \N} b_{i+J} \leq \bigl(1 - 2^{-(1-\theta)\delta}\bigr)^{-1} 2^{-J(1-\theta)\delta} X ,
 \]
 and $2^{-J(1-\theta)\delta} X = X^\theta (2^{-J\delta} X)^{1-\theta} \leq X^\theta Y^{1-\theta}$.
 If $J = K + 1$, then $Y < 2^{-K\delta} X$ by minimality, the geometric sum
-$\sum_{j \leq K} r^j \leq r^{K+1} (r - 1)^{-1}$ with $r = 2^{\theta\delta}$ (from
-$(\sum_{j \leq K} r^j)(r - 1) + 1 = r^{K+1}$) gives
+$\sum_{j \leq K} r^j \leq r^{K+1} (r - 1)^{-1}$ with $r = 2^{\theta\delta}$ (the bound on
+geometric sums in the statement, from $(\sum_{j \leq K} r^j)(r - 1) + 1 = r^{K+1}$) gives
 \[
   \sum_{j \leq K} b_j
   \leq 2^{\theta\delta} \bigl(2^{\theta\delta} - 1\bigr)^{-1} 2^{K\theta\delta} Y ,
@@ -1397,7 +1411,9 @@ quasi-norms; Pietsch's form follows by \Cref{thm:dyadic-norm}. For the fourth,
 $E_n(a) = 0$ for $a \in A_m$ and $n \geq m$, so only finitely many terms of the dyadic sequence
 of $a$ are nonzero, and it lies in $\ell_q$ (\Cref{lem:lq-basic}). By
 \Cref{lem:dyadic-norm-below-one}, membership in $A^s_q$ is the finiteness of the dyadic
-quasi-norm, which gives the fourth item and, with the third, the linear structure.
+quasi-norm, which gives the fourth item and, with the third, the linear structure. For the
+fifth, the errors of $B$ are at most those of $A$ (\Cref{lem:error-basic}(7)), so each term of
+Pietsch's quasi-norm of $f$ for $B$ is at most the corresponding term for $A$.
 \end{proof}
 
 The constants are not optimised. The quasi-triangle inequality is all that is needed: Mathlib
@@ -1661,9 +1677,9 @@ With $c = C$ and $K = 2C \cdot 4^\alpha$, \Cref{lem:transfer-estimate} gives the
 In this section, as in the whole chapter, $A$ is an approximation scheme in a real normed space
 $X$ with errors of best approximation $E_n(f)$ (\Cref{def:error}), and $\iota \colon Y \to X$ is a
 bounded linear map from a real normed space $Y$. For $s \in \R$ and $q \in (0, \infty]$,
-$A^s_q$ is the approximation space with the dyadic quasi-norm
-$\|f\|^{\mathrm{dy}}_{A^s_q} = \|f\| + \|(2^{ks} E_{2^k}(f))_k\|_{\ell_q}$
-(\Cref{def:approx-space}, \Cref{def:dyadic-norm}). The map $\iota$ satisfies the lifting bound of
+$A^s_q$ is the approximation space (\Cref{def:approx-space}) and
+$\|f\|^{\mathrm{dy}}_{A^s_q} = \|f\| + \|(2^{ks} E_{2^k}(f))_k\|_{\ell_q}$ its dyadic quasi-norm
+(\Cref{def:dyadic-norm}). The map $\iota$ satisfies the lifting bound of
 exponent $\beta$ and constant $C$ if every $a \in A_n$, $n \geq 1$, is $a = \iota y$ for some
 $y \in Y$ with $\|y\| \leq C n^\beta \|a\|$ (\Cref{def:lift-bound}).
 
@@ -2557,7 +2573,8 @@ K(1, u)$ by \Cref{lem:ordered-couple}, $K(1, u)$ is the term $n = 0$ of the sequ
 the terms with $n \leq 0$ form the sequence on $\N$. (3) follows from (1), (2) and
 \Cref{thm:couple-discrete-continuous}; the constants are finite for $\rho\theta > 0$. (4)
 combines (1) and (2) with the two bounds of \Cref{thm:couple-discrete-continuous}, the lower
-one solved for the discrete $K$-norm.
+one solved for the discrete $K$-norm. (5) $N_0(0) = 0$ and $K(t, 0) = 0$ for every $t$
+(\Cref{lem:couple-k-functional}(1)), so every term of $\|0\|_{\theta, \rho, q}$ vanishes.
 \end{proof}
 
 \paragraph{The couple of a bounded linear map.}
@@ -4153,10 +4170,12 @@ onto itself. (4) If $b \in S_n$, then $Tb \in S_n'$, so $N_1'(Tb) \leq n$.
 \lean{ApproximationScheme.eFunctional_complexityCouple,
   ApproximationScheme.eNormDyadic_complexityCouple,
   ApproximationScheme.memEMethod_complexityCouple_iff,
-  ApproximationScheme.eNormPietsch_complexityCouple}
+  ApproximationScheme.eNormPietsch_complexityCouple,
+  ApproximationScheme.complexityCouple_norm1_add_le,
+  ApproximationScheme.isQuasiNormed_complexityCouple}
 \leanok
 \uses{def:complexity-couple, lem:complexity-couple, lem:e-method-dyadic, def:dyadic-norm,
-  lem:dyadic-norm-below-one, def:e-pietsch-norm, def:approx-space}
+  lem:dyadic-norm-below-one, def:e-pietsch-norm, def:approx-space, def:couple}
 Let $A$ be an approximation scheme in a real normed space $X$, let $E$ be the $E$-functional of
 the complexity couple of $A$ (\Cref{def:complexity-couple}), and let $s \in \R$ and
 $q \in (0, \infty]$.
@@ -4167,15 +4186,19 @@ $q \in (0, \infty]$.
     $\|f\|^{\mathrm{P}}_{E, s, q}$ (\Cref{def:e-pietsch-norm}) is Pietsch's quasi-norm
     $\|f\|_{A^s_q}$ (\Cref{def:approx-space}).
   \item If $s > 0$, or if $s = 0$ and $q = \infty$, then $E_{s, q} = A^s_q$.
+  \item The complexity couple $(N_0, N_1)$ of $A$ is quasi-normed with constant $1$
+    (\Cref{def:couple}), and $N_1$ is subadditive.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
 \leanok
-The sets $A_n$ increase, $A_0 = \{0\}$, and (1) of \Cref{lem:complexity-couple} gives
+(1), (2) The sets $A_n$ increase, $A_0 = \{0\}$, and (1) of \Cref{lem:complexity-couple} gives
 $E(n, f) = \inf_{a \in A_n} \|f - a\| = E_n(f)$, so the dyadic norm and Pietsch's form of the
-couple agree termwise with the two quasi-norms of $A^s_q$. Then (3) of
+couple agree termwise with the two quasi-norms of $A^s_q$. (3) By (2), (3) of
 \Cref{lem:e-method-dyadic} and \Cref{lem:dyadic-norm-below-one} give the equality of the spaces.
+(4) $A_0 = \{0\}$, the sets $A_n$ are symmetric and $A_m + A_n \subseteq A_{m+n}$, so
+\Cref{lem:complexity-couple}(2) applies, and the norm is even and subadditive.
 \end{proof}
 
 For approximation schemes this is the $E$-method of~\cite[Section~7.1]{BerghLofstrom}; the
@@ -4731,8 +4754,10 @@ sum of the two norms of the couple of $\iota$ (\Cref{def:map-couple}).
 
 \begin{corollary}[Approximation spaces of a smoothness space for every fine index]
 \label{cor:smoothness-every-fine-index}
-\lean{ApproximationScheme.complexityCouple_norm1_add_le,
-  ApproximationScheme.isQuasiNormed_complexityCouple,
+\lean{ApproximationScheme.eFunctional_complexityCouple_le_norm1_ofMap_of_jacksonBound,
+  ApproximationScheme.norm1_ofMap_le_of_complexityCouple_norm1_le_of_liftBound,
+  ApproximationScheme.ofMapJacksonBernsteinDataOfBounds,
+  ApproximationScheme.memApprox_iff_memKMethod_rangeCouple_of_jacksonBound_of_liftBound,
   ApproximationScheme.SmoothnessSpace.eFunctional_complexityCouple_le_norm1_ofMap,
   ApproximationScheme.SmoothnessSpace.norm1_ofMap_le_of_complexityCouple_norm1_le,
   ApproximationScheme.SmoothnessSpace.ofMapJacksonBernsteinData,
@@ -4748,9 +4773,11 @@ smoothness space of order $r > 0$ for $A$ with constants $C_J, C_B \geq 0$
 $E_n(\iota y) \leq C_J n^{-r} \|y\|$ for every $n \geq 1$ and every $y \in Y$, and for every
 $n \geq 1$ every $a \in A_n$ is $\iota y$ for some $y \in Y$ with $\|y\| \leq C_B n^r \|a\|$.
 Let $Y_\iota(f) = \inf \{\|y\| : y \in Y, \ \iota y = f\}$ for $f \in X$.
+Items (2) and (3) hold for every bounded linear map $\iota : Y \to X$ with these two
+inequalities.
 \begin{enumerate}
   \item The complexity couple $(N_0, N_1)$ of $A$ (\Cref{def:complexity-couple}) is quasi-normed
-    with constant $1$, and $N_1$ is subadditive.
+    with constant $1$, and $N_1$ is subadditive (\Cref{thm:complexity-couple-approx}(4)).
   \item For all $k \in \N$ and $f, a \in X$, $E(2^k, f) \leq (C_J + 1) \, 2^{-kr} \, Y_\iota(f)$,
     and $Y_\iota(a) \leq C_B \, 2^{kr} \|a\|$ if $N_1(a) \leq 2^k$. So $Y_\iota$ satisfies
     Jackson's and Bernstein's inequalities of order $r$ with exponent $1$ for the complexity
@@ -4764,8 +4791,7 @@ Let $Y_\iota(f) = \inf \{\|y\| : y \in Y, \ \iota y = f\}$ for $f \in X$.
 
 \begin{proof}
 \leanok
-(1) $A_0 = \{0\}$, the sets $A_n$ are symmetric and $A_m + A_n \subseteq A_{m+n}$, so
-\Cref{lem:complexity-couple}(2) applies, and the norm is even and subadditive. (2) By
+(1) is \Cref{thm:complexity-couple-approx}(4). (2) By
 \Cref{thm:complexity-couple-approx}, $E(2^k, f) = E_{2^k}(f)$. If $\iota y = f$, Jackson's
 inequality gives $E_{2^k}(f) \leq C_J \, 2^{-kr} \|y\|$; take the infimum over $y$, with the
 positive factor $C_J + 1$. If $N_1(a) \leq 2^k$, then $a \in A_{2^k}$
@@ -5506,6 +5532,9 @@ with $c_k \in A_{2^{k+\gamma}}$ for every $k$ and $2^{k\beta} \|f - c_k\| \to 0$
   $m \in \N$.
   \item $\|\operatorname{Tr} f\| \leq (3C + 6C \cdot 4^\beta) \|f\|^{\mathrm{dy}}_{A^\beta_1}$
   for every $f \in A^\beta_1$.
+  \item For every $f \in A^\beta_1$ there are $a_k \in A_{2^k}$, $k \in \N$, with
+  $\|f - a_k\| \leq E_{2^k}(f) + 2^{-k(\beta + 1)}$ and $2^{k\beta} \|f - a_k\| \to 0$, so
+  $T a_k \to \operatorname{Tr} f$.
 \end{enumerate}
 \end{lemma}
 
@@ -5516,7 +5545,9 @@ For near-best approximants $a_k$, $\|T a_{k+1} - T a_k\| \leq C \, 2^{(k+2)\beta
 sequences differ by $c_k - c'_k \in A_{2^{k+\gamma+\gamma'+1}}$ with
 $\|T(c_k - c'_k)\| \lesssim 2^{k\beta} (\|f - c_k\| + \|f - c'_k\|) \to 0$. Linearity follows
 by applying this to $a_k(f) + a_k(g)$ and $r a_k(f)$; on $A_m$ take $c_k = a$. The bound is the
-telescoping sum, as in \Cref{thm:lift}.
+telescoping sum, as in \Cref{thm:lift}. For (3), take near-best approximants with the tolerances
+$t_k = 2^{-k(\beta + 1)}$ (\Cref{lem:near-best}); the series
+$\sum_k 2^{k\beta} (E_{2^k}(f) + t_k)$ is finite for $f \in A^\beta_1$, so its terms tend to $0$.
 \end{proof}
 
 \begin{theorem}[Trace transfer]
@@ -5776,9 +5807,9 @@ $E$-functional $E(t, f) = \inf\{N_0(f - b) : b \in U, \ N_1(b) \leq t\}$
 (\Cref{def:e-functional}), and
 $\|f\|^{\mathrm{dy}}_{E, s, q} = N_0(f) + \|(2^{ks} E(2^k, f))_{k \in \N}\|_{\ell_q}$ is the
 dyadic norm of its approximation space $E_{s,q}$ (\Cref{def:e-method}). The section states the
-coincidence theorem (\Cref{thm:modulus-coincidence}) for the $E$-functional of a couple
-(\Cref{sec:e-functional}), with a modulus whose $\rho$-th power is subadditive for some
-$\rho > 0$.
+coincidence theorem for the $E$-functional of a couple (\Cref{sec:e-functional}),
+\Cref{thm:couple-modulus-coincidence}, the analogue of \Cref{thm:modulus-coincidence}, with a
+modulus whose $\rho$-th power is subadditive for some $\rho > 0$.
 
 The proof of \Cref{thm:modulus-coincidence} telescopes near-best approximants over unboundedly
 many levels and uses the triangle inequality at each step; a quasi-triangle inequality with
@@ -6835,8 +6866,9 @@ $0 < p < 1$, so a scheme with the Nikolskii property satisfies the Nikolskii bou
 $0 < p \leq \infty$ (\Cref{lem:nikolskii-inequality}). The Besov embeddings
 (\Cref{thm:besov-embedding}) need only the Nikolskii bound at the source exponent; the local
 Weyl bound of a continuous spectral basis gives it for $0 < p \leq 2$
-(\Cref{thm:local-weyl-nikolskii}). If the kernel bound holds as well, the Nikolskii bound holds
-at every $0 < p \leq \infty$, and the scheme of the basis has the Nikolskii property
+(\Cref{thm:local-weyl-nikolskii}). If, for frequencies comparable to the levels
+(\Cref{def:frequency-bound}), the kernel bound holds as well, the Nikolskii bound holds at every
+$0 < p \leq \infty$, and the scheme of the basis has the Nikolskii property
 (\Cref{thm:kernel-bound-nikolskii}).
 
 For $p = \infty$ the bound reads $\|a\|_{L_\infty} \leq C \|a\|_{L_\infty}$ and holds with
@@ -7165,9 +7197,9 @@ expansions with $p < 1$ expand the blocks in the same way.
 In this section $S$ is a scheme of functions on a finite measure space (\Cref{def:function-scheme}),
 $0 < p \leq \infty$, and $(N_0, N_1)$ is the couple of $S$ in $L_p$ (\Cref{def:scheme-lp-couple}),
 with $E$-functional $E(n, f) = E_n(f)_p = \inf_{a \in S_n} \|f - a\|_p$. For a couple, $E_{s,q}$
-is its $E$-space with the dyadic norm
-$\|u\|^{\mathrm{dy}}_{E, s, q} = N_0(u) + \|(2^{ks} E(2^k, u))_{k \in \N}\|_{\ell_q}$
-(\Cref{def:e-method}), and $(X_0, X_1)_{\eta, q}$ is the real interpolation space of the
+is its $E$-space and
+$\|u\|^{\mathrm{dy}}_{E, s, q} = N_0(u) + \|(2^{ks} E(2^k, u))_{k \in \N}\|_{\ell_q}$ its dyadic
+norm (\Cref{def:e-method}), and $(X_0, X_1)_{\eta, q}$ is the real interpolation space of the
 $K$-method (\Cref{def:couple-k-method}).
 
 For $0 < p \leq \infty$ and $s \geq 0$ the Besov spaces of a scheme are described by the dyadic
@@ -7710,15 +7742,15 @@ coefficients.
   lem:dyadic-norm-below-one, lem:hardy, lem:rpow-sum-le}
 Let $0 < \tau < 2$ and $\theta = 1/\tau - 1/2$, and let $A^\theta_\tau$ be the approximation
 space of the $n$-term scheme of the coefficient dictionary (\Cref{lem:nterm-error-hilbert}),
-with the dyadic quasi-norm $\|f\|_{A^\theta_\tau} = \|f\|^{\mathrm{dy}}_{A^\theta_\tau}$
-(\Cref{def:dyadic-norm}).
+and $\|f\|^{\mathrm{dy}}_{A^\theta_\tau}$ its dyadic quasi-norm (\Cref{def:dyadic-norm}).
 \begin{enumerate}
   \item An element $f \in H$ lies in $A^\theta_\tau$ if and only if
   \[
     \sum_{i \in I} |\langle e_i, f \rangle|^\tau < \infty .
   \]
-  \item For every $f \in H$, $\sum_i |\hat f(i)|^\tau \leq 4 \, \|f\|_{A^\theta_\tau}^\tau$ and
-  $\|f\|_{A^\theta_\tau} \leq C_\tau (\sum_i |\hat f(i)|^\tau)^{1/\tau}$ with
+  \item For every $f \in H$,
+  $\sum_i |\hat f(i)|^\tau \leq 4 \, \bigl(\|f\|^{\mathrm{dy}}_{A^\theta_\tau}\bigr)^\tau$ and
+  $\|f\|^{\mathrm{dy}}_{A^\theta_\tau} \leq C_\tau (\sum_i |\hat f(i)|^\tau)^{1/\tau}$ with
   $C_\tau = 1 + \bigl(2 \cdot 2^{\tau/2} (1 - 2^{-(1 - \tau/2)})^{-1}\bigr)^{1/\tau}$.
 \end{enumerate}
 \end{theorem}
@@ -8153,7 +8185,7 @@ Let $s > 0$ and $1 \leq q \leq \infty$. For $f \in L_2(\mu)$:
   \item the space $H^s(M)$ of the $f$ with
     $\sum_i (1 + \lambda(i))^{2s} |\langle e_i, f \rangle|^2 < \infty$ is a Sobolev space of order
     $s$ for the scheme in $L_2$, with constants $1$; $H^s(M) \subseteq \Besov{s}{2}{\infty}(M)$, and
-    $\Besov{t}{2}{q}(M) \subseteq H^s(M)$ for $t > s$;
+    $\Besov{t}{2}{q'}(M) \subseteq H^s(M)$ for $t > s$ and every $q' \in (0, \infty]$;
   \item for every $r > s$ and every $q' \in (0, \infty]$, $f \in \Besov{s}{2}{q'}(M)$ if and only
     if $f$ lies in the real interpolation space $(L_2(\mu), H^r(M))_{s/r, q'}$ of the range
     couple of the Sobolev embedding of order $r$ (\Cref{def:range-couple}).
@@ -8162,12 +8194,13 @@ Let $s > 0$ and $1 \leq q \leq \infty$. For $f \in L_2(\mu)$:
 
 \begin{proof}
 \leanok
-\uses{lem:besov-bridge}
+\uses{lem:besov-bridge, prop:besov-elementary}
 The classes in $L_2$ of the scheme form the spectral scheme
 (\Cref{def:continuous-spectral-basis}), and $\Besov{s}{2}{q}(M)$ is its approximation space
 $A^s_q$ (\Cref{lem:besov-bridge}), so \Cref{thm:spectral-coefficients} and
-\Cref{prop:spectral-jackson-bernstein} apply. (4) is \Cref{thm:sobolev-interpolation} for the
-Sobolev space $H^r(M)$ of (3).
+\Cref{prop:spectral-jackson-bernstein} apply. In (3),
+$\Besov{t}{2}{q'}(M) \subseteq \Besov{t}{2}{\infty}(M)$ (\Cref{prop:besov-elementary}(1)). (4) is
+\Cref{thm:sobolev-interpolation} for the Sobolev space $H^r(M)$ of (3).
 \end{proof}
 
 \begin{definition}[Local Weyl bound]
@@ -9452,8 +9485,8 @@ in $L_1(\mu)$ to $a$, and \Cref{lem:multiplier-kernel}(4) at $f = a$ is the inte
 \end{proof}
 
 The next theorem is the argument of Coulhon, Kerkyacharian and
-Petrushev~\cite[Proposition~3.12]{CoulhonKerkyacharianPetrushev2012}, under the kernel bound in
-place of their geometric hypotheses.
+Petrushev~\cite[Proposition~3.12]{CoulhonKerkyacharianPetrushev2012}, with the local Weyl bound
+and the kernel bound in place of their geometric hypotheses.
 
 \begin{theorem}[Nikolskii inequality from the kernel bound]
 \label{thm:kernel-bound-nikolskii}

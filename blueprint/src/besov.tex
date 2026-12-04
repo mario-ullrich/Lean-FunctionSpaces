@@ -158,9 +158,16 @@ Descriptions & Range & Result \\
   & $0 < s < r$ & \Cref{thm:torus-lp-moduli} \\
 \raggedright Trigonometric approximation and smooth Littlewood--Paley blocks, $1 \leq p < \infty$
   & $s > 0$ & \Cref{thm:torus-lp-besov} \\
+\raggedright Trigonometric approximation and smooth radial blocks of the spectral cut-off,
+  $1 \leq p \leq \infty$
+  & $s > 0$ & \Cref{thm:torus-smooth-radial-blocks} \\
 \raggedright Differences of order $r$ and real interpolation of two such spaces,
   $1 \leq p < \infty$
   & $0 < s_0 < s_1 < r$ & \Cref{thm:torus-besov-interpolate} \\
+\raggedright Trigonometric approximation and real interpolation with the Bessel potential:
+  $\Besov{s}{p}{q} = (L_p, \mathcal{J}_r(L_p))_{s/r, q}$, $1 \leq p \leq \infty$; every fine
+  index for the range couple of $\mathcal{J}_r$
+  & $0 < s < r$ & \Cref{thm:torus-bessel-interpolation} \\
 \raggedright Weak derivatives, Fourier coefficients and approximation: $\Sob{m}{2} = H^m = \Besov{m}{2}{2}$
   & $m \geq 1$ & \Cref{thm:weak-sobolev} \\
 \raggedright $n$-term trigonometric approximation in $L_2$ and Fourier coefficients in
@@ -172,7 +179,11 @@ Descriptions & Range & Result \\
 
 \paragraph{Spaces with a continuous spectral basis.} The scheme consists of the spans of the
 continuous basis functions (\Cref{def:continuous-spectral-basis}); the basis is a hypothesis, and
-the torus satisfies it (\Cref{prop:fourier-eigenbasis}).
+the torus satisfies it (\Cref{prop:fourier-eigenbasis}). The kernel bound
+(\Cref{def:kernel-bound}) is a hypothesis on frequencies comparable to the levels
+(\Cref{def:frequency-bound}), which the Fourier basis with the frequencies $|m|$ satisfies
+(\Cref{thm:torus-kernel-bound}); $\mathcal{J}_r$ is the Bessel potential of the basis
+(\Cref{def:spectral-bessel-potential}).
 \begin{center}
 \small
 \begin{tabular}{p{0.4\textwidth}p{0.25\textwidth}p{0.22\textwidth}}
@@ -188,6 +199,19 @@ Descriptions & Range & Result \\
   dimension $D$
   & $s > \alpha = D(1/p - 1/r)$\newline (continuity: $s > D/p$)
   & \Cref{thm:local-weyl-embedding} \\
+\raggedright Embeddings $\Besov{s}{p}{q} \subseteq \Besov{s-\alpha}{r}{q}$, $0 < p \leq \infty$,
+  $p \leq r \leq \infty$, and into continuous functions, under the local Weyl bound of dimension
+  $D$ and the kernel bound, from the Nikolskii bound at every $0 < p \leq \infty$
+  & $s > \alpha = D(1/p - 1/r)$\newline (continuity: $s > D/p$)
+  & \Cref{thm:kernel-bound-nikolskii}\newline \Cref{thm:kernel-bound-embedding} \\
+\raggedright Approximation and real interpolation with the Bessel potential:
+  $\Besov{s}{p}{q} = (L_p, \mathcal{J}_r(L_p))_{s/r, q}$, $1 \leq p \leq \infty$, under the kernel
+  bound; every fine index for the range couple of $\mathcal{J}_r$
+  & $0 < s < r$ & \Cref{thm:diffusion-besov-interpolation}\newline
+  \Cref{thm:diffusion-besov-interpolation-quasi} \\
+\raggedright Approximation and smooth dyadic blocks of the spectral cut-off,
+  $1 \leq p \leq \infty$, under the kernel bound
+  & $s > 0$ & \Cref{thm:diffusion-besov-blocks} \\
 \hline
 \end{tabular}
 \end{center}
@@ -484,7 +508,9 @@ need only integrable kernels, Young's inequality and the kernel identities
 convolution with their periodisations, and their Fourier transforms at the lattice points are
 Fourier multipliers; this transfers Jackson's and Bernstein's inequalities to every $L_p(\T^n)$
 (\Cref{thm:torus-econv-fourier} and \Cref{thm:torus-lp-moduli}), and the smooth blocks $\psi_j * f$
-describe $\Besov{s}{p}{q}(\T^n)$ for every $1 \leq p < \infty$ (\Cref{thm:torus-lp-besov}).
+describe $\Besov{s}{p}{q}(\T^n)$ for every $1 \leq p < \infty$ (\Cref{thm:torus-lp-besov}). The
+smooth radial blocks of the spectral cut-off describe it for every $1 \leq p \leq \infty$
+(\Cref{thm:torus-smooth-radial-blocks}).
 
 \paragraph{Besov and Triebel--Lizorkin spaces.} A Besov quasi-norm takes the $L_p$ norm of each
 level first, so a bound of one kind of block by convolutions of the other kind is integrated
@@ -1172,8 +1198,8 @@ $a \in \mathcal{T}_{2^k}$ (\Cref{thm:torus-lp-bernstein}). \Cref{thm:torus-econv
 $\|\Theta_J\|_1 = \|\Theta\|_1$ (\Cref{lem:lp-kernels-basic}), $V_k$ has norm at most
 $\|\Theta\|_1$ in both norms, and \Cref{lem:lebesgue-one-operator} gives the second item. By the
 second item, $\|g - V_k g\|_\infty \leq C_V E_{2^k}(g)_\infty$, which tends to $0$ by
-\Cref{lem:torus-uniform-density}. For the last claim, the canonical near-best approximants
-$a_k \in \mathcal{T}_{2^k}$ of \Cref{lem:trace-ext} satisfy $2^{k\beta} \|f - a_k\|_p \to 0$, and
+\Cref{lem:torus-uniform-density}. For the last claim, the near-best approximants
+$a_k \in \mathcal{T}_{2^k}$ of \Cref{lem:trace-ext}(3) satisfy $2^{k\beta} \|f - a_k\|_p \to 0$, and
 $\|f - V_k f\|_p \leq C_V \|f - a_k\|_p$.
 \end{proof}
 
@@ -1484,8 +1510,8 @@ $m \in \Z^d$ as a point of $\R^d$.
   \item The quotient map is an additive homomorphism with $\|\pi x\| \leq |x|$, and every
   $h \in \T^d$ is $\pi x$ with $|x| \leq \#d \, \|h\|$.
   \item Let $m \in \Z^d$ and $v \in \R^d$. The point $-m$ of $\R^d$ is the negative of $m$,
-  $\langle m, v \rangle = \sum_i m_i v_i$, and $\langle m, e_i \rangle = m_i$ for every unit
-  vector $e_i$.
+  $\langle m, v \rangle = \sum_i m_i v_i$, and $\langle m, u_i \rangle = m_i$ for every unit
+  vector $u_i$.
   \item Let $m \in \Z^d$. Then $\deg m \leq |m| \leq \#d \deg m$, and
   $e_m(-\pi y) = e^{-2\pi i \langle y, m \rangle}$ for every $y \in \R^d$, so
   $\int_{\R^d} \Phi(y) e_m(-\pi y) \, dy = \mathcal{F}\Phi(m)$ for every
@@ -1656,7 +1682,7 @@ $L_p(\T^d)$ by the convolution of \Cref{def:torus-econv}.
   Torus.periodicJacksonApprox_mem_trigPolyLp, Torus.ae_sub_periodicJacksonApprox_eq}
 \leanok
 \uses{thm:torus-econv-fourier, def:lp-kernels, lem:fourier-dilate}
-Let $f \in L_p(\T^d)$ and $k \in \N$, let $\Phi_c(x) = c^d \Phi(c x)$ for $c > 0$, and let
+Let $f \in L_p(\T^d)$ and $k \in \N$, let $\Phi_c(x) = c^{\#d} \Phi(c x)$ for $c > 0$, and let
 $J_k f = \sum_{l < r} (-1)^l \binom{r}{l+1} \Phi_{2^k/(l+1)} * f$.
 \begin{enumerate}
   \item $J_k f \in \mathcal{T}_{2^{k+1}}$.
@@ -1684,7 +1710,7 @@ $(l+1) \, \pi(-c^{-1} z) = -\pi((c/(l+1))^{-1} z)$.
 \uses{lem:torus-lp-jackson-approx, lem:modulus-linear, lem:jackson-weighted-average}
 For $f \in L_p(\T^d)$ and $k \in \N$ let
 $J_k f = \sum_{l < r} (-1)^l \binom{r}{l+1} \Phi_{2^k/(l+1)} * f \in \mathcal{T}_{2^{k+1}}$, with
-the kernel $\Phi$ of \Cref{def:lp-kernels} and $\Phi_c(x) = c^d \Phi(c x)$
+the kernel $\Phi$ of \Cref{def:lp-kernels} and $\Phi_c(x) = c^{\#d} \Phi(c x)$
 (\Cref{lem:torus-lp-jackson-approx}). There is a constant $C_J < \infty$, depending only on $d$,
 $p$ and $r$, such that for every $f \in L_p(\T^d)$ and every $k \in \N$,
 \[
@@ -4967,10 +4993,10 @@ $\tilde u$ has the piece $Q_0(x - 1)$ on $[1, 1 + 2^{-k})$.
 \lean{Interval.perPieces_join, Interval.splineJoinsBelow_perPieces}
 \leanok
 \uses{def:per-spline-space, thm:pp-besov-per}
-Let $u \in S_k(\T)$ have pieces $Q_0, \dots, Q_{2^k - 1}$.
+Let $u \in S_k(\T)$ have pieces $Q_0, \dots, Q_{2^k - 1}$, and for $m = m' + 2^k c$ with
+$m' < 2^k$ and $c \in \N$ let $P_m(x) = Q_{m'}(x - c)$.
 \begin{enumerate}
-  \item On $I_{k, m' + 2^k c}$, $m' < 2^k$, $c \in \N$, the periodic extension $\tilde u$ is the
-  polynomial $P_{m' + 2^k c}(x) = Q_{m'}(x - c)$.
+  \item The periodic extension $\tilde u$ is $P_m$ on $I_{k, m}$, for every $m \in \N$.
   \item $P_m - P_{m-1} = c_m (x - m 2^{-k})^{r-1}$ with some $c_m \in \C$, for every $m \geq 1$.
 \end{enumerate}
 \end{lemma}
@@ -5496,8 +5522,8 @@ These functions form a linear space, and their slices in coordinate $i$ are comb
 $\varphi_j$. For bounded measurable $g$:
 \begin{enumerate}
   \item $T^{(i)} g$ has the form of $T$ in coordinate $i$;
-  \item if $g$ has the form of $T$ in coordinate $i$ and $j \neq i$, then $S^{(j)} g$ has the form
-    of $T$ in coordinate $i$ for every kernel operator $S$;
+  \item if $g$ has the form of $T$ in coordinate $i$ and $i' \neq i$, then $S^{(i')} g$ has the
+    form of $T$ in coordinate $i$ for every kernel operator $S$;
   \item if every $\varphi_j$ is a combination of the functions $\varphi'_{j'}$ of a kernel operator
     $T'$, then every function of the form of $T$ in coordinate $i$ has the form of $T'$ there.
 \end{enumerate}
@@ -5508,8 +5534,9 @@ $i_1, \dots, i_m$.
 \begin{proof}
 \leanok
 (1) Take $c_j(x) = \int_0^1 g_{x,i}(s) \kappa_j(s) \, ds$. (2) The factors $\varphi_a(x_i)$ are
-constant along coordinate $j$, so by linearity of the integral over the finite sum
-$S^{(j)} g(x) = \sum_a S^{(j)} c_a(x) \varphi_a(x_i)$, and $S^{(j)} c_a$ does not depend on $x_i$.
+constant along coordinate $i'$, so by linearity of the integral over the finite sum
+$S^{(i')} g(x) = \sum_a S^{(i')} c_a(x) \varphi_a(x_i)$, and $S^{(i')} c_a$ does not depend on
+$x_i$.
 (3) Regroup the double sum. The last statement follows by induction on $m$.
 \end{proof}
 
@@ -6415,7 +6442,8 @@ $\Phi_J(x) = 2^{Jn} \Phi(2^J x)$, and $\psi_0 = \Phi_0$, $\psi_j = \Phi_j - \Phi
 $j \geq 1$ (\Cref{def:lp-kernels}). $E_k$ is the band-limited class of level $k$, and $A^s_q$ and
 $\|f\|^{\mathrm{dy}}_{A^s_q} = \|f\|_p + \|(2^{ks} E_{2^k}(f))_k\|_{\ell_q}$ are the approximation
 space and the dyadic quasi-norm of the band-limited scheme (\Cref{def:band-space},
-\Cref{def:approx-space}, \Cref{def:dyadic-norm}).
+\Cref{def:approx-space}, \Cref{def:dyadic-norm}), where $E_n(f) = \inf_{g \in A_n} \|f - g\|_p$,
+so $E_{2^k}(f) = \inf_{g \in E_k} \|f - g\|_p$.
 
 \begin{definition}[Littlewood--Paley blocks]
 \label{def:lp-blocks}
@@ -7209,15 +7237,17 @@ quasi-norm (\Cref{def:lp-blocks}).
 \leanok
 \uses{thm:band-jackson, thm:band-inverse, lem:rd-modulus, def:modulus-data,
   thm:modulus-coincidence, thm:lp-band}
-Let $1 \leq p < \infty$, $r \geq 1$, $1 \leq q \leq \infty$ and $f \in L_p$.
+Let $1 \leq p < \infty$ and $1 \leq q \leq \infty$. In (1) and (2) let $r \geq 1$ and
+$f \in L_p$.
 \begin{enumerate}
   \item For $0 \leq s < r$, $f$ lies in the approximation space $A^s_q$ of the band-limited
     scheme if and only if $\|f\|_p + \|(2^{ks} \omega_r(f, 2^{-k})_p)_k\|_{\ell_q} < \infty$.
   \item For $0 < s < r$, $\|f\|^{\mathrm{LP}}_{s,q} < \infty$ if and only if
     $\|f\|_p + \|(2^{ks} \omega_r(f, 2^{-k})_p)_k\|_{\ell_q} < \infty$.
-  \item For every $r' \in \N$ and $0 \leq s < r'$ there is $C < \infty$ with
-    $\|f\|_p + \|(2^{ks} \omega_{r'}(f, 2^{-k})_p)_k\|_{\ell_q} \leq
-    C (\|f\|_p + \|(2^{ks} \omega_r(f, 2^{-k})_p)_k\|_{\ell_q})$.
+  \item For all $r, r' \in \N$ and $0 \leq s < r'$ there is $C < \infty$ such that every
+    $F \in L_p$ satisfies
+    $\|F\|_p + \|(2^{ks} \omega_{r'}(F, 2^{-k})_p)_k\|_{\ell_q} \leq
+    C (\|F\|_p + \|(2^{ks} \omega_r(F, 2^{-k})_p)_k\|_{\ell_q})$.
 \end{enumerate}
 \end{theorem}
 
@@ -8592,8 +8622,8 @@ $U$, $U'$, $K_0$ and the functions $\Phi$, $\Psi$, $\chi$ of \Cref{def:cutoff-di
   \item A map of class $C^1$ within a relatively open part $\Omega \cap U$ of a convex set is
   Lipschitz on the compact subsets of $\Omega \cap U$.
   \item Hence $\Psi$ is Lipschitz on $K_0$ and $\Phi$ on $\Psi(K_0)$.
-  \item For every $K$ the derivatives of $\chi$ of order at most $K$ are bounded on
-  $\Omega \cap U'$, and those of $\Phi$ on $\Psi(K_0)$.
+  \item If $\Omega$ has nonempty interior, then for every $K$ the derivatives of $\chi$ of order
+  at most $K$ are bounded on $\Omega \cap U'$, and those of $\Phi$ on $\Psi(K_0)$.
 \end{enumerate}
 \end{lemma}
 
@@ -8784,8 +8814,8 @@ $1 \leq p < \infty$, $r \in \N$, $0 < s < r$ and $1 \leq q \leq \infty$.
   \item There is $C < \infty$ with $N_\Omega(T f) \leq C N_\Omega(f)$ for all $f$ with
   $N_\Omega(f) < \infty$.
   \item For $r' \in \N$ with $s < r'$ there is $C < \infty$ with
-  $N_\Omega(f; r') \leq C N_\Omega(f; r)$, where $N_\Omega(f; r)$ uses the differences of order
-  $r$; so the order is a free parameter.
+  $N_\Omega(f; r') \leq C N_\Omega(f; r)$ for every $f \in L_p(V)$ with $N_\Omega(f; r) < \infty$,
+  where $N_\Omega(f; r)$ uses the differences of order $r$; so the order is a free parameter.
 \end{enumerate}
 \end{theorem}
 
