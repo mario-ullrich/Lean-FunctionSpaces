@@ -1628,8 +1628,8 @@ linear operator from $H^1(V)$ to $L_2(V)$.
 \leanok
 \uses{def:frequency-truncation, lem:sobolev-one-to-l2, lem:bessel-weight-inverse,
   lem:plancherel-l2}
-Let $K > 0$. Then $\|\iota F - T_K F\|_2 \leq K^{-1} \|F\|_{H^1}$ for every $F \in H^1(V)$, and
-$\|\iota - T_K\| \leq K^{-1}$. As $K \to \infty$, $T_K \to \iota$ in operator norm.
+For every $K > 0$, $\|\iota F - T_K F\|_2 \leq K^{-1} \|F\|_{H^1}$ for every $F \in H^1(V)$, and
+$\|\iota - T_K\| \leq K^{-1}$. Consequently $T_K \to \iota$ in operator norm as $K \to \infty$.
 \end{proposition}
 
 \begin{proof}
@@ -4494,7 +4494,7 @@ as soon as $R_i \geq \|x\|$, and \Cref{lem:fatou-bounded-norms} gives the bound.
   one_lt_of_nikolskiiExponent_one_eq, nikolskiiExponent_conjExponent_of_eq}
 \leanok
 \uses{def:nikolskii-property}
-Let $D \geq 0$, $n \in \N$ and $0 < p, r \leq \infty$, with $1/\infty = 0$.
+Let $D \geq 0$, $n \in \N$ and $0 < p, r \leq \infty$, with $1/\infty = 0$. Then:
 \begin{enumerate}
   \item if $D(1/p - 1/r) = 1$, then $D > 0$, $p < \infty$ and $1/r = 1/p - 1/D$;
   \item if $1/r + 1/n = 1/p$ in $[0, \infty]$, where $1/0 = \infty$, then
@@ -6069,7 +6069,7 @@ Schwartz functions.
 \lean{Rd.norm_iteratedFDeriv_mul_schwartz_le}
 \leanok
 Let $g \colon V \to \C$ be smooth, $\omega \colon V \to \C$ a Schwartz function with the
-seminorms $\|\omega\|_{k,l} = \sup_x \|x\|^k \|D^l \omega(x)\|$, $l \in \N$ and $x \in V$, and
+seminorms $\|\omega\|_{a,b} = \sup_x \|x\|^a \|D^b \omega(x)\|$, $l \in \N$ and $x \in V$, and
 let $C_0, \dots, C_l$ be reals with $\|D^i g(x)\| \leq C_i$ for every $i \leq l$. Then
 \[
   \|D^l (g \omega)(x)\| \leq \sum_{i \leq l} \binom{l}{i} C_i \, \|\omega\|_{0,l-i} .

@@ -2461,11 +2461,10 @@ $n \geq 1$ and every $y \in \R^n$, the smallest coordinate of $y$ is $m(y) = \mi
   Rd.LipschitzGraph.quadrant_domain, Rd.LipschitzGraph.convexOn_quadrant_phi}
 \leanok
 \uses{def:quadrant-graph, def:lipschitz-graph}
-Let $e = (1, \dots, 1)/\sqrt{n}$ be the diagonal direction and $m(y) = \min_i y_i$ the smallest
-coordinate.
+Let $n \in \N$, let $e = (1, \dots, 1)/\sqrt{n}$ be the diagonal direction and
+$m(y) = \min_i y_i$ the smallest coordinate.
 \begin{enumerate}
-  \item For every $n \in \N$ and every $y \in \R^n$,
-  $\langle y, e \rangle = (y_1 + \dots + y_n)/\sqrt{n}$.
+  \item For every $y \in \R^n$, $\langle y, e \rangle = (y_1 + \dots + y_n)/\sqrt{n}$.
   \item Let $n \geq 1$. Then $\|e\| = 1$; for all $y, z \in \R^n$ and $t \in \R$,
   \begin{gather*}
     m(y + t e) = m(y) + t/\sqrt{n} , \\
@@ -2611,11 +2610,13 @@ $1 \leq q \leq \infty$ and $r \geq 1$ unless a statement says otherwise, $a \in 
 and $N_\Omega(f) = \|f\|_{L_p(\Omega)} + \|(2^{ks} \omega_r(f, 2^{-k}, \Omega)_p)_k\|_{\ell_q}$ is
 the intrinsic quasi-norm on a measurable set $\Omega \subseteq \R^d$ (\Cref{lem:modnorm-on}).
 $Q_E = [0, 1]^d \subseteq \R^d$, the restriction $R$ and the extension by zero $E$ are those of
-\Cref{def:euclidean-cube}. A measurable set $\Omega$ has the extension property if, for
-$0 < s < r$, every $f \in L_p(\R^d)$ with $N_\Omega(f) < \infty$ agrees on $\Omega$ with some
-$F \in L_p(\R^d)$ with $\|F\|_p + \|(2^{ks} \omega_r(F, 2^{-k})_p)_k\|_{\ell_q} \leq C N_\Omega(f)$,
-with $C$ independent of $f$ (\Cref{def:besov-extension-property}); $A^s_q$ is the approximation
-space of a scheme (\Cref{def:approx-space}).
+\Cref{def:euclidean-cube}. A measurable set $\Omega$ has the extension property if for every
+$1 \leq p < \infty$, all $r \in \N$ and $s \in \R$ with $0 < s < r$, and every
+$1 \leq q \leq \infty$ there is $C < \infty$ such that every $f \in L_p(\R^d)$ with
+$N_\Omega(f) < \infty$ agrees on $\Omega$ with some $F \in L_p(\R^d)$ with
+$\|F\|_p + \|(2^{ks} \omega_r(F, 2^{-k})_p)_k\|_{\ell_q} \leq C N_\Omega(f)$
+(\Cref{def:besov-extension-property}); $A^s_q$ is the approximation space of a scheme
+(\Cref{def:approx-space}).
 
 The tensor splines of order $r$ describe the Besov spaces of the unit cube with the modulus for
 the Euclidean norm (\Cref{thm:cube-splines-euclidean}). Through an extension this passes to every
@@ -10110,8 +10111,8 @@ by \Cref{lem:sums-over-words} (3), and \Cref{lem:extends-sobolev-order} (2) appl
   \item For every $m \in \N$ and every $\varepsilon > 0$,
     $(m + 1) \cdot \frac{1/2}{(m + 1)(1 + 1/\varepsilon)} \leq \varepsilon$.
   \item Let $\Omega'$ be a Lipschitz graph domain with cone $K$ and closed cone $\bar K$
-    (\Cref{lem:graph-cone}), let $g$ be a bump of radius $R$ supported in $-K$ with higher
-    divergence kernels $K^L_i$, and let $L \geq 1$, $m \in \N$, $\varepsilon \geq L R$,
+    (\Cref{lem:graph-cone}), let $L \geq 1$, let $g$ be a bump of radius $R$ supported in $-K$
+    with higher divergence kernels $K^L_i$, and let $m \in \N$, $\varepsilon \geq L R$,
     $\rho \in \R$ and $c \in V$. Then $x - y \in \Omega' \cap B(c, \rho)$ for every
     $x \in \Omega' \cap B(c, \rho - \varepsilon)$, every $j$, every $i \in I^m$ and every $y$ in
     the support of $(K^L_i)_{2^j}$.
@@ -13065,9 +13066,9 @@ bounded into the intrinsic space on $\Omega$ (\Cref{thm:diffeo-invariance}).
 
 In this section $e_0 = (1, 0, \dots, 0) \in \R^n$, and $y_0$ is the first coordinate of
 $y \in \R^n$. A bounded Lipschitz domain $\Omega \subseteq \R^n$ has finitely many open balls
-$B_j$ covering $\partial \Omega$ and Lipschitz graph domains
-$\Omega_j = \{x : \varphi_j(x) < \langle x, e_j \rangle\}$, $e_j$ a unit vector, with
-$B_j \cap \Omega = B_j \cap \Omega_j$ (\Cref{def:bounded-lipschitz}, \Cref{def:lipschitz-graph}).
+$B_j$ covering $\partial \Omega$ and Lipschitz graph domains $\Omega_j$, given by graph functions
+$\varphi_j$ and the unit vectors of the charts, with $B_j \cap \Omega = B_j \cap \Omega_j$
+(\Cref{def:bounded-lipschitz}, \Cref{def:lipschitz-graph}).
 The boundary charts of a smooth bounded domain flatten its graph patches
 (\Cref{lem:flattening}).
 

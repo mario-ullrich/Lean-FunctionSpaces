@@ -847,7 +847,8 @@ tabulated.
 \section{The symbol product}
 
 In this section $L$ is a Daubechies mask of order $N$ with filter coefficients $c_k$ and symbol
-$m_0(\xi) = \frac12 \sum_k c_k e^{-2\pi i k \xi}$ (\Cref{def:daub-symbol}), and
+$m_0(\xi) = \frac12 \sum_k c_k e^{-2\pi i k \xi}$ (\Cref{def:daub-symbol} and item~4 of
+\Cref{lem:daub-coeff-finsum}), and
 $P(\xi) = P_N(\sin^2 \pi\xi)$ is the trigonometric Daubechies polynomial (\Cref{def:daub-fun}),
 so that $|m_0(\xi)|^2 = \cos(\pi\xi)^{2N} P(\xi)$ (\Cref{prop:daub-symbol-modulus}). The
 scaling function of the mask is the inverse Fourier transform of the infinite product
@@ -2198,7 +2199,8 @@ Throughout, $L$ is a Daubechies mask of order $N$ with filter coefficients $c_k$
 symbol product $\Phi(\xi) = \prod_{j \geq 0} m_0(\xi/2^{j+1})$ and scaling function
 $\varphi = \mathcal F^{-1} \Phi$ (\Cref{def:daub-scaling-function}); for $N \geq 2$, $\varphi$
 is continuous, vanishes outside $[0, 2N - 1]$, and $\widehat\varphi = \Phi$
-(\Cref{thm:daub-scaling-support} and \Cref{thm:daub-scaling-fourier}). This section proves that
+(\Cref{prop:daub-scaling-continuous}, \Cref{thm:daub-scaling-support} and
+\Cref{thm:daub-scaling-fourier}). This section proves that
 for $N \geq 2$ the integer translates $\varphi(\cdot - k)$, $k \in \Z$, are orthonormal in
 $L_2(\R)$ and computes their periodised moments. Orthonormality amounts to the identity
 $\int_\R w |\Phi|^2 = \int_0^1 w$ for continuous $1$-periodic functions $w$, proved for
@@ -3556,8 +3558,9 @@ Protasov~\cite{GuglielmiProtasov} compute such exponents for higher orders $N$.
 This section builds the multiresolution analysis of a Daubechies mask of order $N \geq 2$, with
 filter coefficients $c_k$ and scaling function $\varphi$ (\Cref{def:daub-scaling-function}), in
 the sense of Hern\'andez and Weiss~\cite{HernandezWeiss}. Since $\varphi$ is continuous, vanishes
-outside $[0, 2N - 1]$ and has orthonormal integer translates (\Cref{thm:daub-scaling-support}
-and \Cref{thm:daub-orthonormal}), the functions
+outside $[0, 2N - 1]$ and has orthonormal integer translates
+(\Cref{prop:daub-scaling-continuous}, \Cref{thm:daub-scaling-support} and
+\Cref{thm:daub-orthonormal}), the functions
 $\varphi_{j,k}(x) = 2^{j/2} \varphi(2^j x - k)$, $j \in \N$, $k \in \Z$, are orthonormal at every
 level $j$. The projections $P_j f = \sum_k \langle f, \varphi_{j,k} \rangle \varphi_{j,k}$
 are bounded on $L_p(\R)$ uniformly in $j$, reproduce the polynomials of degree less than $N$ and
@@ -7004,10 +7007,9 @@ $\omega_r(f, t)_p = \sup_{\|h\| \leq t} \|\Delta_h^r f\|_p$ (\Cref{def:rd-modulu
   Daubechies.iterate_fwdDiff_tensorExpand}
 \leanok
 \uses{def:daub-rd-expansions, def:rd-modulus}
-Let $r, j \in \N$ and $h \in \R^d$.
+Let $r, j \in \N$, $h \in \R^d$ and $g \colon \R^d \to \C$.
 \begin{enumerate}
-  \item For every $g \colon \R^d \to \C$ and $k \in \Z^d$,
-  $\Delta_h^r (g_{j,k}) = (\Delta_{2^j h}^r g)_{j,k}$.
+  \item For every $k \in \Z^d$, $\Delta_h^r (g_{j,k}) = (\Delta_{2^j h}^r g)_{j,k}$.
   \item If $g$ vanishes outside $[a, b]^d$, then $\Delta_h^r g$ vanishes outside
   $[a - r\|h\|, b + r\|h\|]^d$.
   \item If the generators $G_\nu$, $\nu \in I$, vanish outside $[a, b]^d$, then for every
@@ -7410,7 +7412,8 @@ pass to $L_p(\R^d)$, since $P_j f$ depends only on the class of $f$.
   \]
   In particular $P_j \Phi_{j,k} = \Phi_{j,k}$ and $P_{j+1} \Psi^e_{j,k} = \Psi^e_{j,k}$ for
   every $e \neq \emptyset$ and $k \in \Z^d$.
-  \item Let $g \colon \R^d \to \C$ and $i \leq j$. If $P_i g = g$, then $P_j g = g$, and
+  \item Let $g \colon \R^d \to \C$ and $i, j \in \N$ with $i \leq j$. If $P_i g = g$, then
+  $P_j g = g$, and
   $\langle g, \Psi^e_{j,k} \rangle = 0$ for every $e \neq \emptyset$ and $k \in \Z^d$.
   \item For every locally integrable $f \colon \R^d \to \C$ and every $J \in \N$,
   \[
