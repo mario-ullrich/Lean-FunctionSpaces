@@ -25,6 +25,12 @@ column bound
 bound enters (`MeasureTheory.eLpNorm_top_lintegral_mul_le_of_schur`). The form in `[0, ∞]` for
 every `1 ≤ p ≤ ∞` is `MeasureTheory.eLpNorm_lintegral_mul_le_of_schur`.
 
+**Schur's test at one point** bounds the integral against a single row `g = K(x, ·)` with
+`∫ |g| dν ≤ A` and `|g| ≤ M` almost everywhere: `|∫ g f dν| ≤ A^(1 - 1/p) M^(1/p) ‖f‖_p` for
+every `1 ≤ p ≤ ∞` (`MeasureTheory.enorm_integral_mul_le_of_ae_le`, in `[0, ∞]`
+`MeasureTheory.lintegral_mul_le_of_ae_le`), again by the weighted Jensen inequality. With such
+bounds for every row it bounds the integral operator from `L_p` to `L_∞`.
+
 The statements have the shape of Schur's test in the Lean project Tau Ceti
 (`TauCeti.lintegral_rpow_lintegral_mul_le`, `TauCeti.eLpNorm_lintegral_mul_le`, file
 `TauCeti/MeasureTheory/Integral/SchurTest.lean`): bounds in `[0, ∞]`, a separate row bound `A`
@@ -162,6 +168,69 @@ theorem eLpNorm_integral_mul_le_of_schur {p : ℝ≥0∞} (hp : 1 ≤ p) {K : X 
         eLpNorm_lintegral_mul_le_of_schur hp (K := fun x y => ‖K x y‖ₑ) hK.aemeasurable.eNorm
           hf.aemeasurable.eNorm hA hB
     _ = A ^ (1 - p.toReal⁻¹) * B ^ p.toReal⁻¹ * eLpNorm f p ν := by
+        rw [eLpNorm_eNorm f hf]
+
+omit [SFinite ν] in
+/-- **Schur's test at one point**, in `[0, ∞]`: for `1 ≤ p ≤ ∞`, an almost everywhere measurable
+`g : Y → [0, ∞]` with `∫ g dν ≤ A` and `g ≤ M` almost everywhere, and an almost everywhere
+measurable `f : Y → [0, ∞]`, `∫ g f dν ≤ A^(1 - 1/p) M^(1/p) ‖f‖_p`, with `1/∞ = 0`. For `p < ∞`
+the weighted Jensen inequality (`MeasureTheory.lintegral_mul_rpow_le`) gives
+`(∫ g f)^p ≤ A^(p-1) ∫ g f^p ≤ A^(p-1) M ∫ f^p`; for `p = ∞`, `f ≤ ‖f‖_∞` almost everywhere. -/
+theorem lintegral_mul_le_of_ae_le {p : ℝ≥0∞} (hp : 1 ≤ p) {g f : Y → ℝ≥0∞}
+    (hg : AEMeasurable g ν) (hf : AEMeasurable f ν) {A M : ℝ≥0∞} (hA : ∫⁻ y, g y ∂ν ≤ A)
+    (hM : ∀ᵐ y ∂ν, g y ≤ M) :
+    ∫⁻ y, g y * f y ∂ν ≤ A ^ (1 - p.toReal⁻¹) * M ^ p.toReal⁻¹ * eLpNorm f p ν := by
+  rcases eq_or_ne p ∞ with rfl | hpt
+  · have hfy : ∀ᵐ y ∂ν, f y ≤ eLpNorm f ∞ ν := by
+      filter_upwards [ae_le_eLpNormEssSup (f := f) (μ := ν)] with y hy
+      rw [eNorm_eq_self] at hy
+      exact hy.trans eLpNormEssSup_le_eLpNorm_top
+    simp only [ENNReal.toReal_top, inv_zero, sub_zero, ENNReal.rpow_one, ENNReal.rpow_zero,
+      mul_one]
+    calc ∫⁻ y, g y * f y ∂ν ≤ ∫⁻ y, g y * eLpNorm f ∞ ν ∂ν :=
+          lintegral_mono_ae (hfy.mono fun y hy => by gcongr)
+      _ = (∫⁻ y, g y ∂ν) * eLpNorm f ∞ ν := lintegral_mul_const'' _ hg
+      _ ≤ A * eLpNorm f ∞ ν := by gcongr
+  have hp0 : p ≠ 0 := (zero_lt_one.trans_le hp).ne'
+  have hq : 1 ≤ p.toReal := by simpa using ENNReal.toReal_mono hpt hp
+  have hq0 : 0 < p.toReal := zero_lt_one.trans_le hq
+  have hpow : (∫⁻ y, g y * f y ∂ν) ^ p.toReal ≤
+      A ^ (p.toReal - 1) * M * ∫⁻ y, f y ^ p.toReal ∂ν :=
+    calc (∫⁻ y, g y * f y ∂ν) ^ p.toReal
+        ≤ (∫⁻ y, g y ∂ν) ^ (p.toReal - 1) * ∫⁻ y, g y * f y ^ p.toReal ∂ν :=
+          lintegral_mul_rpow_le hq hg hf
+      _ ≤ A ^ (p.toReal - 1) * ∫⁻ y, M * f y ^ p.toReal ∂ν :=
+          mul_le_mul' (ENNReal.rpow_le_rpow hA (sub_nonneg.2 hq))
+            (lintegral_mono_ae (hM.mono fun y hy => by gcongr))
+      _ = A ^ (p.toReal - 1) * M * ∫⁻ y, f y ^ p.toReal ∂ν := by
+          rw [lintegral_const_mul'' _ (hf.pow_const _), mul_assoc]
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hpt hf.aestronglyMeasurable]
+  simp only [eNorm_eq_self]
+  calc ∫⁻ y, g y * f y ∂ν = ((∫⁻ y, g y * f y ∂ν) ^ p.toReal) ^ (1 / p.toReal) := by
+        rw [← ENNReal.rpow_mul, mul_one_div_cancel hq0.ne', ENNReal.rpow_one]
+    _ ≤ (A ^ (p.toReal - 1) * M * ∫⁻ y, f y ^ p.toReal ∂ν) ^ (1 / p.toReal) := by gcongr
+    _ = A ^ (1 - p.toReal⁻¹) * M ^ p.toReal⁻¹ * (∫⁻ y, f y ^ p.toReal ∂ν) ^ (1 / p.toReal) := by
+        rw [ENNReal.mul_rpow_of_nonneg _ _ (by positivity),
+          ENNReal.mul_rpow_of_nonneg _ _ (by positivity), ← ENNReal.rpow_mul, one_div]
+        congr 3
+        field_simp
+
+omit [SFinite ν] in
+/-- **Schur's test at one point**: for `1 ≤ p ≤ ∞`, an almost everywhere strongly measurable
+`g : Y → ℂ` with `∫ |g| dν ≤ A` and `|g| ≤ M` almost everywhere, and an almost everywhere strongly
+measurable `f : Y → ℂ`, `|∫ g f dν| ≤ A^(1 - 1/p) M^(1/p) ‖f‖_p`, with `1/∞ = 0`. For a row
+`g = K(x, ·)` of a kernel this bounds the integral operator at the point `x`. The bound
+`|∫ g f| ≤ ∫ |g| |f|` reduces it to `MeasureTheory.lintegral_mul_le_of_ae_le`. -/
+theorem enorm_integral_mul_le_of_ae_le {p : ℝ≥0∞} (hp : 1 ≤ p) {g f : Y → ℂ}
+    (hg : AEStronglyMeasurable g ν) (hf : AEStronglyMeasurable f ν) {A M : ℝ≥0∞}
+    (hA : ∫⁻ y, ‖g y‖ₑ ∂ν ≤ A) (hM : ∀ᵐ y ∂ν, ‖g y‖ₑ ≤ M) :
+    ‖∫ y, g y * f y ∂ν‖ₑ ≤ A ^ (1 - p.toReal⁻¹) * M ^ p.toReal⁻¹ * eLpNorm f p ν :=
+  calc ‖∫ y, g y * f y ∂ν‖ₑ ≤ ∫⁻ y, ‖g y‖ₑ * ‖f y‖ₑ ∂ν := by
+        refine (eNorm_integral_le_lintegral_eNorm _).trans_eq ?_
+        simp_rw [eNorm_mul]
+    _ ≤ A ^ (1 - p.toReal⁻¹) * M ^ p.toReal⁻¹ * eLpNorm (fun y => ‖f y‖ₑ) p ν :=
+        lintegral_mul_le_of_ae_le hp hg.aemeasurable.eNorm hf.aemeasurable.eNorm hA hM
+    _ = A ^ (1 - p.toReal⁻¹) * M ^ p.toReal⁻¹ * eLpNorm f p ν := by
         rw [eLpNorm_eNorm f hf]
 
 end MeasureTheory

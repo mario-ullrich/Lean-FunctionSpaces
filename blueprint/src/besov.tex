@@ -662,6 +662,217 @@ spaces $\mathcal{T}_n$. Since $|e_k| = 1$ and at most $(2n)^d$ frequencies have 
 $\sum_{\deg k < n} |e_k(x)|^2 \leq 2^d n^d$. The Nikolskii property is \Cref{thm:torus-nikolskii}.
 \end{proof}
 
+The natural frequencies of the Fourier basis are the Euclidean norms $|m|$, since
+$\Delta e_m = -4\pi^2 |m|^2 e_m$. With them the torus satisfies the kernel bound of
+\Cref{sec:diffusion-polynomials-lp}, so the smooth radial Fourier multipliers
+$f \mapsto \sum_m h(|m|^2/4^k) \hat f(m) e_m$ are bounded on every $L_p(\T^d)$,
+$1 \leq p \leq \infty$, uniformly in $k$. The proof identifies these multipliers with
+convolutions by a kernel on $\R^d$ and computes the $L_1$ norm of their kernels by duality.
+
+\begin{lemma}[Frequencies of the Fourier basis]
+\label{lem:torus-frequency-bound}
+\lean{Torus.frequencyBound_fourierEigenbasis}
+\leanok
+\uses{prop:fourier-eigenbasis, def:frequency-bound}
+For every $m \in \Z^d$, $\deg m \leq |m| \leq d \deg m$. Hence the Euclidean norms $|m|$ are
+frequencies comparable to the levels $\deg m$ of the Fourier basis (\Cref{prop:fourier-eigenbasis})
+with constant $\max(1, d)$ in the sense of \Cref{def:frequency-bound}: for every $m \in \Z^d$,
+$\deg m \leq \max(1, d) \, (|m| + 1)$ and $|m| \leq \max(1, d) \, (\deg m + 1)$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+$|m_i| \leq |m|$ for every $i$, and $|m|^2 = \sum_i m_i^2 \leq d \, (\deg m)^2 \leq
+d^2 (\deg m)^2$.
+\end{proof}
+
+\begin{lemma}[The kernel of the Fourier basis]
+\label{lem:torus-multiplier-kernel}
+\lean{Torus.mFourier_sub_apply, Torus.periodicRadialKernel,
+  Torus.multiplierKernel_fourierEigenbasis}
+\leanok
+\uses{prop:fourier-eigenbasis, def:multiplier-kernel}
+Let $h : \R \to \R$ and $k \in \N$, and let
+$\kappa_{h,k} = \sum_{m \in \Z^d} h(|m|^2/4^k) \, e_m$, where the sum runs over the $m$ with
+$h(|m|^2/4^k) \neq 0$ if there are finitely many, and is $0$ otherwise. The kernel
+$K_{h,k}(x, y) = \sum_m h(|m|^2/4^k) \, e_m(x) \, \overline{e_m(y)}$ of the spectral multiplier
+of the Fourier basis with the frequencies $|m|$ (\Cref{def:multiplier-kernel}) satisfies
+\[
+  K_{h,k}(x, y) = \kappa_{h,k}(x - y) \qquad \text{for all } x, y \in \T^d .
+\]
+\end{lemma}
+
+\begin{proof}
+\leanok
+$e_m(x - y) \, e_m(y) = e_m(x)$ and $e_m(y) \overline{e_m(y)} = |e_m(y)|^2 = 1$, so
+$e_m(x) \overline{e_m(y)} = e_m(x - y)$ term by term.
+\end{proof}
+
+\begin{lemma}[A radial kernel on $\R^n$]
+\label{lem:radial-kernel}
+\lean{Rd.radialSymbol, Rd.contDiff_radialSymbol, Rd.hasCompactSupport_radialSymbol,
+  Rd.radialSymbolSchwartz, Rd.radialKernel, Rd.radialKernel_eq_coe, Rd.integrable_radialKernel,
+  Rd.fourier_radialKernel, Rd.fourier_dilate_radialKernel, Rd.integral_norm_dilate}
+\leanok
+\uses{lem:dilate, lem:fourier-dilate}
+Let $V$ be a real inner product space of finite dimension $n$, let $h : \R \to \R$ be smooth with
+compact support, and let $\Phi = \mathcal{F}^{-1} G$ be the inverse Fourier transform of
+$G(\xi) = h(|\xi|^2)$. Then $\Phi$ is integrable and $\mathcal{F}\Phi = G$. For every $k \in \N$
+the dilation $\Phi_{2^k}(y) = 2^{kn} \Phi(2^k y)$ (\Cref{lem:dilate}) satisfies
+$\|\Phi_{2^k}\|_{L_1(V)} = \|\Phi\|_{L_1(V)}$ and
+\[
+  \mathcal{F}\Phi_{2^k}(\xi) = h(|\xi|^2/4^k) \qquad \text{for every } \xi \in V .
+\]
+\end{lemma}
+
+\begin{proof}
+\leanok
+$G$ is smooth, since $\xi \mapsto |\xi|^2$ is, and $G(\xi) = 0$ for $|\xi| > \max(R, 1)$ if
+$h(u) = 0$ for $|u| \geq R$. So $G$ is a Schwartz function (Mathlib's
+\texttt{HasCompactSupport.\allowbreak toSchwartzMap}), hence so is $\Phi$, and Fourier inversion on
+the Schwartz space gives $\mathcal{F}\Phi = G$. By \Cref{lem:fourier-dilate},
+$\mathcal{F}\Phi_{2^k}(\xi) = \mathcal{F}\Phi(2^{-k}\xi) = h(|\xi|^2/4^k)$, and dilations keep
+the $L_1$ norm (\Cref{lem:dilate}).
+\end{proof}
+
+\begin{lemma}[The $L_1$ norm by duality]
+\label{lem:l1-norm-duality}
+\lean{BoundedContinuousFunction.integral_norm_le_of_norm_integral_mul_le}
+\leanok
+Let $\mu$ be a finite measure on a topological space $M$ whose open sets are measurable, let
+$g : M \to \C$ be bounded and continuous, and let $A \geq 0$ with
+\[
+  \Bigl| \int_M g \varphi \, d\mu \Bigr| \leq A \, \|\varphi\|_\infty
+  \qquad \text{for every bounded continuous } \varphi : M \to \C .
+\]
+Then $\int_M |g| \, d\mu \leq A$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+For $\delta > 0$ the function $\varphi_\delta = \overline{g}/(|g| + \delta)$ is bounded and
+continuous with $\|\varphi_\delta\|_\infty \leq 1$, and
+$g \varphi_\delta = |g|^2/(|g| + \delta) \geq |g| - \delta$. So
+$\int_M |g| \, d\mu \leq A + \delta \mu(M)$ for every $\delta > 0$.
+\end{proof}
+
+\begin{proposition}[The multipliers of the Fourier basis are convolutions]
+\label{prop:torus-multiplier-convolution}
+\lean{Torus.multiplier_fourierEigenbasis_eq_periodicEconvLp,
+  Torus.multiplierBCF_fourierEigenbasis_toLp, Torus.integral_multiplierKernel_fourierEigenbasis_mul,
+  Torus.norm_integral_multiplierKernel_fourierEigenbasis_mul_le}
+\leanok
+\uses{lem:torus-frequency-bound, lem:radial-kernel, def:spectral-multiplier,
+  def:multiplier-kernel, lem:diffusion-reproducing, lem:multiplier-kernel, def:torus-econv,
+  lem:torus-econv-young, thm:torus-econv-fourier, lem:torus-econv-continuous,
+  lem:torus-econv-identities}
+Let $h : \R \to \R$ be smooth with compact support, $k \in \N$, and $\Phi_{2^k}$ the dilated radial
+kernel of \Cref{lem:radial-kernel} on $\R^d$, with $\Phi = \mathcal{F}^{-1}[h(|\cdot|^2)]$. Let
+$T_{h,k} f = \sum_m h(|m|^2/4^k) \langle e_m, f \rangle e_m$ be the spectral multiplier of the
+Fourier basis with the frequencies $|m|$ (\Cref{def:spectral-multiplier}), $K_{h,k}$ its kernel
+(\Cref{def:multiplier-kernel}), and $\Phi_{2^k} * f$ the convolution on the torus
+(\Cref{def:torus-econv}).
+\begin{enumerate}
+  \item For every $1 \leq p < \infty$ and every $f \in L_p(\T^d)$, $T_{h,k} f = \Phi_{2^k} * f$.
+  \item For every bounded continuous $\varphi : \T^d \to \C$, the bounded continuous functions
+    $T_{h,k} \varphi$ and $\Phi_{2^k} * \varphi$ are equal, and for every $x \in \T^d$
+    \begin{align*}
+      \int_{\T^d} K_{h,k}(x, y) \, \varphi(y) \, dy &= (\Phi_{2^k} * \varphi)(x) , \\
+      \Bigl| \int_{\T^d} K_{h,k}(x, y) \, \varphi(y) \, dy \Bigr|
+        &\leq \|\Phi\|_{L_1(\R^d)} \|\varphi\|_\infty .
+    \end{align*}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\leanok
+(1) Both sides are bounded operators on $L_p(\T^d)$ (\Cref{lem:torus-econv-young}). The
+multiplier maps $e_m$ to $h(|m|^2/4^k) e_m$ (\Cref{lem:diffusion-reproducing}), and
+$\Phi_{2^k} * e_m = \mathcal{F}\Phi_{2^k}(m) \, e_m = h(|m|^2/4^k) e_m$
+(\Cref{thm:torus-econv-fourier}, \Cref{lem:radial-kernel}). Operators that agree on every $e_m$ are
+equal (\Cref{lem:torus-econv-identities}). (2) By (1) for $p = 2$ and
+\Cref{lem:torus-econv-continuous}, the two bounded continuous functions have the same class in
+$L_2(\T^d)$, so they are equal. The integral formula is \Cref{lem:multiplier-kernel}(4) at
+$f = \varphi$. The bound is $\|\Phi_{2^k} * \varphi\|_\infty \leq \|\Phi_{2^k}\|_1
+\|\varphi\|_\infty$ (\Cref{lem:torus-econv-continuous}) with
+$\|\Phi_{2^k}\|_1 = \|\Phi\|_1$.
+\end{proof}
+
+\begin{theorem}[Kernel bound on the torus]
+\label{thm:torus-kernel-bound}
+\lean{Torus.multiplierKernelBCF, Torus.integral_norm_multiplierKernel_fourierEigenbasis_le,
+  Torus.lintegral_enorm_multiplierKernel_fourierEigenbasis_le, Torus.kernelBound_fourierEigenbasis,
+  Torus.norm_multiplier_fourierEigenbasis_le,
+  Torus.tendsto_multiplier_spectralCutoff_fourierEigenbasis}
+\leanok
+\uses{prop:torus-multiplier-convolution, lem:l1-norm-duality, lem:multiplier-kernel,
+  lem:torus-frequency-bound, lem:radial-kernel, def:kernel-bound, thm:multiplier-uniform-bound,
+  def:spectral-cutoff, thm:cutoff-convergence-lp}
+Let $h : \R \to \R$ be smooth with compact support and $\Phi = \mathcal{F}^{-1}[h(|\cdot|^2)]$ on
+$\R^d$ (\Cref{lem:radial-kernel}). Let $T_{h,k} f = \sum_m h(|m|^2/4^k) \hat f(m) e_m$ be the
+spectral multipliers of the Fourier basis with the frequencies $|m|$
+(\Cref{def:spectral-multiplier}) and $K_{h,k}$ their kernels (\Cref{def:multiplier-kernel}).
+\begin{enumerate}
+  \item For every $k \in \N$ and every $x \in \T^d$,
+    $\int_{\T^d} |K_{h,k}(x, y)| \, dy \leq \|\Phi\|_{L_1(\R^d)}$. Hence the Fourier basis with
+    the frequencies $|m|$ satisfies the kernel bound (\Cref{def:kernel-bound}): for every smooth
+    compactly supported $h$ these integrals are bounded uniformly in $k$ and $x$.
+  \item For every $k \in \N$ and every $1 \leq p \leq \infty$,
+    $\|T_{h,k}\|_{L_p \to L_p} \leq \|\Phi\|_{L_1(\R^d)}$.
+  \item For every $1 \leq p < \infty$ and every $f \in L_p(\T^d)$, $T_{\eta,k} f \to f$ in
+    $L_p(\T^d)$ as $k \to \infty$, for the spectral cut-off $\eta$ (\Cref{def:spectral-cutoff}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\leanok
+(1) The function $y \mapsto K_{h,k}(x, y)$ is a finite sum of continuous functions, hence bounded
+and continuous (\Cref{lem:multiplier-kernel}). By \Cref{prop:torus-multiplier-convolution}(2),
+$|\int K_{h,k}(x, y) \varphi(y) \, dy| \leq \|\Phi\|_1 \|\varphi\|_\infty$ for every bounded
+continuous $\varphi$, and \Cref{lem:l1-norm-duality} gives the bound. (2) is
+\Cref{thm:multiplier-uniform-bound} with $C = \|\Phi\|_1$; the frequencies are comparable to the
+levels by \Cref{lem:torus-frequency-bound}. (3) is \Cref{thm:cutoff-convergence-lp}(1).
+\end{proof}
+
+Poisson summation would give $\kappa_{h,k}(z) = \sum_{m \in \Z^d} \Phi_{2^k}(z + m)$ and the
+kernel bound at once; Mathlib has it on $\R$ only, and the duality argument replaces it. On the
+torus the other two parts of \Cref{thm:cutoff-convergence-lp} are known already: the
+trigonometric polynomials are dense in $L_p(\T^d)$ for $1 \leq p < \infty$ (Mathlib's
+\texttt{span\_\allowbreak mFourierLp\_\allowbreak closure\_\allowbreak eq\_\allowbreak top}), and
+the Fourier coefficients determine the elements of $L_p(\T^d)$
+(\Cref{thm:torus-coefficients-uniqueness}).
+
+\begin{theorem}[Besov spaces on the torus by smooth radial blocks]
+\label{thm:torus-smooth-radial-blocks}
+\lean{Torus.memBesov_iff_spectralCutoffBlocks}
+\leanok
+\uses{thm:torus-kernel-bound, lem:torus-frequency-bound, prop:fourier-eigenbasis,
+  thm:diffusion-besov-blocks, def:spectral-cutoff, def:spectral-multiplier, def:besov}
+Let $1 \leq p \leq \infty$, $s > 0$ and $1 \leq q \leq \infty$, let $\eta$ be the spectral
+cut-off (\Cref{def:spectral-cutoff}), and let
+$T_{\eta,k} f = \sum_m \eta(|m|^2/4^k) \hat f(m) e_m$ be the spectral multipliers of the Fourier
+basis with the frequencies $|m|$ (\Cref{def:spectral-multiplier}). Then $f \in L_p(\T^d)$ lies
+in $\Besov{s}{p}{q}(\T^d)$ if and only if
+\[
+  \|T_{\eta,d} f\|_p + \bigl\| \bigl( 2^{ks} \|T_{\eta,k+d+1} f - T_{\eta,k+d} f\|_p
+  \bigr)_k \bigr\|_{\ell_q} < \infty .
+\]
+\end{theorem}
+
+\begin{proof}
+\leanok
+The scheme of the Fourier basis is the trigonometric scheme (\Cref{prop:fourier-eigenbasis}).
+The Fourier basis with the frequencies $|m|$ satisfies the kernel bound
+(\Cref{thm:torus-kernel-bound}), and the frequencies are comparable to the levels with constant
+$\max(1, d) \leq 2^d$ (\Cref{lem:torus-frequency-bound}). So \Cref{thm:diffusion-besov-blocks}
+applies with $k_0 = d$.
+\end{proof}
+
+The blocks multiply $\hat f(m)$ by $\eta(|m|^2/4^{k+d+1}) - \eta(|m|^2/4^{k+d})$, a smooth
+function of $|m|^2$, and the statement includes $p = \infty$. The Littlewood--Paley
+characterisation of \Cref{thm:torus-lp-besov} uses cut-offs in $|\xi|$ and holds for
+$1 \leq p < \infty$.
+
 \begin{theorem}[Embeddings on the torus]
 \label{thm:torus-embeddings}
 \lean{Torus.memBesov_exists_inclusion_eq, Torus.memBesov_exists_continuous,

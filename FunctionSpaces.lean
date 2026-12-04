@@ -56,6 +56,8 @@ public import FunctionSpaces.MeasureSpaces.Spectral.LocalWeyl
 public import FunctionSpaces.MeasureSpaces.Spectral.SpectralMultipliers
 public import FunctionSpaces.MeasureSpaces.Spectral.SpectralBesselPotential
 public import FunctionSpaces.MeasureSpaces.Spectral.SpectralJacksonBernstein
+public import FunctionSpaces.MeasureSpaces.Spectral.SpectralNikolskii
+public import FunctionSpaces.MeasureSpaces.Spectral.SpectralBlocksLp
 public import FunctionSpaces.MeasureSpaces.Martingales.Filtration
 public import FunctionSpaces.MeasureSpaces.Martingales.Partition
 public import FunctionSpaces.Rd.Approximation.BandLimited
@@ -236,6 +238,7 @@ public import FunctionSpaces.Torus.LpJackson
 public import FunctionSpaces.Torus.LpBesovModuli
 public import FunctionSpaces.Torus.BesovInterpolation
 public import FunctionSpaces.Torus.EuclideanConvolutionIdentities
+public import FunctionSpaces.Torus.FourierMultiplierKernels
 public import FunctionSpaces.Torus.LittlewoodPaley
 public import FunctionSpaces.Torus.WeakDerivatives
 public import FunctionSpaces.Torus.Trace

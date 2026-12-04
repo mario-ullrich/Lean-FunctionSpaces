@@ -240,6 +240,33 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
   `ContinuousSpectralBasis.KernelBound.exists_spectralBesselPotential_eq_of_memBesov`). These are
   the analogues of Coulhon–Kerkyacharian–Petrushev 2012, Theorems 3.13 and 3.16, and of Mhaskar,
   arXiv:1612.02368, Proposition 5, with `J_r` in place of the powers of the operator.
+* **The Nikolskii inequality of diffusion polynomials for every `p`.** Under the local Weyl bound
+  of dimension `D ≥ 0`, frequencies comparable to the levels and the kernel bound, the kernel of
+  the cut-off multiplier is bounded by the local Weyl bound,
+  `|K_{η,k}(x, y)| ≤ C (6 c²)^D n^D` for `2^k ≤ 2 c n`
+  (`ContinuousSpectralBasis.norm_multiplierKernel_spectralCutoff_le`), and every `a` in the span of
+  level `< n` reproduces itself, `a(x) = ∫ K_{η,k}(x, y) a(y) dμ(y)` at every point for
+  `c n ≤ 2^k` (`ContinuousSpectralBasis.apply_eq_integral_multiplierKernel`). Schur's test at one
+  point gives `|a(x)| ≤ C' n^(D/p) ‖a‖_p` for `1 ≤ p ≤ ∞` and `n ≥ 1`
+  (`ContinuousSpectralBasis.enorm_apply_le_of_kernelBound`), so the scheme of the basis has the
+  Nikolskii property of dimension `D` and the Nikolskii bound at every `0 < p ≤ ∞`
+  (`ContinuousSpectralBasis.hasNikolskii_basisScheme_of_kernelBound`,
+  `ContinuousSpectralBasis.hasNikolskiiAt_basisScheme_of_kernelBound`). Hence the Besov embeddings
+  `B^s_{p,q} ⊆ B^{s-D(1/p-1/r)}_{r,q}` for `0 < p ≤ r ≤ ∞` and, if `μ` charges every nonempty
+  open set, the continuity of `B^s_{p,q}` for `s > D/p` hold for every `0 < p ≤ ∞`
+  (`ContinuousSpectralBasis.memBesov_exists_inclusion_eq_of_kernelBound`,
+  `ContinuousSpectralBasis.memBesov_exists_boundedContinuous_of_kernelBound`).
+* **Smooth dyadic blocks of diffusion polynomials.** Under the kernel bound, with frequencies
+  comparable to the levels with constant `c ≤ 2^k₀`, the cut-off multipliers `T_{η,k+k₀}` fix
+  the diffusion polynomials of level `< 2^k` and take values in those of level `< 2^(k+2k₀+2)`
+  (`ContinuousSpectralBasis.cutoffProjectionScheme`). For every `1 ≤ p ≤ ∞`, `s > 0` and
+  `1 ≤ q ≤ ∞`, `f ∈ B^s_{p,q}` iff
+  `‖T_{η,k₀} f‖_p + ‖(2^(ks) ‖T_{η,k+k₀+1} f - T_{η,k+k₀} f‖_p)_k‖_{ℓ_q} < ∞`
+  (`ContinuousSpectralBasis.memBesov_iff_dyadicBlocks`), the identification of
+  Coulhon–Kerkyacharian–Petrushev 2012, Definition 6.1 and Proposition 6.2, for `1 ≤ q ≤ ∞`. A
+  finite block quasi-norm makes `T_{η,k+k₀} f` converge, and the coefficients identify the limit
+  with `f` (`ContinuousSpectralBasis.KernelBound.eq_of_tendsto_multiplier_spectralCutoff`), so the
+  case `p = ∞` needs no density hypothesis.
 * **Martingale differences.** For a filtration `ℱ_0 ≤ ℱ_1 ≤ ⋯` on a finite measure space,
   let `A_n ⊆ L_p` be the `ℱ_⌊log₂ n⌋`-measurable functions (for the dyadic filtration of
   `[0, 1)`, the step functions of the Haar system). If these are dense in `L_p`, then for
@@ -268,6 +295,8 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | Spectral multipliers of a continuous spectral basis on `L_p`, `1 ≤ p ≤ ∞`: coefficients, kernels, the kernel bound (hypothesis), uniform bounds by Schur's test, bounds on `L_2` by Parseval's identity, convergence of the cut-off multipliers, density of diffusion polynomials, uniqueness of coefficients | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralMultipliers` |
 | The Bessel potential of a continuous spectral basis on `L_p`, `1 ≤ p ≤ ∞`: dyadic partition of unity, the potential weight and its dyadic expansions, convergence under the kernel bound and for `p = 2`, coefficients, injectivity, range, the range `H^r` for `p = 2` without the kernel bound | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralBesselPotential` |
 | Jackson's and Bernstein's inequalities for diffusion polynomials in `L_p`, `1 ≤ p ≤ ∞`, under the kernel bound: the Sobolev space `J_r(L_p)`, Besov spaces as real interpolation spaces between `L_p` and `J_r(L_p)` for every fine index, `J_r(L_p) ⊆ B^r_{p,∞}` and `B^t_{p,q} ⊆ J_s(L_p)` for `s < t` | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralJacksonBernstein` |
+| Nikolskii inequality of diffusion polynomials for every `0 < p ≤ ∞` under the kernel bound: pointwise kernel bound from the local Weyl bound, reproducing formula, Nikolskii property, Besov embeddings and continuity for every `p` | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralNikolskii` |
+| Besov spaces of diffusion polynomials by smooth dyadic blocks for every `1 ≤ p ≤ ∞` under the kernel bound: the cut-off multipliers as a delayed projection scheme, identification of their limit | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralBlocksLp` |
 | Conditional expectations on `L_p`, filtration schemes (Haar), martingale-difference characterisation | ✅ | ✗ | `MeasureSpaces/Martingales/Filtration` |
 | The conditional expectation onto a countable partition as the average over the cells | ✅ | ✗ | `MeasureSpaces/Martingales/Partition` |
 
