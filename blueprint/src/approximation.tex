@@ -5674,6 +5674,37 @@ The Lean project TauCeti~\cite{TauCeti} has Schur's test with the same shape of 
 bounds in $[0, \infty]$, a separate row bound $A$ and column bound $B$, both required almost
 everywhere. Mathlib has no Schur test for integral operators.
 
+\begin{lemma}[Schur's test at one point]
+\label{lem:schur-test-pointwise}
+\lean{MeasureTheory.lintegral_mul_le_of_ae_le, MeasureTheory.enorm_integral_mul_le_of_ae_le}
+\leanok
+\uses{lem:weighted-jensen}
+Let $\nu$ be a measure on $Y$, let $1 \leq p \leq \infty$, and let $A, M \in [0, \infty]$.
+\begin{enumerate}
+  \item For all measurable $g, f : Y \to [0, \infty]$ with $\int_Y g \, d\nu \leq A$ and
+    $g \leq M$ almost everywhere,
+    $\int_Y g f \, d\nu \leq A^{1 - 1/p} M^{1/p} \|f\|_{L_p(\nu)}$.
+  \item For all measurable $g, f : Y \to \C$ with $\int_Y |g| \, d\nu \leq A$ and $|g| \leq M$
+    almost everywhere,
+    \[
+      \Bigl| \int_Y g \, f \, d\nu \Bigr| \leq A^{1 - 1/p} M^{1/p} \|f\|_{L_p(\nu)} .
+    \]
+\end{enumerate}
+Here $1/\infty = 0$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) For $p < \infty$, \Cref{lem:weighted-jensen} with the weight $g$ gives
+$(\int_Y g f \, d\nu)^p \leq A^{p-1} \int_Y g f^p \, d\nu \leq A^{p-1} M \int_Y f^p \, d\nu$;
+take the $p$-th root. For $p = \infty$, $f \leq \|f\|_\infty$ almost everywhere, so
+$\int_Y g f \, d\nu \leq A \|f\|_\infty$. (2) follows from (1) with $|g|$ and $|f|$, since
+$|\int_Y g f \, d\nu| \leq \int_Y |g| \, |f| \, d\nu$.
+\end{proof}
+
+For a kernel $K$ on $X \times Y$ and the row $g = K(x, \cdot)$, the lemma bounds the integral
+operator at the point $x$, hence from $L_p$ to $L_\infty$ when the bounds hold for every row.
+
 \begin{lemma}[Bounded continuous functions in $L_\infty$]
 \label{lem:bc-linfty}
 \lean{BoundedContinuousFunction.eLpNorm_top_le_enorm,
@@ -7589,7 +7620,158 @@ $\mathcal{E}_n$ need not lie in any $\mathcal{E}_m$. For $p > 2$ the embeddings 
 \Cref{thm:besov-embedding} hold for the scheme of the basis whenever it satisfies the Nikolskii
 bound at $p$ (\Cref{def:nikolskii-property}), for instance when the spaces $\mathcal{E}_n$
 satisfy that bound with the supremum norm (\Cref{lem:continuous-scheme-sup-bound}), or when the
-scheme has the Nikolskii property.
+scheme has the Nikolskii property. The scheme has the Nikolskii property under the kernel bound
+of \Cref{sec:diffusion-polynomials-lp}: there the bounded continuous functions in
+$\mathcal{E}_n$ are reproduced by an integral operator whose kernel the local Weyl bound
+controls. The statements below use frequencies $\nu_i$ comparable to the levels
+(\Cref{def:frequency-bound}), the kernels $K_{h,k}$ of the spectral multipliers
+(\Cref{def:multiplier-kernel}), the kernel bound (\Cref{def:kernel-bound}) and the spectral
+cut-off $\eta$ (\Cref{def:spectral-cutoff}).
+
+\begin{lemma}[Pointwise bound of the kernels]
+\label{lem:kernel-local-weyl-bound}
+\lean{ContinuousSpectralBasis.norm_multiplierKernel_le_of_localWeyl,
+  ContinuousSpectralBasis.norm_multiplierKernel_spectralCutoff_le}
+\leanok
+\uses{def:local-weyl, def:frequency-bound, def:multiplier-kernel, lem:multiplier-kernel,
+  def:spectral-cutoff}
+Let the continuous spectral basis satisfy the local Weyl bound of dimension $D$ with constant $C$,
+$\sum_{\lambda(i) < n} |\tilde e_i(x)|^2 \leq C n^D$ for all $x \in M$ and $n \geq 1$
+(\Cref{def:local-weyl}), and let $\nu_i \geq 0$ be frequencies comparable to the levels with
+constant $c \geq 1$, that is $\lambda(i) \leq c (\nu_i + 1)$ and $\nu_i \leq c (\lambda(i) + 1)$
+for every $i$ (\Cref{def:frequency-bound}). Let $K_{h,k}(x, y) = \sum_i h(\nu_i^2/4^k) \,
+\tilde e_i(x) \, \overline{\tilde e_i(y)}$ (\Cref{def:multiplier-kernel}).
+\begin{enumerate}
+  \item Let $h : \R \to \R$, $H \in \R$ and $R \geq 0$ with $|h(u)| \leq H$ for every $u \in \R$
+    and $h(u) = 0$ for every $u > R$, and let $k, n \in \N$ with $n \geq 1$ and
+    $c (\sqrt{R} \, 2^k + 1) < n$. Then $|K_{h,k}(x, y)| \leq H C n^D$ for all $x, y \in M$.
+  \item Let $D \geq 0$, and let $k, n \in \N$ with $n \geq 1$ and $2^k \leq 2 c n$. Then the
+    kernel of the spectral cut-off $\eta$ (\Cref{def:spectral-cutoff}) satisfies
+    $|K_{\eta,k}(x, y)| \leq C (6 c^2)^D n^D$ for all $x, y \in M$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) By \Cref{lem:multiplier-kernel}(2) the kernel is the sum over the indices of level $< n$. By
+the Cauchy--Schwarz inequality and the local Weyl bound at $x$ and at $y$,
+\begin{align*}
+  |K_{h,k}(x, y)| &\leq H \sum_{\lambda(i) < n} |\tilde e_i(x)| \, |\tilde e_i(y)| \\
+  &\leq H \Bigl(\sum_{\lambda(i) < n} |\tilde e_i(x)|^2\Bigr)^{1/2}
+    \Bigl(\sum_{\lambda(i) < n} |\tilde e_i(y)|^2\Bigr)^{1/2} \leq H C n^D .
+\end{align*}
+(2) The cut-off satisfies $|\eta| \leq 1$ and $\eta(u) = 0$ for $u > 4$. Let
+$N = \lfloor 5 c^2 n \rfloor + 1$. Since $c \leq c^2 n$,
+$c (\sqrt{4} \, 2^k + 1) \leq c (4 c n + 1) \leq 5 c^2 n < N$, so (1) gives
+$|K_{\eta,k}(x, y)| \leq C N^D$. Since $1 \leq c^2 n$, $N \leq 6 c^2 n$, and
+$C N^D \leq C (6 c^2 n)^D$ as $D \geq 0$.
+\end{proof}
+
+\begin{lemma}[Diffusion polynomials reproduce themselves]
+\label{lem:diffusion-reproducing}
+\lean{ContinuousSpectralBasis.multiplierBCF_spectralCutoff_toLp,
+  ContinuousSpectralBasis.apply_eq_integral_multiplierKernel,
+  ContinuousSpectralBasis.spectralCoeffL1_toLp_basisFun,
+  ContinuousSpectralBasis.FrequencyBound.spectralCutoff_eq_one_of_level_lt}
+\leanok
+\uses{def:frequency-bound, def:spectral-multiplier, lem:spectral-multiplier,
+  lem:basis-coefficients, lem:multiplier-kernel, def:spectral-cutoff, lem:frequency-bound-levels}
+Let $\nu_i \geq 0$ be frequencies comparable to the levels with constant $c \geq 1$
+(\Cref{def:frequency-bound}), and let $n, k \in \N$ with $c n \leq 2^k$. Then
+$\eta(\nu_i^2/4^k) = 1$ for every $i$ with $\lambda(i) < n$, for the spectral cut-off $\eta$
+(\Cref{def:spectral-cutoff}). For every $a \in \mathcal{E}_n$ the spectral multiplier
+$T_{\eta,k}$ (\Cref{def:spectral-multiplier}) maps the class of $a$ in $L_1(\mu)$ to the bounded
+continuous function $a$, and
+\[
+  a(x) = \int_M K_{\eta,k}(x, y) \, a(y) \, d\mu(y)
+  \qquad \text{for every } x \in M .
+\]
+\end{lemma}
+
+\begin{proof}
+\leanok
+For $\lambda(i) < n$, $\nu_i \leq c n \leq 2^k$ (\Cref{lem:frequency-bound-levels}), so
+$\nu_i^2/4^k \leq 1$ and $\eta(\nu_i^2/4^k) = 1$. Both sides of $T_{\eta,k} a = a$ are linear in
+$a$, and $\mathcal{E}_n$ is spanned by the $\tilde e_i$ with $\lambda(i) < n$. The coefficients of
+the class of $\tilde e_i$ in $L_1$ are $\langle \tilde e_j, \tilde e_i \rangle = \delta_{ij}$
+(\Cref{lem:basis-coefficients}), so $T_{\eta,k} \tilde e_i = \eta(\nu_i^2/4^k) \, \tilde e_i =
+\tilde e_i$. The integral formula is \Cref{lem:multiplier-kernel}(4) at $f = a$.
+\end{proof}
+
+\begin{theorem}[Nikolskii inequality from the kernel bound]
+\label{thm:kernel-bound-nikolskii}
+\lean{ContinuousSpectralBasis.enorm_apply_le_of_kernelBound,
+  ContinuousSpectralBasis.hasNikolskii_basisScheme_of_kernelBound,
+  ContinuousSpectralBasis.hasNikolskiiAt_basisScheme_of_kernelBound}
+\leanok
+\uses{lem:kernel-local-weyl-bound, lem:diffusion-reproducing, lem:schur-test-pointwise,
+  def:kernel-bound, def:nikolskii-property}
+Let the continuous spectral basis satisfy the local Weyl bound of dimension $D \geq 0$ with
+constant $C$, $\sum_{\lambda(i) < n} |\tilde e_i(x)|^2 \leq C n^D$ for all $x \in M$ and $n \geq 1$
+(\Cref{def:local-weyl}), let $\nu_i \geq 0$ be frequencies comparable to the levels with constant
+$c \geq 1$, $\lambda(i) \leq c (\nu_i + 1)$ and $\nu_i \leq c (\lambda(i) + 1)$
+(\Cref{def:frequency-bound}), and let $A \in [0, \infty]$ with
+$\int_M |K_{\eta,k}(x, y)| \, d\mu(y) \leq A$ for every $k \in \N$ and every $x \in M$, for the
+spectral cut-off $\eta$ (\Cref{def:spectral-cutoff}). Then for every $1 \leq p \leq \infty$, every
+$n \geq 1$, every $a \in \mathcal{E}_n$ and every $x \in M$,
+\[
+  |a(x)| \leq A^{1 - 1/p} \bigl(C (6 c^2)^D\bigr)^{1/p} n^{D/p} \, \|a\|_p ,
+\]
+with $1/\infty = 0$. If moreover the kernel bound holds, that is, for every smooth compactly
+supported $h : \R \to \R$ there is $C_h < \infty$ with
+$\int_M |K_{h,k}(x, y)| \, d\mu(y) \leq C_h$ for all $k$ and $x$ (\Cref{def:kernel-bound}), then
+the scheme of the basis has the Nikolskii property of dimension $D$ and satisfies the Nikolskii
+bound of dimension $D$ at every exponent $0 < p \leq \infty$ (\Cref{def:nikolskii-property}).
+\end{theorem}
+
+\begin{proof}
+\leanok
+\uses{lem:continuous-scheme-sup-bound, lem:nikolskii-inequality}
+Since $c n \geq 1$ there is $k$ with $c n \leq 2^k \leq 2 c n$. By
+\Cref{lem:diffusion-reproducing}, $a(x) = \int_M K_{\eta,k}(x, y) \, a(y) \, d\mu(y)$; by
+\Cref{lem:kernel-local-weyl-bound}(2), $|K_{\eta,k}(x, y)| \leq C (6 c^2)^D n^D$ for every $y$.
+\Cref{lem:schur-test-pointwise} with the row $g = K_{\eta,k}(x, \cdot)$ and
+$M = C (6 c^2)^D n^D$ gives the inequality. Under the kernel bound take $A = C_\eta < \infty$.
+The $L_\infty$ norm of the class of $a$ is at most $\sup_M |a|$, so the inequality for
+$1 \leq p < \infty$ gives the Nikolskii property (\Cref{lem:continuous-scheme-sup-bound}), and
+the property gives the Nikolskii bound at every $0 < p \leq \infty$
+(\Cref{lem:nikolskii-inequality}).
+\end{proof}
+
+The local Weyl bound alone gives the Nikolskii bound for $0 < p \leq 2$
+(\Cref{thm:local-weyl-nikolskii}); the kernel bound removes the restriction to $p \leq 2$, and
+for $p < 1$ the bound passes from $p = 1$ by the argument of Ditzian and Prymak.
+
+\begin{theorem}[Besov embeddings under the kernel bound]
+\label{thm:kernel-bound-embedding}
+\lean{ContinuousSpectralBasis.memBesov_exists_inclusion_eq_of_kernelBound,
+  ContinuousSpectralBasis.memBesov_exists_boundedContinuous_of_kernelBound}
+\leanok
+\uses{thm:kernel-bound-nikolskii, def:besov, lem:inclusion-linear}
+Let the continuous spectral basis satisfy the local Weyl bound of dimension $D \geq 0$,
+$\sum_{\lambda(i) < n} |\tilde e_i(x)|^2 \leq C n^D$ for all $x \in M$ and $n \geq 1$
+(\Cref{def:local-weyl}), and let $\nu_i \geq 0$ be frequencies comparable to the levels
+(\Cref{def:frequency-bound}) for which the kernel bound holds: for every smooth compactly
+supported $h : \R \to \R$ there is $C_h < \infty$ with
+$\int_M |K_{h,k}(x, y)| \, d\mu(y) \leq C_h$ for all $k \in \N$ and $x \in M$
+(\Cref{def:kernel-bound}). Let $0 < p \leq \infty$ and $0 < q \leq \infty$.
+\begin{enumerate}
+  \item If $p \leq r \leq \infty$ and $s > \alpha = D(1/p - 1/r)$, then every
+    $f \in \Besov{s}{p}{q}(M)$ is $f = \iota_{r,p} g$ for some $g \in \Besov{s - \alpha}{r}{q}(M)$.
+  \item If $\mu(U) > 0$ for every nonempty open $U \subseteq M$ and $s > D/p$, then every
+    $f \in \Besov{s}{p}{q}(M)$ is the class of a bounded continuous function.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\leanok
+\uses{thm:besov-embedding, lem:function-scheme-inclusion}
+By \Cref{thm:kernel-bound-nikolskii} the scheme of the basis satisfies the Nikolskii bound of
+dimension $D$ at $p$, so (1) is \Cref{thm:besov-embedding}(2). The scheme of the basis has
+continuous approximants (\Cref{lem:function-scheme-inclusion}), and (2) is
+\Cref{thm:besov-embedding}(3).
+\end{proof}
+
 If $D \geq 0$ and $\mu(U) > 0$ for every nonempty open $U \subseteq M$, the continuity of
 $H^s(M)$ for $s > D/2$ also follows from \Cref{thm:local-weyl-embedding}(2) with $p = 2$ and
 $q = \infty$,

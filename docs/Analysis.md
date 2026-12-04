@@ -78,7 +78,11 @@ powers (`MeasureTheory.eLpNorm_rpow_eq`).
   (`MeasureTheory.eLpNorm_integral_mul_le_of_schur`, with the forms in `[0, ∞]`
   `MeasureTheory.lintegral_rpow_lintegral_mul_le_of_schur` and
   `MeasureTheory.eLpNorm_lintegral_mul_le_of_schur`), by the weighted Jensen inequality and
-  Tonelli's theorem; the statements have the shape of Schur's test in TauCeti.
+  Tonelli's theorem; the statements have the shape of Schur's test in TauCeti. At one point: if
+  `∫ |g| dν ≤ A` and `|g| ≤ M` almost everywhere, then `|∫ g f dν| ≤ A^(1 - 1/p) M^(1/p) ‖f‖_p`
+  for every `1 ≤ p ≤ ∞` (`MeasureTheory.enorm_integral_mul_le_of_ae_le`, in `[0, ∞]`
+  `MeasureTheory.lintegral_mul_le_of_ae_le`), the bound of an integral operator from `L_p` to
+  `L_∞` row by row.
 * **The Fefferman–Stein inequality.** Let `V` be a finite-dimensional real inner product space,
   such as `ℝ^d`, and `M` the Hardy–Littlewood maximal operator. For `1 < p < ∞`, `1 < q ≤ ∞` and
   almost everywhere measurable `g_j : V → [0, ∞]`, `j ∈ ℕ`,
@@ -157,7 +161,7 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | Interpolation `L_p`–`L_∞`, convergence in every `L_p`, `p < ∞`, of uniformly bounded functions that converge in one `L_q` | ✅ | ✗ | `Analysis/Lp/Interpolation` |
 | `L_p` for every `0 < p ≤ ∞`: the `ρ`-triangle inequality with `ρ = min(1, p)` and Mathlib's `inhmgELpNorm`, Fatou's lemma for telescoping sums in every `L_r`, also in the `r`-th power for `r ≤ 1`, series in `L_p` and their absolute convergence almost everywhere, almost everywhere sums of series in `L_p` and the convergence of their partial sums, the almost everywhere bound by the `L_∞` quasi-norm, the sup-norm bootstrap of Ditzian–Prymak, the transfer of near-best sequences from `L_p` to `L_r` and its weighted `ℓ_q` form, the quasi-norm facts of `Lp` and the first moment method | ✅ | ✗ | `Analysis/Lp/QuasiNorm` |
 | Young's inequality on measurable groups, weighted Jensen inequality, weighted averages in `L_p` | ✅ | ✗ | `Analysis/Lp/Young` |
-| Schur's test for integral operators on `L_p`, `1 ≤ p ≤ ∞`, with separate row and column bounds in `[0, ∞]` | ✅ | ✗ | `Analysis/Lp/SchurTest` |
+| Schur's test for integral operators on `L_p`, `1 ≤ p ≤ ∞`, with separate row and column bounds in `[0, ∞]`, and at one point from `L_p` to `L_∞` | ✅ | ✗ | `Analysis/Lp/SchurTest` |
 | Mixed norms `L_p(ℓ_q)` and `ℓ_q(L_p)`: Minkowski's inequality for `ℓ_u`-valued functions, comparison, limits of pointwise bounds, terms set to zero and tails, Cauchy sequences from tails, the first weighted term split off, triangle inequality, homogeneity and monotonicity of mixed norms of families and of dyadically weighted families, cancellation in Hölder's inequality and conjugate exponents | ✅ | ✗ | `Analysis/Lp/MixedNorms` |
 | The distribution function, weak `L_p` norms, operators of weak and strong type and almost everywhere subadditive operators, with the definitions of the Carleson project, and their elementary properties | ✅ | ✗ | `Analysis/Lp/WeakType` |
 | The layer cake formula `∫ F^p dν = p ∫_0^∞ ν{F > t} t^(p-1) dt` for `[0, ∞]`-valued functions on every measure space, and the integrals of powers of `t` over `(0, b)`, `(0, ∞)` and the level sets `{t < a}`, `{t ≥ a}` | ✅ | ✗ | `Analysis/Lp/LayerCake` |

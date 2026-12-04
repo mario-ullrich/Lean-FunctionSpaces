@@ -283,12 +283,15 @@ declarations.
   (`MeasureTheory.eLpNorm_integral_mul_le_of_schur`), with the forms in `[0, ∞]`
   (`MeasureTheory.lintegral_rpow_lintegral_mul_le_of_schur`,
   `MeasureTheory.eLpNorm_lintegral_mul_le_of_schur`,
-  `MeasureTheory.eLpNorm_top_lintegral_mul_le_of_schur`). Mathlib has no Schur test for integral
-  operators. TauCeti has one (`TauCeti.lintegral_rpow_lintegral_mul_le`,
-  `TauCeti.eLpNorm_lintegral_mul_le`, `TauCeti/MeasureTheory/Integral/SchurTest.lean`, main
-  `2fd91cca4`), together with the bounded integral operator `TauCeti.integralOperatorLp`; the
-  project's statements have the same shape (bounds in `[0, ∞]`, separate `A` and `B`, required
-  almost everywhere), so an upstreaming should start from TauCeti's file.
+  `MeasureTheory.eLpNorm_top_lintegral_mul_le_of_schur`), and at one point,
+  `|∫ g f dν| ≤ A^(1 - 1/p) M^(1/p) ‖f‖_p` for `∫ |g| ≤ A` and `|g| ≤ M` a.e.
+  (`MeasureTheory.enorm_integral_mul_le_of_ae_le`, `MeasureTheory.lintegral_mul_le_of_ae_le`).
+  Mathlib has no Schur test for integral operators. TauCeti has one
+  (`TauCeti.lintegral_rpow_lintegral_mul_le`, `TauCeti.eLpNorm_lintegral_mul_le`,
+  `TauCeti/MeasureTheory/Integral/SchurTest.lean`, main `2fd91cca4`), together with the bounded
+  integral operator `TauCeti.integralOperatorLp`; the project's statements have the same shape
+  (bounds in `[0, ∞]`, separate `A` and `B`, required almost everywhere), so an upstreaming should
+  start from TauCeti's file.
 * **`L_∞` norm of bounded continuous functions**
   (`FunctionSpaces/Analysis/Lp/BoundedContinuous.lean`): `‖a‖_{L_∞(μ)} ≤ ‖a‖` in `[0, ∞]` for
   every measure (`BoundedContinuousFunction.eLpNorm_top_le_enorm`, with the real form

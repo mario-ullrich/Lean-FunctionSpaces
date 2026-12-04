@@ -188,6 +188,22 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
   polynomials are dense in `L_p` (`ContinuousSpectralBasis.KernelBound.dense_basisScheme`); and for
   every `1 ≤ p ≤ ∞` an element of `L_p` is determined by its coefficients
   (`ContinuousSpectralBasis.KernelBound.spectralCoeff_injective`).
+* **The Nikolskii inequality of diffusion polynomials for every `p`.** Under the local Weyl bound
+  of dimension `D ≥ 0`, frequencies comparable to the levels and the kernel bound, the kernel of
+  the cut-off multiplier is bounded by the local Weyl bound,
+  `|K_{η,k}(x, y)| ≤ C (6 c²)^D n^D` for `2^k ≤ 2 c n`
+  (`ContinuousSpectralBasis.norm_multiplierKernel_spectralCutoff_le`), and every `a` in the span of
+  level `< n` reproduces itself, `a(x) = ∫ K_{η,k}(x, y) a(y) dμ(y)` at every point for
+  `c n ≤ 2^k` (`ContinuousSpectralBasis.apply_eq_integral_multiplierKernel`). Schur's test at one
+  point gives `|a(x)| ≤ C' n^(D/p) ‖a‖_p` for `1 ≤ p ≤ ∞` and `n ≥ 1`
+  (`ContinuousSpectralBasis.enorm_apply_le_of_kernelBound`), so the scheme of the basis has the
+  Nikolskii property of dimension `D` and the Nikolskii bound at every `0 < p ≤ ∞`
+  (`ContinuousSpectralBasis.hasNikolskii_basisScheme_of_kernelBound`,
+  `ContinuousSpectralBasis.hasNikolskiiAt_basisScheme_of_kernelBound`). Hence the Besov embeddings
+  `B^s_{p,q} ⊆ B^{s-D(1/p-1/r)}_{r,q}` for `0 < p ≤ r ≤ ∞` and, if `μ` charges every nonempty
+  open set, the continuity of `B^s_{p,q}` for `s > D/p` hold for every `0 < p ≤ ∞`
+  (`ContinuousSpectralBasis.memBesov_exists_inclusion_eq_of_kernelBound`,
+  `ContinuousSpectralBasis.memBesov_exists_boundedContinuous_of_kernelBound`).
 * **Martingale differences.** For a filtration `ℱ_0 ≤ ℱ_1 ≤ ⋯` on a finite measure space,
   let `A_n ⊆ L_p` be the `ℱ_⌊log₂ n⌋`-measurable functions (for the dyadic filtration of
   `[0, 1)`, the step functions of the Haar system). If these are dense in `L_p`, then for
@@ -214,6 +230,7 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | Compact dense embeddings: singular basis, eigenvalues of `J J†` and the singular value `1`, spectral scheme, Jackson and Bernstein, `(H, J(V))_{θ,q} = A^θ_q`, `A^s_2` by the singular values | ✅ | ✗ | `MeasureSpaces/Spectral/CompactEmbedding` |
 | Continuous spectral bases (hypothesis), `B^s_{2,2} = H^s`, local Weyl bound, Nikolskii for `0 < p ≤ 2`, Besov embeddings for `0 < p ≤ 2`, continuity of `H^s` for `s > D/2` | ✅ | ✗ | `MeasureSpaces/Spectral/ContinuousSpectralBasis`, `MeasureSpaces/Spectral/LocalWeyl` |
 | Spectral multipliers of a continuous spectral basis on `L_p`, `1 ≤ p ≤ ∞`: coefficients, kernels, the kernel bound (hypothesis), uniform bounds by Schur's test, convergence of the cut-off multipliers, density of diffusion polynomials, uniqueness of coefficients | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralMultipliers` |
+| Nikolskii inequality of diffusion polynomials for every `0 < p ≤ ∞` under the kernel bound: pointwise kernel bound from the local Weyl bound, reproducing formula, Nikolskii property, Besov embeddings and continuity for every `p` | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralNikolskii` |
 | Conditional expectations on `L_p`, filtration schemes (Haar), martingale-difference characterisation | ✅ | ✗ | `MeasureSpaces/Martingales/Filtration` |
 | The conditional expectation onto a countable partition as the average over the cells | ✅ | ✗ | `MeasureSpaces/Martingales/Partition` |
 

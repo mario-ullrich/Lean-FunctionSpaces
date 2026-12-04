@@ -53,6 +53,7 @@ public import FunctionSpaces.MeasureSpaces.Spectral.CompactEmbedding
 public import FunctionSpaces.MeasureSpaces.Spectral.ContinuousSpectralBasis
 public import FunctionSpaces.MeasureSpaces.Spectral.LocalWeyl
 public import FunctionSpaces.MeasureSpaces.Spectral.SpectralMultipliers
+public import FunctionSpaces.MeasureSpaces.Spectral.SpectralNikolskii
 public import FunctionSpaces.MeasureSpaces.Martingales.Filtration
 public import FunctionSpaces.MeasureSpaces.Martingales.Partition
 public import FunctionSpaces.Rd.Approximation.BandLimited
