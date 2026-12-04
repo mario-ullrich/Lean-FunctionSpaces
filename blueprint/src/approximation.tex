@@ -8337,3 +8337,314 @@ $(w_r(\nu_i^2)^{-1} \langle e_i, f \rangle)_i \in \ell_2(\iota)$, which by
 $((1 + \lambda(i))^r \langle e_i, f \rangle)_i \in \ell_2(\iota)$; this is the range of $J_r$ by
 \Cref{lem:sobolev-range}.
 \end{proof}
+
+For $1 \leq p \leq \infty$ the space $\mathcal{J}_r(L_p(\mu))$ now plays the role of the Sobolev
+space of order $r$ in $L_p$. The rest of the section proves Jackson's and Bernstein's inequalities
+for it, and with them the description of the Besov spaces of the scheme of the basis as real
+interpolation spaces between $L_p(\mu)$ and $\mathcal{J}_r(L_p(\mu))$.
+
+\begin{lemma}[Coefficients of diffusion polynomials]
+\label{lem:diffusion-polynomial-coefficients}
+\lean{ContinuousSpectralBasis.spectralCoeff_eq_zero_of_mem_basisScheme}
+\leanok
+\uses{def:basis-coefficients, lem:basis-coefficients, def:continuous-spectral-basis,
+  def:function-scheme}
+Let $1 \leq p \leq \infty$, $n \in \N$, and let $a \in S^{(p)}_n$, the set of the scheme of the
+basis in $L_p$ (\Cref{def:continuous-spectral-basis}). Then
+$\langle \tilde e_i, a \rangle = 0$ for every $i \in \iota$ with $\lambda(i) \geq n$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+$a$ is the class of a linear combination of the $\tilde e_j$ with $\lambda(j) < n$, and for
+$j \neq i$ the class of $\tilde e_j$ has the coefficient $0$ at $i$
+(\Cref{lem:basis-coefficients}).
+\end{proof}
+
+\begin{lemma}[Jackson's identity for the Bessel potential]
+\label{lem:potential-jackson-identity}
+\lean{ContinuousSpectralBasis.one_sub_spectralCutoff_mul_potentialWeight,
+  ContinuousSpectralBasis.KernelBound.hasSum_sub_multiplier_comp_spectralBesselPotential,
+  ContinuousSpectralBasis.KernelBound.exists_norm_sub_multiplier_comp_le}
+\leanok
+\uses{def:spectral-cutoff, def:potential-weight, lem:potential-weight, def:kernel-bound,
+  def:spectral-bessel-potential, thm:spectral-bessel-potential, lem:dyadic-multiplier-series,
+  lem:dyadic-partition-unity, lem:potential-multipliers, lem:spectral-multiplier,
+  thm:multiplier-uniform-bound, thm:cutoff-convergence-lp}
+Let $r \in \R$, let $\eta$ be the spectral cut-off (\Cref{def:spectral-cutoff}) and $w_r$ the
+potential weight (\Cref{def:potential-weight}).
+\begin{enumerate}
+  \item For every $u \in \R$ and $K \in \N$ with $K \geq 1$,
+    $(1 - \eta(u/4^K)) \, w_r(u) = (1 - \eta(u/4^K)) \, |u|^{-r/2}$.
+  \item Let the continuous spectral basis and frequencies $(\nu_i)$ comparable to the levels
+    satisfy the kernel bound (\Cref{def:kernel-bound}), let $r > 0$ and $1 \leq p \leq \infty$,
+    and let $\mathcal{J}_r$ be the Bessel potential on $L_p(\mu)$
+    (\Cref{def:spectral-bessel-potential}) and $h_r = \psi_{-r/2}$
+    (\Cref{def:potential-multipliers}). For every $K \in \N$ with $K \geq 1$,
+    \[
+      \mathcal{J}_r - T_{\eta,K} \mathcal{J}_r = \sum_{k \geq K + 1} 2^{-kr} \, T_{h_r,k}
+    \]
+    in the operator norm of $L_p(\mu)$. There is $C \geq 0$ with
+    $\|\mathcal{J}_r - T_{\eta,K} \mathcal{J}_r\|_{L_p \to L_p} \leq C \, 2^{-Kr}$ for every
+    $K \in \N$ with $K \geq 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) If $|u| \leq 4^K$, then $\eta(u/4^K) = 1$ and both sides vanish. Otherwise
+$|u| > 4^K \geq 4$, and $w_r(u) = |u|^{-r/2}$ by \Cref{lem:potential-weight}.
+(2) The series converges in operator norm (\Cref{lem:dyadic-multiplier-series}). By
+\Cref{lem:spectral-multiplier} and \Cref{thm:spectral-bessel-potential}, applied to
+$g \in L_p(\mu)$ the left side has the coefficient
+$(1 - \eta(\nu_i^2/4^K)) \, w_r(\nu_i^2) \langle \tilde e_i, g \rangle$ at $i$, and the right side
+the coefficient $\sum_{k \geq K+1} 2^{-kr} h_r(\nu_i^2/4^k) \langle \tilde e_i, g \rangle$. By
+\Cref{lem:potential-multipliers}(3) the $k$-th term is
+$\varphi(\nu_i^2/4^k) \, |\nu_i^2|^{-r/2} \langle \tilde e_i, g \rangle$, and by
+\Cref{lem:dyadic-partition-unity}(3) the sum is
+$(1 - \eta(\nu_i^2/4^K)) \, |\nu_i^2|^{-r/2} \langle \tilde e_i, g \rangle$. The two coefficients
+agree by (1), and an element of $L_p(\mu)$ is determined by its coefficients
+(\Cref{thm:cutoff-convergence-lp}). For the bound, let $\|T_{h_r,k}\|_{L_p \to L_p} \leq C_0$ for
+every $k$ (\Cref{thm:multiplier-uniform-bound}); then the norm is at most
+$\sum_{k \geq K+1} 2^{-kr} C_0 = 2^{-Kr} \, 2^{-r} (1 - 2^{-r})^{-1} C_0$.
+\end{proof}
+
+\begin{definition}[Partial inverse of the Bessel potential]
+\label{def:potential-partial-inverse}
+\lean{ContinuousSpectralBasis.spectralBesselPartialInv}
+\leanok
+\uses{def:spectral-multiplier, def:potential-multipliers}
+Let $\nu_i \in \R$ for $i \in \iota$, $r \in \R$, $K \in \N$ and $1 \leq p \leq \infty$. The
+\emph{partial inverse} of the Bessel potential of order $r$ at the scale $K$ is the bounded linear
+operator on $L_p(\mu)$
+\[
+  P_K = T_{g_0,0} + \sum_{k=2}^{K+1} 2^{kr} \, T_{g_r,k} ,
+\]
+with the spectral multipliers $T_{h,k}$ of \Cref{def:spectral-multiplier} and the functions
+$g_0$ and $g_r = \psi_{r/2}$ of \Cref{def:potential-multipliers}.
+\end{definition}
+
+\begin{lemma}[Properties of the partial inverse]
+\label{lem:potential-partial-inverse}
+\lean{ContinuousSpectralBasis.spectralCoeff_spectralBesselPartialInv,
+  ContinuousSpectralBasis.KernelBound.spectralBesselPotential_spectralBesselPartialInv,
+  ContinuousSpectralBasis.KernelBound.exists_norm_spectralBesselPartialInv_le}
+\leanok
+\uses{def:potential-partial-inverse, lem:spectral-multiplier, lem:potential-multipliers,
+  prop:potential-weight-expansion, thm:spectral-bessel-potential, thm:cutoff-convergence-lp,
+  def:kernel-bound, thm:multiplier-uniform-bound, lem:potential-weight}
+Let $(\nu_i)$ be frequencies comparable to the levels (\Cref{def:frequency-bound}), $r \in \R$,
+$1 \leq p \leq \infty$, and let $P_K$ be the partial inverse of
+\Cref{def:potential-partial-inverse}.
+\begin{enumerate}
+  \item For all $K \in \N$, $a \in L_p(\mu)$ and $i \in \iota$,
+    \[
+      \langle \tilde e_i, P_K a \rangle = \Bigl( g_0(\nu_i^2)
+        + \sum_{k=2}^{K+1} 2^{kr} \, g_r(\nu_i^2/4^k) \Bigr) \langle \tilde e_i, a \rangle .
+    \]
+  \item Let moreover the kernel bound hold (\Cref{def:kernel-bound}), let $r > 0$, and let
+    $\mathcal{J}_r$ be the Bessel potential on $L_p(\mu)$
+    (\Cref{def:spectral-bessel-potential}). If $K \in \N$ and $a \in L_p(\mu)$ satisfy
+    $\langle \tilde e_i, a \rangle = 0$ for every $i$ with $\nu_i^2 > 4^{K+1}$, then
+    $\mathcal{J}_r P_K a = a$. There is $C \geq 0$ with
+    $\|P_K\|_{L_p \to L_p} \leq C \, 2^{Kr}$ for every $K \in \N$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) Each multiplier multiplies the coefficients (\Cref{lem:spectral-multiplier}). (2) For
+$\nu_i^2 \leq 4^{K+1}$ the factor in (1) is $w_r(\nu_i^2)^{-1}$
+(\Cref{prop:potential-weight-expansion}), and $\mathcal{J}_r$ multiplies the coefficients by
+$w_r(\nu_i^2)$ (\Cref{thm:spectral-bessel-potential}); the other coefficients of $a$ vanish. So
+$\mathcal{J}_r P_K a$ and $a$ have the same coefficients (\Cref{thm:cutoff-convergence-lp}). With
+$\|T_{g_0,0}\| \leq C_0$ and $\|T_{g_r,k}\| \leq C_1$ for every $k$
+(\Cref{thm:multiplier-uniform-bound}),
+$\|P_K\| \leq C_0 + C_1 \sum_{k=2}^{K+1} 2^{kr}
+\leq \bigl(C_0 + C_1 4^r (2^r - 1)^{-1}\bigr) 2^{Kr}$.
+\end{proof}
+
+The next theorem mirrors two results of the literature with the potential $\mathcal{J}_r$ in
+place of the powers of the operator: Coulhon, Kerkyacharian and Petrushev prove Bernstein's
+inequality for the spectral spaces~\cite[Theorem~3.13]{CoulhonKerkyacharianPetrushev2012} and
+the description of the Besov spaces as interpolation spaces between $L_p$ and the domain of a
+power of the operator~\cite[Theorem~3.16]{CoulhonKerkyacharianPetrushev2012}, and Mhaskar proves
+Jackson's and Bernstein's inequalities for the diffusion
+polynomials~\cite[Proposition~5]{Mhaskar2017}, for $1 \leq p \leq \infty$.
+
+\begin{theorem}[Jackson's and Bernstein's inequalities for diffusion polynomials]
+\label{thm:diffusion-jackson-bernstein}
+\lean{ContinuousSpectralBasis.KernelBound.exists_jacksonBound_spectralBesselPotential,
+  ContinuousSpectralBasis.KernelBound.exists_liftBound_spectralBesselPotential,
+  ContinuousSpectralBasis.KernelBound.lpSobolevSpace,
+  ContinuousSpectralBasis.KernelBound.lpSobolevSpace_order,
+  ContinuousSpectralBasis.KernelBound.lpSobolevSpace_incl}
+\leanok
+\uses{lem:potential-jackson-identity, lem:potential-partial-inverse,
+  lem:diffusion-polynomial-coefficients, lem:spectral-multiplier, lem:frequency-bound-levels,
+  def:jackson, def:lift-bound, def:sobolev-scheme, thm:spectral-bessel-potential, def:error}
+Let the continuous spectral basis and frequencies $(\nu_i)$ comparable to the levels with
+constant $c$ satisfy the kernel bound (\Cref{def:kernel-bound}), let $r > 0$ and
+$1 \leq p \leq \infty$, and let $\mathcal{J}_r$ be the Bessel potential on $L_p(\mu)$
+(\Cref{def:spectral-bessel-potential}). Let $S^{(p)}_n$ be the sets of the scheme of the basis in
+$L_p$ (\Cref{def:continuous-spectral-basis}) and $E_n(f)_p$ the error of best approximation of
+$f$ from $S^{(p)}_n$. There is $C \geq 0$ with
+\begin{enumerate}
+  \item (Jackson) $E_n(\mathcal{J}_r g)_p \leq C \, n^{-r} \|g\|_p$ for every $g \in L_p(\mu)$
+    and every $n \geq 1$;
+  \item (Bernstein) for every $n \geq 1$, every $a \in S^{(p)}_n$ is $\mathcal{J}_r y$ for some
+    $y \in L_p(\mu)$ with $\|y\|_p \leq C \, n^r \|a\|_p$.
+\end{enumerate}
+Hence $L_p(\mu)$ with the embedding $\mathcal{J}_r$ is a Sobolev space of order $r$ for the scheme
+of the basis in $L_p$ (\Cref{def:sobolev-scheme}).
+\end{theorem}
+
+\begin{proof}
+\leanok
+(1) Let $C_1$ be the constant of \Cref{lem:potential-jackson-identity}(2). For $n \geq 8c$ choose
+$K \in \N$ with $2^K \leq n/(8c) < 2^{K+1}$. Since $\eta$ vanishes on $(4, \infty)$ and
+$c (2 \cdot 2^{K+1} + 1) \leq n/2 + n/8 < n$, $T_{\eta,K+1} \mathcal{J}_r g \in S^{(p)}_n$
+(\Cref{lem:spectral-multiplier}(3)), so
+$E_n(\mathcal{J}_r g)_p \leq C_1 2^{-(K+1)r} \|g\|_p \leq C_1 (8c)^r n^{-r} \|g\|_p$. For
+$1 \leq n < 8c$, $E_n(\mathcal{J}_r g)_p \leq \|\mathcal{J}_r\| \|g\|_p$ and
+$(8c)^r n^{-r} \geq 1$. (2) Choose $K \in \N$ with $2^K \leq cn < 2^{K+1}$ and let $y = P_K a$,
+with the partial inverse of \Cref{def:potential-partial-inverse}. If $\nu_i^2 > 4^{K+1}$, then
+$\nu_i > cn$, so $\lambda(i) \geq n$ (\Cref{lem:frequency-bound-levels}) and
+$\langle \tilde e_i, a \rangle = 0$ (\Cref{lem:diffusion-polynomial-coefficients}). By
+\Cref{lem:potential-partial-inverse}, $\mathcal{J}_r y = a$ and
+$\|y\|_p \leq C_2 2^{Kr} \|a\|_p \leq C_2 c^r n^r \|a\|_p$. Finally $\mathcal{J}_r$ is injective
+(\Cref{thm:spectral-bessel-potential}).
+\end{proof}
+
+\begin{theorem}[Besov spaces of diffusion polynomials as interpolation spaces]
+\label{thm:diffusion-besov-interpolation}
+\lean{ContinuousSpectralBasis.KernelBound.memBesov_iff_memInclKMethod_spectralBesselPotential}
+\leanok
+\uses{thm:diffusion-jackson-bernstein, cor:representation-continuous-k-method,
+  def:continuous-k-method, lem:besov-bridge, def:besov}
+Let the continuous spectral basis and frequencies $(\nu_i)$ comparable to the levels satisfy the
+kernel bound (\Cref{def:kernel-bound}), let $1 \leq p \leq \infty$, $0 < s < r$ and
+$1 \leq q \leq \infty$, and let $\mathcal{J}_r$ be the Bessel potential on $L_p(\mu)$
+(\Cref{def:spectral-bessel-potential}). An element $f \in L_p(\mu)$ lies in the Besov space
+$\Besov{s}{p}{q}(M)$ of the scheme of the basis (\Cref{def:besov}) if and only if it lies in the
+real interpolation space $(L_p(\mu), \mathcal{J}_r(L_p(\mu)))^K_{s/r, q}$ of the continuous
+$K$-method (\Cref{def:continuous-k-method}) with
+$K(t, f) = \inf_{g \in L_p(\mu)} (\|f - \mathcal{J}_r g\|_p + t \|g\|_p)$.
+\end{theorem}
+
+\begin{proof}
+\leanok
+For $p \geq 1$, $\Besov{s}{p}{q}(M)$ is the approximation space $A^s_q$ of the scheme of the basis
+in $L_p$ (\Cref{lem:besov-bridge}), and the representation theorem
+(\Cref{cor:representation-continuous-k-method}) applies to the Sobolev space
+$\mathcal{J}_r(L_p(\mu))$ of order $r$ (\Cref{thm:diffusion-jackson-bernstein}).
+\end{proof}
+
+\begin{corollary}[Besov spaces and the Bessel potential]
+\label{cor:diffusion-besov-potential}
+\lean{ContinuousSpectralBasis.KernelBound.memBesov_top_spectralBesselPotential,
+  ContinuousSpectralBasis.KernelBound.exists_spectralBesselPotential_eq_of_memBesov}
+\leanok
+\uses{thm:diffusion-jackson-bernstein, prop:smoothness, lem:besov-bridge}
+Let the continuous spectral basis and frequencies $(\nu_i)$ comparable to the levels satisfy the
+kernel bound (\Cref{def:kernel-bound}), let $1 \leq p \leq \infty$, and let $\mathcal{J}_r$ be the
+Bessel potential on $L_p(\mu)$ (\Cref{def:spectral-bessel-potential}).
+\begin{enumerate}
+  \item For every $r > 0$ and $g \in L_p(\mu)$, $\mathcal{J}_r g \in \Besov{r}{p}{\infty}(M)$.
+  \item For all $0 < s < t$, $1 \leq q \leq \infty$ and $f \in \Besov{t}{p}{q}(M)$ there is
+    $g \in L_p(\mu)$ with $\mathcal{J}_s g = f$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+\leanok
+\Cref{prop:smoothness} for the Sobolev spaces of \Cref{thm:diffusion-jackson-bernstein}, and
+$\Besov{s}{p}{q}(M) = A^s_q$ for $p \geq 1$ (\Cref{lem:besov-bridge}).
+\end{proof}
+
+For a fine index $0 < q < 1$ the continuous $K$-method of $\mathcal{J}_r$ is replaced by the
+$K$-method of a quasi-normed couple, which the Jackson--Bernstein theorem for couples
+(\Cref{thm:jackson-bernstein-couple}) supplies.
+
+\begin{definition}[Norm of the Bessel potential space]
+\label{def:potential-norm}
+\lean{ContinuousSpectralBasis.spectralBesselNorm}
+\leanok
+\uses{def:spectral-bessel-potential}
+Let $\nu_i \in \R$ for $i \in \iota$, $r \in \R$ and $1 \leq p \leq \infty$, and let
+$\mathcal{J}_r$ be the Bessel potential on $L_p(\mu)$ (\Cref{def:spectral-bessel-potential}). For
+$f \in L_p(\mu)$ let
+\[
+  Y_r(f) = \inf \{\|g\|_p : g \in L_p(\mu), \ \mathcal{J}_r g = f\} \in [0, \infty] ,
+\]
+with $\inf \emptyset = \infty$.
+\end{definition}
+
+\begin{lemma}[Jackson's and Bernstein's inequalities for the norm $Y_r$]
+\label{lem:potential-norm}
+\lean{ContinuousSpectralBasis.spectralBesselNorm_le, ContinuousSpectralBasis.spectralBesselNorm_neg,
+  ContinuousSpectralBasis.spectralBesselNorm_add_le,
+  ContinuousSpectralBasis.KernelBound.eFunctional_le_spectralBesselNorm,
+  ContinuousSpectralBasis.KernelBound.spectralBesselNorm_le_of_lpCouple_norm1_le,
+  ContinuousSpectralBasis.KernelBound.spectralBesselJacksonBernsteinData}
+\leanok
+\uses{def:potential-norm, thm:diffusion-jackson-bernstein, def:jackson-bernstein-data,
+  def:scheme-lp-couple, lem:scheme-lp-couple, lem:scheme-lp-couple-bridge,
+  thm:complexity-couple-approx}
+Let $1 \leq p \leq \infty$, let $Y_r$ be as in \Cref{def:potential-norm}, and let
+$A = (N_0, N_1)$ be the couple of the scheme of the basis in $L_p$ (\Cref{def:scheme-lp-couple}),
+$N_0(f) = \|f\|_p$, with $E$-functional $E$.
+\begin{enumerate}
+  \item $Y_r(f) \leq \|g\|_p$ whenever $\mathcal{J}_r g = f$, $Y_r(-f) = Y_r(f)$ and
+    $Y_r(f + h) \leq Y_r(f) + Y_r(h)$ for all $f, h \in L_p(\mu)$.
+  \item Let the continuous spectral basis and frequencies $(\nu_i)$ comparable to the levels
+    satisfy the kernel bound (\Cref{def:kernel-bound}), and let $r > 0$. There are
+    $C_J, C_B \in [0, \infty)$ with
+    \[
+      E(2^k, f) \leq C_J \, 2^{-kr} \, Y_r(f)
+      \quad \text{and} \quad
+      Y_r(a) \leq C_B \, 2^{kr} \, \|a\|_p \text{ if } N_1(a) \leq 2^k
+    \]
+    for all $k \in \N$ and $f, a \in L_p(\mu)$. So $Y_r$ satisfies Jackson's and Bernstein's
+    inequalities of order $r$ with exponent $1$ for $A$ (\Cref{def:jackson-bernstein-data}).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) $\mathcal{J}_r(-g) = -\mathcal{J}_r g$ and $\mathcal{J}_r(g + g') = \mathcal{J}_r g +
+\mathcal{J}_r g'$. (2) For $p \geq 1$, $A$ is the complexity couple of $S^{(p)}$
+(\Cref{lem:scheme-lp-couple-bridge}), so $E(2^k, f) = E_{2^k}(f)_p$
+(\Cref{thm:complexity-couple-approx}). If $\mathcal{J}_r g = f$, Jackson's inequality of
+\Cref{thm:diffusion-jackson-bernstein} with constant $C$ gives
+$E_{2^k}(f)_p \leq C \, 2^{-kr} \|g\|_p$; take the infimum over $g$, with $C_J = C + 1 > 0$. If
+$N_1(a) \leq 2^k$, then $a \in S^{(p)}_{2^k}$ (\Cref{lem:scheme-lp-couple}), and Bernstein's
+inequality of \Cref{thm:diffusion-jackson-bernstein} gives $y$ with $\mathcal{J}_r y = a$ and
+$Y_r(a) \leq \|y\|_p \leq C_B 2^{kr} \|a\|_p$.
+\end{proof}
+
+\begin{theorem}[Besov spaces of diffusion polynomials for every fine index]
+\label{thm:diffusion-besov-interpolation-quasi}
+\lean{ContinuousSpectralBasis.KernelBound.memBesov_iff_memKMethod_spectralBesselPotential}
+\leanok
+\uses{lem:potential-norm, thm:jackson-bernstein-couple, def:couple-k-method, lem:besov-linear,
+  lem:scheme-lp-couple, def:besov}
+Let the continuous spectral basis and frequencies $(\nu_i)$ comparable to the levels satisfy the
+kernel bound (\Cref{def:kernel-bound}), let $1 \leq p \leq \infty$, $0 < s < r$ and
+$0 < q \leq \infty$, and let $Y_r$ be the norm of \Cref{def:potential-norm}. An element
+$f \in L_p(\mu)$ lies in $\Besov{s}{p}{q}(M)$ if and only if it lies in the real interpolation
+space $(N_0, N_0 + Y_r)_{s/r, q}$ of the couple with the norms $N_0(f) = \|f\|_p$ and
+$N_0 + Y_r$ (\Cref{def:couple-k-method}).
+\end{theorem}
+
+\begin{proof}
+\leanok
+By \Cref{lem:besov-linear}, $f \in \Besov{s}{p}{q}(M)$ if and only if the dyadic norm of $f$ in
+the couple of the scheme of the basis in $L_p$ is finite. This couple is quasi-normed and its
+complexity is subadditive (\Cref{lem:scheme-lp-couple}), and $Y_r$ satisfies Jackson's and
+Bernstein's inequalities of order $r$ for it (\Cref{lem:potential-norm}); apply
+\Cref{thm:jackson-bernstein-couple}.
+\end{proof}
+
+For $1 \leq q \leq \infty$ the two descriptions agree, since both equal $\Besov{s}{p}{q}(M)$
+(\Cref{thm:diffusion-besov-interpolation}).

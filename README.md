@@ -321,6 +321,17 @@ gives the central statements of one area. The block documents listed under
     eigenbasis of the chart form `a_A(u, w) = ∑_{k,j} ⟨∂_j P_k u, ∂_j P_k w⟩` of an atlas `A`,
     `f ∈ L_2(μ)` lies in `A^θ_q` iff `f ∈ B^θ_{2,q}(M)`
     (`Manifold.BesovAtlas.memApprox_chartScheme_iff`).
+* **Diffusion polynomials in `L_p`.** Let `μ` be a finite measure on `M` and `(e_i)` an orthonormal
+  basis of `L_2(μ)` with bounded continuous representatives `ẽ_i`, levels `λ(i)` and frequencies
+  `ν_i ≥ 0` with `λ(i) ≤ c (ν_i + 1)` and `ν_i ≤ c (λ(i) + 1)`. Let the kernels of the spectral
+  multipliers `T_{h,k} f = ∑_i h(ν_i²/4^k) ⟨ẽ_i, f⟩ ẽ_i` satisfy `∫ |K_{h,k}(x, y)| dμ(y) ≤ C_h`
+  for every smooth compactly supported real `h`, all `k ∈ ℕ` and `x ∈ M` (a hypothesis; a theorem
+  of Coulhon–Kerkyacharian–Petrushev and of Mhaskar under geometric assumptions). Let
+  `1 ≤ p ≤ ∞`, `0 < s < r` and `1 ≤ q ≤ ∞`, and let `J_r` be the Bessel potential on `L_p(μ)`,
+  which multiplies the coefficients by `w_r(ν_i²) ≍ (1 + ν_i²)^(-r/2)`. Then `f ∈ L_p(μ)` lies in
+  the Besov space `B^s_{p,q}` of the diffusion polynomials `span {ẽ_i : λ(i) < n}` iff it lies in
+  the real interpolation space `(L_p(μ), J_r(L_p(μ)))_{s/r,q}`
+  (`ContinuousSpectralBasis.KernelBound.memBesov_iff_memInclKMethod_spectralBesselPotential`).
 * **Approximation spaces are interpolation spaces.** Let `ι : Y → X` be a bounded linear map
   of real normed spaces and `(A_n)` a scheme in `X` with Jackson's inequality
   `E_n(ι y) ≤ C n^(-r) ‖y‖` and Bernstein's inequality (every `a ∈ A_n` is `ι y` with

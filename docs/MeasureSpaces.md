@@ -25,7 +25,9 @@ dense embedding `J : V → H` of Hilbert spaces gives such a scheme, from the ei
 levels (continuous spectral bases), modelled on the eigenfunctions of the Laplacian on a compact
 manifold, enter as a hypothesis; their smooth spectral multipliers are bounded on every `L_p`,
 `1 ≤ p ≤ ∞`, under a uniform `L_1` bound of their kernels, also a hypothesis, and give a Bessel
-potential of every order `r > 0` on `L_p`, which for `p = 2` has the range `H^r`. The trigonometric
+potential of every order `r > 0` on `L_p`, which for `p = 2` has the range `H^r`. Its range is a
+Sobolev space with Jackson's and Bernstein's inequalities, so the Besov spaces of the basis are the
+real interpolation spaces between `L_p` and this range. The trigonometric
 polynomials on the torus and the dyadic step functions on `[0, 1)` are the concrete instances of
 the Nikolskii theory ([The torus](Torus.md),
 [Intervals, the cube, splines and wavelets](IntervalCube.md)), and the Fourier basis of the torus is
@@ -212,6 +214,29 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
   range of `J_r` is the Sobolev space `H^r` of the spectral scheme, since
   `w_r(ν_i²)⁻¹ ≍ (1 + λ(i))^r`
   (`ContinuousSpectralBasis.KernelBound.range_spectralBesselPotential_two`).
+* **Jackson's and Bernstein's inequalities for diffusion polynomials in `L_p`.** Under the kernel
+  bound, for `r > 0` and `1 ≤ p ≤ ∞`, the Bessel potential `J_r` satisfies Jackson's inequality
+  `E_n(J_r g)_p ≤ C n^(-r) ‖g‖_p` and Bernstein's inequality: every diffusion polynomial `a` of
+  level `< n` is `J_r y` with `‖y‖_p ≤ C n^r ‖a‖_p`
+  (`ContinuousSpectralBasis.KernelBound.exists_jacksonBound_spectralBesselPotential`,
+  `ContinuousSpectralBasis.KernelBound.exists_liftBound_spectralBesselPotential`). Jackson's
+  inequality rests on `J_r - T_{η,K} J_r = ∑_{k ≥ K + 1} 2^(-kr) T_{h_r,k}` for `K ≥ 1`, Bernstein's
+  on the partial inverse `P_K = T_{g_0,0} + ∑_{k=2}^{K+1} 2^(kr) T_{g_r,k}`, which inverts `J_r` on
+  the elements without coefficients at frequencies above `2^(K+1)`
+  (`ContinuousSpectralBasis.KernelBound.hasSum_sub_multiplier_comp_spectralBesselPotential`,
+  `ContinuousSpectralBasis.spectralBesselPartialInv`). So `J_r(L_p)` is a Sobolev space of order
+  `r` for the scheme of the basis in `L_p` (`ContinuousSpectralBasis.KernelBound.lpSobolevSpace`),
+  and for `0 < s < r` and `1 ≤ q ≤ ∞`, `B^s_{p,q} = (L_p, J_r(L_p))_{s/r,q}` for the continuous
+  K-method
+  (`ContinuousSpectralBasis.KernelBound.memBesov_iff_memInclKMethod_spectralBesselPotential`); for
+  `0 < q ≤ ∞` the same holds with the quasi-normed couple `(‖·‖_p, ‖·‖_p + Y_r)`,
+  `Y_r(f) = inf {‖g‖_p : J_r g = f}`
+  (`ContinuousSpectralBasis.KernelBound.memBesov_iff_memKMethod_spectralBesselPotential`).
+  Moreover `J_r(L_p) ⊆ B^r_{p,∞}` and `B^t_{p,q} ⊆ J_s(L_p)` for `0 < s < t`
+  (`ContinuousSpectralBasis.KernelBound.memBesov_top_spectralBesselPotential`,
+  `ContinuousSpectralBasis.KernelBound.exists_spectralBesselPotential_eq_of_memBesov`). These are
+  the analogues of Coulhon–Kerkyacharian–Petrushev 2012, Theorems 3.13 and 3.16, and of Mhaskar,
+  arXiv:1612.02368, Proposition 5, with `J_r` in place of the powers of the operator.
 * **Martingale differences.** For a filtration `ℱ_0 ≤ ℱ_1 ≤ ⋯` on a finite measure space,
   let `A_n ⊆ L_p` be the `ℱ_⌊log₂ n⌋`-measurable functions (for the dyadic filtration of
   `[0, 1)`, the step functions of the Haar system). If these are dense in `L_p`, then for
@@ -239,6 +264,7 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | Continuous spectral bases (hypothesis), `B^s_{2,2} = H^s`, local Weyl bound, Nikolskii for `0 < p ≤ 2`, Besov embeddings for `0 < p ≤ 2`, continuity of `H^s` for `s > D/2` | ✅ | ✗ | `MeasureSpaces/Spectral/ContinuousSpectralBasis`, `MeasureSpaces/Spectral/LocalWeyl` |
 | Spectral multipliers of a continuous spectral basis on `L_p`, `1 ≤ p ≤ ∞`: coefficients, kernels, the kernel bound (hypothesis), uniform bounds by Schur's test, convergence of the cut-off multipliers, density of diffusion polynomials, uniqueness of coefficients | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralMultipliers` |
 | The Bessel potential of a continuous spectral basis on `L_p`, `1 ≤ p ≤ ∞`: dyadic partition of unity, the potential weight and its dyadic expansions, convergence under the kernel bound, coefficients, injectivity, range, the range `H^r` for `p = 2` | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralBesselPotential` |
+| Jackson's and Bernstein's inequalities for diffusion polynomials in `L_p`, `1 ≤ p ≤ ∞`, under the kernel bound: the Sobolev space `J_r(L_p)`, Besov spaces as real interpolation spaces between `L_p` and `J_r(L_p)` for every fine index, `J_r(L_p) ⊆ B^r_{p,∞}` and `B^t_{p,q} ⊆ J_s(L_p)` for `s < t` | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralJacksonBernstein` |
 | Conditional expectations on `L_p`, filtration schemes (Haar), martingale-difference characterisation | ✅ | ✗ | `MeasureSpaces/Martingales/Filtration` |
 | The conditional expectation onto a countable partition as the average over the cells | ✅ | ✗ | `MeasureSpaces/Martingales/Partition` |
 
