@@ -450,9 +450,9 @@ Lean name and list the files:
 * Triebel–Lizorkin spaces on Lipschitz domains and their traces onto `B^{s-1/p}_{p,p}(Γ)`.
 * Sobolev spaces: Jawerth–Franke with Besov targets, Hardy–Littlewood–Sobolev, Trudinger, Mihlin
   multipliers with finitely many derivatives (Riesz transforms).
-* Manifolds: the cube as a manifold with corners, traces on faces, products of models, and the
-  comparison of the chart-defined Besov spaces and traces on smooth boundaries with the Lipschitz
-  ones.
+* Manifolds: manifolds of class `C^k` with `B^s_{p,q}(M)` for `s < k`, the cube as a manifold
+  with corners, traces on faces, products of models, and the comparison of the chart-defined
+  Besov spaces and traces on smooth boundaries with the Lipschitz ones.
 * Higher smoothness: Marchaud's inequality, sharp Daubechies exponents, and spline
   approximation on domains described intrinsically.
 * Extension operators for `W^m_p` of every order, and Stein's universal operator.
