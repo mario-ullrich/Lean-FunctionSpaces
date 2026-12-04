@@ -326,7 +326,7 @@ gives the central statements of one area. The block documents listed under
   `ν_i ≥ 0` with `λ(i) ≤ c (ν_i + 1)` and `ν_i ≤ c (λ(i) + 1)`. Let the kernels of the spectral
   multipliers `T_{h,k} f = ∑_i h(ν_i²/4^k) ⟨ẽ_i, f⟩ ẽ_i` satisfy `∫ |K_{h,k}(x, y)| dμ(y) ≤ C_h`
   for every smooth compactly supported real `h`, all `k ∈ ℕ` and `x ∈ M` (a hypothesis; a theorem
-  of Coulhon–Kerkyacharian–Petrushev and of Mhaskar under geometric assumptions). Let
+  of Coulhon–Kerkyacharian–Petrushev and of Maggioni–Mhaskar under geometric assumptions). Let
   `1 ≤ p ≤ ∞`, `0 < s < r` and `1 ≤ q ≤ ∞`, and let `J_r` be the Bessel potential on `L_p(μ)`,
   which multiplies the coefficients by `w_r(ν_i²) ≍ (1 + ν_i²)^(-r/2)`. Then `f ∈ L_p(μ)` lies in
   the Besov space `B^s_{p,q}` of the diffusion polynomials `span {ẽ_i : λ(i) < n}` iff it lies in

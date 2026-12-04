@@ -5529,7 +5529,9 @@ continuous complex-valued functions with the supremum norm.
   MeasureTheory.Lp.eLpNorm_inclusionOfExponentLeLinear, MeasureTheory.Lp.topInclusion,
   MeasureTheory.Lp.coeFn_topInclusion, MeasureTheory.Lp.topInclusion_injective,
   MeasureTheory.Lp.inclusionOfExponentLeLinear_topInclusion,
-  MeasureTheory.Lp.eLpNorm_sub_topInclusion, ENNReal.one_div_toReal_sub_one_div_toReal_nonneg}
+  MeasureTheory.Lp.eLpNorm_sub_topInclusion,
+  MeasureTheory.Lp.eLpNorm_topInclusion_sub_topInclusion,
+  ENNReal.one_div_toReal_sub_one_div_toReal_nonneg}
 \leanok
 Let $\mu$ be a finite measure and $0 < p \leq r \leq \infty$. Then $1/p - 1/r \geq 0$, with
 $1/\infty = 0$. The identity of functions defines an injective linear map
@@ -5537,8 +5539,9 @@ $\iota_{r,p} : L_r \to L_p$, and $\|\iota_{r,p} f\|_t = \|f\|_t$ for every $f \i
 exponent $t$. Moreover $\iota_{p,p}$ is the identity and
 $\iota_{s,p} \circ \iota_{r,s} = \iota_{r,p}$ for every $p \leq s \leq r$; in particular the
 inclusions $\iota_{\infty,p}$ of the essentially bounded functions satisfy
-$\iota_{r,p} \circ \iota_{\infty,r} = \iota_{\infty,p}$. For every $f \in L_p$, $a \in L_\infty$
-and every exponent $t$, $\|f - \iota_{\infty,p} a\|_t = \|f - a\|_t$.
+$\iota_{r,p} \circ \iota_{\infty,r} = \iota_{\infty,p}$. For every $f \in L_p$, $a, b \in L_\infty$
+and every exponent $t$, $\|f - \iota_{\infty,p} a\|_t = \|f - a\|_t$ and
+$\|\iota_{\infty,p} a - \iota_{\infty,p} b\|_t = \|a - b\|_t$.
 \end{lemma}
 
 \begin{proof}
@@ -5605,7 +5608,7 @@ side is finite for $f \in L_p$; for $r = \infty$, $\|f\|_\infty \leq M$.
 \label{lem:lp-convergence-bounded}
 \lean{MeasureTheory.tendsto_eLpNorm_of_tendsto_eLpNorm_of_ae_bound}
 \leanok
-\uses{lem:lp-interpolation}
+\uses{lem:lp-interpolation, lem:inclusion-linear}
 Let $0 < q \leq \infty$ and $M < \infty$, and let $(f_j)$ be a family of measurable functions,
 indexed along a filter, with $|f_j| \leq M$ almost everywhere for every $j$ and
 $\|f_j\|_q \to 0$. Then $\|f_j\|_p \to 0$ for every $0 < p < \infty$.
@@ -5655,6 +5658,8 @@ same two bounds and a measurable $f : Y \to [0, \infty]$,
   \int_X \Bigl( \int_Y K(x, y) \, f(y) \, d\nu(y) \Bigr)^p d\mu(x)
   \leq A^{p-1} B \int_Y f^p \, d\nu .
 \]
+For almost everywhere measurable $K : X \times Y \to [0, \infty]$ and $f : Y \to [0, \infty]$
+the function $x \mapsto \int_Y K(x, y) \, f(y) \, d\nu(y)$ is almost everywhere measurable.
 \end{theorem}
 
 \begin{proof}
@@ -7677,7 +7682,7 @@ Let $(\nu_i)$ be frequencies comparable to the levels with constant $c$.
   \item For every $\rho \in \R$ and $i \in \iota$ with $\nu_i \leq \rho$,
     $\lambda(i) \leq c (\rho + 1)$, and the set $\{i : \nu_i \leq \rho\}$ is finite. For every
     $n \in \N$ and $i \in \iota$ with $\lambda(i) < n$, $\nu_i \leq c n$.
-  \item Let $h : \R \to \R$, $R \geq 0$ with $h(u) = 0$ for every $u > R$, and $k, n \in \N$ with
+  \item Let $h : \R \to \R$, $R \in \R$ with $h(u) = 0$ for every $u > R$, and $k, n \in \N$ with
     $c (\sqrt{R} \, 2^k + 1) < n$. Then every $i \in \iota$ with $h(\nu_i^2/4^k) \neq 0$ has
     $\lambda(i) < n$.
   \item Let $h : \R \to \R$ have compact support and $k \in \N$. For every sufficiently large
@@ -7689,8 +7694,9 @@ Let $(\nu_i)$ be frequencies comparable to the levels with constant $c$.
 \leanok
 (1) follows from the two inequalities of \Cref{def:frequency-bound}, since every level is
 taken by finitely many indices. (2) If $h(\nu_i^2/4^k) \neq 0$, then $\nu_i^2 \leq R \, 4^k$, so
-$\nu_i \leq \sqrt{R} \, 2^k$ and $\lambda(i) \leq c (\sqrt{R} \, 2^k + 1) < n$ by (1). (3) A
-function with compact support vanishes on $(R, \infty)$ for some $R \geq 0$; apply (2).
+$R \geq 0$, $\nu_i \leq \sqrt{R} \, 2^k$ and $\lambda(i) \leq c (\sqrt{R} \, 2^k + 1) < n$ by
+(1). (3) A function with compact support vanishes on $(R, \infty)$ for some $R \geq 0$; apply
+(2).
 \end{proof}
 
 \begin{definition}[Coefficients in $L_p$]
@@ -7712,9 +7718,11 @@ of norm at most $\sup_M |\tilde e_i|$, at the class $\iota_{p,1} f$ of $f$ in $L
 \begin{lemma}[Properties of the coefficients]
 \label{lem:basis-coefficients}
 \lean{ContinuousSpectralBasis.spectralCoeff_inclusion, ContinuousSpectralBasis.spectralCoeff_toLp,
-  ContinuousSpectralBasis.spectralCoeff_two, ContinuousSpectralBasis.spectralCoeff_toLp_basisFun}
+  ContinuousSpectralBasis.spectralCoeff_two, ContinuousSpectralBasis.spectralCoeff_toLp_basisFun,
+  ContinuousSpectralBasis.eq_zero_of_spectralCoeff_eq_zero_of_two_le,
+  ContinuousSpectralBasis.spectralCoeff_injective_of_two_le}
 \leanok
-\uses{def:basis-coefficients}
+\uses{def:basis-coefficients, lem:inclusion}
 Let $1 \leq p \leq r \leq \infty$ and $i, j \in \iota$.
 \begin{enumerate}
   \item For every $f \in L_r(\mu)$, $\langle \tilde e_i, \iota_{r,p} f \rangle =
@@ -7723,6 +7731,9 @@ Let $1 \leq p \leq r \leq \infty$ and $i, j \in \iota$.
     the Hilbert basis $(e_i)$.
   \item The class of $\tilde e_j$ in $L_p(\mu)$ has the coefficient $1$ at $i = j$ and $0$ at
     every $i \neq j$.
+  \item If $p \geq 2$, every $f \in L_p(\mu)$ with $\langle \tilde e_l, f \rangle = 0$ for every
+    $l \in \iota$ is $0$, and the map $f \mapsto (\langle \tilde e_l, f \rangle)_{l \in \iota}$ is
+    injective on $L_p(\mu)$.
 \end{enumerate}
 \end{lemma}
 
@@ -7732,7 +7743,9 @@ Let $1 \leq p \leq r \leq \infty$ and $i, j \in \iota$.
 $\langle g, f \rangle = \int_M \overline{g} f \, d\mu$, and the class of $\tilde e_i$ in $L_2$ is
 $e_i$. (3) For a bounded continuous function the coefficient is the integral of the function, the
 same in every $L_p$; in $L_2$ it is the coefficient of $e_j$, by (2) and the orthonormality of
-$(e_i)$.
+$(e_i)$. (4) By (1) and (2) the class $\iota_{p,2} f$ of $f$ in $L_2(\mu)$ has the coefficients
+$0$ in the Hilbert basis, so $\iota_{p,2} f = 0$, and $\iota_{p,2}$ is injective
+(\Cref{lem:inclusion}). The map is linear, so it is injective.
 \end{proof}
 
 \begin{definition}[Spectral multipliers]
@@ -7764,15 +7777,16 @@ of $f(\delta \sqrt{L})$ is localised~\cite[Theorem~3.4]{CoulhonKerkyacharianPetr
 \lean{ContinuousSpectralBasis.multiplier_inclusion, ContinuousSpectralBasis.multiplierBCF_eq_sum,
   ContinuousSpectralBasis.multiplierBCF_apply_eq_sum,
   ContinuousSpectralBasis.spectralCoeff_multiplier,
-  ContinuousSpectralBasis.multiplier_eq_zero_of_spectralCoeff,
+  ContinuousSpectralBasis.multiplier_eq_zero_of_spectralCoeff_eq_zero,
   ContinuousSpectralBasis.multiplier_mem_basisScheme, ContinuousSpectralBasis.multiplier_sub,
   ContinuousSpectralBasis.multiplier_comp_mul_four}
 \leanok
 \uses{def:spectral-multiplier, lem:basis-coefficients, lem:frequency-bound-levels,
   lem:function-scheme-inclusion}
 Let $\nu_i \in \R$ for $i \in \iota$, $h : \R \to \R$, $k \in \N$ and
-$1 \leq p \leq r \leq \infty$. In (2)--(4) let moreover $(\nu_i)$ be frequencies comparable to the
-levels with constant $c$.
+$1 \leq p \leq r \leq \infty$, and let $T_{h,k}$ be the spectral multiplier of
+\Cref{def:spectral-multiplier}. In (2)--(4) let moreover $(\nu_i)$ be frequencies comparable to the
+levels with constant $c$ (\Cref{def:frequency-bound}).
 \begin{enumerate}
   \item For every finite set $s \subseteq \iota$ that contains every $i$ with
     $h(\nu_i^2/4^k) \neq 0$, the sum defining $T_{h,k}$ is the sum over $s$. For every
@@ -7782,9 +7796,9 @@ levels with constant $c$.
     $\langle \tilde e_j, T_{h,k} f \rangle = h(\nu_j^2/4^k) \langle \tilde e_j, f \rangle$ for
     every $f \in L_p(\mu)$ and $j \in \iota$; in particular $T_{h,k} f = 0$ if all coefficients
     of $f$ vanish.
-  \item If $R \geq 0$, $h(u) = 0$ for every $u > R$ and $n \in \N$ with
+  \item If $R \in \R$, $h(u) = 0$ for every $u > R$ and $n \in \N$ with
     $c (\sqrt{R} \, 2^k + 1) < n$, then $T_{h,k} f$ lies in the set $S^{(p)}_n$ of the scheme of
-    the basis in $L_p$ for every $f \in L_p(\mu)$.
+    the basis in $L_p$ (\Cref{def:continuous-spectral-basis}) for every $f \in L_p(\mu)$.
   \item If $h_1, h_2 : \R \to \R$ have compact support, then
     $T_{h_1 - h_2, k} = T_{h_1, k} - T_{h_2, k}$.
 \end{enumerate}
@@ -7826,14 +7840,18 @@ is $0$ otherwise.
   ContinuousSpectralBasis.measurable_multiplierKernel, ContinuousSpectralBasis.multiplierBCF_apply,
   ContinuousSpectralBasis.coeFn_multiplier}
 \leanok
-\uses{def:multiplier-kernel, lem:spectral-multiplier}
-Let $\nu_i \in \R$ for $i \in \iota$, $h : \R \to \R$ and $k \in \N$. In (2)--(4) let moreover
-$(\nu_i)$ be frequencies comparable to the levels with constant $c$, and let $h$ have compact
-support.
+\uses{def:multiplier-kernel, lem:spectral-multiplier, lem:frequency-bound-levels}
+Let $\nu_i \in \R$ for $i \in \iota$, $h : \R \to \R$ and $k \in \N$, let $K_{h,k}$ be the kernel
+of \Cref{def:multiplier-kernel} and $T_{h,k}$ the spectral multiplier of
+\Cref{def:spectral-multiplier}. In (2)--(4) let moreover $(\nu_i)$ be frequencies comparable to the
+levels with constant $c$ (\Cref{def:frequency-bound}); in (3) and (4) let $h$ have compact support.
 \begin{enumerate}
   \item For all $x, y \in M$, $K_{h,k}(y, x) = \overline{K_{h,k}(x, y)}$; in particular
-    $|K_{h,k}(x, y)| = |K_{h,k}(y, x)|$.
-  \item If $R \geq 0$, $h(u) = 0$ for every $u > R$ and $n \in \N$ with
+    $|K_{h,k}(x, y)| = |K_{h,k}(y, x)|$. For every finite set $s \subseteq \iota$ that contains
+    every $i$ with $h(\nu_i^2/4^k) \neq 0$,
+    $K_{h,k}(x, y) = \sum_{i \in s} h(\nu_i^2/4^k) \, \tilde e_i(x) \, \overline{\tilde e_i(y)}$
+    for all $x, y \in M$.
+  \item If $R \in \R$, $h(u) = 0$ for every $u > R$ and $n \in \N$ with
     $c (\sqrt{R} \, 2^k + 1) < n$, then
     $K_{h,k}(x, y) = \sum_{\lambda(i) < n} h(\nu_i^2/4^k) \, \tilde e_i(x) \,
     \overline{\tilde e_i(y)}$ for all $x, y \in M$.
@@ -7850,9 +7868,11 @@ support.
 \begin{proof}
 \leanok
 (1) Since $h$ is real, the term of index $i$ of $K_{h,k}(y, x)$ is the conjugate of the term of
-index $i$ of $K_{h,k}(x, y)$. (2) is \Cref{lem:frequency-bound-levels}(2). (3) By (2) the kernel is
-a finite sum of products of a continuous function of $x$ and a continuous function of $y$, each
-measurable on $M \times M$. (4) Exchange the finite sum with the integral:
+index $i$ of $K_{h,k}(x, y)$. The terms outside $s$ vanish. (2) is (1) for the set of the indices
+of level $< n$, by \Cref{lem:frequency-bound-levels}(2). (3) By
+\Cref{lem:frequency-bound-levels}(3) and (1) the kernel is a finite sum of products of a
+continuous function of $x$ and a continuous function of $y$, each measurable on $M \times M$.
+(4) Exchange the finite sum with the integral:
 $\int_M K_{h,k}(x, y) f(y) \, d\mu(y) = \sum_i h(\nu_i^2/4^k) \, \tilde e_i(x) \,
 \langle \tilde e_i, f \rangle$. For $f \in L_p$ the class of $T_{h,k} f$ agrees with this
 function almost everywhere.
@@ -7871,16 +7891,17 @@ bound} if for every smooth $h : \R \to \R$ with compact support there is $C_h < 
 \]
 \end{definition}
 
-The kernel bound is not proved here: it is an assumption of every theorem below that names it. In
-the literature it is a theorem under geometric hypotheses. On a doubling metric measure space whose
-heat kernel satisfies Gaussian bounds and is H\"older continuous, Coulhon, Kerkyacharian and
-Petrushev prove that $f(\delta \sqrt{L})$, for an even smooth $f$ with compact support and
-$0 < \delta \leq 1$, has a localised
-kernel~\cite[Theorem~3.4]{CoulhonKerkyacharianPetrushev2012}, and localised kernels satisfy the
-uniform $L_1$ bound~\cite[Proposition~2.6]{CoulhonKerkyacharianPetrushev2012}; the multipliers
-above are the case $\delta = 2^{-k}$. Mhaskar proves the localisation under finite speed of wave
-propagation and the local Weyl bound of \Cref{def:local-weyl}~\cite[Theorem~6]{Mhaskar2017}, and
-the uniform $L_1$ bound is~\cite[Proposition~4(b)]{Mhaskar2017}.
+The kernel bound is an assumption of every theorem below that names it. In the literature it is a
+theorem under geometric hypotheses. On a doubling metric measure space whose heat kernel satisfies
+Gaussian bounds and is H\"older continuous, Coulhon, Kerkyacharian and Petrushev prove that
+$f(\delta \sqrt{L})$, for an even smooth $f$ with compact support and $0 < \delta \leq 1$, has a
+localised kernel~\cite[Theorem~3.4]{CoulhonKerkyacharianPetrushev2012}, and the estimate
+\cite[(2.10)]{CoulhonKerkyacharianPetrushev2012} with $p = 1$ turns the localisation into the
+uniform $L_1$ bound; the multipliers above are the case $\delta = 2^{-k}$. Mhaskar states the
+localisation for data-defined spaces~\cite[Theorem~6]{Mhaskar2017}, proved by Maggioni and
+Mhaskar~\cite{MaggioniMhaskar2008} under finite speed of wave propagation and a bound of the
+Christoffel function, and derives the uniform $L_1$ bound from
+it~\cite[Proposition~4(b)]{Mhaskar2017}.
 
 \begin{theorem}[Uniform bounds of the multipliers on $L_p$]
 \label{thm:multiplier-uniform-bound}
@@ -7888,16 +7909,18 @@ the uniform $L_1$ bound is~\cite[Proposition~4(b)]{Mhaskar2017}.
   ContinuousSpectralBasis.KernelBound.exists_norm_multiplier_le}
 \leanok
 \uses{def:kernel-bound, lem:multiplier-kernel, thm:schur-test}
-Let $(\nu_i)$ be frequencies comparable to the levels, let $h : \R \to \R$ have compact support,
-$k \in \N$, and $C \in [0, \infty)$ with $\int_M |K_{h,k}(x, y)| \, d\mu(y) \leq C$ for every
-$x \in M$. Then
+Let $(\nu_i)$ be frequencies comparable to the levels (\Cref{def:frequency-bound}), let
+$h : \R \to \R$ have compact support and $k \in \N$, let $T_{h,k}$ be the spectral multiplier of
+\Cref{def:spectral-multiplier} and $K_{h,k}$ its kernel (\Cref{def:multiplier-kernel}), and let
+$C \in [0, \infty]$ with $\int_M |K_{h,k}(x, y)| \, d\mu(y) \leq C$ for every $x \in M$. Then
 \[
   \|T_{h,k} f\|_p \leq C \, \|f\|_p
-  \qquad \text{for every } 1 \leq p \leq \infty \text{ and every } f \in L_p(\mu) .
+  \qquad \text{for every } 1 \leq p \leq \infty \text{ and every } f \in L_p(\mu) ,
 \]
-In particular, under the kernel bound, for every smooth $h : \R \to \R$ with compact support there
-is $C$ with $\|T_{h,k}\|_{L_p \to L_p} \leq C$ for every $k \in \N$ and every
-$1 \leq p \leq \infty$.
+and $\|T_{h,k}\|_{L_p \to L_p} \leq C$ for every $1 \leq p \leq \infty$ if $C < \infty$. If the
+continuous spectral basis and $(\nu_i)$ satisfy the kernel bound (\Cref{def:kernel-bound}), then
+for every smooth $h : \R \to \R$ with compact support there is one $C \in \R$ with
+$\|T_{h,k}\|_{L_p \to L_p} \leq C$ for every $1 \leq p \leq \infty$ and every $k \in \N$.
 \end{theorem}
 
 \begin{proof}
@@ -7906,7 +7929,7 @@ By the symmetry $|K_{h,k}(x, y)| = |K_{h,k}(y, x)|$ (\Cref{lem:multiplier-kernel
 integrals of the kernel are its row integrals, so Schur's test (\Cref{thm:schur-test}) with
 $A = B = C$ and the integral representation of \Cref{lem:multiplier-kernel} give
 $\|T_{h,k} f\|_p \leq C^{1 - 1/p} C^{1/p} \|f\|_p = C \|f\|_p$. Under the kernel bound take
-$C = C_h$.
+$C = C_h$, which depends neither on $k$ nor on $p$.
 \end{proof}
 
 \begin{definition}[Spectral cut-off]
@@ -7914,8 +7937,7 @@ $C = C_h$.
 \lean{ContinuousSpectralBasis.spectralCutoff, ContinuousSpectralBasis.spectralCutoff_eq_one,
   ContinuousSpectralBasis.spectralCutoff_eq_zero, ContinuousSpectralBasis.spectralCutoff_nonneg,
   ContinuousSpectralBasis.spectralCutoff_le_one, ContinuousSpectralBasis.contDiff_spectralCutoff,
-  ContinuousSpectralBasis.hasCompactSupport_spectralCutoff,
-  ContinuousSpectralBasis.norm_one_sub_spectralCutoff_le}
+  ContinuousSpectralBasis.hasCompactSupport_spectralCutoff}
 \leanok
 The \emph{spectral cut-off} $\eta : \R \to [0, 1]$ is a fixed smooth function with $\eta(u) = 1$
 for $|u| \leq 1$ and $\eta(u) = 0$ for $|u| \geq 4$.
@@ -7924,31 +7946,45 @@ for $|u| \leq 1$ and $\eta(u) = 0$ for $|u| \geq 4$.
 In Lean, $\eta$ is Mathlib's bump function with centre $0$, inner radius $1$ and outer radius $4$;
 its smoothness, its values and its compact support are Mathlib's properties of bump functions.
 
-\begin{lemma}[The cut-off multipliers on $L_2$]
+\begin{lemma}[The multipliers on $L_2$]
 \label{lem:cutoff-l2}
-\lean{ContinuousSpectralBasis.norm_sub_multiplier_spectralCutoff_le,
+\lean{ContinuousSpectralBasis.norm_multiplier_two_le,
+  ContinuousSpectralBasis.norm_one_sub_spectralCutoff_le,
+  ContinuousSpectralBasis.norm_sub_multiplier_spectralCutoff_le,
   ContinuousSpectralBasis.tendsto_multiplier_spectralCutoff_two}
 \leanok
-\uses{def:spectral-cutoff, lem:spectral-multiplier, prop:spectral-jackson-bernstein,
-  prop:spectral-projections, lem:lebesgue}
-Let $(\nu_i)$ be frequencies comparable to the levels with constant $c$, and let $n, k \in \N$
-with $c n \leq 2^k$. For every $g \in L_2(\mu)$,
-\[
-  \|g - T_{\eta,k} g\|_2 \leq \|g - P_n g\|_2 ,
-\]
-with the truncation $P_n$ to the levels $< n$. Hence $T_{\eta,k} g \to g$ in $L_2(\mu)$ as
-$k \to \infty$, for every $g \in L_2(\mu)$.
+\uses{def:spectral-cutoff, lem:spectral-multiplier, lem:basis-coefficients,
+  prop:spectral-jackson-bernstein, prop:spectral-projections, lem:lebesgue}
+Let $(\nu_i)$ be frequencies comparable to the levels with constant $c$
+(\Cref{def:frequency-bound}), and let $T_{h,k}$ be the spectral multipliers on $L_2(\mu)$
+(\Cref{def:spectral-multiplier}).
+\begin{enumerate}
+  \item Let $h : \R \to \R$ have compact support and $M \in \R$ with $|h(u)| \leq M$ for every
+    $u \in \R$. Then $\|T_{h,k}\|_{L_2 \to L_2} \leq M$ for every $k \in \N$.
+  \item Let $\eta$ be the spectral cut-off (\Cref{def:spectral-cutoff}), smooth with values in
+    $[0, 1]$, $\eta(u) = 1$ for $|u| \leq 1$ and $\eta(u) = 0$ for $|u| \geq 4$. Then
+    $|1 - \eta(u)| \leq 1$ for every $u \in \R$. For all $n, k \in \N$ with $c n \leq 2^k$ and
+    every $g \in L_2(\mu)$,
+    \[
+      \|g - T_{\eta,k} g\|_2 \leq \|g - P_n g\|_2 ,
+    \]
+    with the truncation $P_n$ to the levels $< n$ (\Cref{prop:spectral-projections}). Hence
+    $T_{\eta,k} g \to g$ in $L_2(\mu)$ as $k \to \infty$, for every $g \in L_2(\mu)$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \leanok
-The coefficients of $g - T_{\eta,k} g$ are $(1 - \eta(\nu_i^2/4^k)) \langle e_i, g \rangle$
-(\Cref{lem:spectral-multiplier}). If $\lambda(i) < n$, then $\nu_i \leq c n \leq 2^k$, so
-$\nu_i^2/4^k \leq 1$ and the coefficient vanishes; otherwise its modulus is at most
-$|\langle e_i, g \rangle|$, the modulus of the coefficient of $g - P_n g$. Parseval's identity
-gives the inequality. For $n = \lfloor 2^k/c \rfloor$, which tends to $\infty$ with $k$,
-$P_n g \to g$, since the union of the approximants is dense (\Cref{prop:spectral-projections},
-\Cref{lem:lebesgue}).
+(1) The coefficients of $T_{h,k} f$ in the Hilbert basis are $h(\nu_i^2/4^k) \langle e_i, f \rangle$
+(\Cref{lem:spectral-multiplier,lem:basis-coefficients}), of modulus at most
+$M |\langle e_i, f \rangle|$, and Parseval's identity gives $\|T_{h,k} f\|_2 \leq M \|f\|_2$.
+(2) $0 \leq \eta \leq 1$ gives $|1 - \eta(u)| \leq 1$. The coefficients of $g - T_{\eta,k} g$ are
+$(1 - \eta(\nu_i^2/4^k)) \langle e_i, g \rangle$ (\Cref{lem:spectral-multiplier}). If
+$\lambda(i) < n$, then $\nu_i \leq c n \leq 2^k$, so $\nu_i^2/4^k \leq 1$ and the coefficient
+vanishes; otherwise its modulus is at most $|\langle e_i, g \rangle|$, the modulus of the
+coefficient of $g - P_n g$. Parseval's identity gives the inequality. For
+$n = \lfloor 2^k/c \rfloor$, which tends to $\infty$ with $k$, $P_n g \to g$, since the union of
+the approximants is dense (\Cref{prop:spectral-projections}, \Cref{lem:lebesgue}).
 \end{proof}
 
 \begin{theorem}[Convergence of the cut-off multipliers and density in $L_p$]
@@ -7961,16 +7997,18 @@ $P_n g \to g$, since the union of the approximants is dense (\Cref{prop:spectral
 \leanok
 \uses{thm:multiplier-uniform-bound, lem:cutoff-l2, lem:lp-convergence-bounded, lem:linfty-dense,
   lem:spectral-multiplier, lem:basis-coefficients}
-Let the continuous spectral basis and frequencies $(\nu_i)$ comparable to the levels satisfy the
-kernel bound.
+Let the continuous spectral basis and frequencies $(\nu_i)$ comparable to the levels
+(\Cref{def:frequency-bound}) satisfy the kernel bound (\Cref{def:kernel-bound}), let $\eta$ be the
+spectral cut-off (\Cref{def:spectral-cutoff}), $1$ on $[-1, 1]$ and $0$ for $|u| \geq 4$, and
+$T_{\eta,k}$ its spectral multipliers (\Cref{def:spectral-multiplier}).
 \begin{enumerate}
   \item For every $1 \leq p < \infty$ and every $f \in L_p(\mu)$, $T_{\eta,k} f \to f$ in
     $L_p(\mu)$ as $k \to \infty$.
   \item For every $1 \leq p < \infty$ the union of the sets $S^{(p)}_n$, $n \in \N$, of the scheme
-    of the basis in $L_p$ is dense in $L_p(\mu)$.
+    of the basis in $L_p$ (\Cref{def:continuous-spectral-basis}) is dense in $L_p(\mu)$.
   \item For every $1 \leq p \leq \infty$, every $f \in L_p(\mu)$ with
-    $\langle \tilde e_i, f \rangle = 0$ for every $i \in \iota$ is $0$. So every element of
-    $L_p(\mu)$ is determined by its coefficients.
+    $\langle \tilde e_i, f \rangle = 0$ for every $i \in \iota$ is $0$, and the map
+    $f \mapsto (\langle \tilde e_i, f \rangle)_{i \in \iota}$ is injective on $L_p(\mu)$.
 \end{enumerate}
 \end{theorem}
 
@@ -7988,11 +8026,13 @@ the range of $\iota_{\infty,p}$, which is dense (\Cref{lem:linfty-dense}).
 (2) For every $k$, $T_{\eta,k} f \in S^{(p)}_n$ for every $n > c (2^{k+1} + 1)$
 (\Cref{lem:spectral-multiplier} with $R = 4$), and $T_{\eta,k} f \to f$ by (1).
 
-(3) For $p \geq 2$, the class of $f$ in $L_2$ has the same coefficients
-(\Cref{lem:basis-coefficients}), which are its coefficients in the Hilbert basis; so the class
-is $0$, and so is $f$. For $p < 2$, $T_{\eta,k} f = 0$ for every $k$
-(\Cref{lem:spectral-multiplier}), and $T_{\eta,k} f \to f$ by (1).
+(3) For $p \geq 2$ this is \Cref{lem:basis-coefficients}(4), with no kernel bound. For $p < 2$,
+$T_{\eta,k} f = 0$ for every $k$ (\Cref{lem:spectral-multiplier}), and $T_{\eta,k} f \to f$ by
+(1). The map is linear, so it is injective.
 \end{proof}
+
+By \Cref{thm:cutoff-convergence-lp}(3), every element of $L_p(\mu)$ is determined by its
+coefficients.
 
 The multipliers above give a Bessel potential $\mathcal{J}_r$ of order $r > 0$ on every $L_p$,
 $1 \leq p \leq \infty$: the operator that multiplies the coefficients by a weight comparable to
@@ -8002,21 +8042,32 @@ is qualitative in the multiplier, applies. The notation $\mathcal{J}_r$ distingu
 Sobolev embedding $J_s$ of \Cref{def:sobolev-embed}; for $p = 2$ both have the same range
 (\Cref{cor:spectral-bessel-potential-two}).
 
-\begin{lemma}[Products with powers of the absolute value]
-\label{lem:smooth-mul-abs-rpow}
-\lean{ContinuousSpectralBasis.contDiff_mul_abs_rpow}
+\begin{lemma}[Power weights]
+\label{lem:power-weights}
+\lean{contDiff_mul_abs_rpow, Real.abs_div_four_pow, Real.one_add_sq_rpow_half_le_one_add_rpow,
+  Real.one_add_rpow_le_two_rpow_mul_one_add_sq_rpow, Real.summable_two_rpow_neg_mul}
 \leanok
-Let $n \in \N \cup \{\infty\}$, let $f : \R \to \R$ be $n$ times continuously differentiable, and
-let $\delta > 0$ with $f(v) = 0$ for every $|v| < \delta$. Then for every $a \in \R$ the function
-$v \mapsto f(v) \, |v|^a$, which vanishes for $|v| < \delta$, is $n$ times continuously
-differentiable.
+\begin{enumerate}
+  \item Let $n \in \N \cup \{\infty\}$, let $f : \R \to \R$ be $n$ times continuously
+    differentiable, and let $\delta > 0$ with $f(v) = 0$ for every $|v| < \delta$. Then for every
+    $a \in \R$ the function $v \mapsto f(v) \, |v|^a$ is $n$ times continuously differentiable.
+  \item For every $u \in \R$ and $k \in \N$, $|u/4^k| = |u|/4^k$.
+  \item For all $x, r \geq 0$,
+    $(1 + x^2)^{r/2} \leq (1 + x)^r \leq 2^{r/2} (1 + x^2)^{r/2}$.
+  \item For every $r > 0$ the sequence $(2^{-kr})_{k \in \N}$ is summable.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \leanok
-At a point $x \neq 0$ the function $|\cdot|^a$ is smooth near $x$. At $x = 0$ the product vanishes
-on the neighbourhood $(-\delta, \delta)$.
+(1) At a point $x \neq 0$ the function $|\cdot|^a$ is smooth near $x$. At $x = 0$ the product
+vanishes on the neighbourhood $(-\delta, \delta)$. (2) $4^k > 0$. (3) For $x \geq 0$,
+$1 + x^2 \leq (1 + x)^2 \leq 2 (1 + x^2)$; take the power $r/2$. (4) A geometric series with
+ratio $2^{-r} < 1$.
 \end{proof}
+
+The bounds in (3) are the $r$-th powers of the bounds
+$\sqrt{1 + x^2} \leq 1 + x \leq \sqrt{2} \sqrt{1 + x^2}$ of Mathlib's Japanese bracket.
 
 \begin{definition}[Dyadic bump]
 \label{def:dyadic-bump}
@@ -8032,15 +8083,14 @@ $[0, 1]$, equal to $1$ for $|u| \leq 1$ and to $0$ for $|u| \geq 4$. The \emph{d
 
 \begin{lemma}[Dyadic partition of unity]
 \label{lem:dyadic-partition-unity}
-\lean{ContinuousSpectralBasis.abs_div_four_pow,
-  ContinuousSpectralBasis.dyadicBump_eq_zero_of_abs_le,
+\lean{ContinuousSpectralBasis.dyadicBump_eq_zero_of_abs_le,
   ContinuousSpectralBasis.dyadicBump_eq_zero_of_le_abs, ContinuousSpectralBasis.contDiff_dyadicBump,
   ContinuousSpectralBasis.hasCompactSupport_dyadicBump, ContinuousSpectralBasis.sum_dyadicBump,
   ContinuousSpectralBasis.spectralCutoff_add_sum_dyadicBump,
   ContinuousSpectralBasis.spectralCutoff_add_sum_dyadicBump_eq_one,
   ContinuousSpectralBasis.hasSum_dyadicBump}
 \leanok
-\uses{def:dyadic-bump}
+\uses{def:dyadic-bump, lem:power-weights}
 Let $\eta$ be the spectral cut-off and $\varphi$ the dyadic bump (\Cref{def:dyadic-bump}).
 \begin{enumerate}
   \item $\varphi$ is smooth with compact support, and $\varphi(v) = 0$ for every $v \in \R$ with
@@ -8060,7 +8110,8 @@ Let $\eta$ be the spectral cut-off and $\varphi$ the dyadic bump (\Cref{def:dyad
 \leanok
 (1) For $|v| \leq 1/4$ both $\eta(v)$ and $\eta(4v)$ are $1$, for $|v| \geq 4$ both are $0$.
 (2) $\varphi(u/4^{j+1}) = \eta(u/4^{j+1}) - \eta(u/4^j)$, so the sum telescopes; and
-$|u/4^K| = |u|/4^K \leq 1$. (3) Choose $K$ with $|u| < 4^K$. For $k \geq K$,
+$|u/4^K| = |u|/4^K \leq 1$ (\Cref{lem:power-weights}(2)). (3) Choose $K$ with $|u| < 4^K$. For
+$k \geq K$,
 $|u/4^{m+k+1}| \leq 1/4$, so the term vanishes by (1), and the sum of the first $K$ terms is
 $1 - \eta(u/4^m)$ by (2).
 \end{proof}
@@ -8074,9 +8125,10 @@ For $r \in \R$ the \emph{potential weight} of order $r$ is
 \[
   w_r(u) = \eta(u) + (1 - \eta(u)) \, |u|^{-r/2} \qquad (u \in \R) ,
 \]
-with the spectral cut-off $\eta$ of \Cref{def:spectral-cutoff}; the second summand is $0$ for
-$|u| \leq 1$, where $\eta(u) = 1$.
+with the spectral cut-off $\eta$ of \Cref{def:spectral-cutoff}.
 \end{definition}
+
+The second summand of $w_r(u)$ is $0$ for $|u| \leq 1$, where $\eta(u) = 1$.
 
 \begin{lemma}[Properties of the potential weight]
 \label{lem:potential-weight}
@@ -8089,7 +8141,7 @@ $|u| \leq 1$, where $\eta(u) = 1$.
   ContinuousSpectralBasis.inv_potentialWeight_le,
   ContinuousSpectralBasis.rpow_le_inv_potentialWeight}
 \leanok
-\uses{def:potential-weight, lem:smooth-mul-abs-rpow}
+\uses{def:potential-weight, lem:power-weights}
 Let $r \in \R$ and let $w_r$ be the potential weight (\Cref{def:potential-weight}).
 \begin{enumerate}
   \item $w_r$ is smooth and positive on $\R$; $w_r(u) = 1$ for $|u| \leq 1$ and
@@ -8105,7 +8157,7 @@ Let $r \in \R$ and let $w_r$ be the potential weight (\Cref{def:potential-weight
 \begin{proof}
 \leanok
 (1) $1 - \eta$ is smooth and vanishes on $(-1, 1)$, so the second summand is smooth by
-\Cref{lem:smooth-mul-abs-rpow}. Both summands are nonnegative, and if $\eta(u) = 0$, then
+\Cref{lem:power-weights}(1). Both summands are nonnegative, and if $\eta(u) = 0$, then
 $|u| > 1$ and the second summand is $|u|^{-r/2} > 0$. (2) For $|u| \geq 1$, $|u|^{-r/2} \leq 1$, so
 $w_r(u)$ is a convex combination of numbers at most $1$. Lower bound: for $u \leq 1$,
 $w_r(u) = 1 \geq (1 + u)^{-r/2}$; for $u > 1$, $w_r(u)$ is a convex combination of $1$ and
@@ -8139,7 +8191,7 @@ with the potential weight $w_r$ of \Cref{def:potential-weight}.
   ContinuousSpectralBasis.hasCompactSupport_lowInvWeight}
 \leanok
 \uses{def:potential-multipliers, lem:dyadic-partition-unity, lem:potential-weight,
-  lem:smooth-mul-abs-rpow}
+  lem:power-weights}
 Let $a, r \in \R$, and let $\psi_a$ and $g_0$ be as in \Cref{def:potential-multipliers}.
 \begin{enumerate}
   \item $\psi_a$ is smooth with compact support, and $\psi_a(v) = 0$ for every $v \in \R$ with
@@ -8152,7 +8204,7 @@ Let $a, r \in \R$, and let $\psi_a$ and $g_0$ be as in \Cref{def:potential-multi
 
 \begin{proof}
 \leanok
-(1) By \Cref{lem:dyadic-partition-unity}(1) and \Cref{lem:smooth-mul-abs-rpow} with
+(1) By \Cref{lem:dyadic-partition-unity}(1) and \Cref{lem:power-weights}(1) with
 $\delta = 1/4$. (2) $\eta(\cdot/4)$ is smooth and vanishes for $|u| \geq 16$, and $w_r$ is smooth
 and positive (\Cref{lem:potential-weight}). (3) $(4^k)^{t/2} = 2^{kt}$ and
 $|u/4^k|^{t/2} = |u|^{t/2} / (4^k)^{t/2}$.
@@ -8193,12 +8245,11 @@ $|u/4^k| \leq 1/4$, so the terms with $k \geq K + 2$ vanish.
 
 \begin{lemma}[The potential weight and the levels]
 \label{lem:potential-weight-levels}
-\lean{ContinuousSpectralBasis.one_add_sq_rpow_le, ContinuousSpectralBasis.one_add_rpow_le_sq,
-  ContinuousSpectralBasis.FrequencyBound.inv_potentialWeight_le_levelWeight,
+\lean{ContinuousSpectralBasis.FrequencyBound.inv_potentialWeight_le_levelWeight,
   ContinuousSpectralBasis.FrequencyBound.levelWeight_le_inv_potentialWeight,
   ContinuousSpectralBasis.FrequencyBound.mem_lp_inv_potentialWeight_iff}
 \leanok
-\uses{def:frequency-bound, lem:potential-weight, def:spectral}
+\uses{def:frequency-bound, lem:potential-weight, def:spectral, lem:power-weights}
 Let $r \geq 0$, let $(\nu_i)$ be frequencies comparable to the levels with constant $c$
 (\Cref{def:frequency-bound}), and let $w_r$ be the potential weight
 (\Cref{def:potential-weight}). For every $i \in \iota$,
@@ -8207,15 +8258,15 @@ Let $r \geq 0$, let $(\nu_i)$ be frequencies comparable to the levels with const
   \qquad \text{and} \qquad
   (1 + \lambda(i))^r \leq (2c)^r \, 10^{r/2} \, w_r(\nu_i^2)^{-1} .
 \]
-Hence for every $0 < q \leq \infty$ and every sequence $(a_i)_{i \in \iota}$ of complex numbers,
-$(w_r(\nu_i^2)^{-1} a_i)_i \in \ell_q(\iota)$ if and only if
+Hence for every exponent $q \in [0, \infty]$ and every sequence $(a_i)_{i \in \iota}$ of complex
+numbers, $(w_r(\nu_i^2)^{-1} a_i)_i \in \ell_q(\iota)$ if and only if
 $((1 + \lambda(i))^r a_i)_i \in \ell_q(\iota)$.
 \end{lemma}
 
 \begin{proof}
 \leanok
-For $x \geq 0$, $1 + x^2 \leq (1 + x)^2 \leq 2 (1 + x^2)$, so
-$(1 + x^2)^{r/2} \leq (1 + x)^r \leq 2^{r/2} (1 + x^2)^{r/2}$. By \Cref{lem:potential-weight}(2),
+For $x \geq 0$, $(1 + x^2)^{r/2} \leq (1 + x)^r \leq 2^{r/2} (1 + x^2)^{r/2}$
+(\Cref{lem:power-weights}(3)). By \Cref{lem:potential-weight}(2),
 $w_r(\nu_i^2)^{-1} \leq (1 + \nu_i^2)^{r/2}$ and
 $(1 + \nu_i^2)^{r/2} \leq 5^{r/2} w_r(\nu_i^2)^{-1}$.
 Since $c \geq 1$, \Cref{def:frequency-bound} gives $1 + \nu_i \leq 2c (1 + \lambda(i))$ and
@@ -8235,64 +8286,82 @@ potential} of order $r$ is the bounded linear operator on $L_p(\mu)$
 \]
 with the spectral multipliers $T_{h,k}$ of \Cref{def:spectral-multiplier}, which multiply the
 coefficients by $h(\nu_i^2/4^k)$, the spectral cut-off $\eta$ and $h_r = \psi_{-r/2}$
-(\Cref{def:potential-multipliers}). The series is a series of operators; its sum is $0$ if it does
-not converge in operator norm.
+(\Cref{def:potential-multipliers}). The series is a series of operators; its sum is $0$ if it is
+not summable in operator norm.
 \end{definition}
 
 \begin{lemma}[Dyadic series of multipliers]
 \label{lem:dyadic-multiplier-series}
-\lean{ContinuousSpectralBasis.summable_two_rpow_neg_mul,
-  ContinuousSpectralBasis.hasSum_spectralCoeff_apply,
+\lean{ContinuousSpectralBasis.hasSum_spectralCoeff_apply,
+  ContinuousSpectralBasis.summable_rpow_smul_multiplier_of_norm_le,
   ContinuousSpectralBasis.KernelBound.summable_rpow_smul_multiplier,
+  ContinuousSpectralBasis.summable_rpow_smul_multiplier_two,
+  ContinuousSpectralBasis.hasSum_spectralBesselPotential_of_summable,
   ContinuousSpectralBasis.KernelBound.hasSum_spectralBesselPotential}
 \leanok
-\uses{thm:multiplier-uniform-bound, def:kernel-bound, def:spectral-multiplier,
-  def:spectral-bessel-potential, lem:potential-multipliers, def:basis-coefficients}
-Let $1 \leq p \leq \infty$.
+\uses{thm:multiplier-uniform-bound, lem:cutoff-l2, def:kernel-bound, def:spectral-multiplier,
+  def:spectral-bessel-potential, lem:potential-multipliers, def:basis-coefficients,
+  lem:power-weights}
+Let $1 \leq p \leq \infty$, let $\nu_i \in \R$ for $i \in \iota$, and let $T_{h,k}$ be the
+spectral multipliers on $L_p(\mu)$ (\Cref{def:spectral-multiplier}).
 \begin{enumerate}
   \item If operators $S_k$, $k \in \N$, on $L_p(\mu)$ have the sum $S$ in operator norm, then
     $\sum_k \langle \tilde e_i, S_k g \rangle = \langle \tilde e_i, S g \rangle$ for every
     $g \in L_p(\mu)$ and $i \in \iota$.
-  \item Let the continuous spectral basis and frequencies $(\nu_i)$ comparable to the levels
-    satisfy the kernel bound (\Cref{def:kernel-bound}), let $h : \R \to \R$ be smooth with compact
-    support and $r > 0$. Then the series $\sum_{k \geq 0} 2^{-kr} \, T_{h,k}$ of spectral
-    multipliers (\Cref{def:spectral-multiplier}) converges absolutely in the operator norm of
-    $L_p(\mu)$. In particular
-    $\sum_{k \geq 1} 2^{-kr} T_{h_r,k} = \mathcal{J}_r - T_{\eta,0}$ in operator norm, with the
-    spectral cut-off $\eta$, $h_r = \psi_{-r/2}$ (\Cref{def:potential-multipliers}) and the Bessel
-    potential $\mathcal{J}_r$ (\Cref{def:spectral-bessel-potential}).
+  \item Let $h : \R \to \R$ and $r > 0$. If there is $C \in \R$ with
+    $\|T_{h,k}\|_{L_p \to L_p} \leq C$ for every $k \in \N$, then the series
+    $\sum_{k \geq 0} 2^{-kr} \, T_{h,k}$ converges in the operator norm of $L_p(\mu)$. Let
+    moreover $(\nu_i)$ be frequencies comparable to the levels (\Cref{def:frequency-bound}). Then
+    the series converges if the continuous spectral basis and $(\nu_i)$ satisfy the kernel bound
+    (\Cref{def:kernel-bound}) and $h$ is smooth with compact support, and for $p = 2$ it converges
+    if $h$ is continuous with compact support.
+  \item Let $r \in \R$, $\eta$ the spectral cut-off, $h_r = \psi_{-r/2}$
+    (\Cref{def:potential-multipliers}) and $\mathcal{J}_r$ the Bessel potential
+    (\Cref{def:spectral-bessel-potential}). If the series
+    $\sum_{k \geq 1} 2^{-kr} T_{h_r,k}$ converges in the operator norm of $L_p(\mu)$, its sum is
+    $\mathcal{J}_r - T_{\eta,0}$. It converges if $r > 0$, $(\nu_i)$ are frequencies comparable to
+    the levels and the kernel bound holds.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \leanok
-(1) Evaluation at $g$ and the coefficient functional are bounded linear maps. (2) By
-\Cref{thm:multiplier-uniform-bound} there is $C$ with $\|T_{h,k}\|_{L_p \to L_p} \leq C$ for every
-$k$, and $\sum_k 2^{-kr} C$ is a geometric series with ratio $2^{-r} < 1$. The functions $h_r$ are
-smooth with compact support (\Cref{lem:potential-multipliers}).
+(1) Evaluation at $g$ and the coefficient functional are bounded linear maps. (2) The norms of
+the terms are at most $2^{-kr} C$, and $(2^{-kr})_k$ is summable (\Cref{lem:power-weights}(4)).
+Under the kernel bound such a $C$ exists by \Cref{thm:multiplier-uniform-bound}; for $p = 2$ the
+function $h$ is bounded, and \Cref{lem:cutoff-l2}(1) gives $C = \sup |h|$. (3) The sum is
+$\mathcal{J}_r - T_{\eta,0}$ by \Cref{def:spectral-bessel-potential}, and the functions $h_r$ are
+smooth with compact support (\Cref{lem:potential-multipliers}), so (2) applies.
 \end{proof}
 
 \begin{theorem}[The Bessel potential on $L_p$]
 \label{thm:spectral-bessel-potential}
-\lean{ContinuousSpectralBasis.KernelBound.spectralCoeff_spectralBesselPotential,
+\lean{ContinuousSpectralBasis.spectralCoeff_spectralBesselPotential_of_summable,
+  ContinuousSpectralBasis.mem_range_spectralBesselPotential_iff_of_summable,
+  ContinuousSpectralBasis.KernelBound.spectralCoeff_spectralBesselPotential,
   ContinuousSpectralBasis.KernelBound.spectralBesselPotential_injective,
   ContinuousSpectralBasis.KernelBound.mem_range_spectralBesselPotential_iff}
 \leanok
 \uses{def:kernel-bound, def:spectral-bessel-potential, def:basis-coefficients,
   lem:dyadic-multiplier-series, prop:potential-weight-expansion, lem:spectral-multiplier,
   thm:cutoff-convergence-lp, lem:potential-weight}
-Let the continuous spectral basis and frequencies $(\nu_i)$ comparable to the levels satisfy the
-kernel bound (\Cref{def:kernel-bound}), and let $r > 0$ and $1 \leq p \leq \infty$. Let
-$\mathcal{J}_r$ be the Bessel potential of \Cref{def:spectral-bessel-potential} and $w_r$ the
-potential weight of \Cref{def:potential-weight}.
+Let $(\nu_i)$ be frequencies comparable to the levels (\Cref{def:frequency-bound}), let $r \in \R$
+and $1 \leq p \leq \infty$, let $\mathcal{J}_r$ be the Bessel potential of
+\Cref{def:spectral-bessel-potential} on $L_p(\mu)$, with the spectral multipliers $T_{h,k}$ of
+\Cref{def:spectral-multiplier} and $h_r = \psi_{-r/2}$ (\Cref{def:potential-multipliers}), and
+let $w_r$ be the potential weight of \Cref{def:potential-weight}.
 \begin{enumerate}
-  \item For every $g \in L_p(\mu)$ and $i \in \iota$,
+  \item Let the series $\sum_{k \geq 1} 2^{-kr} T_{h_r,k}$ converge in the operator norm of
+    $L_p(\mu)$. Then for every $g \in L_p(\mu)$ and $i \in \iota$,
     $\langle \tilde e_i, \mathcal{J}_r g \rangle = w_r(\nu_i^2) \, \langle \tilde e_i, g \rangle$.
-  \item $\mathcal{J}_r$ is injective on $L_p(\mu)$.
-  \item An element $f \in L_p(\mu)$ lies in $\mathcal{J}_r(L_p(\mu))$ if and only if there is
-    $g \in L_p(\mu)$ with
+    If moreover the map $f \mapsto (\langle \tilde e_i, f \rangle)_{i \in \iota}$ is injective on
+    $L_p(\mu)$, then an element $f \in L_p(\mu)$ lies in $\mathcal{J}_r(L_p(\mu))$ if and only if
+    there is $g \in L_p(\mu)$ with
     $\langle \tilde e_i, g \rangle = w_r(\nu_i^2)^{-1} \langle \tilde e_i, f \rangle$ for every
     $i \in \iota$.
+  \item Let $r > 0$, and let the continuous spectral basis and $(\nu_i)$ satisfy the kernel bound
+    (\Cref{def:kernel-bound}). Then the coefficient formula and the description of the range of
+    (1) hold, and $\mathcal{J}_r$ is injective on $L_p(\mu)$.
 \end{enumerate}
 \end{theorem}
 
@@ -8302,10 +8371,13 @@ potential weight of \Cref{def:potential-weight}.
 $\langle \tilde e_i, \mathcal{J}_r g \rangle$ is
 $\bigl(\eta(\nu_i^2) + \sum_{k \geq 1} 2^{-kr} h_r(\nu_i^2/4^k)\bigr)
 \langle \tilde e_i, g \rangle$,
-and the factor is $w_r(\nu_i^2)$ by \Cref{prop:potential-weight-expansion}. (2) and (3): $w_r > 0$
-(\Cref{lem:potential-weight}), and an element of $L_p(\mu)$ is determined by its coefficients
-(\Cref{thm:cutoff-convergence-lp}); so $\mathcal{J}_r g = f$ if and only if $g$ has the
-coefficients $w_r(\nu_i^2)^{-1} \langle \tilde e_i, f \rangle$.
+and the factor is $w_r(\nu_i^2)$ by \Cref{prop:potential-weight-expansion}. Since $w_r > 0$
+(\Cref{lem:potential-weight}) and the coefficients determine the element,
+$\mathcal{J}_r g = f$ if and only if $g$ has the coefficients
+$w_r(\nu_i^2)^{-1} \langle \tilde e_i, f \rangle$. (2) Under the kernel bound the series converges
+(\Cref{lem:dyadic-multiplier-series}(3)) and the coefficients determine the element
+(\Cref{thm:cutoff-convergence-lp}(3)); apply (1). Two elements $g$, $g'$ with
+$\mathcal{J}_r g = \mathcal{J}_r g'$ have the same coefficients, since $w_r > 0$; so $g = g'$.
 \end{proof}
 
 The coefficient formula identifies $\mathcal{J}_r$ with the operator $w_r(L)$ of the functional
@@ -8315,23 +8387,26 @@ calculus of $L e_i = \nu_i^2 e_i$, and $w_r(\nu^2)$ is comparable to $(1 + \nu^2
 
 \begin{corollary}[The Bessel potential on $L_2$]
 \label{cor:spectral-bessel-potential-two}
-\lean{ContinuousSpectralBasis.KernelBound.range_spectralBesselPotential_two}
+\lean{ContinuousSpectralBasis.range_spectralBesselPotential_two}
 \leanok
-\uses{thm:spectral-bessel-potential, lem:potential-weight-levels, def:sobolev-embed,
-  lem:sobolev-range, lem:basis-coefficients}
-Let the continuous spectral basis and frequencies $(\nu_i)$ comparable to the levels satisfy the
-kernel bound (\Cref{def:kernel-bound}), and let $r > 0$. Then the range of the Bessel potential
-$\mathcal{J}_r$ on $L_2(\mu)$ (\Cref{def:spectral-bessel-potential}) is the range
-$J_r(\ell_2(\iota))$ of the Sobolev embedding of order $r$ of the spectral scheme
-(\Cref{def:sobolev-embed}): the set of the $f \in L_2(\mu)$ with
-$\sum_i (1 + \lambda(i))^{2r} |\langle e_i, f \rangle|^2 < \infty$.
+\uses{thm:spectral-bessel-potential, lem:dyadic-multiplier-series, lem:potential-weight-levels,
+  def:sobolev-embed, lem:sobolev-range, lem:basis-coefficients, lem:potential-multipliers}
+Let $(\nu_i)$ be frequencies comparable to the levels (\Cref{def:frequency-bound}), and let
+$r > 0$. Then the range of the Bessel potential $\mathcal{J}_r$ on $L_2(\mu)$
+(\Cref{def:spectral-bessel-potential}) is the range $J_r(\ell_2(\iota))$ of the Sobolev embedding
+of order $r$ of the spectral scheme (\Cref{def:sobolev-embed}): the set of the $f \in L_2(\mu)$
+with $\sum_i (1 + \lambda(i))^{2r} |\langle e_i, f \rangle|^2 < \infty$.
 \end{corollary}
 
 \begin{proof}
 \leanok
-On $L_2$ the coefficients are those of the Hilbert basis (\Cref{lem:basis-coefficients}), and
-every square summable sequence is the coefficient sequence of an element of $L_2(\mu)$. So by
-\Cref{thm:spectral-bessel-potential}(3), $f \in \mathcal{J}_r(L_2(\mu))$ if and only if
+The function $h_r$ is continuous with compact support (\Cref{lem:potential-multipliers}). So the
+series of $\mathcal{J}_r$ converges in the operator norm of $L_2(\mu)$ by
+\Cref{lem:dyadic-multiplier-series}(2), and by \Cref{lem:basis-coefficients}(4) the
+coefficients determine the elements of $L_2(\mu)$. On $L_2$ the coefficients are those of the
+Hilbert basis (\Cref{lem:basis-coefficients}), and every square summable sequence is the
+coefficient sequence of an element of $L_2(\mu)$. So by \Cref{thm:spectral-bessel-potential}(1),
+$f \in \mathcal{J}_r(L_2(\mu))$ if and only if
 $(w_r(\nu_i^2)^{-1} \langle e_i, f \rangle)_i \in \ell_2(\iota)$, which by
 \Cref{lem:potential-weight-levels} holds if and only if
 $((1 + \lambda(i))^r \langle e_i, f \rangle)_i \in \ell_2(\iota)$; this is the range of $J_r$ by

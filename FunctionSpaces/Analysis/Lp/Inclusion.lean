@@ -30,7 +30,9 @@ quasi-norm `eLpNorm · t μ`, and `MeasureTheory.Lp.topInclusion μ p` is the in
 `L_∞ ↪ L_p` of the essentially bounded functions. For `1 ≤ p` the two maps agree
 (`MeasureTheory.Lp.inclusionOfExponentLe_apply`, by definition). A difference with an
 essentially bounded function has the same quasi-norms in `L_p` and as a function,
-`‖f - ι_{∞,p} a‖_t = ‖f - a‖_t` (`MeasureTheory.Lp.eLpNorm_sub_topInclusion`), and the exponent
+`‖f - ι_{∞,p} a‖_t = ‖f - a‖_t` (`MeasureTheory.Lp.eLpNorm_sub_topInclusion`), and so has a
+difference of two essentially bounded functions
+(`MeasureTheory.Lp.eLpNorm_topInclusion_sub_topInclusion`). The exponent
 `1/p - 1/r` of Hölder's inequality is nonnegative for every `0 < p ≤ r ≤ ∞`
 (`ENNReal.one_div_toReal_sub_one_div_toReal_nonneg`). For `1 ≤ p < ∞` the essentially bounded
 functions are dense in `L_p` (`MeasureTheory.Lp.denseRange_topInclusion`).
@@ -137,6 +139,17 @@ theorem eLpNorm_sub_topInclusion (f : Lp E p μ) (a : Lp E ∞ μ) (t : ℝ≥0�
   filter_upwards [coeFn_sub f (topInclusion (𝕜 := 𝕜) μ p a),
     coeFn_topInclusion (𝕜 := 𝕜) (p := p) a] with x h1 h2
   rw [h1, Pi.sub_apply, Pi.sub_apply, h2]
+
+/-- **The quasi-norms of a difference of two essentially bounded functions**: for `a, b ∈ L_∞` on
+a finite measure space, `‖ι_{∞,p} a - ι_{∞,p} b‖_t = ‖a - b‖_t` for all exponents `p` and `t`,
+since `ι_{∞,p} a = a` and `ι_{∞,p} b = b` almost everywhere. -/
+theorem eLpNorm_topInclusion_sub_topInclusion (a b : Lp E ∞ μ) (t : ℝ≥0∞) :
+    eLpNorm (⇑(topInclusion (𝕜 := 𝕜) μ p a) - ⇑(topInclusion (𝕜 := 𝕜) μ p b)) t μ =
+      eLpNorm (⇑a - ⇑b) t μ := by
+  refine eLpNorm_congr_ae ?_
+  filter_upwards [coeFn_topInclusion (𝕜 := 𝕜) (p := p) a,
+    coeFn_topInclusion (𝕜 := 𝕜) (p := p) b] with x h1 h2
+  rw [Pi.sub_apply, Pi.sub_apply, h1, h2]
 
 /-- The inclusion `L_∞ → L_p` is injective, for every exponent `p`. -/
 theorem topInclusion_injective : Function.Injective (topInclusion (E := E) (𝕜 := 𝕜) μ p) :=

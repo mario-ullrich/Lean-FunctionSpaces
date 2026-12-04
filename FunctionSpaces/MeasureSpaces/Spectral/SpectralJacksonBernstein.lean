@@ -94,7 +94,7 @@ theorem one_sub_spectralCutoff_mul_potentialWeight (r u : ℝ) {K : ℕ} (hK : 1
     (1 - spectralCutoff (u / 4 ^ K)) * potentialWeight r u =
       (1 - spectralCutoff (u / 4 ^ K)) * |u| ^ (-r / 2) := by
   rcases le_or_gt |u| (4 ^ K) with hu | hu
-  · rw [spectralCutoff_eq_one (by rw [abs_div_four_pow, div_le_one (by positivity)]; exact hu),
+  · rw [spectralCutoff_eq_one (by rw [Real.abs_div_four_pow, div_le_one (by positivity)]; exact hu),
       sub_self, zero_mul, zero_mul]
   · rw [potentialWeight_eq_rpow r ((le_self_pow₀ (by norm_num) (by omega)).trans hu.le)]
 
@@ -150,9 +150,9 @@ theorem KernelBound.exists_norm_sub_multiplier_comp_le (hK : B.KernelBound ν)
     ∃ C : ℝ, 0 ≤ C ∧ ∀ K : ℕ, 1 ≤ K → ‖B.spectralBesselPotential (p := p) ν r -
       B.multiplier ν spectralCutoff K ∘L B.spectralBesselPotential ν r‖ ≤
         C * ((2 : ℝ) ^ K) ^ (-r) := by
-  obtain ⟨C₀, hC₀⟩ := hK.exists_norm_multiplier_le (p := p) hν (contDiff_rpowBump (-r / 2))
+  obtain ⟨C₀, hC₀⟩ := hK.exists_norm_multiplier_le hν (contDiff_rpowBump (-r / 2))
     (hasCompactSupport_rpowBump (-r / 2))
-  have hC₀0 : 0 ≤ C₀ := (norm_nonneg _).trans (hC₀ 0)
+  have hC₀0 : 0 ≤ C₀ := (norm_nonneg _).trans (hC₀ p 0)
   have hρ0 : (0 : ℝ) < 2 ^ (-r) := by positivity
   have hρ1 : (2 : ℝ) ^ (-r) < 1 := Real.rpow_lt_one_of_one_lt_of_neg one_lt_two (by linarith)
   have hpow : ∀ m : ℕ, (2 : ℝ) ^ (-(m : ℝ) * r) = ((2 : ℝ) ^ (-r)) ^ m := fun m => by
@@ -170,7 +170,7 @@ theorem KernelBound.exists_norm_sub_multiplier_comp_le (hK : B.KernelBound ν)
   refine ((hK.hasSum_sub_multiplier_comp_spectralBesselPotential hν hr hK1).norm_le_of_bounded hg
     fun k => ?_).trans_eq ?_
   · rw [norm_smul, Complex.norm_real, Real.norm_of_nonneg (by positivity), hpow]
-    exact mul_le_mul_of_nonneg_left (hC₀ _) (by positivity)
+    exact mul_le_mul_of_nonneg_left (hC₀ p _) (by positivity)
   · rw [Real.rpow_pow_comm (by norm_num)]
     ring
 
@@ -289,12 +289,12 @@ theorem KernelBound.exists_norm_spectralBesselPartialInv_le (hK : B.KernelBound 
     (hν : B.FrequencyBound ν c) {r : ℝ} (hr : 0 < r) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ K : ℕ,
       ‖B.spectralBesselPartialInv (p := p) ν r K‖ ≤ C * ((2 : ℝ) ^ K) ^ r := by
-  obtain ⟨C₀, hC₀⟩ := hK.exists_norm_multiplier_le (p := p) hν (contDiff_lowInvWeight r)
+  obtain ⟨C₀, hC₀⟩ := hK.exists_norm_multiplier_le hν (contDiff_lowInvWeight r)
     (hasCompactSupport_lowInvWeight r)
-  obtain ⟨C₁, hC₁⟩ := hK.exists_norm_multiplier_le (p := p) hν (contDiff_rpowBump (r / 2))
+  obtain ⟨C₁, hC₁⟩ := hK.exists_norm_multiplier_le hν (contDiff_rpowBump (r / 2))
     (hasCompactSupport_rpowBump (r / 2))
-  have hC₀0 : 0 ≤ C₀ := (norm_nonneg _).trans (hC₀ 0)
-  have hC₁0 : 0 ≤ C₁ := (norm_nonneg _).trans (hC₁ 0)
+  have hC₀0 : 0 ≤ C₀ := (norm_nonneg _).trans (hC₀ p 0)
+  have hC₁0 : 0 ≤ C₁ := (norm_nonneg _).trans (hC₁ p 0)
   have hx1 : (1 : ℝ) < 2 ^ r := Real.one_lt_rpow one_lt_two hr
   have hx0 : (0 : ℝ) < 2 ^ r - 1 := by linarith
   have hpow : ∀ m : ℕ, (2 : ℝ) ^ ((m : ℝ) * r) = ((2 : ℝ) ^ r) ^ m := fun m => by
@@ -310,9 +310,9 @@ theorem KernelBound.exists_norm_spectralBesselPartialInv_le (hK : B.KernelBound 
             B.multiplier (p := p) ν (rpowBump (r / 2)) (k + 2)‖ :=
         (norm_add_le _ _).trans (add_le_add le_rfl (norm_sum_le _ _))
     _ ≤ C₀ + ∑ k ∈ Finset.range K, C₁ * ((2 : ℝ) ^ r) ^ 2 * ((2 : ℝ) ^ r) ^ k := by
-        refine add_le_add (hC₀ 0) (Finset.sum_le_sum fun k _ => ?_)
+        refine add_le_add (hC₀ p 0) (Finset.sum_le_sum fun k _ => ?_)
         rw [norm_smul, Complex.norm_real, Real.norm_of_nonneg (by positivity), hpow]
-        exact (mul_le_mul_of_nonneg_left (hC₁ _) (by positivity)).trans_eq (by ring)
+        exact (mul_le_mul_of_nonneg_left (hC₁ p _) (by positivity)).trans_eq (by ring)
     _ = C₀ + C₁ * ((2 : ℝ) ^ r) ^ 2 * ∑ k ∈ Finset.range K, ((2 : ℝ) ^ r) ^ k := by
         rw [Finset.mul_sum]
     _ ≤ C₀ * ((2 : ℝ) ^ r) ^ K + C₁ * ((2 : ℝ) ^ r) ^ 2 * (((2 : ℝ) ^ r) ^ K * (2 ^ r - 1)⁻¹) :=

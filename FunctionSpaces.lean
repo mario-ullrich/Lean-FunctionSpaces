@@ -37,6 +37,7 @@ public import FunctionSpaces.Analysis.Maximal.FeffermanStein
 public import FunctionSpaces.Analysis.Maximal.CalderonZygmundSigned
 public import FunctionSpaces.Analysis.Hilbert.GelfandTriple
 public import FunctionSpaces.Analysis.Hilbert.PiLpMaps
+public import FunctionSpaces.Analysis.PowerWeights
 public import FunctionSpaces.MeasureSpaces.Scheme
 public import FunctionSpaces.MeasureSpaces.SchemeLpCouple
 public import FunctionSpaces.MeasureSpaces.Besov.Basic

@@ -258,7 +258,8 @@ declarations.
   underneath, `MeasureTheory.Lp.inclusionOfExponentLeLinear`, needs no `Fact (1 ≤ p)` and is
   injective for all exponents (`MeasureTheory.Lp.inclusionOfExponentLeLinear_injective`); the
   inclusion `L_∞ ↪ L_p` of essentially bounded functions (`MeasureTheory.Lp.topInclusion`), with
-  `‖f - ι a‖_t = ‖f - a‖_t` for every exponent `t` (`MeasureTheory.Lp.eLpNorm_sub_topInclusion`).
+  `‖f - ι a‖_t = ‖f - a‖_t` for every exponent `t` (`MeasureTheory.Lp.eLpNorm_sub_topInclusion`)
+  and `‖ι a - ι b‖_t = ‖a - b‖_t` (`MeasureTheory.Lp.eLpNorm_topInclusion_sub_topInclusion`).
   Mathlib has the subgroup inclusion `MeasureTheory.Lp.antitone` but no bundled map. Short
   companions go with the bundled map: the inclusions compose
   (`MeasureTheory.Lp.inclusionOfExponentLeLinear_comp`) and keep every quasi-norm
@@ -288,7 +289,14 @@ declarations.
   `TauCeti.eLpNorm_lintegral_mul_le`, `TauCeti/MeasureTheory/Integral/SchurTest.lean`, main
   `2fd91cca4`), together with the bounded integral operator `TauCeti.integralOperatorLp`; the
   project's statements have the same shape (bounds in `[0, ∞]`, separate `A` and `B`, required
-  almost everywhere), so an upstreaming should start from TauCeti's file.
+  almost everywhere), so an upstreaming should start from TauCeti's file. The names differ:
+  TauCeti's name of the power form, `lintegral_rpow_lintegral_mul_le`, is in this project the
+  integral form of Young's inequality (`MeasureTheory.lintegral_rpow_lintegral_mul_le`,
+  `FunctionSpaces/Analysis/Lp/Young.lean`).
+* **Products with `|v|^a`** (`FunctionSpaces/Analysis/PowerWeights.lean`): a `C^n` function
+  `f : ℝ → ℝ` that vanishes on `(-δ, δ)`, `δ > 0`, times `|v|^a` is `C^n` for every real `a`
+  (`contDiff_mul_abs_rpow`). Mathlib has the smoothness of `|v|^a` away from `0`
+  (`ContDiffAt.rpow_const_of_ne` with `contDiffAt_abs`), but no statement for such products.
 * **`L_∞` norm of bounded continuous functions**
   (`FunctionSpaces/Analysis/Lp/BoundedContinuous.lean`): `‖a‖_{L_∞(μ)} ≤ ‖a‖` in `[0, ∞]` for
   every measure (`BoundedContinuousFunction.eLpNorm_top_le_enorm`, with the real form

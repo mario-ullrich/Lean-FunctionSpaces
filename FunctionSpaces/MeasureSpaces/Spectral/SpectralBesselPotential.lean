@@ -6,8 +6,7 @@ Authors: Mario Ullrich
 module
 
 public import FunctionSpaces.MeasureSpaces.Spectral.SpectralMultipliers
-public import Mathlib.Analysis.Calculus.Deriv.Abs
-public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import FunctionSpaces.Analysis.PowerWeights
 
 /-!
 # The Bessel potential of a continuous spectral basis on `L_p`
@@ -38,14 +37,14 @@ the kernel bound (`ContinuousSpectralBasis.KernelBound`) makes it bounded on eve
   (`ContinuousSpectralBasis.hasSum_potentialWeight`,
   `ContinuousSpectralBasis.hasSum_inv_potentialWeight`).
 * **The Bessel potential** `J_r = T_{η,0} + ∑_{k ≥ 1} 2^(-kr) T_{h_r,k}`
-  (`ContinuousSpectralBasis.spectralBesselPotential`). Under the kernel bound and for `r > 0` the
-  series converges in operator norm, `⟨ẽ_i, J_r g⟩ = w_r(ν_i²) ⟨ẽ_i, g⟩`
-  (`ContinuousSpectralBasis.KernelBound.spectralCoeff_spectralBesselPotential`), `J_r` is
-  injective, and `f = J_r g` for some `g ∈ L_p` iff `(w_r(ν_i²)⁻¹ ⟨ẽ_i, f⟩)_i` is the coefficient
-  sequence of an element of `L_p`
+  (`ContinuousSpectralBasis.spectralBesselPotential`). Whenever the series converges in operator
+  norm, `⟨ẽ_i, J_r g⟩ = w_r(ν_i²) ⟨ẽ_i, g⟩`
+  (`ContinuousSpectralBasis.spectralCoeff_spectralBesselPotential_of_summable`). Under the kernel
+  bound and for `r > 0` the series converges, `J_r` is injective, and `f = J_r g` for some
+  `g ∈ L_p` iff `(w_r(ν_i²)⁻¹ ⟨ẽ_i, f⟩)_i` is the coefficient sequence of an element of `L_p`
   (`ContinuousSpectralBasis.KernelBound.mem_range_spectralBesselPotential_iff`). For `p = 2` the
-  range of `J_r` is the Sobolev space `H^r` of the spectral scheme
-  (`ContinuousSpectralBasis.KernelBound.range_spectralBesselPotential_two`), since
+  series converges without the kernel bound, and the range of `J_r` is the Sobolev space `H^r` of
+  the spectral scheme (`ContinuousSpectralBasis.range_spectralBesselPotential_two`), since
   `w_r(ν_i²)⁻¹ ≍ (1 + λ(i))^r`.
 
 Using `w_r` instead of `(1 + u)^(-r/2)` keeps the kernel bound qualitative: only the fixed
@@ -61,27 +60,7 @@ variable {M : Type*} [TopologicalSpace M] [MeasurableSpace M] [BorelSpace M]
 
 namespace ContinuousSpectralBasis
 
-/-! ### Smoothness of products with powers of `|v|` -/
-
-/-- **A smooth function vanishing near `0`, times `|v|^a`, is smooth**: if `f` is `C^n` and
-`f(v) = 0` for `|v| < δ` with `δ > 0`, then `v ↦ f(v) |v|^a` is `C^n` for every real `a`. Away
-from `0` the power `|v|^a` is smooth, and near `0` the product vanishes. -/
-theorem contDiff_mul_abs_rpow {n : ℕ∞} {f : ℝ → ℝ} (hf : ContDiff ℝ n f) {δ : ℝ} (hδ : 0 < δ)
-    (h0 : ∀ v, |v| < δ → f v = 0) (a : ℝ) : ContDiff ℝ n fun v => f v * |v| ^ a := by
-  refine contDiff_iff_contDiffAt.2 fun x => ?_
-  rcases eq_or_ne x 0 with rfl | hx
-  · refine (contDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq ?_
-    filter_upwards [Metric.ball_mem_nhds (0 : ℝ) hδ] with v hv
-    rw [Metric.mem_ball, Real.dist_0_eq_abs] at hv
-    simp only [h0 v hv, zero_mul]
-  · exact hf.contDiffAt.mul
-      (ContDiffAt.rpow_const_of_ne (p := a) (contDiffAt_abs hx) (abs_ne_zero.2 hx))
-
 /-! ### The dyadic bump and the dyadic partition of unity -/
-
-/-- `|u/4^k| = |u|/4^k`. -/
-theorem abs_div_four_pow (u : ℝ) (k : ℕ) : |u / 4 ^ k| = |u| / 4 ^ k := by
-  rw [abs_div, abs_of_pos (by positivity : (0 : ℝ) < 4 ^ k)]
 
 /-- The **dyadic bump** `φ(v) = η(v) - η(4v)`, with the spectral cut-off `η`
 (`ContinuousSpectralBasis.spectralCutoff`): a smooth function that vanishes for `|v| ≤ 1/4` and
@@ -137,7 +116,7 @@ theorem spectralCutoff_add_sum_dyadicBump (u : ℝ) (K : ℕ) :
 theorem spectralCutoff_add_sum_dyadicBump_eq_one {u : ℝ} {K : ℕ} (hu : |u| ≤ 4 ^ K) :
     spectralCutoff u + ∑ k ∈ Finset.range K, dyadicBump (u / 4 ^ (k + 1)) = 1 := by
   rw [spectralCutoff_add_sum_dyadicBump]
-  exact spectralCutoff_eq_one (by rw [abs_div_four_pow, div_le_one (by positivity)]; exact hu)
+  exact spectralCutoff_eq_one (by rw [Real.abs_div_four_pow, div_le_one (by positivity)]; exact hu)
 
 /-- **The dyadic bumps sum to `1 - η`**: for every `u` and `m`,
 `∑_{k ≥ 0} φ(u/4^(m+k+1)) = 1 - η(u/4^m)`, a sum with finitely many nonzero terms. -/
@@ -149,10 +128,10 @@ theorem hasSum_dyadicBump (u : ℝ) (m : ℕ) :
     refine dyadicBump_eq_zero_of_abs_le ?_
     have hle : (4 : ℝ) ^ K ≤ 4 ^ (m + k) := pow_le_pow_right₀ (by norm_num) (by omega)
     have h4 : (1 : ℝ) / 4 * 4 ^ (m + k + 1) = 4 ^ (m + k) := by rw [pow_succ]; ring
-    rw [abs_div_four_pow, div_le_iff₀ (by positivity), h4]
+    rw [Real.abs_div_four_pow, div_le_iff₀ (by positivity), h4]
     linarith
   have h1 : spectralCutoff (u / 4 ^ (m + K)) = 1 := spectralCutoff_eq_one (by
-    rw [abs_div_four_pow, div_le_one (by positivity)]
+    rw [Real.abs_div_four_pow, div_le_one (by positivity)]
     exact hK.le.trans (pow_le_pow_right₀ (by norm_num) (by omega)))
   have h : HasSum (fun k : ℕ => dyadicBump (u / 4 ^ (m + k + 1)))
       (∑ k ∈ Finset.range K, dyadicBump (u / 4 ^ (m + k + 1))) :=
@@ -301,7 +280,7 @@ theorem two_rpow_mul_rpowBump (t u : ℝ) (k : ℕ) :
     push_cast
     ring
   have hpos : (0 : ℝ) < ((4 : ℝ) ^ k) ^ (t / 2) := Real.rpow_pos_of_pos h4 _
-  rw [h24, rpowBump, abs_div_four_pow, Real.div_rpow (abs_nonneg u) h4.le]
+  rw [h24, rpowBump, Real.abs_div_four_pow, Real.div_rpow (abs_nonneg u) h4.le]
   field_simp
 
 /-- The **low-frequency part of the inverse weight**: `g_0(u) = η(u/4) / w_r(u)`, a smooth
@@ -382,35 +361,11 @@ theorem inv_potentialWeight_eq_sum (r : ℝ) {u : ℝ} {K : ℕ} (hu : |u| ≤ 4
     have hle : (4 : ℝ) ^ (K + 1) ≤ 4 ^ (k + 1) := pow_le_pow_right₀ (by norm_num) (by omega)
     have h4 : (1 : ℝ) / 4 * 4 ^ (k + 2) = 4 ^ (k + 1) := by rw [pow_succ 4 (k + 1)]; ring
     rw [rpowBump_eq_zero_of_abs_le _ (by
-      rw [abs_div_four_pow, div_le_iff₀ (by positivity), h4]; linarith), mul_zero]
+      rw [Real.abs_div_four_pow, div_le_iff₀ (by positivity), h4]; linarith), mul_zero]
   rw [(hasSum_sum_of_ne_finset_zero hzero).unique (hasSum_inv_potentialWeight r u)]
   ring
 
 /-! ### Comparison of the weight with the levels -/
-
-/-- `(1 + x²)^(r/2) ≤ (1 + x)^r` for `x ≥ 0` and `r ≥ 0`. -/
-theorem one_add_sq_rpow_le {x r : ℝ} (hx : 0 ≤ x) (hr : 0 ≤ r) :
-    (1 + x ^ 2) ^ (r / 2) ≤ (1 + x) ^ r := by
-  calc (1 + x ^ 2) ^ (r / 2) ≤ ((1 + x) ^ 2) ^ (r / 2) :=
-        Real.rpow_le_rpow (by positivity) (by nlinarith) (by linarith)
-    _ = (1 + x) ^ r := by
-        rw [← Real.rpow_natCast, ← Real.rpow_mul (by linarith)]
-        congr 1
-        push_cast
-        ring
-
-/-- `(1 + x)^r ≤ 2^(r/2) (1 + x²)^(r/2)` for `x ≥ 0` and `r ≥ 0`, since
-`(1 + x)² ≤ 2 (1 + x²)`. -/
-theorem one_add_rpow_le_sq {x r : ℝ} (hx : 0 ≤ x) (hr : 0 ≤ r) :
-    (1 + x) ^ r ≤ 2 ^ (r / 2) * (1 + x ^ 2) ^ (r / 2) := by
-  rw [← Real.mul_rpow (by norm_num) (by positivity)]
-  calc (1 + x) ^ r = ((1 + x) ^ 2) ^ (r / 2) := by
-        rw [← Real.rpow_natCast, ← Real.rpow_mul (by linarith)]
-        congr 1
-        push_cast
-        ring
-    _ ≤ (2 * (1 + x ^ 2)) ^ (r / 2) :=
-        Real.rpow_le_rpow (by positivity) (by nlinarith [sq_nonneg (1 - x)]) (by linarith)
 
 variable {ι : Type*} {μ : Measure M} [IsFiniteMeasure μ] {B : ContinuousSpectralBasis ι μ}
   {ν : ι → ℝ} {c : ℝ}
@@ -427,7 +382,7 @@ theorem inv_potentialWeight_le_levelWeight (hν : B.FrequencyBound ν c) {r : �
     nlinarith [hν.freq_le i, hν.one_le]
   calc (potentialWeight r (ν i ^ 2))⁻¹ ≤ (1 + ν i ^ 2) ^ (r / 2) :=
         ContinuousSpectralBasis.inv_potentialWeight_le hr (sq_nonneg _)
-    _ ≤ (1 + ν i) ^ r := one_add_sq_rpow_le (hν.nonneg i) hr
+    _ ≤ (1 + ν i) ^ r := Real.one_add_sq_rpow_half_le_one_add_rpow (hν.nonneg i) hr
     _ ≤ (2 * c * (1 + B.level i)) ^ r :=
         Real.rpow_le_rpow (by linarith [hν.nonneg i]) hl hr
     _ = (2 * c) ^ r * B.levelWeight r i := by
@@ -450,7 +405,8 @@ theorem levelWeight_le_inv_potentialWeight (hν : B.FrequencyBound ν c) {r : �
     _ ≤ (2 * c * (1 + ν i)) ^ r := Real.rpow_le_rpow (by positivity) hl hr
     _ = (2 * c) ^ r * (1 + ν i) ^ r := Real.mul_rpow hc.le (by linarith [hν.nonneg i])
     _ ≤ (2 * c) ^ r * (2 ^ (r / 2) * (5 ^ (r / 2) * (potentialWeight r (ν i ^ 2))⁻¹)) := by
-        refine mul_le_mul_of_nonneg_left ((one_add_rpow_le_sq (hν.nonneg i) hr).trans ?_) hcr
+        refine mul_le_mul_of_nonneg_left
+          ((Real.one_add_rpow_le_two_rpow_mul_one_add_sq_rpow (hν.nonneg i) hr).trans ?_) hcr
         exact mul_le_mul_of_nonneg_left (rpow_le_inv_potentialWeight hr (sq_nonneg _))
           (by positivity)
     _ = (2 * c) ^ r * 10 ^ (r / 2) * (potentialWeight r (ν i ^ 2))⁻¹ := by
@@ -459,7 +415,7 @@ theorem levelWeight_le_inv_potentialWeight (hν : B.FrequencyBound ν c) {r : �
         ring
 
 /-- **Weighted `ℓ_q` conditions by the weight and by the levels agree**: for frequencies
-comparable to the levels, `r ≥ 0`, `0 < q ≤ ∞` and every sequence `a`,
+comparable to the levels, `r ≥ 0`, every exponent `q` and every sequence `a`,
 `(w_r(ν_i²)⁻¹ a_i)_i ∈ ℓ_q` iff `((1 + λ(i))^r a_i)_i ∈ ℓ_q`, by the two comparisons
 `ContinuousSpectralBasis.FrequencyBound.inv_potentialWeight_le_levelWeight` and
 `ContinuousSpectralBasis.FrequencyBound.levelWeight_le_inv_potentialWeight`. -/
@@ -488,18 +444,6 @@ end FrequencyBound
 
 /-! ### The Bessel potential -/
 
-/-- The dyadic factors `2^(-kr)`, `k ∈ ℕ`, are summable for `r > 0`: a geometric series with
-ratio `2^(-r) < 1`. -/
-theorem summable_two_rpow_neg_mul {r : ℝ} (hr : 0 < r) :
-    Summable fun k : ℕ => (2 : ℝ) ^ (-(k : ℝ) * r) := by
-  have h : ∀ k : ℕ, (2 : ℝ) ^ (-(k : ℝ) * r) = (2 ^ (-r)) ^ k := fun k => by
-    rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num)]
-    congr 1
-    ring
-  simp only [h]
-  exact summable_geometric_of_lt_one (by positivity)
-    (Real.rpow_lt_one_of_one_lt_of_neg one_lt_two (by linarith))
-
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 /-- **The coefficients commute with sums of operators**: if `∑_k S_k = S` in the operator norm of
@@ -512,29 +456,63 @@ theorem hasSum_spectralCoeff_apply {κ : Type*} {S : κ → Lp ℂ p μ →L[ℂ
 variable (B ν) in
 /-- The **Bessel potential of order `r`** on `L_p`, `1 ≤ p ≤ ∞`:
 `J_r = T_{η,0} + ∑_{k ≥ 1} 2^(-kr) T_{h_r,k}`, with the spectral cut-off `η` and the multiplier
-`h_r = ψ_{-r/2}` (`ContinuousSpectralBasis.rpowBump`). Under the kernel bound and for `r > 0` the
-series converges in operator norm
-(`ContinuousSpectralBasis.KernelBound.hasSum_spectralBesselPotential`) and `J_r` multiplies the
+`h_r = ψ_{-r/2}` (`ContinuousSpectralBasis.rpowBump`). For `r > 0` the series converges in
+operator norm under the kernel bound
+(`ContinuousSpectralBasis.KernelBound.hasSum_spectralBesselPotential`), and for `p = 2` without
+it (`ContinuousSpectralBasis.summable_rpow_smul_multiplier_two`); then `J_r` multiplies the
 coefficients by `w_r(ν_i²)`
-(`ContinuousSpectralBasis.KernelBound.spectralCoeff_spectralBesselPotential`), a weight
-comparable to `(1 + ν_i²)^(-r/2)`. The definition needs no hypothesis: the sum of a
-series that does not converge is `0`. -/
+(`ContinuousSpectralBasis.spectralCoeff_spectralBesselPotential_of_summable`), a weight
+comparable to `(1 + ν_i²)^(-r/2)`. The definition needs no hypothesis: the sum of a series that
+is not summable is `0`. -/
 noncomputable def spectralBesselPotential (r : ℝ) : Lp ℂ p μ →L[ℂ] Lp ℂ p μ :=
   B.multiplier ν spectralCutoff 0 + ∑' k : ℕ,
     (((2 : ℝ) ^ (-((k + 1 : ℕ) : ℝ) * r) : ℝ) : ℂ) • B.multiplier ν (rpowBump (-r / 2)) (k + 1)
 
-/-- **Dyadic series of multipliers converge**: under the kernel bound, for a smooth compactly
-supported real `h` and `r > 0`, the series `∑_k 2^(-kr) T_{h,k}` converges absolutely in the
-operator norm of `L_p`, since `‖T_{h,k}‖ ≤ C_h` for every `k`
+/-- **Dyadic series of uniformly bounded multipliers converge**: if `‖T_{h,k}‖_{L_p → L_p} ≤ C` for
+every `k` and `r > 0`, then the series `∑_k 2^(-kr) T_{h,k}` converges in the operator norm of
+`L_p`, since the norms of its terms are at most `2^(-kr) C`, a summable sequence
+(`Real.summable_two_rpow_neg_mul`). -/
+theorem summable_rpow_smul_multiplier_of_norm_le {h : ℝ → ℝ} {C : ℝ}
+    (hC : ∀ k, ‖B.multiplier (p := p) ν h k‖ ≤ C) {r : ℝ} (hr : 0 < r) :
+    Summable fun k : ℕ => (((2 : ℝ) ^ (-(k : ℝ) * r) : ℝ) : ℂ) • B.multiplier (p := p) ν h k := by
+  refine Summable.of_norm_bounded ((Real.summable_two_rpow_neg_mul hr).mul_right C) fun k => ?_
+  rw [norm_smul, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
+  exact mul_le_mul_of_nonneg_left (hC k) (by positivity)
+
+/-- **Dyadic series of multipliers converge under the kernel bound**: for a smooth compactly
+supported real `h` and `r > 0`, the series `∑_k 2^(-kr) T_{h,k}` converges in the operator norm of
+`L_p`, since `‖T_{h,k}‖ ≤ C_h` for every `k`
 (`ContinuousSpectralBasis.KernelBound.exists_norm_multiplier_le`). -/
 theorem KernelBound.summable_rpow_smul_multiplier (hK : B.KernelBound ν)
     (hν : B.FrequencyBound ν c) {h : ℝ → ℝ} (hs : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) h)
     (hh : HasCompactSupport h) {r : ℝ} (hr : 0 < r) :
     Summable fun k : ℕ => (((2 : ℝ) ^ (-(k : ℝ) * r) : ℝ) : ℂ) • B.multiplier (p := p) ν h k := by
-  obtain ⟨C, hC⟩ := hK.exists_norm_multiplier_le (p := p) hν hs hh
-  refine Summable.of_norm_bounded ((summable_two_rpow_neg_mul hr).mul_right C) fun k => ?_
-  rw [norm_smul, Complex.norm_real, Real.norm_of_nonneg (by positivity)]
-  exact mul_le_mul_of_nonneg_left (hC k) (by positivity)
+  obtain ⟨C, hC⟩ := hK.exists_norm_multiplier_le hν hs hh
+  exact summable_rpow_smul_multiplier_of_norm_le (hC p) hr
+
+/-- **Dyadic series of multipliers converge on `L_2`**, with no kernel bound: for frequencies
+comparable to the levels, a continuous compactly supported real `h` and `r > 0`, the series
+`∑_k 2^(-kr) T_{h,k}` converges in the operator norm of `L_2`, since `h` is bounded and
+`‖T_{h,k}‖_{L_2 → L_2} ≤ sup |h|` (`ContinuousSpectralBasis.norm_multiplier_two_le`). -/
+theorem summable_rpow_smul_multiplier_two (hν : B.FrequencyBound ν c) {h : ℝ → ℝ}
+    (hs : Continuous h) (hh : HasCompactSupport h) {r : ℝ} (hr : 0 < r) :
+    Summable fun k : ℕ => (((2 : ℝ) ^ (-(k : ℝ) * r) : ℝ) : ℂ) • B.multiplier (p := 2) ν h k := by
+  obtain ⟨M, hM⟩ := hs.bounded_above_of_compact_support hh
+  have hM' : ∀ u, |h u| ≤ M := fun u => by
+    rw [← Real.norm_eq_abs]
+    exact hM u
+  exact summable_rpow_smul_multiplier_of_norm_le (fun k => norm_multiplier_two_le hν hh hM') hr
+
+/-- **The series of the Bessel potential has the sum `J_r - T_{η,0}`** whenever it converges in
+the operator norm of `L_p`, by the definition of `J_r`. -/
+theorem hasSum_spectralBesselPotential_of_summable {r : ℝ}
+    (hS : Summable fun k : ℕ => (((2 : ℝ) ^ (-((k + 1 : ℕ) : ℝ) * r) : ℝ) : ℂ) •
+      B.multiplier (p := p) ν (rpowBump (-r / 2)) (k + 1)) :
+    HasSum (fun k : ℕ => (((2 : ℝ) ^ (-((k + 1 : ℕ) : ℝ) * r) : ℝ) : ℂ) •
+        B.multiplier (p := p) ν (rpowBump (-r / 2)) (k + 1))
+      (B.spectralBesselPotential ν r - B.multiplier ν spectralCutoff 0) := by
+  rw [spectralBesselPotential, add_sub_cancel_left]
+  exact hS.hasSum
 
 /-- **The series of the Bessel potential converges**: under the kernel bound and for `r > 0`,
 `∑_{k ≥ 1} 2^(-kr) T_{h_r,k} = J_r - T_{η,0}` in the operator norm of `L_p`. -/
@@ -542,20 +520,21 @@ theorem KernelBound.hasSum_spectralBesselPotential (hK : B.KernelBound ν)
     (hν : B.FrequencyBound ν c) {r : ℝ} (hr : 0 < r) :
     HasSum (fun k : ℕ => (((2 : ℝ) ^ (-((k + 1 : ℕ) : ℝ) * r) : ℝ) : ℂ) •
         B.multiplier (p := p) ν (rpowBump (-r / 2)) (k + 1))
-      (B.spectralBesselPotential ν r - B.multiplier ν spectralCutoff 0) := by
-  rw [spectralBesselPotential, add_sub_cancel_left]
-  exact ((summable_nat_add_iff 1).2 (hK.summable_rpow_smul_multiplier hν
-    (contDiff_rpowBump (-r / 2)) (hasCompactSupport_rpowBump (-r / 2)) hr)).hasSum
+      (B.spectralBesselPotential ν r - B.multiplier ν spectralCutoff 0) :=
+  hasSum_spectralBesselPotential_of_summable ((summable_nat_add_iff 1).2
+    (hK.summable_rpow_smul_multiplier hν (contDiff_rpowBump (-r / 2))
+      (hasCompactSupport_rpowBump (-r / 2)) hr))
 
-/-- **The Bessel potential multiplies the coefficients by the weight**: under the kernel bound and
-for `r > 0`, `⟨ẽ_i, J_r g⟩ = w_r(ν_i²) ⟨ẽ_i, g⟩` for every `g ∈ L_p` and every `i`, by the
-expansion `w_r = η + ∑_{k ≥ 1} 2^(-kr) h_r(·/4^k)`
+/-- **The Bessel potential multiplies the coefficients by the weight** whenever its series
+converges in the operator norm of `L_p`: then `⟨ẽ_i, J_r g⟩ = w_r(ν_i²) ⟨ẽ_i, g⟩` for every
+`g ∈ L_p` and every `i`, by the expansion `w_r = η + ∑_{k ≥ 1} 2^(-kr) h_r(·/4^k)`
 (`ContinuousSpectralBasis.hasSum_potentialWeight`). -/
-theorem KernelBound.spectralCoeff_spectralBesselPotential (hK : B.KernelBound ν)
-    (hν : B.FrequencyBound ν c) {r : ℝ} (hr : 0 < r) (i : ι) (g : Lp ℂ p μ) :
+theorem spectralCoeff_spectralBesselPotential_of_summable (hν : B.FrequencyBound ν c) {r : ℝ}
+    (hS : Summable fun k : ℕ => (((2 : ℝ) ^ (-((k + 1 : ℕ) : ℝ) * r) : ℝ) : ℂ) •
+      B.multiplier (p := p) ν (rpowBump (-r / 2)) (k + 1)) (i : ι) (g : Lp ℂ p μ) :
     B.spectralCoeff i (B.spectralBesselPotential ν r g) =
       (potentialWeight r (ν i ^ 2) : ℂ) * B.spectralCoeff i g := by
-  have h1 := hasSum_spectralCoeff_apply (B := B) (hK.hasSum_spectralBesselPotential hν hr) i g
+  have h1 := hasSum_spectralCoeff_apply (B := B) (hasSum_spectralBesselPotential_of_summable hS) i g
   have h2 := (Complex.hasSum_ofReal.2 (hasSum_potentialWeight r (ν i ^ 2))).mul_right
     (B.spectralCoeff i g)
   have h3 := h1.unique (by
@@ -570,6 +549,15 @@ theorem KernelBound.spectralCoeff_spectralBesselPotential (hK : B.KernelBound ν
   rw [h3, Complex.ofReal_sub]
   ring
 
+/-- **The Bessel potential multiplies the coefficients by the weight** under the kernel bound and
+for `r > 0`: `⟨ẽ_i, J_r g⟩ = w_r(ν_i²) ⟨ẽ_i, g⟩` for every `g ∈ L_p` and every `i`. -/
+theorem KernelBound.spectralCoeff_spectralBesselPotential (hK : B.KernelBound ν)
+    (hν : B.FrequencyBound ν c) {r : ℝ} (hr : 0 < r) (i : ι) (g : Lp ℂ p μ) :
+    B.spectralCoeff i (B.spectralBesselPotential ν r g) =
+      (potentialWeight r (ν i ^ 2) : ℂ) * B.spectralCoeff i g :=
+  spectralCoeff_spectralBesselPotential_of_summable hν
+    (hK.hasSum_spectralBesselPotential hν hr).summable i g
+
 /-- **The Bessel potential is injective**: under the kernel bound and for `r > 0`, since
 `w_r > 0` and an element of `L_p` is determined by its coefficients
 (`ContinuousSpectralBasis.KernelBound.spectralCoeff_injective`). -/
@@ -583,11 +571,14 @@ theorem KernelBound.spectralBesselPotential_injective (hK : B.KernelBound ν)
     hK.spectralCoeff_spectralBesselPotential hν hr] at h
   exact mul_left_cancel₀ (Complex.ofReal_ne_zero.2 (potentialWeight_pos r _).ne') h
 
-/-- **The range of the Bessel potential**: under the kernel bound and for `r > 0`, `f ∈ L_p` is
-`J_r g` for some `g ∈ L_p` iff some `g ∈ L_p` has the coefficients
-`⟨ẽ_i, g⟩ = w_r(ν_i²)⁻¹ ⟨ẽ_i, f⟩` for every `i`. -/
-theorem KernelBound.mem_range_spectralBesselPotential_iff (hK : B.KernelBound ν)
-    (hν : B.FrequencyBound ν c) {r : ℝ} (hr : 0 < r) (f : Lp ℂ p μ) :
+/-- **The range of the Bessel potential**, whenever its series converges in the operator norm of
+`L_p` and the coefficients determine the elements of `L_p`: `f ∈ L_p` is `J_r g` for some
+`g ∈ L_p` iff some `g ∈ L_p` has the coefficients `⟨ẽ_i, g⟩ = w_r(ν_i²)⁻¹ ⟨ẽ_i, f⟩` for every
+`i`. -/
+theorem mem_range_spectralBesselPotential_iff_of_summable (hν : B.FrequencyBound ν c) {r : ℝ}
+    (hS : Summable fun k : ℕ => (((2 : ℝ) ^ (-((k + 1 : ℕ) : ℝ) * r) : ℝ) : ℂ) •
+      B.multiplier (p := p) ν (rpowBump (-r / 2)) (k + 1))
+    (hinj : Injective fun (f : Lp ℂ p μ) (i : ι) => B.spectralCoeff i f) (f : Lp ℂ p μ) :
     f ∈ Set.range (B.spectralBesselPotential ν r) ↔ ∃ g : Lp ℂ p μ,
       ∀ i, B.spectralCoeff i g = ((potentialWeight r (ν i ^ 2) : ℂ))⁻¹ * B.spectralCoeff i f := by
   have hw : ∀ i, (potentialWeight r (ν i ^ 2) : ℂ) ≠ 0 := fun i =>
@@ -595,22 +586,37 @@ theorem KernelBound.mem_range_spectralBesselPotential_iff (hK : B.KernelBound ν
   constructor
   · rintro ⟨g, rfl⟩
     refine ⟨g, fun i => ?_⟩
-    rw [hK.spectralCoeff_spectralBesselPotential hν hr, inv_mul_cancel_left₀ (hw i)]
+    rw [spectralCoeff_spectralBesselPotential_of_summable hν hS, inv_mul_cancel_left₀ (hw i)]
   · rintro ⟨g, hg⟩
-    refine ⟨g, hK.spectralCoeff_injective hν (funext fun i => ?_)⟩
+    refine ⟨g, hinj (funext fun i => ?_)⟩
     change B.spectralCoeff i (B.spectralBesselPotential ν r g) = B.spectralCoeff i f
-    rw [hK.spectralCoeff_spectralBesselPotential hν hr, hg, mul_inv_cancel_left₀ (hw i)]
+    rw [spectralCoeff_spectralBesselPotential_of_summable hν hS, hg, mul_inv_cancel_left₀ (hw i)]
 
-/-- **For `p = 2` the range of the Bessel potential is `H^r`**: under the kernel bound and for
-`r > 0`, the range of `J_r` on `L_2` is the range of the Sobolev embedding of order `r` of the
-spectral scheme (`SpectralScheme.sobolevEmbed`), the elements `f` with
-`∑_i (1 + λ(i))^(2r) |⟨e_i, f⟩|² < ∞`. The weights `w_r(ν_i²)⁻¹` and `(1 + λ(i))^r` are
-comparable (`ContinuousSpectralBasis.FrequencyBound.mem_lp_inv_potentialWeight_iff`). -/
-theorem KernelBound.range_spectralBesselPotential_two (hK : B.KernelBound ν)
-    (hν : B.FrequencyBound ν c) {r : ℝ} (hr : 0 < r) :
+/-- **The range of the Bessel potential** under the kernel bound and for `r > 0`: `f ∈ L_p` is
+`J_r g` for some `g ∈ L_p` iff some `g ∈ L_p` has the coefficients
+`⟨ẽ_i, g⟩ = w_r(ν_i²)⁻¹ ⟨ẽ_i, f⟩` for every `i`. -/
+theorem KernelBound.mem_range_spectralBesselPotential_iff (hK : B.KernelBound ν)
+    (hν : B.FrequencyBound ν c) {r : ℝ} (hr : 0 < r) (f : Lp ℂ p μ) :
+    f ∈ Set.range (B.spectralBesselPotential ν r) ↔ ∃ g : Lp ℂ p μ,
+      ∀ i, B.spectralCoeff i g = ((potentialWeight r (ν i ^ 2) : ℂ))⁻¹ * B.spectralCoeff i f :=
+  mem_range_spectralBesselPotential_iff_of_summable hν
+    (hK.hasSum_spectralBesselPotential hν hr).summable (hK.spectralCoeff_injective hν) f
+
+/-- **For `p = 2` the range of the Bessel potential is `H^r`**, with no kernel bound: for
+frequencies comparable to the levels and `r > 0`, the range of `J_r` on `L_2` is the range of the
+Sobolev embedding of order `r` of the spectral scheme (`SpectralScheme.sobolevEmbed`), the
+elements `f` with `∑_i (1 + λ(i))^(2r) |⟨e_i, f⟩|² < ∞`. On `L_2` the series of `J_r` converges
+(`ContinuousSpectralBasis.summable_rpow_smul_multiplier_two`), the coefficients determine the
+element (`ContinuousSpectralBasis.spectralCoeff_injective_of_two_le`), and the weights
+`w_r(ν_i²)⁻¹` and `(1 + λ(i))^r` are comparable
+(`ContinuousSpectralBasis.FrequencyBound.mem_lp_inv_potentialWeight_iff`). -/
+theorem range_spectralBesselPotential_two (hν : B.FrequencyBound ν c) {r : ℝ} (hr : 0 < r) :
     Set.range (B.spectralBesselPotential (p := 2) ν r) = Set.range (B.sobolevEmbed r hr.le) := by
+  have hS := (summable_nat_add_iff 1).2 (summable_rpow_smul_multiplier_two hν
+    (contDiff_rpowBump (-r / 2) (n := 0)).continuous (hasCompactSupport_rpowBump (-r / 2)) hr)
   ext f
-  rw [hK.mem_range_spectralBesselPotential_iff hν hr, B.mem_range_sobolevEmbed_iff,
+  rw [mem_range_spectralBesselPotential_iff_of_summable hν hS
+      (spectralCoeff_injective_of_two_le le_rfl), B.mem_range_sobolevEmbed_iff,
     ← hν.mem_lp_inv_potentialWeight_iff hr.le]
   constructor
   · rintro ⟨g, hg⟩

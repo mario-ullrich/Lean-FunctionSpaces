@@ -180,17 +180,20 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
   `ContinuousSpectralBasis.multiplier_mem_basisScheme`,
   `ContinuousSpectralBasis.multiplier_inclusion`). Assume the kernel bound: for every smooth
   compactly supported real `h` there is `C_h < ∞` with `∫ |K_{h,k}(x, y)| dμ(y) ≤ C_h` for all `k`
-  and `x` (the hypothesis `ContinuousSpectralBasis.KernelBound`, a theorem of
-  Coulhon–Kerkyacharian–Petrushev 2012, Theorem 3.4 with Proposition 2.6, and of Mhaskar,
-  arXiv:1612.02368, Theorem 6 and Proposition 4(b), under geometric hypotheses). Then, by Schur's
-  test, `‖T_{h,k}‖_{L_p → L_p} ≤ C_h` for every `k` and every `1 ≤ p ≤ ∞`
-  (`ContinuousSpectralBasis.KernelBound.exists_norm_multiplier_le`); for the smooth cut-off `η`
+  and `x` (the hypothesis `ContinuousSpectralBasis.KernelBound`, under geometric hypotheses a
+  theorem of Coulhon–Kerkyacharian–Petrushev 2012, Theorem 3.4 with the estimate (2.10), and of
+  Maggioni–Mhaskar 2008, stated in Mhaskar, arXiv:1612.02368, Theorem 6 and Proposition 4(b)).
+  Then, by Schur's test, one constant `C_h` bounds `‖T_{h,k}‖_{L_p → L_p}` for every `k` and every
+  `1 ≤ p ≤ ∞` (`ContinuousSpectralBasis.KernelBound.exists_norm_multiplier_le`); on `L_2`,
+  `‖T_{h,k}‖ ≤ sup |h|` without the kernel bound
+  (`ContinuousSpectralBasis.norm_multiplier_two_le`). For the smooth cut-off `η`
   equal to `1` on `[-1, 1]` and `0` outside `(-4, 4)` (`ContinuousSpectralBasis.spectralCutoff`),
   `T_{η,k} f → f` in `L_p` for `1 ≤ p < ∞`
   (`ContinuousSpectralBasis.KernelBound.tendsto_multiplier_spectralCutoff`), so the diffusion
   polynomials are dense in `L_p` (`ContinuousSpectralBasis.KernelBound.dense_basisScheme`); and for
   every `1 ≤ p ≤ ∞` an element of `L_p` is determined by its coefficients
-  (`ContinuousSpectralBasis.KernelBound.spectralCoeff_injective`).
+  (`ContinuousSpectralBasis.KernelBound.spectralCoeff_injective`), for `2 ≤ p ≤ ∞` without the
+  kernel bound (`ContinuousSpectralBasis.spectralCoeff_injective_of_two_le`).
 * **The Bessel potential of a continuous spectral basis on `L_p`.** With the cut-off `η` and the
   dyadic bump `φ(v) = η(v) - η(4v)`, `η(u) + ∑_{k=1}^K φ(u/4^k) = η(u/4^K)`, which is `1` for
   `|u| ≤ 4^K` (`ContinuousSpectralBasis.dyadicBump`,
@@ -211,9 +214,9 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
   (`ContinuousSpectralBasis.KernelBound.spectralCoeff_spectralBesselPotential`,
   `ContinuousSpectralBasis.KernelBound.spectralBesselPotential_injective`,
   `ContinuousSpectralBasis.KernelBound.mem_range_spectralBesselPotential_iff`). For `p = 2` the
-  range of `J_r` is the Sobolev space `H^r` of the spectral scheme, since
-  `w_r(ν_i²)⁻¹ ≍ (1 + λ(i))^r`
-  (`ContinuousSpectralBasis.KernelBound.range_spectralBesselPotential_two`).
+  series converges without the kernel bound, and the range of `J_r` is the Sobolev space `H^r` of
+  the spectral scheme, since `w_r(ν_i²)⁻¹ ≍ (1 + λ(i))^r`
+  (`ContinuousSpectralBasis.range_spectralBesselPotential_two`).
 * **Jackson's and Bernstein's inequalities for diffusion polynomials in `L_p`.** Under the kernel
   bound, for `r > 0` and `1 ≤ p ≤ ∞`, the Bessel potential `J_r` satisfies Jackson's inequality
   `E_n(J_r g)_p ≤ C n^(-r) ‖g‖_p` and Bernstein's inequality: every diffusion polynomial `a` of
@@ -262,8 +265,8 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | Hilbert bases of eigenvectors of compact self-adjoint operators | ✅ | ✗ | `MeasureSpaces/Spectral/CompactEigenbasis` |
 | Compact dense embeddings: singular basis, eigenvalues of `J J†` and the singular value `1`, spectral scheme, Jackson and Bernstein, `(H, J(V))_{θ,q} = A^θ_q`, `A^s_2` by the singular values | ✅ | ✗ | `MeasureSpaces/Spectral/CompactEmbedding` |
 | Continuous spectral bases (hypothesis), `B^s_{2,2} = H^s`, local Weyl bound, Nikolskii for `0 < p ≤ 2`, Besov embeddings for `0 < p ≤ 2`, continuity of `H^s` for `s > D/2` | ✅ | ✗ | `MeasureSpaces/Spectral/ContinuousSpectralBasis`, `MeasureSpaces/Spectral/LocalWeyl` |
-| Spectral multipliers of a continuous spectral basis on `L_p`, `1 ≤ p ≤ ∞`: coefficients, kernels, the kernel bound (hypothesis), uniform bounds by Schur's test, convergence of the cut-off multipliers, density of diffusion polynomials, uniqueness of coefficients | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralMultipliers` |
-| The Bessel potential of a continuous spectral basis on `L_p`, `1 ≤ p ≤ ∞`: dyadic partition of unity, the potential weight and its dyadic expansions, convergence under the kernel bound, coefficients, injectivity, range, the range `H^r` for `p = 2` | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralBesselPotential` |
+| Spectral multipliers of a continuous spectral basis on `L_p`, `1 ≤ p ≤ ∞`: coefficients, kernels, the kernel bound (hypothesis), uniform bounds by Schur's test, bounds on `L_2` by Parseval's identity, convergence of the cut-off multipliers, density of diffusion polynomials, uniqueness of coefficients | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralMultipliers` |
+| The Bessel potential of a continuous spectral basis on `L_p`, `1 ≤ p ≤ ∞`: dyadic partition of unity, the potential weight and its dyadic expansions, convergence under the kernel bound and for `p = 2`, coefficients, injectivity, range, the range `H^r` for `p = 2` without the kernel bound | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralBesselPotential` |
 | Jackson's and Bernstein's inequalities for diffusion polynomials in `L_p`, `1 ≤ p ≤ ∞`, under the kernel bound: the Sobolev space `J_r(L_p)`, Besov spaces as real interpolation spaces between `L_p` and `J_r(L_p)` for every fine index, `J_r(L_p) ⊆ B^r_{p,∞}` and `B^t_{p,q} ⊆ J_s(L_p)` for `s < t` | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralJacksonBernstein` |
 | Conditional expectations on `L_p`, filtration schemes (Haar), martingale-difference characterisation | ✅ | ✗ | `MeasureSpaces/Martingales/Filtration` |
 | The conditional expectation onto a countable partition as the average over the cells | ✅ | ✗ | `MeasureSpaces/Martingales/Partition` |

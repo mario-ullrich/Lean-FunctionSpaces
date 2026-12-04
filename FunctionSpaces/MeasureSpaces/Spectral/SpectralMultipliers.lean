@@ -21,7 +21,8 @@ the square root of the eigenvalue. For a real function `h` and `k ∈ ℕ` the *
 `T_{h,k} f = ∑_i h(ν_i²/4^k) ⟨ẽ_i, f⟩ ẽ_i`
 
 is the operator `h(L/4^k)` of the functional calculus of the operator `L` with `L e_i = ν_i² e_i`.
-For `h` with compact support the sum is finite, so `T_{h,k} f` is a bounded continuous function.
+For `h` with compact support and frequencies comparable to the levels the sum is finite, so
+`T_{h,k} f` is a bounded continuous function.
 
 * **Coefficients** (`ContinuousSpectralBasis.spectralCoeff`): `⟨ẽ_i, f⟩ = ∫ conj(ẽ_i) f dμ` is a
   bounded linear functional on every `L_p`, `1 ≤ p ≤ ∞`, the functional on `L_1`
@@ -42,13 +43,17 @@ For `h` with compact support the sum is finite, so `T_{h,k} f` is a bounded cont
 * **The kernel bound** (`ContinuousSpectralBasis.KernelBound`) is the analytic hypothesis: for every
   smooth compactly supported real `h` there is `C_h < ∞` with `∫ |K_{h,k}(x, y)| dμ(y) ≤ C_h` for
   all `k` and `x`. It is a theorem in the literature: Coulhon–Kerkyacharian–Petrushev, J. Fourier
-  Anal. Appl. 18 (2012), Theorem 3.4 with Proposition 2.6, for Dirichlet spaces with Gaussian
-  heat-kernel bounds; Mhaskar, arXiv:1612.02368, Theorem 6 and Proposition 4(b), under finite speed
-  of wave propagation and the local Weyl bound. Here it is an assumption of the theorems that use
-  it.
+  Anal. Appl. 18 (2012), Theorem 3.4 with the estimate (2.10), for Dirichlet spaces with Gaussian
+  heat-kernel bounds; Mhaskar, arXiv:1612.02368, states the localisation as Theorem 6, proved by
+  Maggioni and Mhaskar, Appl. Comput. Harmon. Anal. 24 (2008), under finite speed of wave
+  propagation and a bound of the Christoffel function, and derives the bound as Proposition 4(b).
+  Here it is an assumption of the theorems that use it.
 * **Uniform bounds on `L_p`**: under the kernel bound, by the symmetry of the kernel and Schur's
-  test (`MeasureTheory.eLpNorm_integral_mul_le_of_schur`), `‖T_{h,k}‖_{L_p → L_p} ≤ C_h` for every
-  `k` and every `1 ≤ p ≤ ∞` (`ContinuousSpectralBasis.KernelBound.exists_norm_multiplier_le`).
+  test (`MeasureTheory.eLpNorm_integral_mul_le_of_schur`), one constant `C_h` bounds
+  `‖T_{h,k}‖_{L_p → L_p}` for every `k` and every `1 ≤ p ≤ ∞`
+  (`ContinuousSpectralBasis.KernelBound.exists_norm_multiplier_le`). On `L_2` Parseval's identity
+  gives `‖T_{h,k}‖_{L_2 → L_2} ≤ sup |h|` without the kernel bound
+  (`ContinuousSpectralBasis.norm_multiplier_two_le`).
 * **Smooth cut-offs**: with the cut-off `η` (`ContinuousSpectralBasis.spectralCutoff`), a smooth
   bump equal to `1` on `[-1, 1]` and to `0` outside `(-4, 4)`, `T_{η,k} f → f` in `L_p` for
   `1 ≤ p < ∞` (`ContinuousSpectralBasis.KernelBound.tendsto_multiplier_spectralCutoff`): on `L_2`
@@ -56,7 +61,9 @@ For `h` with compact support the sum is finite, so `T_{h,k} f` is a bounded cont
   `L_p` by the density of `L_∞` and the uniform bound in `L_p`. Hence the diffusion polynomials
   are dense in `L_p`, `p < ∞` (`ContinuousSpectralBasis.KernelBound.dense_basisScheme`), and an
   element of `L_p`, `1 ≤ p ≤ ∞`, is determined by its coefficients
-  (`ContinuousSpectralBasis.KernelBound.spectralCoeff_injective`).
+  (`ContinuousSpectralBasis.KernelBound.spectralCoeff_injective`). For `2 ≤ p ≤ ∞` the
+  coefficients determine the element without the kernel bound
+  (`ContinuousSpectralBasis.spectralCoeff_injective_of_two_le`).
 -/
 
 @[expose] public section
@@ -439,10 +446,12 @@ variable (B ν) in
 /-- The **kernel bound**, the analytic hypothesis of the theory of diffusion polynomials in `L_p`:
 for every smooth compactly supported real `h` there is `C_h < ∞` with
 `∫ |K_{h,k}(x, y)| dμ(y) ≤ C_h` for every scale `k` and every point `x`. It is a theorem in the
-literature, derived from Gaussian heat-kernel bounds (Coulhon–Kerkyacharian–Petrushev, J. Fourier
-Anal. Appl. 18 (2012), Theorem 3.4 with Proposition 2.6) or from finite speed of wave propagation
-and the local Weyl bound (Mhaskar, arXiv:1612.02368, Theorem 6 and Proposition 4(b)); here it is
-an assumption of the theorems that use it. -/
+literature under geometric assumptions: from Gaussian heat-kernel bounds
+(Coulhon–Kerkyacharian–Petrushev, J. Fourier Anal. Appl. 18 (2012), Theorem 3.4 with the
+estimate (2.10)), and from finite speed of wave propagation and a bound of the Christoffel
+function (Maggioni–Mhaskar, Appl. Comput. Harmon. Anal. 24 (2008); stated as Theorem 6 and
+Proposition 4(b) of Mhaskar, arXiv:1612.02368). Here it is an assumption of the theorems that
+use it. -/
 structure KernelBound : Prop where
   /-- For every smooth compactly supported real `h`, the row integrals `∫ |K_{h,k}(x, ·)|` are
   bounded uniformly in `k` and `x`. -/
@@ -480,14 +489,33 @@ theorem norm_multiplier_le (hν : B.FrequencyBound ν c) (hh : HasCompactSupport
   exact ENNReal.toReal_mono (ENNReal.mul_ne_top hCt (Lp.eLpNorm_ne_top f))
     (eLpNorm_multiplier_le hν hh hC f)
 
-/-- **The multipliers are bounded on `L_p` uniformly in the scale**: under the kernel bound, for
-every smooth compactly supported real `h` there is `C` with `‖T_{h,k}‖_{L_p → L_p} ≤ C` for every
-`k`, for every `1 ≤ p ≤ ∞`. -/
+/-- **The multipliers are bounded on `L_p` uniformly in the scale and in the exponent**: under the
+kernel bound, for every smooth compactly supported real `h` there is one constant `C` with
+`‖T_{h,k}‖_{L_p → L_p} ≤ C` for every exponent `1 ≤ p ≤ ∞` and every scale `k`; the constant
+`C_h` of the kernel bound serves. -/
 theorem KernelBound.exists_norm_multiplier_le (hK : B.KernelBound ν) (hν : B.FrequencyBound ν c)
     (hs : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) h) (hh : HasCompactSupport h) :
-    ∃ C : ℝ, ∀ k, ‖B.multiplier (p := p) ν h k‖ ≤ C := by
+    ∃ C : ℝ, ∀ (p : ℝ≥0∞) [Fact (1 ≤ p)] (k : ℕ), ‖B.multiplier (p := p) ν h k‖ ≤ C := by
   obtain ⟨C, hCt, hC⟩ := hK.bound h hs hh
-  exact ⟨C.toReal, fun k => norm_multiplier_le hν hh hCt (hC k)⟩
+  refine ⟨C.toReal, ?_⟩
+  intro p _ k
+  exact norm_multiplier_le hν hh hCt (hC k)
+
+/-- **On `L_2` the multipliers are bounded by `sup |h|`**, with no kernel bound: for frequencies
+comparable to the levels and a compactly supported real `h` with `|h(u)| ≤ M` for every `u`,
+`‖T_{h,k}‖_{L_2 → L_2} ≤ M` for every `k`. The multiplier multiplies the coefficients in the
+Hilbert basis by `h(ν_i²/4^k)` (`ContinuousSpectralBasis.spectralCoeff_multiplier`), and
+Parseval's identity turns the bound of the coefficients into the bound of the norm. -/
+theorem norm_multiplier_two_le (hν : B.FrequencyBound ν c) (hh : HasCompactSupport h) {M : ℝ}
+    (hM : ∀ u, |h u| ≤ M) : ‖B.multiplier (p := 2) ν h k‖ ≤ M := by
+  have hM0 : 0 ≤ M := (abs_nonneg _).trans (hM 0)
+  refine ContinuousLinearMap.opNorm_le_bound _ hM0 fun f => ?_
+  rw [← B.basis.repr.norm_map, ← B.basis.repr.norm_map f, ← Real.norm_of_nonneg hM0, ← norm_smul]
+  refine lp.norm_mono (by norm_num) fun i => ?_
+  rw [lp.coeFn_smul, Pi.smul_apply, norm_smul, Real.norm_of_nonneg hM0, ← spectralCoeff_two,
+    ← spectralCoeff_two, spectralCoeff_multiplier hν hh, norm_mul, Complex.norm_real,
+    Real.norm_eq_abs]
+  exact mul_le_mul_of_nonneg_right (hM _) (norm_nonneg _)
 
 /-! ### The smooth cut-off -/
 
@@ -573,17 +601,6 @@ theorem tendsto_multiplier_spectralCutoff_two (hν : B.FrequencyBound ν c) (g :
   rw [norm_sub_rev, norm_sub_rev (comp _ _ k)]
   exact norm_sub_multiplier_spectralCutoff_le hν hk g
 
-omit [TopologicalSpace M] [BorelSpace M] in
-/-- The `L_q` quasi-norms of the class in `L_q` of a difference of two essentially bounded
-functions are those of the difference. -/
-private theorem eLpNorm_topInclusion_sub_topInclusion (q t : ℝ≥0∞) (a b : Lp ℂ ∞ μ) :
-    eLpNorm (⇑(Lp.topInclusion (𝕜 := ℝ) μ q a) - ⇑(Lp.topInclusion (𝕜 := ℝ) μ q b)) t μ =
-      eLpNorm (⇑a - ⇑b) t μ := by
-  refine eLpNorm_congr_ae ?_
-  filter_upwards [Lp.coeFn_topInclusion (𝕜 := ℝ) (p := q) a,
-    Lp.coeFn_topInclusion (𝕜 := ℝ) (p := q) b] with x h1 h2
-  rw [Pi.sub_apply, Pi.sub_apply, h1, h2]
-
 /-- **The cut-off multipliers converge on the essentially bounded functions**, in `L_p` for every
 `1 ≤ p < ∞`, under the kernel bound: `T_{η,k} a - a → 0` in `L_2`
 (`ContinuousSpectralBasis.tendsto_multiplier_spectralCutoff_two`), and `T_{η,k} a - a` is bounded
@@ -594,7 +611,7 @@ theorem KernelBound.tendsto_multiplier_spectralCutoff_topInclusion (hK : B.Kerne
     (hν : B.FrequencyBound ν c) (hp : p ≠ ∞) (a : Lp ℂ ∞ μ) :
     Tendsto (fun k => B.multiplier ν spectralCutoff k (Lp.topInclusion (𝕜 := ℝ) μ p a)) atTop
       (𝓝 (Lp.topInclusion (𝕜 := ℝ) μ p a)) := by
-  obtain ⟨C, hC⟩ := hK.exists_norm_multiplier_le (p := ∞) hν contDiff_spectralCutoff
+  obtain ⟨C, hC⟩ := hK.exists_norm_multiplier_le hν contDiff_spectralCutoff
     hasCompactSupport_spectralCutoff
   have hincl : ∀ (q : ℝ≥0∞) [Fact (1 ≤ q)] (k : ℕ),
       B.multiplier ν spectralCutoff k (Lp.topInclusion (𝕜 := ℝ) μ q a) =
@@ -602,7 +619,7 @@ theorem KernelBound.tendsto_multiplier_spectralCutoff_topInclusion (hK : B.Kerne
     fun q _ k => (multiplier_inclusion le_top a).symm
   have h2 := tendsto_multiplier_spectralCutoff_two hν (Lp.topInclusion (𝕜 := ℝ) μ 2 a)
   rw [Lp.tendsto_Lp_iff_tendsto_eLpNorm'] at h2 ⊢
-  simp only [hincl, eLpNorm_topInclusion_sub_topInclusion] at h2 ⊢
+  simp only [hincl, Lp.eLpNorm_topInclusion_sub_topInclusion] at h2 ⊢
   have hbd : ∀ k, ∀ᵐ x ∂μ, ‖(⇑(B.multiplier ν spectralCutoff k a) - ⇑a) x‖ₑ ≤
       ENNReal.ofReal ((C + 1) * ‖a‖) := fun k => by
     filter_upwards [Lp.coeFn_sub (B.multiplier ν spectralCutoff k a) a,
@@ -615,7 +632,7 @@ theorem KernelBound.tendsto_multiplier_spectralCutoff_topInclusion (hK : B.Kerne
     calc ‖B.multiplier ν spectralCutoff k a - a‖
         ≤ ‖B.multiplier ν spectralCutoff k a‖ + ‖a‖ := norm_sub_le _ _
       _ ≤ C * ‖a‖ + ‖a‖ := by
-          gcongr; exact (B.multiplier ν spectralCutoff k).le_of_opNorm_le (hC k) a
+          gcongr; exact (B.multiplier ν spectralCutoff k).le_of_opNorm_le (hC ∞ k) a
       _ = (C + 1) * ‖a‖ := by ring
   exact tendsto_eLpNorm_of_tendsto_eLpNorm_of_ae_bound
     (fun k => (Lp.aestronglyMeasurable _).sub (Lp.aestronglyMeasurable _)) ENNReal.ofReal_ne_top
@@ -629,12 +646,12 @@ functions (`MeasureTheory.Lp.denseRange_topInclusion`). -/
 theorem KernelBound.tendsto_multiplier_spectralCutoff (hK : B.KernelBound ν)
     (hν : B.FrequencyBound ν c) (hp : p ≠ ∞) (f : Lp ℂ p μ) :
     Tendsto (fun k => B.multiplier ν spectralCutoff k f) atTop (𝓝 f) := by
-  obtain ⟨C, hC⟩ := hK.exists_norm_multiplier_le (p := p) hν contDiff_spectralCutoff
+  obtain ⟨C, hC⟩ := hK.exists_norm_multiplier_le hν contDiff_spectralCutoff
     hasCompactSupport_spectralCutoff
   have hiff := (NormedSpace.equicontinuous_tfae
     fun k => B.multiplier (p := p) ν spectralCutoff k).out 6 2
   have heq : Equicontinuous ((↑) ∘ fun k => B.multiplier (p := p) ν spectralCutoff k) :=
-    hiff.1 ⟨C, hC⟩
+    hiff.1 ⟨C, hC p⟩
   have hcl := heq.isClosed_setOfPred_tendsto (l := atTop) continuous_id
   have hsub : Set.range (Lp.topInclusion (E := ℂ) (𝕜 := ℝ) μ p) ⊆
       {f | Tendsto (fun k => B.multiplier ν spectralCutoff k f) atTop (𝓝 (id f))} := by
@@ -656,28 +673,49 @@ theorem KernelBound.dense_basisScheme (hK : B.KernelBound ν) (hν : B.Frequency
   exact spectralCutoff_eq_zero (by rw [abs_of_pos (by linarith)]; exact hu.le)
 
 /-- A multiplier vanishes at every `f ∈ L_p` whose coefficients all vanish. -/
-theorem multiplier_eq_zero_of_spectralCoeff (hν : B.FrequencyBound ν c) (hh : HasCompactSupport h)
-    {f : Lp ℂ p μ} (hf : ∀ i, B.spectralCoeff i f = 0) : B.multiplier ν h k f = 0 := by
+theorem multiplier_eq_zero_of_spectralCoeff_eq_zero (hν : B.FrequencyBound ν c)
+    (hh : HasCompactSupport h) {f : Lp ℂ p μ} (hf : ∀ i, B.spectralCoeff i f = 0) :
+    B.multiplier ν h k f = 0 := by
   obtain ⟨n, hn⟩ := (hν.eventually_support_subset hh k).exists
   rw [multiplier_apply, multiplierBCF_apply_eq_sum hn]
   simp only [spectralCoeffL1_inclusion, hf, zero_smul, smul_zero, Finset.sum_const_zero, map_zero]
 
+/-- **An element of `L_p`, `2 ≤ p ≤ ∞`, with vanishing coefficients is zero**, with no kernel
+bound: the class of `f` in `L_2` has the same coefficients
+(`ContinuousSpectralBasis.spectralCoeff_inclusion`), which are its coefficients in the Hilbert
+basis (`ContinuousSpectralBasis.spectralCoeff_two`); so the class is `0`, and so is `f`. -/
+theorem eq_zero_of_spectralCoeff_eq_zero_of_two_le (h2 : 2 ≤ p) {f : Lp ℂ p μ}
+    (hf : ∀ i, B.spectralCoeff i f = 0) : f = 0 := by
+  have hrepr : B.basis.repr (Lp.inclusionOfExponentLe (𝕜 := ℂ) μ h2 f) = 0 := by
+    refine lp.ext (funext fun i => ?_)
+    rw [← spectralCoeff_two, spectralCoeff_inclusion, hf]
+    rfl
+  have h0 : Lp.inclusionOfExponentLe (𝕜 := ℂ) μ h2 f = 0 :=
+    B.basis.repr.injective (hrepr.trans (map_zero _).symm)
+  exact Lp.inclusionOfExponentLe_injective h2 (h0.trans (map_zero _).symm)
+
+/-- **The coefficients determine the element of `L_p`**, `2 ≤ p ≤ ∞`, with no kernel bound:
+`f ↦ (⟨ẽ_i, f⟩)_i` is injective on `L_p`. -/
+theorem spectralCoeff_injective_of_two_le (h2 : 2 ≤ p) :
+    Injective fun (f : Lp ℂ p μ) (i : ι) => B.spectralCoeff i f := by
+  intro f g hfg
+  rw [← sub_eq_zero]
+  refine eq_zero_of_spectralCoeff_eq_zero_of_two_le (B := B) h2 fun i => ?_
+  rw [map_sub, sub_eq_zero]
+  exact congrFun hfg i
+
 /-- **An element of `L_p` with vanishing coefficients is zero**, for every `1 ≤ p ≤ ∞`, under the
-kernel bound. For `p ≥ 2` the class of `f` in `L_2` has vanishing coefficients in the Hilbert
-basis; for `p < 2`, `T_{η,k} f = 0` for every `k` and `T_{η,k} f → f`
+kernel bound. For `p ≥ 2` this needs no kernel bound
+(`ContinuousSpectralBasis.eq_zero_of_spectralCoeff_eq_zero_of_two_le`); for `p < 2`,
+`T_{η,k} f = 0` for every `k` and `T_{η,k} f → f`
 (`ContinuousSpectralBasis.KernelBound.tendsto_multiplier_spectralCutoff`). -/
 theorem KernelBound.eq_zero_of_spectralCoeff_eq_zero (hK : B.KernelBound ν)
     (hν : B.FrequencyBound ν c) {f : Lp ℂ p μ} (hf : ∀ i, B.spectralCoeff i f = 0) : f = 0 := by
   rcases le_or_gt 2 p with h2 | h2
-  · have hrepr : B.basis.repr (Lp.inclusionOfExponentLe (𝕜 := ℂ) μ h2 f) = 0 := by
-      refine lp.ext (funext fun i => ?_)
-      rw [← spectralCoeff_two, spectralCoeff_inclusion, hf]
-      rfl
-    have h0 : Lp.inclusionOfExponentLe (𝕜 := ℂ) μ h2 f = 0 :=
-      B.basis.repr.injective (hrepr.trans (map_zero _).symm)
-    exact Lp.inclusionOfExponentLe_injective h2 (h0.trans (map_zero _).symm)
+  · exact eq_zero_of_spectralCoeff_eq_zero_of_two_le h2 hf
   · have ht := hK.tendsto_multiplier_spectralCutoff hν (ne_top_of_lt h2) f
-    simp only [multiplier_eq_zero_of_spectralCoeff hν hasCompactSupport_spectralCutoff hf] at ht
+    simp only [multiplier_eq_zero_of_spectralCoeff_eq_zero hν hasCompactSupport_spectralCutoff hf]
+      at ht
     exact tendsto_nhds_unique ht tendsto_const_nhds
 
 /-- **The coefficients determine the element**: under the kernel bound, `f ↦ (⟨ẽ_i, f⟩)_i` is

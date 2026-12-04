@@ -28,8 +28,10 @@ every `1 ≤ p ≤ ∞` is `MeasureTheory.eLpNorm_lintegral_mul_le_of_schur`.
 The statements have the shape of Schur's test in the Lean project Tau Ceti
 (`TauCeti.lintegral_rpow_lintegral_mul_le`, `TauCeti.eLpNorm_lintegral_mul_le`, file
 `TauCeti/MeasureTheory/Integral/SchurTest.lean`): bounds in `[0, ∞]`, a separate row bound `A`
-and column bound `B`, both required only almost everywhere. Mathlib has no Schur test for integral
-operators.
+and column bound `B`, both required only almost everywhere. The names differ: Tau Ceti's name of
+the power form, `lintegral_rpow_lintegral_mul_le`, is in this project the integral form of Young's
+inequality (`MeasureTheory.lintegral_rpow_lintegral_mul_le`, convolution kernels on a group).
+Mathlib has no Schur test for integral operators.
 -/
 
 @[expose] public section
