@@ -8,6 +8,7 @@ module
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+public import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 
 /-!
 # The inclusion `L_r ↪ L_p` for a finite measure
@@ -31,7 +32,8 @@ quasi-norm `eLpNorm · t μ`, and `MeasureTheory.Lp.topInclusion μ p` is the in
 essentially bounded function has the same quasi-norms in `L_p` and as a function,
 `‖f - ι_{∞,p} a‖_t = ‖f - a‖_t` (`MeasureTheory.Lp.eLpNorm_sub_topInclusion`), and the exponent
 `1/p - 1/r` of Hölder's inequality is nonnegative for every `0 < p ≤ r ≤ ∞`
-(`ENNReal.one_div_toReal_sub_one_div_toReal_nonneg`).
+(`ENNReal.one_div_toReal_sub_one_div_toReal_nonneg`). For `1 ≤ p < ∞` the essentially bounded
+functions are dense in `L_p` (`MeasureTheory.Lp.denseRange_topInclusion`).
 
 Every embedding theorem between different `L_p` spaces is stated through these maps: "`f ∈ L_p`
 lies in `L_r`" becomes "`f = inclusionOfExponentLe μ hpr g` for some `g ∈ L_r`" in the
@@ -229,5 +231,22 @@ theorem inclusionOfExponentLe_comp {s : ℝ≥0∞} [Fact (1 ≤ s)] (hps : p �
     inclusionOfExponentLe (𝕜 := 𝕜) μ hps (inclusionOfExponentLe (𝕜 := 𝕜) μ hsr f) =
       inclusionOfExponentLe (𝕜 := 𝕜) μ (hps.trans hsr) f :=
   inclusionOfExponentLeLinear_comp hps hsr f
+
+omit [Fact (1 ≤ r)] in
+/-- **The essentially bounded functions are dense in `L_p`** for `1 ≤ p < ∞` and a finite
+measure: the range of the inclusion `ι_{∞,p} : L_∞ ↪ L_p` is dense. Every simple function in
+`L_p` is bounded, hence the class of an element of `L_∞`, and the simple functions are dense
+(Mathlib's `MeasureTheory.Lp.simpleFunc.denseRange`). -/
+theorem denseRange_topInclusion (hp : p ≠ ∞) :
+    DenseRange (topInclusion (E := E) (𝕜 := 𝕜) μ p) := by
+  refine Dense.mono ?_ (Lp.simpleFunc.denseRange (E := E) (μ := μ) hp)
+  rintro _ ⟨g, rfl⟩
+  set s := Lp.simpleFunc.toSimpleFunc g
+  refine ⟨(SimpleFunc.memLp_top s μ).toLp s, ?_⟩
+  ext1
+  filter_upwards [coeFn_topInclusion (𝕜 := 𝕜) (p := p) ((SimpleFunc.memLp_top s μ).toLp s),
+    MemLp.coeFn_toLp (SimpleFunc.memLp_top s μ), Lp.simpleFunc.toSimpleFunc_eq_toFun g]
+    with x h1 h2 h3
+  rw [h1, h2, h3]
 
 end MeasureTheory.Lp

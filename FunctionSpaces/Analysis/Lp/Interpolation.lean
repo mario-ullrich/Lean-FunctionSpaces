@@ -6,6 +6,7 @@ Authors: Mario Ullrich
 module
 
 public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+public import FunctionSpaces.Analysis.Lp.Inclusion
 
 /-!
 # Interpolation between `L_p` and `L_∞`
@@ -22,13 +23,16 @@ A consequence is `MemLp.mono_exponent_of_enorm_le`: a bounded function in `L_p` 
 every `r ≥ p`.  The exponent `1 - p/r` is nonnegative for `p ≤ r ≤ ∞`
 (`ENNReal.one_sub_toReal_div_nonneg`); for `1 ≤ p₀ < p₁ < ∞` the ratio `θ = p₀/p₁` lies in
 `(0, 1)` and `p₁ θ = p₀` (`ENNReal.toReal_div_toReal_mem_Ioo`,
-`ENNReal.mul_ofReal_toReal_div_toReal`).
+`ENNReal.mul_ofReal_toReal_div_toReal`). For a finite measure and uniformly bounded functions,
+convergence to `0` in one `L_q`, `q > 0`, gives convergence to `0` in every `L_p`, `p < ∞`
+(`MeasureTheory.tendsto_eLpNorm_of_tendsto_eLpNorm_of_ae_bound`): by Hölder's inequality for
+`p ≤ q` and by the interpolation inequality for `q < p`.
 -/
 
 @[expose] public section
 
-open MeasureTheory
-open scoped ENNReal
+open MeasureTheory Filter
+open scoped ENNReal Topology
 
 /-- The interpolation exponent is nonnegative: `0 ≤ 1 - p/r` for `p ≤ r ≤ ∞`, with `1/∞ = 0`. -/
 theorem ENNReal.one_sub_toReal_div_nonneg {p r : ℝ≥0∞} (hpr : p ≤ r) :
@@ -127,5 +131,40 @@ theorem toReal_eLpNorm_le_rpow_mul [IsFiniteMeasure μ] (hf : AEStronglyMeasurab
     _ = M ^ (1 - p.toReal / r.toReal) * (eLpNorm f p μ).toReal ^ (p.toReal / r.toReal) := by
         rw [ENNReal.toReal_mul, ← ENNReal.toReal_rpow, ← ENNReal.toReal_rpow,
           ENNReal.toReal_ofReal hM0]
+
+/-- **Convergence in `L_q` of uniformly bounded functions gives convergence in every `L_p`,
+`p < ∞`**: on a finite measure space, if `‖F_i‖ ≤ M < ∞` almost everywhere for every `i` and
+`‖F_i‖_q → 0` for some `q > 0`, then `‖F_i‖_p → 0` for every `p < ∞`. For `p ≤ q` this is
+Hölder's inequality `‖F_i‖_p ≤ μ(Ω)^(1/p - 1/q) ‖F_i‖_q`
+(`MeasureTheory.eLpNorm_le_eLpNorm_mul_rpow_measure_univ`), for `q < p` the interpolation
+inequality `‖F_i‖_p ≤ M^(1 - q/p) ‖F_i‖_q^(q/p)`
+(`MeasureTheory.eLpNorm_le_rpow_mul_eLpNorm_rpow`). -/
+theorem tendsto_eLpNorm_of_tendsto_eLpNorm_of_ae_bound [IsFiniteMeasure μ] {ι : Type*}
+    {l : Filter ι} {F : ι → α → E} (hF : ∀ i, AEStronglyMeasurable (F i) μ) {M : ℝ≥0∞}
+    (hM : M ≠ ∞) (hbd : ∀ i, ∀ᵐ x ∂μ, ‖F i x‖ₑ ≤ M) {q : ℝ≥0∞} (hq0 : q ≠ 0)
+    (hlim : Tendsto (fun i => eLpNorm (F i) q μ) l (𝓝 0)) (hp : p ≠ ∞) :
+    Tendsto (fun i => eLpNorm (F i) p μ) l (𝓝 0) := by
+  rcases eq_or_ne p 0 with rfl | hp0
+  · simp only [eLpNorm_exponent_zero (hF _)]
+    exact tendsto_const_nhds
+  rcases le_total p q with hpq | hqp
+  · have hc : μ Set.univ ^ (1 / p.toReal - 1 / q.toReal) ≠ ∞ :=
+      ENNReal.rpow_ne_top_of_nonneg (ENNReal.one_div_toReal_sub_one_div_toReal_nonneg hp0 hpq)
+        (measure_ne_top μ _)
+    have h0 := ENNReal.Tendsto.mul_const hlim (Or.inr hc)
+    rw [zero_mul] at h0
+    exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h0 (fun _ => bot_le)
+      fun i => eLpNorm_le_eLpNorm_mul_rpow_measure_univ hpq (hF i)
+  · have hpos : 0 < q.toReal / p.toReal :=
+      div_pos (ENNReal.toReal_pos hq0 (ne_top_of_le_ne_top hp hqp)) (ENNReal.toReal_pos hp0 hp)
+    have hc : M ^ (1 - q.toReal / p.toReal) ≠ ∞ :=
+      ENNReal.rpow_ne_top_of_nonneg (ENNReal.one_sub_toReal_div_nonneg hqp) hM
+    have h1 : Tendsto (fun i => eLpNorm (F i) q μ ^ (q.toReal / p.toReal)) l (𝓝 0) := by
+      have h := ((ENNReal.continuous_rpow_const (y := q.toReal / p.toReal)).tendsto 0).comp hlim
+      rwa [ENNReal.zero_rpow_of_pos hpos] at h
+    have h0 := ENNReal.Tendsto.const_mul h1 (Or.inr hc)
+    rw [mul_zero] at h0
+    exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h0 (fun _ => bot_le)
+      fun i => eLpNorm_le_rpow_mul_eLpNorm_rpow (hF i) (hbd i) hq0 hqp hp
 
 end MeasureTheory

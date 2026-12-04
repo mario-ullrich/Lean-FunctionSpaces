@@ -269,6 +269,26 @@ declarations.
   (`MeasureTheory.eLpNorm_le_rpow_mul_eLpNorm_rpow`), and its consequence that a bounded
   function in `L_p` lies in `L_r` for every `r ≥ p`
   (`MeasureTheory.MemLp.mono_exponent_of_enorm_le`).
+* **Density of `L_∞` in `L_p`** (`FunctionSpaces/Analysis/Lp/Inclusion.lean`): for a finite
+  measure and `1 ≤ p < ∞`, the range of `MeasureTheory.Lp.topInclusion μ p : L_∞ → L_p` is dense
+  (`MeasureTheory.Lp.denseRange_topInclusion`), from `MeasureTheory.Lp.simpleFunc.denseRange`; a
+  candidate together with the bundled inclusion. Its companion in
+  `FunctionSpaces/Analysis/Lp/Interpolation.lean`: uniformly bounded functions with `‖F_i‖_q → 0`
+  for one `q > 0` have `‖F_i‖_p → 0` for every `p < ∞`
+  (`MeasureTheory.tendsto_eLpNorm_of_tendsto_eLpNorm_of_ae_bound`).
+* **Schur's test for integral operators** (`FunctionSpaces/Analysis/Lp/SchurTest.lean`): for
+  s-finite measures and a jointly measurable kernel with the row bound
+  `∫ |K(x, y)| dν(y) ≤ A` for a.e. `x` and the column bound `∫ |K(x, y)| dμ(x) ≤ B` for a.e. `y`,
+  `‖∫ K(·, y) f(y) dν(y)‖_p ≤ A^(1 - 1/p) B^(1/p) ‖f‖_p` for `1 ≤ p ≤ ∞`
+  (`MeasureTheory.eLpNorm_integral_mul_le_of_schur`), with the forms in `[0, ∞]`
+  (`MeasureTheory.lintegral_rpow_lintegral_mul_le_of_schur`,
+  `MeasureTheory.eLpNorm_lintegral_mul_le_of_schur`,
+  `MeasureTheory.eLpNorm_top_lintegral_mul_le_of_schur`). Mathlib has no Schur test for integral
+  operators. TauCeti has one (`TauCeti.lintegral_rpow_lintegral_mul_le`,
+  `TauCeti.eLpNorm_lintegral_mul_le`, `TauCeti/MeasureTheory/Integral/SchurTest.lean`, main
+  `2fd91cca4`), together with the bounded integral operator `TauCeti.integralOperatorLp`; the
+  project's statements have the same shape (bounds in `[0, ∞]`, separate `A` and `B`, required
+  almost everywhere), so an upstreaming should start from TauCeti's file.
 * **`L_∞` norm of bounded continuous functions**
   (`FunctionSpaces/Analysis/Lp/BoundedContinuous.lean`): `‖a‖_{L_∞(μ)} ≤ ‖a‖` in `[0, ∞]` for
   every measure (`BoundedContinuousFunction.eLpNorm_top_le_enorm`, with the real form

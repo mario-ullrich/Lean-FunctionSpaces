@@ -8,6 +8,7 @@ module
 public import ApproximationSpaces
 public import FunctionSpaces.Analysis.Lp.LintegralForm
 public import FunctionSpaces.Analysis.Lp.Young
+public import FunctionSpaces.Analysis.Lp.SchurTest
 public import FunctionSpaces.Analysis.Lp.IndicatorOperator
 public import FunctionSpaces.Analysis.Lp.Inclusion
 public import FunctionSpaces.Analysis.Lp.BoundedContinuous
@@ -51,6 +52,7 @@ public import FunctionSpaces.MeasureSpaces.Spectral.CompactEigenbasis
 public import FunctionSpaces.MeasureSpaces.Spectral.CompactEmbedding
 public import FunctionSpaces.MeasureSpaces.Spectral.ContinuousSpectralBasis
 public import FunctionSpaces.MeasureSpaces.Spectral.LocalWeyl
+public import FunctionSpaces.MeasureSpaces.Spectral.SpectralMultipliers
 public import FunctionSpaces.MeasureSpaces.Martingales.Filtration
 public import FunctionSpaces.MeasureSpaces.Martingales.Partition
 public import FunctionSpaces.Rd.Approximation.BandLimited

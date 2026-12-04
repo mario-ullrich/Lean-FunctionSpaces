@@ -5601,6 +5601,79 @@ Integrate $|f|^r \leq M^{r-p} |f|^p$. The exponent $1 - p/r$ is nonnegative, so 
 side is finite for $f \in L_p$; for $r = \infty$, $\|f\|_\infty \leq M$.
 \end{proof}
 
+\begin{lemma}[Convergence in $L_p$ of bounded functions]
+\label{lem:lp-convergence-bounded}
+\lean{MeasureTheory.tendsto_eLpNorm_of_tendsto_eLpNorm_of_ae_bound}
+\leanok
+\uses{lem:lp-interpolation}
+Let $0 < q \leq \infty$ and $M < \infty$, and let $(f_j)$ be a family of measurable functions,
+indexed along a filter, with $|f_j| \leq M$ almost everywhere for every $j$ and
+$\|f_j\|_q \to 0$. Then $\|f_j\|_p \to 0$ for every $0 < p < \infty$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+For $p \leq q$, H\"older's inequality gives $\|f_j\|_p \leq \mu(\Omega)^{1/p - 1/q} \|f_j\|_q$
+with a finite factor. For $q < p$, \Cref{lem:lp-interpolation} gives
+$\|f_j\|_p \leq M^{1 - q/p} \|f_j\|_q^{q/p}$, and $q/p > 0$.
+\end{proof}
+
+\begin{lemma}[Density of $L_\infty$ in $L_p$]
+\label{lem:linfty-dense}
+\lean{MeasureTheory.Lp.denseRange_topInclusion}
+\leanok
+\uses{lem:inclusion-linear}
+For every $1 \leq p < \infty$ the range of $\iota_{\infty,p} : L_\infty \to L_p$ is dense in
+$L_p$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The simple functions are dense in $L_p$, and every simple function is bounded, hence the class
+of an element of $L_\infty$.
+\end{proof}
+
+\begin{theorem}[Schur's test]
+\label{thm:schur-test}
+\lean{MeasureTheory.lintegral_rpow_lintegral_mul_le_of_schur,
+  MeasureTheory.aestronglyMeasurable_lintegral_mul,
+  MeasureTheory.eLpNorm_top_lintegral_mul_le_of_schur,
+  MeasureTheory.eLpNorm_lintegral_mul_le_of_schur, MeasureTheory.eLpNorm_integral_mul_le_of_schur}
+\leanok
+\uses{lem:weighted-jensen}
+Let $\mu$ and $\nu$ be $s$-finite measures on $X$ and $Y$, let $K : X \times Y \to \C$ be
+measurable, and let $A, B \in [0, \infty]$ with $\int_Y |K(x, y)| \, d\nu(y) \leq A$ for almost
+every $x \in X$ and $\int_X |K(x, y)| \, d\mu(x) \leq B$ for almost every $y \in Y$. Then for
+every $1 \leq p \leq \infty$ and every measurable $f : Y \to \C$,
+\[
+  \Bigl\| \int_Y K(\cdot, y) \, f(y) \, d\nu(y) \Bigr\|_{L_p(\mu)}
+  \leq A^{1 - 1/p} B^{1/p} \|f\|_{L_p(\nu)} ,
+\]
+with $1/\infty = 0$. For $1 \leq p < \infty$, a measurable $K : X \times Y \to [0, \infty]$ with the
+same two bounds and a measurable $f : Y \to [0, \infty]$,
+\[
+  \int_X \Bigl( \int_Y K(x, y) \, f(y) \, d\nu(y) \Bigr)^p d\mu(x)
+  \leq A^{p-1} B \int_Y f^p \, d\nu .
+\]
+\end{theorem}
+
+\begin{proof}
+\leanok
+Let first $K, f \geq 0$ and $p < \infty$. For almost every $x$, \Cref{lem:weighted-jensen} with
+the weight $K(x, \cdot)$ and the bound by $A$ give
+$(\int_Y K(x, y) f(y) \, d\nu(y))^p \leq A^{p-1} \int_Y K(x, y) f(y)^p \, d\nu(y)$. Integrating
+over $x$ and exchanging the integrals by Tonelli's theorem, the bound by $B$ gives the second
+inequality, and its $p$-th root is the first one for $K, f \geq 0$. For $p = \infty$,
+$f \leq \|f\|_\infty$ almost everywhere, so $\int_Y K(x, y) f(y) \, d\nu(y) \leq A \|f\|_\infty$
+for almost every $x$. For complex $K$ and $f$,
+$|\int_Y K(x, y) f(y) \, d\nu(y)| \leq \int_Y |K(x, y)| \, |f(y)| \, d\nu(y)$ reduces the
+inequality to $|K|$ and $|f|$.
+\end{proof}
+
+The Lean project TauCeti~\cite{TauCeti} has Schur's test with the same shape of the statement:
+bounds in $[0, \infty]$, a separate row bound $A$ and column bound $B$, both required almost
+everywhere. Mathlib has no Schur test for integral operators.
+
 \begin{lemma}[Bounded continuous functions in $L_\infty$]
 \label{lem:bc-linfty}
 \lean{BoundedContinuousFunction.eLpNorm_top_le_enorm,
@@ -7553,4 +7626,370 @@ $\|f - P_{2^k} f\|_2 \leq 2^{-ks} \|c\|$ (\Cref{prop:spectral-jackson-bernstein}
 \]
 a geometric sequence since $D/2 < s$. So $(S_{2^k} f)_k$ converges uniformly to a bounded
 continuous $g$, and the class of $g$ is the $L_2$ limit $\lim_k P_{2^k} f = f$.
+\end{proof}
+
+\section{Diffusion polynomials in \texorpdfstring{$L_p$}{L\_p}}
+\label{sec:diffusion-polynomials-lp}
+
+Let $(e_i, \lambda)$ be a continuous spectral basis of $L_2(\mu)$ with bounded continuous
+representatives $\tilde e_i$ (\Cref{def:continuous-spectral-basis}). The elements of
+$\mathcal{E}_n$ are the \emph{diffusion polynomials} of level $< n$, and the Besov spaces
+$\Besov{s}{p}{q}(M)$ of the scheme of the basis are defined for every $0 < p \leq \infty$. For
+$p = 2$, Parseval's identity ties them to the coefficients
+(\Cref{thm:continuous-spectral-basis-besov}). For $1 \leq p \leq \infty$ the tool is the family of
+smooth spectral multipliers $h(L/4^k)$ of the operator $L$ with $L e_i = \nu_i^2 e_i$, for
+frequencies $\nu_i$ comparable to the levels. Their boundedness on $L_p$, uniformly in $k$, rests on
+one analytic hypothesis, a uniform $L_1$ bound of their kernels (\Cref{def:kernel-bound}), which is
+assumed here.
+
+\begin{definition}[Frequencies comparable to the levels]
+\label{def:frequency-bound}
+\lean{ContinuousSpectralBasis.FrequencyBound}
+\leanok
+\uses{def:continuous-spectral-basis}
+Let $c \geq 1$. Real numbers $\nu_i \geq 0$, $i \in \iota$, are \emph{frequencies comparable to
+the levels} with constant $c$ if
+\[
+  \lambda(i) \leq c \, (\nu_i + 1)
+  \qquad \text{and} \qquad
+  \nu_i \leq c \, (\lambda(i) + 1)
+  \qquad \text{for every } i \in \iota .
+\]
+\end{definition}
+
+For the eigenbasis of a Laplacian with eigenvalues $\lambda_i$ the frequency is
+$\nu_i = \sqrt{\lambda_i}$; Mhaskar calls the span of the eigenfunctions with $\nu_i < n$ the
+diffusion polynomials of degree $< n$~\cite{Mhaskar2017}. Levels such as
+$\lfloor \sqrt{1 + \lambda_i} \rfloor$ are comparable to these frequencies with $c = 1$. The
+summand $1$ on both sides admits the level $1$ at the frequency $0$.
+
+\begin{lemma}[Frequencies and levels]
+\label{lem:frequency-bound-levels}
+\lean{ContinuousSpectralBasis.FrequencyBound.level_le_of_freq_le,
+  ContinuousSpectralBasis.FrequencyBound.freq_le_of_level_lt,
+  ContinuousSpectralBasis.FrequencyBound.finite_freq_le,
+  ContinuousSpectralBasis.FrequencyBound.support_subset_spectralLevelSet,
+  ContinuousSpectralBasis.FrequencyBound.eventually_support_subset}
+\leanok
+\uses{def:frequency-bound, def:local-weyl}
+Let $(\nu_i)$ be frequencies comparable to the levels with constant $c$.
+\begin{enumerate}
+  \item For every $\rho \in \R$ and $i \in \iota$ with $\nu_i \leq \rho$,
+    $\lambda(i) \leq c (\rho + 1)$, and the set $\{i : \nu_i \leq \rho\}$ is finite. For every
+    $n \in \N$ and $i \in \iota$ with $\lambda(i) < n$, $\nu_i \leq c n$.
+  \item Let $h : \R \to \R$, $R \geq 0$ with $h(u) = 0$ for every $u > R$, and $k, n \in \N$ with
+    $c (\sqrt{R} \, 2^k + 1) < n$. Then every $i \in \iota$ with $h(\nu_i^2/4^k) \neq 0$ has
+    $\lambda(i) < n$.
+  \item Let $h : \R \to \R$ have compact support and $k \in \N$. For every sufficiently large
+    $n \in \N$, every $i \in \iota$ with $h(\nu_i^2/4^k) \neq 0$ has $\lambda(i) < n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) follows from the two inequalities of \Cref{def:frequency-bound}, since every level is
+taken by finitely many indices. (2) If $h(\nu_i^2/4^k) \neq 0$, then $\nu_i^2 \leq R \, 4^k$, so
+$\nu_i \leq \sqrt{R} \, 2^k$ and $\lambda(i) \leq c (\sqrt{R} \, 2^k + 1) < n$ by (1). (3) A
+function with compact support vanishes on $(R, \infty)$ for some $R \geq 0$; apply (2).
+\end{proof}
+
+\begin{definition}[Coefficients in $L_p$]
+\label{def:basis-coefficients}
+\lean{ContinuousSpectralBasis.spectralCoeffL1, ContinuousSpectralBasis.spectralCoeff,
+  ContinuousSpectralBasis.integrable_conj_basisFun_mul,
+  ContinuousSpectralBasis.spectralCoeffL1_apply, ContinuousSpectralBasis.spectralCoeffL1_inclusion,
+  ContinuousSpectralBasis.spectralCoeff_apply}
+\leanok
+\uses{def:continuous-spectral-basis, lem:inclusion}
+For $1 \leq p \leq \infty$, $f \in L_p(\mu)$ and $i \in \iota$, the \emph{coefficient} of $f$ is
+\[
+  \langle \tilde e_i, f \rangle = \int_M \overline{\tilde e_i(x)} \, f(x) \, d\mu(x) ,
+\]
+the bounded linear functional $f \mapsto \int_M \overline{\tilde e_i} f \, d\mu$ on $L_1(\mu)$,
+of norm at most $\sup_M |\tilde e_i|$, at the class $\iota_{p,1} f$ of $f$ in $L_1(\mu)$.
+\end{definition}
+
+\begin{lemma}[Properties of the coefficients]
+\label{lem:basis-coefficients}
+\lean{ContinuousSpectralBasis.spectralCoeff_inclusion, ContinuousSpectralBasis.spectralCoeff_toLp,
+  ContinuousSpectralBasis.spectralCoeff_two, ContinuousSpectralBasis.spectralCoeff_toLp_basisFun}
+\leanok
+\uses{def:basis-coefficients}
+Let $1 \leq p \leq r \leq \infty$ and $i, j \in \iota$.
+\begin{enumerate}
+  \item For every $f \in L_r(\mu)$, $\langle \tilde e_i, \iota_{r,p} f \rangle =
+    \langle \tilde e_i, f \rangle$.
+  \item For every $f \in L_2(\mu)$, $\langle \tilde e_i, f \rangle$ is the coefficient of $f$ in
+    the Hilbert basis $(e_i)$.
+  \item The class of $\tilde e_j$ in $L_p(\mu)$ has the coefficient $1$ at $i = j$ and $0$ at
+    every $i \neq j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) The inclusions compose (\Cref{lem:inclusion}). (2) The inner product of $L_2(\mu)$ is
+$\langle g, f \rangle = \int_M \overline{g} f \, d\mu$, and the class of $\tilde e_i$ in $L_2$ is
+$e_i$. (3) For a bounded continuous function the coefficient is the integral of the function, the
+same in every $L_p$; in $L_2$ it is the coefficient of $e_j$, by (2) and the orthonormality of
+$(e_i)$.
+\end{proof}
+
+\begin{definition}[Spectral multipliers]
+\label{def:spectral-multiplier}
+\lean{ContinuousSpectralBasis.multiplierBCF, ContinuousSpectralBasis.multiplier,
+  ContinuousSpectralBasis.multiplier_apply}
+\leanok
+\uses{def:basis-coefficients}
+Let $\nu_i \in \R$ for $i \in \iota$, $h : \R \to \R$, $k \in \N$ and $1 \leq p \leq \infty$. The
+\emph{spectral multiplier} $T_{h,k} : L_p(\mu) \to L_p(\mu)$ maps $f$ to the class of the bounded
+continuous function
+\[
+  T_{h,k} f = \sum_{i \in \iota} h(\nu_i^2/4^k) \, \langle \tilde e_i, f \rangle \, \tilde e_i ,
+\]
+where the sum runs over the indices with $h(\nu_i^2/4^k) \neq 0$ if there are finitely many, and
+is $0$ otherwise.
+\end{definition}
+
+The multiplier $T_{h,k}$ is the operator $h(L/4^k)$ for the operator $L$ with
+$L e_i = \nu_i^2 e_i$. The Lean definition takes the sum once, as a bounded linear map from
+$L_1(\mu)$ to $C_b(M)$, and composes it with $\iota_{p,1}$ and with the class map
+$C_b(M) \to L_p(\mu)$; so the multipliers at different exponents agree on common elements. A
+multiplier $h(\nu^2/4^k) = f(\nu/2^k)$ with $f(t) = h(t^2)$ is an even function of the frequency;
+evenness is the hypothesis under which Coulhon, Kerkyacharian and Petrushev prove that the kernel
+of $f(\delta \sqrt{L})$ is localised~\cite[Theorem~3.4]{CoulhonKerkyacharianPetrushev2012}.
+
+\begin{lemma}[Properties of the multipliers]
+\label{lem:spectral-multiplier}
+\lean{ContinuousSpectralBasis.multiplier_inclusion, ContinuousSpectralBasis.multiplierBCF_eq_sum,
+  ContinuousSpectralBasis.multiplierBCF_apply_eq_sum,
+  ContinuousSpectralBasis.spectralCoeff_multiplier,
+  ContinuousSpectralBasis.multiplier_eq_zero_of_spectralCoeff,
+  ContinuousSpectralBasis.multiplier_mem_basisScheme, ContinuousSpectralBasis.multiplier_sub,
+  ContinuousSpectralBasis.multiplier_comp_mul_four}
+\leanok
+\uses{def:spectral-multiplier, lem:basis-coefficients, lem:frequency-bound-levels,
+  lem:function-scheme-inclusion}
+Let $\nu_i \in \R$ for $i \in \iota$, $h : \R \to \R$, $k \in \N$ and
+$1 \leq p \leq r \leq \infty$. In (2)--(4) let moreover $(\nu_i)$ be frequencies comparable to the
+levels with constant $c$.
+\begin{enumerate}
+  \item For every finite set $s \subseteq \iota$ that contains every $i$ with
+    $h(\nu_i^2/4^k) \neq 0$, the sum defining $T_{h,k}$ is the sum over $s$. For every
+    $f \in L_r(\mu)$, $\iota_{r,p} T_{h,k} f = T_{h,k} \iota_{r,p} f$, and
+    $T_{h(4 \, \cdot), k+1} = T_{h,k}$.
+  \item If $h$ has compact support, then
+    $\langle \tilde e_j, T_{h,k} f \rangle = h(\nu_j^2/4^k) \langle \tilde e_j, f \rangle$ for
+    every $f \in L_p(\mu)$ and $j \in \iota$; in particular $T_{h,k} f = 0$ if all coefficients
+    of $f$ vanish.
+  \item If $R \geq 0$, $h(u) = 0$ for every $u > R$ and $n \in \N$ with
+    $c (\sqrt{R} \, 2^k + 1) < n$, then $T_{h,k} f$ lies in the set $S^{(p)}_n$ of the scheme of
+    the basis in $L_p$ for every $f \in L_p(\mu)$.
+  \item If $h_1, h_2 : \R \to \R$ have compact support, then
+    $T_{h_1 - h_2, k} = T_{h_1, k} - T_{h_2, k}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) The terms outside $s$ vanish. Both sides of the second identity are the class in $L_p$ of
+the bounded continuous function $T_{h,k} \iota_{r,1} f$, since the inclusions compose
+(\Cref{lem:inclusion}), and $4 \nu_i^2/4^{k+1} = \nu_i^2/4^k$. For (2)--(4) the sums run over
+finite sets of indices of level $< n$ for some $n$ (\Cref{lem:frequency-bound-levels}). (2) By
+\Cref{lem:basis-coefficients}, $\langle \tilde e_j, T_{h,k} f \rangle$ is the sum of
+$h(\nu_i^2/4^k) \langle \tilde e_i, f \rangle \delta_{ij}$, and $h(\nu_j^2/4^k) = 0$ if $j$ is not
+in the range of summation. (3) Every index of the sum has level $< n$
+(\Cref{lem:frequency-bound-levels}), so $T_{h,k} f$ is the class of an element of
+$\mathcal{E}_n$ (\Cref{lem:function-scheme-inclusion}). (4) Sum over a common finite set.
+\end{proof}
+
+\begin{definition}[Kernel of a multiplier]
+\label{def:multiplier-kernel}
+\lean{ContinuousSpectralBasis.multiplierKernel}
+\leanok
+\uses{def:spectral-multiplier}
+Let $\nu_i \in \R$ for $i \in \iota$, $h : \R \to \R$ and $k \in \N$. The \emph{kernel} of
+$T_{h,k}$ is
+\[
+  K_{h,k}(x, y) = \sum_{i \in \iota} h(\nu_i^2/4^k) \, \tilde e_i(x) \, \overline{\tilde e_i(y)}
+  \qquad (x, y \in M) ,
+\]
+where the sum runs over the indices with $h(\nu_i^2/4^k) \neq 0$ if there are finitely many, and
+is $0$ otherwise.
+\end{definition}
+
+\begin{lemma}[The multiplier as an integral operator]
+\label{lem:multiplier-kernel}
+\lean{ContinuousSpectralBasis.multiplierKernel_eq_sum_of_support_subset,
+  ContinuousSpectralBasis.multiplierKernel_eq_sum, ContinuousSpectralBasis.multiplierKernel_swap,
+  ContinuousSpectralBasis.norm_multiplierKernel_symm,
+  ContinuousSpectralBasis.measurable_multiplierKernel, ContinuousSpectralBasis.multiplierBCF_apply,
+  ContinuousSpectralBasis.coeFn_multiplier}
+\leanok
+\uses{def:multiplier-kernel, lem:spectral-multiplier}
+Let $\nu_i \in \R$ for $i \in \iota$, $h : \R \to \R$ and $k \in \N$. In (2)--(4) let moreover
+$(\nu_i)$ be frequencies comparable to the levels with constant $c$, and let $h$ have compact
+support.
+\begin{enumerate}
+  \item For all $x, y \in M$, $K_{h,k}(y, x) = \overline{K_{h,k}(x, y)}$; in particular
+    $|K_{h,k}(x, y)| = |K_{h,k}(y, x)|$.
+  \item If $R \geq 0$, $h(u) = 0$ for every $u > R$ and $n \in \N$ with
+    $c (\sqrt{R} \, 2^k + 1) < n$, then
+    $K_{h,k}(x, y) = \sum_{\lambda(i) < n} h(\nu_i^2/4^k) \, \tilde e_i(x) \,
+    \overline{\tilde e_i(y)}$ for all $x, y \in M$.
+  \item $K_{h,k}$ is measurable on $M \times M$.
+  \item For every $f \in L_1(\mu)$ and every $x \in M$,
+    \[
+      T_{h,k} f(x) = \int_M K_{h,k}(x, y) \, f(y) \, d\mu(y) .
+    \]
+    For every $1 \leq p \leq \infty$ and $f \in L_p(\mu)$ the same identity holds for almost every
+    $x \in M$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) Since $h$ is real, the term of index $i$ of $K_{h,k}(y, x)$ is the conjugate of the term of
+index $i$ of $K_{h,k}(x, y)$. (2) is \Cref{lem:frequency-bound-levels}(2). (3) By (2) the kernel is
+a finite sum of products of a continuous function of $x$ and a continuous function of $y$, each
+measurable on $M \times M$. (4) Exchange the finite sum with the integral:
+$\int_M K_{h,k}(x, y) f(y) \, d\mu(y) = \sum_i h(\nu_i^2/4^k) \, \tilde e_i(x) \,
+\langle \tilde e_i, f \rangle$. For $f \in L_p$ the class of $T_{h,k} f$ agrees with this
+function almost everywhere.
+\end{proof}
+
+\begin{definition}[Kernel bound]
+\label{def:kernel-bound}
+\lean{ContinuousSpectralBasis.KernelBound}
+\leanok
+\uses{def:multiplier-kernel}
+A continuous spectral basis and real numbers $\nu_i$, $i \in \iota$, satisfy the \emph{kernel
+bound} if for every smooth $h : \R \to \R$ with compact support there is $C_h < \infty$ with
+\[
+  \int_M |K_{h,k}(x, y)| \, d\mu(y) \leq C_h
+  \qquad \text{for every } k \in \N \text{ and every } x \in M .
+\]
+\end{definition}
+
+The kernel bound is not proved here: it is an assumption of every theorem below that names it. In
+the literature it is a theorem under geometric hypotheses. On a doubling metric measure space whose
+heat kernel satisfies Gaussian bounds and is H\"older continuous, Coulhon, Kerkyacharian and
+Petrushev prove that $f(\delta \sqrt{L})$, for an even smooth $f$ with compact support and
+$0 < \delta \leq 1$, has a localised
+kernel~\cite[Theorem~3.4]{CoulhonKerkyacharianPetrushev2012}, and localised kernels satisfy the
+uniform $L_1$ bound~\cite[Proposition~2.6]{CoulhonKerkyacharianPetrushev2012}; the multipliers
+above are the case $\delta = 2^{-k}$. Mhaskar proves the localisation under finite speed of wave
+propagation and the local Weyl bound of \Cref{def:local-weyl}~\cite[Theorem~6]{Mhaskar2017}, and
+the uniform $L_1$ bound is~\cite[Proposition~4(b)]{Mhaskar2017}.
+
+\begin{theorem}[Uniform bounds of the multipliers on $L_p$]
+\label{thm:multiplier-uniform-bound}
+\lean{ContinuousSpectralBasis.eLpNorm_multiplier_le, ContinuousSpectralBasis.norm_multiplier_le,
+  ContinuousSpectralBasis.KernelBound.exists_norm_multiplier_le}
+\leanok
+\uses{def:kernel-bound, lem:multiplier-kernel, thm:schur-test}
+Let $(\nu_i)$ be frequencies comparable to the levels, let $h : \R \to \R$ have compact support,
+$k \in \N$, and $C \in [0, \infty)$ with $\int_M |K_{h,k}(x, y)| \, d\mu(y) \leq C$ for every
+$x \in M$. Then
+\[
+  \|T_{h,k} f\|_p \leq C \, \|f\|_p
+  \qquad \text{for every } 1 \leq p \leq \infty \text{ and every } f \in L_p(\mu) .
+\]
+In particular, under the kernel bound, for every smooth $h : \R \to \R$ with compact support there
+is $C$ with $\|T_{h,k}\|_{L_p \to L_p} \leq C$ for every $k \in \N$ and every
+$1 \leq p \leq \infty$.
+\end{theorem}
+
+\begin{proof}
+\leanok
+By the symmetry $|K_{h,k}(x, y)| = |K_{h,k}(y, x)|$ (\Cref{lem:multiplier-kernel}) the column
+integrals of the kernel are its row integrals, so Schur's test (\Cref{thm:schur-test}) with
+$A = B = C$ and the integral representation of \Cref{lem:multiplier-kernel} give
+$\|T_{h,k} f\|_p \leq C^{1 - 1/p} C^{1/p} \|f\|_p = C \|f\|_p$. Under the kernel bound take
+$C = C_h$.
+\end{proof}
+
+\begin{definition}[Spectral cut-off]
+\label{def:spectral-cutoff}
+\lean{ContinuousSpectralBasis.spectralCutoff, ContinuousSpectralBasis.spectralCutoff_eq_one,
+  ContinuousSpectralBasis.spectralCutoff_eq_zero, ContinuousSpectralBasis.spectralCutoff_nonneg,
+  ContinuousSpectralBasis.spectralCutoff_le_one, ContinuousSpectralBasis.contDiff_spectralCutoff,
+  ContinuousSpectralBasis.hasCompactSupport_spectralCutoff,
+  ContinuousSpectralBasis.norm_one_sub_spectralCutoff_le}
+\leanok
+The \emph{spectral cut-off} $\eta : \R \to [0, 1]$ is a fixed smooth function with $\eta(u) = 1$
+for $|u| \leq 1$ and $\eta(u) = 0$ for $|u| \geq 4$.
+\end{definition}
+
+In Lean, $\eta$ is Mathlib's bump function with centre $0$, inner radius $1$ and outer radius $4$;
+its smoothness, its values and its compact support are Mathlib's properties of bump functions.
+
+\begin{lemma}[The cut-off multipliers on $L_2$]
+\label{lem:cutoff-l2}
+\lean{ContinuousSpectralBasis.norm_sub_multiplier_spectralCutoff_le,
+  ContinuousSpectralBasis.tendsto_multiplier_spectralCutoff_two}
+\leanok
+\uses{def:spectral-cutoff, lem:spectral-multiplier, prop:spectral-jackson-bernstein,
+  prop:spectral-projections, lem:lebesgue}
+Let $(\nu_i)$ be frequencies comparable to the levels with constant $c$, and let $n, k \in \N$
+with $c n \leq 2^k$. For every $g \in L_2(\mu)$,
+\[
+  \|g - T_{\eta,k} g\|_2 \leq \|g - P_n g\|_2 ,
+\]
+with the truncation $P_n$ to the levels $< n$. Hence $T_{\eta,k} g \to g$ in $L_2(\mu)$ as
+$k \to \infty$, for every $g \in L_2(\mu)$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The coefficients of $g - T_{\eta,k} g$ are $(1 - \eta(\nu_i^2/4^k)) \langle e_i, g \rangle$
+(\Cref{lem:spectral-multiplier}). If $\lambda(i) < n$, then $\nu_i \leq c n \leq 2^k$, so
+$\nu_i^2/4^k \leq 1$ and the coefficient vanishes; otherwise its modulus is at most
+$|\langle e_i, g \rangle|$, the modulus of the coefficient of $g - P_n g$. Parseval's identity
+gives the inequality. For $n = \lfloor 2^k/c \rfloor$, which tends to $\infty$ with $k$,
+$P_n g \to g$, since the union of the approximants is dense (\Cref{prop:spectral-projections},
+\Cref{lem:lebesgue}).
+\end{proof}
+
+\begin{theorem}[Convergence of the cut-off multipliers and density in $L_p$]
+\label{thm:cutoff-convergence-lp}
+\lean{ContinuousSpectralBasis.KernelBound.tendsto_multiplier_spectralCutoff_topInclusion,
+  ContinuousSpectralBasis.KernelBound.tendsto_multiplier_spectralCutoff,
+  ContinuousSpectralBasis.KernelBound.dense_basisScheme,
+  ContinuousSpectralBasis.KernelBound.eq_zero_of_spectralCoeff_eq_zero,
+  ContinuousSpectralBasis.KernelBound.spectralCoeff_injective}
+\leanok
+\uses{thm:multiplier-uniform-bound, lem:cutoff-l2, lem:lp-convergence-bounded, lem:linfty-dense,
+  lem:spectral-multiplier, lem:basis-coefficients}
+Let the continuous spectral basis and frequencies $(\nu_i)$ comparable to the levels satisfy the
+kernel bound.
+\begin{enumerate}
+  \item For every $1 \leq p < \infty$ and every $f \in L_p(\mu)$, $T_{\eta,k} f \to f$ in
+    $L_p(\mu)$ as $k \to \infty$.
+  \item For every $1 \leq p < \infty$ the union of the sets $S^{(p)}_n$, $n \in \N$, of the scheme
+    of the basis in $L_p$ is dense in $L_p(\mu)$.
+  \item For every $1 \leq p \leq \infty$, every $f \in L_p(\mu)$ with
+    $\langle \tilde e_i, f \rangle = 0$ for every $i \in \iota$ is $0$. So every element of
+    $L_p(\mu)$ is determined by its coefficients.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\leanok
+(1) Let first $f = \iota_{\infty,p} a$ with $a \in L_\infty(\mu)$. The multipliers commute with
+the inclusions (\Cref{lem:spectral-multiplier}), so $T_{\eta,k} f - f$ is the class of
+$d_k = T_{\eta,k} a - a \in L_\infty$. By \Cref{lem:cutoff-l2}, $\|d_k\|_2 \to 0$, and by
+\Cref{thm:multiplier-uniform-bound} for $p = \infty$, $\|d_k\|_\infty \leq (C + 1) \|a\|_\infty$
+for every $k$; so $\|d_k\|_p \to 0$ by \Cref{lem:lp-convergence-bounded}. The operators
+$T_{\eta,k}$ on $L_p$ are bounded uniformly in $k$ (\Cref{thm:multiplier-uniform-bound}), hence
+equicontinuous, so the set of the $f \in L_p$ with $T_{\eta,k} f \to f$ is closed. It contains
+the range of $\iota_{\infty,p}$, which is dense (\Cref{lem:linfty-dense}).
+
+(2) For every $k$, $T_{\eta,k} f \in S^{(p)}_n$ for every $n > c (2^{k+1} + 1)$
+(\Cref{lem:spectral-multiplier} with $R = 4$), and $T_{\eta,k} f \to f$ by (1).
+
+(3) For $p \geq 2$, the class of $f$ in $L_2$ has the same coefficients
+(\Cref{lem:basis-coefficients}), which are its coefficients in the Hilbert basis; so the class
+is $0$, and so is $f$. For $p < 2$, $T_{\eta,k} f = 0$ for every $k$
+(\Cref{lem:spectral-multiplier}), and $T_{\eta,k} f \to f$ by (1).
 \end{proof}

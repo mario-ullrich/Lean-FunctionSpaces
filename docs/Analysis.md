@@ -10,12 +10,13 @@ Lipschitz domains* and *Fractional Sobolev spaces on Lipschitz domains*.
 This block holds the folder `FunctionSpaces/Analysis/`, whose files import only Mathlib,
 `ApproximationSpaces` and each other: `L_p` norms, the quasi-norms of `L_p` for every
 `0 < p ≤ ∞`, the inclusion `L_r ↪ L_p` and bounded continuous functions on finite measure
-spaces, Young's inequality on measurable groups, mixed norms `L_p(ℓ_q)` and `ℓ_q(L_p)` on every
-measure space, weak type, the layer cake formula, Marcinkiewicz interpolation, `L_p` norms by
-duality, `L_p` norms on `ℝ^d` through slices in one coordinate and a fractional Hardy inequality
-on `(0, 1]`; differences on additive monoids, the translation algebra, moduli of smoothness on
-subsets and under linear and affine changes of variables; convolution, approximate identities,
-the Littlewood–Paley kernels and test functions on `ℝ^d`; dyadic cubes and cells, the
+spaces, Young's inequality on measurable groups, Schur's test for integral operators, mixed
+norms `L_p(ℓ_q)` and `ℓ_q(L_p)` on every measure space, weak type, the layer cake formula,
+Marcinkiewicz interpolation, `L_p` norms by duality, `L_p` norms on `ℝ^d` through slices in one
+coordinate and a fractional Hardy inequality on `(0, 1]`; differences on additive monoids, the
+translation algebra, moduli of smoothness on subsets and under linear and affine changes of
+variables; convolution, approximate identities, the Littlewood–Paley kernels and test functions
+on `ℝ^d`; dyadic cubes and cells, the
 Hardy–Littlewood maximal function, the Calderón–Zygmund decomposition, also for functions with
 values in a normed space, and the Fefferman–Stein inequality; the pivot dual of a bounded
 operator between Hilbert spaces, which makes `L_2` the pivot space of the Gelfand triples of
@@ -71,6 +72,13 @@ powers (`MeasureTheory.eLpNorm_rpow_eq`).
   and Minkowski's integral inequality for `ℓ_u`-valued functions,
   `‖(∫ g_i dμ)_i‖_{ℓ_u} ≤ ∫ ‖(g_i(x))_i‖_{ℓ_u} dμ(x)` for `1 ≤ u ≤ ∞`
   (`MeasureTheory.lqNorm_lintegral_le`).
+* **Schur's test.** Let `μ`, `ν` be s-finite measures on `X`, `Y` and `K : X × Y → ℂ` measurable
+  with `∫ |K(x, y)| dν(y) ≤ A` for almost every `x` and `∫ |K(x, y)| dμ(x) ≤ B` for almost every
+  `y`. Then `‖∫ K(·, y) f(y) dν(y)‖_p ≤ A^(1 - 1/p) B^(1/p) ‖f‖_p` for every `1 ≤ p ≤ ∞`
+  (`MeasureTheory.eLpNorm_integral_mul_le_of_schur`, with the forms in `[0, ∞]`
+  `MeasureTheory.lintegral_rpow_lintegral_mul_le_of_schur` and
+  `MeasureTheory.eLpNorm_lintegral_mul_le_of_schur`), by the weighted Jensen inequality and
+  Tonelli's theorem; the statements have the shape of Schur's test in TauCeti.
 * **The Fefferman–Stein inequality.** Let `V` be a finite-dimensional real inner product space,
   such as `ℝ^d`, and `M` the Hardy–Littlewood maximal operator. For `1 < p < ∞`, `1 < q ≤ ∞` and
   almost everywhere measurable `g_j : V → [0, ∞]`, `j ∈ ℕ`,
@@ -145,10 +153,11 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 |---|---|---|---|
 | `L_p` norms through integrals of powers | ✅ | ✗ | `Analysis/Lp/LintegralForm` |
 | Multiplication by an indicator as an operator on `L_p`, its idempotence, integrals over a set as `L_2` pairings, zero extension from `L_p(μ|_s)`, restriction to a smaller set | ✅ | ✗ | `Analysis/Lp/IndicatorOperator` |
-| Inclusion `L_r ↪ L_p`, as a linear map for every `0 < p ≤ r ≤ ∞` (injective, composing, keeping every quasi-norm; the inclusion `L_∞ ↪ L_p` and differences with essentially bounded functions; the Hölder exponent `1/p - 1/r ≥ 0`) and as a bounded map for `p ≥ 1`, bounded continuous functions in `L_p`, their sup-norm bounds in `L_∞` and in every `L_p` | ✅ | ✗ | `Analysis/Lp/Inclusion`, `Analysis/Lp/BoundedContinuous` |
-| Interpolation `L_p`–`L_∞` | ✅ | ✗ | `Analysis/Lp/Interpolation` |
+| Inclusion `L_r ↪ L_p`, as a linear map for every `0 < p ≤ r ≤ ∞` (injective, composing, keeping every quasi-norm; the inclusion `L_∞ ↪ L_p` and differences with essentially bounded functions; the Hölder exponent `1/p - 1/r ≥ 0`) and as a bounded map for `p ≥ 1`, density of `L_∞` in `L_p` for `1 ≤ p < ∞`, bounded continuous functions in `L_p`, their sup-norm bounds in `L_∞` and in every `L_p` | ✅ | ✗ | `Analysis/Lp/Inclusion`, `Analysis/Lp/BoundedContinuous` |
+| Interpolation `L_p`–`L_∞`, convergence in every `L_p`, `p < ∞`, of uniformly bounded functions that converge in one `L_q` | ✅ | ✗ | `Analysis/Lp/Interpolation` |
 | `L_p` for every `0 < p ≤ ∞`: the `ρ`-triangle inequality with `ρ = min(1, p)` and Mathlib's `inhmgELpNorm`, Fatou's lemma for telescoping sums in every `L_r`, also in the `r`-th power for `r ≤ 1`, series in `L_p` and their absolute convergence almost everywhere, almost everywhere sums of series in `L_p` and the convergence of their partial sums, the almost everywhere bound by the `L_∞` quasi-norm, the sup-norm bootstrap of Ditzian–Prymak, the transfer of near-best sequences from `L_p` to `L_r` and its weighted `ℓ_q` form, the quasi-norm facts of `Lp` and the first moment method | ✅ | ✗ | `Analysis/Lp/QuasiNorm` |
 | Young's inequality on measurable groups, weighted Jensen inequality, weighted averages in `L_p` | ✅ | ✗ | `Analysis/Lp/Young` |
+| Schur's test for integral operators on `L_p`, `1 ≤ p ≤ ∞`, with separate row and column bounds in `[0, ∞]` | ✅ | ✗ | `Analysis/Lp/SchurTest` |
 | Mixed norms `L_p(ℓ_q)` and `ℓ_q(L_p)`: Minkowski's inequality for `ℓ_u`-valued functions, comparison, limits of pointwise bounds, terms set to zero and tails, Cauchy sequences from tails, the first weighted term split off, triangle inequality, homogeneity and monotonicity of mixed norms of families and of dyadically weighted families, cancellation in Hölder's inequality and conjugate exponents | ✅ | ✗ | `Analysis/Lp/MixedNorms` |
 | The distribution function, weak `L_p` norms, operators of weak and strong type and almost everywhere subadditive operators, with the definitions of the Carleson project, and their elementary properties | ✅ | ✗ | `Analysis/Lp/WeakType` |
 | The layer cake formula `∫ F^p dν = p ∫_0^∞ ν{F > t} t^(p-1) dt` for `[0, ∞]`-valued functions on every measure space, and the integrals of powers of `t` over `(0, b)`, `(0, ∞)` and the level sets `{t < a}`, `{t ≥ a}` | ✅ | ✗ | `Analysis/Lp/LayerCake` |

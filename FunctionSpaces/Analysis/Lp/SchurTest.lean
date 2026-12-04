@@ -1,0 +1,165 @@
+/-
+Copyright (c) 2026 Mario Ullrich. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Mario Ullrich
+-/
+module
+
+public import FunctionSpaces.Analysis.Lp.Young
+
+/-!
+# Schur's test for integral operators on `L_p`
+
+Let `μ` and `ν` be s-finite measures on `X` and `Y`, and `K : X → Y → ℂ` a jointly measurable
+kernel with the **row bound** `∫ |K(x, y)| dν(y) ≤ A` for almost every `x` and the **column
+bound** `∫ |K(x, y)| dμ(x) ≤ B` for almost every `y`. **Schur's test** says that the integral
+operator `(T f)(x) = ∫ K(x, y) f(y) dν(y)` satisfies
+
+`‖T f‖_p ≤ A^(1 - 1/p) B^(1/p) ‖f‖_p`   for every `1 ≤ p ≤ ∞`
+
+(`MeasureTheory.eLpNorm_integral_mul_le_of_schur`). For `1 ≤ p < ∞` this is the weighted Jensen
+inequality `(∫ K(x, ·) f)^p ≤ (∫ K(x, ·))^(p-1) ∫ K(x, ·) f^p`
+(`MeasureTheory.lintegral_mul_rpow_le`) with the row bound, followed by Tonelli's theorem and the
+column bound
+(`MeasureTheory.lintegral_rpow_lintegral_mul_le_of_schur`, in `[0, ∞]`); for `p = ∞` only the row
+bound enters (`MeasureTheory.eLpNorm_top_lintegral_mul_le_of_schur`). The form in `[0, ∞]` for
+every `1 ≤ p ≤ ∞` is `MeasureTheory.eLpNorm_lintegral_mul_le_of_schur`.
+
+The statements have the shape of Schur's test in the Lean project Tau Ceti
+(`TauCeti.lintegral_rpow_lintegral_mul_le`, `TauCeti.eLpNorm_lintegral_mul_le`, file
+`TauCeti/MeasureTheory/Integral/SchurTest.lean`): bounds in `[0, ∞]`, a separate row bound `A`
+and column bound `B`, both required only almost everywhere. Mathlib has no Schur test for integral
+operators.
+-/
+
+@[expose] public section
+
+open scoped ENNReal
+
+namespace MeasureTheory
+
+variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {μ : Measure X} {ν : Measure Y}
+  [SFinite μ] [SFinite ν]
+
+/-- **Schur's test in `[0, ∞]`**, the power form: for `1 ≤ p < ∞`, a jointly almost everywhere
+measurable kernel `K : X → Y → [0, ∞]` with `∫ K(x, y) dν(y) ≤ A` for almost every `x` and
+`∫ K(x, y) dμ(x) ≤ B` for almost every `y`, and an almost everywhere measurable `f ≥ 0`,
+`∫ (∫ K(x, y) f(y) dν(y))^p dμ(x) ≤ A^(p-1) B ∫ f^p dν`. The weighted Jensen inequality
+(`MeasureTheory.lintegral_mul_rpow_le`) with the weight `K(x, ·)` bounds the inner power by
+`A^(p-1) ∫ K(x, y) f(y)^p dν(y)`; Tonelli's theorem and the column bound do the rest. -/
+theorem lintegral_rpow_lintegral_mul_le_of_schur {p : ℝ} (hp : 1 ≤ p) {K : X → Y → ℝ≥0∞}
+    (hK : AEMeasurable (Function.uncurry K) (μ.prod ν)) {f : Y → ℝ≥0∞} (hf : AEMeasurable f ν)
+    {A B : ℝ≥0∞} (hA : ∀ᵐ x ∂μ, ∫⁻ y, K x y ∂ν ≤ A) (hB : ∀ᵐ y ∂ν, ∫⁻ x, K x y ∂μ ≤ B) :
+    ∫⁻ x, (∫⁻ y, K x y * f y ∂ν) ^ p ∂μ ≤ A ^ (p - 1) * B * ∫⁻ y, f y ^ p ∂ν := by
+  have hprod : AEMeasurable (Function.uncurry fun x y => K x y * f y ^ p) (μ.prod ν) :=
+    hK.mul (hf.pow_const p).comp_snd
+  have hx : ∀ᵐ x ∂μ, AEMeasurable (K x) ν :=
+    hK.aestronglyMeasurable.prodMk_left.mono fun x hx => hx.aemeasurable
+  have hy : ∀ᵐ y ∂ν, AEMeasurable (fun x => K x y) μ :=
+    hK.prod_swap.aestronglyMeasurable.prodMk_left.mono fun y hy => hy.aemeasurable
+  calc ∫⁻ x, (∫⁻ y, K x y * f y ∂ν) ^ p ∂μ
+      ≤ ∫⁻ x, A ^ (p - 1) * ∫⁻ y, K x y * f y ^ p ∂ν ∂μ := by
+        refine lintegral_mono_ae ?_
+        filter_upwards [hx, hA] with x hx hAx
+        refine (lintegral_mul_rpow_le hp hx hf).trans ?_
+        gcongr
+    _ = A ^ (p - 1) * ∫⁻ x, ∫⁻ y, K x y * f y ^ p ∂ν ∂μ :=
+        lintegral_const_mul'' _ hprod.lintegral_prod_right'
+    _ = A ^ (p - 1) * ∫⁻ y, ∫⁻ x, K x y * f y ^ p ∂μ ∂ν := by
+        rw [lintegral_lintegral_swap hprod]
+    _ ≤ A ^ (p - 1) * ∫⁻ y, B * f y ^ p ∂ν := by
+        gcongr 1
+        refine lintegral_mono_ae ?_
+        filter_upwards [hy, hB] with y hy hBy
+        rw [lintegral_mul_const'' _ hy]
+        gcongr
+    _ = A ^ (p - 1) * B * ∫⁻ y, f y ^ p ∂ν := by
+        rw [lintegral_const_mul'' _ (hf.pow_const p), mul_assoc]
+
+omit [SFinite μ] in
+/-- The integral `x ↦ ∫ K(x, y) f(y) dν(y)` of a jointly almost everywhere measurable kernel
+against an almost everywhere measurable `f ≥ 0` is almost everywhere strongly measurable
+(Tonelli's theorem, `AEMeasurable.lintegral_prod_right'`). -/
+theorem aestronglyMeasurable_lintegral_mul {K : X → Y → ℝ≥0∞}
+    (hK : AEMeasurable (Function.uncurry K) (μ.prod ν)) {f : Y → ℝ≥0∞} (hf : AEMeasurable f ν) :
+    AEStronglyMeasurable (fun x => ∫⁻ y, K x y * f y ∂ν) μ :=
+  (hK.mul hf.comp_snd).lintegral_prod_right'.aestronglyMeasurable
+
+omit [SFinite μ] in
+/-- **Schur's test in `[0, ∞]` for `p = ∞`**: if `∫ K(x, y) dν(y) ≤ A` for almost every `x`, then
+`‖∫ K(·, y) f(y) dν(y)‖_∞ ≤ A ‖f‖_∞`, since `f ≤ ‖f‖_∞` almost everywhere. -/
+theorem eLpNorm_top_lintegral_mul_le_of_schur {K : X → Y → ℝ≥0∞}
+    (hK : AEMeasurable (Function.uncurry K) (μ.prod ν)) {f : Y → ℝ≥0∞} (hf : AEMeasurable f ν)
+    {A : ℝ≥0∞} (hA : ∀ᵐ x ∂μ, ∫⁻ y, K x y ∂ν ≤ A) :
+    eLpNorm (fun x => ∫⁻ y, K x y * f y ∂ν) ∞ μ ≤ A * eLpNorm f ∞ ν := by
+  have hx : ∀ᵐ x ∂μ, AEMeasurable (K x) ν :=
+    hK.aestronglyMeasurable.prodMk_left.mono fun x hx => hx.aemeasurable
+  have hfy : ∀ᵐ y ∂ν, f y ≤ eLpNorm f ∞ ν := by
+    filter_upwards [ae_le_eLpNormEssSup (f := f) (μ := ν)] with y hy
+    rw [eNorm_eq_self] at hy
+    exact hy.trans eLpNormEssSup_le_eLpNorm_top
+  rw [eLpNorm_exponent_top (aestronglyMeasurable_lintegral_mul hK hf)]
+  refine eLpNormEssSup_le_of_ae_eNorm_bound ?_
+  filter_upwards [hx, hA] with x hx hAx
+  rw [eNorm_eq_self]
+  calc ∫⁻ y, K x y * f y ∂ν ≤ ∫⁻ y, K x y * eLpNorm f ∞ ν ∂ν :=
+        lintegral_mono_ae (hfy.mono fun y hy => by gcongr)
+    _ = (∫⁻ y, K x y ∂ν) * eLpNorm f ∞ ν := lintegral_mul_const'' _ hx
+    _ ≤ A * eLpNorm f ∞ ν := by gcongr
+
+/-- **Schur's test in `[0, ∞]`** for every `1 ≤ p ≤ ∞`: under the row bound `A` and the column
+bound `B`, both almost everywhere, `‖∫ K(·, y) f(y) dν(y)‖_p ≤ A^(1 - 1/p) B^(1/p) ‖f‖_p`, with
+`1/∞ = 0`. For `p < ∞` this is the `p`-th root of
+`MeasureTheory.lintegral_rpow_lintegral_mul_le_of_schur`; for `p = ∞` it is
+`MeasureTheory.eLpNorm_top_lintegral_mul_le_of_schur`. -/
+theorem eLpNorm_lintegral_mul_le_of_schur {p : ℝ≥0∞} (hp : 1 ≤ p) {K : X → Y → ℝ≥0∞}
+    (hK : AEMeasurable (Function.uncurry K) (μ.prod ν)) {f : Y → ℝ≥0∞} (hf : AEMeasurable f ν)
+    {A B : ℝ≥0∞} (hA : ∀ᵐ x ∂μ, ∫⁻ y, K x y ∂ν ≤ A) (hB : ∀ᵐ y ∂ν, ∫⁻ x, K x y ∂μ ≤ B) :
+    eLpNorm (fun x => ∫⁻ y, K x y * f y ∂ν) p μ ≤
+      A ^ (1 - p.toReal⁻¹) * B ^ p.toReal⁻¹ * eLpNorm f p ν := by
+  rcases eq_or_ne p ∞ with rfl | hpt
+  · simpa using eLpNorm_top_lintegral_mul_le_of_schur hK hf hA
+  have hp0 : p ≠ 0 := (zero_lt_one.trans_le hp).ne'
+  have hq : 1 ≤ p.toReal := by simpa using ENNReal.toReal_mono hpt hp
+  have hq0 : 0 < p.toReal := zero_lt_one.trans_le hq
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hpt (aestronglyMeasurable_lintegral_mul hK hf),
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hpt hf.aestronglyMeasurable]
+  simp only [eNorm_eq_self]
+  calc (∫⁻ x, (∫⁻ y, K x y * f y ∂ν) ^ p.toReal ∂μ) ^ (1 / p.toReal)
+      ≤ (A ^ (p.toReal - 1) * B * ∫⁻ y, f y ^ p.toReal ∂ν) ^ (1 / p.toReal) := by
+        gcongr
+        exact lintegral_rpow_lintegral_mul_le_of_schur hq hK hf hA hB
+    _ = A ^ (1 - p.toReal⁻¹) * B ^ p.toReal⁻¹ * (∫⁻ y, f y ^ p.toReal ∂ν) ^ (1 / p.toReal) := by
+        rw [ENNReal.mul_rpow_of_nonneg _ _ (by positivity),
+          ENNReal.mul_rpow_of_nonneg _ _ (by positivity), ← ENNReal.rpow_mul, one_div]
+        congr 3
+        field_simp
+
+/-- **Schur's test** for integral operators on `L_p`, `1 ≤ p ≤ ∞`: for s-finite measures `μ` on
+`X` and `ν` on `Y`, a jointly almost everywhere strongly measurable kernel `K : X → Y → ℂ` with
+the row bound `∫ |K(x, y)| dν(y) ≤ A` for almost every `x` and the column bound
+`∫ |K(x, y)| dμ(x) ≤ B` for almost every `y`, and an almost everywhere strongly measurable `f`,
+`‖∫ K(·, y) f(y) dν(y)‖_p ≤ A^(1 - 1/p) B^(1/p) ‖f‖_p`. The bound `|∫ K f| ≤ ∫ |K| |f|` reduces it
+to `MeasureTheory.eLpNorm_lintegral_mul_le_of_schur`. The statement has the shape of Tau Ceti's
+`TauCeti.eLpNorm_lintegral_mul_le`. -/
+theorem eLpNorm_integral_mul_le_of_schur {p : ℝ≥0∞} (hp : 1 ≤ p) {K : X → Y → ℂ}
+    (hK : AEStronglyMeasurable (Function.uncurry K) (μ.prod ν)) {f : Y → ℂ}
+    (hf : AEStronglyMeasurable f ν) {A B : ℝ≥0∞} (hA : ∀ᵐ x ∂μ, ∫⁻ y, ‖K x y‖ₑ ∂ν ≤ A)
+    (hB : ∀ᵐ y ∂ν, ∫⁻ x, ‖K x y‖ₑ ∂μ ≤ B) :
+    eLpNorm (fun x => ∫ y, K x y * f y ∂ν) p μ ≤
+      A ^ (1 - p.toReal⁻¹) * B ^ p.toReal⁻¹ * eLpNorm f p ν := by
+  have hmeas : AEStronglyMeasurable (fun x => ∫ y, K x y * f y ∂ν) μ :=
+    (hK.mul hf.comp_snd).integral_prod_right'
+  calc eLpNorm (fun x => ∫ y, K x y * f y ∂ν) p μ
+      ≤ eLpNorm (fun x => ∫⁻ y, ‖K x y‖ₑ * ‖f y‖ₑ ∂ν) p μ := by
+        refine eLpNorm_mono_eNorm hmeas fun x => ?_
+        rw [eNorm_eq_self]
+        refine (eNorm_integral_le_lintegral_eNorm _).trans_eq ?_
+        simp_rw [eNorm_mul]
+    _ ≤ A ^ (1 - p.toReal⁻¹) * B ^ p.toReal⁻¹ * eLpNorm (fun y => ‖f y‖ₑ) p ν :=
+        eLpNorm_lintegral_mul_le_of_schur hp (K := fun x y => ‖K x y‖ₑ) hK.aemeasurable.eNorm
+          hf.aemeasurable.eNorm hA hB
+    _ = A ^ (1 - p.toReal⁻¹) * B ^ p.toReal⁻¹ * eLpNorm f p ν := by
+        rw [eLpNorm_eNorm f hf]
+
+end MeasureTheory

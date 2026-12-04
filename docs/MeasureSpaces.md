@@ -23,8 +23,10 @@ Fourier blocks characterise `A^s_q` (`SpectralScheme.memApprox_iff_blockNorm_lt_
 dense embedding `J : V → H` of Hilbert spaces gives such a scheme, from the eigenvectors of
 `J J†` (`CompactDenseEmbedding.spectralScheme`). Orthonormal bases of continuous functions with
 levels (continuous spectral bases), modelled on the eigenfunctions of the Laplacian on a compact
-manifold, enter as a hypothesis. The trigonometric polynomials on the torus and the dyadic step
-functions on `[0, 1)` are the concrete instances of the Nikolskii theory ([The torus](Torus.md),
+manifold, enter as a hypothesis; their smooth spectral multipliers are bounded on every `L_p`,
+`1 ≤ p ≤ ∞`, under a uniform `L_1` bound of their kernels, also a hypothesis. The trigonometric
+polynomials on the torus and the dyadic step functions on `[0, 1)` are the concrete instances of
+the Nikolskii theory ([The torus](Torus.md),
 [Intervals, the cube, splines and wavelets](IntervalCube.md)), and the Fourier basis of the torus is
 the concrete continuous spectral basis. The compact dense embeddings have the Dirichlet, Neumann and
 chart-form eigenbases as instances ([Manifolds and eigenbases](Manifolds.md)). A filtration gives a
@@ -160,6 +162,32 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
   `ContinuousSpectralBasis.memBesov_exists_boundedContinuous_of_localWeyl`). For `s > 0` with
   `2s > D` every `f` with `∑_i (1 + λ(i))^(2s) |⟨e_i, f⟩|² < ∞` has a bounded continuous
   representative (`ContinuousSpectralBasis.exists_continuous_of_localWeyl`).
+* **Spectral multipliers of a continuous spectral basis on `L_p`.** Let `(e_i)` be a continuous
+  spectral basis with representatives `ẽ_i`, and `ν_i ≥ 0` frequencies comparable to the levels,
+  `λ(i) ≤ c (ν_i + 1)` and `ν_i ≤ c (λ(i) + 1)` with `c ≥ 1`
+  (`ContinuousSpectralBasis.FrequencyBound`; for a Laplacian `ν_i = √λ_i`). For `1 ≤ p ≤ ∞`,
+  `f ∈ L_p` has the coefficients `⟨ẽ_i, f⟩ = ∫ conj(ẽ_i) f dμ`
+  (`ContinuousSpectralBasis.spectralCoeff`), and for a compactly supported real `h` and `k ∈ ℕ`
+  the multiplier `T_{h,k} f = ∑_i h(ν_i²/4^k) ⟨ẽ_i, f⟩ ẽ_i` (`ContinuousSpectralBasis.multiplier`)
+  is the integral operator of the kernel `K_{h,k}(x, y) = ∑_i h(ν_i²/4^k) ẽ_i(x) conj(ẽ_i(y))`,
+  with `|K(x, y)| = |K(y, x)|` (`ContinuousSpectralBasis.multiplierBCF_apply`,
+  `ContinuousSpectralBasis.norm_multiplierKernel_symm`); it multiplies the coefficients by
+  `h(ν_i²/4^k)`, its values are diffusion polynomials, and the multipliers at different exponents
+  agree (`ContinuousSpectralBasis.spectralCoeff_multiplier`,
+  `ContinuousSpectralBasis.multiplier_mem_basisScheme`,
+  `ContinuousSpectralBasis.multiplier_inclusion`). Assume the kernel bound: for every smooth
+  compactly supported real `h` there is `C_h < ∞` with `∫ |K_{h,k}(x, y)| dμ(y) ≤ C_h` for all `k`
+  and `x` (the hypothesis `ContinuousSpectralBasis.KernelBound`, a theorem of
+  Coulhon–Kerkyacharian–Petrushev 2012, Theorem 3.4 with Proposition 2.6, and of Mhaskar,
+  arXiv:1612.02368, Theorem 6 and Proposition 4(b), under geometric hypotheses). Then, by Schur's
+  test, `‖T_{h,k}‖_{L_p → L_p} ≤ C_h` for every `k` and every `1 ≤ p ≤ ∞`
+  (`ContinuousSpectralBasis.KernelBound.exists_norm_multiplier_le`); for the smooth cut-off `η`
+  equal to `1` on `[-1, 1]` and `0` outside `(-4, 4)` (`ContinuousSpectralBasis.spectralCutoff`),
+  `T_{η,k} f → f` in `L_p` for `1 ≤ p < ∞`
+  (`ContinuousSpectralBasis.KernelBound.tendsto_multiplier_spectralCutoff`), so the diffusion
+  polynomials are dense in `L_p` (`ContinuousSpectralBasis.KernelBound.dense_basisScheme`); and for
+  every `1 ≤ p ≤ ∞` an element of `L_p` is determined by its coefficients
+  (`ContinuousSpectralBasis.KernelBound.spectralCoeff_injective`).
 * **Martingale differences.** For a filtration `ℱ_0 ≤ ℱ_1 ≤ ⋯` on a finite measure space,
   let `A_n ⊆ L_p` be the `ℱ_⌊log₂ n⌋`-measurable functions (for the dyadic filtration of
   `[0, 1)`, the step functions of the Haar system). If these are dense in `L_p`, then for
@@ -185,6 +213,7 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | Hilbert bases of eigenvectors of compact self-adjoint operators | ✅ | ✗ | `MeasureSpaces/Spectral/CompactEigenbasis` |
 | Compact dense embeddings: singular basis, eigenvalues of `J J†` and the singular value `1`, spectral scheme, Jackson and Bernstein, `(H, J(V))_{θ,q} = A^θ_q`, `A^s_2` by the singular values | ✅ | ✗ | `MeasureSpaces/Spectral/CompactEmbedding` |
 | Continuous spectral bases (hypothesis), `B^s_{2,2} = H^s`, local Weyl bound, Nikolskii for `0 < p ≤ 2`, Besov embeddings for `0 < p ≤ 2`, continuity of `H^s` for `s > D/2` | ✅ | ✗ | `MeasureSpaces/Spectral/ContinuousSpectralBasis`, `MeasureSpaces/Spectral/LocalWeyl` |
+| Spectral multipliers of a continuous spectral basis on `L_p`, `1 ≤ p ≤ ∞`: coefficients, kernels, the kernel bound (hypothesis), uniform bounds by Schur's test, convergence of the cut-off multipliers, density of diffusion polynomials, uniqueness of coefficients | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralMultipliers` |
 | Conditional expectations on `L_p`, filtration schemes (Haar), martingale-difference characterisation | ✅ | ✗ | `MeasureSpaces/Martingales/Filtration` |
 | The conditional expectation onto a countable partition as the average over the cells | ✅ | ✗ | `MeasureSpaces/Martingales/Partition` |
 
