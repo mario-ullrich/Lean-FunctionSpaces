@@ -350,12 +350,12 @@ $\Omega \cap V = \Omega$.
 \lean{Rd.eLpNorm_testFunction_smul_le, Rd.eventually_memLp_of_tendsto,
   Rd.tendsto_integral_testFunction_smul}
 \leanok
-Let $1 \leq p \leq \infty$ and let $\varphi \in \mathcal D(\Omega)$ have support $K$, of Lebesgue
-measure $|K|$.
+Let $1 \leq p \leq \infty$ and let $\varphi \in \mathcal D(\Omega)$ have support $Q$, of Lebesgue
+measure $|Q|$.
 \begin{enumerate}
   \item For every $h$ that is almost everywhere strongly measurable on $\Omega$,
   \[
-    \|\varphi h\|_{L_1(\Omega)} \leq \|\varphi\|_\infty \, |K|^{1 - 1/p} \, \|h\|_{L_p(\Omega)} .
+    \|\varphi h\|_{L_1(\Omega)} \leq \|\varphi\|_\infty \, |Q|^{1 - 1/p} \, \|h\|_{L_p(\Omega)} .
   \]
   \item For every filter, every $h \in L_p(\Omega)$ and all $h_i$ with
   $\|h_i - h\|_{L_p(\Omega)} \to 0$, eventually $h_i \in L_p(\Omega)$ and
@@ -365,9 +365,9 @@ measure $|K|$.
 
 \begin{proof}
 \leanok
-$\varphi h$ vanishes off the compact set $K \subseteq \Omega$, so its $L_1(\Omega)$ norm is that on
-$K$, which is at most $|K|^{1 - 1/p}$ times its $L_p(K)$ norm (H\"older's inequality on the set
-$K$ of finite measure), and $\|\varphi h\|_{L_p(K)} \leq \|\varphi\|_\infty \|h\|_{L_p(\Omega)}$.
+$\varphi h$ vanishes off the compact set $Q \subseteq \Omega$, so its $L_1(\Omega)$ norm is that on
+$Q$, which is at most $|Q|^{1 - 1/p}$ times its $L_p(Q)$ norm (H\"older's inequality on the set
+$Q$ of finite measure), and $\|\varphi h\|_{L_p(Q)} \leq \|\varphi\|_\infty \|h\|_{L_p(\Omega)}$.
 Eventually $\|h_i - h\|_{L_p(\Omega)} < 1$, and then $h_i = (h_i - h) + h \in L_p(\Omega)$. The
 integrals over $V$ are integrals over $\Omega$, and the bound applied to $h_i - h$ gives the
 convergence in $L_1(\Omega)$ of $\varphi h_i$ to $\varphi h$.
@@ -667,9 +667,9 @@ $\chi f$ vanishes outside $B$, and \Cref{lem:bounded-multiplier-lp} bounds it.
   Rd.norm_le_one_of_forall_mem_Icc}
 \leanok
 \begin{enumerate}
-  \item For every compact $K \subseteq V$ and every open $U \supseteq K$ there is a smooth
+  \item For every compact $S \subseteq V$ and every open $U \supseteq S$ there is a smooth
   $\chi \colon V \to [0, 1]$ with compact closed support in $U$ that equals $1$ on a
-  neighbourhood of $K$.
+  neighbourhood of $S$.
   \item For every smooth $\chi \colon V \to \R$ with compact support there are $d_i \geq 0$ with
   $|\partial_{e_i} \chi| \leq d_i$ for every $i \in I$.
   \item Every real function with values in $[0, 1]$ has absolute value at most $1$.
@@ -678,7 +678,7 @@ $\chi f$ vanishes outside $B$, and \Cref{lem:bounded-multiplier-lp} bounds it.
 
 \begin{proof}
 \leanok
-Choose a compact $L$ with $K \subseteq \operatorname{int} L$ and $L \subseteq U$, and an open
+Choose a compact $L$ with $S \subseteq \operatorname{int} L$ and $L \subseteq U$, and an open
 $W \supseteq L$ with compact closure in $U$ (Mathlib's \texttt{exists\_\allowbreak
 compact\_\allowbreak between} and \texttt{exists\_\allowbreak open\_\allowbreak between\_\allowbreak
 and\_\allowbreak isCompact\_\allowbreak closure}). Mathlib's
@@ -717,20 +717,20 @@ The sum of these bounds is at most the right side.
 \lean{Rd.coe_lineDerivOp_toSchwartzMap, Rd.fderiv_conv_apply_eq_conv}
 \leanok
 \uses{lem:conv-derivatives, lem:weak-derivative-convolution-local, lem:weak-derivative-basic}
-Let $K \colon V \to \C$ be smooth with compact support and $v \in V$. Then $K$ is a Schwartz
-function with $\partial_v K = DK(\cdot) \, v$, and for all $h$, $g$ with $g = \partial_v h$
-weakly on $V$,
+Let $\kappa \colon V \to \C$ be smooth with compact support and $v \in V$. Then $\kappa$ is a
+Schwartz function with $\partial_v \kappa = D\kappa(\cdot) \, v$, and for all $h$, $g$ with $g =
+\partial_v h$ weakly on $V$,
 \[
-  D(K * h)(x) \, v = (K * g)(x) \qquad (x \in V) .
+  D(\kappa * h)(x) \, v = (\kappa * g)(x) \qquad (x \in V) .
 \]
 \end{lemma}
 
 \begin{proof}
 \leanok
 A smooth function with compact support is a Schwartz function, and its directional derivative
-as a Schwartz function is $DK(\cdot) v$. The function $h$ is locally integrable
+as a Schwartz function is $D\kappa(\cdot) v$. The function $h$ is locally integrable
 (\Cref{lem:weak-derivative-basic}). By \Cref{lem:conv-derivatives},
-$D(K * h)(x) v = ((\partial_v K) * h)(x)$, which is $(K * g)(x)$ by
+$D(\kappa * h)(x) v = ((\partial_v \kappa) * h)(x)$, which is $(\kappa * g)(x)$ by
 \Cref{lem:weak-derivative-convolution-local} with $\Omega = V$.
 \end{proof}
 
@@ -750,31 +750,31 @@ function with integral $1$ supported in the unit ball, and $\eta_c(x) = c^n \eta
 \begin{enumerate}
   \item For every topological space $X$ with a measure and every locally integrable $u$ on $X$
     with compact support, $u$ is integrable. For every
-    integrable $h$, every $K \subseteq V$ and every $h'$ with $h = h'$ almost everywhere on $K$,
-    $\|\eta_{k+1} * h - h'\|_{L_1(K)} \to 0$ as $k \to \infty$.
+    integrable $h$, every $S \subseteq V$ and every $h'$ with $h = h'$ almost everywhere on $S$,
+    $\|\eta_{k+1} * h - h'\|_{L_1(S)} \to 0$ as $k \to \infty$.
   \item For every open $O \subseteq V$, every $w \in V$, all $f$, $g$ with $g = \partial_w f$
     weakly on $O$ and every smooth real $\chi$ with compact closed support in $O$, the functions
     $\chi f$ and $\chi g + (\partial_w \chi) f$ are integrable on $V$, and
     $\chi g + (\partial_w \chi) f = \partial_w (\chi f)$ weakly on $V$.
-  \item For every open $O \subseteq V$, every compact $K \subseteq O$, every family
+  \item For every open $O \subseteq V$, every compact $S \subseteq O$, every family
     $(w_i)_{i \in J}$ in $V$, every locally integrable $f$ on $O$ and all $g_i$ with
     $g_i = \partial_{w_i} f$ weakly on $O$ for every $i \in J$, there are smooth $u_k$ with
-    compact support ($k \in \N$) such that $\|u_k - f\|_{L_1(K)} \to 0$ and
-    $\|D u_k(\cdot) \, w_i - g_i\|_{L_1(K)} \to 0$ for every $i \in J$.
+    compact support ($k \in \N$) such that $\|u_k - f\|_{L_1(S)} \to 0$ and
+    $\|D u_k(\cdot) \, w_i - g_i\|_{L_1(S)} \to 0$ for every $i \in J$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \leanok
 (1) Such a function is integrable on its compact closed support and zero outside it. The
-mollifications converge to $h$ in $L_1(V)$ (\Cref{thm:approx-identity}), and on $K$, $h = h'$
+mollifications converge to $h$ in $L_1(V)$ (\Cref{thm:approx-identity}), and on $S$, $h = h'$
 almost everywhere. (2) \Cref{lem:weak-derivative-product-cutoff} (3) with $V$ for $O$ and $O$
 for $B$; both
 functions are locally integrable on $V$ (\Cref{lem:weak-derivative-basic}) with compact support,
-so (1) applies. (3) Take $\chi$ of \Cref{lem:smooth-cutoff-compact} for $K \subseteq O$ and
+so (1) applies. (3) Take $\chi$ of \Cref{lem:smooth-cutoff-compact} for $S \subseteq O$ and
 $u_k = \eta_{k+1} * (\chi f)$, which is smooth with compact support (\Cref{lem:conv-derivatives},
 \Cref{lem:dilate}). By \Cref{lem:mollification-weak-derivative} and (2),
-$D u_k(\cdot) \, w_i = \eta_{k+1} * (\chi g_i + (\partial_{w_i} \chi) f)$. On $K$, $\chi = 1$ and
+$D u_k(\cdot) \, w_i = \eta_{k+1} * (\chi g_i + (\partial_{w_i} \chi) f)$. On $S$, $\chi = 1$ and
 $D\chi = 0$, so $\chi f = f$ and $\chi g_i + (\partial_{w_i} \chi) f = g_i$ there, and (1) gives
 both limits.
 \end{proof}
@@ -787,7 +787,7 @@ both limits.
 \leanok
 Let $(X, \mu)$ and $(Y, \nu)$ be measure spaces, $\Phi \colon X \to Y$ measurable with
 $\Phi_* \mu = \nu$, $U \subseteq X$, and $O \subseteq Y$ measurable with $\Phi(U) \subseteq O$.
-Let $E$ be a normed group and $h \colon Y \to E$.
+Let $W$ be a normed group and $h \colon Y \to W$.
 \begin{enumerate}
   \item If $h$ is almost everywhere strongly measurable on $O$, then $h \circ \Phi$ is almost
   everywhere strongly measurable on $U$.
@@ -822,13 +822,13 @@ $\infty$, so the bound holds for every $h$.
     $\Phi \colon V \to V$, every open $\Omega \subseteq V$ and every $v \in V$, the function
     $x \mapsto \sum_{i \in I} \langle D\Phi(x) v, e_i \rangle \, Du(\Phi(x)) \, e_i$ is the weak
     derivative of $u \circ \Phi$ on $\Omega$ in the direction $v$.
-  \item For every $1 \leq p \leq \infty$, every $K \geq 0$, every $K$-Lipschitz
+  \item For every $1 \leq p \leq \infty$, every $M \geq 0$, every $M$-Lipschitz
     $\Phi \colon V \to V$ that preserves Lebesgue measure, every $U \subseteq V$ and every
     measurable $O \subseteq V$ with $\Phi(U) \subseteq O$, every $v \in V$ and all $h_i$
     ($i \in I$),
     \[
       \Bigl\| \sum_{i \in I} \langle D\Phi(\cdot) v, e_i \rangle \, h_i \circ \Phi
-      \Bigr\|_{L_p(U)} \leq K \|v\| \sum_{i \in I} \|h_i\|_{L_p(O)} .
+      \Bigr\|_{L_p(U)} \leq M \|v\| \sum_{i \in I} \|h_i\|_{L_p(O)} .
     \]
 \end{enumerate}
 \end{lemma}
@@ -841,9 +841,9 @@ $u$ with compact support is Lipschitz, hence so is $u \circ \Phi$, and
 Rademacher's theorem (Mathlib's \texttt{LipschitzWith.\allowbreak ae\_\allowbreak
 differentiableAt}) $\Phi$ is differentiable almost everywhere, where (1) applies, and weak
 derivatives only see functions almost everywhere (\Cref{lem:weak-derivative-basic}).
-(3) $\|D\Phi(x)\| \leq K$ for every $x$ (Mathlib's \texttt{norm\_\allowbreak fderiv\_\allowbreak
+(3) $\|D\Phi(x)\| \leq M$ for every $x$ (Mathlib's \texttt{norm\_\allowbreak fderiv\_\allowbreak
 le\_\allowbreak of\_\allowbreak lipschitz}), so
-$|\langle D\Phi(x) v, e_i \rangle| \leq K \|v\|$, and the coefficients are measurable (Mathlib's
+$|\langle D\Phi(x) v, e_i \rangle| \leq M \|v\|$, and the coefficients are measurable (Mathlib's
 \texttt{measurable\_\allowbreak fderiv\_\allowbreak apply\_\allowbreak const}). Minkowski's
 inequality, \Cref{lem:bounded-multiplier-lp} and \Cref{lem:composition-measure-preserving} give
 the bound.
@@ -855,7 +855,7 @@ the bound.
 \leanok
 \uses{lem:weak-derivative-integral, lem:directional-derivatives-commute}
 Let $U \subseteq V$ be open, $v \in V^k$, and let $F$, $G$ be functions such that every compact
-$K \subseteq U$ lies in an open set $U'$ with $G = \partial^v F$ weakly on $U'$. Then
+$S \subseteq U$ lies in an open set $U'$ with $G = \partial^v F$ weakly on $U'$. Then
 $G = \partial^v F$ weakly on $U$.
 \end{lemma}
 
@@ -876,7 +876,7 @@ gives the identity on $U$.
 \uses{lem:mollification-open-set, lem:chain-rule-smooth, lem:composition-measure-preserving,
   lem:weak-derivative-local-to-global, lem:weak-derivative-direction-linear,
   thm:weak-derivative-limits}
-Let $O, U \subseteq V$ be open, $K \geq 0$, $\Phi \colon V \to V$ a $K$-Lipschitz map that
+Let $O, U \subseteq V$ be open, $M \geq 0$, $\Phi \colon V \to V$ an $M$-Lipschitz map that
 preserves Lebesgue measure, and $v \in V$.
 \begin{enumerate}
   \item Let $L \subseteq O$ be compact with $\Phi(U) \subseteq L$, let $f$ be locally integrable
@@ -901,16 +901,16 @@ $G_k(x) = \sum_i \langle D\Phi(x) v, e_i \rangle \, D u_k(\Phi(x)) \, e_i$ is th
 $\partial_v (u_k \circ \Phi)$ on $U$. By \Cref{lem:composition-measure-preserving},
 $\|u_k \circ \Phi - f \circ \Phi\|_{L_1(U)} \leq \|u_k - f\|_{L_1(L)} \to 0$, and by
 \Cref{lem:chain-rule-smooth} (3),
-$\|G_k - G\|_{L_1(U)} \leq K \|v\| \sum_i \|D u_k(\cdot) \, e_i - g_i\|_{L_1(L)} \to 0$. The
+$\|G_k - G\|_{L_1(U)} \leq M \|v\| \sum_i \|D u_k(\cdot) \, e_i - g_i\|_{L_1(L)} \to 0$. The
 same bounds give $f \circ \Phi, G \in L_1(U)$, since $f$ and the $g_i$ are integrable on the
 compact $L \subseteq O$. \Cref{thm:weak-derivative-limits} with $p = r = 1$ gives
 $G = \partial_v (f \circ \Phi)$ weakly on $U$.
 
 (2) The function $f$ is locally integrable on $O$ (\Cref{lem:weak-derivative-direction-linear}).
-By \Cref{lem:weak-derivative-local-to-global} it suffices to treat a compact $K' \subseteq U$. Its
-image $\Phi(K')$ is a compact subset of $O$; choose a compact $L \subseteq O$ with
-$\Phi(K') \subseteq \operatorname{int} L$. The open set $U' = \Phi^{-1}(\operatorname{int} L)$
-contains $K'$, and $\Phi(U') \subseteq L$, so (1) applies on $U'$.
+By \Cref{lem:weak-derivative-local-to-global} it suffices to treat a compact $S' \subseteq U$. Its
+image $\Phi(S')$ is a compact subset of $O$; choose a compact $L \subseteq O$ with
+$\Phi(S') \subseteq \operatorname{int} L$. The open set $U' = \Phi^{-1}(\operatorname{int} L)$
+contains $S'$, and $\Phi(U') \subseteq L$, so (1) applies on $U'$.
 \end{proof}
 
 Measure preservation alone carries the convergence in $L_1(L)$ to the convergence in $L_1(U)$,
@@ -1010,10 +1010,10 @@ Mathlib's \texttt{BesselPotentialSpace.\allowbreak norm\_\allowbreak toLp\_\allo
 \leanok
 \uses{lem:fourier-integrable, lem:fourier-conv, lem:plancherel-l2, lem:conv-op, def:lp-blocks,
   lem:lp-kernels-basic, lem:lp-distribution-determined}
-Let $f \in L_2(V)$. For every integrable $K$ on $V$,
-$\widehat{K * f} = \widehat K \, \widehat f$ almost everywhere and
+Let $f \in L_2(V)$. For every integrable $\kappa$ on $V$,
+$\widehat{\kappa * f} = \widehat \kappa \, \widehat f$ almost everywhere and
 \[
-  \|K * f\|_2^2 = \int_V |\widehat K(\xi)|^2 \, |\widehat f(\xi)|^2 \, d\xi .
+  \|\kappa * f\|_2^2 = \int_V |\widehat \kappa(\xi)|^2 \, |\widehat f(\xi)|^2 \, d\xi .
 \]
 In particular, for every $j \in \N$ the block $\Delta_j f = \psi_j * f$ satisfies
 $\widehat{\Delta_j f} = \widehat{\psi_j} \, \widehat f$ almost everywhere and
@@ -1024,24 +1024,24 @@ $\widehat{\Delta_j f} = \widehat{\psi_j} \, \widehat f$ almost everywhere and
 
 \begin{proof}
 \leanok
-Let first $f = \varphi$ be a Schwartz function. Then $K * \varphi$ is integrable, and for every
+Let first $f = \varphi$ be a Schwartz function. Then $\kappa * \varphi$ is integrable, and for every
 Schwartz function $u$, by \Cref{lem:fourier-integrable} and
-$\widehat{K * \varphi} = \widehat K \, \widehat \varphi$ for integrable functions
+$\widehat{\kappa * \varphi} = \widehat \kappa \, \widehat \varphi$ for integrable functions
 (\Cref{lem:fourier-conv}),
 \[
-  \int \widehat u \, (K * \varphi) = \int u \, \widehat{K * \varphi}
-  = \int u \, \widehat K \, \widehat \varphi .
+  \int \widehat u \, (\kappa * \varphi) = \int u \, \widehat{\kappa * \varphi}
+  = \int u \, \widehat \kappa \, \widehat \varphi .
 \]
-The left side is the Fourier transform of the tempered distribution of $K * \varphi$ applied to
-$u$, which is the tempered distribution of the $L_2$ Fourier transform of $K * \varphi$ applied
-to $u$. So the tempered distributions of the $L_2$ functions $\widehat{K * \varphi}$ and
-$\widehat K \, \widehat \varphi$ agree, and an $L_2$ function is determined by its tempered
+The left side is the Fourier transform of the tempered distribution of $\kappa * \varphi$ applied to
+$u$, which is the tempered distribution of the $L_2$ Fourier transform of $\kappa * \varphi$ applied
+to $u$. So the tempered distributions of the $L_2$ functions $\widehat{\kappa * \varphi}$ and
+$\widehat \kappa \, \widehat \varphi$ agree, and an $L_2$ function is determined by its tempered
 distribution (\Cref{lem:lp-distribution-determined}). Both sides of the identity are continuous
 in $f \in L_2(V)$: the left by
 Young's inequality (\Cref{lem:conv-op}) and \Cref{lem:plancherel-l2}, the right because
-$\widehat K \in L_\infty$ (\Cref{lem:fourier-integrable}). Schwartz functions are dense in
+$\widehat \kappa \in L_\infty$ (\Cref{lem:fourier-integrable}). Schwartz functions are dense in
 $L_2(V)$, so the identity holds for all $f$. The norm identity follows with
-\Cref{lem:plancherel-l2}, and the statements on the blocks are the case $K = \psi_j$.
+\Cref{lem:plancherel-l2}, and the statements on the blocks are the case $\kappa = \psi_j$.
 \end{proof}
 
 \begin{definition}[The Bessel weight]
@@ -1511,13 +1511,13 @@ is the Bessel weight and $J_s u = \mathcal F^{-1}(\langle \cdot \rangle^s \wideh
 potential of a tempered distribution $u$ (\Cref{sec:sobolev-two-littlewood-paley}). An element
 $F$ of Mathlib's bundled Sobolev space $H^1(V) = H^{1,2}(V, \C)$ (\texttt{BesselPotentialSpace})
 is a tempered distribution $u$ together with the $L_2$ function $J_1 u$, and
-$\|F\|_{H^1} = \|J_1 u\|_2$. For $K \in \R$, $B_K$ is the closed ball of radius $K$ around $0$ in
+$\|F\|_{H^1} = \|J_1 u\|_2$. For $R \in \R$, $B_R$ is the closed ball of radius $R$ around $0$ in
 $V$.
 
-The proof of Rellich's theorem truncates in frequency: the part of $F$ with frequencies in $B_K$
+The proof of Rellich's theorem truncates in frequency: the part of $F$ with frequencies in $B_R$
 is a bounded Lipschitz function on $V$, so the truncated operators are compact by the
 Arzel\`a--Ascoli theorem on the compact closure of $\Omega$, and they converge to the
-restriction in operator norm as $K \to \infty$.
+restriction in operator norm as $R \to \infty$.
 
 \begin{theorem}[The inverse Fourier transform on $L_1 \cap L_2$]
 \label{thm:fourier-inverse-l1-l2}
@@ -1553,7 +1553,7 @@ $\int u \, \mathcal F^{-1} h$ for the pointwise inverse transform by
 \uses{def:bessel-weight, lem:bessel-weight-basic}
 \begin{enumerate}
   \item $\langle \xi \rangle^{-1} = (\langle \xi \rangle^1)^{-1} \leq 1$ for every $\xi \in V$.
-  \item If $K > 0$ and $|\xi| \geq K$, then $\langle \xi \rangle^{-1} \leq K^{-1}$.
+  \item If $R > 0$ and $|\xi| \geq R$, then $\langle \xi \rangle^{-1} \leq R^{-1}$.
   \item The multiplication $g \mapsto \langle \cdot \rangle^{-1} g$ is a bounded linear operator
   on $L_2(V)$ of norm at most $1$.
 \end{enumerate}
@@ -1574,13 +1574,13 @@ multiplication by an $L_\infty$ function is bounded on $L_2$ (Mathlib's Hölder 
 \uses{lem:bessel-weight-inverse, lem:plancherel-l2}
 For $F \in H^1(V)$ let
 \[
-  \iota F = \mathcal F^{-1}\bigl(\langle \cdot \rangle^{-1} \widehat{J_1 F}\bigr) \in L_2(V) ,
+  \mathcal L F = \mathcal F^{-1}\bigl(\langle \cdot \rangle^{-1} \widehat{J_1 F}\bigr) \in L_2(V) ,
 \]
-with the Fourier transform of $L_2(V)$. The map $\iota \colon H^1(V) \to L_2(V)$ is a bounded
+with the Fourier transform of $L_2(V)$. The map $\mathcal L \colon H^1(V) \to L_2(V)$ is a bounded
 linear operator.
 \end{definition}
 
-\begin{lemma}[$\iota F$ represents $F$]
+\begin{lemma}[$\mathcal L F$ represents $F$]
 \label{lem:sobolev-one-to-l2}
 \lean{Rd.fourier_toL2, Rd.fourier_toL2_ae_eq, Rd.toTemperedDistribution_toL2,
   Rd.toL2_eq_of_toDistr_eq, Rd.toL2_injective, Rd.norm_toL2_le}
@@ -1589,10 +1589,10 @@ linear operator.
   lem:plancherel-l2, lem:lp-distribution-determined}
 Let $F \in H^1(V)$ be given by the tempered distribution $u$.
 \begin{enumerate}
-  \item The Fourier transform of $\iota F$ is $\langle \cdot \rangle^{-1} \widehat{J_1 u}$, the
-  tempered distribution of $\iota F$ is $u$, and $\|\iota F\|_2 \leq \|F\|_{H^1}$.
-  \item If the tempered distribution of $f \in L_2(V)$ is $u$, then $\iota F = f$.
-  \item The map $\iota \colon H^1(V) \to L_2(V)$ is injective.
+  \item The Fourier transform of $\mathcal L F$ is $\langle \cdot \rangle^{-1} \widehat{J_1 u}$, the
+  tempered distribution of $\mathcal L F$ is $u$, and $\|\mathcal L F\|_2 \leq \|F\|_{H^1}$.
+  \item If the tempered distribution of $f \in L_2(V)$ is $u$, then $\mathcal L F = f$.
+  \item The map $\mathcal L \colon H^1(V) \to L_2(V)$ is injective.
 \end{enumerate}
 \end{lemma}
 
@@ -1601,11 +1601,11 @@ Let $F \in H^1(V)$ be given by the tempered distribution $u$.
 $u = J_{-1}(J_1 u)$, and the Fourier transform of $J_{-1} g$ is $\langle \cdot \rangle^{-1}
 \widehat g$; for $g = J_1 u \in L_2(V)$ this is the tempered distribution of the $L_2$ function
 $\langle \cdot \rangle^{-1} \widehat g$ (\Cref{lem:temperate-weight-lp}), whose inverse Fourier
-transform is $\iota F$. An $L_2$ function is determined by its tempered distribution
-(\Cref{lem:lp-distribution-determined}), and $F$ by $u$, so $\iota$ is injective. By
+transform is $\mathcal L F$. An $L_2$ function is determined by its tempered distribution
+(\Cref{lem:lp-distribution-determined}), and $F$ by $u$, so $\mathcal L$ is injective. By
 \Cref{lem:plancherel-l2} and
 \Cref{lem:bessel-weight-inverse},
-$\|\iota F\|_2 = \|\langle \cdot \rangle^{-1} \widehat{J_1 u}\|_2 \leq \|\widehat{J_1 u}\|_2
+$\|\mathcal L F\|_2 = \|\langle \cdot \rangle^{-1} \widehat{J_1 u}\|_2 \leq \|\widehat{J_1 u}\|_2
 = \|J_1 u\|_2$.
 \end{proof}
 
@@ -1614,11 +1614,11 @@ $\|\iota F\|_2 = \|\langle \cdot \rangle^{-1} \widehat{J_1 u}\|_2 \leq \|\wideha
 \lean{Rd.truncL2, Rd.truncL2_apply}
 \leanok
 \uses{def:sobolev-one-to-l2, lem:indicator-lp}
-Let $K \in \R$. For $F \in H^1(V)$ let
+Let $R \in \R$. For $F \in H^1(V)$ let
 \[
-  T_K F = \mathcal F^{-1}(1_{B_K} \widehat{\iota F}) ,
+  T_R F = \mathcal F^{-1}(1_{B_R} \widehat{\mathcal L F}) ,
 \]
-with the $L_2$ function $\iota F$ of \Cref{def:sobolev-one-to-l2}. The map $T_K$ is a bounded
+with the $L_2$ function $\mathcal L F$ of \Cref{def:sobolev-one-to-l2}. The map $T_R$ is a bounded
 linear operator from $H^1(V)$ to $L_2(V)$.
 \end{definition}
 
@@ -1628,22 +1628,23 @@ linear operator from $H^1(V)$ to $L_2(V)$.
 \leanok
 \uses{def:frequency-truncation, lem:sobolev-one-to-l2, lem:bessel-weight-inverse,
   lem:plancherel-l2}
-For every $K > 0$, $\|\iota F - T_K F\|_2 \leq K^{-1} \|F\|_{H^1}$ for every $F \in H^1(V)$, and
-$\|\iota - T_K\| \leq K^{-1}$. Consequently $T_K \to \iota$ in operator norm as $K \to \infty$.
+For every $R > 0$, $\|\mathcal L F - T_R F\|_2 \leq R^{-1} \|F\|_{H^1}$ for every $F \in H^1(V)$,
+and $\|\mathcal L - T_R\| \leq R^{-1}$. Consequently $T_R \to \mathcal L$ in operator norm as $R \to
+\infty$.
 \end{proposition}
 
 \begin{proof}
 \leanok
-By \Cref{lem:plancherel-l2} and \Cref{lem:sobolev-one-to-l2}, $\|\iota F - T_K F\|_2$ is the
-$L_2$ norm of $1_{V \setminus B_K} \langle \cdot \rangle^{-1} \widehat{J_1 F}$, and
-$\langle \xi \rangle^{-1} \leq K^{-1}$ for $|\xi| > K$ (\Cref{lem:bessel-weight-inverse}).
+By \Cref{lem:plancherel-l2} and \Cref{lem:sobolev-one-to-l2}, $\|\mathcal L F - T_R F\|_2$ is the
+$L_2$ norm of $1_{V \setminus B_R} \langle \cdot \rangle^{-1} \widehat{J_1 F}$, and
+$\langle \xi \rangle^{-1} \leq R^{-1}$ for $|\xi| > R$ (\Cref{lem:bessel-weight-inverse}).
 \end{proof}
 
 \begin{definition}[The square root of the volume of a ball]
 \label{def:ball-volume-sqrt}
 \lean{Rd.ballVolumeSqrt, Rd.ballVolumeSqrt_nonneg}
 \leanok
-For $K \in \R$, $C_K = |B_K|^{1/2} \geq 0$, the square root of the Lebesgue measure of $B_K$.
+For $R \in \R$, $C_R = |B_R|^{1/2} \geq 0$, the square root of the Lebesgue measure of $B_R$.
 \end{definition}
 
 \begin{lemma}[Cauchy--Schwarz on a ball]
@@ -1652,13 +1653,13 @@ For $K \in \R$, $C_K = |B_K|^{1/2} \geq 0$, the square root of the Lebesgue meas
   Rd.integral_norm_indicator_closedBall_le}
 \leanok
 \uses{def:ball-volume-sqrt}
-Let $h \in L_2(V)$ and $K \in \R$. Then $1_{B_K} h$ is integrable and
-$\int |1_{B_K} h| \leq C_K \|h\|_2$, where $C_K = |B_K|^{1/2}$.
+Let $h \in L_2(V)$ and $R \in \R$. Then $1_{B_R} h$ is integrable and
+$\int |1_{B_R} h| \leq C_R \|h\|_2$, where $C_R = |B_R|^{1/2}$.
 \end{lemma}
 
 \begin{proof}
 \leanok
-Hölder's inequality on the finite measure space $B_K$ (Mathlib's
+Hölder's inequality on the finite measure space $B_R$ (Mathlib's
 \texttt{eLpNorm\_\allowbreak le\_\allowbreak eLpNorm\_\allowbreak mul\_\allowbreak rpow\_\allowbreak
 measure\_\allowbreak univ}).
 \end{proof}
@@ -1685,18 +1686,18 @@ one\_\allowbreak le}).
 \leanok
 \uses{lem:fourier-integrable, lem:cauchy-schwarz-ball,
   lem:fourier-character-lipschitz}
-Let $K \in \R$.
+Let $R \in \R$.
 \begin{enumerate}
-  \item Let $g$ be integrable on $V$ with $g(\xi) = 0$ for almost every $\xi$ with $|\xi| > K$.
+  \item Let $g$ be integrable on $V$ with $g(\xi) = 0$ for almost every $\xi$ with $|\xi| > R$.
   Then for all $x, y \in V$,
   \[
-    |\mathcal F^{-1} g(x) - \mathcal F^{-1} g(y)| \leq 2 \pi K |x - y| \int |g| .
+    |\mathcal F^{-1} g(x) - \mathcal F^{-1} g(y)| \leq 2 \pi R |x - y| \int |g| .
   \]
-  \item Let $h \in L_2(V)$ and $C_K = |B_K|^{1/2}$. Then for all $x, y \in V$,
-  $|\mathcal F^{-1}(1_{B_K} h)(x)| \leq C_K \|h\|_2$ and
+  \item Let $h \in L_2(V)$ and $C_R = |B_R|^{1/2}$. Then for all $x, y \in V$,
+  $|\mathcal F^{-1}(1_{B_R} h)(x)| \leq C_R \|h\|_2$ and
   \[
-    |\mathcal F^{-1}(1_{B_K} h)(x) - \mathcal F^{-1}(1_{B_K} h)(y)|
-    \leq 2 \pi \max(K, 0) \, C_K \|h\|_2 \, |x - y| .
+    |\mathcal F^{-1}(1_{B_R} h)(x) - \mathcal F^{-1}(1_{B_R} h)(y)|
+    \leq 2 \pi \max(R, 0) \, C_R \|h\|_2 \, |x - y| .
   \]
 \end{enumerate}
 \end{theorem}
@@ -1704,11 +1705,11 @@ Let $K \in \R$.
 \begin{proof}
 \leanok
 The difference is $\int (e^{2 \pi i \langle \xi, x \rangle} - e^{2 \pi i \langle \xi, y \rangle})
-g(\xi) \, d\xi$, and for $|\xi| \leq K$, \Cref{lem:fourier-character-lipschitz} and the
+g(\xi) \, d\xi$, and for $|\xi| \leq R$, \Cref{lem:fourier-character-lipschitz} and the
 Cauchy--Schwarz inequality give
 $|e^{2 \pi i \langle \xi, x \rangle} - e^{2 \pi i \langle \xi, y \rangle}| \leq
-2 \pi |\langle \xi, x - y \rangle| \leq 2 \pi K |x - y|$. For $g = 1_{B_K} h$, which vanishes for
-$|\xi| > \max(K, 0)$, combine this and \Cref{lem:fourier-integrable} with
+2 \pi |\langle \xi, x - y \rangle| \leq 2 \pi R |x - y|$. For $g = 1_{B_R} h$, which vanishes for
+$|\xi| > \max(R, 0)$, combine this and \Cref{lem:fourier-integrable} with
 \Cref{lem:cauchy-schwarz-ball}.
 \end{proof}
 
@@ -1766,23 +1767,24 @@ bounded. The $L_2(\Omega)$ norm of a function bounded by $c$ is at most $|\Omega
 \leanok
 \uses{def:frequency-truncation, lem:sobolev-one-to-l2, thm:fourier-inverse-l1-l2,
   lem:cauchy-schwarz-ball, thm:band-limited-lipschitz, lem:closure-extension}
-Let $K \in \R$ and $F \in H^1(V)$, and let $C_K = |B_K|^{1/2}$.
+Let $R \in \R$ and $F \in H^1(V)$, and let $C_R = |B_R|^{1/2}$.
 \begin{enumerate}
-  \item $T_K F$ agrees almost everywhere with the function
+  \item $T_R F$ agrees almost everywhere with the function
   \[
-    G(x) = \int e^{2 \pi i \langle \xi, x \rangle} 1_{B_K}(\xi) \widehat{\iota F}(\xi) \, d\xi .
+    G(x)
+      = \int e^{2 \pi i \langle \xi, x \rangle} 1_{B_R}(\xi) \widehat{\mathcal L F}(\xi) \, d\xi .
   \]
   \item If $\|F\|_{H^1} \leq 1$, then there is a bounded continuous function $g$ on
-  $\overline \Omega$ with $|g| \leq C_K$, Lipschitz with constant $2 \pi \max(K, 0) \, C_K$, such
-  that $(T_K F)|_\Omega = \Phi g$.
+  $\overline \Omega$ with $|g| \leq C_R$, Lipschitz with constant $2 \pi \max(R, 0) \, C_R$, such
+  that $(T_R F)|_\Omega = \Phi g$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \leanok
-Let $h = \widehat{\iota F}$. Then $1_{B_K} h$ is integrable (\Cref{lem:cauchy-schwarz-ball}),
-so $T_K F = \mathcal F^{-1}(1_{B_K} h) = G$ almost everywhere (\Cref{thm:fourier-inverse-l1-l2}).
-For $\|F\|_{H^1} \leq 1$, $\|h\|_2 = \|\iota F\|_2 \leq 1$ by \Cref{lem:sobolev-one-to-l2}; let
+Let $h = \widehat{\mathcal L F}$. Then $1_{B_R} h$ is integrable (\Cref{lem:cauchy-schwarz-ball}),
+so $T_R F = \mathcal F^{-1}(1_{B_R} h) = G$ almost everywhere (\Cref{thm:fourier-inverse-l1-l2}).
+For $\|F\|_{H^1} \leq 1$, $\|h\|_2 = \|\mathcal L F\|_2 \leq 1$ by \Cref{lem:sobolev-one-to-l2}; let
 $g$ be the restriction of $G$ to $\overline \Omega$. It has the bound and the Lipschitz constant
 by \Cref{thm:band-limited-lipschitz}, and $G = \tilde g$ on $\overline \Omega \supseteq \Omega$.
 \end{proof}
@@ -1792,7 +1794,7 @@ by \Cref{thm:band-limited-lipschitz}, and $G = \tilde g$ on $\overline \Omega \s
 \lean{Rd.isCompactOperator_restr_truncL2}
 \leanok
 \uses{lem:truncation-restriction-image, lem:lipschitz-totally-bounded, lem:closure-extension}
-Let $K \in \R$. Then $F \mapsto (T_K F)|_\Omega$ is a compact operator from $H^1(V)$ to
+Let $R \in \R$. Then $F \mapsto (T_R F)|_\Omega$ is a compact operator from $H^1(V)$ to
 $L_2(\Omega)$.
 \end{proposition}
 
@@ -1800,7 +1802,7 @@ $L_2(\Omega)$.
 \leanok
 $\overline \Omega$ is compact. By \Cref{lem:truncation-restriction-image}, the image of the
 closed unit ball lies in the image under $\Phi$ of the set of \Cref{lem:lipschitz-totally-bounded}
-with $X = \overline \Omega$, $C = C_K$ and $L = 2 \pi \max(K, 0) \, C_K$, which is totally
+with $X = \overline \Omega$, $C = C_R$ and $L = 2 \pi \max(R, 0) \, C_R$, which is totally
 bounded; $\Phi$ is Lipschitz (\Cref{lem:closure-extension}), so the image of the unit ball is
 totally bounded, and its closure is compact since $L_2(\Omega)$ is complete.
 \end{proof}
@@ -1810,32 +1812,32 @@ totally bounded, and its closure is compact since $L_2(\Omega)$ is complete.
 \lean{Rd.isCompactOperator_restr_toL2, Rd.exists_subseq_tendsto_restr}
 \leanok
 \uses{prop:frequency-truncation-error, prop:truncation-compact}
-Let $\Omega \subseteq V$ be bounded, and let $\iota F \in L_2(V)$ be the $L_2$ function of
+Let $\Omega \subseteq V$ be bounded, and let $\mathcal L F \in L_2(V)$ be the $L_2$ function of
 $F \in H^1(V)$ (\Cref{def:sobolev-one-to-l2}).
 \begin{enumerate}
-  \item The restriction $F \mapsto (\iota F)|_\Omega$ from $H^1(V)$ to $L_2(\Omega)$ is a compact
-  operator.
+  \item The restriction $F \mapsto (\mathcal L F)|_\Omega$ from $H^1(V)$ to $L_2(\Omega)$ is a
+  compact operator.
   \item Let $M \in \R$ and let $(F_n)_n$ be a sequence in $H^1(V)$ with $\|F_n\|_{H^1} \leq M$
   for every $n$. Then there are a strictly increasing $\varphi \colon \N \to \N$ and
-  $u \in L_2(\Omega)$ with $(\iota F_{\varphi(k)})|_\Omega \to u$ in $L_2(\Omega)$.
+  $u \in L_2(\Omega)$ with $(\mathcal L F_{\varphi(k)})|_\Omega \to u$ in $L_2(\Omega)$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
 \leanok
-The operators $F \mapsto (T_K F)|_\Omega$ are compact (\Cref{prop:truncation-compact}) and
-converge in operator norm to $F \mapsto (\iota F)|_\Omega$ as $K \to \infty$, since the
+The operators $F \mapsto (T_R F)|_\Omega$ are compact (\Cref{prop:truncation-compact}) and
+converge in operator norm to $F \mapsto (\mathcal L F)|_\Omega$ as $R \to \infty$, since the
 restriction has norm at most $1$ (\Cref{prop:frequency-truncation-error}). A limit of compact
 operators in operator norm is compact (Mathlib's \texttt{isCompactOperator\_\allowbreak
 of\_\allowbreak tendsto}). The image of the closed ball of radius $M$ has compact closure, so the
-sequence $((\iota F_n)|_\Omega)_n$ has a convergent subsequence.
+sequence $((\mathcal L F_n)|_\Omega)_n$ has a convergent subsequence.
 \end{proof}
 
-By \Cref{lem:sobolev-one-to-l2}, $\iota F$ is $F$ itself, read as an $L_2$ function. The theorem
-holds for every bounded set $\Omega$. On a bounded Lipschitz domain the restriction space
+By \Cref{lem:sobolev-one-to-l2}, $\mathcal L F$ is $F$ itself, read as an $L_2$ function. The
+theorem holds for every bounded set $\Omega$. On a bounded Lipschitz domain the restriction space
 $H^1(\Omega)$ of \Cref{def:sobolev-lipschitz-domain} consists of the restrictions of the
-functions $\iota F$, since $\Sob{1}{2}(V) = H^1(V)$ (\Cref{thm:sobolev-one-two}) and every
-$f \in H^1(V)$ is $\iota F$ for an $F \in H^1(V)$ (\Cref{lem:sobolev-one-to-l2}).
+functions $\mathcal L F$, since $\Sob{1}{2}(V) = H^1(V)$ (\Cref{thm:sobolev-one-two}) and every
+$f \in H^1(V)$ is $\mathcal L F$ for an $F \in H^1(V)$ (\Cref{lem:sobolev-one-to-l2}).
 
 \begin{corollary}[Rellich's theorem by weak gradients]
 \label{cor:rellich-weak-gradient}
@@ -1857,7 +1859,7 @@ $f_{\varphi(k)}|_\Omega \to u$ in $L_2(\Omega)$.
 \leanok
 Weak derivatives on $V$ are derivatives of tempered distributions
 (\Cref{thm:weak-derivative-tempered}), so each $f_n$ lies in $H^1(V)$
-(\Cref{thm:sobolev-one-two}) and $f_n = \iota F_n$ for an $F_n \in H^1(V)$
+(\Cref{thm:sobolev-one-two}) and $f_n = \mathcal L F_n$ for an $F_n \in H^1(V)$
 (\Cref{lem:sobolev-one-to-l2}) with $\|F_n\|_{H^1}^2 \leq M^2$
 (\Cref{cor:weak-gradient-sobolev-norm}). Apply \Cref{thm:rellich-compactness} with the bound
 $|M|$.
@@ -1880,7 +1882,7 @@ $\omega_r(F, t)_p = \sup_{\|h\| \leq t} \|\Delta_h^r F\|_p$, with the $r$-th dif
 $\Delta_h^r$ of step $h$, is the modulus of smoothness of order $r$ (\Cref{def:rd-modulus}).
 
 This section builds the maps between the spaces $H^s(V)$ for every real $s$: the inclusions
-$\iota_{t,s} : H^s(V) \to H^t(V)$ for $t \leq s$, the $L_2$ functions $\iota_s U$ of the
+$\iota_{t,s} : H^s(V) \to H^t(V)$ for $t \leq s$, the $L_2$ functions $\mathcal L_s U$ of the
 elements $U$ of $H^s(V)$ for $s \geq 0$, and the derivatives
 $\partial_v : H^{s+1}(V) \to H^s(V)$, with the exact recursion of the norms, and the
 convolution with an integrable kernel, under which mollification converges. Each map is a
@@ -2001,13 +2003,13 @@ $\|\iota_{t,s} U\|_{H^t} = \|M_{t-s} \widehat{J_s U}\|_2 \leq \|\widehat{J_s U}\
 \lean{Rd.sobolevToL2, Rd.sobolevToL2_apply}
 \leanok
 \uses{def:sobolev-inclusion}
-Let $s \geq 0$. For $U \in H^s(V)$, $\iota_s U = J_0 \iota_{0,s} U \in L_2(V)$ is the $L_2$
+Let $s \geq 0$. For $U \in H^s(V)$, $\mathcal L_s U = J_0 \iota_{0,s} U \in L_2(V)$ is the $L_2$
 function of $\iota_{0,s} U \in H^0(V)$, with the inclusion $\iota_{0,s}$ of
-\Cref{def:sobolev-inclusion}. The map $\iota_s \colon H^s(V) \to L_2(V)$ is a bounded linear
+\Cref{def:sobolev-inclusion}. The map $\mathcal L_s \colon H^s(V) \to L_2(V)$ is a bounded linear
 operator.
 \end{definition}
 
-\begin{lemma}[$\iota_s U$ represents $U$]
+\begin{lemma}[$\mathcal L_s U$ represents $U$]
 \label{lem:sobolev-to-l2}
 \lean{Rd.toTemperedDistribution_sobolevToL2, Rd.besselPotential_sobolevToL2,
   Rd.sobolevToL2_eq_of_toDistr_eq, Rd.sobolevToL2_injective, Rd.norm_sobolevToL2_apply_le,
@@ -2018,32 +2020,32 @@ operator.
   def:sobolev-one-to-l2, lem:sobolev-one-to-l2}
 Let $s \geq 0$.
 \begin{enumerate}
-  \item For every $U \in H^s(V)$, the tempered distribution of $\iota_s U$ is $U$,
-  $J_s \iota_s U = J_s U$ and $\|\iota_s U\|_2 \leq \|U\|_{H^s}$.
+  \item For every $U \in H^s(V)$, the tempered distribution of $\mathcal L_s U$ is $U$,
+  $J_s \mathcal L_s U = J_s U$ and $\|\mathcal L_s U\|_2 \leq \|U\|_{H^s}$.
   \item If $U \in H^s(V)$ and the tempered distribution of $f \in L_2(V)$ is $U$, then
-  $\iota_s U = f$.
-  \item The operator $\iota_s$ is injective, $\iota_1$ is the operator $\iota$ of
-  \Cref{def:sobolev-one-to-l2}, and $\iota_t \iota_{t,s} U = \iota_s U$ for every
+  $\mathcal L_s U = f$.
+  \item The operator $\mathcal L_s$ is injective, $\mathcal L_1$ is the operator $\mathcal L$ of
+  \Cref{def:sobolev-one-to-l2}, and $\mathcal L_t \iota_{t,s} U = \mathcal L_s U$ for every
   $0 \leq t \leq s$ and every $U \in H^s(V)$.
-  \item The operator $\iota_0$ is an isometry of $H^0(V)$ onto $L_2(V)$.
+  \item The operator $\mathcal L_0$ is an isometry of $H^0(V)$ onto $L_2(V)$.
   \item A function $f \in L_2(V)$ lies in $H^s(V)$ as a tempered distribution if and only if
-  $f = \iota_s U$ for some $U \in H^s(V)$.
+  $f = \mathcal L_s U$ for some $U \in H^s(V)$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \leanok
-$J_0$ is the identity, so the tempered distribution of $\iota_s U$ is $\iota_{0,s} U = U$
-(\Cref{lem:sobolev-inclusion}), and $\|\iota_s U\|_2 = \|\iota_{0,s} U\|_{H^0} \leq
+$J_0$ is the identity, so the tempered distribution of $\mathcal L_s U$ is $\iota_{0,s} U = U$
+(\Cref{lem:sobolev-inclusion}), and $\|\mathcal L_s U\|_2 = \|\iota_{0,s} U\|_{H^0} \leq
 \|U\|_{H^s}$. An $L_2$ function is determined by its tempered distribution
 (\Cref{lem:lp-distribution-determined}), and an element of $H^s(V)$ by its distribution; this
-gives the next statements, with \Cref{lem:sobolev-one-to-l2} for $\iota_1 = \iota$. Since
-$\iota_{0,0}$ is the identity (\Cref{lem:sobolev-inclusion}), $\iota_0 U = J_0 U$, and
+gives the next statements, with \Cref{lem:sobolev-one-to-l2} for $\mathcal L_1 = \mathcal L$. Since
+$\iota_{0,0}$ is the identity (\Cref{lem:sobolev-inclusion}), $\mathcal L_0 U = J_0 U$, and
 $U \mapsto J_0 U$ is an isometry of $H^0(V)$ onto $L_2(V)$. A tempered distribution in $H^s(V)$
 is an element $U$ of $H^s(V)$ (Mathlib's
 \texttt{TemperedDistribution.\allowbreak MemSobolev.\allowbreak toBesselPotentialSpace}), and the
-$L_2$ function with the distribution $U$ is $\iota_s U$; conversely the distribution of
-$\iota_s U$ is $U$.
+$L_2$ function with the distribution $U$ is $\mathcal L_s U$; conversely the distribution of
+$\mathcal L_s U$ is $U$.
 \end{proof}
 
 \begin{lemma}[The symbol of $J_{-1} \partial_v$]
@@ -2142,20 +2144,20 @@ $(2\pi)^2 (\langle \xi \rangle^{-1})^2 + \sum_i |m_{e_i}(\xi)|^2 = (2\pi)^2$ for
 \end{proof}
 
 At $s = 0$ the recursion is the identity of \Cref{thm:sobolev-one-two}: $\iota_{0,1} U$ is the
-$L_2$ function $\iota U$, and $\partial_{e_i} U$ the weak derivative.
+$L_2$ function $\mathcal L U$, and $\partial_{e_i} U$ the weak derivative.
 
 \begin{definition}[Convolution in $H^s(V)$]
 \label{def:sobolev-convolution}
 \lean{Rd.sobolevConv, Rd.toLp_sobolevConv}
 \leanok
 \uses{lem:conv-op}
-Let $K \colon V \to \C$ be integrable and $s \in \R$. For $U \in H^s(V)$, $K * U \in H^s(V)$ is
-the element with the $L_2$ function $J_s (K * U) = K * J_s U$. The map $U \mapsto K * U$ is a
-bounded linear operator on $H^s(V)$.
+Let $\kappa \colon V \to \C$ be integrable and $s \in \R$. For $U \in H^s(V)$, $\kappa * U \in
+H^s(V)$ is the element with the $L_2$ function $J_s (\kappa * U) = \kappa * J_s U$. The map $U
+\mapsto \kappa * U$ is a bounded linear operator on $H^s(V)$.
 \end{definition}
 
 It is bounded since $U \mapsto J_s U$ is an isometry of $H^s(V)$ onto $L_2(V)$ and
-$\|K * g\|_2 \leq \|K\|_1 \|g\|_2$ (\Cref{lem:conv-op}).
+$\|\kappa * g\|_2 \leq \|\kappa\|_1 \|g\|_2$ (\Cref{lem:conv-op}).
 
 \begin{lemma}[Convolution acts on the $L_2$ functions]
 \label{lem:sobolev-convolution-l2}
@@ -2163,23 +2165,24 @@ $\|K * g\|_2 \leq \|K\|_1 \|g\|_2$ (\Cref{lem:conv-op}).
 \leanok
 \uses{def:sobolev-convolution, thm:convolution-theorem-l2, lem:sobolev-inclusion,
   def:sobolev-to-l2}
-Let $K$ be integrable on $V$.
+Let $\kappa$ be integrable on $V$.
 \begin{enumerate}
-  \item For every $s \in \R$ and every $U \in H^s(V)$, the Fourier transform of $J_s (K * U)$ is
-  $\hat K \, \widehat{J_s U}$ almost everywhere.
-  \item For every $s \geq 0$ and every $U \in H^s(V)$, $\iota_s (K * U) = K * \iota_s U$.
+  \item For every $s \in \R$ and every $U \in H^s(V)$, the Fourier transform of $J_s (\kappa * U)$
+  is $\hat \kappa \, \widehat{J_s U}$ almost everywhere.
+  \item For every $s \geq 0$ and every $U \in H^s(V)$, $\mathcal L_s (\kappa * U) = \kappa *
+  \mathcal L_s U$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \leanok
 The first statement is the convolution theorem on $L_2$ (\Cref{thm:convolution-theorem-l2}).
-For every $W \in H^s(V)$ the Fourier transform of $\iota_s W = J_0 \iota_{0,s} W$ is
+For every $W \in H^s(V)$ the Fourier transform of $\mathcal L_s W = J_0 \iota_{0,s} W$ is
 $\langle \cdot \rangle^{-s} \widehat{J_s W}$ almost everywhere (\Cref{lem:sobolev-inclusion}).
-Hence $\iota_s (K * U)$ and, by the convolution theorem, $K * \iota_s U$ both have the Fourier
-transform $\hat K \langle \cdot \rangle^{-s} \widehat{J_s U}$ almost everywhere, and the Fourier
-transform of $L_2(V)$ is injective (Mathlib's \texttt{FourierTransform.\allowbreak
-fourierInv\_\allowbreak fourier\_\allowbreak eq}).
+Hence $\mathcal L_s (\kappa * U)$ and, by the convolution theorem, $\kappa * \mathcal L_s U$ both
+have the Fourier transform $\hat \kappa \langle \cdot \rangle^{-s} \widehat{J_s U}$ almost
+everywhere, and the Fourier transform of $L_2(V)$ is injective (Mathlib's
+\texttt{FourierTransform.\allowbreak fourierInv\_\allowbreak fourier\_\allowbreak eq}).
 \end{proof}
 
 \begin{theorem}[Mollification in $H^s(V)$]
@@ -2210,22 +2213,22 @@ proved there through the weak derivatives.
   thm:sobolev-two-triebel-lizorkin, lem:sobolev-to-l2, lem:bessel-space-enorm}
 Let $s \geq 0$ and $r \in \N$, and for $F \in L_2(V)$ let
 \[
-  N_{s,r}(F) = \|F\|_2 + \|(2^{ks} \omega_r(F, 2^{-k})_2)_k\|_{\ell_2} .
+  \mathcal B_{s,r}(F) = \|F\|_2 + \|(2^{ks} \omega_r(F, 2^{-k})_2)_k\|_{\ell_2} .
 \]
 \begin{enumerate}
   \item If $0 < s < r$, there is a constant $C_{s,r} < \infty$, depending only on $n$, $s$ and
-    $r$, such that $N_{s,r}(\iota_s U) \leq C_{s,r} \|U\|$ for every $U \in H^s(V)$.
+    $r$, such that $\mathcal B_{s,r}(\mathcal L_s U) \leq C_{s,r} \|U\|$ for every $U \in H^s(V)$.
   \item There is a constant $C'_{s,r} < \infty$, depending only on $n$, $s$ and $r$, such that
-    $\|U\| \leq C'_{s,r} N_{s,r}(\iota_s U)$ for every $U \in H^s(V)$.
+    $\|U\| \leq C'_{s,r} \mathcal B_{s,r}(\mathcal L_s U)$ for every $U \in H^s(V)$.
 \end{enumerate}
 \end{theorem}
 
 The constants have one factor for each step of the proof:
 \[
-  C_{s,r} = K_{s,r} \cdot 2 (1 - 2^{-s})^{-1} \cdot (2 \cdot 4^s)^{1/2}, \qquad
+  C_{s,r} = B_{s,r} \cdot 2 (1 - 2^{-s})^{-1} \cdot (2 \cdot 4^s)^{1/2}, \qquad
   C'_{s,r} = (2 \cdot 5^s)^{1/2} \cdot 8 \cdot 8^s \, \|\Phi\|_1 \, D_{s,r} .
 \]
-$K_{s,r}$ and $D_{s,r}$ are the constants of the inverse and the direct direction of
+$B_{s,r}$ and $D_{s,r}$ are the constants of the inverse and the direct direction of
 \Cref{thm:modulus-coincidence} for the band-limited scheme with the moduli of order $r$
 (\Cref{thm:rd-besov}) at smoothness $s$; they compare the moduli with the approximation norm of
 $A^s_2$. The factors $2 (1 - 2^{-s})^{-1}$ and $8 \cdot 8^s \|\Phi\|_1$, with the kernel $\Phi$
@@ -2235,15 +2238,15 @@ $H^s(V)$ (\Cref{thm:sobolev-two-triebel-lizorkin}).
 
 \begin{proof}
 \leanok
-$J_s \iota_s U$ is the $L_2$ function of $U$ (\Cref{lem:sobolev-to-l2}), of norm $\|U\|$
-(\Cref{lem:bessel-space-enorm}). For the first bound, the left side is at most $K_{s,r}$ times
-the approximation norm of $\iota_s U$ in $A^s_2$ of the band-limited scheme
+$J_s \mathcal L_s U$ is the $L_2$ function of $U$ (\Cref{lem:sobolev-to-l2}), of norm $\|U\|$
+(\Cref{lem:bessel-space-enorm}). For the first bound, the left side is at most $B_{s,r}$ times
+the approximation norm of $\mathcal L_s U$ in $A^s_2$ of the band-limited scheme
 (\Cref{thm:modulus-coincidence}), which is at most
-$2 (1 - 2^{-s})^{-1} \|\iota_s U\|_{F^s_{2,2}}$ (\Cref{thm:tl-besov-sandwich}), and
-$\|\iota_s U\|_{F^s_{2,2}} \leq (2 \cdot 4^s)^{1/2} \|J_s \iota_s U\|_2$
-(\Cref{thm:sobolev-two-triebel-lizorkin}). For the second, $\|J_s \iota_s U\|_2 \leq
-(2 \cdot 5^s)^{1/2} \|\iota_s U\|_{F^s_{2,2}}$ (\Cref{thm:sobolev-two-triebel-lizorkin}), which
-is at most $8 \cdot 8^s \, \|\Phi\|_1$ times the approximation norm of $\iota_s U$ in $A^s_2$
+$2 (1 - 2^{-s})^{-1} \|\mathcal L_s U\|_{F^s_{2,2}}$ (\Cref{thm:tl-besov-sandwich}), and
+$\|\mathcal L_s U\|_{F^s_{2,2}} \leq (2 \cdot 4^s)^{1/2} \|J_s \mathcal L_s U\|_2$
+(\Cref{thm:sobolev-two-triebel-lizorkin}). For the second, $\|J_s \mathcal L_s U\|_2 \leq
+(2 \cdot 5^s)^{1/2} \|\mathcal L_s U\|_{F^s_{2,2}}$ (\Cref{thm:sobolev-two-triebel-lizorkin}), which
+is at most $8 \cdot 8^s \, \|\Phi\|_1$ times the approximation norm of $\mathcal L_s U$ in $A^s_2$
 (\Cref{thm:tl-besov-sandwich}), which is at most $D_{s,r}$ times the right side without
 $C'_{s,r}$ (\Cref{thm:modulus-coincidence}).
 \end{proof}
@@ -2251,7 +2254,7 @@ $C'_{s,r}$ (\Cref{thm:modulus-coincidence}).
 The second bound is informative for $s < r$: for $r \leq s$ its right side is infinite unless
 $U = 0$. At $s = 1$ and $r = 2$ the constants $C_{1,2}$ and $C'_{1,2}$ are the constants $C_1$
 and $C_2$ of \Cref{thm:sobolev-one-besov-constant} and \Cref{thm:besov-sobolev-one-constant},
-which state the two bounds for the operator $\iota = \iota_1$.
+which state the two bounds for the operator $\mathcal L = \mathcal L_1$.
 
 \begin{lemma}[$\Besov{s}{2}{2}$ functions in $H^s(V)$]
 \label{lem:sobolev-from-differences}
@@ -2260,14 +2263,14 @@ which state the two bounds for the operator $\iota = \iota_1$.
 \uses{thm:rd-besov, cor:sobolev-two-besov, lem:sobolev-to-l2}
 Let $s > 0$, let $r$ be an integer with $s < r$, and let $F \in L_2(V)$ with
 $\|F\|_2 + \|(2^{ks} \omega_r(F, 2^{-k})_2)_k\|_{\ell_2} < \infty$. Then there is $U \in H^s(V)$
-with $\iota_s U = F$.
+with $\mathcal L_s U = F$.
 \end{lemma}
 
 \begin{proof}
 \leanok
 $F$ lies in the approximation space $A^s_2$ of the band-limited scheme (\Cref{thm:rd-besov}),
 hence in $H^s(V)$ (\Cref{cor:sobolev-two-besov}); let $U$ be the element of $H^s(V)$ with the
-tempered distribution $F$. Then $\iota_s U = F$ (\Cref{lem:sobolev-to-l2}).
+tempered distribution $F$. Then $\mathcal L_s U = F$ (\Cref{lem:sobolev-to-l2}).
 \end{proof}
 
 \begin{lemma}[Smooth cut-offs in $H^s(V)$]
@@ -2277,17 +2280,17 @@ tempered distribution $F$. Then $\iota_s U = F$ (\Cref{lem:sobolev-to-l2}).
 \uses{lem:sobolev-to-l2, thm:sobolev-besov-constants, lem:sobolev-from-differences,
   thm:multipliers, lem:product-modulus, lem:resolution-of-unity}
 Let $s \geq 0$, let $\chi \colon V \to \R$ be smooth with compact support, and $U \in H^s(V)$.
-Then there is $W \in H^s(V)$ with $\iota_s W = \chi \, \iota_s U$.
+Then there is $W \in H^s(V)$ with $\mathcal L_s W = \chi \, \mathcal L_s U$.
 \end{lemma}
 
 \begin{proof}
 \leanok
-At $s = 0$, $\iota_0$ maps $H^0(V)$ onto $L_2(V)$ (\Cref{lem:sobolev-to-l2}). For $s > 0$ let
-$r = \lfloor s \rfloor + 1 > s$. Then $\|\iota_s U\|_2 + \|(2^{ks} \omega_r(\iota_s U,
+At $s = 0$, $\mathcal L_0$ maps $H^0(V)$ onto $L_2(V)$ (\Cref{lem:sobolev-to-l2}). For $s > 0$ let
+$r = \lfloor s \rfloor + 1 > s$. Then $\|\mathcal L_s U\|_2 + \|(2^{ks} \omega_r(\mathcal L_s U,
 2^{-k})_2)_k\|_{\ell_2} < \infty$ (\Cref{thm:sobolev-besov-constants}). The derivatives of
 $\chi$ up to order $r$ are bounded (\Cref{lem:resolution-of-unity}), so the same quantity of
-$\chi \, \iota_s U$ is finite (\Cref{thm:multipliers}), and $\chi \, \iota_s U = \iota_s W$ for
-some $W \in H^s(V)$ (\Cref{lem:sobolev-from-differences}).
+$\chi \, \mathcal L_s U$ is finite (\Cref{thm:multipliers}), and $\chi \, \mathcal L_s U =
+\mathcal L_s W$ for some $W \in H^s(V)$ (\Cref{lem:sobolev-from-differences}).
 \end{proof}
 
 At $s = 1$ this is part of \Cref{lem:sobolev-one-products}.
@@ -2307,8 +2310,8 @@ At $s = 1$ this is part of \Cref{lem:sobolev-one-products}.
   \]
   \item For every $1/2 < s < 2$ and every $U \in H^s(V)$,
   \[
-    \|\iota_s U\|_2 + \|(2^{k((s - 1/2) + 1/2)} \omega_2(\iota_s U, 2^{-k})_2)_k\|_{\ell_2}
-    < \infty .
+    \|\mathcal L_s U\|_2
+      + \|(2^{k((s - 1/2) + 1/2)} \omega_2(\mathcal L_s U, 2^{-k})_2)_k\|_{\ell_2} < \infty .
   \]
 \end{enumerate}
 \end{lemma}
@@ -2380,10 +2383,10 @@ $\partial_v f = h$ as distributions on $\Omega$.
 \uses{def:weak-line-derivative, def:dyadic-cells, lem:weak-derivative-basic,
   lem:weak-derivative-direction-linear}
 \begin{enumerate}
-  \item For every real vector space $E$ with derivatives $\partial_v \colon E \to E$ ($v \in V$)
+  \item For every real vector space $X$ with derivatives $\partial_v \colon X \to X$ ($v \in V$)
     that are additive and real homogeneous both in $v$ and in their argument, every finite set
     $J$, all $b_j \in V$ ($j \in J$), every $k \in \N$, all $c_{l,j} \in \R$ ($l < k$, $j \in J$)
-    and every $T \in E$,
+    and every $T \in X$,
     \[
       \partial^v T = \sum_{i \in J^k} \Bigl(\prod_{l < k} c_{l, i_l}\Bigr)
         \partial_{b_{i_0}} \cdots \partial_{b_{i_{k-1}}} T
@@ -2631,7 +2634,7 @@ kernels (\Cref{def:psi-dual}) form Calder\'on--Zygmund families as well.
 \label{lem:fourier-iterated-derivative}
 \lean{SchwartzMap.fourier_iteratedLineDerivOp_apply}
 \leanok
-Let $E$ be a complex normed space, $G \colon V \to E$ a Schwartz function, $k \in \N$ and
+Let $X$ be a complex normed space, $G \colon V \to X$ a Schwartz function, $k \in \N$ and
 $w \in V^k$. Then for every $\xi \in V$,
 \[
   \widehat{\partial^w G}(\xi) = \Bigl( \prod_{l < k} 2\pi i \langle \xi, w_l \rangle \Bigr)
@@ -3004,8 +3007,8 @@ satisfies $\sum_j |\widehat{\theta_j}(\xi)|^2 \leq B$ and H\"ormander's conditio
 constant $H$ (\Cref{def:cz-family}).
 
 This section writes the difference $m_2 - m$ of two dilates of a smooth function $m$ as a
-divergence $\sum_i \partial_{e_i} K_i$ of smooth kernels that vanish where $m$ vanishes along the
-rays from the origin, with mean zero when the first moments of $m$ vanish. Dilates of a
+divergence $\sum_i \partial_{e_i} \kappa_i$ of smooth kernels that vanish where $m$ vanishes along
+the rays from the origin, with mean zero when the first moments of $m$ vanish. Dilates of a
 mean-zero Schwartz function form a Calder\'on--Zygmund family, so the divergence kernels carry
 the strong type of \Cref{thm:vector-valued-strong-type}.
 
@@ -3018,14 +3021,14 @@ the strong type of \Cref{thm:vector-valued-strong-type}.
   intervalIntegral.contDiff_parametric_intervalIntegral_of_contDiff_aux,
   intervalIntegral.contDiff_parametric_intervalIntegral_of_contDiff}
 \leanok
-Let $H$ be a finite-dimensional real normed space, $E$ a real normed space and $a, b \in \R$.
+Let $H$ be a finite-dimensional real normed space, $X$ a real normed space and $a, b \in \R$.
 \begin{enumerate}
-  \item Let $F \colon H \times \R \to E$ be continuously differentiable and $x_0, v \in H$. Then
+  \item Let $F \colon H \times \R \to X$ be continuously differentiable and $x_0, v \in H$. Then
   the function $x \mapsto \int_a^b F(x, t) \, dt$ is differentiable at $x_0$ with
   \[
     D\Bigl(\int_a^b F(\cdot, t) \, dt\Bigr)(x_0) \, v = \int_a^b D_x F(x_0, t) \, v \, dt .
   \]
-  \item If $F \colon H \times \R \to E$ is smooth, then $x \mapsto \int_a^b F(x, t) \, dt$ is
+  \item If $F \colon H \times \R \to X$ is smooth, then $x \mapsto \int_a^b F(x, t) \, dt$ is
   smooth.
 \end{enumerate}
 \end{lemma}
@@ -3036,10 +3039,10 @@ The partial derivative $(x, t) \mapsto D_x F(x, t)$ is continuous, hence bounded
 set $\bar B(x_0, 1) \times [a, b]$, and Mathlib's differentiation under the integral sign
 with a dominating bound gives the derivative. For smooth $F$ the derivative is again a
 parametric integral, of the smooth function
-$D_x F$ with values in the bounded linear maps $H \to E$, so the parametric integral is
+$D_x F$ with values in the bounded linear maps $H \to X$, so the parametric integral is
 $k$ times continuously differentiable for every $k$, by induction on $k$. The induction runs
-through the spaces $E$, $L(H, E)$, $L(H, L(H, E))$, \dots, which Lean needs in one universe; a
-lift of $E$ to the universe of $H$ provides it.
+through the spaces $X$, $L(H, X)$, $L(H, L(H, X))$, \dots, which Lean needs in one universe; a
+lift of $X$ to the universe of $H$ provides it.
 \end{proof}
 
 Mathlib has the derivative under the integral sign and the continuity of parametric integrals;
@@ -3080,7 +3083,8 @@ $D(m_{e^s})(x) \, x$.
 Let $m \colon V \to \C$ and $w \in V$. The \emph{dilation average} of $m$ and the
 \emph{divergence kernel} of $m$ in the direction $w$ are
 \[
-  A_m(x) = \int_0^{\log 2} m_{e^s}(x) \, ds , \qquad K^m_w(x) = \langle w, x \rangle \, A_m(x) ,
+  A_m(x) = \int_0^{\log 2} m_{e^s}(x) \, ds , \qquad \kappa^m_w(x)
+    = \langle w, x \rangle \, A_m(x) ,
 \]
 with the dilates $m_{e^s}(x) = e^{ns} m(e^s x)$.
 \end{definition}
@@ -3108,7 +3112,7 @@ Substitute $t = e^s$, $dt = e^s \, ds$.
 \leanok
 \uses{def:divergence-kernel, lem:parametric-integral-smooth, lem:exponential-dilation}
 \begin{enumerate}
-  \item If $m \colon V \to \C$ is smooth and $w \in V$, then $A_m$ and $K^m_w$ are smooth.
+  \item If $m \colon V \to \C$ is smooth and $w \in V$, then $A_m$ and $\kappa^m_w$ are smooth.
   \item If $m \colon V \to \C$ is continuously differentiable, then $A_m$ is differentiable.
 \end{enumerate}
 \end{lemma}
@@ -3128,8 +3132,8 @@ $(x, s) \mapsto m_{e^s}(x)$ is as smooth as $m$ (\Cref{lem:exponential-dilation}
 Let $m \colon V \to \C$ and $w \in V$.
 \begin{enumerate}
   \item If $x \in V$ and $m(t x) = 0$ for every $t \in [1, 2]$, then $A_m(x) = 0$ and
-  $K^m_w(x) = 0$.
-  \item If $R \in \R$ and $m$ vanishes outside the closed ball $\bar B(0, R)$, then $K^m_w$
+  $\kappa^m_w(x) = 0$.
+  \item If $R \in \R$ and $m$ vanishes outside the closed ball $\bar B(0, R)$, then $\kappa^m_w$
   vanishes outside $\bar B(0, R)$ and has compact support.
 \end{enumerate}
 \end{lemma}
@@ -3162,7 +3166,7 @@ the closure of this set, and $S$ is closed.
 \leanok
 \uses{lem:divergence-kernel-smooth, lem:divergence-kernel-support}
 Let $m \colon V \to \C$ be smooth and vanish outside a ball, and let $w \in V$. The divergence
-kernel $K^m_w$, smooth with compact support, is a Schwartz function.
+kernel $\kappa^m_w$, smooth with compact support, is a Schwartz function.
 \end{definition}
 
 \begin{lemma}[The divergence of $x A(x)$]
@@ -3197,16 +3201,16 @@ and $\sum_j \langle b_j, x \rangle b_j = x$.
   lem:divergence-kernel-smooth, def:divergence-schwartz, lem:derivative-dilate,
   lem:radial-divergence}
 Let $m \colon V \to \C$ be continuously differentiable, with the dilation average $A_m$ and the
-divergence kernels $K^m_w$ of \Cref{def:divergence-kernel}.
+divergence kernels $\kappa^m_w$ of \Cref{def:divergence-kernel}.
 \begin{enumerate}
   \item For every $x \in V$,
   \[
-    m_2(x) - m(x) = n \, A_m(x) + D A_m(x) \, x = \sum_{i \in I} \partial_{e_i} K^m_{e_i}(x) .
+    m_2(x) - m(x) = n \, A_m(x) + D A_m(x) \, x = \sum_{i \in I} \partial_{e_i} \kappa^m_{e_i}(x) .
   \]
   \item If $m$ is smooth and vanishes outside a ball, then for every $c \neq 0$ and every
   $x \in V$,
   \[
-    \sum_{i \in I} \partial_{e_i} \bigl(K^m_{e_i}\bigr)_c (x) = c \, (m_2 - m)_c(x) .
+    \sum_{i \in I} \partial_{e_i} \bigl(\kappa^m_{e_i}\bigr)_c (x) = c \, (m_2 - m)_c(x) .
   \]
 \end{enumerate}
 \end{theorem}
@@ -3218,9 +3222,9 @@ $D A_m(x) \, x = \int_0^{\log 2} D(m_{e^s})(x) \, x \, ds$,
 so by \Cref{lem:exponential-dilation} $n A_m(x) + D A_m(x) \, x$ is the integral of the
 derivative of $s \mapsto m_{e^s}(x)$ over $[0, \log 2]$, which is
 $m_2(x) - m_1(x) = m_2(x) - m(x)$ by the fundamental theorem of calculus, and
-$\sum_i \partial_{e_i} K^m_{e_i}(x) = n A_m(x) + D A_m(x) \, x$ by \Cref{lem:radial-divergence}.
-The second identity follows with $\partial_w (G_c) = c \, (\partial_w G)_c$
-(\Cref{lem:derivative-dilate}).
+$\sum_i \partial_{e_i} \kappa^m_{e_i}(x) = n A_m(x) + D A_m(x) \, x$ by
+\Cref{lem:radial-divergence}. The second identity follows with
+$\partial_w (G_c) = c \, (\partial_w G)_c$ (\Cref{lem:derivative-dilate}).
 \end{proof}
 
 \begin{lemma}[The local means kernels as dilation differences]
@@ -3246,7 +3250,7 @@ $k_{j+1} = m_{2^{j+1}} - m_{2^j}$, and $(m_2)_{2^j} = m_{2^{j+1}}$ (\Cref{lem:di
 \leanok
 \uses{def:divergence-kernel, lem:first-moments-dilate}
 Let $m \colon V \to \C$ be continuous and vanish outside a ball, and let $w \in V$ with
-$\int_V \langle w, x \rangle \, m(x) \, dx = 0$. Then $\int_V K^m_w = 0$.
+$\int_V \langle w, x \rangle \, m(x) \, dx = 0$. Then $\int_V \kappa^m_w = 0$.
 \end{lemma}
 
 \begin{proof}
@@ -3255,7 +3259,7 @@ The function $(x, s) \mapsto \langle w, x \rangle m_{e^s}(x)$ is continuous and 
 $s \in [0, \log 2]$ outside the compact set $\bar B(0, R) \times [0, \log 2]$, so it is
 integrable on
 $V \times (0, \log 2]$, and Fubini's theorem gives
-$\int K^m_w = \int_0^{\log 2} \int_V \langle w, x \rangle m_{e^s}(x) \, dx \, ds
+$\int \kappa^m_w = \int_0^{\log 2} \int_V \langle w, x \rangle m_{e^s}(x) \, dx \, ds
 = \int_0^{\log 2} e^{-s} \cdot 0 \, ds = 0$ by \Cref{lem:first-moments-dilate}.
 \end{proof}
 
@@ -3311,7 +3315,7 @@ $|\langle x, \xi \rangle| \leq \|x\| \|\xi\|$.
   $A_{k,l} = \sup_x \|x\|^k \|D^l G(x)\|$ of $G$ (\Cref{def:hormander-const}).
   \item Let $m \colon V \to \C$ be smooth and vanish outside a ball, and let $w \in V$ with
   $\int_V \langle w, x \rangle \, m(x) \, dx = 0$. Then the dilates
-  $\bigl((K^m_w)_{2^j}\bigr)_{j \in \N}$ of the divergence kernel $K^m_w$ form a
+  $\bigl((\kappa^m_w)_{2^j}\bigr)_{j \in \N}$ of the divergence kernel $\kappa^m_w$ form a
   Calder\'on--Zygmund family.
 \end{enumerate}
 \end{theorem}
@@ -3378,7 +3382,7 @@ $\Sob{m}{p}(V) = \TL{m}{p}{2}$ is classical; see Triebel~\cite{Triebel}.
 Let $1 < p < \infty$, $m \in \N$ and $\alpha$ a multi-index of length $m$, with the seminorm
 bounds $A^\alpha$ of the derivative family (\Cref{def:derivative-family}). Then
 \[
-  K_{V,p,\alpha} = S_{V,p}\bigl(2, 4 H_{A^\alpha}\bigr) ,
+  \tilde C_{V,p,\alpha} = S_{V,p}\bigl(2, 4 H_{A^\alpha}\bigr) ,
 \]
 with the strong type constant $S_{V,p}$ of \Cref{def:cz-const} and the H\"ormander constant
 $H_{A^\alpha}$ of \Cref{def:hormander-const}. It is finite.
@@ -3429,7 +3433,7 @@ $2^{jm} |(\psi_{j+1} * f)(x)| \leq \sum_\alpha |(\theta^\alpha_j * g_\alpha)(x)|
 \uses{lem:blocks-as-derivative-convolutions, def:sobolev-to-tl-const, thm:cz-family-derivative,
   thm:vector-valued-strong-type, lem:tl-pointwise-blocks, lem:mixed-norm-tools,
   def:weak-line-derivative, lem:weak-derivative-basic}
-Let $n \geq 1$, $1 < p < \infty$ and $m \in \N$, let $K_{V,p,\alpha}$ be the constants of
+Let $n \geq 1$, $1 < p < \infty$ and $m \in \N$, let $\tilde C_{V,p,\alpha}$ be the constants of
 \Cref{def:sobolev-to-tl-const}, and let $\Phi$ be the kernel of \Cref{def:lp-kernels}, so that
 $\psi_0 = \Phi$.
 \begin{enumerate}
@@ -3437,11 +3441,11 @@ $\psi_0 = \Phi$.
   $g_\alpha \in L_p(V)$ be the weak derivative $\partial^{e_\alpha} f$ on $V$. Then
   \[
     \bigl\| \|(2^{(j+1)m} |(\psi_{j+1} * f)(x)|)_j\|_{\ell_2} \bigr\|_p
-    \leq 2^m \sum_\alpha K_{V,p,\alpha} \|g_\alpha\|_p
+    \leq 2^m \sum_\alpha \tilde C_{V,p,\alpha} \|g_\alpha\|_p
   \]
   and
   \[
-    \|f\|_{\TL{m}{p}{2}} \leq \|\Phi\|_1 \, \|f\|_p + 2^m \sum_\alpha K_{V,p,\alpha} \,
+    \|f\|_{\TL{m}{p}{2}} \leq \|\Phi\|_1 \, \|f\|_p + 2^m \sum_\alpha \tilde C_{V,p,\alpha} \,
     \|g_\alpha\|_p .
   \]
   In particular, $f \in \TL{m}{p}{2}$.
@@ -3511,9 +3515,9 @@ and the lemma bounds $\sum_{j \in t} \theta_j * (c_j \, \psi_j * f)$ by the weig
 \leanok
 \uses{def:triebel-lizorkin, thm:young, lem:weighted-block-tails, lem:tl-pointwise-blocks,
   lem:mixed-norm-tools}
-Let $\sigma$ be real, $f \in L_p(V)$, $C \in [0, \infty]$ and $K_j$ Schwartz functions with
+Let $\sigma$ be real, $f \in L_p(V)$, $C \in [0, \infty]$ and $\kappa_j$ Schwartz functions with
 \[
-  \Bigl\| \sum_{j \in t} K_j * (\psi_j * f) \Bigr\|_p \leq C \, \Bigl\| x \mapsto
+  \Bigl\| \sum_{j \in t} \kappa_j * (\psi_j * f) \Bigr\|_p \leq C \, \Bigl\| x \mapsto
   \bigl\| \bigl(\mathbf 1_t(j) \, 2^{j\sigma} |(\psi_j * f)(x)|\bigr)_j \bigr\|_{\ell_2}
   \Bigr\|_p
 \]
@@ -3521,14 +3525,14 @@ for every finite set $t \subseteq \N$.
 \begin{enumerate}
   \item For all $N \leq N'$,
     \[
-      \Bigl\| \sum_{N \leq j < N'} K_j * (\psi_j * f) \Bigr\|_p \leq C \, \Bigl\| x \mapsto
+      \Bigl\| \sum_{N \leq j < N'} \kappa_j * (\psi_j * f) \Bigr\|_p \leq C \, \Bigl\| x \mapsto
       \bigl\| \bigl(2^{j\sigma} |(\psi_j * f)(x)|\bigr)_{j \geq N} \bigr\|_{\ell_2} \Bigr\|_p ,
     \]
     where the $\ell_2$ norm is taken of the sequence with the terms $j < N$ replaced by $0$.
-  \item For $1 \leq p < \infty$, the sums $\sum_{j \in t} K_j * (\psi_j * f)$ lie in $L_p(V)$ for
-    every finite set $t \subseteq \N$.
+  \item For $1 \leq p < \infty$, the sums $\sum_{j \in t} \kappa_j * (\psi_j * f)$ lie in $L_p(V)$
+    for every finite set $t \subseteq \N$.
   \item For $1 \leq p < \infty$, $C < \infty$ and $f \in \TL{\sigma}{p}{2}$, the partial sums
-    $\sum_{j < J} K_j * (\psi_j * f)$ form a Cauchy sequence in $L_p(V)$, and they converge to
+    $\sum_{j < J} \kappa_j * (\psi_j * f)$ form a Cauchy sequence in $L_p(V)$, and they converge to
     some $g \in L_p(V)$ with $\|g\|_p \leq C \|f\|_{F^\sigma_{p,2}}$.
 \end{enumerate}
 \end{lemma}
@@ -3670,8 +3674,8 @@ function theorem (\Cref{cor:square-function-theorem}).
 Let $n \geq 1$ and $1 < p < \infty$. Let $A$ be the band-limited scheme in $L_p(V)$
 (\Cref{def:band-space}), whose approximation spaces are the Besov spaces
 $\Besov{s}{p}{q} = A^s_q$, with the dyadic quasi-norm $\|f\|^{\mathrm{dy}}_{A^s_q}$ of
-\Cref{def:dyadic-norm}. Let $\Phi$ be the kernel of \Cref{def:lp-kernels}, and $K_{V,p,\alpha}$ and
-$C_{V,p,w}$ the finite constants of \Cref{def:sobolev-to-tl-const} and
+\Cref{def:dyadic-norm}. Let $\Phi$ be the kernel of \Cref{def:lp-kernels}, and
+$\tilde C_{V,p,\alpha}$ and $C_{V,p,w}$ the finite constants of \Cref{def:sobolev-to-tl-const} and
 \Cref{def:tl-to-sobolev-const}.
 \begin{enumerate}
   \item For every $m \in \N$,
@@ -3686,7 +3690,7 @@ $C_{V,p,w}$ the finite constants of \Cref{def:sobolev-to-tl-const} and
   $g_\alpha = \partial^{e_\alpha} f \in L_p(V)$ for every multi-index $\alpha$ of length $m$. Then
   \[
     \|f\|^{\mathrm{dy}}_{A^m_{\max(p,2)}} \leq 2 (1 - 2^{-m})^{-1}
-    \Bigl( \|\Phi\|_1 \, \|f\|_p + 2^m \sum_\alpha K_{V,p,\alpha} \, \|g_\alpha\|_p \Bigr) .
+    \Bigl( \|\Phi\|_1 \, \|f\|_p + 2^m \sum_\alpha \tilde C_{V,p,\alpha} \, \|g_\alpha\|_p \Bigr) .
   \]
   \item Let $m \in \N$, $f \in \Besov{m}{p}{\min(p,2)}$, $k \leq m$ and $w \in V^k$. Then the weak
   derivative $\partial^w f$ is a function $g \in L_p(V)$ with
@@ -3745,8 +3749,8 @@ $\alpha(n, p, \infty) = n/p$.
 Let $1 \leq p < \infty$. This section proves the embeddings of
 $\Besov{s}{p}{q}$ into $L_r(V)$ for $s > \alpha(n, p, r)$ and into the bounded continuous
 functions for $s > n/p$, directly from the Littlewood--Paley blocks: a block is band-limited, so
-its supremum is at most $N_p 2^{jn/p}$ times its $L_p$ norm (\Cref{def:nikolskii-block-const}),
-and interpolation gives the Nikolskii inequality
+its supremum is at most $\Lambda_p 2^{jn/p}$ times its $L_p$ norm
+(\Cref{def:nikolskii-block-const}), and interpolation gives the Nikolskii inequality
 $\|\psi_j * f\|_r \lesssim 2^{j \alpha(n,p,r)} \|\psi_j * f\|_p$. For $s > \alpha$
 the series $\sum_j \psi_j * f$ then converges absolutely in $L_r(V)$, and for $s > n/p$ uniformly.
 With the bound of $\|f\|_{\TL{m}{p}{2}}$ by the weak derivatives
@@ -3769,13 +3773,13 @@ see Nikol'ski\u{\i}~\cite{Nikolskii} and Triebel~\cite{Triebel}.
 \uses{def:conv, lem:conv-pointwise-bound, lem:lp-interpolation, lem:schwartz-decay,
   def:schwartz-dilate, lem:psi-base, def:lp-kernels, def:triebel-lizorkin}
 \begin{enumerate}
-  \item Let $1 \leq p \leq \infty$, let $K : V \to \C$ be integrable with $|K(y)| \leq B$ for all
-  $y \in V$ and some $B < \infty$, and let $f, g \in L_p(V)$. For every $x \in V$ the function
-  $y \mapsto K(y) f(x - y)$ is integrable, and
+  \item Let $1 \leq p \leq \infty$, let $\kappa : V \to \C$ be integrable with $|\kappa(y)| \leq B$
+  for all $y \in V$ and some $B < \infty$, and let $f, g \in L_p(V)$. For every $x \in V$ the
+  function $y \mapsto \kappa(y) f(x - y)$ is integrable, and
   \[
-    (K * f)(x) - (K * g)(x) = (K * (f - g))(x) .
+    (\kappa * f)(x) - (\kappa * g)(x) = (\kappa * (f - g))(x) .
   \]
-  If $p < \infty$, then $K * f$ is continuous; in particular $G * f$ is continuous for every
+  If $p < \infty$, then $\kappa * f$ is continuous; in particular $G * f$ is continuous for every
   $G \in \mathcal S(V)$.
   \item For every $j \in \N$, $\psi_j$ and $\Theta_j$ are Schwartz functions: the Schwartz
   dilations $(G^{\psi}_j)_{2^j}$ and $\Theta_{2^j}$ of \Cref{def:schwartz-dilate}.
@@ -3786,15 +3790,16 @@ see Nikol'ski\u{\i}~\cite{Nikolskii} and Triebel~\cite{Triebel}.
 
 \begin{proof}
 \leanok
-Since $K \in L_1$ and $|K| \leq B$, $K \in L_{p'}$ (\Cref{lem:lp-interpolation}), so the integrand
-is integrable by H\"older's inequality, and the identity is the linearity of the integral. For
-$p < \infty$ choose continuous functions $g_k$ with compact support and
-$\|f - g_k\|_p \leq 1/k$ (Mathlib's density theorem); each $K * g_k$ is continuous.
+Since $\kappa \in L_1$ and $|\kappa| \leq B$, $\kappa \in L_{p'}$ (\Cref{lem:lp-interpolation}), so
+the integrand is integrable by H\"older's inequality, and the identity is the linearity of the
+integral. For $p < \infty$ choose continuous functions $g_k$ with compact support and
+$\|f - g_k\|_p \leq 1/k$ (Mathlib's density theorem); each $\kappa * g_k$ is continuous.
 \Cref{lem:conv-pointwise-bound} gives
-$|(K * f)(x) - (K * g_k)(x)| \leq \|K\|_1^{1-1/p} B^{1/p} / k$ for every $x$, so $K * g_k \to K * f$
-uniformly and $K * f$ is continuous. A Schwartz function $G$ is integrable and bounded by its
-decay constant (\Cref{lem:schwartz-decay}). The kernels $\psi_j$ and $\Theta_j$ are dilations of
-Schwartz functions (\Cref{def:schwartz-dilate}, \Cref{lem:psi-base}, \Cref{def:lp-kernels}).
+$|(\kappa * f)(x) - (\kappa * g_k)(x)| \leq \|\kappa\|_1^{1-1/p} B^{1/p} / k$ for every $x$, so
+$\kappa * g_k \to \kappa * f$ uniformly and $\kappa * f$ is continuous. A Schwartz function $G$ is
+integrable and bounded by its decay constant (\Cref{lem:schwartz-decay}). The kernels $\psi_j$ and
+$\Theta_j$ are dilations of Schwartz functions (\Cref{def:schwartz-dilate}, \Cref{lem:psi-base},
+\Cref{def:lp-kernels}).
 \end{proof}
 
 \paragraph{The Nikolskii inequality for blocks.}
@@ -3807,9 +3812,9 @@ Schwartz functions (\Cref{def:schwartz-dilate}, \Cref{lem:psi-base}, \Cref{def:l
 Let $1 \leq p \leq \infty$, and let $\Theta$ be the band-limiting kernel of
 \Cref{def:lp-kernels}. Then
 \[
-  N_p = \|\Theta\|_1^{1 - 1/p} \, \bigl(\sup |\Theta|\bigr)^{1/p} ,
+  \Lambda_p = \|\Theta\|_1^{1 - 1/p} \, \bigl(\sup |\Theta|\bigr)^{1/p} ,
 \]
-with $1/\infty = 0$. The supremum $\sup |\Theta|$ and $N_p$ are finite.
+with $1/\infty = 0$. The supremum $\sup |\Theta|$ and $\Lambda_p$ are finite.
 \end{definition}
 
 \begin{lemma}[The blocks are band-limited at every point]
@@ -3842,16 +3847,16 @@ almost everywhere agree everywhere.
   Rd.memLp_blockFun_of_le}
 \leanok
 \uses{def:nikolskii-block-const, def:nikolskii-property, def:lq-norm, def:triebel-lizorkin}
-Let $1 \leq p < \infty$, $f \in L_p(V)$ and $j \in \N$, and let $N_p$ be the constant of
+Let $1 \leq p < \infty$, $f \in L_p(V)$ and $j \in \N$, and let $\Lambda_p$ be the constant of
 \Cref{def:nikolskii-block-const}.
 \begin{enumerate}
   \item For every $x \in V$,
   \[
-    |(\psi_j * f)(x)| \leq N_p \, 2^{jn/p} \, \|\psi_j * f\|_p .
+    |(\psi_j * f)(x)| \leq \Lambda_p \, 2^{jn/p} \, \|\psi_j * f\|_p .
   \]
   \item For every $p \leq r \leq \infty$,
   \[
-    \|\psi_j * f\|_r \leq N_p^{1 - p/r} \, 2^{j \alpha(n, p, r)} \, \|\psi_j * f\|_p ;
+    \|\psi_j * f\|_r \leq \Lambda_p^{1 - p/r} \, 2^{j \alpha(n, p, r)} \, \|\psi_j * f\|_p ;
   \]
   in particular $\psi_j * f \in L_r(V)$.
 \end{enumerate}
@@ -3865,11 +3870,11 @@ By \Cref{lem:blocks-band-limited-pointwise}, $\psi_j * f = \Theta_j * (\psi_j * 
 point, and \Cref{lem:conv-pointwise-bound} with $\|\Theta_j\|_1 = \|\Theta\|_1$
 (\Cref{lem:lp-kernels-basic}) and $B = 2^{jn} \sup |\Theta|$ gives the first bound, since
 $(2^{jn})^{1/p} = 2^{jn/p}$. For $r = \infty$ the first bound is the second. For $r < \infty$,
-the first bound gives $\|\psi_j * f\|_\infty \leq M \|\psi_j * f\|_p$ with $M = N_p 2^{jn/p}$,
+the first bound gives $\|\psi_j * f\|_\infty \leq M \|\psi_j * f\|_p$ with $M = \Lambda_p 2^{jn/p}$,
 and \Cref{lem:sup-bound-exponents}(2) gives
 $\|\psi_j * f\|_r \leq M^{1 - p/r} \|\psi_j * f\|_p$, with
-$M^{1 - p/r} = N_p^{1 - p/r} \, 2^{j \alpha(n, p, r)}$ since $(n/p)(1 - p/r) = \alpha(n, p, r)$.
-Since $\psi_j * f \in L_p(V)$
+$M^{1 - p/r} = \Lambda_p^{1 - p/r} \, 2^{j \alpha(n, p, r)}$ since
+$(n/p)(1 - p/r) = \alpha(n, p, r)$. Since $\psi_j * f \in L_p(V)$
 (\Cref{lem:tl-pointwise-blocks}), the second bound gives $\psi_j * f \in L_r(V)$.
 \end{proof}
 
@@ -3901,10 +3906,10 @@ and $\Delta_j f = \psi_j * f$ almost everywhere (\Cref{def:triebel-lizorkin}).
 \lean{Rd.besovEmbeddingConst, Rd.besovEmbeddingConst_ne_top}
 \leanok
 \uses{def:nikolskii-block-const, def:nikolskii-property}
-Let $1 \leq p \leq r \leq \infty$ and $s \in \R$, let $N_p$ be the constant of
+Let $1 \leq p \leq r \leq \infty$ and $s \in \R$, let $\Lambda_p$ be the constant of
 \Cref{def:nikolskii-block-const}, and $\alpha(n, p, r) = n(1/p - 1/r)$. Then
 \[
-  K_{V,p,r,s} = N_p^{1 - p/r} \, \bigl(1 - 2^{-(s - \alpha(n, p, r))}\bigr)^{-1} ,
+  \tilde C_{V,p,r,s} = \Lambda_p^{1 - p/r} \, \bigl(1 - 2^{-(s - \alpha(n, p, r))}\bigr)^{-1} ,
 \]
 which is finite for $s > \alpha(n, p, r)$.
 \end{definition}
@@ -3916,12 +3921,12 @@ which is finite for $s > \alpha(n, p, r)$.
 \uses{def:besov-embedding-const, thm:nikolskii-blocks, lem:hardy, def:lq-norm, def:lp-blocks,
   def:triebel-lizorkin}
 Let $1 \leq p \leq r \leq \infty$, $p < \infty$, $s \in \R$, $1 \leq q \leq \infty$ and
-$f \in L_p(V)$, and let $N_p$ and $K_{V,p,r,s}$ be the constants of
+$f \in L_p(V)$, and let $\Lambda_p$ and $\tilde C_{V,p,r,s}$ be the constants of
 \Cref{def:nikolskii-block-const} and \Cref{def:besov-embedding-const}. Then
 \[
   \sum_{j=0}^\infty \|\psi_j * f\|_r
-  \leq \sum_{j=0}^\infty N_p^{1 - p/r} \, 2^{j \alpha(n,p,r)} \, \|\psi_j * f\|_p
-  \leq K_{V,p,r,s} \, \|f\|^{\mathrm{LP}}_{s,q} .
+  \leq \sum_{j=0}^\infty \Lambda_p^{1 - p/r} \, 2^{j \alpha(n,p,r)} \, \|\psi_j * f\|_p
+  \leq \tilde C_{V,p,r,s} \, \|f\|^{\mathrm{LP}}_{s,q} .
 \]
 \end{lemma}
 
@@ -3940,10 +3945,10 @@ $(2^{j\alpha} \|\psi_j * f\|_p)_j$ and the weight $2^{j(s-\alpha)}$ gives the bo
 \uses{lem:nikolskii-blocks-summable, thm:nikolskii-blocks, lem:blocks-ae-convergence,
   def:besov-embedding-const, thm:lp-band, def:nikolskii-property}
 Let $1 \leq p \leq r \leq \infty$, $p < \infty$, $s > \alpha(n, p, r)$ and $1 \leq q \leq \infty$,
-and let $K_{V,p,r,s}$ be the constant of \Cref{def:besov-embedding-const}. Then for every
+and let $\tilde C_{V,p,r,s}$ be the constant of \Cref{def:besov-embedding-const}. Then for every
 $f \in \Besov{s}{p}{q}$ there is $g \in L_r(V)$ with $g = f$ almost everywhere and
 \[
-  \|g\|_r \leq K_{V,p,r,s} \, \|f\|^{\mathrm{LP}}_{s,q} .
+  \|g\|_r \leq \tilde C_{V,p,r,s} \, \|f\|^{\mathrm{LP}}_{s,q} .
 \]
 \end{theorem}
 
@@ -3951,10 +3956,10 @@ $f \in \Besov{s}{p}{q}$ there is $g \in L_r(V)$ with $g = f$ almost everywhere a
 \leanok
 Since $\alpha(n, p, r) \geq 0$, $s > 0$, and $\|f\|^{\mathrm{LP}}_{s,q} < \infty$
 (\Cref{thm:lp-band}). The blocks lie in $L_r(V)$ (\Cref{thm:nikolskii-blocks}), and the series of
-their $L_r$ norms is at most $K_{V,p,r,s} \|f\|^{\mathrm{LP}}_{s,q} < \infty$
+their $L_r$ norms is at most $\tilde C_{V,p,r,s} \|f\|^{\mathrm{LP}}_{s,q} < \infty$
 (\Cref{lem:nikolskii-blocks-summable}). So $\sum_j \psi_j * f$ converges absolutely in $L_r(V)$
-to some $g$ with $\|g\|_r \leq K_{V,p,r,s} \|f\|^{\mathrm{LP}}_{s,q}$, and almost everywhere to
-$g$. By \Cref{lem:blocks-ae-convergence} it converges almost everywhere to $f$, so $g = f$ almost
+to some $g$ with $\|g\|_r \leq \tilde C_{V,p,r,s} \|f\|^{\mathrm{LP}}_{s,q}$, and almost everywhere
+to $g$. By \Cref{lem:blocks-ae-convergence} it converges almost everywhere to $f$, so $g = f$ almost
 everywhere.
 \end{proof}
 
@@ -3964,11 +3969,11 @@ everywhere.
 \leanok
 \uses{lem:nikolskii-blocks-summable, thm:nikolskii-blocks, lem:bounded-kernel-conv-continuous,
   lem:blocks-ae-convergence, def:besov-embedding-const, thm:lp-band, def:nikolskii-property}
-Let $1 \leq p < \infty$, $s > n/p$ and $1 \leq q \leq \infty$, and let $K_{V,p,\infty,s}$ be the
-constant of \Cref{def:besov-embedding-const}. Then for every $f \in \Besov{s}{p}{q}$ there is a
+Let $1 \leq p < \infty$, $s > n/p$ and $1 \leq q \leq \infty$, and let $\tilde C_{V,p,\infty,s}$ be
+the constant of \Cref{def:besov-embedding-const}. Then for every $f \in \Besov{s}{p}{q}$ there is a
 bounded continuous function $a : V \to \C$ with $a = f$ almost everywhere and
 \[
-  \sup_{x \in V} |a(x)| \leq K_{V,p,\infty,s} \, \|f\|^{\mathrm{LP}}_{s,q} .
+  \sup_{x \in V} |a(x)| \leq \tilde C_{V,p,\infty,s} \, \|f\|^{\mathrm{LP}}_{s,q} .
 \]
 \end{theorem}
 
@@ -3976,8 +3981,8 @@ bounded continuous function $a : V \to \C$ with $a = f$ almost everywhere and
 \leanok
 As before, $\|f\|^{\mathrm{LP}}_{s,q} < \infty$ (\Cref{thm:lp-band}). The blocks are continuous
 (\Cref{lem:bounded-kernel-conv-continuous}) and bounded at every point by
-$b_j = N_p 2^{jn/p} \|\psi_j * f\|_p$ (\Cref{thm:nikolskii-blocks}), and
-$\sum_j b_j \leq K_{V,p,\infty,s} \|f\|^{\mathrm{LP}}_{s,q} < \infty$
+$b_j = \Lambda_p 2^{jn/p} \|\psi_j * f\|_p$ (\Cref{thm:nikolskii-blocks}), and
+$\sum_j b_j \leq \tilde C_{V,p,\infty,s} \|f\|^{\mathrm{LP}}_{s,q} < \infty$
 (\Cref{lem:nikolskii-blocks-summable}). So $a(x) = \sum_j (\psi_j * f)(x)$ converges uniformly,
 $a$ is continuous with $|a(x)| \leq \sum_j b_j$ for every $x$ (Weierstrass' test, Mathlib's
 \texttt{continuous\_\allowbreak tsum}), so $\sup_{x \in V} |a(x)| \leq \sum_j b_j$, and $a = f$
@@ -3997,16 +4002,16 @@ almost everywhere by \Cref{lem:blocks-ae-convergence}.
   def:besov-embedding-const, def:nikolskii-property}
 Let $n \geq 1$, $1 < p < \infty$ and $m \in \N$, and let $f \in L_p(V)$ have the weak
 derivatives $g_\alpha = \partial^{e_\alpha} f \in L_p(V)$ of \Cref{thm:sobolev-to-triebel-lizorkin}
-for every multi-index $\alpha$ of order $m$. With the constants $K_{V,p,\alpha}$ of
-\Cref{def:sobolev-to-tl-const} and $K_{V,p,r,m}$ of \Cref{def:besov-embedding-const}, put
+for every multi-index $\alpha$ of order $m$. With the constants $\tilde C_{V,p,\alpha}$ of
+\Cref{def:sobolev-to-tl-const} and $\tilde C_{V,p,r,m}$ of \Cref{def:besov-embedding-const}, put
 \[
-  M_f = \|\Phi\|_1 \, \|f\|_p + 2^m \sum_\alpha K_{V,p,\alpha} \, \|g_\alpha\|_p .
+  M_f = \|\Phi\|_1 \, \|f\|_p + 2^m \sum_\alpha \tilde C_{V,p,\alpha} \, \|g_\alpha\|_p .
 \]
 \begin{enumerate}
   \item For every $p \leq r \leq \infty$ with $m > n(1/p - 1/r)$ there is $u \in L_r(V)$ with
-    $u = f$ almost everywhere and $\|u\|_r \leq K_{V,p,r,m} \, M_f$.
+    $u = f$ almost everywhere and $\|u\|_r \leq \tilde C_{V,p,r,m} \, M_f$.
   \item If $m > n/p$, then there is a bounded continuous function $a : V \to \C$ with $a = f$
-    almost everywhere and $\sup_{x \in V} |a(x)| \leq K_{V,p,\infty,m} \, M_f$.
+    almost everywhere and $\sup_{x \in V} |a(x)| \leq \tilde C_{V,p,\infty,m} \, M_f$.
 \end{enumerate}
 In particular, for every $p \leq r \leq \infty$ with $m > n(1/p - 1/r)$, every
 $f \in \Sob{m}{p}(V)$ has a representative in $L_r(V)$, and if $m > n/p$, every
@@ -4037,8 +4042,8 @@ Lebesgue measure, $\psi_j$ are the Littlewood--Paley kernels (\Cref{def:lp-kerne
 $f \in L_p(V)$, $\|f\|^{\mathrm{LP}}_{s,q} = \|(2^{js} \|\psi_j * f\|_p)_j\|_{\ell_q}$ is the
 Littlewood--Paley quasi-norm (\Cref{def:lp-blocks}) and
 $\|f\|_{F^s_{p,q}} = \|x \mapsto \|(2^{js} |(\psi_j * f)(x)|)_j\|_{\ell_q}\|_p$ the norm of
-$\TL{s}{p}{q}$ (\Cref{def:triebel-lizorkin}). $N_p = \|\Theta\|_1^{1-1/p} (\sup |\Theta|)^{1/p}$,
-with the band-limiting kernel $\Theta$, is the Nikolskii constant of the blocks
+$\TL{s}{p}{q}$ (\Cref{def:triebel-lizorkin}). $\Lambda_p = \|\Theta\|_1^{1-1/p} (\sup
+|\Theta|)^{1/p}$, with the band-limiting kernel $\Theta$, is the Nikolskii constant of the blocks
 (\Cref{def:nikolskii-block-const}), and
 $c(\delta, \theta) = 2^{\theta\delta} (2^{\theta\delta} - 1)^{-1}
 + (1 - 2^{-(1-\theta)\delta})^{-1}$ is the constant of the interpolation inequality for weighted
@@ -4073,18 +4078,19 @@ Hedberg's inequality~\cite{Hedberg1972}.
 \lean{Rd.iSup_dyadicWeight_enorm_blockFun_le}
 \leanok
 \uses{thm:nikolskii-blocks, def:nikolskii-block-const, def:lp-blocks, def:triebel-lizorkin}
-Let $1 \leq p < \infty$, $s \in \R$ and $f \in L_p(V)$, and let $N_p$ be the constant of
+Let $1 \leq p < \infty$, $s \in \R$ and $f \in L_p(V)$, and let $\Lambda_p$ be the constant of
 \Cref{def:nikolskii-block-const}. Then for every $x \in V$,
 \[
-  \sup_{j \in \N} 2^{j(s - n/p)} |(\psi_j * f)(x)| \leq N_p \, \|f\|^{\mathrm{LP}}_{s,\infty} .
+  \sup_{j \in \N} 2^{j(s - n/p)} |(\psi_j * f)(x)|
+    \leq \Lambda_p \, \|f\|^{\mathrm{LP}}_{s,\infty} .
 \]
 \end{lemma}
 
 \begin{proof}
 \leanok
 By \Cref{thm:nikolskii-blocks},
-$2^{j(s - n/p)} |(\psi_j * f)(x)| \leq N_p \, 2^{js} \|\psi_j * f\|_p
-\leq N_p \|f\|^{\mathrm{LP}}_{s,\infty}$ for every $j$.
+$2^{j(s - n/p)} |(\psi_j * f)(x)| \leq \Lambda_p \, 2^{js} \|\psi_j * f\|_p
+\leq \Lambda_p \|f\|^{\mathrm{LP}}_{s,\infty}$ for every $j$.
 \end{proof}
 
 \begin{lemma}[The pointwise bound of the critical embedding]
@@ -4094,7 +4100,7 @@ $2^{j(s - n/p)} |(\psi_j * f)(x)| \leq N_p \, 2^{js} \|\psi_j * f\|_p
 \leanok
 \uses{lem:dyadic-interpolation, lem:nikolskii-sup, def:nikolskii-property}
 Let $n \geq 1$, $1 \leq p_0 < p_1 < \infty$, $\theta = p_0/p_1$ and $s_0, s_1 \in \R$ with
-$s_0 - s_1 = n(1/p_0 - 1/p_1)$, and let $c(\delta, \theta)$ and $N_{p_0}$ be the constants of
+$s_0 - s_1 = n(1/p_0 - 1/p_1)$, and let $c(\delta, \theta)$ and $\Lambda_{p_0}$ be the constants of
 \Cref{lem:dyadic-interpolation} and \Cref{def:nikolskii-block-const}.
 \begin{enumerate}
   \item $0 < \theta < 1$.
@@ -4102,7 +4108,7 @@ $s_0 - s_1 = n(1/p_0 - 1/p_1)$, and let $c(\delta, \theta)$ and $N_{p_0}$ be the
   \[
     \sum_{j \in \N} 2^{j s_1} |(\psi_j * f)(x)|
     \leq c(n/p_0, \theta) \, G(x)^\theta \,
-      \bigl(N_{p_0} \|f\|^{\mathrm{LP}}_{s_0,\infty}\bigr)^{1-\theta} ,
+      \bigl(\Lambda_{p_0} \|f\|^{\mathrm{LP}}_{s_0,\infty}\bigr)^{1-\theta} ,
   \]
   where $G(x) = \sup_{j \in \N} 2^{j s_0} |(\psi_j * f)(x)|$.
 \end{enumerate}
@@ -4122,10 +4128,10 @@ $\theta s_0 + (1 - \theta)(s_0 - n/p_0) = s_0 - n/p_0 + n/p_1 = s_1$, since $\th
 \leanok
 \uses{lem:dyadic-interpolation, def:nikolskii-block-const}
 Let $1 \leq p_0 \leq p_1 \leq \infty$ and $\theta = p_0/p_1$, and let $c(\delta, \theta)$ and
-$N_{p_0}$ be the constants of \Cref{lem:dyadic-interpolation} and
+$\Lambda_{p_0}$ be the constants of \Cref{lem:dyadic-interpolation} and
 \Cref{def:nikolskii-block-const}. Then
 \[
-  K_{V,p_0,p_1} = c(n/p_0, \theta) \, N_{p_0}^{1-\theta} ,
+  \tilde C_{V,p_0,p_1} = c(n/p_0, \theta) \, \Lambda_{p_0}^{1-\theta} ,
 \]
 which is finite for $n \geq 1$ and $p_0 < p_1 < \infty$.
 \end{definition}
@@ -4138,11 +4144,11 @@ which is finite for $n \geq 1$ and $p_0 < p_1 < \infty$.
 \uses{lem:critical-pointwise-bound, def:critical-embedding-const, lem:lp-norm-homogeneity,
   thm:tl-besov-sandwich, def:triebel-lizorkin}
 Let $n \geq 1$, $1 \leq p_0 < p_1 < \infty$ and $s_0, s_1 \in \R$ with
-$s_0 - s_1 = n(1/p_0 - 1/p_1)$, and let $K_{V,p_0,p_1}$ be the constant of
+$s_0 - s_1 = n(1/p_0 - 1/p_1)$, and let $\tilde C_{V,p_0,p_1}$ be the constant of
 \Cref{def:critical-embedding-const}. Then for every $f \in L_{p_0}(V)$,
 \[
   \Bigl\| x \mapsto \sum_{j \in \N} 2^{j s_1} |(\psi_j * f)(x)| \Bigr\|_{p_1}
-  \leq K_{V,p_0,p_1} \, \|f\|_{F^{s_0}_{p_0,\infty}} .
+  \leq \tilde C_{V,p_0,p_1} \, \|f\|_{F^{s_0}_{p_0,\infty}} .
 \]
 \end{lemma}
 
@@ -4150,7 +4156,7 @@ $s_0 - s_1 = n(1/p_0 - 1/p_1)$, and let $K_{V,p_0,p_1}$ be the constant of
 \leanok
 With $A = \|f\|^{\mathrm{LP}}_{s_0,\infty}$ and $T = \|f\|_{F^{s_0}_{p_0,\infty}} = \|G\|_{p_0}$,
 \Cref{lem:critical-pointwise-bound} and \Cref{lem:lp-norm-homogeneity} bound the left side by
-$c(n/p_0, \theta) (N_{p_0} A)^{1-\theta} \|G^\theta\|_{p_1}$, and
+$c(n/p_0, \theta) (\Lambda_{p_0} A)^{1-\theta} \|G^\theta\|_{p_1}$, and
 $\|G^\theta\|_{p_1} = \|G\|_{p_1 \theta}^\theta = T^\theta$ since $p_1\theta = p_0$. Finally
 $A \leq T$ (\Cref{thm:tl-besov-sandwich} with $q = \infty$), so
 $A^{1-\theta} T^\theta \leq T$.
@@ -4166,12 +4172,12 @@ $A^{1-\theta} T^\theta \leq T$.
 \uses{lem:critical-integrated-bound, lem:blocks-ae-convergence, thm:tl-besov-sandwich,
   prop:tl-elementary, def:nikolskii-property}
 Let $n \geq 1$, $1 \leq p_0 < p_1 < \infty$, $\alpha = n(1/p_0 - 1/p_1)$ and
-$1 \leq q \leq \infty$, and let $K_{V,p_0,p_1}$ be the constant of
+$1 \leq q \leq \infty$, and let $\tilde C_{V,p_0,p_1}$ be the constant of
 \Cref{def:critical-embedding-const}. Then for every $f \in \TL{\alpha}{p_0}{q}$ there is
 $g \in L_{p_1}(V)$ with $g = f$ almost everywhere and
 \[
-  \|g\|_{p_1} \leq K_{V,p_0,p_1} \, \|f\|_{F^{\alpha}_{p_0,\infty}}
-  \leq K_{V,p_0,p_1} \, \|f\|_{F^{\alpha}_{p_0,q}} .
+  \|g\|_{p_1} \leq \tilde C_{V,p_0,p_1} \, \|f\|_{F^{\alpha}_{p_0,\infty}}
+  \leq \tilde C_{V,p_0,p_1} \, \|f\|_{F^{\alpha}_{p_0,q}} .
 \]
 \end{theorem}
 
@@ -4211,11 +4217,11 @@ applies.
 \uses{thm:triebel-lizorkin-into-lp, lem:critical-integrated-bound, prop:tl-elementary,
   lem:tl-pointwise-blocks, lem:lq-basic}
 Let $n \geq 1$, $1 \leq p_0 < p_1 < \infty$, $s_1 \geq 0$ and $s_0 - s_1 = n(1/p_0 - 1/p_1)$,
-and let $K_{V,p_0,p_1}$ be the constant of \Cref{def:critical-embedding-const}. Then for every
-$f \in \TL{s_0}{p_0}{\infty}$ there is $g \in L_{p_1}(V)$ with $g = f$ almost everywhere such
+and let $\tilde C_{V,p_0,p_1}$ be the constant of \Cref{def:critical-embedding-const}. Then for
+every $f \in \TL{s_0}{p_0}{\infty}$ there is $g \in L_{p_1}(V)$ with $g = f$ almost everywhere such
 that for every $1 \leq q \leq \infty$,
 \[
-  \|g\|_{F^{s_1}_{p_1,q}} \leq K_{V,p_0,p_1} \, \|f\|_{F^{s_0}_{p_0,\infty}} .
+  \|g\|_{F^{s_1}_{p_1,q}} \leq \tilde C_{V,p_0,p_1} \, \|f\|_{F^{s_0}_{p_0,\infty}} .
 \]
 \end{theorem}
 
@@ -4242,8 +4248,8 @@ decreasing rearrangements; Vyb\'{\i}ral~\cite{VybiralJF2008} gives a short proof
   def:critical-embedding-const, prop:tl-elementary, def:nikolskii-property,
   cor:triebel-lizorkin-into-lp-le}
 Let $n \geq 1$ and $1 < p < \infty$, let $\Phi$ be the kernel of \Cref{def:lp-kernels}, and
-let $K_{V,p,\alpha}$ and $K_{V,p,r}$ be the constants of \Cref{def:sobolev-to-tl-const} and
-\Cref{def:critical-embedding-const}.
+let $\tilde C_{V,p,\alpha}$ and $\tilde C_{V,p,r}$ be the constants of
+\Cref{def:sobolev-to-tl-const} and \Cref{def:critical-embedding-const}.
 \begin{enumerate}
   \item For every $m \in \N$ with $m \geq 1$, every $0 < r < \infty$ with $m = n(1/p - 1/r)$,
     that is $1/r = 1/p - m/n$, and every $f \in L_p(V)$ with weak derivatives
@@ -4251,8 +4257,8 @@ let $K_{V,p,\alpha}$ and $K_{V,p,r}$ be the constants of \Cref{def:sobolev-to-tl
     in \Cref{thm:sobolev-to-triebel-lizorkin}, there is $u \in L_r(V)$ with $u = f$ almost
     everywhere and
     \[
-      \|u\|_r \leq K_{V,p,r} \Bigl( \|\Phi\|_1 \, \|f\|_p
-        + 2^m \sum_\alpha K_{V,p,\alpha} \, \|g_\alpha\|_p \Bigr) .
+      \|u\|_r \leq \tilde C_{V,p,r} \Bigl( \|\Phi\|_1 \, \|f\|_p
+        + 2^m \sum_\alpha \tilde C_{V,p,\alpha} \, \|g_\alpha\|_p \Bigr) .
     \]
   \item For every $m \in \N$, every $p \leq r < \infty$ with $n(1/p - 1/r) \leq m$ and every
     $f \in \Sob{m}{p}(V)$ there is $g \in L_r(V)$ with $g = f$ almost everywhere. In particular,
@@ -4348,8 +4354,8 @@ of\_\allowbreak ae\_\allowbreak tendsto} is the case of a constant bound $B_i = 
 \leanok
 \uses{def:dyadic-cells}
 \begin{enumerate}
-  \item Let $E$ be a real inner product space with an orthonormal basis $(b_i)_{i \in I}$, $I$
-  finite, let $F$ be a real normed space and $L \colon E \to F$ continuous and linear. Then
+  \item Let $X$ be a real inner product space with an orthonormal basis $(b_i)_{i \in I}$, $I$
+  finite, let $F$ be a real normed space and $L \colon X \to F$ continuous and linear. Then
   $\|L\| \leq \sum_i \|L b_i\|$; in particular $\|L\| \leq \sum_k \|L e_k\|$ for every
   continuous linear $L \colon V \to F$.
   \item For every $C^1$ function $u \colon V \to \C$ and every $1 \leq p \leq \infty$,
@@ -4373,21 +4379,21 @@ inequality in $L_p$.
 \uses{lem:mollification-weak-derivative, lem:derivative-basis-bound, lem:conv-derivatives,
   thm:young, lem:weak-derivative-basic}
 Let $n \geq 1$, $1 \leq p < \infty$ and $0 < p' < \infty$ with $1/p' = 1/p - 1/n$, with
-Mathlib's constant $C_{V,p}$ (\Cref{sec:gagliardo-nirenberg-sobolev}). Let $K \colon V \to \C$ be
-smooth with compact support, and let $h$ have compact support and weak derivatives
+Mathlib's constant $C_{V,p}$ (\Cref{sec:gagliardo-nirenberg-sobolev}). Let $\kappa \colon V \to \C$
+be smooth with compact support, and let $h$ have compact support and weak derivatives
 $g_k = \partial_{e_k} h$ on $V$ for every $k$. Then
 \[
-  \|K * h\|_{p'} \leq C_{V,p} \, \|K\|_1 \sum_k \|g_k\|_p .
+  \|\kappa * h\|_{p'} \leq C_{V,p} \, \|\kappa\|_1 \sum_k \|g_k\|_p .
 \]
 \end{lemma}
 
 \begin{proof}
 \leanok
-The function $h$ is locally integrable (\Cref{lem:weak-derivative-basic}), so $K * h$ is smooth
+The function $h$ is locally integrable (\Cref{lem:weak-derivative-basic}), so $\kappa * h$ is smooth
 with compact support (\Cref{lem:conv-derivatives}). By Mathlib's inequality,
 \Cref{lem:derivative-basis-bound} and \Cref{lem:mollification-weak-derivative},
-$\|K * h\|_{p'} \leq C_{V,p} \sum_k \|K * g_k\|_p$, and Young's inequality (\Cref{thm:young})
-gives $\|K * g_k\|_p \leq \|K\|_1 \|g_k\|_p$.
+$\|\kappa * h\|_{p'} \leq C_{V,p} \sum_k \|\kappa * g_k\|_p$, and Young's inequality
+(\Cref{thm:young}) gives $\|\kappa * g_k\|_p \leq \|\kappa\|_1 \|g_k\|_p$.
 \end{proof}
 
 \begin{lemma}[The inequality with compact support]
@@ -4594,7 +4600,7 @@ $\partial^v f \in L_p(V)$ on $V$ for all $v \in V^k$ and $k \leq m$
 $\alpha \in \{0, \dots, n-1\}^m$, $e_\alpha = (e_{\alpha_0}, \dots, e_{\alpha_{m-1}})$ for the
 orthonormal basis $(e_i)_i$ of \Cref{def:dyadic-cells}, and sums over $\alpha$ run over all $n^m$
 multi-indices; $\Phi$ is the Littlewood--Paley kernel (\Cref{def:lp-kernels}), and
-$K_{V,p,\alpha}$ and $C_{V,p,w}$ are the constants of \Cref{def:sobolev-to-tl-const} and
+$\tilde C_{V,p,\alpha}$ and $C_{V,p,w}$ are the constants of \Cref{def:sobolev-to-tl-const} and
 \Cref{def:tl-to-sobolev-const}. The Besov space $\Besov{s}{p}{q}$ is the approximation space
 $A^s_q$ of the band-limited scheme $A$ in $L_p(V)$ (\Cref{def:band-space}), with the dyadic
 quasi-norm $\|f\|^{\mathrm{dy}}_{A^s_q} = \|f\|_p + \|(2^{ks} E_{2^k}(f))_k\|_{\ell_q}$, where
@@ -4662,17 +4668,19 @@ for $f \in \Sob{m}{p}(V)$ the weak derivatives along all $e_\alpha$ lie in $L_p(
   Rd.sobolevGridApproxConst_ne_top, Rd.sobolevGridApproxConst_ne_zero}
 \leanok
 \uses{def:sobolev-to-tl-const, def:tl-to-sobolev-const, lem:lp-kernels-basic}
-Let $1 < p < \infty$ and $m \in \N$, and let $K_{V,p,\alpha}$ and $C_{V,p,w}$ be the constants of
-\Cref{def:sobolev-to-tl-const} and \Cref{def:tl-to-sobolev-const}. Then
+Let $1 < p < \infty$ and $m \in \N$, and let $\tilde C_{V,p,\alpha}$ and $C_{V,p,w}$ be the
+constants of \Cref{def:sobolev-to-tl-const} and \Cref{def:tl-to-sobolev-const}. Then
 \[
-  K'_{V,p,m} = 2 (1 - 2^{-m})^{-1} \Bigl( \|\Phi\|_1 + 2^m \sum_\alpha K_{V,p,\alpha} \Bigr)
+  \tilde C'_{V,p,m}
+    = 2 (1 - 2^{-m})^{-1} \Bigl( \|\Phi\|_1 + 2^m \sum_\alpha \tilde C_{V,p,\alpha} \Bigr)
 \]
 and
 \[
-  K''_{V,p,m} = 1 + \Bigl( \sum_\alpha C_{V,p,e_\alpha} \Bigr) \cdot 8 \cdot 8^m \, \|\Phi\|_1 ,
+  \tilde C''_{V,p,m}
+    = 1 + \Bigl( \sum_\alpha C_{V,p,e_\alpha} \Bigr) \cdot 8 \cdot 8^m \, \|\Phi\|_1 ,
 \]
-the sums over the multi-indices $\alpha$ of length $m$. Both are nonzero, $K''_{V,p,m}$ is
-finite, and $K'_{V,p,m}$ is finite for $m \geq 1$.
+the sums over the multi-indices $\alpha$ of length $m$. Both are nonzero, $\tilde C''_{V,p,m}$ is
+finite, and $\tilde C'_{V,p,m}$ is finite for $m \geq 1$.
 \end{definition}
 
 \begin{theorem}[The grid norm between two Besov quasi-norms]
@@ -4683,17 +4691,17 @@ finite, and $K'_{V,p,m}$ is finite for $m \geq 1$.
 \uses{def:sobolev-grid-norm, def:sobolev-grid-consts, cor:sobolev-besov-sandwich,
   lem:sum-of-products-le-product-of-sums, def:band-space, def:dyadic-norm}
 Let $n \geq 1$ and $1 < p < \infty$, let $\|\cdot\|^{\mathrm{gr}}_m$ be the grid norm
-(\Cref{def:sobolev-grid-norm}) and $K'_{V,p,m}$, $K''_{V,p,m}$ the constants of
+(\Cref{def:sobolev-grid-norm}) and $\tilde C'_{V,p,m}$, $\tilde C''_{V,p,m}$ the constants of
 \Cref{def:sobolev-grid-consts}, and let $\|\cdot\|^{\mathrm{dy}}_{A^m_q}$ be the dyadic
 quasi-norms of the band-limited scheme.
 \begin{enumerate}
   \item For every $m \geq 1$ and every $f \in L_p(V)$,
   \[
-    \|f\|^{\mathrm{dy}}_{A^m_{\max(p,2)}} \leq K'_{V,p,m} \, \|f\|^{\mathrm{gr}}_{m} .
+    \|f\|^{\mathrm{dy}}_{A^m_{\max(p,2)}} \leq \tilde C'_{V,p,m} \, \|f\|^{\mathrm{gr}}_{m} .
   \]
   \item For every $m \in \N$ and every $f \in L_p(V)$,
   \[
-    \|f\|^{\mathrm{gr}}_{m} \leq K''_{V,p,m} \, \|f\|^{\mathrm{dy}}_{A^m_{\min(p,2)}} .
+    \|f\|^{\mathrm{gr}}_{m} \leq \tilde C''_{V,p,m} \, \|f\|^{\mathrm{dy}}_{A^m_{\min(p,2)}} .
   \]
 \end{enumerate}
 \end{theorem}
@@ -4702,11 +4710,11 @@ quasi-norms of the band-limited scheme.
 \leanok
 For one family $(g_\alpha)$ of weak derivatives, \Cref{cor:sobolev-besov-sandwich} bounds
 $\|f\|^{\mathrm{dy}}_{A^m_{\max(p,2)}}$ by
-$2 (1 - 2^{-m})^{-1} (\|\Phi\|_1 \|f\|_p + 2^m \sum_\alpha K_{V,p,\alpha} \|g_\alpha\|_p)$, and
-\Cref{lem:sum-of-products-le-product-of-sums} bounds the bracket by
-$(\|\Phi\|_1 + 2^m \sum_\alpha K_{V,p,\alpha})(\|f\|_p + \sum_\alpha \|g_\alpha\|_p)$. The
-infimum over the families gives the first bound, since $K'_{V,p,m}$ is finite and nonzero. For
-the second, if $f \in \Besov{m}{p}{\min(p,2)}$, \Cref{cor:sobolev-besov-sandwich} gives weak
+$2 (1 - 2^{-m})^{-1} (\|\Phi\|_1 \|f\|_p + 2^m \sum_\alpha \tilde C_{V,p,\alpha} \|g_\alpha\|_p)$,
+and \Cref{lem:sum-of-products-le-product-of-sums} bounds the bracket by
+$(\|\Phi\|_1 + 2^m \sum_\alpha \tilde C_{V,p,\alpha})(\|f\|_p + \sum_\alpha \|g_\alpha\|_p)$. The
+infimum over the families gives the first bound, since $\tilde C'_{V,p,m}$ is finite and nonzero.
+For the second, if $f \in \Besov{m}{p}{\min(p,2)}$, \Cref{cor:sobolev-besov-sandwich} gives weak
 derivatives $g_\alpha = \partial^{e_\alpha} f$ with
 $\|g_\alpha\|_p \leq C_{V,p,e_\alpha} \cdot 8 \cdot 8^m \|\Phi\|_1 \,
 \|f\|^{\mathrm{dy}}_{A^m_{\min(p,2)}}$,
@@ -5513,7 +5521,7 @@ convolution integrals represent the operators (\Cref{def:torus-lp-blocks},
 Let $1 < p < \infty$, $m \in \N$ and $\alpha$ a multi-index of length $m$, with the seminorm
 bounds $A^\alpha$ of the derivative family (\Cref{def:derivative-family}). Then
 \[
-  K^{\T}_{p,\alpha} = S^{\T}_{p}\bigl(2, 4 H_{A^\alpha}, 2 T_{A^\alpha,0,1}\bigr) ,
+  \tilde C^{\T}_{p,\alpha} = S^{\T}_{p}\bigl(2, 4 H_{A^\alpha}, 2 T_{A^\alpha,0,1}\bigr) ,
 \]
 with the constant $S^{\T}_p$ of \Cref{def:periodic-cz-const}, $H_{A^\alpha}$ of
 \Cref{def:hormander-const} and $T_{A^\alpha,0,1}$ of \Cref{def:uniform-schwartz}. It is finite.
@@ -5530,18 +5538,19 @@ with the constant $S^{\T}_p$ of \Cref{def:periodic-cz-const}, $H_{A^\alpha}$ of
   thm:cz-family-derivative, lem:torus-far-mass-derivative-families,
   thm:torus-vector-valued-strong-type, prop:torus-tl-elementary, lem:lq-basic,
   lem:lp-norm-nonnegative, lem:lp-norm-homogeneity, thm:torus-sobolev-directions}
-Let $\#d \geq 1$, $1 < p < \infty$ and $m \in \N$, let $K^{\T}_{p,\alpha}$ be the constants of
-\Cref{def:torus-sobolev-to-tl-const}, and let $\Phi$ be the kernel of \Cref{def:lp-kernels}.
+Let $\#d \geq 1$, $1 < p < \infty$ and $m \in \N$, let $\tilde C^{\T}_{p,\alpha}$ be the constants
+of \Cref{def:torus-sobolev-to-tl-const}, and let $\Phi$ be the kernel of \Cref{def:lp-kernels}.
 \begin{enumerate}
   \item Let $f \in L_p(\T^d)$, and for every multi-index $\alpha$ of length $m$ let
   $g_\alpha \in L_p(\T^d)$ be the weak derivative $\partial^{e_\alpha} f$. Then
   \[
     \bigl\| \|(2^{(j+1)m} |(\psi_{j+1} * f)(t)|)_j\|_{\ell_2} \bigr\|_p
-    \leq 2^m \sum_\alpha K^{\T}_{p,\alpha} \|g_\alpha\|_p
+    \leq 2^m \sum_\alpha \tilde C^{\T}_{p,\alpha} \|g_\alpha\|_p
   \]
   and
   \[
-    \|f\|_{\TL{m}{p}{2}(\T^d)} \leq \|\Phi\|_1 \, \|f\|_p + 2^m \sum_\alpha K^{\T}_{p,\alpha} \,
+    \|f\|_{\TL{m}{p}{2}(\T^d)}
+      \leq \|\Phi\|_1 \, \|f\|_p + 2^m \sum_\alpha \tilde C^{\T}_{p,\alpha} \,
     \|g_\alpha\|_p .
   \]
   In particular, $f \in \TL{m}{p}{2}(\T^d)$.
@@ -5724,7 +5733,7 @@ Let $\#d \geq 1$ and $1 < p < \infty$. Let $A$ be the scheme of trigonometric po
 $L_p(\T^d)$, whose approximation spaces are the Besov spaces $\Besov{s}{p}{q}(\T^d) = A^s_q$
 (\Cref{def:besov}), with the dyadic quasi-norm $\|f\|^{\mathrm{dy}}_{A^s_q}$ of
 \Cref{def:dyadic-norm}. Let $\Phi$ be the kernel of \Cref{def:lp-kernels}, and
-$K^{\T}_{p,\alpha}$ and $C^{\T}_{p,w}$ the finite constants of
+$\tilde C^{\T}_{p,\alpha}$ and $C^{\T}_{p,w}$ the finite constants of
 \Cref{def:torus-sobolev-to-tl-const} and \Cref{def:torus-tl-to-sobolev-const}.
 \begin{enumerate}
   \item For every $m \in \N$,
@@ -5740,7 +5749,8 @@ $K^{\T}_{p,\alpha}$ and $C^{\T}_{p,w}$ the finite constants of
   Then
   \[
     \|f\|^{\mathrm{dy}}_{A^m_{\max(p,2)}} \leq 2 \cdot 2^m (1 - 2^{-m})^{-1}
-    \Bigl( \|\Phi\|_1 \, \|f\|_p + 2^m \sum_\alpha K^{\T}_{p,\alpha} \, \|g_\alpha\|_p \Bigr) .
+    \Bigl( \|\Phi\|_1 \, \|f\|_p
+      + 2^m \sum_\alpha \tilde C^{\T}_{p,\alpha} \, \|g_\alpha\|_p \Bigr) .
   \]
   \item Let $m \in \N$, $f \in \Besov{m}{p}{\min(p,2)}(\T^d)$, $k \leq m$ and $w \in (\R^d)^k$.
   Then the weak derivative $\partial^w f$ is some $g \in L_p(\T^d)$ with
@@ -5867,13 +5877,13 @@ The Bessel potential $J_\sigma$ on Schwartz functions (\Cref{def:bessel-schwartz
 the Fourier transform by the Bessel weight
 $\langle \xi \rangle^\sigma = (1 + \|\xi\|^2)^{\sigma/2}$ (\Cref{def:bessel-weight}). Since
 $1 + \|2^j \zeta\|^2 = 2^{2j} (2^{-2j} + \|\zeta\|^2)$, for every Schwartz function $\omega$ the
-Bessel potential of the dilate $\omega_{2^j}$ is $2^{j\sigma} (K_j)_{2^j}$ with the Bessel kernel
-$K_j = \mathcal F^{-1} \bigl( (2^{-2j} + \|\cdot\|^2)^{\sigma/2} \, \widehat\omega \bigr)$, also
-for Mathlib's Bessel potential on tempered distributions. Let now $\widehat\omega$ vanish outside
-an annulus $\{a \leq \|\zeta\| \leq b\}$ with $a > 0$, as for the block $\psi_1$ or the bases
-$G^{\psi}_{j+1}$ and $\tilde G_{j+2}$ of \Cref{def:psi-base} and \Cref{def:psi-dual}. The
+Bessel potential of the dilate $\omega_{2^j}$ is $2^{j\sigma} (\kappa_j)_{2^j}$ with the Bessel
+kernel $\kappa_j = \mathcal F^{-1} \bigl( (2^{-2j} + \|\cdot\|^2)^{\sigma/2} \, \widehat\omega
+\bigr)$, also for Mathlib's Bessel potential on tempered distributions. Let now $\widehat\omega$
+vanish outside an annulus $\{a \leq \|\zeta\| \leq b\}$ with $a > 0$, as for the block $\psi_1$ or
+the bases $G^{\psi}_{j+1}$ and $\tilde G_{j+2}$ of \Cref{def:psi-base} and \Cref{def:psi-dual}. The
 symbols $(\varepsilon + \|\zeta\|^2)^{\sigma/2}$, $0 < \varepsilon \leq 1$, have bounded
-derivatives on the annulus uniformly in $\varepsilon$, so the kernels $K_j$ form a uniform
+derivatives on the annulus uniformly in $\varepsilon$, so the kernels $\kappa_j$ form a uniform
 Schwartz family (\Cref{def:uniform-schwartz}), and their dilates form a Calder\'on--Zygmund family
 (\Cref{def:cz-family}) with an explicit overlap. The seminorm bounds of the family come from
 compactness and from the continuity of $\mathcal F^{-1}$ on Schwartz functions; they are
@@ -5974,16 +5984,16 @@ multiples.
 \label{lem:bounded-derivatives-compact}
 \lean{ContDiffOn.exists_norm_iteratedFDerivWithin_le}
 \leanok
-Let $E, F$ be real normed spaces, let $f \colon E \to F$ be smooth on a set $s \subseteq E$ of
-unique differentiability, let $K \subseteq s$ be compact and $r \in \N$. Then there is $C$ with
-$\|D^i_s f(x)\| \leq C$ for every $i \leq r$ and every $x \in K$, where $D^i_s$ is the $i$-th
+Let $X, F$ be real normed spaces, let $f \colon X \to F$ be smooth on a set $s \subseteq X$ of
+unique differentiability, let $L \subseteq s$ be compact and $r \in \N$. Then there is $C$ with
+$\|D^i_s f(x)\| \leq C$ for every $i \leq r$ and every $x \in L$, where $D^i_s$ is the $i$-th
 derivative within $s$.
 \end{lemma}
 
 \begin{proof}
 \leanok
 The function $x \mapsto \sum_{i \leq r} \|D^i_s f(x)\|$ is continuous on $s$, hence bounded on
-$K$.
+$L$.
 \end{proof}
 
 \begin{lemma}[Derivatives of the shifted square norm]
@@ -6054,9 +6064,9 @@ the shifted Bessel symbols $\beta_{\varepsilon,\sigma}$ of \Cref{def:shifted-bes
 \emph{Bessel symbol} and the \emph{Bessel kernel} are
 \[
   S_j = \beta_{2^{-2j},\sigma} \, \widehat\omega \quad \text{and} \quad
-  K_j = \mathcal F^{-1} S_j .
+  \kappa_j = \mathcal F^{-1} S_j .
 \]
-Both are Schwartz functions, and $\widehat{K_j} = \beta_{2^{-2j},\sigma} \, \widehat\omega$.
+Both are Schwartz functions, and $\widehat{\kappa_j} = \beta_{2^{-2j},\sigma} \, \widehat\omega$.
 \end{definition}
 
 The product $S_j$ is a Schwartz function because $\beta_{2^{-2j},\sigma}$ has temperate growth
@@ -6105,9 +6115,9 @@ The annulus is closed.
   lem:tsupport-annulus, thm:uniform-schwartz-linear-map, def:uniform-schwartz}
 Let $a > 0$ and $b$ be real, let $\widehat\omega \colon V \to \C$ be a Schwartz function that
 vanishes outside the annulus $\{a \leq \|\zeta\| \leq b\}$, and let $\sigma \in \R$, with the
-Bessel symbols $S_j$ and kernels $K_j$ of \Cref{def:bessel-kernel-family}. Then there are bounds
-$A$ such that $(S_j)$ is uniformly Schwartz with bounds $A$, and bounds $A'$ such that $(K_j)$ is
-uniformly Schwartz with bounds $A'$.
+Bessel symbols $S_j$ and kernels $\kappa_j$ of \Cref{def:bessel-kernel-family}. Then there are
+bounds $A$ such that $(S_j)$ is uniformly Schwartz with bounds $A$, and bounds $A'$ such that
+$(\kappa_j)$ is uniformly Schwartz with bounds $A'$.
 \end{theorem}
 
 \begin{proof}
@@ -6133,11 +6143,11 @@ by \Cref{lem:leibniz-schwartz}, for every $j$. The kernels follow by
   lem:fourier-dilate, lem:bessel-weight-basic, def:bessel-schwartz,
   lem:bessel-schwartz-distribution}
 Let $\omega \colon V \to \C$ be a Schwartz function, $\sigma \in \R$ and $j \in \N$, and let
-$K_j$ be the Bessel kernels of $\widehat\omega$ (\Cref{def:bessel-kernel-family}).
+$\kappa_j$ be the Bessel kernels of $\widehat\omega$ (\Cref{def:bessel-kernel-family}).
 \begin{enumerate}
-  \item $J_\sigma \omega_{2^j} = 2^{j\sigma} (K_j)_{2^j}$, and Mathlib's Bessel potential
+  \item $J_\sigma \omega_{2^j} = 2^{j\sigma} (\kappa_j)_{2^j}$, and Mathlib's Bessel potential
   $J_\sigma$ maps the tempered distribution of $\omega_{2^j}$ to that of
-  $2^{j\sigma} (K_j)_{2^j}$.
+  $2^{j\sigma} (\kappa_j)_{2^j}$.
   \item $|(2^j)^\sigma| = 2^{j\sigma}$.
 \end{enumerate}
 \end{theorem}
@@ -6154,7 +6164,7 @@ with \Cref{lem:bessel-schwartz-distribution}, and $(2^j)^\sigma = 2^{j\sigma} > 
 \end{proof}
 
 The identity holds for every Schwartz function $\omega$; the annulus condition of
-\Cref{thm:bessel-kernels-uniform} makes the kernels $K_j$ uniform in $j$.
+\Cref{thm:bessel-kernels-uniform} makes the kernels $\kappa_j$ uniform in $j$.
 
 \paragraph{The dilated Bessel kernels.}
 
@@ -6181,22 +6191,22 @@ let $M_{a,b,\sigma} = \max((a^2)^{\sigma/2}, (1 + b^2)^{\sigma/2})$ be the bound
 \leanok
 \uses{def:bessel-kernel-family, lem:fourier-dilate, lem:shifted-bessel-symbol-bounds,
   lem:dyadic-annulus-count}
-Let $\widehat\omega \colon V \to \C$ be a Schwartz function, $\sigma$ real and $K_j$ the Bessel
+Let $\widehat\omega \colon V \to \C$ be a Schwartz function, $\sigma$ real and $\kappa_j$ the Bessel
 kernels of $\widehat\omega$ (\Cref{def:bessel-kernel-family}).
 \begin{enumerate}
   \item For every $j \in \N$ and every $\xi \in V$, with $\zeta = 2^{-j} \xi$,
   \[
-    \widehat{(K_j)_{2^j}}(\xi) = \beta_{2^{-2j},\sigma}(\zeta) \, \widehat\omega(\zeta) .
+    \widehat{(\kappa_j)_{2^j}}(\xi) = \beta_{2^{-2j},\sigma}(\zeta) \, \widehat\omega(\zeta) .
   \]
   \item Let $a > 0$ and $b$ be real, and let $\widehat\omega$ vanish outside the annulus
   $\{a \leq \|\zeta\| \leq b\}$. Then for every $j \in \N$ and every $\xi \in V$,
-  $|\widehat{(K_j)_{2^j}}(\xi)| \leq M_{a,b,\sigma} \|\widehat\omega\|_{0,0}$ with
+  $|\widehat{(\kappa_j)_{2^j}}(\xi)| \leq M_{a,b,\sigma} \|\widehat\omega\|_{0,0}$ with
   $M_{a,b,\sigma} = \max((a^2)^{\sigma/2}, (1 + b^2)^{\sigma/2})$
-  (\Cref{lem:shifted-bessel-symbol-bounds}), and if $\widehat{(K_j)_{2^j}}(\xi) \neq 0$, then
+  (\Cref{lem:shifted-bessel-symbol-bounds}), and if $\widehat{(\kappa_j)_{2^j}}(\xi) \neq 0$, then
   $a \leq 2^{-j} \|\xi\| \leq b$.
   \item Let $a$, $b$ and $\widehat\omega$ be as in (2) with $b = 2^N a$ for some $N \in \N$, let
   $\xi \in V$, and let $i_0 \in \N$ be the least index with $\|\xi\| \leq 2^{i_0} 2^N a$. Then
-  for every $j \in \N$, $\widehat{(K_j)_{2^j}}(\xi) \neq 0$ implies $i_0 \leq j \leq i_0 + N$.
+  for every $j \in \N$, $\widehat{(\kappa_j)_{2^j}}(\xi) \neq 0$ implies $i_0 \leq j \leq i_0 + N$.
 \end{enumerate}
 \end{lemma}
 
@@ -6217,14 +6227,14 @@ with $t = \|\xi\|$ gives $j \leq i_0 + N$.
   thm:bessel-kernels-uniform, thm:cz-family-dilation, def:hormander-const}
 Let $a > 0$ be real, $N \in \N$, $\sigma \in \R$, and let $\widehat\omega \colon V \to \C$ be a
 Schwartz function that vanishes outside the annulus $\{a \leq \|\zeta\| \leq 2^N a\}$, with the
-Bessel kernels $K_j$ of \Cref{def:bessel-kernel-family} and the overlap
+Bessel kernels $\kappa_j$ of \Cref{def:bessel-kernel-family} and the overlap
 $B_{a,N,\sigma,\widehat\omega}$ of \Cref{def:bessel-overlap}.
 \begin{enumerate}
   \item For every $\xi \in V$,
   \[
-    \sum_j |\widehat{(K_j)_{2^j}}(\xi)|^2 \leq B_{a,N,\sigma,\widehat\omega} .
+    \sum_j |\widehat{(\kappa_j)_{2^j}}(\xi)|^2 \leq B_{a,N,\sigma,\widehat\omega} .
   \]
-  \item There is $H < \infty$ such that $((K_j)_{2^j})_j$ is a Calder\'on--Zygmund family with
+  \item There is $H < \infty$ such that $((\kappa_j)_{2^j})_j$ is a Calder\'on--Zygmund family with
   overlap $B_{a,N,\sigma,\widehat\omega}$ and H\"ormander constant $H$.
 \end{enumerate}
 \end{theorem}
@@ -6234,7 +6244,7 @@ $B_{a,N,\sigma,\widehat\omega}$ of \Cref{def:bessel-overlap}.
 By \Cref{lem:bessel-kernel-frequency} every term is at most
 $(M_{a,2^N a,\sigma} \|\widehat\omega\|_{0,0})^2$, and a nonzero term needs
 $a \leq 2^{-j} \|\xi\| \leq 2^N a$; \Cref{lem:dyadic-annulus-count} with $t = \|\xi\|$ bounds the
-sum. The kernels $K_j$
+sum. The kernels $\kappa_j$
 are uniformly Schwartz with some bounds $A$ (\Cref{thm:bessel-kernels-uniform}), and
 \Cref{thm:cz-family-dilation} gives the family with $H = 4 H_A$.
 \end{proof}
@@ -6441,18 +6451,18 @@ continuous, and limits of tempered distributions are unique.
 \leanok
 \uses{def:bessel-kernel-family}
 Let $\sigma \in \R$, $\omega = (\omega_j)_{j \in \N}$ a family of Schwartz functions and
-$j \in \N$. Then $K^\sigma_j[\omega]$ is the $j$-th Bessel kernel of $\widehat{\omega_j}$
+$j \in \N$. Then $\kappa^\sigma_j[\omega]$ is the $j$-th Bessel kernel of $\widehat{\omega_j}$
 (\Cref{def:bessel-kernel-family}), with the shifted Bessel symbol $\beta_{2^{-2j},\sigma}$ of
 \Cref{def:shifted-bessel-symbol}:
 \[
-  K^\sigma_j[\omega] = \mathcal F^{-1} \bigl( \beta_{2^{-2j},\sigma} \, \widehat{\omega_j}
+  \kappa^\sigma_j[\omega] = \mathcal F^{-1} \bigl( \beta_{2^{-2j},\sigma} \, \widehat{\omega_j}
   \bigr) .
 \]
 \end{definition}
 
 By \Cref{thm:bessel-potential-dilate},
-$J_\sigma (\omega_j)_{2^j} = 2^{j\sigma} (K^\sigma_j[\omega])_{2^j}$. For the bases $G^{\psi}$ and
-$\tilde G$ of \Cref{def:psi-base} and \Cref{def:psi-dual}, $(G^{\psi}_j)_{2^j} = \psi_j$ and
+$J_\sigma (\omega_j)_{2^j} = 2^{j\sigma} (\kappa^\sigma_j[\omega])_{2^j}$. For the bases $G^{\psi}$
+and $\tilde G$ of \Cref{def:psi-base} and \Cref{def:psi-dual}, $(G^{\psi}_j)_{2^j} = \psi_j$ and
 $(\tilde G_j)_{2^j} = \tilde\psi_j$.
 
 \begin{theorem}[The Bessel kernels of the Littlewood--Paley kernels]
@@ -6462,12 +6472,12 @@ $(\tilde G_j)_{2^j} = \tilde\psi_j$.
 \leanok
 \uses{def:bessel-base, thm:bessel-kernels-uniform, thm:cz-family-bessel, def:bessel-overlap,
   lem:cz-family-exceptions, lem:littlewood-paley-annuli, def:psi-base, def:psi-dual}
-Let $\sigma \in \R$, with the Bessel kernels $K^\sigma_j[\omega]$ of \Cref{def:bessel-base}.
+Let $\sigma \in \R$, with the Bessel kernels $\kappa^\sigma_j[\omega]$ of \Cref{def:bessel-base}.
 \begin{enumerate}
   \item Let $a > 0$ be real, $M, N \in \N$, and let $(\omega_j)$ be Schwartz functions with
   $\omega_j = \omega_M$ for every $j \geq M$ such that $\widehat{\omega_M}$ vanishes outside the
   annulus $\{a \leq \|\zeta\| \leq 2^N a\}$. Then there are $B, H < \infty$ such that
-  $((K^\sigma_j[\omega])_{2^j})_j$ is a Calder\'on--Zygmund family with overlap $B$ and
+  $((\kappa^\sigma_j[\omega])_{2^j})_j$ is a Calder\'on--Zygmund family with overlap $B$ and
   H\"ormander constant $H$.
   \item There are such $B, H$ for $\omega = G^{\psi}$ and for $\omega = \tilde G$.
 \end{enumerate}
@@ -6475,8 +6485,8 @@ Let $\sigma \in \R$, with the Bessel kernels $K^\sigma_j[\omega]$ of \Cref{def:b
 
 \begin{proof}
 \leanok
-For $j \geq M$, $K^\sigma_j[\omega]$ is the Bessel kernel $K_j$ of $\widehat{\omega_M}$. These
-kernels are uniformly Schwartz, and their dilates have the overlap
+For $j \geq M$, $\kappa^\sigma_j[\omega]$ is the Bessel kernel $\kappa_j$ of $\widehat{\omega_M}$.
+These kernels are uniformly Schwartz, and their dilates have the overlap
 $B_{a,N,\sigma,\widehat{\omega_M}}$ (\Cref{thm:bessel-kernels-uniform},
 \Cref{thm:cz-family-bessel}, \Cref{def:bessel-overlap}); \Cref{lem:cz-family-exceptions} adds the
 first $M$ kernels. The family $G^{\psi}$ is constant from $j = 1$ on, with $a = 1/2$ and
@@ -6490,10 +6500,10 @@ $N = 2$, and $\tilde G$ from $j = 2$ on, with $a = 1/4$ and $N = 4$ (\Cref{def:p
 \leanok
 \uses{def:bessel-base, thm:bessel-potential-dilate, def:schwartz-dilate}
 Let $j \in \N$, $\sigma \in \R$, $(\omega_j)$ a family of Schwartz functions with the Bessel
-kernels $K^\sigma_j[\omega]$ of \Cref{def:bessel-base}, $F \colon V \to \C$ and $x \in V$. Then
+kernels $\kappa^\sigma_j[\omega]$ of \Cref{def:bessel-base}, $F \colon V \to \C$ and $x \in V$. Then
 \[
   \bigl( (J_\sigma (\omega_j)_{2^j}) * F \bigr)(x)
-  = \bigl( (K^\sigma_j[\omega])_{2^j} * (2^{j\sigma} F) \bigr)(x) .
+  = \bigl( (\kappa^\sigma_j[\omega])_{2^j} * (2^{j\sigma} F) \bigr)(x) .
 \]
 \end{lemma}
 
@@ -6509,7 +6519,7 @@ kernels $K^\sigma_j[\omega]$ of \Cref{def:bessel-base}, $F \colon V \to \C$ and 
 \uses{lem:bessel-dilate-convolution, thm:bessel-potential-dilate, def:cz-const,
   lem:scaled-synthesis-bound}
 Let $n \geq 1$, $1 < p < \infty$, $\sigma$ real, and let $(\omega_j)$ be Schwartz functions such
-that $((K^\sigma_j[\omega])_{2^j})_j$, with the kernels of \Cref{def:bessel-base}, is a
+that $((\kappa^\sigma_j[\omega])_{2^j})_j$, with the kernels of \Cref{def:bessel-base}, is a
 Calder\'on--Zygmund family with overlap $B$ and H\"ormander constant $H$. Then for every finite
 set $t \subseteq \N$ and all $g_j \in L_p(V)$,
 \[
@@ -6522,8 +6532,8 @@ set $t \subseteq \N$ and all $g_j \in L_p(V)$,
 \begin{proof}
 \leanok
 By \Cref{lem:bessel-dilate-convolution} the sum is
-$\sum_{j \in t} (K^\sigma_j[\omega])_{2^j} * ((2^j)^\sigma g_j)$, and $|(2^j)^\sigma| = 2^{j\sigma}$
-(\Cref{thm:bessel-potential-dilate}); \Cref{lem:scaled-synthesis-bound} with
+$\sum_{j \in t} (\kappa^\sigma_j[\omega])_{2^j} * ((2^j)^\sigma g_j)$, and $|(2^j)^\sigma| =
+2^{j\sigma}$ (\Cref{thm:bessel-potential-dilate}); \Cref{lem:scaled-synthesis-bound} with
 $c_j = (2^j)^\sigma$ applies.
 \end{proof}
 
@@ -6549,7 +6559,7 @@ Let $B, H$ be the constants of \Cref{thm:cz-family-bessel-base} for $\omega = \t
 $\sigma = s$, and $C = S_{V,p}(B, H)$. Since $(\tilde G_j)_{2^j} = \tilde\psi_j$
 (\Cref{lem:psi-dual-derivatives}), \Cref{thm:bessel-synthesis-bound} for the blocks
 $g_j = \psi_j * f \in L_p(V)$ (\Cref{lem:tl-pointwise-blocks}) gives the hypothesis of
-\Cref{lem:synthesis-sums-convergent} for $K_j = J_s \tilde\psi_j$, so by its item (3)
+\Cref{lem:synthesis-sums-convergent} for $\kappa_j = J_s \tilde\psi_j$, so by its item (3)
 $\sum_{j < J} (J_s \tilde\psi_j) * (\psi_j * f)$ converges to some $h \in L_p(V)$ with
 $\|h\|_p \leq C \|f\|_{F^s_{p,2}}$. The sums $\sum_{j < J} \tilde\psi_j * (\psi_j * f)$ tend to
 $f$ (\Cref{lem:square-function-reproducing}), and \Cref{lem:bessel-potential-limits} gives
@@ -6565,11 +6575,11 @@ $J_s f = h$.
 \uses{lem:bessel-potential-convolution-pointwise, lem:bessel-dilate-convolution, lem:psi-base,
   def:bessel-base, def:triebel-lizorkin}
 Let $1 \leq q, r \leq \infty$ and $s$ real, let $g \in L_q(V)$ and $h \in L_r(V)$ with
-$g = J_{-s} h$ as tempered distributions, and let $K^{-s}_j[G^{\psi}]$ be the Bessel kernels of
+$g = J_{-s} h$ as tempered distributions, and let $\kappa^{-s}_j[G^{\psi}]$ be the Bessel kernels of
 \Cref{def:bessel-base} for the bases $G^{\psi}$ of \Cref{def:psi-base}. Then for every
 $j \in \N$ and every $x \in V$,
 \[
-  2^{js} \, |(\psi_j * g)(x)| = \bigl| \bigl( (K^{-s}_j[G^{\psi}])_{2^j} * h \bigr)(x) \bigr| .
+  2^{js} \, |(\psi_j * g)(x)| = \bigl| \bigl( (\kappa^{-s}_j[G^{\psi}])_{2^j} * h \bigr)(x) \bigr| .
 \]
 \end{lemma}
 
@@ -6577,7 +6587,7 @@ $j \in \N$ and every $x \in V$,
 \leanok
 $\psi_j = (G^{\psi}_j)_{2^j}$ (\Cref{lem:psi-base}), so
 $(\psi_j * g)(x) = ((J_{-s} \psi_j) * h)(x)$ (\Cref{lem:bessel-potential-convolution-pointwise})
-$= 2^{-js} ((K^{-s}_j[G^{\psi}])_{2^j} * h)(x)$ (\Cref{lem:bessel-dilate-convolution}).
+$= 2^{-js} ((\kappa^{-s}_j[G^{\psi}])_{2^j} * h)(x)$ (\Cref{lem:bessel-dilate-convolution}).
 \end{proof}
 
 \begin{theorem}[$H^{s,p} \subseteq \TL{s}{p}{2}$ on $L_p$]
@@ -6597,7 +6607,7 @@ Let $B, H$ be the constants of \Cref{thm:cz-family-bessel-base} for $\omega = G^
 $\sigma = -s$, and $C = S_{V,p}(B, H)$. Since $g = J_{-s} h$ (Mathlib's
 \texttt{TemperedDistribution.\allowbreak besselPotential\_\allowbreak neg\_\allowbreak
 apply\_\allowbreak eq\_\allowbreak iff}), \Cref{lem:bessel-potential-blocks} writes the weighted
-blocks of $g$ as the analysis operator of the family $((K^{-s}_j[G^{\psi}])_{2^j})_j$ at $h$,
+blocks of $g$ as the analysis operator of the family $((\kappa^{-s}_j[G^{\psi}])_{2^j})_j$ at $h$,
 and \Cref{thm:vector-valued-strong-type} bounds it.
 \end{proof}
 
@@ -6717,14 +6727,14 @@ synthesis bound of their Calder\'on--Zygmund family.
 \leanok
 \uses{lem:conv-op, lem:mixed-norm-tails, lem:mixed-norm-tools, lem:conv-fourier-multiplier}
 Let $1 \leq p < \infty$, $\sigma \in \R$, $C < \infty$, $g_j \in L_p(V)$ with
-$\| x \mapsto \| (2^{j\sigma} |g_j(x)|)_j \|_{\ell_2} \|_p < \infty$, and $K_j$ Schwartz functions
-with
+$\| x \mapsto \| (2^{j\sigma} |g_j(x)|)_j \|_{\ell_2} \|_p < \infty$, and $\kappa_j$ Schwartz
+functions with
 \[
-  \Bigl\| \sum_{j \in t} K_j * g_j \Bigr\|_p \leq C \, \Bigl\| x \mapsto \bigl\|
+  \Bigl\| \sum_{j \in t} \kappa_j * g_j \Bigr\|_p \leq C \, \Bigl\| x \mapsto \bigl\|
   \bigl(\mathbf 1_t(j) \, 2^{j\sigma} |g_j(x)|\bigr)_j \bigr\|_{\ell_2} \Bigr\|_p
 \]
-for every finite set $t \subseteq \N$. Then the partial sums $\sum_{j < J} K_j * g_j$ converge in
-$L_p(V)$ to some $h$ with
+for every finite set $t \subseteq \N$. Then the partial sums $\sum_{j < J} \kappa_j * g_j$ converge
+in $L_p(V)$ to some $h$ with
 $\|h\|_p \leq C \, \| x \mapsto \| (2^{j\sigma} |g_j(x)|)_j \|_{\ell_2} \|_p$.
 \end{lemma}
 
@@ -6797,7 +6807,7 @@ tempered distribution $u \in \TL{s}{p}{2}$.
 
 \begin{proof}
 \leanok
-Let $B, H < \infty$ be such that $((K^s_j[\tilde G])_{2^j})_j$ is a Calder\'on--Zygmund family
+Let $B, H < \infty$ be such that $((\kappa^s_j[\tilde G])_{2^j})_j$ is a Calder\'on--Zygmund family
 with overlap $B$ and H\"ormander constant $H$ (\Cref{thm:cz-family-bessel-base}), and
 $C = S_{V,p}(B, H)$. For $u \in \TL{s}{p}{2}$ the blocks are $L_p$ functions $g_j$ and
 $\|u\|_{F^s_{p,2}} = \| x \mapsto \| (2^{js} |g_j(x)|)_j \|_{\ell_2} \|_p < \infty$
@@ -6852,7 +6862,7 @@ $\|f\|_{F^s_{p,2}} = \|x \mapsto \|(2^{js} |(\psi_j * f)(x)|)_j\|_{\ell_2}\|_p$
 band-limited scheme in $L_p$ (\Cref{def:band-space}). For a couple $(X_0, X_1)$ of quasi-norms on
 one space, $(X_0, X_1)_{\eta,q}$ is the real interpolation space of the $K$-method
 (\Cref{def:couple-k-method}). $H^1(V) = H^{1,2}(V)$ is Mathlib's bundled Sobolev space, and
-$\iota \colon H^1(V) \to L_2(V)$ maps an element to its $L_2$ function
+$\mathcal L \colon H^1(V) \to L_2(V)$ maps an element to its $L_2$ function
 (\Cref{def:sobolev-one-to-l2}).
 
 The Bessel potential norm is equivalent to the quasi-norm of $\TL{s}{p}{2}$
@@ -6948,34 +6958,34 @@ $q_0 = q_1 = 2$.
 
 \paragraph{The couple of $H^1(V) \hookrightarrow L_2(V)$.}
 For $p = 2$ and $s_1 = 1$ the second space of the couple $(L_2, H^{1,2})$ is the image of the
-embedding $\iota \colon H^1(V) \to L_2(V)$ of \Cref{def:sobolev-one-to-l2}, with the quotient norm
-of the couple of $\iota$ (\Cref{def:map-couple}).
+embedding $\mathcal L \colon H^1(V) \to L_2(V)$ of \Cref{def:sobolev-one-to-l2}, with the quotient
+norm of the couple of $\mathcal L$ (\Cref{def:map-couple}).
 
-\begin{lemma}[The quotient norm of $\iota$]
+\begin{lemma}[The quotient norm of $\mathcal L$]
 \label{lem:sobolev-one-map-couple}
 \lean{Rd.norm1_ofMap_toL2, Rd.ofMap_toL2_eq_lpBesselPotentialCouple}
 \leanok
 \uses{def:map-couple, def:sobolev-one-to-l2, lem:sobolev-one-to-l2, def:bessel-potential-norm,
   def:bessel-potential-couples}
-Let $\iota \colon H^1(V) \to L_2(V)$ be the embedding of \Cref{def:sobolev-one-to-l2}, and
+Let $\mathcal L \colon H^1(V) \to L_2(V)$ be the embedding of \Cref{def:sobolev-one-to-l2}, and
 $\|\cdot\|_{H^{1,2}}$ the Bessel potential norm of \Cref{def:bessel-potential-norm}.
 \begin{enumerate}
   \item For every $f \in L_2(V)$,
   \[
-    \inf \{\|U\| : U \in H^1(V), \ \iota U = f\} = \|f\|_{H^{1,2}} .
+    \inf \{\|U\| : U \in H^1(V), \ \mathcal L U = f\} = \|f\|_{H^{1,2}} .
   \]
-  \item The couple of $\iota$ on $L_2(V)$ (\Cref{def:map-couple}) is the couple $(L_2, H^{1,2})$
-  of \Cref{def:bessel-potential-couples}.
+  \item The couple of $\mathcal L$ on $L_2(V)$ (\Cref{def:map-couple}) is the couple $(L_2,
+  H^{1,2})$ of \Cref{def:bessel-potential-couples}.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \leanok
 If $\|f\|_{H^{1,2}} < \infty$, then $f$ is the tempered distribution of some $U \in H^1(V)$ with
-$\|U\| = \|f\|_{H^{1,2}}$ (\Cref{def:bessel-potential-norm}), and $\iota U = f$
+$\|U\| = \|f\|_{H^{1,2}}$ (\Cref{def:bessel-potential-norm}), and $\mathcal L U = f$
 (\Cref{lem:sobolev-one-to-l2}); so the infimum is at most $\|f\|_{H^{1,2}}$, also when
-$\|f\|_{H^{1,2}} = \infty$. Conversely, for every $U$ with $\iota U = f$ the tempered distribution
-of $f$ is that of $U$ (\Cref{lem:sobolev-one-to-l2}), so $\|U\| = \|f\|_{H^{1,2}}$
+$\|f\|_{H^{1,2}} = \infty$. Conversely, for every $U$ with $\mathcal L U = f$ the tempered
+distribution of $f$ is that of $U$ (\Cref{lem:sobolev-one-to-l2}), so $\|U\| = \|f\|_{H^{1,2}}$
 (\Cref{def:bessel-potential-norm}). Both couples have the first norm $\|\cdot\|_2$.
 \end{proof}
 
@@ -6985,11 +6995,11 @@ of $f$ is that of $U$ (\Cref{lem:sobolev-one-to-l2}), so $\|U\| = \|f\|_{H^{1,2}
 \leanok
 \uses{lem:sobolev-one-map-couple, thm:bessel-potential-interpolate, thm:rd-besov}
 Let $n \geq 1$, $0 < \theta < 1$, $q \in [1, \infty]$, $r \in \N$ with $r > \theta$ and
-$F \in L_2(V)$, let $\iota \colon H^1(V) \to L_2(V)$ be the embedding of
+$F \in L_2(V)$, let $\mathcal L \colon H^1(V) \to L_2(V)$ be the embedding of
 \Cref{def:sobolev-one-to-l2}, and let
 $\omega_r(F, t)_2 = \sup_{\|h\| \leq t} \|\Delta_h^r F\|_2$ be the modulus of smoothness of
 order $r$ (\Cref{def:rd-modulus}). Then $F$ lies in the real interpolation space
-$(L_2(V), \iota(H^1(V)))_{\theta, q}$ of the couple of $\iota$ if and only if
+$(L_2(V), \mathcal L(H^1(V)))_{\theta, q}$ of the couple of $\mathcal L$ if and only if
 \[
   \|F\|_2 + \bigl\| \bigl(2^{k\theta} \omega_r(F, 2^{-k})_2\bigr)_k \bigr\|_{\ell_q} < \infty .
 \]
@@ -7049,7 +7059,7 @@ $g = g_0$, with $\|g_0\|_p \leq \tilde Q_{V,p} \|g_0\|_{F^0_{p,2}}
 \Cref{prop:tl-elementary}). For $p < r$ and $\alpha = n(1/p - 1/r)$,
 $\|g_0\|_{F^\alpha_{p,\infty}} \leq \|g_0\|_{F^s_{p,2}}$ (\Cref{prop:tl-elementary}), and
 \Cref{thm:triebel-lizorkin-into-lp} gives $g \in L_r(V)$ with $g = g_0$ almost everywhere and
-$\|g\|_r \leq K_{V,p,r} \|g_0\|_{F^\alpha_{p,\infty}}$; by
+$\|g\|_r \leq \tilde C_{V,p,r} \|g_0\|_{F^\alpha_{p,\infty}}$; by
 \Cref{lem:ae-equal-classes-distribution} $g = g_0 = f$ as tempered distributions.
 \end{proof}
 
@@ -7063,8 +7073,8 @@ $\langle \xi \rangle = (1 + \|\xi\|^2)^{1/2}$; this is H\"ormander's class
 $S^\sigma_{1,0}$. \Cref{sec:symbol-classes} sets up the class, shows that
 Schwartz functions, the Bessel weights, linear functions and $\|\xi\|^2$ are symbols, and proves
 that a symbol rescaled to the dyadic annuli gives uniformly Schwartz kernels:
-$m(D) \omega_{2^j} = 2^{j\sigma} (K_j)_{2^j}$ with $(K_j)$ uniformly Schwartz. Convolutions with
-such kernels lie below the Hardy--Littlewood maximal function, uniformly in $j$.
+$m(D) \omega_{2^j} = 2^{j\sigma} (\kappa_j)_{2^j}$ with $(\kappa_j)$ uniformly Schwartz.
+Convolutions with such kernels lie below the Hardy--Littlewood maximal function, uniformly in $j$.
 \Cref{sec:tl-multipliers} proves with them that a symbol of order $\sigma$ maps $\TL{s}{p}{q}$ of
 tempered distributions into $\TL{s-\sigma}{p}{q}$, for every real $s$. With
 $L_p = \TL{0}{p}{2}$ and $H^{s,p} = \TL{s}{p}{2}$ (\Cref{thm:bessel-triebel-lizorkin-distr}) this
@@ -7077,7 +7087,7 @@ from uniform Schwartz bounds and are existential.
 \label{sec:symbol-classes}
 
 In this section $V$ is a finite-dimensional real inner product space of dimension $n$ with
-Lebesgue measure, $E$ and $F$ denote real normed spaces, and $D^k m(\xi)$ is the $k$-th
+Lebesgue measure, $X$ and $F$ denote real normed spaces, and $D^k m(\xi)$ is the $k$-th
 derivative of a smooth function $m$ at $\xi$. For $m$ smooth with polynomially bounded
 derivatives, $m(D) u = \mathcal F^{-1}(m \widehat u)$ is Mathlib's Fourier multiplier on Schwartz
 functions and on tempered distributions, as in the paragraph before
@@ -7107,19 +7117,19 @@ the class $S^0_{1,0}$ lies in Mihlin's class.
   ContinuousLinearMap.exists_norm_iteratedFDeriv_smul_le_one_add_norm_sq_rpow,
   Rd.hasFDerivAt_one_add_norm_sq_rpow, Rd.exists_norm_iteratedFDeriv_one_add_norm_sq_rpow_le}
 \leanok
-Let $E$, $G$ be real normed spaces.
+Let $X$, $G$ be real normed spaces.
 \begin{enumerate}
-  \item For every continuous linear map $L \colon E \to G$, every $j \in \N$ and every
-    $x \in E$, $\|D^j L(x)\| \leq \|L\| (1 + \|x\|^2)^{(1-j)/2}$.
-  \item For every continuous linear map $L \colon E \to G$, every $k \in \N$, every real $\rho$
-    and every $C^k$ function $g \colon E \to \R$ such that for every $i \leq k$ there is $C$
+  \item For every continuous linear map $L \colon X \to G$, every $j \in \N$ and every
+    $x \in X$, $\|D^j L(x)\| \leq \|L\| (1 + \|x\|^2)^{(1-j)/2}$.
+  \item For every continuous linear map $L \colon X \to G$, every $k \in \N$, every real $\rho$
+    and every $C^k$ function $g \colon X \to \R$ such that for every $i \leq k$ there is $C$
     with $\|D^i g(x)\| \leq C (1 + \|x\|^2)^{\rho - i/2}$ for every $x$, there is $C'$ with
-    $\|D^k (g L)(x)\| \leq C' (1 + \|x\|^2)^{\rho + 1/2 - k/2}$ for every $x \in E$.
-  \item If $E$ is an inner product space, then for every real $r$ and every $x \in E$ the
+    $\|D^k (g L)(x)\| \leq C' (1 + \|x\|^2)^{\rho + 1/2 - k/2}$ for every $x \in X$.
+  \item If $X$ is an inner product space, then for every real $r$ and every $x \in X$ the
     derivative of $y \mapsto (1 + \|y\|^2)^r$ at $x$ is
     $(1 + \|x\|^2)^{r-1} \, 2r \langle x, \cdot \rangle$.
-  \item If $E$ is an inner product space, then for every real $r$ and every $k \in \N$ there is
-    $C$ with $\|D^k (1 + \|\cdot\|^2)^r(x)\| \leq C (1 + \|x\|^2)^{r - k/2}$ for every $x \in E$.
+  \item If $X$ is an inner product space, then for every real $r$ and every $k \in \N$ there is
+    $C$ with $\|D^k (1 + \|\cdot\|^2)^r(x)\| \leq C (1 + \|x\|^2)^{r - k/2}$ for every $x \in X$.
 \end{enumerate}
 \end{lemma}
 
@@ -7140,10 +7150,10 @@ $\rho = r - 1$ and the induction hypothesis for $r - 1$ give the bound for $D^{k
 \label{def:symbol-growth}
 \lean{Rd.HasSymbolGrowth, Rd.HasSymbolGrowth.contDiff, Rd.HasSymbolGrowth.exists_bound}
 \leanok
-Let $E$, $F$ be real normed spaces and $\sigma$ real. A function $m \colon E \to F$ is a
+Let $X$, $F$ be real normed spaces and $\sigma$ real. A function $m \colon X \to F$ is a
 \emph{symbol of order $\sigma$} if it is smooth and for every $k \in \N$ there is $C_k$ with
 \[
-  \|D^k m(\xi)\| \leq C_k (1 + \|\xi\|^2)^{(\sigma - k)/2} \qquad \text{for every } \xi \in E .
+  \|D^k m(\xi)\| \leq C_k (1 + \|\xi\|^2)^{(\sigma - k)/2} \qquad \text{for every } \xi \in X .
 \]
 The constants $C_k$ can be taken nonnegative.
 \end{definition}
@@ -7154,14 +7164,14 @@ The constants $C_k$ can be taken nonnegative.
   Rd.hasSymbolGrowth_schwartz}
 \leanok
 \uses{def:symbol-growth}
-Let $E$, $F$ be real normed spaces.
+Let $X$, $F$ be real normed spaces.
 \begin{enumerate}
-  \item For every real $a$, every $N \in \N$ with $a \leq N$ and every $\xi \in E$,
+  \item For every real $a$, every $N \in \N$ with $a \leq N$ and every $\xi \in X$,
     $(1 + \|\xi\|^2)^{a/2} \leq (1 + \|\xi\|)^N$.
-  \item For every real $\sigma$, every symbol $m \colon E \to F$ of order $\sigma$ is smooth
+  \item For every real $\sigma$, every symbol $m \colon X \to F$ of order $\sigma$ is smooth
     with polynomially bounded derivatives (Mathlib's
     \texttt{Function.\allowbreak HasTemperateGrowth}).
-  \item For every Schwartz function $\varphi \colon E \to F$ and every real $\sigma$, $\varphi$
+  \item For every Schwartz function $\varphi \colon X \to F$ and every real $\sigma$, $\varphi$
     is a symbol of order $\sigma$.
 \end{enumerate}
 \end{lemma}
@@ -7184,17 +7194,17 @@ $(1 + \|\xi\|^2)^{(k - \sigma)/2} \leq (1 + \|\xi\|)^N$ by (1).
   Rd.HasSymbolGrowth.mul, Rd.HasSymbolGrowth.const_mul, Rd.HasSymbolGrowth.ofReal}
 \leanok
 \uses{def:symbol-growth, lem:bracket-power-derivatives}
-Let $E$, $F$ be real normed spaces and $\sigma, \tau$ real.
+Let $X$, $F$ be real normed spaces and $\sigma, \tau$ real.
 \begin{enumerate}
   \item If $\sigma \leq \tau$, every symbol of order $\sigma$ is a symbol of order $\tau$.
-  \item For all symbols $m, m' \colon E \to F$ of order $\sigma$, $m + m'$, $-m$ and $m - m'$
+  \item For all symbols $m, m' \colon X \to F$ of order $\sigma$, $m + m'$, $-m$ and $m - m'$
     are symbols of order $\sigma$.
   \item For every $c \in F$, the constant function $c$ is a symbol of order $0$; every
-    continuous linear map $L \colon E \to F$ is a symbol of order $1$.
-  \item For every real normed algebra $A$, every symbol $m \colon E \to A$ of order $\sigma$,
-    every symbol $m' \colon E \to A$ of order $\tau$ and every $c \in A$, $m m'$ is a symbol of
+    continuous linear map $L \colon X \to F$ is a symbol of order $1$.
+  \item For every real normed algebra $A$, every symbol $m \colon X \to A$ of order $\sigma$,
+    every symbol $m' \colon X \to A$ of order $\tau$ and every $c \in A$, $m m'$ is a symbol of
     order $\sigma + \tau$ and $c m$ is a symbol of order $\sigma$.
-  \item For every symbol $m \colon E \to \R$ of order $\sigma$, $\xi \mapsto m(\xi) \in \C$ is
+  \item For every symbol $m \colon X \to \R$ of order $\sigma$, $\xi \mapsto m(\xi) \in \C$ is
     a symbol of order $\sigma$.
 \end{enumerate}
 \end{lemma}
@@ -7318,11 +7328,11 @@ $\widehat\omega \colon V \to \C$ a Schwartz function, with the rescaled symbols 
 \Cref{def:scaled-symbol}. For $j \in \N$ the \emph{symbol family} and the \emph{symbol kernels}
 are
 \[
-  S^m_j = m^\sigma_j \, \widehat\omega , \qquad K^m_j = \mathcal F^{-1} S^m_j ,
+  S^m_j = m^\sigma_j \, \widehat\omega , \qquad \kappa^m_j = \mathcal F^{-1} S^m_j ,
 \]
-Schwartz functions with $\widehat{K^m_j} = m^\sigma_j \, \widehat\omega$. For every family
+Schwartz functions with $\widehat{\kappa^m_j} = m^\sigma_j \, \widehat\omega$. For every family
 $\omega = (\omega_j)_{j \in \N}$ of Schwartz functions and every $j \in \N$, let
-$K^m_j[\omega]$ be the $j$-th symbol kernel $K^m_j$ of $\widehat{\omega_j}$.
+$\kappa^m_j[\omega]$ be the $j$-th symbol kernel $\kappa^m_j$ of $\widehat{\omega_j}$.
 \end{definition}
 
 \begin{theorem}[The symbol kernels are uniformly Schwartz]
@@ -7334,9 +7344,9 @@ $K^m_j[\omega]$ be the $j$-th symbol kernel $K^m_j$ of $\widehat{\omega_j}$.
   thm:uniform-schwartz-linear-map, def:uniform-schwartz, lem:symbol-temperate-schwartz}
 Let $\sigma$ be real, $m \colon V \to \C$ a symbol of order $\sigma$, $a > 0$ and $b$ real, and
 let $\widehat\omega \colon V \to \C$ be a Schwartz function that vanishes outside the annulus
-$\{a \leq \|\zeta\| \leq b\}$, with the symbol families $S^m_j$ and kernels $K^m_j$ of
+$\{a \leq \|\zeta\| \leq b\}$, with the symbol families $S^m_j$ and kernels $\kappa^m_j$ of
 \Cref{def:symbol-family}. Then there are bounds $A$ such that $(S^m_j)$ is uniformly
-Schwartz with bounds $A$, and bounds $A'$ such that $(K^m_j)$ is uniformly Schwartz with
+Schwartz with bounds $A$, and bounds $A'$ such that $(\kappa^m_j)$ is uniformly Schwartz with
 bounds $A'$.
 \end{theorem}
 
@@ -7356,10 +7366,10 @@ $\|x\|^k \|D^l S^m_j(x)\| \leq |b|^k \sum_{i \leq l} \binom{l}{i} C_i
 \leanok
 \uses{def:symbol-family, def:schwartz-dilate, lem:fourier-dilate, lem:fourier-multiplier-fourier}
 Let $m \colon V \to \C$ be smooth with polynomially bounded derivatives, $\sigma \in \R$,
-$\omega \colon V \to \C$ a Schwartz function and $j \in \N$, and let $K^m_j$ be the symbol
+$\omega \colon V \to \C$ a Schwartz function and $j \in \N$, and let $\kappa^m_j$ be the symbol
 kernels of $\widehat\omega$ (\Cref{def:symbol-family}). Then
 \[
-  m(D) \, \omega_{2^j} = 2^{j\sigma} (K^m_j)_{2^j} .
+  m(D) \, \omega_{2^j} = 2^{j\sigma} (\kappa^m_j)_{2^j} .
 \]
 \end{theorem}
 
@@ -7379,12 +7389,12 @@ right side is $2^{j\sigma} 2^{-j\sigma} m(2^j 2^{-j} \xi) \, \widehat\omega(2^{-
 \uses{thm:symbol-kernels-uniform, thm:symbol-dilate, lem:uniform-schwartz-exceptions,
   lem:littlewood-paley-annuli, def:psi-dual, lem:psi-dual-derivatives}
 Let $\sigma$ be real and $m \colon V \to \C$ a symbol of order $\sigma$, with the symbol kernels
-$K^m_j[\omega]$ of \Cref{def:symbol-family}.
+$\kappa^m_j[\omega]$ of \Cref{def:symbol-family}.
 \begin{enumerate}
   \item For every family $(\omega_j)$ of Schwartz functions, every $M \in \N$ with
     $\omega_j = \omega_M$ for $j \geq M$, and all reals $a > 0$, $b$ such that
     $\widehat{\omega_M}$ vanishes outside $\{a \leq \|\zeta\| \leq b\}$, the symbol kernels
-    $j \mapsto K^m_j[\omega]$ are uniformly Schwartz with some bounds.
+    $j \mapsto \kappa^m_j[\omega]$ are uniformly Schwartz with some bounds.
   \item There are a uniformly Schwartz family $(G_j)$ and bounds $A$ such that
     $m(D) \tilde\psi_j = 2^{j\sigma} (G_j)_{2^j}$ for every $j \in \N$, with the synthesis
     kernels $\tilde\psi_j$ of \Cref{def:psi-dual}.
@@ -7398,7 +7408,7 @@ $K^m_j[\omega]$ of \Cref{def:symbol-family}.
 (\Cref{lem:uniform-schwartz-exceptions}). (2) $\tilde\psi_j = (\tilde G_j)_{2^j}$ with the bases
 $\tilde G_j$ of \Cref{def:psi-dual}, constant from $j = 2$ on, with Fourier transform in
 $\{1/4 \leq \|\zeta\| \leq 4\}$ (\Cref{lem:littlewood-paley-annuli}); take
-$G_j = K^m_j[\tilde G]$ and apply (1) and \Cref{thm:symbol-dilate}.
+$G_j = \kappa^m_j[\tilde G]$ and apply (1) and \Cref{thm:symbol-dilate}.
 \end{proof}
 
 \paragraph{The maximal bound.}
@@ -7489,10 +7499,10 @@ The second claim follows with \Cref{lem:conv-fourier-multiplier}.
 \uses{thm:uniform-family-maximal, lem:almost-diagonal-pointwise, def:schwartz-dilate,
   thm:bessel-potential-dilate}
 Let $(G_j)$ be uniformly Schwartz with bounds $A$, $N > n$, $\sigma$ real, $j \in \N$ and
-$K = 2^{j\sigma} (G_j)_{2^j}$. Then for every real $s$, every $g \colon V \to \C$ and every
+$\kappa = 2^{j\sigma} (G_j)_{2^j}$. Then for every real $s$, every $g \colon V \to \C$ and every
 $x \in V$,
 \[
-  2^{j(s - \sigma)} |(K * g)(x)| \leq C_{n,N} \, C_{A,0,N} \, M\bigl(2^{js} |g|\bigr)(x) ,
+  2^{j(s - \sigma)} |(\kappa * g)(x)| \leq C_{n,N} \, C_{A,0,N} \, M\bigl(2^{js} |g|\bigr)(x) ,
 \]
 with $C_{n,N} = |B(0, 1)| \, 2^n (1 - 2^{-(N - n)})^{-1}$ and $C_{A,0,N}$ of
 \Cref{def:uniform-schwartz}.
@@ -7500,7 +7510,7 @@ with $C_{n,N} = |B(0, 1)| \, 2^n (1 - 2^{-(N - n)})^{-1}$ and $C_{A,0,N}$ of
 
 \begin{proof}
 \leanok
-$2^{j(s - \sigma)} |(K * g)(x)| = 2^{js} |((G_j)_{2^j} * g)(x)|$, since
+$2^{j(s - \sigma)} |(\kappa * g)(x)| = 2^{js} |((G_j)_{2^j} * g)(x)|$, since
 $|(2^j)^\sigma| = 2^{j\sigma}$ (\Cref{thm:bessel-potential-dilate}); apply
 \Cref{thm:uniform-family-maximal} and move the constant $2^{js}$ into the maximal function
 (\Cref{lem:almost-diagonal-pointwise}).

@@ -580,8 +580,8 @@ the left side becomes $\frac12 \sum_k c_k c_{k+2j}$, and the right side is $\del
 
 \paragraph{Sum rules.}
 The factor $(z + 1)^N$ of the mask polynomial makes the alternating moments of order less than
-$N$ of the filter coefficients vanish. For a real polynomial $p$ let $E p = z p'$ be the Euler
-operator.
+$N$ of the filter coefficients vanish. For a real polynomial $p$ let $\vartheta p = z p'$ be the
+Euler operator.
 
 \begin{theorem}[The sum rules]
 \label{thm:daub-sum-rules}
@@ -603,14 +603,15 @@ $l < N$.
 \leanok
 \uses{lem:daub-mask-poly, lem:daub-coeff-finsum}
 First, let $p$ be a real polynomial and $j, k, l, n \in \N$. The coefficient of $z^k$ in
-$E^l p$ is $k^l$ times the coefficient of $z^k$ in $p$, since $E z^k = k z^k$. If $(z + 1)^j$
-divides $p$ and $l \leq j$, then $(z + 1)^{j-l}$ divides $E^l p$, since differentiation lowers
-the power of $z + 1$ dividing a polynomial by at most one and multiplication by $z$ keeps it.
-Hence, if $(z + 1)^j$ divides $p$, $l < j$ and $p$ has degree less than $n$, then
+$\vartheta^l p$ is $k^l$ times the coefficient of $z^k$ in $p$, since $\vartheta z^k = k z^k$. If
+$(z + 1)^j$ divides $p$ and $l \leq j$, then $(z + 1)^{j-l}$ divides $\vartheta^l p$, since
+differentiation lowers the power of $z + 1$ dividing a polynomial by at most one and multiplication
+by $z$ keeps it. Hence, if $(z + 1)^j$ divides $p$, $l < j$ and $p$ has degree less than $n$, then
 \[
   \sum_{k=0}^{n-1} (-1)^k k^l [z^k] p = 0 ,
 \]
-as this sum is the value of $E^l p$ at $z = -1$, a zero of $E^l p$ since $j - l \geq 1$.
+as this sum is the value of $\vartheta^l p$ at $z = -1$, a zero of $\vartheta^l p$ since
+$j - l \geq 1$.
 
 For $p = m$, $j = N$ and $n = 2N$ (\Cref{lem:daub-mask-poly}), with $c_k = 2 [z^k] m$, this
 gives the case $Q(k) = k^l$. The sum over $\Z$ is the sum over $0 \leq k < 2N$
@@ -991,7 +992,7 @@ converges.
 \uses{def:daub-symbol-product}
 Let $\Phi$ be the symbol product of a Daubechies mask.
 \begin{enumerate}
-  \item The product $\Phi$ converges uniformly on every compact set $K \subseteq \R$.
+  \item The product $\Phi$ converges uniformly on every compact set $S \subseteq \R$.
   \item The partial products $\prod_{j<n} m_0(\xi/2^{j+1})$ converge to $\Phi(\xi)$ as
   $n \to \infty$, for every $\xi \in \R$ and locally uniformly on $\R$.
   \item $\Phi$ is continuous.
@@ -1001,7 +1002,7 @@ Let $\Phi$ be the symbol product of a Daubechies mask.
 \begin{proof}
 \leanok
 \uses{lem:daub-symbol-product-factors, lem:daub-symbol-props}
-On a compact set $K \subseteq [-R, R]$ the bound of \Cref{lem:daub-symbol-product-factors} is at
+On a compact set $S \subseteq [-R, R]$ the bound of \Cref{lem:daub-symbol-product-factors} is at
 most $C_0 R/2^{j+1}$, uniformly in $\xi$, and the factors are continuous
 (\Cref{lem:daub-symbol-props}); Mathlib's uniform version of the convergence criterion for
 products $\prod_j (1 + a_j)$ applies. Locally uniform limits of continuous functions are
@@ -2515,9 +2516,9 @@ in particular the left side is a constant function of $x$.
   prop:daub-symbol-product-integer-zeros}
 First, Poisson summation with vanishing coefficients: let $a, b \in \R$, and let $f$ be a
 continuous function on $\R$ with values in a normed abelian group that vanishes outside
-$[a, b]$. Then $\sum_{n \in \Z} \sup_{x \in K} \|f(x + n)\| < \infty$ for every compact set
-$K \subseteq \R$, since only the finitely many $n$ for which $K + n$ meets $[a, b]$ give a
-translate that is nonzero on $K$. If moreover $f$ is complex valued and $\widehat f(n) = 0$ for
+$[a, b]$. Then $\sum_{n \in \Z} \sup_{x \in S} \|f(x + n)\| < \infty$ for every compact set
+$S \subseteq \R$, since only the finitely many $n$ for which $S + n$ meets $[a, b]$ give a
+translate that is nonzero on $S$. If moreover $f$ is complex valued and $\widehat f(n) = 0$ for
 every $n \in \Z \setminus \{0\}$, then $\sum_{n \in \Z} f(x + n) = \int_\R f(y) \, dy$ for every
 $x \in \R$: the summability is the hypothesis of the Poisson summation formula, which writes
 the periodisation as the Fourier series $\sum_n \widehat f(n) e^{2\pi i n x}$, and its only
@@ -2586,11 +2587,11 @@ $\omega_r(\varphi, t)_p = \sup_{|h| \leq t} \|\Delta_h^r \varphi\|_p$ (\Cref{def
 $V = \R$, here also for $0 < p < 1$ and $p = \infty$). Parseval's identity and the weighted $L_2$
 decay of $\Phi$ give the Sobolev exponent of Eirola~\cite{Eirola} and Villemoes~\cite{Villemoes}:
 under a growth bound $T^n 1 \leq C \lambda^n$ for the transfer operator,
-$\omega_r(\varphi, t)_2 \leq K t^s$ for every $s < N - \log_4 \lambda$, and the same bound holds
+$\omega_r(\varphi, t)_2 \leq C' t^s$ for every $s < N - \log_4 \lambda$, and the same bound holds
 in $L_p$ for $p \leq 2$. The weighted $L_1$ decay of $\Phi$ gives the uniform bound
-$|\Delta_h^r \varphi(x)| \leq K |h|^a$ for every $a < N - \log_4 \lambda - \frac12$, hence
-H\"older continuity and $\omega_r(\varphi, t)_\infty \leq K t^a$, and interpolation between $L_2$
-and $L_\infty$ gives $\omega_r(\varphi, t)_p \leq K t^\theta$ with $\theta = (2/p) s + (1 - 2/p) a$
+$|\Delta_h^r \varphi(x)| \leq C' |h|^a$ for every $a < N - \log_4 \lambda - \frac12$, hence
+H\"older continuity and $\omega_r(\varphi, t)_\infty \leq C' t^a$, and interpolation between $L_2$
+and $L_\infty$ gives $\omega_r(\varphi, t)_p \leq C' t^\theta$ with $\theta = (2/p) s + (1 - 2/p) a$
 for $2 \leq p < \infty$. For the mask D4 the matrix method of Daubechies and
 Lagarias~\cite{DaubechiesLagarias} gives the H\"older exponent $2 - \log_2(1 + \sqrt 3)$.
 
@@ -2751,8 +2752,8 @@ Let $\lambda, C$ be a growth bound for the transfer operator of order $N \geq 2$
 $s \in \R$ and $r \in \N$ with $0 \leq s \leq r$ and $s < N - \log_4 \lambda$. For every
 Daubechies mask of order $N$ and every $t > 0$,
 \[
-  \omega_r(\varphi, t)_2 \leq K t^s , \qquad
-  K = (2\pi)^r \Bigl(\int_\R (1 + |\xi|)^{2s} \, |\Phi(\xi)|^2 \, d\xi\Bigr)^{1/2} < \infty .
+  \omega_r(\varphi, t)_2 \leq C' t^s , \qquad
+  C' = (2\pi)^r \Bigl(\int_\R (1 + |\xi|)^{2s} \, |\Phi(\xi)|^2 \, d\xi\Bigr)^{1/2} < \infty .
 \]
 \end{proposition}
 
@@ -2837,15 +2838,15 @@ supremum over $|h| \leq t$, with $\|\Delta_h^r \varphi\|_2 \leq \omega_r(\varphi
 \uses{def:daub-scaling-function, def:daub-transfer-growth, def:rd-modulus}
 Let $\lambda, C$ be a growth bound for the transfer operator of order $N \geq 2$, let
 $0 < p \leq 2$, and let $s \in \R$ and $r \in \N$ with $0 \leq s \leq r$ and
-$s < N - \log_4 \lambda$. For every Daubechies mask of order $N$ there is a constant $K < \infty$
-with $\omega_r(\varphi, t)_p \leq K t^s$ for every $t \in (0, 1]$.
+$s < N - \log_4 \lambda$. For every Daubechies mask of order $N$ there is a constant $C' < \infty$
+with $\omega_r(\varphi, t)_p \leq C' t^s$ for every $t \in (0, 1]$.
 \end{theorem}
 
 \begin{proof}
 \leanok
 \uses{prop:daub-modulus-l2, lem:daub-modulus-lp-l2}
 By \Cref{prop:daub-modulus-l2} and \Cref{lem:daub-modulus-lp-l2} one can take
-$K = (2N - 1 + 2r)^{1/p - 1/2} K_2$ with the constant $K_2$ of the $L_2$ bound.
+$C' = (2N - 1 + 2r)^{1/p - 1/2} C_2$ with the constant $C_2$ of the $L_2$ bound.
 \end{proof}
 
 \begin{corollary}[Orders two and three]
@@ -2858,8 +2859,8 @@ $K = (2N - 1 + 2r)^{1/p - 1/2} K_2$ with the constant $K_2$ of the $L_2$ bound.
 \uses{def:daub-scaling-function, def:rd-modulus}
 Let $0 < p \leq 2$, and let $s \in \R$ and $r \in \N$ with $0 \leq s \leq r$. Let $\varphi$ be
 the scaling function of a Daubechies mask of order $N \in \{2, 3\}$, where $s < 1$ if $N = 2$
-and $s < 3 - \log_2 3$ if $N = 3$. Then there is a constant $K < \infty$ with
-$\omega_r(\varphi, t)_p \leq K t^s$ for every $t \in (0, 1]$.
+and $s < 3 - \log_2 3$ if $N = 3$. Then there is a constant $C' < \infty$ with
+$\omega_r(\varphi, t)_p \leq C' t^s$ for every $t \in (0, 1]$.
 \end{corollary}
 
 \begin{proof}
@@ -2938,8 +2939,8 @@ Let $\lambda, C$ be a growth bound for the transfer operator of order $N$, and l
 $r \in \N$ with $0 \leq a \leq r$ and $a < N - \log_4 \lambda - \frac12$. For every Daubechies
 mask of order $N$ and all $x, h \in \R$,
 \[
-  |\Delta_h^r \varphi(x)| \leq K |h|^a , \qquad
-  K = (2\pi)^r \int_\R (1 + |\xi|)^a \, |\Phi(\xi)| \, d\xi < \infty .
+  |\Delta_h^r \varphi(x)| \leq C' |h|^a , \qquad
+  C' = (2\pi)^r \int_\R (1 + |\xi|)^a \, |\Phi(\xi)| \, d\xi < \infty .
 \]
 \end{proposition}
 
@@ -2966,9 +2967,9 @@ For $r = 1$ the uniform bound is a H\"older estimate.
 \uses{def:daub-scaling-function, def:daub-transfer-growth}
 Let $\lambda, C$ be a growth bound for the transfer operator of order $N$, and let $a \in \R$ with
 $0 \leq a \leq 1$ and $a < N - \log_4 \lambda - \frac12$. For every Daubechies mask of order $N$
-there is a constant $K$ with
+there is a constant $C_H$ with
 \[
-  |\varphi(x) - \varphi(y)| \leq K |x - y|^a \quad\text{for all } x, y \in \R .
+  |\varphi(x) - \varphi(y)| \leq C_H |x - y|^a \quad\text{for all } x, y \in \R .
 \]
 \end{theorem}
 
@@ -2987,9 +2988,9 @@ $h = x - y$.
 \uses{def:daub-scaling-function}
 Let $a \geq 0$, and let $\varphi$ be the scaling function of a Daubechies mask of order
 $N \in \{2, 3\}$, where $a < \frac12$ if $N = 2$ and $a < \frac52 - \log_2 3$ if $N = 3$. Then
-there is a constant $K$ with
+there is a constant $C_H$ with
 \[
-  |\varphi(x) - \varphi(y)| \leq K |x - y|^a \quad\text{for all } x, y \in \R .
+  |\varphi(x) - \varphi(y)| \leq C_H |x - y|^a \quad\text{for all } x, y \in \R .
 \]
 Moreover $\log_2 3 > \frac32$.
 \end{corollary}
@@ -3021,9 +3022,9 @@ $\theta = (2/p) s + (1 - 2/p) a$.
 \begin{enumerate}
   \item On every measure space, for every $B \in \R$, every measurable function $g$ with values
   in a normed abelian group and $\|g(x)\| \leq B$ for every $x$ satisfies $\|g\|_\infty \leq B$.
-  \item Let $f \colon \R \to \C$ be measurable, let $r \in \N$, $a \geq 0$ and $K \in \R$, and
-  suppose that $|\Delta_h^r f(x)| \leq K |h|^a$ for all $x, h \in \R$. Then
-  $\omega_r(f, t)_\infty \leq K t^a$ for every $t > 0$.
+  \item Let $f \colon \R \to \C$ be measurable, let $r \in \N$, $a \geq 0$ and $C' \in \R$, and
+  suppose that $|\Delta_h^r f(x)| \leq C' |h|^a$ for all $x, h \in \R$. Then
+  $\omega_r(f, t)_\infty \leq C' t^a$ for every $t > 0$.
 \end{enumerate}
 \end{lemma}
 
@@ -3032,7 +3033,7 @@ $\theta = (2/p) s + (1 - 2/p) a$.
 \uses{lem:rd-differences}
 The essential supremum is at most the supremum. Each difference $\Delta_h^r f$ is measurable
 (\Cref{lem:rd-differences}), and for $|h| \leq t$ its uniform norm is at most
-$K |h|^a \leq K t^a$, since $a \geq 0$.
+$C' |h|^a \leq C' t^a$, since $a \geq 0$.
 \end{proof}
 
 \begin{proposition}[The uniform modulus of the scaling function]
@@ -3042,7 +3043,7 @@ $K |h|^a \leq K t^a$, since $a \geq 0$.
 \uses{def:daub-scaling-function, def:daub-transfer-growth, def:rd-modulus}
 Let $\lambda, C$ be a growth bound for the transfer operator of order $N$, and let $a \in \R$ and
 $r \in \N$ with $0 \leq a \leq r$ and $a < N - \log_4 \lambda - \frac12$. For every Daubechies
-mask of order $N$ there is a constant $K < \infty$ with $\omega_r(\varphi, t)_\infty \leq K t^a$
+mask of order $N$ there is a constant $C' < \infty$ with $\omega_r(\varphi, t)_\infty \leq C' t^a$
 for every $t \in (0, 1]$.
 \end{proposition}
 
@@ -3094,11 +3095,11 @@ $s < N - \log_4 \lambda$ and $a \geq 0$, and let $\theta = (2/p) s + (1 - 2/p) a
 $2/p = 0$ for $p = \infty$. Let $\varphi$ be the scaling function of a Daubechies mask of order
 $N$, and suppose that one of the following holds:
 \begin{enumerate}
-  \item there is a constant $K_0$ with $|\Delta_h^r \varphi(x)| \leq K_0 |h|^a$ for all
+  \item there is a constant $C_H$ with $|\Delta_h^r \varphi(x)| \leq C_H |h|^a$ for all
     $x, h \in \R$;
   \item $a \leq r$ and $a < N - \log_4 \lambda - \frac12$.
 \end{enumerate}
-Then there is a constant $K < \infty$ with $\omega_r(\varphi, t)_p \leq K t^\theta$ for every
+Then there is a constant $C' < \infty$ with $\omega_r(\varphi, t)_p \leq C' t^\theta$ for every
 $t \in (0, 1]$.
 \end{theorem}
 
@@ -3110,23 +3111,23 @@ $t \in (0, 1]$.
 Condition~2 implies condition~1 by \Cref{prop:daub-scaling-difference-uniform}; assume
 condition~1. The scaling function is continuous (\Cref{prop:daub-scaling-continuous}), hence
 measurable. For $p = \infty$, $\theta = a$, and \Cref{lem:daub-modulus-top-pointwise} gives the
-bound with $K = K_0$. For $p < \infty$, \Cref{lem:daub-scaling-difference-l2} gives
-$\|\Delta_h^r \varphi\|_2 \leq K_2 |h|^s$ for every $h \in \R$ with a constant $K_2 < \infty$.
-The two bounds interpolate: for every measurable $f : \R \to \C$, $K_1 \in \R$ and
-$B \in [0, \infty]$ with $|\Delta_h^r f(x)| \leq K_1 |h|^a$ and
+bound with $C' = C_H$. For $p < \infty$, \Cref{lem:daub-scaling-difference-l2} gives
+$\|\Delta_h^r \varphi\|_2 \leq C_2 |h|^s$ for every $h \in \R$ with a constant $C_2 < \infty$.
+The two bounds interpolate: for every measurable $f : \R \to \C$, $C_1 \in \R$ and
+$B \in [0, \infty]$ with $|\Delta_h^r f(x)| \leq C_1 |h|^a$ and
 $\|\Delta_h^r f\|_2 \leq B |h|^s$ for all $x, h \in \R$, and every $t > 0$,
 \[
-  \omega_r(f, t)_p \leq K_1^{1 - 2/p} B^{2/p} \, t^\theta .
+  \omega_r(f, t)_p \leq C_1^{1 - 2/p} B^{2/p} \, t^\theta .
 \]
 Indeed, for $|h| \leq t$ the difference $\Delta_h^r f$ is measurable
-(\Cref{lem:rd-differences}), and \Cref{lem:daub-interpolation-two-infty} with $M = K_1 |h|^a$ and
+(\Cref{lem:rd-differences}), and \Cref{lem:daub-interpolation-two-infty} with $M = C_1 |h|^a$ and
 $B |h|^s$ in place of $B$ gives
 \[
-  \|\Delta_h^r f\|_p \leq (K_1 |h|^a)^{1 - 2/p} (B |h|^s)^{2/p} = K_1^{1 - 2/p} B^{2/p} |h|^\theta
-  \leq K_1^{1 - 2/p} B^{2/p} t^\theta ,
+  \|\Delta_h^r f\|_p \leq (C_1 |h|^a)^{1 - 2/p} (B |h|^s)^{2/p} = C_1^{1 - 2/p} B^{2/p} |h|^\theta
+  \leq C_1^{1 - 2/p} B^{2/p} t^\theta ,
 \]
-since $\theta \geq 0$; take the supremum over $|h| \leq t$. For $f = \varphi$, $K_1 = K_0$ and
-$B = K_2$ this is the bound with $K = K_0^{1 - 2/p} K_2^{2/p}$, which is finite since
+since $\theta \geq 0$; take the supremum over $|h| \leq t$. For $f = \varphi$, $C_1 = C_H$ and
+$B = C_2$ this is the bound with $C' = C_H^{1 - 2/p} C_2^{2/p}$, which is finite since
 $1 - 2/p \geq 0$ (\Cref{lem:daub-interpolation-two-infty}).
 \end{proof}
 
@@ -3145,7 +3146,7 @@ Let $2 \leq p \leq \infty$, let $s, a \in \R$ and $r \in \N$ with $0 \leq s \leq
 $0 \leq a \leq r$, and let $\theta = (2/p) s + (1 - 2/p) a$. Let $\varphi$ be the scaling
 function of a Daubechies mask of order $N \in \{2, 3\}$, where $s < 1$ and $a < \frac12$ if
 $N = 2$, and $s < 3 - \log_2 3$ and $a < \frac52 - \log_2 3$ if $N = 3$. Then there is a
-constant $K < \infty$ with $\omega_r(\varphi, t)_p \leq K t^\theta$ for every $t \in (0, 1]$.
+constant $C' < \infty$ with $\omega_r(\varphi, t)_p \leq C' t^\theta$ for every $t \in (0, 1]$.
 \end{corollary}
 
 \begin{proof}
@@ -3170,19 +3171,19 @@ Let $\lambda, C$ be a growth bound for the transfer operator of order $N \geq 2$
 $2 \leq p \leq \infty$, let $s \in \R$ and $r \in \N$ with $r \geq 1$, $0 \leq s \leq r$ and
 $s < N - \log_4 \lambda$, let $a \geq 0$, and let $\theta = (2/p) s + (1 - 2/p) a$. Let $\varphi$
 be the scaling function of a Daubechies mask of order $N$, and suppose that there is a constant
-$K_0$ with $|\varphi(x) - \varphi(y)| \leq K_0 |x - y|^a$ for all $x, y \in \R$. Then there is a
-constant $K < \infty$ with $\omega_r(\varphi, t)_p \leq K t^\theta$ for every $t \in (0, 1]$.
+$C_H$ with $|\varphi(x) - \varphi(y)| \leq C_H |x - y|^a$ for all $x, y \in \R$. Then there is a
+constant $C' < \infty$ with $\omega_r(\varphi, t)_p \leq C' t^\theta$ for every $t \in (0, 1]$.
 \end{corollary}
 
 \begin{proof}
 \leanok
 \uses{thm:daub-modulus-interp}
-First, a H\"older estimate bounds all higher differences: if $E$ is a normed abelian group and
-$f : \R \to E$ and $K, a \in \R$ satisfy $\|f(x) - f(y)\| \leq K |x - y|^a$ for all
-$x, y \in \R$, then $\|\Delta_h^{r+1} f(x)\| \leq 2^r K |h|^a$ for every $r \in \N$ and all
+First, a H\"older estimate bounds all higher differences: if $X$ is a normed abelian group and
+$f : \R \to X$ and $C_H, a \in \R$ satisfy $\|f(x) - f(y)\| \leq C_H |x - y|^a$ for all
+$x, y \in \R$, then $\|\Delta_h^{r+1} f(x)\| \leq 2^r C_H |h|^a$ for every $r \in \N$ and all
 $x, h \in \R$, by induction on $r$: the case $r = 0$ is the estimate at the points $x + h$ and
 $x$, and $\Delta_h^{r+2} f(x) = \Delta_h^{r+1} f(x + h) - \Delta_h^{r+1} f(x)$ gives the step.
-Hence $|\Delta_h^r \varphi(x)| \leq 2^{r-1} K_0 |h|^a$ for all $x, h \in \R$, which is
+Hence $|\Delta_h^r \varphi(x)| \leq 2^{r-1} C_H |h|^a$ for all $x, h \in \R$, which is
 condition~1 of \Cref{thm:daub-modulus-interp}.
 \end{proof}
 
@@ -3230,13 +3231,13 @@ $2 \cdot k/2^{n+1} - d = q/2^n$.
 \label{lem:daub-descent-halving}
 \lean{Daubechies.norm_sub_le_of_halving}
 \leanok
-Let $E$ be a seminormed abelian group, let $E_A \in \R$, and let $A : \R \to E$ satisfy
-$\|A(x) - A(y)\| \leq E_A$ for all $x, y \in [0, 1)$ and
+Let $X$ be a seminormed abelian group, let $C_A \in \R$, and let $A : \R \to X$ satisfy
+$\|A(x) - A(y)\| \leq C_A$ for all $x, y \in [0, 1)$ and
 \[
   \|A(x) - A(y)\| \leq \tfrac12 \, \|A(2x - d) - A(2y - d)\|
 \]
 for every $d \in \{0, 1\}$ and all $x, y \in [d/2, (d+1)/2)$. Then for all $n, k \in \N$ with
-$k < 2^n$ and all $x, y \in [k/2^n, (k+1)/2^n)$, $\|A(x) - A(y)\| \leq E_A/2^n$.
+$k < 2^n$ and all $x, y \in [k/2^n, (k+1)/2^n)$, $\|A(x) - A(y)\| \leq C_A/2^n$.
 \end{lemma}
 
 \begin{proof}
@@ -3251,18 +3252,18 @@ $[d/2, (d+1)/2)$, and $x \mapsto 2x - d$ maps them into a dyadic interval of lev
 \label{lem:daub-descent-triangular}
 \lean{Daubechies.norm_sub_le_of_triangular}
 \leanok
-Let $E$ be a seminormed abelian group, let $A, B : \R \to E$, and let
-$E_A, E_B, \beta, \rho, C \in \R$ with $\beta, \rho \geq 0$ and
-$\beta E_A \leq (\rho - \frac12) C$. Suppose that $\|A(x) - A(y)\| \leq E_A/2^n$ for all
+Let $X$ be a seminormed abelian group, let $A, B : \R \to X$, and let
+$C_A, C_B, \beta, \rho, C \in \R$ with $\beta, \rho \geq 0$ and
+$\beta C_A \leq (\rho - \frac12) C$. Suppose that $\|A(x) - A(y)\| \leq C_A/2^n$ for all
 $n, k \in \N$ with $k < 2^n$ and all $x, y \in [k/2^n, (k+1)/2^n)$, that
-$\|B(x) - B(y)\| \leq E_B$ for all $x, y \in [0, 1)$, and that
+$\|B(x) - B(y)\| \leq C_B$ for all $x, y \in [0, 1)$, and that
 \[
   \|B(x) - B(y)\| \leq \beta \, \|A(2x - d) - A(2y - d)\| + \rho \, \|B(2x - d) - B(2y - d)\|
 \]
 for every $d \in \{0, 1\}$ and all $x, y \in [d/2, (d+1)/2)$. Then for all $n, k \in \N$ with
 $k < 2^n$ and all $x, y \in [k/2^n, (k+1)/2^n)$,
 \[
-  \|B(x) - B(y)\| \leq \rho^n (E_B + C) - \frac{C}{2^n} .
+  \|B(x) - B(y)\| \leq \rho^n (C_B + C) - \frac{C}{2^n} .
 \]
 \end{lemma}
 
@@ -3271,9 +3272,9 @@ $k < 2^n$ and all $x, y \in [k/2^n, (k+1)/2^n)$,
 \uses{lem:daub-dyadic-intervals}
 Induction on $n$ with \Cref{lem:daub-dyadic-intervals}. At level $n + 1$ the recursion, the
 bound for $A$ and the induction hypothesis bound $\|B(x) - B(y)\|$ by
-$\beta E_A/2^n + \rho (\rho^n (E_B + C) - C/2^n)$, which equals
+$\beta C_A/2^n + \rho (\rho^n (C_B + C) - C/2^n)$, which equals
 \[
-  \rho^{n+1} (E_B + C) - \frac{C}{2^{n+1}} + \frac{\beta E_A - (\rho - \frac12) C}{2^n} ,
+  \rho^{n+1} (C_B + C) - \frac{C}{2^{n+1}} + \frac{\beta C_A - (\rho - \frac12) C}{2^n} ,
 \]
 and the last term is at most $0$.
 \end{proof}
@@ -3289,7 +3290,7 @@ induction close.
   Daubechies.pow_le_two_rpow_mul_rpow, Daubechies.exists_holder_of_dyadic,
   Daubechies.exists_holder_of_unit_dyadic}
 \leanok
-Let $E$ be a seminormed abelian group, let $f : \R \to E$ and $M \in \R$ with
+Let $X$ be a seminormed abelian group, let $f : \R \to X$ and $M \in \R$ with
 $\|f(x)\| \leq M$ for every $x \in \R$, and let $C, a, \rho \in \R$ with $C \geq 0$, $a \geq 0$
 and $0 \leq \rho \leq 2^{-a}$. Suppose that one of the following holds:
 \begin{enumerate}
@@ -3298,12 +3299,12 @@ and $0 \leq \rho \leq 2^{-a}$. Suppose that one of the following holds:
   \item $f$ is continuous, and $\|f(x + i) - f(y + i)\| \leq C \rho^n$ for every $n \in \N$,
     every $i \in \Z$, every $k \in \N$ with $k < 2^n$ and all $x, y \in [k/2^n, (k+1)/2^n)$.
 \end{enumerate}
-Then there is a constant $K$ with $\|f(x) - f(y)\| \leq K |x - y|^a$ for all $x, y \in \R$.
+Then there is a constant $C_H$ with $\|f(x) - f(y)\| \leq C_H |x - y|^a$ for all $x, y \in \R$.
 \end{proposition}
 
 \begin{proof}
 \leanok
-First, three facts about closed dyadic intervals, for $f : \R \to E$, $n \in \N$ and $c \in \R$.
+First, three facts about closed dyadic intervals, for $f : \R \to X$, $n \in \N$ and $c \in \R$.
 \begin{enumerate}
   \item If $f$ is continuous, $u < v$ and $\|f(x) - f(y)\| \leq c$ for all $x, y \in [u, v)$,
     then $\|f(x) - f(y)\| \leq c$ for all $x, y \in [u, v]$: the pairs $(x, y)$ with
@@ -3326,7 +3327,7 @@ since $2^{-n} < 2t$.
 Condition~2 implies condition~1 by item~2. Let $x < y$. If $y - x \leq 1$, choose $n$ with
 $2^{-(n+1)} < y - x \leq 2^{-n}$; then $\|f(x) - f(y)\| \leq 2C\rho^n \leq 2C 2^a (y - x)^a$ by
 item~3. If $y - x > 1$, then $\|f(x) - f(y)\| \leq 2M \leq 2M (y - x)^a$. Take
-$K = 2C 2^a + 2M$.
+$C_H = 2C 2^a + 2M$.
 \end{proof}
 
 \paragraph{The H\"older exponent of D4.}
@@ -3490,9 +3491,9 @@ $i \in \Z$ and all $x, y \in [k/2^n, (k+1)/2^n)$,
 Let $A$ and $B$ be the coordinates of \Cref{def:daub-d4-coordinates}. By the triangle
 inequality, $|A(x)| \leq 3M$, $|B(x)| \leq 4M$, $|A(x) - A(y)| \leq 6M$ and
 $|B(x) - B(y)| \leq 8M$ for all $x, y \in \R$. By \Cref{lem:daub-d4-difference-recursions},
-\Cref{lem:daub-descent-halving} applies to $A$ with $E_A = 6M$ and gives
+\Cref{lem:daub-descent-halving} applies to $A$ with $C_A = 6M$ and gives
 $|A(x) - A(y)| \leq 6M/2^n$, and \Cref{lem:daub-descent-triangular} applies to $B$ with
-$\beta = \rho - \frac12 = (\sqrt 3 - 1)/4 \geq 0$ (\Cref{lem:daub-d4-rate}), $E_B = 8M$ and
+$\beta = \rho - \frac12 = (\sqrt 3 - 1)/4 \geq 0$ (\Cref{lem:daub-d4-rate}), $C_B = 8M$ and
 $C = 6M$, and gives $|B(x) - B(y)| \leq 14 M \rho^n - 6M/2^n$.
 
 From $A$ and $B$ back to $\varphi$: for every $x \in \R$, $\varphi(x) = B(x) - A(x)$, and for
@@ -3515,9 +3516,9 @@ $|\varphi(x + i) - \varphi(y + i)| \leq 6M/2^n + 2 (14 M \rho^n - 6M/2^n) \leq 2
 \leanok
 \uses{prop:daub-d4, def:daub-scaling-function}
 Let $\varphi$ be the scaling function of D4. For every real $a$ with
-$0 \leq a \leq 2 - \log_2(1 + \sqrt 3)$ there is a constant $K$ with
+$0 \leq a \leq 2 - \log_2(1 + \sqrt 3)$ there is a constant $C_H$ with
 \[
-  |\varphi(x) - \varphi(y)| \leq K |x - y|^a \quad\text{for all } x, y \in \R .
+  |\varphi(x) - \varphi(y)| \leq C_H |x - y|^a \quad\text{for all } x, y \in \R .
 \]
 \end{theorem}
 
@@ -4844,21 +4845,21 @@ $Q_j f \in L_p(\R)$ by \Cref{lem:daub-expand-coeff}.
 \leanok
 \uses{def:daub-scaled, def:daub-wavelet, lem:dyadic-normalising-factor}
 For a Daubechies mask of order $N \geq 2$ and $j \in \N$ let
-$K_j(x, y) = \sum_{k \in \Z} \varphi_{j,k}(x) \varphi_{j,k}(y)$ and
-$K^\psi_j(x, y) = \sum_{k \in \Z} \psi_{j,k}(x) \psi_{j,k}(y)$. Then for all $x, y \in \R$
+$\kappa_j(x, y) = \sum_{k \in \Z} \varphi_{j,k}(x) \varphi_{j,k}(y)$ and
+$\kappa^\psi_j(x, y) = \sum_{k \in \Z} \psi_{j,k}(x) \psi_{j,k}(y)$. Then for all $x, y \in \R$
 \[
-  K_{j+1}(x, y) = K_j(x, y) + K^\psi_j(x, y) .
+  \kappa_{j+1}(x, y) = \kappa_j(x, y) + \kappa^\psi_j(x, y) .
 \]
-In particular $2 K_0(2x, 2y) = K_0(x, y) + \sum_{k \in \Z} \psi(x - k) \psi(y - k)$, where
-$K_0(x, y) = \sum_{k \in \Z} \varphi(x - k) \varphi(y - k)$ is the kernel of $P_0$.
+In particular $2 \kappa_0(2x, 2y) = \kappa_0(x, y) + \sum_{k \in \Z} \psi(x - k) \psi(y - k)$, where
+$\kappa_0(x, y) = \sum_{k \in \Z} \varphi(x - k) \varphi(y - k)$ is the kernel of $P_0$.
 \end{proposition}
 
 \begin{proof}
 \leanok
 \uses{prop:daub-scaled-refine, lem:daub-wavelet-refine, prop:daub-expand-succ,
   lem:daub-expand-wavelet-succ, prop:daub-perfect-reconstruction}
-Let $\lambda_n = \varphi_{j+1,n}(y)$. As functions of $x$, $K_j$ and $K^\psi_j$ are expansions of
-level $j$ with the coefficients $\varphi_{j,k}(y) = (H \lambda)_k$ and
+Let $\lambda_n = \varphi_{j+1,n}(y)$. As functions of $x$, $\kappa_j$ and $\kappa^\psi_j$ are
+expansions of level $j$ with the coefficients $\varphi_{j,k}(y) = (H \lambda)_k$ and
 $\psi_{j,k}(y) = (G \lambda)_k$ (\Cref{prop:daub-scaled-refine} and \Cref{lem:daub-wavelet-refine}),
 hence expansions of level $j + 1$ with the coefficients $H^* H \lambda$ and $G^* G \lambda$
 (\Cref{prop:daub-expand-succ} and \Cref{lem:daub-expand-wavelet-succ}), which add up to $\lambda$
@@ -4880,22 +4881,22 @@ translates, so the stability of expansions holds for $\gamma = \psi$ as for $\ga
 Let $N \geq 2$ and $1 \leq p < \infty$, and let $\varphi$, $\psi$ and $P_j$ be the scaling
 function, the wavelet and the projections of a Daubechies mask of order $N$.
 \begin{enumerate}
-  \item There are constants $K_1, K_2 < \infty$ such that for every $f \in L_p(\R)$ and every
+  \item There are constants $C_1, C_2 < \infty$ such that for every $f \in L_p(\R)$ and every
   $j \in \N$
   \[
     2^{j(1/2 - 1/p)} \bigl\|(\langle f, \psi_{j,k} \rangle)_{k \in \Z}\bigr\|_{\ell_p}
-    \leq K_1 \|P_{j+1} f - P_j f\|_p
+    \leq C_1 \|P_{j+1} f - P_j f\|_p
   \]
   and
   \[
     \|P_{j+1} f - P_j f\|_p
-    \leq K_2 \, 2^{j(1/2 - 1/p)} \bigl\|(\langle f, \psi_{j,k} \rangle)_{k \in \Z}\bigr\|_{\ell_p} .
+    \leq C_2 \, 2^{j(1/2 - 1/p)} \bigl\|(\langle f, \psi_{j,k} \rangle)_{k \in \Z}\bigr\|_{\ell_p} .
   \]
-  \item There are constants $K_3, K_4 < \infty$ such that the same holds with $\|P_j f\|_p$ in
+  \item There are constants $C_3, C_4 < \infty$ such that the same holds with $\|P_j f\|_p$ in
   place of $\|P_{j+1} f - P_j f\|_p$ and the coefficients $\langle f, \varphi_{j,k} \rangle$ in
   place of $\langle f, \psi_{j,k} \rangle$; for $j = 0$ these read
-  $\|(\langle f, \varphi(\cdot - k) \rangle)_k\|_{\ell_p} \leq K_3 \|P_0 f\|_p$ and
-  $\|P_0 f\|_p \leq K_4 \|(\langle f, \varphi(\cdot - k) \rangle)_k\|_{\ell_p}$.
+  $\|(\langle f, \varphi(\cdot - k) \rangle)_k\|_{\ell_p} \leq C_3 \|P_0 f\|_p$ and
+  $\|P_0 f\|_p \leq C_4 \|(\langle f, \varphi(\cdot - k) \rangle)_k\|_{\ell_p}$.
 \end{enumerate}
 \end{proposition}
 
@@ -4908,11 +4909,11 @@ By the block identity (\Cref{thm:daub-block-identity}),
 $\|P_{j+1} f - P_j f\|_p = \|Q_j f\|_p$, the norm of the expansion of the coefficients
 $\langle f, \psi_{j,k} \rangle$. The translates of $\psi$ are orthonormal
 (\Cref{thm:daub-wavelet-orthonormal}), so lower stability (\Cref{thm:daub-lower-stability})
-gives $K_1 = C'_\psi$, and upper stability (\Cref{thm:daub-upper-stability}) gives
-$K_2 = C_\psi$, both finite since $\psi$ lies in every $L_p(\R)$
+gives $C_1 = C'_\psi$, and upper stability (\Cref{thm:daub-upper-stability}) gives
+$C_2 = C_\psi$, both finite since $\psi$ lies in every $L_p(\R)$
 (\Cref{lem:daub-wavelet-basic}). The same argument with $\varphi$, whose integer translates are
 orthonormal (\Cref{thm:daub-orthonormal}) and which lies in every $L_p(\R)$
-(\Cref{prop:daub-scaling-integrable}), gives $K_3 = C'_\varphi$ and $K_4 = C_\varphi$.
+(\Cref{prop:daub-scaling-integrable}), gives $C_3 = C'_\varphi$ and $C_4 = C_\varphi$.
 \end{proof}
 
 Since the projection of complexity $2^j$ of the Daubechies projection scheme is $P_j$
@@ -4969,7 +4970,7 @@ $\varphi_{j,k}(x) = 2^{j/2} \varphi(2^j x - k)$, $P_j f = \sum_k \langle f, \var
 (\Cref{def:daub-proj-fun} and \Cref{def:daub-scaling-space}), and $p'$ is the conjugate exponent
 of $p$. Jackson's inequality bounds the error of best approximation from $V_j$
 by $\omega_N(f, 2^{-j})_p$. Bernstein's inequality bounds the moduli of the elements of $V_j$ by
-those of the scaling function, and a bound $\omega_r(\varphi, t)_p \leq K t^\theta$ from the
+those of the scaling function, and a bound $\omega_r(\varphi, t)_p \leq C' t^\theta$ from the
 regularity of $\varphi$ turns it into the inverse inequality of order $\theta$. With the
 coincidence theorem (\Cref{thm:modulus-coincidence}) these describe $\Besov{s}{p}{q}(\R)$ by the
 Daubechies coefficients.
@@ -5270,7 +5271,7 @@ $2^{\pm j(1/2 - 1/p)}$ cancel.
 \uses{def:daub-scaling-function, def:rd-modulus}
 Let $0 < p \leq \infty$, $\theta \in \R$ and $r \in \N$. The scaling function $\varphi$ of a
 Daubechies mask has a \emph{Bernstein bound} of order $\theta$ in $L_p$ with differences of order
-$r$ if there is a constant $K < \infty$ with $\omega_r(\varphi, t)_p \leq K t^\theta$ for every
+$r$ if there is a constant $C' < \infty$ with $\omega_r(\varphi, t)_p \leq C' t^\theta$ for every
 $t \in (0, 1]$. A Bernstein bound of order $\theta$ is one of every order $\theta_1 \leq \theta$.
 \end{definition}
 
@@ -5294,7 +5295,7 @@ Then $\varphi$ has a Bernstein bound in $L_p$ with differences of order $r$
   \item of order $\theta$, for every $2 \leq p \leq \infty$, if $0 \leq a \leq r$ and
     $a < N - \log_4 \lambda - \frac12$;
   \item of order $\theta$, for every $2 \leq p \leq \infty$, if $r \geq 1$, $a \geq 0$ and
-    $|\varphi(x) - \varphi(y)| \leq K_0 |x - y|^a$ for all $x, y \in \R$ with a constant $K_0$.
+    $|\varphi(x) - \varphi(y)| \leq C_H |x - y|^a$ for all $x, y \in \R$ with a constant $C_H$.
 \end{enumerate}
 In particular, for $0 < p \leq 2$ and $0 \leq s \leq r$, the scaling function of every mask of
 order $2$ has a Bernstein bound of order $s$ if $s < 1$, and that of every mask of order $3$ if
@@ -5338,10 +5339,10 @@ Let $N \geq 2$, $1 \leq p < \infty$, $r \in \N$ and $\theta \in \R$, and let $\v
 scaling function of a Daubechies mask of order $N$.
 \begin{enumerate}
   \item There is a constant $C_B < \infty$, depending only on $p$, $r$ and the mask, such that
-  for every $K \in [0, \infty]$ with $\omega_r(\varphi, t)_p \leq K t^\theta$ for every
+  for every $C' \in [0, \infty]$ with $\omega_r(\varphi, t)_p \leq C' t^\theta$ for every
   $t \in (0, 1]$, all $j \leq k$ in $\N$ and every $v \in V_j$,
   \[
-    \omega_r(v, 2^{-k})_p \leq C_B K \, 2^{-(k-j)\theta} \|v\|_p .
+    \omega_r(v, 2^{-k})_p \leq C_B C' \, 2^{-(k-j)\theta} \|v\|_p .
   \]
   \item If $\varphi$ has a Bernstein bound of order $\theta$ in $L_p$ with differences of order
   $r$, then there is a constant $C < \infty$ such that for all $j, k \in \N$ and every
@@ -5362,7 +5363,7 @@ inequality (\Cref{thm:daub-bernstein}), which bounds the moduli of $v$ by those 
 \uses{thm:daub-bernstein, lem:daub-dyadic-scales, lem:rd-modulus}
 For $k \geq j$ apply \Cref{thm:daub-bernstein} at $t = 2^{-k}$, where
 $2^j t = 2^{-(k-j)} \in (0, 1]$ (\Cref{lem:daub-dyadic-scales}). For $k < j$ the weight is $1$
-and $\omega_r(v, t)_p \leq 2^r \|v\|_p$ (\Cref{lem:rd-modulus}). Hence $C = C_B K + 2^r$ serves.
+and $\omega_r(v, t)_p \leq 2^r \|v\|_p$ (\Cref{lem:rd-modulus}). Hence $C = C_B C' + 2^r$ serves.
 \end{proof}
 
 \paragraph{Approximation, moduli and coefficients.}
@@ -5580,8 +5581,8 @@ a Daubechies mask of order $N$, and let $f \in L_p(\R)$.
   \item If $a < N - \log_4 \lambda - \frac12$, then $\|f\|^{\omega}_{s,q} < \infty$,
     $\|f\|^{\mathrm{coef}}_{s,q} < \infty$ and $\|f\|^{\mathrm{LP}}_{s,q} < \infty$ are
     equivalent.
-  \item If $|\varphi(x) - \varphi(y)| \leq K_0 |x - y|^a$ for all $x, y \in \R$ with a constant
-    $K_0$, then $\|f\|^{\omega}_{s,q} < \infty$ if and only if
+  \item If $|\varphi(x) - \varphi(y)| \leq C_H |x - y|^a$ for all $x, y \in \R$ with a constant
+    $C_H$, then $\|f\|^{\omega}_{s,q} < \infty$ if and only if
     $\|f\|^{\mathrm{coef}}_{s,q} < \infty$.
 \end{enumerate}
 \end{corollary}
@@ -5624,7 +5625,7 @@ $\log_2 2 = 1$. Moreover $\alpha > 0.55$ (\Cref{prop:daub-d4-exponent-value}).
 \leanok
 \uses{prop:daub-d4, def:daub-scaling-function}
 Let $\varphi$ be the scaling function of D4. For every real $a$ with $0 \leq a \leq 0.55$ there is
-a constant $K$ with $|\varphi(x) - \varphi(y)| \leq K |x - y|^a$ for all $x, y \in \R$.
+a constant $C_H$ with $|\varphi(x) - \varphi(y)| \leq C_H |x - y|^a$ for all $x, y \in \R$.
 \end{corollary}
 
 \begin{proof}
@@ -5761,10 +5762,10 @@ $s < 3 - \log_2 3$. Then
 \begin{proof}
 \leanok
 \uses{def:daub-bernstein-bound, lem:daub-dyadic-scales, prop:daub-bernstein-bounds}
-First, power bounds give finite Besov seminorms: if $F : \R \to [0, \infty]$, $K < \infty$ and
-$\theta \in \R$ satisfy $F(t) \leq K t^\theta$ for every $t \in (0, 1]$, then
+First, power bounds give finite Besov seminorms: if $F : \R \to [0, \infty]$, $C' < \infty$ and
+$\theta \in \R$ satisfy $F(t) \leq C' t^\theta$ for every $t \in (0, 1]$, then
 $\|(2^{ks} F(2^{-k}))_{k \in \N}\|_{\ell_q} < \infty$ for every $s < \theta$ and every
-$1 \leq q \leq \infty$, since $2^{ks} F(2^{-k}) \leq K 2^{-k(\theta - s)}$
+$1 \leq q \leq \infty$, since $2^{ks} F(2^{-k}) \leq C' 2^{-k(\theta - s)}$
 (\Cref{lem:daub-dyadic-scales}) and the geometric sequence $(2^{-k(\theta - s)})_k$ has $\ell_q$
 norm at most $(1 - 2^{-(\theta - s)})^{-1} < \infty$ (\Cref{def:lq-norm}). In particular, if
 $\varphi$ has a Bernstein bound of order $\theta$ in $L_p$ with differences of order $r$, then
@@ -5782,8 +5783,8 @@ $H^s = \Besov{s}{2}{2}$.
 \lean{Daubechies.holder_scalingFun_order_three_nine_tenths}
 \leanok
 \uses{def:daub-scaling-function}
-For every Daubechies mask of order $3$ there is a constant $K$ with
-$|\varphi(x) - \varphi(y)| \leq K |x - y|^{9/10}$ for all $x, y \in \R$.
+For every Daubechies mask of order $3$ there is a constant $C_H$ with
+$|\varphi(x) - \varphi(y)| \leq C_H |x - y|^{9/10}$ for all $x, y \in \R$.
 \end{corollary}
 
 \begin{proof}
@@ -5804,8 +5805,8 @@ properties.
 \begin{enumerate}
   \item $\int_\R (1 + |\xi|)^{2s} |\widehat\varphi(\xi)|^2 \, d\xi < \infty$ for every
   $s < 3 - \log_2 3$.
-  \item For every $0 \leq a < \frac52 - \log_2 3$ there is a constant $K$ with
-  $|\varphi(x) - \varphi(y)| \leq K |x - y|^a$ for all $x, y \in \R$.
+  \item For every $0 \leq a < \frac52 - \log_2 3$ there is a constant $C_H$ with
+  $|\varphi(x) - \varphi(y)| \leq C_H |x - y|^a$ for all $x, y \in \R$.
 \end{enumerate}
 \end{corollary}
 
@@ -6074,9 +6075,9 @@ constant and the sign gives the theorem.
 \lean{Polynomial.map_conj_fejerRieszFactor, Polynomial.exists_map_eq_of_map_conj_eq,
   Polynomial.exists_eval_cos_eq_mul_norm_sq}
 \leanok
-Let $Q$ be a real polynomial with $Q(r) > 0$ for every $r \in [-1, 1]$. Then there are $K > 0$
+Let $Q$ be a real polynomial with $Q(r) > 0$ for every $r \in [-1, 1]$. Then there are $C > 0$
 and a real polynomial $L$ with $\deg L \leq \deg Q$ and $L(z) \neq 0$ for every $z \in \C$ with
-$|z| \leq 1$ such that $Q(\cos\theta) = K \, |L(e^{i\theta})|^2$ for every $\theta \in \R$.
+$|z| \leq 1$ such that $Q(\cos\theta) = C \, |L(e^{i\theta})|^2$ for every $\theta \in \R$.
 \end{lemma}
 
 \begin{proof}
@@ -6090,10 +6091,10 @@ part, and conjugating the coefficients of $L_0$ replaces $a(t)$ by $\overline{a(
 (\Cref{lem:daub-real-poly-roots}). Let $L$ be $L_0$ read as a real polynomial; its degree is at
 most $\deg Q$ (\Cref{def:daub-fejer-riesz-factor}), and it has no zeros in the closed unit disk
 (\Cref{lem:daub-fejer-riesz-factor-zeros}). Since $Q(0) > 0$, $Q \neq 0$; let $c \neq 0$ be its
-leading coefficient and $K = |c| / \prod_t 2 |a(t)|$, which is positive since $a(t) \neq 0$
+leading coefficient and $C = |c| / \prod_t 2 |a(t)|$, which is positive since $a(t) \neq 0$
 (\Cref{lem:daub-joukowsky-equation}). At $x = \cos\theta \in [-1, 1]$, $Q(x) > 0$, so
 \[
-  Q(x) = |c| \prod_t |x - t| = K \, |L_0(e^{i\theta})|^2
+  Q(x) = |c| \prod_t |x - t| = C \, |L_0(e^{i\theta})|^2
 \]
 by \Cref{lem:daub-real-poly-roots} and \Cref{lem:daub-fejer-riesz-factor-modulus}.
 \end{proof}
@@ -6114,12 +6115,12 @@ $|z| \leq 1$, such that
 \begin{proof}
 \leanok
 \uses{lem:daub-fejer-riesz-constant}
-Take $K$ and $L$ from \Cref{lem:daub-fejer-riesz-constant}. The sign can be fixed: for every
+Take $C$ and $L$ from \Cref{lem:daub-fejer-riesz-constant}. The sign can be fixed: for every
 real polynomial $L$ with $L(z) \neq 0$ for every $z \in \C$ with $|z| \leq 1$ there is a real
 polynomial $L'$ with $\deg L' = \deg L$ and $L'(1) > 0$, with $L'(z) \neq 0$ for every $z \in \C$
 with $|z| \leq 1$, and with $|L'(z)| = |L(z)|$ for every $z \in \C$: $L(1) \neq 0$, so take
-$L' = L$ if $L(1) > 0$, and $L' = -L$ otherwise. Apply this to $\sqrt K L$; then
-$|\sqrt K L(e^{i\theta})|^2 = K \, |L(e^{i\theta})|^2 = Q(\cos\theta)$.
+$L' = L$ if $L(1) > 0$, and $L' = -L$ otherwise. Apply this to $\sqrt C L$; then
+$|\sqrt C L(e^{i\theta})|^2 = C \, |L(e^{i\theta})|^2 = Q(\cos\theta)$.
 \end{proof}
 
 \begin{lemma}[Two readings of the identity]
@@ -6331,9 +6332,10 @@ vanishes outside $[0, 2N - 1]$ and $\psi$ outside $[1 - N, N]$. Differences are
 $\Delta_h f = f(\cdot + h) - f$ with iterates $\Delta_h^r$, and the modulus of smoothness is
 $\omega_r(f, t)_p = \sup_{\|h\| \leq t} \|\Delta_h^r f\|_p$ (\Cref{def:rd-modulus}). The
 scaling function has a Bernstein bound of order $\theta$ in $L_p$ with differences of order $r$
-if $\omega_r(\varphi, t)_p \leq K t^\theta$ for every $t \in (0, 1]$ with a constant $K$
-(\Cref{def:daub-bernstein-bound}). The tensor product of $K_1, \dots, K_d \colon \R \to \C$ is
-$(\otimes K)(x) = \prod_i K_i(x_i)$ (\Cref{def:tensor-kernel}).
+if $\omega_r(\varphi, t)_p \leq C' t^\theta$ for every $t \in (0, 1]$ with a constant $C'$
+(\Cref{def:daub-bernstein-bound}). The tensor product of
+$\kappa_1, \dots, \kappa_d \colon \R \to \C$ is $(\otimes \kappa)(x) = \prod_i \kappa_i(x_i)$
+(\Cref{def:tensor-kernel}).
 
 \begin{definition}[Tensor generators]
 \label{def:daub-rd-generators}
@@ -6422,7 +6424,7 @@ need bounds for their differences of every order $n \leq N$.
 \uses{def:rd-modulus, def:daub-bernstein-bound}
 Let $g : \R \to \C$, $0 < p \leq \infty$, $\theta \in \R$ and $r \in \N$. The function $g$ has a
 \emph{modulus bound} of order $\theta$ in $L_p$ with differences of order $r$ if there is a
-constant $K < \infty$ with $\omega_r(g, t)_p \leq K t^\theta$ for every $t \in (0, 1]$. A
+constant $C' < \infty$ with $\omega_r(g, t)_p \leq C' t^\theta$ for every $t \in (0, 1]$. A
 Bernstein bound (\Cref{def:daub-bernstein-bound}) is a modulus bound for the scaling function.
 \end{definition}
 
@@ -6460,11 +6462,11 @@ with differences of order $r'$.
 \begin{proof}
 \leanok
 \uses{thm:rd-besov, lem:daub-modulus-bound-dyadic, lem:daub-dyadic-scales}
-Let $\omega_r(g, t)_p \leq K t^\theta$ for $t \in (0, 1]$. Then
-$2^{k\theta'} \omega_r(g, 2^{-k})_p \leq K \, 2^{-k(\theta - \theta')} \leq K$ for every
+Let $\omega_r(g, t)_p \leq C' t^\theta$ for $t \in (0, 1]$. Then
+$2^{k\theta'} \omega_r(g, 2^{-k})_p \leq C' \, 2^{-k(\theta - \theta')} \leq C'$ for every
 $k \in \N$ (\Cref{lem:daub-dyadic-scales}). Item~3 of \Cref{thm:rd-besov} with $s = \theta'$
 and $q = \infty$ gives a constant $C < \infty$ with
-$\sup_k 2^{k\theta'} \omega_{r'}(g, 2^{-k})_p \leq C (\|g\|_p + K)$, and
+$\sup_k 2^{k\theta'} \omega_{r'}(g, 2^{-k})_p \leq C (\|g\|_p + C')$, and
 \Cref{lem:daub-modulus-bound-dyadic} passes from the dyadic scales to all $t \in (0, 1]$.
 \end{proof}
 
@@ -6477,7 +6479,7 @@ $\sup_k 2^{k\theta'} \omega_{r'}(g, 2^{-k})_p \leq C (\|g\|_p + K)$, and
 Let $g : \R \to \C$ have a modulus bound of order $\theta$ in $L_p$ with differences of order
 $r \geq 1$.
 \begin{enumerate}
-  \item There is $K < \infty$ with $\|\Delta_t^r g\|_p \leq K |t|^\theta$ for every
+  \item There is $C' < \infty$ with $\|\Delta_t^r g\|_p \leq C' |t|^\theta$ for every
   $t \in [-1, 1]$.
   \item If moreover $1 \leq p < \infty$, $g \in L_p(\R)$, and $0 \leq \theta' \leq \theta$ with
   $\theta' < r$, then there is $A < \infty$ with
@@ -6519,13 +6521,13 @@ Let $N \geq 2$ and $1 \leq p < \infty$.
 \uses{lem:daub-wavelet-refine, prop:daub-proj-reproduction, thm:daub-bernstein, lem:rd-modulus}
 At $j = k = 0$, \Cref{lem:daub-wavelet-refine} reads $\psi = \sum_n (g_n / \sqrt 2) \varphi_{1,n}$,
 and $P_1$ reproduces expansions of level one (\Cref{prop:daub-proj-reproduction}), so
-$\psi = P_1 \psi \in V_1$. Let $\omega_r(\varphi, t)_p \leq K t^\theta$ for $t \in (0, 1]$. For
+$\psi = P_1 \psi \in V_1$. Let $\omega_r(\varphi, t)_p \leq C' t^\theta$ for $t \in (0, 1]$. For
 $t \leq \frac12$ Bernstein's inequality (\Cref{thm:daub-bernstein} with $j = 1$) gives
 $\omega_r(\psi, t)_p \leq C_B \, \omega_r(\varphi, 2t)_p \|\psi\|_p
-\leq C_B K (2t)^\theta \|\psi\|_p$. For $\frac12 < t \leq 1$,
+\leq C_B C' (2t)^\theta \|\psi\|_p$. For $\frac12 < t \leq 1$,
 $\omega_r(\psi, t)_p \leq 2^r \|\psi\|_p \leq 2^r (2t)^\theta \|\psi\|_p$
 (\Cref{lem:rd-modulus}). Hence
-$\omega_r(\psi, t)_p \leq 2^\theta (C_B K + 2^r) \|\psi\|_p \, t^\theta$ for $t \in (0, 1]$.
+$\omega_r(\psi, t)_p \leq 2^\theta (C_B C' + 2^r) \|\psi\|_p \, t^\theta$ for $t \in (0, 1]$.
 \end{proof}
 
 \paragraph{Isotropic differences of tensor products.}
@@ -6535,10 +6537,10 @@ $\omega_r(\psi, t)_p \leq 2^\theta (C_B K + 2^r) \|\psi\|_p \, t^\theta$ for $t 
 \lean{Cube.cubeMixedDiff_tensorKernel}
 \leanok
 \uses{lem:iso-expansion, def:tensor-kernel}
-Let $K_1, \dots, K_d : \R \to \C$, $m \in \N^d$ and $h \in \R^d$, and let $l$ be a list of
-distinct coordinates. The mixed coordinate difference of $\otimes K$ along $l$ with the orders
-$m_i$ and the steps $h_i$ (\Cref{lem:iso-expansion}) is $\otimes K'$ with
-$K'_i = \Delta^{m_i}_{h_i} K_i$ for $i$ in $l$ and $K'_i = K_i$ otherwise.
+Let $\kappa_1, \dots, \kappa_d : \R \to \C$, $m \in \N^d$ and $h \in \R^d$, and let $l$ be a list of
+distinct coordinates. The mixed coordinate difference of $\otimes \kappa$ along $l$ with the orders
+$m_i$ and the steps $h_i$ (\Cref{lem:iso-expansion}) is $\otimes \kappa'$ with
+$\kappa'_i = \Delta^{m_i}_{h_i} \kappa_i$ for $i$ in $l$ and $\kappa'_i = \kappa_i$ otherwise.
 \end{lemma}
 
 \begin{proof}
@@ -6554,19 +6556,20 @@ $h_i e_i$ (\Cref{def:iso-diff}), which acts on the factor of coordinate $i$ of a
 \lean{Rd.prod_eLpNorm_higherDiff_le, Rd.eLpNorm_higherDiff_tensorKernel_le}
 \leanok
 \uses{def:rd-modulus, def:tensor-kernel}
-Let $1 \leq p < \infty$, $r \in \N$, $A \in [0, \infty]$, let $K_1, \dots, K_d : \R \to \C$ be
-measurable, and let $\theta_0, \theta_1, \dots \geq 0$ with
+Let $1 \leq p < \infty$, $r \in \N$, $A \in [0, \infty]$, let
+$\kappa_1, \dots, \kappa_d : \R \to \C$ be measurable, and let
+$\theta_0, \theta_1, \dots \geq 0$ with
 \[
-  \|\Delta_t^n K_i\|_p \leq A \, |t|^{\theta_n}
+  \|\Delta_t^n \kappa_i\|_p \leq A \, |t|^{\theta_n}
   \qquad \text{for every } i , \text{ every } n \leq r \text{ and every } t \in [-1, 1] .
 \]
 \begin{enumerate}
-  \item $\prod_i \|\Delta^{n_i}_{h_i} K_i\|_p \leq A^d \|h\|^{\sum_i \theta_{n_i}}$ for every
+  \item $\prod_i \|\Delta^{n_i}_{h_i} \kappa_i\|_p \leq A^d \|h\|^{\sum_i \theta_{n_i}}$ for every
   $n \in \{0, \dots, r\}^d$ and every $h \in \R^d$ with $\|h\| \leq 1$.
   \item If $0 \leq \Theta \leq \sum_i \theta_{n_i}$ for every $n \in \N^d$ with
   $\sum_i n_i = r$, then
   \[
-    \|\Delta_h^r (\otimes K)\|_p \leq d^r A^d \|h\|^\Theta
+    \|\Delta_h^r (\otimes \kappa)\|_p \leq d^r A^d \|h\|^\Theta
     \qquad \text{for every } h \in \R^d \text{ with } \|h\| \leq 1 .
   \]
 \end{enumerate}
@@ -6579,11 +6582,11 @@ measurable, and let $\theta_0, \theta_1, \dots \geq 0$ with
 Since $|h_i| \leq \|h\| \leq 1$, the factor of coordinate $i$ is at most
 $A \|h\|^{\theta_{n_i}}$, and the product of these powers is $\|h\|^{\sum_i \theta_{n_i}}$
 (\Cref{thm:iso-diff-bound}). The isotropic difference is the sum over the $d^r$ words $\alpha$ of
-the translates $M_{m(\alpha)} (\otimes K)(\cdot + s_\alpha)$ of mixed coordinate differences with
-$\sum_i m_i(\alpha) = r$ and $m_i(\alpha) \leq r$ (\Cref{lem:iso-expansion}). Each
-$M_{m(\alpha)} (\otimes K)$ is the tensor product of the $\Delta^{m_i(\alpha)}_{h_i} K_i$
+the translates $M_{m(\alpha)} (\otimes \kappa)(\cdot + s_\alpha)$ of mixed coordinate differences
+with $\sum_i m_i(\alpha) = r$ and $m_i(\alpha) \leq r$ (\Cref{lem:iso-expansion}). Each
+$M_{m(\alpha)} (\otimes \kappa)$ is the tensor product of the $\Delta^{m_i(\alpha)}_{h_i} \kappa_i$
 (\Cref{lem:tensor-kernel-mixed-differences}), whose $L_p$ norm is
-$\prod_i \|\Delta^{m_i(\alpha)}_{h_i} K_i\|_p$ (\Cref{lem:tensor-kernel-fubini}), also for the
+$\prod_i \|\Delta^{m_i(\alpha)}_{h_i} \kappa_i\|_p$ (\Cref{lem:tensor-kernel-fubini}), also for the
 translate (\Cref{lem:rd-differences}). By the first part and $\|h\| \leq 1$ each word contributes
 at most $A^d \|h\|^\Theta$, and the triangle inequality over the $d^r$ words completes the proof.
 \end{proof}
@@ -6595,9 +6598,9 @@ at most $A^d \|h\|^\Theta$, and the triangle inequality over the $d^r$ words com
 \uses{def:daub-rd-generators, def:daub-bernstein-bound}
 Let $N \geq 2$ and $1 \leq p < \infty$, let the scaling function have a Bernstein bound of order
 $\theta$ in $L_p$ with differences of order $N$, and let $0 \leq \theta' \leq \theta$ with
-$\theta' < N$. Then there is $K < \infty$ with
+$\theta' < N$. Then there is $C' < \infty$ with
 \[
-  \|\Delta_h^N \Psi^e\|_p \leq K \|h\|^{\theta'}
+  \|\Delta_h^N \Psi^e\|_p \leq C' \|h\|^{\theta'}
 \]
 for every $e \subseteq \{1, \dots, d\}$ and every $h \in \R^d$ with $\|h\| \leq 1$.
 \end{theorem}
@@ -6613,7 +6616,7 @@ $\|\Delta_t^n \gamma\|_p \leq A \, |t|^{\theta' n / N}$ for $\gamma \in \{\varph
 $n \leq N$ and $t \in [-1, 1]$ (\Cref{lem:daub-modulus-bound-steps}). For $n \in \N^d$ with
 $\sum_i n_i = N$ the exponents add up to $\theta' \sum_i n_i / N = \theta'$, and
 \Cref{prop:tensor-kernel-isotropic-differences} with $\Theta = \theta'$ gives the bound with
-$K = d^N A^d$.
+$C' = d^N A^d$.
 \end{proof}
 
 \section{Expansions on \texorpdfstring{$\R^d$}{R\^{}d}}
@@ -6653,9 +6656,9 @@ of level $0$ are the integer translates, $g_{0,k} = g(\cdot - k)$.
 \lean{Daubechies.tensorScaled_tensorKernel, Daubechies.tensorScaled_tensorGen_empty}
 \leanok
 \uses{def:daub-rd-expansions, def:tensor-kernel, def:daub-rd-generators}
-For $K_1, \dots, K_d : \R \to \C$, $j \in \N$ and $k \in \Z^d$,
-$(\otimes K)_{j,k} = \otimes_i (K_i)_{j,k_i}$, with the one-dimensional dilated and translated
-copies $(K_i)_{j,k_i}$ of \Cref{def:daub-generators}. In particular
+For $\kappa_1, \dots, \kappa_d : \R \to \C$, $j \in \N$ and $k \in \Z^d$,
+$(\otimes \kappa)_{j,k} = \otimes_i (\kappa_i)_{j,k_i}$, with the one-dimensional dilated and
+translated copies $(\kappa_i)_{j,k_i}$ of \Cref{def:daub-generators}. In particular
 $\Phi_{j,k}(x) = \prod_i \varphi_{j,k_i}(x_i)$ for all $k \in \Z^d$ and $x \in \R^d$.
 \end{lemma}
 
@@ -7113,11 +7116,11 @@ identity splits off the term $e = \emptyset$.
 For a finite set $I$, generators $G_\nu : \R^d \to \C$, $\nu \in I$, and $j \in \N$, the
 \emph{kernel} of level $j$ is
 \[
-  K_j(x, y) = \sum_{(\nu, k) \in I \times \Z^d} G_{\nu,j,k}(x) \overline{G_{\nu,j,k}(y)} ,
+  \kappa_j(x, y) = \sum_{(\nu, k) \in I \times \Z^d} G_{\nu,j,k}(x) \overline{G_{\nu,j,k}(y)} ,
   \qquad x, y \in \R^d .
 \]
 If the $G_\nu$ vanish outside $[a, b]^d$, only the terms with $k \in B_j(x)$ can be nonzero, and
-$K_j(x, y) = \sum_{\nu \in I} \sum_{k \in \Z^d} G_{\nu,j,k}(x) \overline{G_{\nu,j,k}(y)}$.
+$\kappa_j(x, y) = \sum_{\nu \in I} \sum_{k \in \Z^d} G_{\nu,j,k}(x) \overline{G_{\nu,j,k}(y)}$.
 \end{definition}
 
 \begin{lemma}[The kernel form of the expansions of the coefficients]
@@ -7131,11 +7134,11 @@ $f \colon \R^d \to \C$ be locally integrable.
 \begin{enumerate}
   \item $f \overline{G_{\nu,j,k}}$ is integrable for every $\nu \in I$, $j \in \N$ and
   $k \in \Z^d$.
-  \item For every $j \in \N$ and $x \in \R^d$ the function $y \mapsto f(y) K_j(x, y)$ is
+  \item For every $j \in \N$ and $x \in \R^d$ the function $y \mapsto f(y) \kappa_j(x, y)$ is
   integrable with
   \[
     \sum_{(\nu, k)} \langle f, G_{\nu,j,k} \rangle G_{\nu,j,k}(x)
-    = \int_{\R^d} f(y) K_j(x, y) \, dy .
+    = \int_{\R^d} f(y) \kappa_j(x, y) \, dy .
   \]
 \end{enumerate}
 \end{lemma}
@@ -7229,10 +7232,10 @@ Let $j \in \N$.
   \item The scaling family and the wavelet family have orthonormal integer translates, and
   every integer translate of $\Phi$ is orthogonal to every integer translate of every tensor
   wavelet, in both orders.
-  \item The kernels $K^\Phi_j$ of the scaling family and $K^\Psi_j$ of the wavelet family
+  \item The kernels $\kappa^\Phi_j$ of the scaling family and $\kappa^\Psi_j$ of the wavelet family
   (\Cref{def:daub-rd-kernel}) satisfy
   \[
-    K^\Phi_{j+1}(x, y) = K^\Phi_j(x, y) + K^\Psi_j(x, y) , \qquad x, y \in \R^d .
+    \kappa^\Phi_{j+1}(x, y) = \kappa^\Phi_j(x, y) + \kappa^\Psi_j(x, y) , \qquad x, y \in \R^d .
   \]
 \end{enumerate}
 \end{proposition}
@@ -7352,8 +7355,8 @@ Let $j \in \N$.
 \leanok
 \uses{lem:daub-rd-kernel-form, prop:daub-rd-kernel-identity, thm:daub-rd-proj-bound}
 By \Cref{lem:daub-rd-kernel-form} the three values are the integrals of $f$ against the kernels
-$K^\Phi_{j+1}(x, \cdot)$, $K^\Phi_j(x, \cdot)$ and $K^\Psi_j(x, \cdot)$, whose products with $f$
-are integrable, and the first kernel is the sum of the other two
+$\kappa^\Phi_{j+1}(x, \cdot)$, $\kappa^\Phi_j(x, \cdot)$ and $\kappa^\Psi_j(x, \cdot)$, whose
+products with $f$ are integrable, and the first kernel is the sum of the other two
 (\Cref{prop:daub-rd-kernel-identity}). On $L_p(\R^d)$, $Q_j f \in L_p(\R^d)$
 (\Cref{thm:daub-rd-proj-bound}).
 \end{proof}
@@ -7514,11 +7517,11 @@ gives $M_1$ and $M_3$.
 \leanok
 \uses{def:daub-rd-scaling-spaces, def:rd-modulus, thm:daub-rd-expansion-moduli}
 Let $1 \leq p < \infty$. There is a constant $C_B < \infty$, depending only on $d$, $p$ and the
-mask, such that for every $\theta \geq 0$, every $K \in [0, \infty]$ with
-$\|\Delta_h^N \Phi\|_p \leq K \|h\|^\theta$ for every $h \in \R^d$ with $\|h\| \leq 1$, all
+mask, such that for every $\theta \geq 0$, every $C' \in [0, \infty]$ with
+$\|\Delta_h^N \Phi\|_p \leq C' \|h\|^\theta$ for every $h \in \R^d$ with $\|h\| \leq 1$, all
 $j \leq k$ in $\N$ and every $v \in V_j$
 \[
-  \omega_N(v, 2^{-k})_p \leq C_B K \, 2^{-(k-j)\theta} \|v\|_p .
+  \omega_N(v, 2^{-k})_p \leq C_B C' \, 2^{-(k-j)\theta} \|v\|_p .
 \]
 \end{theorem}
 
@@ -7535,7 +7538,7 @@ coefficients of level $j$ in the scaling family. Bernstein's inequality for expa
 (\Cref{thm:daub-rd-expansion-moduli}) at $t = 2^{-k}$, where $2^j t = 2^{-(k-j)} \leq 1$
 (\Cref{lem:daub-dyadic-scales}), bounds $\omega_N(v, 2^{-k})_p$ by $C_B$ times the supremum of
 $\|\Delta_H^N \Phi\|_p$ over $\|H\| \leq 2^{-(k-j)}$ times $\|v\|_p$, and the supremum is at most
-$K \, 2^{-(k-j)\theta}$.
+$C' \, 2^{-(k-j)\theta}$.
 \end{proof}
 
 \begin{corollary}[The inverse inequality on \texorpdfstring{$\R^d$}{R\^{}d}]
@@ -7557,11 +7560,11 @@ $\omega(f, k) = \omega_N(f, 2^{-k})_p$ with the isotropic modulus of $\R^d$.
 \begin{proof}
 \leanok
 \uses{thm:daub-rd-inverse-estimate, thm:daub-rd-generator-moduli, lem:rd-modulus}
-By \Cref{thm:daub-rd-generator-moduli} with $e = \emptyset$ there is $K < \infty$ with
-$\|\Delta_h^N \Phi\|_p \leq K \|h\|^{\theta'}$ for $\|h\| \leq 1$. For $k \geq j$ apply
+By \Cref{thm:daub-rd-generator-moduli} with $e = \emptyset$ there is $C' < \infty$ with
+$\|\Delta_h^N \Phi\|_p \leq C' \|h\|^{\theta'}$ for $\|h\| \leq 1$. For $k \geq j$ apply
 \Cref{thm:daub-rd-inverse-estimate}. For $k < j$ the weight is $1$, and
-$\omega_N(v, t)_p \leq 2^N \|v\|_p$ (\Cref{lem:rd-modulus}). Take $C = C_B K + 2^N$, with the
-constant $C_B$ of \Cref{thm:daub-rd-inverse-estimate}, which does not depend on $\theta'$ or $K$.
+$\omega_N(v, t)_p \leq 2^N \|v\|_p$ (\Cref{lem:rd-modulus}). Take $C = C_B C' + 2^N$, with the
+constant $C_B$ of \Cref{thm:daub-rd-inverse-estimate}, which does not depend on $\theta'$ or $C'$.
 \end{proof}
 
 \section{Slices of functions on \texorpdfstring{$\R^d$}{R\^{}d}}
@@ -7571,10 +7574,10 @@ For $f : \R^d \to \C$, $x \in \R^d$ and a coordinate $i$, the slice of $f$ throu
 coordinate $i$ is $f_{x,i}(t) = f(x_1, \dots, x_{i-1}, t, x_{i+1}, \dots, x_d)$, $t \in \R$. On
 the cube the slices pass bounds in one variable to $[0, 1]^d$ (\Cref{lem:cube-slices}); on $\R^d$
 with Lebesgue measure the outer integral runs over the other coordinates only. For $y \in \R^n$,
-$t \in \R$ and a coordinate $i$ of $\R^{n+1}$ let $\iota_i(t, y) \in \R^{n+1}$ be the point with
+$t \in \R$ and a coordinate $i$ of $\R^{n+1}$ let $\zeta_i(t, y) \in \R^{n+1}$ be the point with
 $t$ in place $i$ and the coordinates of $y$ in the other places, in their order. For every
-$s \in \R$ the slice of $f$ through $\iota_i(s, y)$ in coordinate $i$ is
-$t \mapsto f(\iota_i(t, y))$.
+$s \in \R$ the slice of $f$ through $\zeta_i(s, y)$ in coordinate $i$ is
+$t \mapsto f(\zeta_i(t, y))$.
 
 \begin{lemma}[Integration through slices on \texorpdfstring{$\R^d$}{R\^{}d}]
 \label{lem:rd-slices}
@@ -7585,20 +7588,20 @@ Let $i$ be a coordinate of $\R^{n+1}$, $G : \R^{n+1} \to [0, \infty]$ and $f : \
 measurable, and $0 < p < \infty$.
 \begin{enumerate}
   \item $\displaystyle \int_{\R^{n+1}} G(x) \, dx
-  = \int_{\R^n} \int_\R G(\iota_i(t, y)) \, dt \, dy$.
-  \item The map $(y, t) \mapsto \iota_i(t, y)$ is measurable, and the norm
-  $\|f(\iota_i(\cdot, y))\|_{L_p(\R)}$ depends measurably on $y$.
+  = \int_{\R^n} \int_\R G(\zeta_i(t, y)) \, dt \, dy$.
+  \item The map $(y, t) \mapsto \zeta_i(t, y)$ is measurable, and the norm
+  $\|f(\zeta_i(\cdot, y))\|_{L_p(\R)}$ depends measurably on $y$.
   \item $\displaystyle \|f\|_{L_p(\R^{n+1})}
-  = \bigl\| y \mapsto \|f(\iota_i(\cdot, y))\|_{L_p(\R)} \bigr\|_{L_p(\R^n)}$.
+  = \bigl\| y \mapsto \|f(\zeta_i(\cdot, y))\|_{L_p(\R)} \bigr\|_{L_p(\R^n)}$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \leanok
 The map $x \mapsto (x_i, (x_l)_{l \neq i})$ from $\R^{n+1}$ to $\R \times \R^n$ preserves
-Lebesgue measure, its inverse is $(t, y) \mapsto \iota_i(t, y)$, and Tonelli's theorem on
+Lebesgue measure, its inverse is $(t, y) \mapsto \zeta_i(t, y)$, and Tonelli's theorem on
 $\R \times \R^n$ integrates first over $t$; the same theorem gives the measurability of the
-partial integrals $y \mapsto \int_\R |f(\iota_i(t, y))|^p \, dt$. The identity of norms is the
+partial integrals $y \mapsto \int_\R |f(\zeta_i(t, y))|^p \, dt$. The identity of norms is the
 first identity for $G = |f|^p$.
 \end{proof}
 
@@ -7624,8 +7627,8 @@ $\alpha, \beta \in [0, \infty]$.
 \leanok
 \uses{lem:rd-slices}
 A coordinate exists, so $d = n + 1$. By \Cref{lem:rd-slices} each norm is the $L_p(\R^n)$ norm
-of $y \mapsto \|F(\iota_i(\cdot, y))\|_{L_p(\R)}$, $F \in \{A, B, D\}$, and these functions are
-the norms of the slices through $\iota_i(0, y)$. The hypothesis at $x = \iota_i(0, y)$ bounds the
+of $y \mapsto \|F(\zeta_i(\cdot, y))\|_{L_p(\R)}$, $F \in \{A, B, D\}$, and these functions are
+the norms of the slices through $\zeta_i(0, y)$. The hypothesis at $x = \zeta_i(0, y)$ bounds the
 first by $\alpha$ times the second (plus $\beta$ times the third), and Minkowski's inequality in
 $L_p(\R^n)$ splits the sum.
 \end{proof}
@@ -8189,23 +8192,23 @@ linear coordinates, so the tensor wavelets describe $\Besov{s}{p}{q}(V)$ and $H^
 \leanok
 \uses{def:daub-rd-coeff-norm, lem:grid-coordinates, def:rd-modulus}
 Let $V$ be a finite-dimensional real inner product space of dimension $n$, and let
-$\iota : \R^n \to V$ be the inverse of the coordinates $x \mapsto (x_i)_i$ of the dyadic grid
+$\Lambda : \R^n \to V$ be the inverse of the coordinates $x \mapsto (x_i)_i$ of the dyadic grid
 (\Cref{lem:grid-coordinates}). Let $1 \leq p < \infty$ and $1 \leq q \leq \infty$, let $\varphi$
 have a Bernstein bound of order $\theta$ in $L_p$ with differences of order $N$, and let
 $0 < s < \theta$ with $s < N$. For every $F \in L_p(V)$, with the modulus of smoothness of $V$,
 \[
   \|F\|_p + \bigl\|\bigl(2^{ks} \omega_N(F, 2^{-k})_p\bigr)_{k \in \N}\bigr\|_{\ell_q} < \infty
-  \quad\text{if and only if}\quad \|F \circ \iota\|^{\mathrm{coef},n}_{s,q} < \infty .
+  \quad\text{if and only if}\quad \|F \circ \Lambda\|^{\mathrm{coef},n}_{s,q} < \infty .
 \]
 \end{theorem}
 
 \begin{proof}
 \leanok
 \uses{lem:modulus-linear-equiv, thm:daub-rd-besov}
-The map $\iota$ is a continuous linear bijection that carries Lebesgue measure on $\R^n$ to
-Lebesgue measure on $V$ (\Cref{lem:grid-coordinates}), so $F \circ \iota \in L_p(\R^n)$, and the
-Besov quasi-norms of $F$ and of $F \circ \iota$ by differences of order $N$ are finite together
-(\Cref{lem:modulus-linear-equiv}). \Cref{thm:daub-rd-besov} on $\R^n$ applies to $F \circ \iota$.
+The map $\Lambda$ is a continuous linear bijection that carries Lebesgue measure on $\R^n$ to
+Lebesgue measure on $V$ (\Cref{lem:grid-coordinates}), so $F \circ \Lambda \in L_p(\R^n)$, and the
+Besov quasi-norms of $F$ and of $F \circ \Lambda$ by differences of order $N$ are finite together
+(\Cref{lem:modulus-linear-equiv}). \Cref{thm:daub-rd-besov} on $\R^n$ applies to $F \circ \Lambda$.
 \end{proof}
 
 \begin{corollary}[$H^s$ by tensor Daubechies coefficients]
@@ -8215,18 +8218,18 @@ Besov quasi-norms of $F$ and of $F \circ \iota$ by differences of order $N$ are 
 \leanok
 \uses{thm:daub-rd-besov-grid}
 Let $V$ be a finite-dimensional real inner product space of dimension $n$, and let
-$\iota : \R^n \to V$ be the inverse of the coordinates of the dyadic grid
+$\Lambda : \R^n \to V$ be the inverse of the coordinates of the dyadic grid
 (\Cref{lem:grid-coordinates}).
 \begin{enumerate}
   \item Let $\varphi$ have a Bernstein bound of order $\theta$ in $L_2$ with differences of
   order $N$, and let $0 < s < \theta$ with $s < N$. A tempered distribution $u$ lies in
   $H^s(V)$ if and only if $u$ is a function $f \in L_2(V)$ with
   \[
-    \sum_{k \in \Z^n} |\langle f \circ \iota, \Phi(\cdot - k) \rangle|^2
+    \sum_{k \in \Z^n} |\langle f \circ \Lambda, \Phi(\cdot - k) \rangle|^2
     + \sum_{j \in \N} 2^{2js} \sum_{e \neq \emptyset} \sum_{k \in \Z^n}
-      |\langle f \circ \iota, \Psi^e_{j,k} \rangle|^2 < \infty ,
+      |\langle f \circ \Lambda, \Psi^e_{j,k} \rangle|^2 < \infty ,
   \]
-  that is, $\|f \circ \iota\|^{\mathrm{coef},n}_{s,2} < \infty$ for $p = 2$, where the weight
+  that is, $\|f \circ \Lambda\|^{\mathrm{coef},n}_{s,2} < \infty$ for $p = 2$, where the weight
   is $2^{js}$.
   \item For masks of order three the equivalence of (1) holds for every
   $0 < s < 3 - \log_2 3$, a range that contains $s = 1$.
@@ -8384,17 +8387,17 @@ finite if and only if its $p$-th power is.
 \leanok
 \uses{thm:daub-rd-hilbert-basis, lem:grid-coordinates, def:daub-bernstein-bound}
 Let $V$ be a finite-dimensional real inner product space of dimension $n$, and let
-$\iota : \R^n \to V$ be the inverse of the coordinates of the dyadic grid
+$\Lambda : \R^n \to V$ be the inverse of the coordinates of the dyadic grid
 (\Cref{lem:grid-coordinates}).
 \begin{enumerate}
   \item Let $\varphi$ have a Bernstein bound of order $\theta$ in $L_2$ with differences of
   order $N$, and let $0 < s < \theta$ with $s < N$. A tempered distribution $u$ lies in
   $H^s(V)$ if and only if $u$ is a function $f \in L_2(V)$ whose composition
-  $f \circ \iota \in L_2(\R^n)$ has coefficients in the basis $(b_i)$ of $L_2(\R^n)$ with
+  $f \circ \Lambda \in L_2(\R^n)$ has coefficients in the basis $(b_i)$ of $L_2(\R^n)$ with
   \[
-    \sum_{k \in \Z^n} |\langle f \circ \iota, b_k \rangle|^2
+    \sum_{k \in \Z^n} |\langle f \circ \Lambda, b_k \rangle|^2
     + \sum_{j \in \N} 2^{2js} \sum_{e \neq \emptyset} \sum_{k \in \Z^n}
-      |\langle f \circ \iota, b_{(j,e,k)} \rangle|^2 < \infty .
+      |\langle f \circ \Lambda, b_{(j,e,k)} \rangle|^2 < \infty .
   \]
   \item For masks of order three the equivalence of (1) holds for every
   $0 < s < 3 - \log_2 3$.
@@ -8405,8 +8408,8 @@ $\iota : \R^n \to V$ be the inverse of the coordinates of the dyadic grid
 \leanok
 \uses{cor:daub-rd-sobolev, lem:daub-rd-coeff-sums}
 By \Cref{cor:daub-rd-sobolev}, $u \in H^s(V)$ if and only if $u$ is a function $f \in L_2(V)$
-with $\|f \circ \iota\|^{\mathrm{coef},n}_{s,2} < \infty$, for masks of order three in the range
-given there. The class of $f \circ \iota$ lies in $L_2(\R^n)$, since $\iota$ preserves Lebesgue
+with $\|f \circ \Lambda\|^{\mathrm{coef},n}_{s,2} < \infty$, for masks of order three in the range
+given there. The class of $f \circ \Lambda$ lies in $L_2(\R^n)$, since $\Lambda$ preserves Lebesgue
 measure, and \Cref{lem:daub-rd-coeff-sums} with $p = 2$ and the coefficients of
 \Cref{thm:daub-rd-hilbert-basis} turn the condition into the sum over the basis.
 \end{proof}

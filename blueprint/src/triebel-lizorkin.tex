@@ -55,29 +55,29 @@ the errors $E_{2^k}(f)$ of best approximation by band-limited functions (\Cref{d
 \lean{Rd.iSup_enorm_lt_top_of_bddAbove, Rd.enorm_conv_le_of_enorm_le}
 \leanok
 \uses{def:conv, lem:weighted-jensen}
-Let $1 \leq p < \infty$, let $K \colon V \to \C$ and $f \colon V \to \C$ be measurable, and let
-$B \in [0, \infty]$ with $|K(y)| \leq B$ for every $y \in V$.
+Let $1 \leq p < \infty$, let $\kappa \colon V \to \C$ and $f \colon V \to \C$ be measurable, and let
+$B \in [0, \infty]$ with $|\kappa(y)| \leq B$ for every $y \in V$.
 \begin{enumerate}
   \item For every $x \in V$,
   \[
-    |(K * f)(x)| \leq \|K\|_1^{1 - 1/p} \, B^{1/p} \, \|f\|_p .
+    |(\kappa * f)(x)| \leq \|\kappa\|_1^{1 - 1/p} \, B^{1/p} \, \|f\|_p .
   \]
-  \item If $K$ is bounded, then the supremum $\sup_{y \in V} |K(y)|$ is finite.
+  \item If $\kappa$ is bounded, then the supremum $\sup_{y \in V} |\kappa(y)|$ is finite.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \leanok
-By the weighted Jensen inequality (\Cref{lem:weighted-jensen}) with the weight $|K|$,
+By the weighted Jensen inequality (\Cref{lem:weighted-jensen}) with the weight $|\kappa|$,
 \[
-  \Bigl( \int |K(y)| \, |f(x - y)| \, dy \Bigr)^p
-  \leq \|K\|_1^{p-1} \int |K(y)| \, |f(x - y)|^p \, dy ,
+  \Bigl( \int |\kappa(y)| \, |f(x - y)| \, dy \Bigr)^p
+  \leq \|\kappa\|_1^{p-1} \int |\kappa(y)| \, |f(x - y)|^p \, dy ,
 \]
 and the last integral is at most $B \|f\|_p^p$ by the translation invariance of Lebesgue
 measure. Take the $p$-th root.
 \end{proof}
 
-The bound covers $p = 1$, where it reads $|(K * f)(x)| \leq B \|f\|_1$.
+The bound covers $p = 1$, where it reads $|(\kappa * f)(x)| \leq B \|f\|_1$.
 
 \begin{definition}[Triebel--Lizorkin spaces]
 \label{def:triebel-lizorkin}
@@ -310,8 +310,8 @@ multipliers on these spaces are the subject of \Cref{sec:tl-multipliers}.
   $(\widehat\eta)(D) \varphi = \eta * \varphi$, Mathlib's convolution of Schwartz functions.
   \item For every $1 \leq r < \infty$, every Schwartz function $\eta$ and every $G \in L_r(V)$,
   $(\widehat\eta)(D) G = \eta * G$ as tempered distributions.
-  \item For every $1 \leq r < \infty$, all Schwartz functions $K_j$, all $g_j \in L_r(V)$ and
-  every finite set $t \subseteq \N$, the sum $\sum_{j \in t} K_j * g_j$ of the classes in
+  \item For every $1 \leq r < \infty$, all Schwartz functions $\kappa_j$, all $g_j \in L_r(V)$ and
+  every finite set $t \subseteq \N$, the sum $\sum_{j \in t} \kappa_j * g_j$ of the classes in
   $L_r(V)$ is almost everywhere the pointwise sum of the convolutions.
 \end{enumerate}
 \end{lemma}
@@ -423,7 +423,7 @@ gives the same spaces for $1 < p < \infty$ and $1 < q \leq \infty$
   Rd.LPKernel.coe_kernelLpBlockS, Rd.LPKernel.kernelDistribBlock, Rd.LPKernel.standardKernel}
 \leanok
 \uses{def:schwartz-dilate, def:lp-kernels, lem:lp-kernels-basic, def:psi-base, def:distrib-block}
-An \emph{admissible kernel} $K$ is a Schwartz function $\Phi' \colon V \to \C$ with reals
+An \emph{admissible kernel} $\kappa$ is a Schwartz function $\Phi' \colon V \to \C$ with reals
 $0 < a < b$ such that $\widehat{\Phi'}(\xi) = 1$ for $\|\xi\| \leq a$ and
 $\widehat{\Phi'}(\xi) = 0$ for $\|\xi\| \geq b$. Its bases are $G'_0 = \Phi'$ and
 $G'_j = \Phi' - \delta_{1/2} \Phi'$ for $j \geq 1$, with the dilation $\delta_c G = G_c$, its
@@ -456,15 +456,15 @@ The bases of the standard kernel are those of \Cref{def:psi-base}.
   Rd.aemeasurable_lqNorm_dyadicWeight_Lp}
 \leanok
 \uses{def:lp-kernel-admissible, def:lq-norm}
-Let $K$ be an admissible kernel, $1 \leq p \leq \infty$, $s \in \R$ and $1 \leq q \leq \infty$.
+Let $\kappa$ be an admissible kernel, $1 \leq p \leq \infty$, $s \in \R$ and $1 \leq q \leq \infty$.
 For every tempered distribution $u$ on $V$ let
 \[
-  \|u\|_{F^s_{p,q}, K} = \inf \Bigl\| x \mapsto \bigl\| (2^{js} |g_j(x)|)_{j \in \N}
+  \|u\|_{F^s_{p,q}, \kappa} = \inf \Bigl\| x \mapsto \bigl\| (2^{js} |g_j(x)|)_{j \in \N}
   \bigr\|_{\ell_q} \Bigr\|_{L_p} ,
 \]
 the infimum over the families $(g_j)$ of functions in $L_p(V)$ with $\Delta'_j u = g_j$ as
 tempered distributions for every $j$; it is $\infty$ if there is no such family. For the
-standard kernel write $\|u\|_{F^s_{p,q}} = \|u\|_{F^s_{p,q}, K}$, with the blocks
+standard kernel write $\|u\|_{F^s_{p,q}} = \|u\|_{F^s_{p,q}, \kappa}$, with the blocks
 $\Delta'_j = \Delta_j$. The space $\TL{s}{p}{q}$ consists of the tempered distributions $u$ with
 $\|u\|_{F^s_{p,q}} < \infty$. For every family $(g_j)$ in $L_p(V)$ the function
 $x \mapsto \| (2^{js} |g_j(x)|)_j \|_{\ell_q}$ is almost everywhere measurable.
@@ -479,16 +479,16 @@ $x \mapsto \| (2^{js} |g_j(x)|)_j \|_{\ell_q}$ is almost everywhere measurable.
   Rd.le_mul_triebelLizorkinNormDistr, Rd.MemTriebelLizorkinDistr.exists_lp_blocks}
 \leanok
 \uses{def:tl-distr, lem:lp-distribution-determined, lem:lp-kernel-standard-blocks}
-Let $K$ be an admissible kernel, $1 \leq p \leq \infty$, $s \in \R$, $1 \leq q \leq \infty$ and
+Let $\kappa$ be an admissible kernel, $1 \leq p \leq \infty$, $s \in \R$, $1 \leq q \leq \infty$ and
 $u$ a tempered distribution. Call a family $g = (g_j)_{j \in \N}$ in $L_p(V)$ with
 $\Delta'_j u = g_j$ for every $j$ a \emph{representing family} of $u$, and let
 $M(g) = \| x \mapsto \| (2^{js} |g_j(x)|)_j \|_{\ell_q} \|_{L_p}$.
 \begin{enumerate}
-  \item For every representing family $g$ of $u$, $\|u\|_{F^s_{p,q}, K} = M(g)$.
-  \item If $u$ has no representing family, then $\|u\|_{F^s_{p,q}, K} = \infty$. In particular
+  \item For every representing family $g$ of $u$, $\|u\|_{F^s_{p,q}, \kappa} = M(g)$.
+  \item If $u$ has no representing family, then $\|u\|_{F^s_{p,q}, \kappa} = \infty$. In particular
   every $u \in \TL{s}{p}{q}$ has a representing family for the standard kernel.
   \item Let $X \in [0, \infty]$ and $C \in (0, \infty]$. If $X \leq C \, M(g)$ for every
-  representing family $g$ of $u$, then $X \leq C \|u\|_{F^s_{p,q}, K}$.
+  representing family $g$ of $u$, then $X \leq C \|u\|_{F^s_{p,q}, \kappa}$.
 \end{enumerate}
 \end{lemma}
 
@@ -507,10 +507,10 @@ On $L_p$ each admissible kernel also gives a quasi-norm with the convolutions $\
 \lean{Rd.LPKernel.kernelTriebelLizorkinNorm}
 \leanok
 \uses{def:lp-kernel-admissible}
-Let $K$ be an admissible kernel, $1 \leq p \leq \infty$, $s \in \R$ and $1 \leq q \leq \infty$.
+Let $\kappa$ be an admissible kernel, $1 \leq p \leq \infty$, $s \in \R$ and $1 \leq q \leq \infty$.
 For $f \in L_p(V)$,
 \[
-  \|f\|_{F^s_{p,q}, K} = \Bigl\| x \mapsto \bigl\| (2^{js} |(\psi'_j * f)(x)|)_j
+  \|f\|_{F^s_{p,q}, \kappa} = \Bigl\| x \mapsto \bigl\| (2^{js} |(\psi'_j * f)(x)|)_j
   \bigr\|_{\ell_q} \Bigr\|_{L_p} .
 \]
 \end{definition}
@@ -522,13 +522,13 @@ For $f \in L_p(V)$,
 \leanok
 \uses{def:lp-kernel-tl-norm, def:tl-distr, lem:tl-distr-eq, lem:lp-kernel-standard-blocks,
   lem:conv-fourier-multiplier, def:triebel-lizorkin}
-Let $K$ be an admissible kernel, $1 \leq p \leq \infty$, $s \in \R$ and $1 \leq q \leq \infty$.
+Let $\kappa$ be an admissible kernel, $1 \leq p \leq \infty$, $s \in \R$ and $1 \leq q \leq \infty$.
 \begin{enumerate}
   \item If $p < \infty$, then for every $f \in L_p(V)$, with $T_f$ the tempered distribution of
-    $f$, $\|T_f\|_{F^s_{p,q}, K} = \|f\|_{F^s_{p,q}, K}$, the left side from \Cref{def:tl-distr}
-    and the right side from \Cref{def:lp-kernel-tl-norm}.
-  \item For the standard kernel $K$ and every $f \in L_p(V)$,
-    $\|f\|_{F^s_{p,q}, K} = \|f\|_{F^s_{p,q}}$, the quasi-norm of \Cref{def:triebel-lizorkin}.
+    $f$, $\|T_f\|_{F^s_{p,q}, \kappa} = \|f\|_{F^s_{p,q}, \kappa}$, the left side from
+    \Cref{def:tl-distr} and the right side from \Cref{def:lp-kernel-tl-norm}.
+  \item For the standard kernel $\kappa$ and every $f \in L_p(V)$,
+    $\|f\|_{F^s_{p,q}, \kappa} = \|f\|_{F^s_{p,q}}$, the quasi-norm of \Cref{def:triebel-lizorkin}.
 \end{enumerate}
 \end{lemma}
 
@@ -565,12 +565,14 @@ This is \Cref{lem:lp-kernel-tl-norm-basic} for the standard kernel.
   Rd.MemTriebelLizorkinDistr.mono_exponent, Rd.MemTriebelLizorkinDistr.mono_smoothness}
 \leanok
 \uses{def:tl-distr, lem:tl-distr-eq, lem:mixed-norm-dyadic-family}
-Let $K$ be an admissible kernel, $1 \leq p \leq \infty$ and $u$ a tempered distribution.
+Let $\kappa$ be an admissible kernel, $1 \leq p \leq \infty$ and $u$ a tempered distribution.
 \begin{enumerate}
   \item For all $1 \leq q \leq r \leq \infty$ and every real $s$,
-  $\|u\|_{F^s_{p,r}, K} \leq \|u\|_{F^s_{p,q}, K}$; hence $\TL{s}{p}{q} \subseteq \TL{s}{p}{r}$.
+  $\|u\|_{F^s_{p,r}, \kappa} \leq \|u\|_{F^s_{p,q}, \kappa}$; hence $\TL{s}{p}{q} \subseteq
+  \TL{s}{p}{r}$.
   \item For all reals $s \leq t$ and every $1 \leq q \leq \infty$,
-  $\|u\|_{F^s_{p,q}, K} \leq \|u\|_{F^t_{p,q}, K}$; hence $\TL{t}{p}{q} \subseteq \TL{s}{p}{q}$.
+  $\|u\|_{F^s_{p,q}, \kappa} \leq \|u\|_{F^t_{p,q}, \kappa}$; hence $\TL{t}{p}{q} \subseteq
+  \TL{s}{p}{q}$.
 \end{enumerate}
 \end{proposition}
 
@@ -585,8 +587,8 @@ $2^{js} \leq 2^{jt}$ at every point.
 
 In this section $d$ is a finite index set with $\#d$ elements, $\T^d = (\R/\Z)^d$ carries its
 Haar probability measure, $\pi \colon \R^d \to \T^d$ is the quotient map (\Cref{lem:torus-proj}),
-and $1 \leq p < \infty$. A function $K$ on $\R^d$ acts on a function $f$ on $\T^d$ by
-$(K * f)(t) = \int_{\R^d} K(y) f(t - \pi y) \, dy$ (\Cref{def:torus-econv}). The
+and $1 \leq p < \infty$. A function $\kappa$ on $\R^d$ acts on a function $f$ on $\T^d$ by
+$(\kappa * f)(t) = \int_{\R^d} \kappa(y) f(t - \pi y) \, dy$ (\Cref{def:torus-econv}). The
 Littlewood--Paley blocks of $f \in L_p(\T^d)$ are $\Delta_j f = \psi_j * f$ with the kernels
 $\psi_j$ of \Cref{def:lp-kernels} on $\R^d$, and
 $\|f\|^{\mathrm{LP}}_{s,q} = \|(2^{js} \|\Delta_j f\|_p)_j\|_{\ell_q}$ is the Littlewood--Paley
@@ -920,12 +922,13 @@ The exponents add: $2^{-(j'+2-i)L} 2^{-iL} = 2^{-j'L} 2^{-2L}$.
 \lean{Rd.conv_sub_ae, Rd.conv_finsetSum_ae, Rd.ae_enorm_sub_conv_dilate_momentKernel_le}
 \leanok
 \uses{lem:conv-assoc, lem:averaged-differences}
-Let $1 \leq p < \infty$ and $K \in L_1$.
+Let $1 \leq p < \infty$ and $\kappa \in L_1$.
 \begin{enumerate}
   \item For all $f, f' \in L_p$ and every finite family $(f_i)_{i \in S}$ in $L_p$, almost
   everywhere on $V$,
   \[
-    K * (f - f') = K * f - K * f', \qquad K * \sum_{i \in S} f_i = \sum_{i \in S} K * f_i .
+    \kappa * (f - f') = \kappa * f - \kappa * f',
+    \qquad \kappa * \sum_{i \in S} f_i = \sum_{i \in S} \kappa * f_i .
   \]
   \item Let $L \in \N$, let $g \in L_1$ with $\int_V g = 1$, and let $m^g$ be its moment kernel
   of order $L$. For every $c > 0$, every $f \in L_p$ and almost every $x \in V$,
@@ -1142,7 +1145,7 @@ The constant is
   D_{L,L',N} = A_{L,L'} \, 4^{L'} (8 L')^N (1 + 4LR)^N \, T_{\Phi,L',N} ,
 \]
 with the bound $A_{L,L'}$ of the derivatives of order at most $L'$ of the dual kernels
-(\Cref{lem:dual-kernel-derivatives} with $K = L'$) and the tail constant $T_{\Phi,L',N}$ of
+(\Cref{lem:dual-kernel-derivatives} with $J = L'$) and the tail constant $T_{\Phi,L',N}$ of
 $\Phi$ (\Cref{lem:schwartz-tails}).
 
 \begin{proof}
@@ -1223,10 +1226,10 @@ for every $L'$, independently of the order $L$ of the local means.
 \uses{lem:maximal-function-kernels, def:conv, lem:weighted-jensen}
 Let $N > n$ be an integer. There is a constant $C_{n,N} < \infty$, depending only on $n$ and
 $N$, such that the following holds. Let $\nu \geq 0$ be an integer, $C \in [0, \infty)$, and let
-$K : V \to \C$ satisfy $|K(y)| \leq C 2^{\nu n} (1 + 2^\nu \|y\|)^{-N}$ for almost every $y$.
-For every $h : V \to \C$ and every $x \in V$,
+$\kappa : V \to \C$ satisfy $|\kappa(y)| \leq C 2^{\nu n} (1 + 2^\nu \|y\|)^{-N}$ for almost every
+$y$. For every $h : V \to \C$ and every $x \in V$,
 \[
-  |(K * h)(x)| \leq C_{n,N} \, C \, M|h|(x) .
+  |(\kappa * h)(x)| \leq C_{n,N} \, C \, M|h|(x) .
 \]
 \end{theorem}
 
@@ -1236,8 +1239,8 @@ geometric series over the shells converges for $N > n$.
 
 \begin{proof}
 \leanok
-$|(K * h)(x)| \leq \int |K(y)| |h(x - y)| \, dy$; the majorant holds almost everywhere, so it
-bounds the integral from above, and part (3) of \Cref{lem:maximal-function-kernels} applies to
+$|(\kappa * h)(x)| \leq \int |\kappa(y)| |h(x - y)| \, dy$; the majorant holds almost everywhere, so
+it bounds the integral from above, and part (3) of \Cref{lem:maximal-function-kernels} applies to
 it.
 \end{proof}
 
@@ -1569,19 +1572,19 @@ the Littlewood--Paley blocks.
 
 In this section $V$ is a finite-dimensional real inner product space of dimension $n$ with
 Lebesgue measure, $\delta_c G = G_c$ with $G_c(x) = c^n G(c x)$ is the dilation, and $M$ is the
-maximal function (\Cref{def:maximal-function}). An admissible kernel $K$ is a Schwartz function
+maximal function (\Cref{def:maximal-function}). An admissible kernel $\kappa$ is a Schwartz function
 $\Phi'$ with radii $0 < a < b$ such that $\widehat{\Phi'}(\xi) = 1$ for $\|\xi\| \leq a$ and
 $\widehat{\Phi'}(\xi) = 0$ for $\|\xi\| \geq b$; its bases are $G'_0 = \Phi'$ and
 $G'_j = \Phi' - \delta_{1/2} \Phi'$ for $j \geq 1$, its blocks are $\psi'_j = (G'_j)_{2^j}$, and
 $\Delta'_j u = (\widehat{\psi'_j})(D) u$ for every tempered distribution $u$
-(\Cref{def:lp-kernel-admissible}). The quasi-norm $\|u\|_{F^s_{p,q}, K}$ is
+(\Cref{def:lp-kernel-admissible}). The quasi-norm $\|u\|_{F^s_{p,q}, \kappa}$ is
 $\|x \mapsto \|(2^{js} |g_j(x)|)_j\|_{\ell_q}\|_{L_p}$ if $\Delta'_j u = g_j \in L_p(V)$ for every
 $j$, and $\infty$ otherwise (\Cref{def:tl-distr}, \Cref{lem:tl-distr-eq}); for $f \in L_p(V)$,
-$\|f\|_{F^s_{p,q}, K}$ is the same expression with $g_j = \psi'_j * f$
+$\|f\|_{F^s_{p,q}, \kappa}$ is the same expression with $g_j = \psi'_j * f$
 (\Cref{def:lp-kernel-tl-norm}). The standard kernel $\Phi$, with $a = 1$, $b = 2$ and the blocks
-$\psi_j$ and $\Delta_j$, defines $\TL{s}{p}{q}$; when two admissible kernels $K$ and $K'$ are
-compared, $\psi_j$ and $\Delta_j$ denote the blocks of $K$, and $\psi'_k$ and $\Delta'_k$ those of
-$K'$.
+$\psi_j$ and $\Delta_j$, defines $\TL{s}{p}{q}$; when two admissible kernels $\kappa$ and $\kappa'$
+are compared, $\psi_j$ and $\Delta_j$ denote the blocks of $\kappa$, and $\psi'_k$ and $\Delta'_k$
+those of $\kappa'$.
 
 The spaces $\TL{s}{p}{q}$ of this chapter use the standard kernel $\Phi$ of
 \Cref{def:lp-kernels}. The blocks of an admissible kernel are generated by dilation, as in
@@ -1590,8 +1593,8 @@ Triebel proves independence for his whole class
 $\Phi(\R^n)$~\cite[Section~2.3.2]{Triebel}. This section proves it for the families generated by
 one admissible kernel, with arbitrary radii $0 < a < b$: any two admissible kernels give
 equivalent Triebel--Lizorkin quasi-norms, on tempered distributions and on $L_p$, for every real
-$s$, $1 < p < \infty$ and $1 < q \leq \infty$, with the explicit constant $C_{K,N,c,s}$ times the
-Fefferman--Stein constant (\Cref{lem:lp-kernel-comparison-blocks}), for every window $c \in \N$
+$s$, $1 < p < \infty$ and $1 < q \leq \infty$, with the explicit constant $C_{\kappa,N,c,s}$ times
+the Fefferman--Stein constant (\Cref{lem:lp-kernel-comparison-blocks}), for every window $c \in \N$
 with $b \leq 2^c a'$ and $b' \leq 2^c a$; such a window exists
 (\Cref{lem:lp-kernel-finite-identity}). The Littlewood--Paley description of the Besov spaces in
 \Cref{ch:rd} uses only the standard kernel; the Besov spaces themselves are described by
@@ -1603,8 +1606,8 @@ blocks of one kernel are finite sums of the blocks of the other.
 \lean{Rd.LPKernel.baseBound}
 \leanok
 \uses{def:lp-kernel-admissible}
-Let $K$ be an admissible kernel with $\Phi'$. For all $k, l \in \N$ let $A^{K}_{k,l}$ be the
-larger of the seminorms $\sup_x \|x\|^k \|D^l \Phi'(x)\|$ and
+Let $\kappa$ be an admissible kernel with $\Phi'$. For all $k, l \in \N$ let $A^{\kappa}_{k,l}$ be
+the larger of the seminorms $\sup_x \|x\|^k \|D^l \Phi'(x)\|$ and
 $\sup_x \|x\|^k \|D^l (\Phi' - \delta_{1/2} \Phi')(x)\|$.
 \end{definition}
 
@@ -1619,9 +1622,10 @@ $\sup_x \|x\|^k \|D^l (\Phi' - \delta_{1/2} \Phi')(x)\|$.
 \leanok
 \uses{def:lp-kernel-admissible, def:lp-kernel-base-bound, lem:fourier-dilate,
   def:uniform-schwartz}
-Let $K$ be an admissible kernel with $\Phi'$, $a$, $b$.
+Let $\kappa$ be an admissible kernel with $\Phi'$, $a$, $b$.
 \begin{enumerate}
-  \item The bases $(G'_j)$ are uniformly Schwartz with bounds $A^K$ (\Cref{def:uniform-schwartz}).
+  \item The bases $(G'_j)$ are uniformly Schwartz with bounds $A^\kappa$
+  (\Cref{def:uniform-schwartz}).
   \item For all $j, J \in \N$ and every $\xi \in V$,
   $\widehat{\psi'_0}(\xi) = \widehat{\Phi'}(\xi)$,
   \[
@@ -1649,8 +1653,8 @@ $\widehat{\psi'_{j+1}}(\xi)$ are $1$.
   Rd.LPKernel.kernelDistribBlock_eq_sum_convLp}
 \leanok
 \uses{lem:lp-kernel-blocks, lem:conv-fourier-multiplier}
-Let $K$, $K'$ be admissible kernels with radii $a, b$ and $a', b'$, with the blocks $\psi_j$,
-$\Delta_j$ of $K$ and $\psi'_k$, $\Delta'_k$ of $K'$.
+Let $\kappa$, $\kappa'$ be admissible kernels with radii $a, b$ and $a', b'$, with the blocks
+$\psi_j$, $\Delta_j$ of $\kappa$ and $\psi'_k$, $\Delta'_k$ of $\kappa'$.
 \begin{enumerate}
   \item There is $c \in \N$ with $b \leq 2^c a'$ and $b' \leq 2^c a$.
   \item For every such $c$, every $j \in \N$ and every $\xi \in V$ with
@@ -1688,20 +1692,20 @@ The last claim follows with \Cref{lem:conv-fourier-multiplier}.
 \leanok
 \uses{lem:lp-kernel-blocks, thm:uniform-family-maximal, lem:window-sums,
   lem:almost-diagonal-pointwise}
-Let $K$ be an admissible kernel with the blocks $\psi_j$, $N > n$, $c, j \in \N$ and $s$ real,
+Let $\kappa$ be an admissible kernel with the blocks $\psi_j$, $N > n$, $c, j \in \N$ and $s$ real,
 let $C_{n,N} = |B(0, 1)| \, 2^n (1 - 2^{-(N - n)})^{-1}$, and let
-$C_{A^K,0,N} = 2^N (A^K_{0,0} + A^K_{N,0})$ be the decay constant (\Cref{def:uniform-schwartz})
-of the seminorm bounds $A^K$ of the bases of the blocks of $K$ (\Cref{def:lp-kernel-base-bound},
-\Cref{lem:lp-kernel-blocks}).
+$C_{A^\kappa,0,N} = 2^N (A^\kappa_{0,0} + A^\kappa_{N,0})$ be the decay constant
+(\Cref{def:uniform-schwartz}) of the seminorm bounds $A^\kappa$ of the bases of the blocks of
+$\kappa$ (\Cref{def:lp-kernel-base-bound}, \Cref{lem:lp-kernel-blocks}).
 \begin{enumerate}
   \item For every family $g_k \colon V \to \C$ and every $x \in V$,
   \[
     2^{js} \Bigl| \sum_{k = j - c}^{j + c} (\psi_j * g_k)(x) \Bigr|
-    \leq 2^{c|s|} \, C_{n,N} \, C_{A^K,0,N}
+    \leq 2^{c|s|} \, C_{n,N} \, C_{A^\kappa,0,N}
     \sum_{k = j - c}^{j + c} M\bigl(2^{ks} |g_k|\bigr)(x) .
   \]
-  \item The comparison constant $C_{K,N,c,s} = 2^{c|s|} \, C_{n,N} \, C_{A^K,0,N} \, (2c + 1)$ is
-  finite.
+  \item The comparison constant
+  $C_{\kappa,N,c,s} = 2^{c|s|} \, C_{n,N} \, C_{A^\kappa,0,N} \, (2c + 1)$ is finite.
 \end{enumerate}
 \end{lemma}
 
@@ -1709,7 +1713,7 @@ of the seminorm bounds $A^K$ of the bases of the blocks of $K$ (\Cref{def:lp-ker
 \leanok
 By \Cref{thm:uniform-family-maximal} and \Cref{lem:lp-kernel-blocks},
 \[
-  |(\psi_j * g_k)(x)| \leq C_{n,N} \, C_{A^K,0,N} \, M|g_k|(x) .
+  |(\psi_j * g_k)(x)| \leq C_{n,N} \, C_{A^\kappa,0,N} \, M|g_k|(x) .
 \]
 In the window
 $2^{js} \leq 2^{c|s|} 2^{ks}$ (\Cref{lem:window-sums}), and $2^{ks} M|g_k| = M(2^{ks} |g_k|)$
@@ -1723,40 +1727,40 @@ $2^{js} \leq 2^{c|s|} 2^{ks}$ (\Cref{lem:window-sums}), and $2^{ks} M|g_k| = M(2
 \leanok
 \uses{lem:lp-kernel-finite-identity, lem:tl-distr-eq, lem:lp-kernel-pointwise,
   lem:window-sums, lem:maximal-bounds-mixed-norm, thm:fefferman-stein, lem:conv-fourier-multiplier}
-Let $K$, $K'$ be admissible kernels with radii $a, b$ and $a', b'$, let $1 < p < \infty$,
+Let $\kappa$, $\kappa'$ be admissible kernels with radii $a, b$ and $a', b'$, let $1 < p < \infty$,
 $1 < q \leq \infty$, $s$ real, $N > n$ and $c \in \N$ with $b \leq 2^c a'$ and $b' \leq 2^c a$.
-There is a constant $C < \infty$, depending only on $n$, $p$, $q$, $s$, $N$, $c$ and $K$, such
+There is a constant $C < \infty$, depending only on $n$, $p$, $q$, $s$, $N$, $c$ and $\kappa$, such
 that:
 \begin{enumerate}
   \item for every tempered distribution $u$ and every family $(g_k)$ in $L_p(V)$ with
     $\Delta'_k u = g_k$ for every $k$,
     \[
-      \|u\|_{F^s_{p,q}, K} \leq C
+      \|u\|_{F^s_{p,q}, \kappa} \leq C
       \Bigl\| x \mapsto \bigl\| (2^{ks} |g_k(x)|)_k \bigr\|_{\ell_q} \Bigr\|_{L_p} ;
     \]
   \item for every tempered distribution $u$,
     \[
-      \|u\|_{F^s_{p,q}, K} \leq \max(1, C) \, \|u\|_{F^s_{p,q}, K'} .
+      \|u\|_{F^s_{p,q}, \kappa} \leq \max(1, C) \, \|u\|_{F^s_{p,q}, \kappa'} .
     \]
 \end{enumerate}
 \end{lemma}
 
-The constant is $C = C_{K,N,c,s} \, C^{\mathrm{FS}}_{p,q}$: the comparison constant
-$C_{K,N,c,s}$ of \Cref{lem:lp-kernel-pointwise} times the constant
+The constant is $C = C_{\kappa,N,c,s} \, C^{\mathrm{FS}}_{p,q}$: the comparison constant
+$C_{\kappa,N,c,s}$ of \Cref{lem:lp-kernel-pointwise} times the constant
 $C^{\mathrm{FS}}_{p,q} = C_{n,p,q}$ of the Fefferman--Stein inequality
 (\Cref{thm:fefferman-stein}).
 
 \begin{proof}
 \leanok
-(1) By \Cref{lem:lp-kernel-finite-identity} the blocks of $u$ for $K$ are the $L_p$ functions
+(1) By \Cref{lem:lp-kernel-finite-identity} the blocks of $u$ for $\kappa$ are the $L_p$ functions
 $h_j = \sum_{k = j - c}^{j + c} \psi_j * g_k$. At almost every $x$, \Cref{lem:lp-kernel-pointwise}
 and \Cref{lem:window-sums} give
 \[
   \bigl\| (2^{js} |h_j(x)|)_j \bigr\|_{\ell_q}
-  \leq C_{K,N,c,s} \, \bigl\| \bigl(M(2^{ks} |g_k|)(x)\bigr)_k \bigr\|_{\ell_q} ,
+  \leq C_{\kappa,N,c,s} \, \bigl\| \bigl(M(2^{ks} |g_k|)(x)\bigr)_k \bigr\|_{\ell_q} ,
 \]
 and \Cref{lem:maximal-bounds-mixed-norm} gives the bound. (2) follows from (1) by
-\Cref{lem:tl-distr-eq}, also when the blocks of $u$ for $K'$ are no $L_p$ functions.
+\Cref{lem:tl-distr-eq}, also when the blocks of $u$ for $\kappa'$ are no $L_p$ functions.
 \end{proof}
 
 \begin{theorem}[Independence of the Littlewood--Paley family]
@@ -1766,12 +1770,12 @@ and \Cref{lem:maximal-bounds-mixed-norm} gives the bound. (2) follows from (1) b
 \leanok
 \uses{lem:lp-kernel-comparison-blocks, lem:lp-kernel-finite-identity, lem:lp-kernel-pointwise,
   lem:lp-kernel-tl-norm-basic, thm:fefferman-stein}
-Let $K$, $K'$ be admissible kernels, $1 < p < \infty$, $1 < q \leq \infty$ and $s$ real. There is
-$C < \infty$ such that for every tempered distribution $u$ on $V$ and every $f \in L_p(V)$,
+Let $\kappa$, $\kappa'$ be admissible kernels, $1 < p < \infty$, $1 < q \leq \infty$ and $s$ real.
+There is $C < \infty$ such that for every tempered distribution $u$ on $V$ and every $f \in L_p(V)$,
 \[
-  \|u\|_{F^s_{p,q}, K} \leq C \, \|u\|_{F^s_{p,q}, K'}
+  \|u\|_{F^s_{p,q}, \kappa} \leq C \, \|u\|_{F^s_{p,q}, \kappa'}
   \quad \text{and} \quad
-  \|f\|_{F^s_{p,q}, K} \leq C \, \|f\|_{F^s_{p,q}, K'} .
+  \|f\|_{F^s_{p,q}, \kappa} \leq C \, \|f\|_{F^s_{p,q}, \kappa'} .
 \]
 \end{theorem}
 
@@ -1788,18 +1792,18 @@ $C = \max(1, C')$ with the constant $C' < \infty$ of \Cref{lem:lp-kernel-compari
 \lean{Rd.LPKernel.memTriebelLizorkinDistr_iff, Rd.LPKernel.memTriebelLizorkin_iff}
 \leanok
 \uses{thm:lp-family-independence, lem:lp-kernel-tl-norm-basic, thm:tl-distr-lp}
-Let $K$ be an admissible kernel, $1 < p < \infty$, $1 < q \leq \infty$ and $s$ real.
+Let $\kappa$ be an admissible kernel, $1 < p < \infty$, $1 < q \leq \infty$ and $s$ real.
 \begin{enumerate}
-  \item A tempered distribution $u$ has $\|u\|_{F^s_{p,q}, K} < \infty$ if and only if
+  \item A tempered distribution $u$ has $\|u\|_{F^s_{p,q}, \kappa} < \infty$ if and only if
   $u \in \TL{s}{p}{q}$.
-  \item A function $f \in L_p(V)$ has $\|f\|_{F^s_{p,q}, K} < \infty$ if and only if
+  \item A function $f \in L_p(V)$ has $\|f\|_{F^s_{p,q}, \kappa} < \infty$ if and only if
   $f \in \TL{s}{p}{q}$.
 \end{enumerate}
 \end{corollary}
 
 \begin{proof}
 \leanok
-\Cref{thm:lp-family-independence} for $K$ and the standard kernel, in both orders, and
+\Cref{thm:lp-family-independence} for $\kappa$ and the standard kernel, in both orders, and
 \Cref{thm:tl-distr-lp}.
 \end{proof}
 
@@ -1808,13 +1812,13 @@ Let $K$ be an admissible kernel, $1 < p < \infty$, $1 < q \leq \infty$ and $s$ r
 
 In this section $d$ is a finite index set with $\#d$ elements, $\T^d = (\R/\Z)^d$ carries its
 Haar probability measure, $\pi \colon \R^d \to \T^d$ is the quotient map (\Cref{lem:torus-proj}),
-$|\cdot|$ is the Lebesgue measure on $\R^d$, and a function $K$ on $\R^d$ acts on a function $f$
-on $\T^d$ by $(K * f)(t) = \int_{\R^d} K(y) f(t - \pi y) \, dy$ (\Cref{def:torus-econv}). The
-kernels on $\R^d$ are the Littlewood--Paley kernels $\psi_j$ and the band-limiting kernels
-$\Theta_j$ (\Cref{def:lp-kernels}) and, for a bump $g$ (smooth, $\int g = 1$, $g = 0$ outside the
-ball of radius $R$) with moment kernel $m$ of order $L$, the local means kernels $k_0 = m$,
-$k_j = m_{2^j} - m_{2^{j-1}}$ and the dual kernels $\eta_0 = m$, $\eta_j = m_{2^j} + m_{2^{j-1}}$
-(\Cref{def:local-means}); $\Delta_j f = \psi_j * f$ are the blocks on the torus, and
+$|\cdot|$ is the Lebesgue measure on $\R^d$, and a function $\kappa$ on $\R^d$ acts on a function
+$f$ on $\T^d$ by $(\kappa * f)(t) = \int_{\R^d} \kappa(y) f(t - \pi y) \, dy$
+(\Cref{def:torus-econv}). The kernels on $\R^d$ are the Littlewood--Paley kernels $\psi_j$ and the
+band-limiting kernels $\Theta_j$ (\Cref{def:lp-kernels}) and, for a bump $g$ (smooth, $\int g = 1$,
+$g = 0$ outside the ball of radius $R$) with moment kernel $m$ of order $L$, the local means kernels
+$k_0 = m$, $k_j = m_{2^j} - m_{2^{j-1}}$ and the dual kernels $\eta_0 = m$, $\eta_j = m_{2^j} +
+m_{2^{j-1}}$ (\Cref{def:local-means}); $\Delta_j f = \psi_j * f$ are the blocks on the torus, and
 $\|f\|_{F^s_{p,q}(\T^d)}$ is the $L_p(\T^d)$ norm of
 $t \mapsto \|(2^{js} |(\psi_j * f)(t)|)_j\|_{\ell_q}$ (\Cref{def:torus-triebel-lizorkin}).
 $M h(x) = \sup_{r > 0} |B(0, r)|^{-1} \int_{B(x, r)} h$ is the maximal function on $\R^d$
@@ -1827,8 +1831,8 @@ $\eta_j$, $\psi_j$ and $\Theta_j$ on $\R^d$ act on $L_p(\T^d)$ by convolution
 (\Cref{def:torus-econv}), and the operator identities between them hold on the torus as
 identities of Fourier multipliers (\Cref{lem:torus-econv-identities}). For the pointwise bounds,
 a function $h$ on $\T^d$ is lifted to the $\Z^d$-periodic function $h \circ \pi$ on $\R^d$: since
-$(K * h)(\pi x) = (K * (h \circ \pi))(x)$, the bounds of the cross kernels on $\R^d$ apply to
-lifts, and the Fefferman--Stein inequality transfers by localisation.
+$(\kappa * h)(\pi x) = (\kappa * (h \circ \pi))(x)$, the bounds of the cross kernels on $\R^d$ apply
+to lifts, and the Fefferman--Stein inequality transfers by localisation.
 
 \begin{definition}[Period boxes]
 \label{def:period-box}
@@ -1864,7 +1868,7 @@ $T = \{y \in \R^d : -1 < y_i \leq 2 \text{ for every } i\}$ is the box of side $
   so $\pi$ maps the Lebesgue measure on $P_a$ to the Haar measure of $\T^d$, and $|P_a| = 1$.
   \item For every $a \in \R^d$, every $0 < p \leq \infty$ and every almost everywhere measurable
   $F$ on $\T^d$, $\|F \circ \pi\|_{L_p(P_a)} = \|F\|_{L_p(\T^d)}$.
-  \item For every null set $N \subseteq \T^d$, $\pi^{-1}(N)$ is a null set; hence for every
+  \item For every null set $S \subseteq \T^d$, $\pi^{-1}(S)$ is a null set; hence for every
   property $P$ that holds at almost every point of $\T^d$, $P(\pi x)$ holds for almost every
   $x \in \R^d$.
 \end{enumerate}
@@ -1876,7 +1880,7 @@ The integral identity is Mathlib's \texttt{UnitAddTorus.\allowbreak lintegral\_\
 preimage} on $\R^d$ with the product measure, carried to the Euclidean space by the
 volume-preserving identification of the two; for indicator functions it is the statement on
 measures. The boxes $P_m$, $m \in \Z^d$, cover $\R^d$ (\Cref{def:period-box}), and
-$|\pi^{-1}(N) \cap P_m| = |N| = 0$ for each of the countably many $m$.
+$|\pi^{-1}(S) \cap P_m| = |S| = 0$ for each of the countably many $m$.
 \end{proof}
 
 \begin{lemma}[Counting boxes]
@@ -2257,8 +2261,8 @@ of order $L$ and $m_c(x) = c^n m(c x)$, the local means kernels are $k_0 = m$,
 $k_j = m_{2^j} - m_{2^{j-1}}$ and the dual kernels are $\eta_0 = m$,
 $\eta_j = m_{2^j} + m_{2^{j-1}}$ for $j \geq 1$ (\Cref{def:local-means}), and
 $\|f\|^{g,L}_{F^s_{p,q}}$ is the $L_p$ norm of $x \mapsto \|(2^{js} |(k_j * f)(x)|)_j\|_{\ell_q}$
-(\Cref{def:tl-local-means}). $A_{L,K}$ is the constant with
-$\|D^l \eta_j\| \leq A_{L,K} 2^{j(n+l)}$ for $l \leq K$ (\Cref{lem:dual-kernel-derivatives}), and
+(\Cref{def:tl-local-means}). $A_{L,N}$ is the constant with
+$\|D^l \eta_j\| \leq A_{L,N} 2^{j(n+l)}$ for $l \leq N$ (\Cref{lem:dual-kernel-derivatives}), and
 $c^L_{ji} = 2^{-(j-i)L}$ for $i \leq j$,
 $c^L_{ji} = 1$ for $i > j$. Let $r = \lceil R \rceil$, the least natural number at least
 $R \geq 0$, so that $R < 2^r$, and $B_j = B(0, 2^{-j})$.
@@ -2442,14 +2446,14 @@ every $w$.
   def:maximal-function, lem:ball-means-basic}
 Let $L \in \N$ and
 \[
-  E_L = |B(0,1)| \max\bigl( A_{L,L} (2LR + L + 1)^n, \;
+  C_L = |B(0,1)| \max\bigl( A_{L,L} (2LR + L + 1)^n, \;
   2^L A_{L,0} (2LR + 1)^n (2LR + L + 1)^n \bigr) .
 \]
 \begin{enumerate}
-  \item $E_L < \infty$.
+  \item $C_L < \infty$.
   \item For every locally integrable $u \colon V \to \C$, all $i, j \in \N$ and every $x \in V$,
   \[
-    d_j(\eta_i * u)(x) \leq E_L \, c^L_{ji} \, M|u|(x) .
+    d_j(\eta_i * u)(x) \leq C_L \, c^L_{ji} \, M|u|(x) .
   \]
 \end{enumerate}
 \end{theorem}
@@ -2489,15 +2493,15 @@ costs the factor $2^{(i-j)n}$; the average over the steps $h \in B_j$ removes it
 \uses{thm:ball-means-dual, lem:reproducing-formula, lem:reproducing-pointwise,
   lem:ball-means-basic, lem:ball-means-lp, lem:limits-of-pointwise-bounds,
   lem:maximal-function-basic, lem:maximal-function-measurable, def:tl-local-means, lem:conv-op}
-Let $L \in \N$ with $L \geq 1$ and $1 \leq p < \infty$. There is a constant $E_L < \infty$,
+Let $L \in \N$ with $L \geq 1$ and $1 \leq p < \infty$. There is a constant $C_L < \infty$,
 depending only on $n$, $L$ and the bump $g$, such that for every $f \in L_p$, almost every
 $x \in V$ and every $j \in \N$,
 \[
-  d_j f(x) \leq E_L \sum_{i \in \N} c^L_{ji} \, M|k_i * f|(x) .
+  d_j f(x) \leq C_L \sum_{i \in \N} c^L_{ji} \, M|k_i * f|(x) .
 \]
 \end{theorem}
 
-The constant is $E_L$ of \Cref{thm:ball-means-dual}, the bound of the ball means of the dual
+The constant is $C_L$ of \Cref{thm:ball-means-dual}, the bound of the ball means of the dual
 kernels.
 
 \begin{proof}
@@ -2505,7 +2509,7 @@ kernels.
 Let $F_J = m_{2^J} * m_{2^J} * f = \sum_{i \leq J} \eta_i * (k_i * f)$, an identity of continuous
 functions (\Cref{lem:reproducing-pointwise}). By \Cref{lem:ball-means-basic} (5) and
 \Cref{thm:ball-means-dual}, with $M|k_i * f|$ unchanged when $k_i * f$ changes on a null set,
-$d_j F_J(x) \leq E_L \sum_{i \leq J} c^L_{ji} M|k_i * f|(x)$ for every $x$, and
+$d_j F_J(x) \leq C_L \sum_{i \leq J} c^L_{ji} M|k_i * f|(x)$ for every $x$, and
 $d_j f \leq d_j F_J + d_j(f - F_J)$ everywhere. Since $F_J \to f$ in $L_p$
 (\Cref{lem:reproducing-formula}), $\|d_j(f - F_J)\|_p \leq 2^L \|f - F_J\|_p \to 0$
 (\Cref{lem:ball-means-lp}), and \Cref{lem:limits-of-pointwise-bounds} gives the bound almost
@@ -2543,13 +2547,13 @@ Let $s \in \R$, $L \in \N$, $1 \leq p < \infty$ and $1 \leq q \leq \infty$.
 The constants are
 \begin{align*}
   D^\Delta_{L,s} &= 2 \|m\|_1 \sum_{j \leq r} 2^{js} + 2^{(r+1)s} C^\Delta , \\
-  U^\Delta_{L,p,q,s} &= 2 \|m\|_1 (1 - 2^{-s})^{-1} + E_L A_{s,L} C_{n,p,q} .
+  U^\Delta_{L,p,q,s} &= 2 \|m\|_1 (1 - 2^{-s})^{-1} + C_L A_{s,L} C_{n,p,q} .
 \end{align*}
 Here $r = \lceil R \rceil_+$ is the least natural number at least the bump radius $R$. In
 $D^\Delta_{L,s}$ the first term bounds the local means of the levels $j \leq r$ by Young's
 inequality, and the second the higher levels by the ball means, with the constant $C^\Delta$ of
 \Cref{thm:local-means-by-ball-means}. In $U^\Delta_{L,p,q,s}$ the first term is the bound (2) of
-$\|f\|_p$, and the second is the product of the bound $E_L$ of the ball means by the local means
+$\|f\|_p$, and the second is the product of the bound $C_L$ of the ball means by the local means
 (\Cref{thm:ball-means-by-local-means}), the constant $A_{s,L}$ of the almost diagonal estimate
 (\Cref{lem:almost-diagonal}), finite for $0 < s < L$, and the Fefferman--Stein constant
 $C_{n,p,q}$ (\Cref{thm:fefferman-stein}).
@@ -2569,7 +2573,7 @@ $\|f\|_p \leq 2 \|m\|_1 (1 - 2^{-s})^{-1} \sup_j 2^{js} \|k_j * f\|_p$ (the seri
 \Cref{lem:local-means-synthesis}), and $\sup_j 2^{js} \|k_j * f\|_p \leq \|f\|^{g,L}_{F^s_{p,q}}$
 by \Cref{cor:mixed-norm-sandwich} at $q = \infty$ and $\ell_q \subseteq \ell_\infty$.
 \Cref{thm:ball-means-by-local-means} and \Cref{lem:almost-diagonal-pointwise} bound
-$\|(2^{js} d_j f(x))_j\|_{\ell_q}$ by $E_L A_{s,L} \|(M(2^{is} |k_i * f|)(x))_i\|_{\ell_q}$
+$\|(2^{js} d_j f(x))_j\|_{\ell_q}$ by $C_L A_{s,L} \|(M(2^{is} |k_i * f|)(x))_i\|_{\ell_q}$
 almost everywhere, and \Cref{lem:maximal-bounds-mixed-norm} finishes.
 \end{proof}
 
@@ -2603,10 +2607,10 @@ $\|F\|^{g,L}_{F^s_{p,q}}$ is the $L_p$ norm of $x \mapsto \|(2^{js} |(k_j * F)(x
 (\Cref{def:tl-local-means}). The weights are $c^L_{ij} = 2^{-(i-j)L}$ for $j \leq i$ and
 $c^L_{ij} = 1$ for $j > i$. The dyadic cell $P_{j,m}$, $j \in \N$, $m \in \Z^n$, is a cube of
 side $2^{-j}$ with centre $c_{j,m}$, and the cells of level $j$ partition $V$
-(\Cref{def:dyadic-cells}). A smooth atom on $V$ of level $j$ and order $K$ with centre $c$, radius
+(\Cref{def:dyadic-cells}). A smooth atom on $V$ of level $j$ and order $N$ with centre $c$, radius
 factor $d$ and constant $A$ is a measurable function $a$ with $a = 0$ outside
-$\overline B(c, d 2^{-j})$ that is $K$ times continuously differentiable with
-$\|D^l a\| \leq A 2^{jl}$ for $l \leq K$ (\Cref{def:smooth-atoms}).
+$\overline B(c, d 2^{-j})$ that is $N$ times continuously differentiable with
+$\|D^l a\| \leq A 2^{jl}$ for $l \leq N$ (\Cref{def:smooth-atoms}).
 
 This section describes $\TL{s}{p}{q}$ by atomic decompositions, in the range $1 < p < \infty$,
 $1 < q \leq \infty$, $0 < s < L$. The atoms are normalised in $L_\infty$; their constants are
@@ -2709,25 +2713,25 @@ $d^n |B_1| 2^{-jn}$ (\Cref{lem:pointwise-atoms}).
 \leanok
 \uses{lem:smooth-atoms-basic, lem:cells-partition, lem:bounded-overlap, lem:cell-decomposition,
   def:conv}
-Let $\rho \geq 0$ and let $K$ be continuous with $K = 0$ outside $\overline B(0, \rho)$, let
-$d \geq 0$ and $j \in \N$, and for every $m \in \Z^n$ let $a_m$ be a smooth atom on $V$ of level
+Let $\rho \geq 0$ and let $\kappa$ be continuous with $\kappa = 0$ outside $\overline B(0, \rho)$,
+let $d \geq 0$ and $j \in \N$, and for every $m \in \Z^n$ let $a_m$ be a smooth atom on $V$ of level
 $j$ with centre $c_{j,m}$, radius factor $d$ and constant $A$. Let $\lambda_m$ be complex numbers.
 \begin{enumerate}
   \item For every $x \in V$,
   \[
-    \Bigl(K * \sum_m \lambda_m a_m\Bigr)(x) = \sum_m \lambda_m (K * a_m)(x) .
+    \Bigl(\kappa * \sum_m \lambda_m a_m\Bigr)(x) = \sum_m \lambda_m (\kappa * a_m)(x) .
   \]
   \item For every $f \colon V \to \C$ with $f = \sum_m \lambda_m a_m$ almost everywhere,
-  $|(K * f)(x)| \leq \sum_m |\lambda_m| \, |(K * a_m)(x)|$ for every $x \in V$.
+  $|(\kappa * f)(x)| \leq \sum_m |\lambda_m| \, |(\kappa * a_m)(x)|$ for every $x \in V$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \leanok
-If $K(y) \neq 0$ and $a_m(x - y) \neq 0$, then $\|x - c_{j,m}\| \leq \rho + d 2^{-j}$; only
+If $\kappa(y) \neq 0$ and $a_m(x - y) \neq 0$, then $\|x - c_{j,m}\| \leq \rho + d 2^{-j}$; only
 finitely many centres satisfy this (\Cref{lem:cells-partition}, \Cref{lem:bounded-overlap}), so
 \Cref{lem:cell-decomposition} (3) applies to $u_m = \lambda_m a_m$. The bound follows since
-$K * f = K * \sum_m \lambda_m a_m$ (\Cref{def:conv}).
+$\kappa * f = \kappa * \sum_m \lambda_m a_m$ (\Cref{def:conv}).
 \end{proof}
 
 \begin{lemma}[Coarse local means of atoms]
@@ -2916,7 +2920,7 @@ maximal function (\Cref{lem:almost-diagonal-pointwise}).
 \uses{lem:cell-atoms-smooth, lem:cell-decomposition, def:cell-atoms, lem:reproducing-formula,
   def:tl-local-means, lem:cell-coefficients-exponent-one, lem:maximal-bounds-mixed-norm,
   thm:young, def:local-means}
-Let $L \in \N$ with $L \geq 1$, $K \in \N$, $1 \leq p < \infty$ and $F \in L_p$, and let
+Let $L \in \N$ with $L \geq 1$, $N \in \N$, $1 \leq p < \infty$ and $F \in L_p$, and let
 $u_j = k_j * F$. Then $u_j \in L_p$. For $j \in \N$ and $m \in \Z^n$ let
 \[
   \lambda_{j,m} = 2^{jn} \int_{P_{j,m}} |u_j| , \qquad
@@ -2925,8 +2929,8 @@ $u_j = k_j * F$. Then $u_j \in L_p$. For $j \in \N$ and $m \in \Z^n$ let
 with $a_{j,m} = 0$ if $\lambda_{j,m} = 0$: the coefficients and cell atoms with exponent $p = 1$
 of \Cref{def:cell-atoms} for the kernel $\eta_j$ and $g = u_j$. Then:
 \begin{enumerate}
-  \item every $a_{j,m}$ is a smooth atom on $V$ of level $j$ and order $K$ with centre $c_{j,m}$,
-    radius factor $2LR + n$ and constant $A_{L,K} = 2 \sum_{l=0}^K \sup_y \|D^l m^g(y)\|$, the
+  \item every $a_{j,m}$ is a smooth atom on $V$ of level $j$ and order $N$ with centre $c_{j,m}$,
+    radius factor $2LR + n$ and constant $A_{L,N} = 2 \sum_{l=0}^N \sup_y \|D^l m^g(y)\|$, the
     bound of the derivatives of the dual kernels (\Cref{lem:dual-kernel-derivatives});
   \item $(\eta_j * u_j)(x) = \sum_m \lambda_{j,m} a_{j,m}(x)$ for every $j \in \N$ and every
     $x \in V$;
@@ -2954,7 +2958,7 @@ formula (\Cref{lem:reproducing-formula}). (4) is \Cref{lem:cell-coefficients-exp
 the continuous $u_j$ and \Cref{lem:maximal-bounds-mixed-norm} for the functions $2^{js} |u_j|$.
 \end{proof}
 
-The bound (4) uses neither $L \geq 1$ nor the order $K$.
+The bound (4) uses neither $L \geq 1$ nor the order $N$.
 
 \begin{corollary}[Atoms describe $\TL{s}{p}{q}$]
 \label{cor:tl-atomic}
@@ -2977,7 +2981,7 @@ radius factor $\rho$ and constant $A$, and functions $f_j \in L_p$ such that
 \leanok
 $L \geq 1$ since $0 < s < L$, and $F \in \TL{s}{p}{q}$ iff the local means quasi-norm of a bump is
 finite (\Cref{thm:tl-local-means}, with the bump of \Cref{thm:smooth-atomic-decomposition}).
-Forward: \Cref{thm:tl-atomic-decomposition} with $K = L$, $\rho = 2LR + n$, $A = A_{L,L}$ and
+Forward: \Cref{thm:tl-atomic-decomposition} with $N = L$, $\rho = 2LR + n$, $A = A_{L,L}$ and
 $f_j = \eta_j * (k_j * F)$. Backward: \Cref{thm:tl-atomic-synthesis} (2), since $0 < s < L$.
 \end{proof}
 
@@ -3093,9 +3097,9 @@ sandwich principle (\Cref{cor:approximation-space-sandwich}) gives the torus for
 \uses{thm:torus-tl-besov-sandwich}
 For $s \in \R$ let
 \[
-  K_{d,s} = 2 (\#d + 1) \, 2^{(\#d + 1) s} \, \|\Phi\|_1
+  C_{d,s} = 2 (\#d + 1) \, 2^{(\#d + 1) s} \, \|\Phi\|_1
   \quad \text{and} \quad
-  K'_s = 2 \cdot 2^s (1 - 2^{-s})^{-1} ,
+  C'_s = 2 \cdot 2^s (1 - 2^{-s})^{-1} ,
 \]
 the constants of the bounds (2) and (3) of \Cref{thm:torus-tl-besov-sandwich}.
 \end{definition}
@@ -3106,7 +3110,7 @@ the constants of the bounds (2) and (3) of \Cref{thm:torus-tl-besov-sandwich}.
   Torus.periodicBesovTriebelLizorkinConst_ne_top}
 \leanok
 \uses{def:torus-tl-sandwich-consts, lem:lp-kernels-basic}
-Let $s \in \R$. Then $K_{d,s} < \infty$, and $K'_s < \infty$ if $s > 0$.
+Let $s \in \R$. Then $C_{d,s} < \infty$, and $C'_s < \infty$ if $s > 0$.
 \end{lemma}
 
 \begin{proof}
@@ -3148,7 +3152,7 @@ Let $1 \leq p < \infty$, $0 < \eta < 1$, $q_0, q_1, q \in [1, \infty]$ and $f \i
 \leanok
 \uses{lem:besov-bridge}
 By \Cref{thm:torus-tl-besov-sandwich}, for $s > 0$ the quasi-norm of $\TL{s}{p}{q_i}(\T^d)$ is at
-most $K_{d,s}$ times the dyadic quasi-norm of $A^s_{\min(p,q_i)}$ and at least $(K'_s)^{-1}$
+most $C_{d,s}$ times the dyadic quasi-norm of $A^s_{\min(p,q_i)}$ and at least $(C'_s)^{-1}$
 times that of $A^s_{\max(p,q_i)}$, for the scheme $A$ of trigonometric polynomials, with finite
 constants (\Cref{lem:torus-tl-sandwich-consts-finite}). Apply
 \Cref{cor:approximation-space-sandwich}; the approximation spaces of $A$ are the Besov spaces
@@ -3743,7 +3747,7 @@ give the rest.
 \label{sec:convolution-adjoint}
 
 In this section $V$ is a finite-dimensional real inner product space with Lebesgue measure,
-$(K * f)(x) = \int_V K(y) f(x - y) \, dy$ is the convolution (\Cref{def:conv}), and for
+$(\kappa * f)(x) = \int_V \kappa(y) f(x - y) \, dy$ is the convolution (\Cref{def:conv}), and for
 $v \in V^k$, $\partial^v$ is the iterated directional derivative in the directions
 $v_1, \dots, v_k$, the identity for $k = 0$ (\Cref{sec:schwartz-cutoff}). A function $g$ is the
 weak derivative $\partial^v f$ on an open set $\Omega$ if $f$ and $g$ are locally integrable on
@@ -3762,7 +3766,8 @@ with convolution by Schwartz functions.
 \label{def:reflect}
 \lean{Rd.reflectNeg, Rd.reflectNeg_apply}
 \leanok
-For every function $K \colon V \to \C$, the \emph{reflection} of $K$ is $K^\vee(x) = K(-x)$.
+For every function $\kappa \colon V \to \C$, the \emph{reflection} of $\kappa$ is
+$\kappa^\vee(x) = \kappa(-x)$.
 \end{definition}
 
 \begin{lemma}[Reflections and convolution integrals]
@@ -3772,25 +3777,25 @@ For every function $K \colon V \to \C$, the \emph{reflection} of $K$ is $K^\vee(
 \leanok
 \uses{def:reflect, def:conv}
 \begin{enumerate}
-  \item For every function $K \colon V \to \C$, $(K^\vee)^\vee = K$, $K^\vee$ is integrable if $K$
-  is, $K^\vee$ is continuous if $K$ is, and $\widehat{K^\vee}(\xi) = \widehat K(-\xi)$ for every
-  $\xi \in V$.
-  \item For all functions $K, u \colon V \to \C$ and all $x, y \in V$,
+  \item For every function $\kappa \colon V \to \C$, $(\kappa^\vee)^\vee = \kappa$, $\kappa^\vee$ is
+  integrable if $\kappa$ is, $\kappa^\vee$ is continuous if $\kappa$ is, and
+  $\widehat{\kappa^\vee}(\xi) = \widehat \kappa(-\xi)$ for every $\xi \in V$.
+  \item For all functions $\kappa, u \colon V \to \C$ and all $x, y \in V$,
   \begin{align*}
-    (K * u)(x) &= \int_V K(x - z) \, u(z) \, dz , \\
-    (K^\vee * u)(y) &= \int_V K(z - y) \, u(z) \, dz .
+    (\kappa * u)(x) &= \int_V \kappa(x - z) \, u(z) \, dz , \\
+    (\kappa^\vee * u)(y) &= \int_V \kappa(z - y) \, u(z) \, dz .
   \end{align*}
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \leanok
-Lebesgue measure is invariant under $x \mapsto -x$. The Fourier transform of $K^\vee$ is the
+Lebesgue measure is invariant under $x \mapsto -x$. The Fourier transform of $\kappa^\vee$ is the
 substitution $x \mapsto -x$ in the defining integral (Mathlib's
 \texttt{Real.\allowbreak fourierInv\_eq\_fourier\_comp\_neg}). The first convolution formula is
 the substitution $z \mapsto x - z$ (Mathlib's
 \texttt{MeasureTheory.\allowbreak convolution\_mul\_swap}), and the second is the first for
-$K^\vee$.
+$\kappa^\vee$.
 \end{proof}
 
 \begin{theorem}[The adjoint identity]
@@ -3798,27 +3803,27 @@ $K^\vee$.
 \lean{Rd.integrable_kernel_mul_mul, Rd.integral_conv_mul}
 \leanok
 \uses{lem:reflect-basic, thm:young}
-Let $1 \leq p < \infty$ and $1 < q \leq \infty$ with $1/p + 1/q = 1$, and let $K \in L_1(V)$,
-$f \in L_p(V)$ and $g \in L_q(V)$. Then the function $(x, y) \mapsto K(x - y) f(y) g(x)$ is
+Let $1 \leq p < \infty$ and $1 < q \leq \infty$ with $1/p + 1/q = 1$, and let $\kappa \in L_1(V)$,
+$f \in L_p(V)$ and $g \in L_q(V)$. Then the function $(x, y) \mapsto \kappa(x - y) f(y) g(x)$ is
 integrable on $V \times V$, and
 \[
-  \int_V (K * f)(x) \, g(x) \, dx = \int_V f(y) \, (K^\vee * g)(y) \, dy .
+  \int_V (\kappa * f)(x) \, g(x) \, dx = \int_V f(y) \, (\kappa^\vee * g)(y) \, dy .
 \]
 \end{theorem}
 
 \begin{proof}
 \leanok
-For almost every $x$ the integral of $y \mapsto K(x - y) f(y)$ converges absolutely
+For almost every $x$ the integral of $y \mapsto \kappa(x - y) f(y)$ converges absolutely
 (\Cref{thm:young}). By \Cref{lem:reflect-basic},
-$\int_V |K(x - y)| \, |f(y)| \, dy = (|K| * |f|)(x)$ for every $x$, and $|K| * |f| \in L_p$ by
-Young's inequality, so $x \mapsto (|K| * |f|)(x) \, |g(x)|$ is integrable by H\"older's
-inequality. Together the two give the integrability on $V \times V$. Integrating first in $y$
-gives the left side by \Cref{lem:reflect-basic}, integrating first in $x$ gives the right side,
+$\int_V |\kappa(x - y)| \, |f(y)| \, dy = (|\kappa| * |f|)(x)$ for every $x$, and $|\kappa| * |f|
+\in L_p$ by Young's inequality, so $x \mapsto (|\kappa| * |f|)(x) \, |g(x)|$ is integrable by
+H\"older's inequality. Together the two give the integrability on $V \times V$. Integrating first in
+$y$ gives the left side by \Cref{lem:reflect-basic}, integrating first in $x$ gives the right side,
 and Fubini's theorem exchanges the integrations.
 \end{proof}
 
 With complex conjugation, the reflection becomes the adjoint kernel
-$K^*(z) = \overline{K(-z)}$, the form in which the duality arguments for $p > 2$ use the
+$\kappa^*(z) = \overline{\kappa(-z)}$, the form in which the duality arguments for $p > 2$ use the
 identity.
 
 \begin{corollary}[The adjoint identity with conjugation]
@@ -3826,15 +3831,16 @@ identity.
 \lean{Rd.conv_reflectNeg_conj, Rd.integral_conv_mul_conj}
 \leanok
 \uses{thm:convolution-adjoint, lem:reflect-basic}
-For a function $K \colon V \to \C$, $K^*(z) = \overline{K(-z)}$ is its adjoint kernel.
+For a function $\kappa \colon V \to \C$, $\kappa^*(z) = \overline{\kappa(-z)}$ is its adjoint
+kernel.
 \begin{enumerate}
-  \item For all functions $K, u \colon V \to \C$ and every $x \in V$,
-  $(K^\vee * \overline u)(x) = \overline{(K^* * u)(x)}$.
+  \item For all functions $\kappa, u \colon V \to \C$ and every $x \in V$,
+  $(\kappa^\vee * \overline u)(x) = \overline{(\kappa^* * u)(x)}$.
   \item For all $1 \leq p < \infty$ and $1 < q \leq \infty$ with $1/p + 1/q = 1$, every
-  $K \in L_1(V)$, every $f \in L_p(V)$ and every $g \in L_q(V)$,
+  $\kappa \in L_1(V)$, every $f \in L_p(V)$ and every $g \in L_q(V)$,
   \[
-    \int_V (K * f)(x) \, \overline{g(x)} \, dx
-    = \int_V f(y) \, \overline{(K^* * g)(y)} \, dy .
+    \int_V (\kappa * f)(x) \, \overline{g(x)} \, dx
+    = \int_V f(y) \, \overline{(\kappa^* * g)(y)} \, dy .
   \]
 \end{enumerate}
 \end{corollary}
@@ -3842,7 +3848,7 @@ For a function $K \colon V \to \C$, $K^*(z) = \overline{K(-z)}$ is its adjoint k
 \begin{proof}
 \leanok
 By \Cref{lem:reflect-basic} both sides of the first identity are
-$\int_V K(y - x) \, \overline{u(y)} \, dy$. \Cref{thm:convolution-adjoint} for $\overline g \in
+$\int_V \kappa(y - x) \, \overline{u(y)} \, dy$. \Cref{thm:convolution-adjoint} for $\overline g \in
 L_q(V)$ and the first identity give the second.
 \end{proof}
 
@@ -3982,7 +3988,7 @@ $(\eta * g)(x) = \int \rho_x \eta \, g = (-1)^k \int (\partial^v \rho_x \eta) \,
 \label{sec:plancherel-bounds}
 
 In this section $V$ is a finite-dimensional real inner product space with Lebesgue measure,
-$T_K f = K * f$ is the convolution operator of an integrable kernel $K$ on $L_2(V)$
+$T_\kappa f = \kappa * f$ is the convolution operator of an integrable kernel $\kappa$ on $L_2(V)$
 (\Cref{lem:conv-op}), and $\widehat f$ is Plancherel's Fourier transform of $f \in L_2(V)$, an
 isometry of $L_2(V)$ (\Cref{sec:sobolev-two-littlewood-paley}). A Calder\'on--Zygmund family
 with Fourier overlap $B$ and H\"ormander constant $H$ is a family $(\theta_j)_{j \in \N}$ of
@@ -4009,8 +4015,8 @@ multiplications by the functions $\widehat{\theta_j}$.
     \Bigl\|\sum_{j \in s} a_j b_j\Bigr\|^2 \leq \Bigl(\sum_{j \in s} \|a_j\|^2\Bigr)
     \Bigl(\sum_{j \in s} \|b_j\|^2\Bigr).
   \]
-  \item For every integrable $K$ on $V$ and every $f \in L_2(V)$,
-  $\int_V |(K * f)(x)|^2 \, dx = \|T_K f\|_2^2$.
+  \item For every integrable $\kappa$ on $V$ and every $f \in L_2(V)$,
+  $\int_V |(\kappa * f)(x)|^2 \, dx = \|T_\kappa f\|_2^2$.
 \end{enumerate}
 \end{lemma}
 
@@ -4019,7 +4025,7 @@ multiplications by the functions $\widehat{\theta_j}$.
 The inequality is the Cauchy--Schwarz inequality for the norms (Mathlib's
 \texttt{Finset.\allowbreak sum\_mul\_sq\_le\_sq\_mul\_sq}) after the triangle inequality and
 $\|a b\| \leq \|a\| \, \|b\|$. The identity follows from \Cref{lem:plancherel-l2}, since
-$T_K f = K * f$ almost everywhere (\Cref{lem:conv-op}).
+$T_\kappa f = \kappa * f$ almost everywhere (\Cref{lem:conv-op}).
 \end{proof}
 
 \begin{theorem}[The analysis bound on $L_2$]
@@ -4210,9 +4216,9 @@ last bound, and the inner integral is at most $H$ for every $y \in Q$.
 Let $Q \subseteq V$ and $c, x \in V$, and call an integrable $b \colon V \to \C$ with $b = 0$
 outside $Q$ and $\int b = 0$ a \emph{mean-zero piece} on $Q$.
 \begin{enumerate}
-  \item For every continuous bounded $K \colon V \to \C$ and every mean-zero piece $b$ on $Q$,
+  \item For every continuous bounded $\kappa \colon V \to \C$ and every mean-zero piece $b$ on $Q$,
   \[
-    |(K * b)(x)| \leq \int_Q |K(x - y) - K(x - c)| \, |b(y)| \, dy .
+    |(\kappa * b)(x)| \leq \int_Q |\kappa(x - y) - \kappa(x - c)| \, |b(y)| \, dy .
   \]
   \item For all $B, H \in [0, \infty]$, every Calder\'on--Zygmund family $(\theta_j)_j$ with
   overlap $B$ and H\"ormander constant $H$ and every mean-zero piece $b$ on $Q$,
@@ -4232,9 +4238,9 @@ outside $Q$ and $\int b = 0$ a \emph{mean-zero piece} on $Q$.
 
 \begin{proof}
 \leanok
-By \Cref{lem:reflect-basic}, $(K * b)(x) = \int K(x - y) b(y) \, dy$, and since $\int b = 0$
-this is $\int (K(x - y) - K(x - c)) b(y) \, dy$; the integrand vanishes outside $Q$. The second
-bound follows by Minkowski's integral inequality in $\ell_2$
+By \Cref{lem:reflect-basic}, $(\kappa * b)(x) = \int \kappa(x - y) b(y) \, dy$, and since $\int b =
+0$ this is $\int (\kappa(x - y) - \kappa(x - c)) b(y) \, dy$; the integrand vanishes outside $Q$.
+The second bound follows by Minkowski's integral inequality in $\ell_2$
 (\Cref{lem:minkowski-integral-lq}). For the third, the triangle inequality and the first bound
 for each $j \in s$ give
 $\int_Q \sum_{j \in s} |\theta_j(x - y) - \theta_j(x - c)| \, |b_j(y)| \, dy$, and the
@@ -4248,21 +4254,21 @@ Cauchy--Schwarz inequality of \Cref{lem:lq-cauchy-schwarz-sequences} applies at 
 \uses{def:calderon-zygmund-signed, lem:calderon-zygmund-bad-pieces,
   thm:calderon-zygmund-bad-pieces-mean-mass, lem:reflect-basic}
 Let $G \colon V \to [0, \infty]$ and $t \in [0, \infty]$, and let $Q$ run over the maximal big
-cubes of $G$ at height $t$. Then for every continuous bounded $K \colon V \to \C$, every
+cubes of $G$ at height $t$. Then for every continuous bounded $\kappa \colon V \to \C$, every
 integrable $f \colon V \to \C$ and every $x \in V$,
 \[
-  (K * \mathcal B f)(x) = \sum_Q (K * b_Q f)(x) ,
+  (\kappa * \mathcal B f)(x) = \sum_Q (\kappa * b_Q f)(x) ,
 \]
 and the series converges absolutely.
 \end{lemma}
 
 \begin{proof}
 \leanok
-With $|K| \leq M$,
-$\sum_Q \int |K(x - y)| \, |b_Q f(y)| \, dy \leq M \sum_Q \int |b_Q f| \leq 2 M \int |f|$
+With $|\kappa| \leq M$,
+$\sum_Q \int |\kappa(x - y)| \, |b_Q f(y)| \, dy \leq M \sum_Q \int |b_Q f| \leq 2 M \int |f|$
 by \Cref{thm:calderon-zygmund-bad-pieces-mean-mass}, so the series of the integrals
-$\int K(x - y) \, b_Q f(y) \, dy$ converges absolutely to the integral of the series, which is
-$\int K(x - y) \, \mathcal B f(y) \, dy$ by \Cref{lem:calderon-zygmund-bad-pieces}. Both sides
+$\int \kappa(x - y) \, b_Q f(y) \, dy$ converges absolutely to the integral of the series, which is
+$\int \kappa(x - y) \, \mathcal B f(y) \, dy$ by \Cref{lem:calderon-zygmund-bad-pieces}. Both sides
 are convolutions by \Cref{lem:reflect-basic}.
 \end{proof}
 
@@ -4411,7 +4417,7 @@ of $\|(g_j)_j\|_{\ell_2}$; the $g_j$ are integrable, since $|g_j| \leq \|(g_i)_i
 Apply \Cref{lem:level-sets-split-function} with the sizes of the good and of the bad parts as $a$
 and $b$ and with $S = \Omega^*$: \Cref{lem:good-part-split} gives the splitting and $A = B 2^n$,
 \Cref{lem:calderon-zygmund-averages} gives $D = (2n)^n |B(0, 1)|$, and
-\Cref{lem:bad-part-off-enlarged} gives $K = 2H$. Then $4A + D + 2K = C_V(B, H)$.
+\Cref{lem:bad-part-off-enlarged} gives $C' = 2H$. Then $4A + D + 2C' = C_V(B, H)$.
 \end{proof}
 
 \section{The strong type of vector-valued singular integrals}
@@ -4529,7 +4535,7 @@ operator has strong type $(p, p)$ with constant $S^-_{V,p}(B, H)$: for every $f 
 \leanok
 \Cref{thm:marcinkiewicz-interpolation} applies with $A = 1$, $C_1 = C_V(B, H)$ and
 $C_2 = B^{1/2}$ (\Cref{lem:analysis-subadditive-weak-type}, \Cref{thm:cz-strong-type-two}), and
-$N_p(1, C_V(B, H), B^{1/2}) = S^-_{V,p}(B, H)$.
+$\Lambda^{\mathrm M}_p(1, C_V(B, H), B^{1/2}) = S^-_{V,p}(B, H)$.
 \end{proof}
 
 \begin{theorem}[The synthesis operators for $1 < p < 2$]
@@ -4924,7 +4930,7 @@ synthesis kernels are such dilates by \Cref{lem:psi-base} and \Cref{lem:psi-dual
 \begin{proof}
 \leanok
 This is the kernel form of Young's inequality (\Cref{lem:weighted-jensen}) for
-$K(t, y) = G(t - \pi y)$, since $\int_{\T^d} G(t - \pi y)^q \, dt = \int_{\T^d} G^q$ for every
+$\kappa(t, y) = G(t - \pi y)$, since $\int_{\T^d} G(t - \pi y)^q \, dt = \int_{\T^d} G^q$ for every
 $y$ by the translation invariance of the Haar measure of $\T^d$. The
 bound of $F_\theta G$ is the case $q = p$, $\nu$ the Lebesgue measure on $\{\|y\| \geq 1\}$ and
 $a = \sum_j |\theta_j|$, with $\|G\|_p^p = \int G^p$ (\Cref{lem:lp-norm-nonnegative}); the sum
@@ -5072,8 +5078,8 @@ the norm of a far convolution, at most $M_\theta \|f\|_p$, respectively $M_\thet
 \label{sec:torus-square-function}
 
 In this section $d$ is a finite index set with $\#d$ elements, $\T^d = (\R/\Z)^d$ carries its
-Haar probability measure, and kernels $K$ on $\R^d$ act on functions $f$ on $\T^d$ by
-$(K * f)(t) = \int_{\R^d} K(y) f(t - \pi y) \, dy$ (\Cref{def:torus-econv}). The blocks
+Haar probability measure, and kernels $\kappa$ on $\R^d$ act on functions $f$ on $\T^d$ by
+$(\kappa * f)(t) = \int_{\R^d} \kappa(y) f(t - \pi y) \, dy$ (\Cref{def:torus-econv}). The blocks
 $\Delta_j f = \psi_j * f$ and the synthesis kernels $\tilde\psi_j$ are those of
 \Cref{def:lp-kernels} and \Cref{def:psi-dual} on $\R^d$, $A^\psi$ and $\tilde A$ are the
 seminorm bounds of their bases (\Cref{def:psi-base}, \Cref{def:psi-dual}), $H_A$ and $T_{A,0,1}$

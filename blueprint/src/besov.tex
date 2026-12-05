@@ -294,7 +294,7 @@ Descriptions & Range & Result \\
 \paragraph{The line $\R$ with Daubechies wavelets.} The scheme consists of the spans $V_j$ of the
 functions $\varphi(2^j \cdot - k)$, $k \in \Z$, for the scaling function $\varphi$ of a Daubechies
 mask of order $N \geq 2$; the differences are of order $N$. The order $\theta$ is that of a bound
-$\omega_N(\varphi, t)_p \leq K t^\theta$ (\Cref{def:daub-bernstein-bound}), and $\lambda$ is the
+$\omega_N(\varphi, t)_p \leq C t^\theta$ (\Cref{def:daub-bernstein-bound}), and $\lambda$ is the
 rate of a growth bound $T^n 1 \leq C \lambda^n$ for the transfer operator.
 \begin{center}
 \small
@@ -330,7 +330,7 @@ $V_j$ of the functions $\Phi(2^j \cdot - k)$, $k \in \Z^n$, for the tensor produ
 copies of the scaling function $\varphi$ of a Daubechies mask of order $N \geq 2$; the
 coefficients are those of $\Phi$ and of the $2^n - 1$ tensor wavelets. Here $\R^n$ carries the
 maximum norm, the differences are of order $N$, and $\theta$ is the order of a bound
-$\omega_N(\varphi, t)_p \leq K t^\theta$.
+$\omega_N(\varphi, t)_p \leq C t^\theta$.
 \begin{center}
 \small
 \begin{tabular}{p{0.4\textwidth}p{0.25\textwidth}p{0.22\textwidth}}
@@ -489,7 +489,7 @@ Littlewood--Paley blocks and Fourier coefficients have no such bound. The approx
 space below the inverse order $\theta$ of the scheme: $\theta = 1/p$ for piecewise polynomials and
 step functions, $\theta = r - 1 + 1/p$ for splines of order $r$, and every $\theta$ for
 band-limited functions (\Cref{thm:rd-besov}). For the spaces of a Daubechies scaling function
-$\varphi$ it is the order of a bound $\omega_N(\varphi, t)_p \leq K t^\theta$, so the range of
+$\varphi$ it is the order of a bound $\omega_N(\varphi, t)_p \leq C t^\theta$, so the range of
 the wavelet coefficients is set by the regularity of $\varphi$ (\Cref{thm:daub-besov}). A scheme
 of piecewise polynomials contains
 functions with jumps, and these lie in its approximation spaces for every $s$ but in no Besov
@@ -515,8 +515,8 @@ smooth radial blocks of the spectral cut-off describe it for every $1 \leq p \le
 \paragraph{Besov and Triebel--Lizorkin spaces.} A Besov quasi-norm takes the $L_p$ norm of each
 level first, so a bound of one kind of block by convolutions of the other kind is integrated
 level by level with Young's inequality. A Triebel--Lizorkin quasi-norm takes the $\ell_q$ norm
-at every point first, so the bounds must stay pointwise: a convolution $K * h$ with
-$|K(y)| \leq C 2^{\nu n} (1 + 2^\nu \|y\|)^{-N}$, $N > n$, is at most $C_{n,N} C \, M|h|$
+at every point first, so the bounds must stay pointwise: a convolution $\kappa * h$ with
+$|\kappa(y)| \leq C 2^{\nu n} (1 + 2^\nu \|y\|)^{-N}$, $N > n$, is at most $C_{n,N} C \, M|h|$
 (\Cref{thm:decay-kernels-maximal}), and the Fefferman--Stein inequality
 (\Cref{thm:fefferman-stein}) integrates the maximal functions in $L_p(\ell_q)$. It holds for
 $1 < p < \infty$ and $1 < q \leq \infty$, which is the range of the descriptions of
@@ -577,10 +577,10 @@ a local instance of one file; the project re-declares it as a scoped instance.
   \item The spaces $\mathcal{T}_n$ form an approximation scheme in $C_b(\T^d) = C(\T^d)$ with the
   supremum norm, the \emph{uniform trigonometric scheme}, whose scheme of functions is the
   \emph{trigonometric scheme}.
-  \item Let $\iota, \kappa$ be finite index sets and $m \in \N$. Every linear map $L$ from the
-  bounded continuous functions on $\T^\iota$ to those on $\T^\kappa$ with $L e_k \in \mathcal{T}_m$
-  for all $k$ with $\deg k < m$ maps $\mathcal{T}_m$ on $\T^\iota$ into $\mathcal{T}_m$ on
-  $\T^\kappa$, since $\mathcal{T}_m$ is the span of these monomials.
+  \item Let $I, J$ be finite index sets and $m \in \N$. Every linear map $L$ from the
+  bounded continuous functions on $\T^I$ to those on $\T^J$ with $L e_k \in \mathcal{T}_m$
+  for all $k$ with $\deg k < m$ maps $\mathcal{T}_m$ on $\T^I$ into $\mathcal{T}_m$ on
+  $\T^J$, since $\mathcal{T}_m$ is the span of these monomials.
 \end{enumerate}
 \end{definition}
 
@@ -731,12 +731,12 @@ $\deg m \leq |m| \leq \#d \deg m$ (\Cref{lem:torus-proj}).
 \leanok
 \uses{prop:fourier-eigenbasis, def:multiplier-kernel, lem:translation-fourier}
 Let $h : \R \to \R$ and $k \in \N$, and let
-$\kappa_{h,k} = \sum_{m \in \Z^d} h(|m|^2/4^k) \, e_m$, where the sum runs over the $m$ with
+$\psi_{h,k} = \sum_{m \in \Z^d} h(|m|^2/4^k) \, e_m$, where the sum runs over the $m$ with
 $h(|m|^2/4^k) \neq 0$ if there are finitely many, and is $0$ otherwise. The kernel
-$K_{h,k}(x, y) = \sum_m h(|m|^2/4^k) \, e_m(x) \, \overline{e_m(y)}$ of the spectral multiplier
+$\kappa_{h,k}(x, y) = \sum_m h(|m|^2/4^k) \, e_m(x) \, \overline{e_m(y)}$ of the spectral multiplier
 of the Fourier basis with the frequencies $|m|$ (\Cref{def:multiplier-kernel}) satisfies
 \[
-  K_{h,k}(x, y) = \kappa_{h,k}(x - y) \qquad \text{for all } x, y \in \T^d .
+  \kappa_{h,k}(x, y) = \psi_{h,k}(x - y) \qquad \text{for all } x, y \in \T^d .
 \]
 \end{lemma}
 
@@ -760,7 +760,7 @@ $e_m(x) \overline{e_m(y)} = e_m(x - y)$ term by term (\Cref{lem:translation-four
 Let $h : \R \to \R$ be smooth with compact support, $k \in \N$, and $\Phi_{2^k}$ the dilated radial
 kernel of \Cref{lem:radial-kernel} on $\R^d$, with $\Phi = \mathcal{F}^{-1}[h(|\cdot|^2)]$. Let
 $T_{h,k} f = \sum_m h(|m|^2/4^k) \langle e_m, f \rangle e_m$ be the spectral multiplier of the
-Fourier basis with the frequencies $|m|$ (\Cref{def:spectral-multiplier}), $K_{h,k}$ its kernel
+Fourier basis with the frequencies $|m|$ (\Cref{def:spectral-multiplier}), $\kappa_{h,k}$ its kernel
 (\Cref{def:multiplier-kernel}), and $\Phi_{2^k} * f$ the convolution on the torus
 (\Cref{def:torus-econv}).
 \begin{enumerate}
@@ -768,8 +768,8 @@ Fourier basis with the frequencies $|m|$ (\Cref{def:spectral-multiplier}), $K_{h
   \item For every bounded continuous $\varphi : \T^d \to \C$, the bounded continuous functions
     $T_{h,k} \varphi$ and $\Phi_{2^k} * \varphi$ are equal, and for every $x \in \T^d$
     \begin{align*}
-      \int_{\T^d} K_{h,k}(x, y) \, \varphi(y) \, dy &= (\Phi_{2^k} * \varphi)(x) , \\
-      \Bigl| \int_{\T^d} K_{h,k}(x, y) \, \varphi(y) \, dy \Bigr|
+      \int_{\T^d} \kappa_{h,k}(x, y) \, \varphi(y) \, dy &= (\Phi_{2^k} * \varphi)(x) , \\
+      \Bigl| \int_{\T^d} \kappa_{h,k}(x, y) \, \varphi(y) \, dy \Bigr|
         &\leq \|\Phi\|_{L_1(\R^d)} \|\varphi\|_\infty .
     \end{align*}
 \end{enumerate}
@@ -802,10 +802,10 @@ $\|\Phi_{2^k}\|_1 = \|\Phi\|_1$ (\Cref{lem:dilate}).
 Let $h : \R \to \R$ be smooth with compact support and $\Phi = \mathcal{F}^{-1}[h(|\cdot|^2)]$ on
 $\R^d$ (\Cref{lem:radial-kernel}). Let $T_{h,k} f = \sum_m h(|m|^2/4^k) \hat f(m) e_m$ be the
 spectral multipliers of the Fourier basis with the frequencies $|m|$
-(\Cref{def:spectral-multiplier}) and $K_{h,k}$ their kernels (\Cref{def:multiplier-kernel}).
+(\Cref{def:spectral-multiplier}) and $\kappa_{h,k}$ their kernels (\Cref{def:multiplier-kernel}).
 \begin{enumerate}
   \item For every $k \in \N$ and every $x \in \T^d$,
-    $\int_{\T^d} |K_{h,k}(x, y)| \, dy \leq \|\Phi\|_{L_1(\R^d)}$. Hence the Fourier basis with
+    $\int_{\T^d} |\kappa_{h,k}(x, y)| \, dy \leq \|\Phi\|_{L_1(\R^d)}$. Hence the Fourier basis with
     the frequencies $|m|$ satisfies the kernel bound (\Cref{def:kernel-bound}): for every smooth
     compactly supported $h$ these integrals are bounded uniformly in $k$ and $x$.
   \item For every $k \in \N$ and every $1 \leq p \leq \infty$,
@@ -817,15 +817,15 @@ spectral multipliers of the Fourier basis with the frequencies $|m|$
 
 \begin{proof}
 \leanok
-(1) The function $y \mapsto K_{h,k}(x, y)$ is a bounded continuous function, a finite sum
+(1) The function $y \mapsto \kappa_{h,k}(x, y)$ is a bounded continuous function, a finite sum
 (\Cref{lem:multiplier-kernel}(3)). By \Cref{prop:torus-multiplier-convolution}(2),
-$|\int K_{h,k}(x, y) \varphi(y) \, dy| \leq \|\Phi\|_1 \|\varphi\|_\infty$ for every bounded
+$|\int \kappa_{h,k}(x, y) \varphi(y) \, dy| \leq \|\Phi\|_1 \|\varphi\|_\infty$ for every bounded
 continuous $\varphi$, and \Cref{lem:l1-norm-duality} gives the bound. (2) is
 \Cref{thm:multiplier-uniform-bound} with $C = \|\Phi\|_1$; the frequencies are comparable to the
 levels by \Cref{lem:torus-frequency-bound}. (3) is \Cref{thm:cutoff-convergence-lp}(1).
 \end{proof}
 
-Poisson summation would give $\kappa_{h,k}(z) = \sum_{m \in \Z^d} \Phi_{2^k}(z + m)$ and the
+Poisson summation would give $\psi_{h,k}(z) = \sum_{m \in \Z^d} \Phi_{2^k}(z + m)$ and the
 kernel bound at once; Mathlib has it on $\R$ only, and the duality argument replaces it. On the
 torus the other two parts of \Cref{thm:cutoff-convergence-lp} are known already: the
 trigonometric polynomials are dense in $L_p(\T^d)$ for $1 \leq p < \infty$ (Mathlib's
@@ -1099,13 +1099,13 @@ kernel estimates.
 \uses{def:face-restriction, lem:fubini-cons, lem:trig-products}
 Let $m \geq 1$ and $\varphi_m(x) = m^{-2} \bigl|\sum_{j<m} e^{2\pi i j x_0}\bigr|^2$ on
 $\T^{n+1}$. Let $b \in \mathcal{T}_m$ on $\T^n$ and
-$E b : x \mapsto \varphi_m(x) \, b(x_1, \dots, x_n)$.
+$\operatorname{Ext} b : x \mapsto \varphi_m(x) \, b(x_1, \dots, x_n)$.
 \begin{enumerate}
-  \item $E b \in \mathcal{T}_{3m}$.
-  \item $(E b)(0, \cdot) = b$.
+  \item $\operatorname{Ext} b \in \mathcal{T}_{3m}$.
+  \item $(\operatorname{Ext} b)(0, \cdot) = b$.
   \item For every $1 \leq p < \infty$,
   \[
-    \|E b\|_{L_p(\T^{n+1})} \leq m^{-1/p} \, \|b\|_{L_p(\T^n)} .
+    \|\operatorname{Ext} b\|_{L_p(\T^{n+1})} \leq m^{-1/p} \, \|b\|_{L_p(\T^n)} .
   \]
 \end{enumerate}
 \end{lemma}
@@ -1115,7 +1115,8 @@ $E b : x \mapsto \varphi_m(x) \, b(x_1, \dots, x_n)$.
 The Dirichlet sum has degree $< m$ and modulus at most $m$, so $\varphi_m$ has degree $< 2m$,
 $0 \leq \varphi_m \leq 1$ and $\varphi_m(0, \cdot) = 1$. By Parseval,
 $\int \varphi_m = m^{-2} \cdot m = 1/m$, hence $\int \varphi_m^p \leq \int \varphi_m = 1/m$,
-and \Cref{lem:fubini-cons} gives $\int |E b|^p = \int \varphi_m^p \cdot \int |b|^p$.
+and \Cref{lem:fubini-cons} gives
+$\int |\operatorname{Ext} b|^p = \int \varphi_m^p \cdot \int |b|^p$.
 \end{proof}
 
 \begin{theorem}[Traces of Besov spaces on the torus]
@@ -1450,7 +1451,7 @@ $L_2$ (\Cref{lem:besov-bridge}).
 \end{proof}
 
 The modulus is also controlled by the dyadic Fourier blocks
-$\Delta_K f = \sum_{2^K \leq \deg k < 2^{K+1}} \hat f(k) e_k$.
+$\Delta_L f = \sum_{2^L \leq \deg k < 2^{L+1}} \hat f(k) e_k$.
 
 \begin{lemma}[The modulus through the dyadic blocks]
 \label{lem:torus-modulus-blocks}
@@ -1459,26 +1460,26 @@ $\Delta_K f = \sum_{2^K \leq \deg k < 2^{K+1}} \hat f(k) e_k$.
 \leanok
 \uses{def:modulus, lem:translation-fourier, thm:torus-coefficients}
 Let $f \in L_2(\T^d)$ and $t \in \R$, let
-$\Delta_K f = \sum_{2^K \leq \deg k < 2^{K+1}} \hat f(k) e_k$ be the dyadic Fourier blocks, and
-let $m_K(t) = \min(2, 2\pi \, \#d \, 2^{K+1} t)$.
+$\Delta_L f = \sum_{2^L \leq \deg k < 2^{L+1}} \hat f(k) e_k$ be the dyadic Fourier blocks, and
+let $m_L(t) = \min(2, 2\pi \, \#d \, 2^{L+1} t)$.
 \begin{enumerate}
   \item For every $h \in \T^d$ with $\|h\| \leq t$,
   \[
-    \|\tau_h f - f\|_2^2 \leq \sum_K m_K(t)^2 \, \|\Delta_K f\|_2^2 ,
+    \|\tau_h f - f\|_2^2 \leq \sum_L m_L(t)^2 \, \|\Delta_L f\|_2^2 ,
   \]
   so
   \[
-    \omega(f, t)_2 \leq \sum_K m_K(t) \, \|\Delta_K f\|_2 .
+    \omega(f, t)_2 \leq \sum_L m_L(t) \, \|\Delta_L f\|_2 .
   \]
-  \item For $j \in \N$, $m_K(2^{-j}) \leq 2$ for $K \geq j$ and
-  $m_K(2^{-j}) \leq 4\pi \, \#d \, 2^{K - j}$ for $K \leq j$.
+  \item For $j \in \N$, $m_L(2^{-j}) \leq 2$ for $L \geq j$ and
+  $m_L(2^{-j}) \leq 4\pi \, \#d \, 2^{L - j}$ for $L \leq j$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \leanok
-On the block $K$, $|e_k(h) - 1| \leq \min(2, 2\pi \, \#d \deg k \, \|h\|)$ by
-\Cref{lem:translation-fourier}; Parseval's identity and $\sum_K b_K^2 \leq (\sum_K b_K)^2$
+On the block $L$, $|e_k(h) - 1| \leq \min(2, 2\pi \, \#d \deg k \, \|h\|)$ by
+\Cref{lem:translation-fourier}; Parseval's identity and $\sum_L b_L^2 \leq (\sum_L b_L)^2$
 give the bounds.
 \end{proof}
 
@@ -1555,8 +1556,8 @@ Let $1 \leq p < \infty$ and $\Phi \in L_1(\R^d)$.
   $f \mapsto \Phi * f$ is a bounded operator on $L_p(\T^d)$.
   \item For all $f, g \in L_1(\T^d)$ and $c \in \C$, $\Phi * (f + g) = \Phi * f + \Phi * g$
   almost everywhere and $\Phi * (c f) = c \, (\Phi * f)$ at every point.
-  \item For every finite set $s$, integrable kernels $K_j$ and $u_j \in L_p(\T^d)$, the class
-  $\sum_{j \in s} K_j * u_j$ is represented by $t \mapsto \sum_{j \in s} (K_j * u_j)(t)$.
+  \item For every finite set $s$, integrable kernels $\kappa_j$ and $u_j \in L_p(\T^d)$, the class
+  $\sum_{j \in s} \kappa_j * u_j$ is represented by $t \mapsto \sum_{j \in s} (\kappa_j * u_j)(t)$.
 \end{enumerate}
 \end{lemma}
 
@@ -1801,20 +1802,20 @@ smoothness of \Cref{thm:torus-lp-moduli} give the same for the quasi-norms by di
 \uses{thm:torus-lp-moduli, def:modulus-couples, cor:modulus-spaces-interpolate}
 Let $1 \leq p < \infty$, let $r \geq 1$ be an integer, let $0 < \eta < 1$,
 $q_0, q_1, q \in [1, \infty]$ and $f \in L_p(\T^d)$, and write
-$N_{s, q}(f) = \|f\|_p + \|(2^{ks} \omega_r(f, 2^{-k})_p)_k\|_{\ell_q}$.
+$\mathcal B_{s, q}(f) = \|f\|_p + \|(2^{ks} \omega_r(f, 2^{-k})_p)_k\|_{\ell_q}$.
 \begin{enumerate}
   \item For every $0 < s_0 < s_1 < r$, $f$ lies in the space of the continuous $K$-method with
-    $(\eta, q)$ of the couple $(N_{s_0, q_0}, N_{s_1, q_1})$ if and only if
-    $N_{(1-\eta)s_0 + \eta s_1, q}(f) < \infty$.
+    $(\eta, q)$ of the couple $(\mathcal B_{s_0, q_0}, \mathcal B_{s_1, q_1})$ if and only if
+    $\mathcal B_{(1-\eta)s_0 + \eta s_1, q}(f) < \infty$.
   \item For every $0 < s_1 < r$, $f$ lies in the space of the continuous $K$-method with
-    $(\eta, q)$ of the couple $(\|\cdot\|_p, N_{s_1, q_1})$ if and only if
-    $N_{\eta s_1, q}(f) < \infty$.
+    $(\eta, q)$ of the couple $(\|\cdot\|_p, \mathcal B_{s_1, q_1})$ if and only if
+    $\mathcal B_{\eta s_1, q}(f) < \infty$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
 \leanok
-$N_{s, q}$ is the classical quasi-norm of the modulus $\omega_r(f, 2^{-k})_p$, which is
+$\mathcal B_{s, q}$ is the classical quasi-norm of the modulus $\omega_r(f, 2^{-k})_p$, which is
 compatible with the trigonometric polynomials with inverse order $r$
 (\Cref{thm:torus-lp-moduli}). Apply \Cref{cor:modulus-spaces-interpolate}.
 \end{proof}
@@ -1859,12 +1860,13 @@ characters carries it to all of $L_p(\T^d)$.
 \begin{enumerate}
   \item For every normed space $F$, two bounded linear maps $L_p(\T^d) \to F$ that agree on every
   $e_m$, $m \in \Z^d$, are equal.
-  \item For all $K, L \in L_1(\R^d)$ and every $f \in L_p(\T^d)$,
+  \item For all $\kappa, L \in L_1(\R^d)$ and every $f \in L_p(\T^d)$,
   \[
-    K * (L * f) = (K * L) * f = L * (K * f), \qquad (K \pm L) * f = K * f \pm L * f .
+    \kappa * (L * f) = (\kappa * L) * f = L * (\kappa * f), \qquad
+    (\kappa \pm L) * f = \kappa * f \pm L * f .
   \]
-  \item For every $c \in \C$, every function $K$ on $\R^d$ and every function $g$ on $\T^d$,
-  $(c K) * g = K * (c g)$ at every point of $\T^d$.
+  \item For every $c \in \C$, every function $\kappa$ on $\R^d$ and every function $g$ on $\T^d$,
+  $(c \kappa) * g = \kappa * (c g)$ at every point of $\T^d$.
   \item For every $n \in \N$ and every $\Phi \in L_1(\R^d)$ with $\mathcal{F}\Phi(m) = 0$
   whenever $\deg m < n$, $\Phi * a = 0$ for every $a \in \mathcal{T}_n$.
 \end{enumerate}
@@ -1874,16 +1876,17 @@ characters carries it to all of $L_p(\T^d)$.
 \leanok
 The characters span a dense subspace of $L_p(\T^d)$, so a bounded linear map is determined by
 its values on them. All operators in the identities are bounded (\Cref{lem:torus-econv-young}) and
-multiply $e_m$ by $\mathcal{F}K(m) \, \mathcal{F}L(m) = \mathcal{F}(K * L)(m)$, respectively by
-$\mathcal{F}K(m) \pm \mathcal{F}L(m) = \mathcal{F}(K \pm L)(m)$ (\Cref{thm:torus-econv-fourier},
-\Cref{lem:fourier-conv}). The identity $(c K) * g = K * (c g)$ is
-$(c K(y)) \, g(t - \pi y) = K(y) \, (c g(t - \pi y))$ under the integral of
+multiply $e_m$ by $\mathcal{F}\kappa(m) \, \mathcal{F}L(m) = \mathcal{F}(\kappa * L)(m)$,
+respectively by $\mathcal{F}\kappa(m) \pm \mathcal{F}L(m) = \mathcal{F}(\kappa \pm L)(m)$
+(\Cref{thm:torus-econv-fourier}, \Cref{lem:fourier-conv}). The identity
+$(c \kappa) * g = \kappa * (c g)$ is $(c \kappa(y)) \, g(t - \pi y) = \kappa(y) \, (c g(t - \pi y))$
+under the integral of
 \Cref{def:torus-econv}. The last claim holds on the characters $e_m$ with
 $\deg m < n$, which span $\mathcal{T}_n$.
 \end{proof}
 
-The operator $f \mapsto K * f$ is determined by the kernel $K$: equal integrable kernels $K = L$
-on $\R^d$ give the same operator on $L_p(\T^d)$.
+The operator $f \mapsto \kappa * f$ is determined by the kernel $\kappa$: equal integrable kernels
+$\kappa = L$ on $\R^d$ give the same operator on $L_p(\T^d)$.
 
 \begin{theorem}[Approximate identities on the torus]
 \label{thm:torus-approx-identity}
@@ -1897,8 +1900,8 @@ $C < \infty$ with $\|\Phi_i\|_1 \leq C$ for every $i \in I$ and $\mathcal{F}\Phi
 $\ell$ for every $m \in \Z^d$. Then $\Phi_i * f \to f$ in $L_p(\T^d)$ along $\ell$ for every
 $f \in L_p(\T^d)$. In particular, for every $f \in L_p(\T^d)$:
 \begin{enumerate}
-  \item for every $K \in L_1(\R^d)$ with $\int K = 1$ and all $c_i > 0$, $i \in I$, with
-    $c_i \to \infty$ along $\ell$, $K_{c_i} * f \to f$ along $\ell$;
+  \item for every $\kappa \in L_1(\R^d)$ with $\int \kappa = 1$ and all $c_i > 0$, $i \in I$, with
+    $c_i \to \infty$ along $\ell$, $\kappa_{c_i} * f \to f$ along $\ell$;
   \item $\Phi_J * f \to f$ as $J \to \infty$.
 \end{enumerate}
 \end{theorem}
@@ -1909,11 +1912,11 @@ The $f$ with $\Phi_i * f \to f$ form a linear subspace. It contains every $e_m$,
 $\Phi_i * e_m = \mathcal{F}\Phi_i(m) \, e_m$ (\Cref{thm:torus-econv-fourier}). It is closed: the
 operators are bounded by $C$ (\Cref{lem:torus-econv-young}), hence equicontinuous, and the set
 where an equicontinuous family converges to the identity is closed. So it contains the closure
-of the span of the characters, which is $L_p(\T^d)$. For (1), $\mathcal{F}K_c(m) =
-\mathcal{F}K(m / c)$ (\Cref{lem:fourier-dilate}) tends to $\mathcal{F}K(0) = \int K = 1$ by the
-continuity of $\mathcal{F}K$ (\Cref{lem:fourier-conv}), and $\|K_c\|_1 = \|K\|_1$
-(\Cref{lem:dilate}). (2) is (1) with $K = \Phi$, $\ell$ the limit $J \to \infty$ and
-$c_J = 2^J$ (\Cref{lem:lp-kernels-basic}).
+of the span of the characters, which is $L_p(\T^d)$. For (1), $\mathcal{F}\kappa_c(m) =
+\mathcal{F}\kappa(m / c)$ (\Cref{lem:fourier-dilate}) tends to
+$\mathcal{F}\kappa(0) = \int \kappa = 1$ by the continuity of $\mathcal{F}\kappa$
+(\Cref{lem:fourier-conv}), and $\|\kappa_c\|_1 = \|\kappa\|_1$ (\Cref{lem:dilate}). (2) is (1)
+with $\kappa = \Phi$, $\ell$ the limit $J \to \infty$ and $c_J = 2^J$ (\Cref{lem:lp-kernels-basic}).
 \end{proof}
 
 \begin{definition}[Littlewood--Paley blocks on the torus]
@@ -2143,8 +2146,8 @@ gives a projection scheme.
 \leanok
 Let $\mathcal{G} \subseteq \mathcal{F}$ be a sub-$\sigma$-algebra.
 \begin{enumerate}
-  \item The conditional expectation $f \mapsto E[f \mid \mathcal{G}]$ is a bounded linear map
-  $L_p \to L_p$ of norm at most $1$.
+  \item The conditional expectation $f \mapsto \mathbb E[f \mid \mathcal{G}]$ is a bounded linear
+  map $L_p \to L_p$ of norm at most $1$.
   \item Its values are $\mathcal{G}$-measurable.
   \item It fixes every $\mathcal{G}$-measurable element of $L_p$.
 \end{enumerate}
@@ -2152,7 +2155,7 @@ Let $\mathcal{G} \subseteq \mathcal{F}$ be a sub-$\sigma$-algebra.
 
 \begin{proof}
 \leanok
-The bound is the conditional Jensen inequality $\|E[f \mid \mathcal{G}]\|_p \leq \|f\|_p$,
+The bound is the conditional Jensen inequality $\|\mathbb E[f \mid \mathcal{G}]\|_p \leq \|f\|_p$,
 which Mathlib provides; linearity holds almost everywhere.
 \end{proof}
 
@@ -2166,8 +2169,8 @@ Let $\mathcal{F}_0 \subseteq \mathcal{F}_1 \subseteq \cdots \subseteq \mathcal{F
 filtration. Let $A_0 = \{0\}$ and, for $n \geq 1$, let $A_n$ be the set of
 $\mathcal{F}_{\lfloor \log_2 n \rfloor}$-measurable elements of $L_p$. These sets form an
 approximation scheme, the \emph{filtration scheme}, and $P_0 = 0$,
-$P_n = E[\,\cdot \mid \mathcal{F}_{\lfloor \log_2 n \rfloor}]$ form a projection scheme for it
-with bound $1$, with $P_{2^k} = E[\,\cdot \mid \mathcal{F}_k]$.
+$P_n = \mathbb E[\,\cdot \mid \mathcal{F}_{\lfloor \log_2 n \rfloor}]$ form a projection scheme for
+it with bound $1$, with $P_{2^k} = \mathbb E[\,\cdot \mid \mathcal{F}_k]$.
 \end{definition}
 
 For the dyadic filtration of $[0, 1]$ with Lebesgue measure, $\mathcal{F}_j$ is generated by
@@ -2185,28 +2188,30 @@ has $\bigcup_n A_n$ dense in $L_p$, and let $s > 0$ and $1 \leq q \leq \infty$. 
 lies in the approximation space $A^s_q$ of the filtration scheme (\Cref{def:approx-space}) if
 and only if
 \[
-  \|E[f \mid \mathcal{F}_0]\|_p + \Bigl\| \Bigl(2^{ks} \bigl\|E[f \mid \mathcal{F}_{k+1}] -
-  E[f \mid \mathcal{F}_k]\bigr\|_p\Bigr)_k \Bigr\|_{\ell_q} < \infty .
+  \|\mathbb E[f \mid \mathcal{F}_0]\|_p
+  + \Bigl\| \Bigl(2^{ks} \bigl\|\mathbb E[f \mid \mathcal{F}_{k+1}]
+  - \mathbb E[f \mid \mathcal{F}_k]\bigr\|_p\Bigr)_k \Bigr\|_{\ell_q} < \infty .
 \]
 \end{theorem}
 
 \begin{proof}
 \leanok
-\Cref{thm:blocks} with $P_{2^k} = E[\,\cdot \mid \mathcal{F}_k]$: the dyadic blocks are the
+\Cref{thm:blocks} with $P_{2^k} = \mathbb E[\,\cdot \mid \mathcal{F}_k]$: the dyadic blocks are the
 martingale differences.
 \end{proof}
 
 For the dyadic filtration of $[0, 1]$ with Lebesgue measure the density holds for $p < \infty$,
 and
-$E[f \mid \mathcal{F}_{k+1}] - E[f \mid \mathcal{F}_k]$ is the part of the Haar expansion of
-$f$ at level $k$ (\Cref{sec:haar}).
+$\mathbb E[f \mid \mathcal{F}_{k+1}] - \mathbb E[f \mid \mathcal{F}_k]$ is the part of the Haar
+expansion of $f$ at level $k$ (\Cref{sec:haar}).
 
 \section{The Haar system}
 \label{sec:haar}
 
-In this section $E[f \mid \mathcal{G}]$ is the conditional expectation (\Cref{lem:condexp-lp}),
-and the filtration scheme of a filtration $\mathcal{F}_0 \subseteq \mathcal{F}_1 \subseteq \cdots$
-has as approximants $A_n$ the $\mathcal{F}_{\lfloor \log_2 n \rfloor}$-measurable elements of
+In this section $\mathbb E[f \mid \mathcal{G}]$ is the conditional expectation
+(\Cref{lem:condexp-lp}), and the filtration scheme of a filtration
+$\mathcal{F}_0 \subseteq \mathcal{F}_1 \subseteq \cdots$ has as approximants $A_n$ the
+$\mathcal{F}_{\lfloor \log_2 n \rfloor}$-measurable elements of
 $L_p$, $n \geq 1$ (\Cref{def:filtration-scheme}). On $[0, 1]$ with Lebesgue measure the dyadic
 filtration makes \Cref{thm:martingale} explicit. The conditional expectations are averages over
 dyadic intervals, which follows from a general formula for partitions.
@@ -2221,7 +2226,7 @@ every fibre $\varphi^{-1}(i)$ measurable, and let $\mathcal{G}$ be the $\sigma$-
 the sets $\varphi^{-1}(T)$, $T \subseteq I$. For every integrable $f$ and almost every
 $x \in \Omega$,
 \[
-  E[f \mid \mathcal{G}](x) = \mu(C_x)^{-1} \int_{C_x} f \, d\mu ,
+  \mathbb E[f \mid \mathcal{G}](x) = \mu(C_x)^{-1} \int_{C_x} f \, d\mu ,
   \qquad C_x = \varphi^{-1}(\varphi(x)) .
 \]
 \end{lemma}
@@ -2229,7 +2234,7 @@ $x \in \Omega$,
 \begin{proof}
 \leanok
 A $\mathcal{G}$-measurable function is constant on every fibre. On a fibre $C$ of positive
-measure, $\int_C E[f \mid \mathcal{G}] \, d\mu = \int_C f \, d\mu$ determines the constant.
+measure, $\int_C \mathbb E[f \mid \mathcal{G}] \, d\mu = \int_C f \, d\mu$ determines the constant.
 The fibres of measure $0$ are countably many, so their union is a null set.
 \end{proof}
 
@@ -2261,9 +2266,9 @@ in $L_p[0, 1]$ is its filtration scheme.
 \uses{lem:condexp-partition, def:dyadic-filtration}
 For $f \in L_1[0, 1]$, $j \in \N$ and almost every $x \in [0, 1]$,
 \[
-  E[f \mid \mathcal{F}_j](x) = 2^j \int_{I_{j,n}} f , \qquad n = \lfloor 2^j x \rfloor .
+  \mathbb E[f \mid \mathcal{F}_j](x) = 2^j \int_{I_{j,n}} f , \qquad n = \lfloor 2^j x \rfloor .
 \]
-In particular $E[f \mid \mathcal{F}_0] = \int_0^1 f$.
+In particular $\mathbb E[f \mid \mathcal{F}_0] = \int_0^1 f$.
 \end{lemma}
 
 \begin{proof}
@@ -2322,7 +2327,7 @@ and functions that agree almost everywhere on $[0, 1]$ have the same Haar coeffi
 \uses{lem:dyadic-condexp, def:haar, lem:dyadic-normalising-factor}
 For $f \in L_1[0, 1]$ and $k \in \N$,
 \[
-  E[f \mid \mathcal{F}_{k+1}] - E[f \mid \mathcal{F}_k]
+  \mathbb E[f \mid \mathcal{F}_{k+1}] - \mathbb E[f \mid \mathcal{F}_k]
   = \sum_{m=0}^{2^k - 1} \langle f, h_{k,m} \rangle \, h_{k,m}
 \]
 almost everywhere.
@@ -2388,7 +2393,7 @@ approximation space $A^s_q$ of the Haar scheme if and only if
 \begin{proof}
 \leanok
 \Cref{thm:martingale}, with \Cref{lem:haar-density} for the density, the formula for
-$E[f \mid \mathcal{F}_0]$ from \Cref{lem:dyadic-condexp}, and
+$\mathbb E[f \mid \mathcal{F}_0]$ from \Cref{lem:dyadic-condexp}, and
 \Cref{lem:haar-martingale} and \Cref{lem:haar-level} for the martingale differences.
 \end{proof}
 
@@ -2441,10 +2446,10 @@ containing the point, so it is constant on $I_{j,n}$, and $\int_0^1 h_{k,m} h_{j
 constant times $\int_0^1 h_{j,n} = 0$. Hence the $\varphi_n$ are orthonormal. By
 \Cref{lem:dyadic-condexp} and \Cref{lem:haar-martingale},
 \[
-  E[f \mid \mathcal{F}_j] = \Bigl(\int_0^1 f\Bigr) \varphi_0
+  \mathbb E[f \mid \mathcal{F}_j] = \Bigl(\int_0^1 f\Bigr) \varphi_0
   + \sum_{k < j} \sum_{i=0}^{2^k - 1} \langle f, h_{k,i} \rangle \, \varphi_{2^k + i}
 \]
-lies in the span of the $\varphi_n$. Since $E[\,\cdot \mid \mathcal{F}_j]$ fixes the
+lies in the span of the $\varphi_n$. Since $\mathbb E[\,\cdot \mid \mathcal{F}_j]$ fixes the
 $\mathcal{F}_j$-measurable functions, every Haar approximant lies in this span, and
 \Cref{lem:haar-density} with $p = 2$ shows that the span is dense. The coefficients are
 $\int_0^1 \varphi_n f$, since the $\varphi_n$ are real.
@@ -2614,15 +2619,15 @@ norm of the restriction of $g$ to $[u, v]$ with Lebesgue measure.
 \leanok
 Let $r \in \N$ and $1 \leq p < \infty$.
 \begin{enumerate}
-  \item There is $K < \infty$ such that for every polynomial $P$ of degree $< r$, every interval
-  $[u, u + L]$ with $L > 0$ and every $x \in [u, u + 2L]$,
+  \item There is $\tilde C < \infty$ such that for every polynomial $P$ of degree $< r$, every
+  interval $[u, u + L]$ with $L > 0$ and every $x \in [u, u + 2L]$,
   \[
-    |P(x)| \leq K L^{-1/p} \|P\|_{L_p[u, u + L]} .
+    |P(x)| \leq \tilde C L^{-1/p} \|P\|_{L_p[u, u + L]} .
   \]
   \item For every interval $[\alpha, \beta]$ with $\alpha < \beta$ and every linear map $\Phi$
   of the polynomials that maps the polynomials of degree $< r$ into themselves, there is
-  $K_\Phi < \infty$ with $|\Phi P(x)| \leq K_\Phi \|P\|_{L_p[\alpha, \beta]}$ for every
-  polynomial $P$ of degree $< r$ and every $x \in [0, 1]$.
+  $\tilde C_\Phi < \infty$ with $|\Phi P(x)| \leq \tilde C_\Phi \|P\|_{L_p[\alpha, \beta]}$ for
+  every polynomial $P$ of degree $< r$ and every $x \in [0, 1]$.
 \end{enumerate}
 \end{lemma}
 
@@ -2705,12 +2710,12 @@ translations and differences, so each further average adds one derivative.
 \leanok
 \uses{lem:weighted-jensen}
 Let $X$ be a second countable topological space with an $s$-finite Borel measure $\mu$, let
-$K : \R \times X \to \C$ be continuous, $\delta > 0$ and $1 \leq p < \infty$.
+$\kappa : \R \times X \to \C$ be continuous, $\delta > 0$ and $1 \leq p < \infty$.
 \begin{enumerate}
   \item The average satisfies
   \[
-    \Bigl\| \delta^{-1} \int_0^\delta K(t, \cdot) \, dt \Bigr\|_{L_p(\mu)}
-    \leq \sup_{0 \leq t \leq \delta} \|K(t, \cdot)\|_{L_p(\mu)} .
+    \Bigl\| \delta^{-1} \int_0^\delta \kappa(t, \cdot) \, dt \Bigr\|_{L_p(\mu)}
+    \leq \sup_{0 \leq t \leq \delta} \|\kappa(t, \cdot)\|_{L_p(\mu)} .
   \]
   \item Let $G \colon \R \times X \to \C$ be continuous, $m \in \N$ and $\sigma \in \R$.
   Iterating (1) $m$ times, the average over $v \in [0, \delta]^m$ of
@@ -2725,8 +2730,8 @@ $K : \R \times X \to \C$ be continuous, $\delta > 0$ and $1 \leq p < \infty$.
 The average is the weighted average with the weight
 $\Phi = \delta^{-1} \mathbf{1}_{(0, \delta]}$, which has $\|\Phi\|_1 = 1$, so
 \Cref{lem:weighted-jensen} bounds it by
-$\sup_{0 < t \leq \delta} \|K(t, \cdot)\|_{L_p(\mu)} \leq
-\sup_{0 \leq t \leq \delta} \|K(t, \cdot)\|_{L_p(\mu)}$.
+$\sup_{0 < t \leq \delta} \|\kappa(t, \cdot)\|_{L_p(\mu)} \leq
+\sup_{0 \leq t \leq \delta} \|\kappa(t, \cdot)\|_{L_p(\mu)}$.
 \end{proof}
 
 \begin{theorem}[Steklov smoothing]
@@ -2813,14 +2818,14 @@ modulus of smoothness on an interval (\Cref{def:interval-modulus}).
 \lean{Interval.exists_eLpNorm_le_middle}
 \leanok
 \uses{lem:interval-nikolskii}
-Let $1 \leq p < \infty$ and $r \in \N$. There is $K' < \infty$ with
-$\|P\|_{L_p[0,1]} \leq K' \|P\|_{L_p[1/3, 2/3]}$ for every polynomial $P$ of degree $< r$.
+Let $1 \leq p < \infty$ and $r \in \N$. There is $C' < \infty$ with
+$\|P\|_{L_p[0,1]} \leq C' \|P\|_{L_p[1/3, 2/3]}$ for every polynomial $P$ of degree $< r$.
 \end{lemma}
 
 \begin{proof}
 \leanok
 All norms on the space of polynomials of degree $< r$ are equivalent, so
-$|P(x)| \leq K' \|P\|_{L_p[1/3,2/3]}$ for $x \in [0, 1]$, and $[0, 1]$ has length $1$.
+$|P(x)| \leq C' \|P\|_{L_p[1/3,2/3]}$ for $x \in [0, 1]$, and $[0, 1]$ has length $1$.
 \end{proof}
 
 \begin{lemma}[Gluing two polynomial approximations]
@@ -2830,11 +2835,11 @@ $|P(x)| \leq K' \|P\|_{L_p[1/3,2/3]}$ for $x \in [0, 1]$, and $[0, 1]$ has lengt
 \uses{lem:middle-third}
 Let $1 \leq p < \infty$ and $r \in \N$.
 \begin{enumerate}
-  \item There is $K < \infty$ such that for every measurable $u$ and all polynomials $T_1$, $T_2$
+  \item There is $C < \infty$ such that for every measurable $u$ and all polynomials $T_1$, $T_2$
   of degree $< r$,
   \[
     \|u - T_1\|_{L_p[0,1]}
-    \leq (1 + K) \bigl( \|u - T_1\|_{L_p[0, 2/3]} + \|u - T_2\|_{L_p[1/3, 1]} \bigr) .
+    \leq (1 + C) \bigl( \|u - T_1\|_{L_p[0, 2/3]} + \|u - T_2\|_{L_p[1/3, 1]} \bigr) .
   \]
   \item Let $u, g, D \colon \R \to \C$, let $T$ be a polynomial and $a, b \in \R$. If
   $b - a \leq 1$ and $\|g - T\|_{L_p[a,b]} \leq (b - a)^r \|D\|_{L_p[a,b]}$, then
@@ -2846,7 +2851,7 @@ Let $1 \leq p < \infty$ and $r \in \N$.
 \leanok
 On $[\tfrac13, \tfrac23]$,
 $\|T_1 - T_2\| \leq \|u - T_1\|_{L_p[0,2/3]} + \|u - T_2\|_{L_p[1/3,1]}$, and
-\Cref{lem:middle-third} extends this bound to $[0, 1]$ with the factor $K$. On $[0, \tfrac12]$
+\Cref{lem:middle-third} extends this bound to $[0, 1]$ with the factor $C$. On $[0, \tfrac12]$
 keep $T_1$; on $[\tfrac12, 1]$ write $u - T_1 = (u - T_2) - (T_1 - T_2)$. The second statement is
 the triangle inequality.
 \end{proof}
@@ -2872,7 +2877,7 @@ most $1$, there are polynomials $T_1$, $T_2$ of degree $< r$ with
 $\|F - T_1\|_{L_p[0, 1-t]} \leq A \omega$ and $\|F - T_2\|_{L_p[t, 1]} \leq A \omega$
 (\Cref{lem:poly-glue}, second statement). Since $[0, \tfrac23] \subseteq [0, 1 - t]$ and
 $[\tfrac13, 1] \subseteq [t, 1]$, \Cref{lem:poly-glue} gives
-$\|F - T_1\|_{L_p[0,1]} \leq 2 (1 + K) A \omega$.
+$\|F - T_1\|_{L_p[0,1]} \leq 2 (1 + C) A \omega$.
 \end{proof}
 
 Whitney's inequality bounds the best approximation by a single polynomial on the whole interval.
@@ -3030,9 +3035,9 @@ Let $m_n = \int_{I_{j,n}} |a|^p$ for $n \in \N$, and let $0 \leq h \leq 2^{-j}$.
   $I_{j,n}$; for $k = r$ this vanishes.
   \item For every $x \geq 0$, with $n = \lfloor 2^j x \rfloor$, and every $k \leq r$,
   \[
-    |\Delta_h^k a(x)| \leq 2^k K 2^{j/p} \Bigl( \sum_{l=0}^r m_{n+l} \Bigr)^{1/p}
+    |\Delta_h^k a(x)| \leq 2^k \tilde C 2^{j/p} \Bigl( \sum_{l=0}^r m_{n+l} \Bigr)^{1/p}
   \]
-  with a constant $K < \infty$ that depends only on $r$ and $p$.
+  with a constant $\tilde C < \infty$ that depends only on $r$ and $p$.
   \item If $a$ vanishes outside $[0, 1)$, then
   $\sum_{n < 2^j} \sum_{l = 0}^r m_{n+l} \leq (r+1) \|a\|_p^p$.
   \item Let $S \subseteq [0, 1]$ be measurable and $G, B \in [0, \infty]$. If
@@ -3043,15 +3048,15 @@ Let $m_n = \int_{I_{j,n}} |a|^p$ for $n \in \N$, and let $0 \leq h \leq 2^{-j}$.
 \end{enumerate}
 \end{lemma}
 
-The constant $K$ is the constant of the Nikolskii inequality for polynomials of degree $< r$
-(\Cref{lem:interval-nikolskii}), $|P(x)| \leq K L^{-1/p} \|P\|_{L_p[u, u + L]}$ for
+The constant $\tilde C$ is the constant of the Nikolskii inequality for polynomials of degree $< r$
+(\Cref{lem:interval-nikolskii}), $|P(x)| \leq \tilde C L^{-1/p} \|P\|_{L_p[u, u + L]}$ for
 $x \in [u, u + 2L]$, applied to the pieces of $a$.
 
 \begin{proof}
 \leanok
 In the first case $x, x + h, \dots, x + kh$ lie in $I_{j,n}$, where $a = P$; for $k = r$,
 \Cref{lem:iter-diff-poly} gives $0$. In general, for $k \leq r$ and $i \leq k$,
-$x + ih \in I_{j, n+l}$ with $0 \leq l \leq r$, where $|a| \leq K 2^{j/p} m_{n+l}^{1/p}$ by
+$x + ih \in I_{j, n+l}$ with $0 \leq l \leq r$, where $|a| \leq \tilde C 2^{j/p} m_{n+l}^{1/p}$ by
 \Cref{lem:interval-nikolskii}, and $\sum_i \binom{k}{i} = 2^k$. In the double sum every $m_n$
 occurs at most $r + 1$ times. For the last statement, $|\Delta_h^r a|^p$ vanishes on $I_{j,n}$
 outside the strip $[(n+1)2^{-j} - rh, (n+1)2^{-j})$ of width $rh$ and is bounded on it by
@@ -3077,10 +3082,10 @@ and every $a \in V_j$,
 \begin{proof}
 \leanok
 For $k < j$ this is $\omega_r(a, t, [0,1])_p \leq 2^r \|a\|_p$. Let $k \geq j$ and
-$0 \leq h \leq 2^{-k}$. By \Cref{lem:pp-local} with $G = 2^r K 2^{j/p}$, for every piecewise
+$0 \leq h \leq 2^{-k}$. By \Cref{lem:pp-local} with $G = 2^r \tilde C 2^{j/p}$, for every piecewise
 polynomial $a$ of level $j$ on $[0, \infty)$ with
 $\sum_{n < 2^j} \sum_{l=0}^r m_{n+l} \leq (r+1) B^p$,
-$\|\Delta_h^r a\|_{L_p[0, 1]} \leq 2^r K (r (r+1) \, 2^j h)^{1/p} B$. Here $B = \|a\|_p$,
+$\|\Delta_h^r a\|_{L_p[0, 1]} \leq 2^r \tilde C (r (r+1) \, 2^j h)^{1/p} B$. Here $B = \|a\|_p$,
 and $2^j h \leq 2^{-(k-j)}$.
 \end{proof}
 
@@ -3773,7 +3778,7 @@ For $f : \R \to \C$ and $k \in \N$ let
   \bigr\|_{\ell_p} .
 \]
 It depends only on the class of $f$ in $L_1[0, 1]$, and for integrable $f$,
-$H_k(f) = \|E[f \mid \mathcal{F}_{k+1}] - E[f \mid \mathcal{F}_k]\|_p$.
+$H_k(f) = \|\mathbb E[f \mid \mathcal{F}_{k+1}] - \mathbb E[f \mid \mathcal{F}_k]\|_p$.
 \end{definition}
 
 The equality is \Cref{lem:haar-martingale} and \Cref{lem:haar-level}.
@@ -3917,12 +3922,12 @@ Let $S$ be the Haar scheme in $L_\infty[0, 1]$ (\Cref{def:dyadic-filtration}).
   \item Let $0 < p \leq r \leq \infty$, $0 < q \leq \infty$ and $s > 1/p - 1/r$, and for
   $u \in \{p, r\}$ and $\sigma \in \R$ let $\|\cdot\|^{(u)}_{\sigma, q}$ be the dyadic norm
   $\|\cdot\|^{\mathrm{dy}}_{E, \sigma, q}$ (\Cref{def:e-method}) of the step couple in
-  $L_u[0, 1]$. There is $K < \infty$ such that every $f \in L_p[0, 1]$ with
+  $L_u[0, 1]$. There is $\bar C < \infty$ such that every $f \in L_p[0, 1]$ with
   $\|f\|^{(p)}_{s, q} < \infty$ is $f = \iota_{r,p} g$ (\Cref{lem:inclusion-linear}) for some
-  $g \in L_r[0, 1]$ with $\|g\|^{(r)}_{s - (1/p - 1/r), q} \leq K \|f\|^{(p)}_{s, q}$, and there
-  is $K' < \infty$ with
+  $g \in L_r[0, 1]$ with $\|g\|^{(r)}_{s - (1/p - 1/r), q} \leq \bar C \|f\|^{(p)}_{s, q}$, and
+  there is $\bar C' < \infty$ with
   \[
-    \|f\|_r \leq K' \|f\|^{(p)}_{s, q} \qquad \text{for every } f \in L_p[0, 1] .
+    \|f\|_r \leq \bar C' \|f\|^{(p)}_{s, q} \qquad \text{for every } f \in L_p[0, 1] .
   \]
 \end{enumerate}
 \end{corollary}
@@ -3940,11 +3945,11 @@ couples, and $\alpha(1, p, r) = 1/p - 1/r$, so the two bounds are
 \Cref{thm:besov-embedding}(1).
 \end{proof}
 
-For $r = 1$ and $p \leq 1$ the bound with $K'$ is proved directly in \Cref{thm:besov-into-l1},
+For $r = 1$ and $p \leq 1$ the bound with $\bar C'$ is proved directly in \Cref{thm:besov-into-l1},
 with the explicit constant given after that theorem; the agreement of the two proofs is a check
 of \Cref{thm:besov-embedding}(1) for $p < 1$. With \Cref{thm:steps-besov-below-one} and
 \Cref{cor:steps-besov-space}, for $0 < p \leq 1$, $p \leq r < \infty$ and $1/p - 1/r < s < 1/p$
-the bound with $K'$ in (2) of \Cref{cor:steps-embedding} is the embedding
+the bound with $\bar C'$ in (2) of \Cref{cor:steps-embedding} is the embedding
 $B^s_{p,q,1}[0, 1] \subseteq L_r[0, 1]$.
 
 \begin{lemma}[Martingale convergence in $L_1$]
@@ -3956,14 +3961,15 @@ $B^s_{p,q,1}[0, 1] \subseteq L_r[0, 1]$.
   lem:haar-martingale, lem:telescoping-fatou, def:haar-level-norm, lem:step-couple,
   lem:steps-into-l1}
 \begin{enumerate}
-  \item For integrable $f$, $E[f \mid \mathcal{F}_N] \to f$ in $L_1[0, 1]$ as $N \to \infty$.
+  \item For integrable $f$, $\mathbb E[f \mid \mathcal{F}_N] \to f$ in $L_1[0, 1]$ as
+  $N \to \infty$.
   \item If $f$ is integrable, $\int_0^1 f = 0$ and $\langle f, h_{k,m} \rangle = 0$ for all $k$
   and $0 \leq m < 2^k$, then $f = 0$ almost everywhere on $[0, 1]$.
   \item For integrable $f$ and every $k$,
   \[
-    \|f - E[f \mid \mathcal{F}_k]\|_p^p \leq \sum_{j=0}^\infty H_{k+j}(f)^p ,
+    \|f - \mathbb E[f \mid \mathcal{F}_k]\|_p^p \leq \sum_{j=0}^\infty H_{k+j}(f)^p ,
   \]
-  and $E(2^k, f) \leq \|f - E[f \mid \mathcal{F}_k]\|_p$ for every $f \in L_p[0, 1]$.
+  and $E(2^k, f) \leq \|f - \mathbb E[f \mid \mathcal{F}_k]\|_p$ for every $f \in L_p[0, 1]$.
 \end{enumerate}
 \end{lemma}
 
@@ -3971,11 +3977,12 @@ $B^s_{p,q,1}[0, 1] \subseteq L_r[0, 1]$.
 \leanok
 The conditional expectations form a projection scheme of bound $1$ in $L_1$
 (\Cref{def:filtration-scheme}) with dense approximants (\Cref{lem:haar-density}), so they converge
-(\Cref{lem:lebesgue}). Under the hypotheses on the coefficients every $E[f \mid \mathcal{F}_N]$
-vanishes, by \Cref{lem:dyadic-condexp} and \Cref{lem:haar-martingale}, so $\|f\|_1 = 0$. The
+(\Cref{lem:lebesgue}). Under the hypotheses on the coefficients every
+$\mathbb E[f \mid \mathcal{F}_N]$ vanishes, by \Cref{lem:dyadic-condexp} and
+\Cref{lem:haar-martingale}, so $\|f\|_1 = 0$. The
 convergence in $L_1$ is convergence in measure, and \Cref{lem:telescoping-fatou} with $r = p$
 applies to the martingale differences (\Cref{def:haar-level-norm}). Finally
-$E[f \mid \mathcal{F}_k]$ is $\mathcal{F}_k$-measurable and lies in $L_p$
+$\mathbb E[f \mid \mathcal{F}_k]$ is $\mathcal{F}_k$-measurable and lies in $L_p$
 (\Cref{lem:steps-into-l1}).
 \end{proof}
 
@@ -4064,9 +4071,9 @@ $\varphi_0, \dots, \varphi_{N-1}$ is $\mathcal{F}_l$-measurable.
   lem:haar-martingale-l1, def:haar-level-norm, lem:lp-rho-triangle, lem:complexity-couple}
 Let $k \in \N$ and $0 \leq i \leq 2^k$.
 \begin{enumerate}
-  \item For every integrable $f$, $S_{2^k} f = E[f \mid \mathcal{F}_k]$ and
+  \item For every integrable $f$, $S_{2^k} f = \mathbb E[f \mid \mathcal{F}_k]$ and
   \[
-    f - S_{2^k + i} f = \bigl(f - E[f \mid \mathcal{F}_{k+1}]\bigr) +
+    f - S_{2^k + i} f = \bigl(f - \mathbb E[f \mid \mathcal{F}_{k+1}]\bigr) +
     \sum_{i \leq m < 2^k} \langle f, h_{k,m} \rangle h_{k,m} .
   \]
   \item For every integrable $f$, $\|f - S_{2^k + i} f\|_p^p \leq \sum_{j \geq 0} H_{k+j}(f)^p$.
@@ -4079,7 +4086,7 @@ Let $k \in \N$ and $0 \leq i \leq 2^k$.
 \leanok
 By induction on $k$ with \Cref{lem:dyadic-condexp} and \Cref{lem:haar-martingale}. The part of
 the Haar sum of level $k$ has quasi-norm at most $H_k(f)$ (\Cref{lem:haar-level}), and
-$\|f - E[f \mid \mathcal{F}_{k+1}]\|_p^p \leq \sum_{j \geq 1} H_{k+j}(f)^p$
+$\|f - \mathbb E[f \mid \mathcal{F}_{k+1}]\|_p^p \leq \sum_{j \geq 1} H_{k+j}(f)^p$
 (\Cref{lem:haar-martingale-l1}). The last claim is (3) of \Cref{lem:complexity-couple}.
 \end{proof}
 
@@ -4361,10 +4368,10 @@ $W$ serves. For $r = 1$, $\psi_1$ is the Haar function.
   \item The multiwavelets are orthonormal in $L_2[0,1]$.
   \item They have $r$ vanishing moments: $\int_0^1 \psi_i(x) x^l \, dx = 0$ for $l < r$.
   \item Every $u \in W$ is $u = \sum_i \langle u, \psi_i \rangle \psi_i$.
-  \item For $1 \leq p \leq \infty$ there are $K, M$ with
+  \item For $1 \leq p \leq \infty$ there are $C, M$ with
   \[
-    \|\beta\|_{\ell_p} \leq K \Bigl\| \sum_i \beta_i \psi_i \Bigr\|_{L_p[0,1]}
-    \leq K M \|\beta\|_{\ell_p}
+    \|\beta\|_{\ell_p} \leq C \Bigl\| \sum_i \beta_i \psi_i \Bigr\|_{L_p[0,1]}
+    \leq C M \|\beta\|_{\ell_p}
   \]
   for all $\beta \in \C^r$.
 \end{enumerate}
@@ -4416,10 +4423,10 @@ moved multiwavelet is a polynomial on each half, so $\int_{I_{k,m}} (P_{k+1} g -
 \leanok
 \uses{lem:multiwavelet-details, lem:multiwavelets, lem:dyadic-normalising-factor,
   lem:pp-bookkeeping}
-Let $1 \leq p < \infty$. There are $K, M$ with
+Let $1 \leq p < \infty$. There are $C, M$ with
 \[
   2^{k(1/2 - 1/p)} \bigl\| (\langle g, \psi_{k,m,i} \rangle)_{m,i} \bigr\|_{\ell_p}
-  \leq K \|P_{k+1} g - P_k g\|_p
+  \leq C \|P_{k+1} g - P_k g\|_p
 \]
 and
 \[
@@ -4477,8 +4484,8 @@ Let $r \geq 1$. For $0 \leq j \leq r$ let
 \[
   B_j(x) = \frac{1}{(r-1)!} \sum_{l = 0}^{j} (-1)^l \binom{r}{l} (x - l)^{r-1} .
 \]
-The cardinal B-spline of order $r$ is $N_r(x) = B_j(x)$ for $x \in [j, j+1)$, $0 \leq j < r$, and
-$N_r(x) = 0$ for $x \notin [0, r)$.
+The cardinal B-spline of order $r$ is $M_r(x) = B_j(x)$ for $x \in [j, j+1)$, $0 \leq j < r$, and
+$M_r(x) = 0$ for $x \notin [0, r)$.
 \end{definition}
 
 \begin{lemma}[The pieces of the B-spline]
@@ -4501,8 +4508,8 @@ with step $1$ at $0$ of the polynomial $t \mapsto (z - t)^{r-1}$ of degree $< r$
 (\Cref{lem:iter-diff-poly}, here directly Mathlib's statement for the step $1$).
 \end{proof}
 
-So consecutive pieces of $N_r$, including the zero pieces outside $[0, r)$, agree to order $r - 2$
-at the knots: $N_r$ is a spline of order $r$.
+So consecutive pieces of $M_r$, including the zero pieces outside $[0, r)$, agree to order $r - 2$
+at the knots: $M_r$ is a spline of order $r$.
 
 \begin{lemma}[B-splines on a unit interval]
 \label{lem:bspline-basis}
@@ -4512,7 +4519,7 @@ at the knots: $N_r$ is a spline of order $r$.
   Interval.bsplineBasis, Interval.bsplineBasis_apply}
 \leanok
 \uses{lem:bspline-pieces}
-The $r$ B-splines $N_r(\cdot + j)$, $0 \leq j < r$, restricted to $[0, 1)$ are the polynomials
+The $r$ B-splines $M_r(\cdot + j)$, $0 \leq j < r$, restricted to $[0, 1)$ are the polynomials
 $\beta_j(x) = B_j(x + j)$, and these form a basis of the polynomials of degree $< r$.
 \end{lemma}
 
@@ -4539,9 +4546,9 @@ so the $\beta_j$ span as well.
 Let $r \geq 1$. For every polynomial $P$ of degree $< r$ there are coefficients
 $c_n(P) \in \C$, $n \in \Z$, such that for all $i \in \Z$ and $x \in [i, i+1)$
 \[
-  P(x) = \sum_{j < r} c_{i - j}(P) \, N_r(x - (i - j)) ,
+  P(x) = \sum_{j < r} c_{i - j}(P) \, M_r(x - (i - j)) ,
 \]
-that is, $P = \sum_{n \in \Z} c_n(P) N_r(\cdot - n)$ on $\R$. The coefficients $c_n(P)$ depend
+that is, $P = \sum_{n \in \Z} c_n(P) M_r(\cdot - n)$ on $\R$. The coefficients $c_n(P)$ depend
 linearly on $P$.
 \end{theorem}
 
@@ -4551,7 +4558,7 @@ On $[i, i+1)$ expand $P(\cdot + i)$ in the basis of \Cref{lem:bspline-basis}; le
 coordinate of $\beta_0$ there. Since $\beta_j(x + 1) = \beta_{j+1}(x) - c\, x^{r-1}$ with
 $\beta_r = 0$ and $x^{r-1} = (r-1)! \beta_0$, the coordinate $j + 1$ of $P(\cdot + i + 1)$ is the
 coordinate $j$ of $P(\cdot + i)$. By induction the coordinate $j$ on $[i, i+1)$ is
-$c_{i-j}(P)$, and $\beta_j(x - i) = N_r(x - (i - j))$ there. Coordinates in a basis are linear.
+$c_{i-j}(P)$, and $\beta_j(x - i) = M_r(x - (i - j))$ there. Coordinates in a basis are linear.
 \end{proof}
 
 \begin{lemma}[Coefficients of shifted powers]
@@ -4581,9 +4588,9 @@ coordinate at $\beta_0$ vanishes.
 \section{Dyadic splines}
 
 In this section $I_{k,n} = [n 2^{-k}, (n+1) 2^{-k})$ are the dyadic intervals and $V_k$ the space
-of piecewise polynomials of level $k$ and degree $< r$ (\Cref{def:pp-scheme}). $N_r$ is the
+of piecewise polynomials of level $k$ and degree $< r$ (\Cref{def:pp-scheme}). $M_r$ is the
 cardinal B-spline of order $r$ with the pieces $B_j$ (\Cref{def:bspline}), and $c_n(P)$ are the
-coefficients of a polynomial $P$ in Marsden's identity $P = \sum_n c_n(P) N_r(\cdot - n)$
+coefficients of a polynomial $P$ in Marsden's identity $P = \sum_n c_n(P) M_r(\cdot - n)$
 (\Cref{thm:marsden}).
 
 \begin{lemma}[Spline joins]
@@ -4628,7 +4635,7 @@ $n \geq 1$.
 \uses{def:spline-space, lem:bspline-pieces}
 Let $k \in \N$ and $n \in \Z$.
 \begin{enumerate}
-  \item On $I_{k,m}$, $m \in \N$, the B-spline $N_r(2^k x - n)$ is the polynomial
+  \item On $I_{k,m}$, $m \in \N$, the B-spline $M_r(2^k x - n)$ is the polynomial
   $B_{m-n}(2^k x - n)$ if $0 \leq m - n \leq r$ and $0$ otherwise.
   \item These pieces have spline joins at every knot $m 2^{-k}$, $m \geq 1$.
 \end{enumerate}
@@ -4690,25 +4697,25 @@ $0 \leq (x + ih - \xi)_+ \leq mh$ for $i \leq m$, and $\sum_i \binom{m}{i} = 2^m
 \leanok
 \uses{def:spline-space, lem:interval-nikolskii, lem:pp-local, lem:iter-diff-poly,
   lem:spline-inverse-tools}
-There is a constant $K < \infty$, depending only on $r$ and $p$, with the following properties.
-Let $N \in \N$ and let $u$ agree on $I_{j,m}$, $m < N$, with polynomials $P_m$ of degree $< r$
-such that $P_m - P_{m-1} = c_m (x - \xi_m)^{r-1}$, $\xi_m = m 2^{-j}$, for $0 < m < N$; let
+There is a constant $\tilde C < \infty$, depending only on $r$ and $p$, with the following
+properties. Let $N \in \N$ and let $u$ agree on $I_{j,m}$, $m < N$, with polynomials $P_m$ of degree
+$< r$ such that $P_m - P_{m-1} = c_m (x - \xi_m)^{r-1}$, $\xi_m = m 2^{-j}$, for $0 < m < N$; let
 $m_n = \int_{I_{j,n}} |u|^p$, and let $0 \leq h \leq 2^{-j}$. For a spline in $S_j$, $N = 2^j$.
 \begin{enumerate}
   \item For $x \geq 0$ with $x + rh < N 2^{-j}$ and $n_0 = \lfloor 2^j x \rfloor$,
   \[
     \Delta_h^r u(x) = \sum_{n_0 < m \leq n_0 + r} c_m \, \Delta_h^r (\cdot - \xi_m)_+^{r-1}(x) .
   \]
-  \item $|c_m| 2^{-j(r-1)} \leq K 2^{j/p} (m_m^{1/p} + m_{m-1}^{1/p})$ for $0 < m < N$.
+  \item $|c_m| 2^{-j(r-1)} \leq \tilde C 2^{j/p} (m_m^{1/p} + m_{m-1}^{1/p})$ for $0 < m < N$.
   \item Let $k \leq r$, let $x \geq 0$ with $x + kh < N 2^{-j}$ and $n_0 = \lfloor 2^j x \rfloor$.
   Then (1) holds for $\Delta_h^k$ with the piece added,
   $\Delta_h^k u(x) = \Delta_h^k P_{n_0}(x) +
   \sum_{n_0 < m \leq n_0 + r} c_m \, \Delta_h^k (\cdot - \xi_m)_+^{r-1}(x)$, and every jump term
-  is at most $2 \cdot 2^k k^{r-1} K (2^j h)^{r-1} 2^{j/p} (\sum_{l \leq r} m_{n_0+l})^{1/p}$.
+  is at most $2 \cdot 2^k k^{r-1} \tilde C (2^j h)^{r-1} 2^{j/p} (\sum_{l \leq r} m_{n_0+l})^{1/p}$.
 \end{enumerate}
 \end{lemma}
 
-The constant $K$ is the constant of the Nikolskii inequality for polynomials of degree $< r$
+The constant $\tilde C$ is the constant of the Nikolskii inequality for polynomials of degree $< r$
 (\Cref{lem:interval-nikolskii}), applied to the pieces on $I_{j,m}$ and on the doubled interval
 of $I_{j,m-1}$.
 
@@ -4755,7 +4762,7 @@ $2^j h \leq 2^{-(k-j)}$.
 
 \section{A spline quasi-interpolant}
 
-In this section $N_r$ is the cardinal B-spline of order $r$ (\Cref{def:bspline}), $c_n(P)$ are
+In this section $M_r$ is the cardinal B-spline of order $r$ (\Cref{def:bspline}), $c_n(P)$ are
 the coefficients of Marsden's identity (\Cref{thm:marsden}), $I_{k,n}$ are the dyadic intervals,
 $\Pi_J g$ is the local projection of $g$ on a dyadic interval $J$ (\Cref{def:loc-proj}), and $S_k$
 is the space of splines of order $r$ and level $k$ (\Cref{def:spline-space}).
@@ -4768,11 +4775,11 @@ is the space of splines of order $r$ and level $k$ (\Cref{def:spline-space}).
 \leanok
 \uses{thm:marsden, def:loc-proj, lem:bspline-dyadic}
 Let $r \geq 1$ and $k, N \in \N$. For $-r < n < N$ let $J(n) = I_{k, \max(n, 0)}$, an interval of
-the support of $N_r(2^k x - n)$ in $[0, \infty)$, and let $\lambda_n(g) = c_n(\tilde P)$ be the
+the support of $M_r(2^k x - n)$ in $[0, \infty)$, and let $\lambda_n(g) = c_n(\tilde P)$ be the
 coefficient of \Cref{thm:marsden} of the rescaled local projection
 $\tilde P(y) = \Pi_{J(n)} g(y 2^{-k})$. The quasi-interpolant is
 \[
-  Q_k g(x) = \sum_{-r < n < N} \lambda_n(g) \, N_r(2^k x - n) ,
+  Q_k g(x) = \sum_{-r < n < N} \lambda_n(g) \, M_r(2^k x - n) ,
 \]
 with spline joins at every knot by \Cref{lem:bspline-dyadic}. On $[0, 1)$, $N = 2^k$, it is a
 spline of order $r$ and level $k$.
@@ -4805,7 +4812,8 @@ $\lambda_n(g) = c_n(T(\cdot 2^{-k}))$. (2) The coordinates in the B-spline basis
 are linear functionals on a space of dimension $r$, hence bounded by $C_b \|\cdot\|_{L_p[0,1]}$;
 by the coordinate consistency of \Cref{thm:marsden}, $\lambda_n(g)$ is such a coordinate of
 $\tilde P(\cdot + \max(n, 0))$, whose norm on $[0, 1]$ is $2^{k/p} \|\Pi_{J(n)} g\|_{L_p(J(n))}
-\leq 2^{k/p} r M^2 \|g\|_{L_p(J(n))}$. With $|N_r| \leq M_N$ and $|I_{k,i}| = 2^{-k}$ this gives (2).
+\leq 2^{k/p} r M^2 \|g\|_{L_p(J(n))}$. With $|M_r| \leq C_M$ and
+$|I_{k,i}| = 2^{-k}$ this gives (2).
 \end{proof}
 
 \begin{theorem}[The quasi-interpolant reproduces splines]
@@ -4816,7 +4824,7 @@ $\tilde P(\cdot + \max(n, 0))$, whose norm on $[0, 1]$ is $2^{k/p} \|\Pi_{J(n)} 
 \uses{lem:quasi-interp, lem:spline-coef-pieces, lem:loc-proj}
 Let $r \geq 1$ and $k \in \N$. Then $Q_k s = s$ for every $s \in S_k$, with $N = 2^k$. In
 particular, every spline $s \in S_k$ is a combination
-$s = \sum_{-r < n < 2^k} \lambda_n(s) N_r(2^k x - n)$ of the B-splines that meet $[0, 1)$.
+$s = \sum_{-r < n < 2^k} \lambda_n(s) M_r(2^k x - n)$ of the B-splines that meet $[0, 1)$.
 \end{theorem}
 
 \begin{proof}
@@ -5143,20 +5151,20 @@ bound $\sigma \cdot \sigma^m M$.
 \lean{Interval.DiffBound, Interval.exists_diffBound}
 \leanok
 \uses{lem:poly-diff-deriv, lem:interval-nikolskii}
-Let $1 \leq p < \infty$ and $r, m \in \N$. There is $K$ such that for every polynomial $P$ of
+Let $1 \leq p < \infty$ and $r, m \in \N$. There is $D$ such that for every polynomial $P$ of
 degree $< r$, all $u \in \R$, $L > 0$, $t \geq 0$ and $x$ with $u \leq x$ and
 $x + mt \leq u + 2L$,
 \[
-  |\Delta_t^m P(x)| \leq K \Bigl(\frac{t}{L}\Bigr)^m L^{-1/p} \, \|P\|_{L_p[u, u + L]} .
+  |\Delta_t^m P(x)| \leq D \Bigl(\frac{t}{L}\Bigr)^m L^{-1/p} \, \|P\|_{L_p[u, u + L]} .
 \]
 \end{lemma}
 
 \begin{proof}
 \leanok
 Every linear map of the polynomials of degree $< r$ into themselves, in particular
-$P \mapsto P^{(m)}$, satisfies $|\Phi P(x)| \leq K \|P\|_{L_p[0, 1/2]}$ for $x \in [0, 1]$
+$P \mapsto P^{(m)}$, satisfies $|\Phi P(x)| \leq D \|P\|_{L_p[0, 1/2]}$ for $x \in [0, 1]$
 (\Cref{lem:interval-nikolskii}). With
-\Cref{lem:poly-diff-deriv}, $|\Delta_\sigma^m Q(y)| \leq \sigma^m K \|Q\|_{L_p[0,1/2]}$ for
+\Cref{lem:poly-diff-deriv}, $|\Delta_\sigma^m Q(y)| \leq \sigma^m D \|Q\|_{L_p[0,1/2]}$ for
 $y, y + m\sigma \in [0, 1]$; the substitution $x = u + 2Ly$ rescales.
 \end{proof}
 
@@ -5206,7 +5214,7 @@ If $x + mh$ lies right of the right end of the dyadic interval of $x$, then $|\D
 bounded by the local masses of the $r + 1$ neighbouring pieces, as in the proof of
 \Cref{thm:pp-inverse}; these points form strips of width $\leq rh$ left of the knots. Otherwise
 $x, \dots, x + mh$ lie in one piece $I_{j,n}$, and \Cref{lem:diff-bound} gives
-$|\Delta_h^m u(x)| \leq K (2^j h)^m 2^{j/p} \|u\|_{L_p(I_{j,n})}$. Integrating,
+$|\Delta_h^m u(x)| \leq D (2^j h)^m 2^{j/p} \|u\|_{L_p(I_{j,n})}$. Integrating,
 $\int |\Delta_h^m u|^p \leq C (2^j h + (2^j h)^{mp}) \|u\|_p^p$, and $(2^j h)^{mp} \leq 2^j h$
 since $2^j h \leq 1$ and $mp \geq 1$.
 \end{proof}
@@ -5230,10 +5238,10 @@ spline $u$ of order $r$ and level $j$ on $[0, 1]$ and $0 \leq h \leq 2^{-j}$,
 Let first $mh \leq 2^{-j}$ and $n_0 = \lfloor 2^j x \rfloor$. On $[x, x + mh]$ the spline is the
 piece $Q_{n_0}$ plus jumps $c_l (\cdot - \xi_l)_+^{r-1}$ at knots $\xi_l > x$
 (\Cref{lem:spline-across}). The piece contributes
-$|\Delta_h^m Q_{n_0}(x)| \leq K_m (2^j h)^m 2^{j/p} \|u\|_{L_p(I_{j,n_0})}$ by
+$|\Delta_h^m Q_{n_0}(x)| \leq D_m (2^j h)^m 2^{j/p} \|u\|_{L_p(I_{j,n_0})}$ by
 \Cref{lem:diff-bound}, since $x, x + mh$ lie in the doubled interval of $I_{j, n_0}$. A jump
 contributes $|c_l| \, 2^m (mh)^{r-1}$ (as in \Cref{lem:spline-inverse-tools}), with
-$|c_l| 2^{-j(r-1)} \leq K 2^{j/p} (\dots)^{1/p}$ by \Cref{lem:spline-across}, and
+$|c_l| 2^{-j(r-1)} \leq \tilde C 2^{j/p} (\dots)^{1/p}$ by \Cref{lem:spline-across}, and
 $(2^j h)^{r-1} \leq (2^j h)^m$. So
 $|\Delta_h^m u(x)| \leq C (2^j h)^m 2^{j/p} (\sum_{l \leq r} \int_{I_{j,n_0+l}} |u|^p)^{1/p}$ at
 every point, and integrating gives the claim. For $mh > 2^{-j}$,
@@ -5811,10 +5819,10 @@ for all $j, k \in \N$ and every $a \in V^d_j$.
 \leanok
 Let $0 \leq h \leq 2^{-j}$. Every slice $a_{x,i}$ is a piecewise polynomial of level $j$ on
 $[0, 1]$ (\Cref{def:cube-pp}), so the local estimate in the proof of \Cref{thm:pp-inverse} gives
-$\|\Delta_h^r a_{x,i}\|_{L_p[0, 1 - rh]} \leq 2^r K (r (r + 1) 2^j h)^{1/p} \|a_{x,i}\|_{L_p[0,1]}$,
-with the Nikolskii constant $K$ of \Cref{lem:interval-nikolskii}. Integrating over $x$
-(\Cref{lem:cube-modulus}) gives the same bound for $\Delta^r_{h e_i} a$ on the cube; take the
-supremum over $h \leq 2^{-k}$ and sum over $i$. For $k < j$ use
+$\|\Delta_h^r a_{x,i}\|_{L_p[0, 1 - rh]} \leq 2^r \tilde C (r (r + 1) 2^j h)^{1/p}
+\|a_{x,i}\|_{L_p[0,1]}$, with the Nikolskii constant $\tilde C$ of \Cref{lem:interval-nikolskii}.
+Integrating over $x$ (\Cref{lem:cube-modulus}) gives the same bound for $\Delta^r_{h e_i} a$ on the
+cube; take the supremum over $h \leq 2^{-k}$ and sum over $i$. For $k < j$ use
 $\omega_r(a, t)_p \leq d \, 2^r \|a\|_p$.
 \end{proof}
 
@@ -5846,7 +5854,7 @@ the moduli in the coordinates.
 In this section $Q = [0, 1]^d$, and $\omega_r(f, t)_p = \sum_i \omega_r^{(i)}(f, t)_p$ is the
 modulus in the coordinates (\Cref{def:cube-modulus}). A kernel operator $T$ acts in coordinate
 $i$ as $T^{(i)}$ (\Cref{def:kernel-op}), $Q_k$ is the spline quasi-interpolant built from the
-B-splines $N_r(2^k x - n)$ (\Cref{def:quasi-interp}), and $S_k$ is the space of dyadic splines of
+B-splines $M_r(2^k x - n)$ (\Cref{def:quasi-interp}), and $S_k$ is the space of dyadic splines of
 order $r$ and level $k$ on $[0, 1]$ (\Cref{def:spline-space}).
 
 \begin{lemma}[The quasi-interpolant as a kernel operator]
@@ -5860,7 +5868,7 @@ Let $r \geq 1$.
   \item For every $k \in \N$, the quasi-interpolant $Q_k$ of \Cref{def:quasi-interp} with
   $N = 2^k$ is a kernel operator with index set $\{n \in \Z : -r < n < 2^k\}$: the kernel
   $\kappa_n$ is a combination of the kernels of the local projection on $J(n)$, and
-  $\varphi_n$ is the B-spline $N_r(2^k x - n)$ on $[0, 1)$.
+  $\varphi_n$ is the B-spline $M_r(2^k x - n)$ on $[0, 1)$.
   \item For $1 \leq p < \infty$ there is $C < \infty$ with
   $\|Q_k u\|_{L_p[0,1]} \leq C \|u\|_{L_p[0,1]}$ for every $k \in \N$ and every measurable $u$.
 \end{enumerate}
@@ -5909,7 +5917,7 @@ The tensor quasi-interpolant has the form of $Q_k$ in every coordinate
 Let $r \geq 1$ and $k \in \N$. For a function $g$ on $\R^d$ the following are equivalent:
 \begin{enumerate}
   \item $g$ is a spline of order $r$ and level $k$ in each variable;
-  \item $g$ is a linear combination of products $\prod_{i=1}^d N_r(2^k x_i - n_i)|_{[0,1)}$ of the
+  \item $g$ is a linear combination of products $\prod_{i=1}^d M_r(2^k x_i - n_i)|_{[0,1)}$ of the
     B-splines with $-r < n_i < 2^k$;
   \item $g$ is a linear combination of products $\prod_{i=1}^d u_i(x_i)$ of dyadic splines
     $u_i \in S_k$ of order $r$ on $[0, 1]$.
@@ -5919,7 +5927,7 @@ Let $r \geq 1$ and $k \in \N$. For a function $g$ on $\R^d$ the following are eq
 \begin{proof}
 \leanok
 $Q_k$ reproduces the splines (\Cref{thm:qi-splines}), in particular its functions
-$N_r(2^k x - n)$. So $Q_k^{(i)} g = g$ for a spline $g$ on the cube, and $g$ has the form of $Q_k$
+$M_r(2^k x - n)$. So $Q_k^{(i)} g = g$ for a spline $g$ on the cube, and $g$ has the form of $Q_k$
 in every coordinate (\Cref{lem:kernel-forms}). \Cref{lem:kernel-tensor} gives the equivalence of
 (1) and (2). The B-splines are splines (\Cref{lem:bspline-dyadic}), which gives (2)
 $\Rightarrow$ (3). For the converse, $u_i = Q_k u_i$ is a combination of B-splines, and the
@@ -6268,12 +6276,12 @@ $\Omega$, where only the differences with all their points in $\Omega$ count
   Cube.restrictEuclidean, Cube.extendEuclidean}
 \leanok
 \uses{def:cube, lem:modulus-on-linear-equiv, lem:zero-extension-lp}
-Let $Q_E = [0, 1]^d$ in the Euclidean space $\R^d$. The identity of $\R^d$ carries $Q_E$ onto
-the cube $Q$ of \Cref{def:cube} and Lebesgue measure on $Q_E$ to the cube measure, and
-$\|x\|_\infty \leq \|x\|_2 \leq \sqrt{d} \, \|x\|_\infty \leq 2^d \|x\|_\infty$ for
-$x \in \R^d$. For $1 \leq p \leq \infty$ the restriction $R \colon L_p(\R^d) \to L_p(Q)$,
-$R F = F|_Q$, and the extension by zero $E \colon L_p(Q) \to L_p(\R^d)$ are bounded linear
-operators.
+Let $Q_{\mathrm E} = [0, 1]^d$ in the Euclidean space $\R^d$. The identity of $\R^d$ carries
+$Q_{\mathrm E}$ onto the cube $Q$ of \Cref{def:cube} and Lebesgue measure on $Q_{\mathrm E}$ to the
+cube measure, and $\|x\|_\infty \leq \|x\|_2 \leq \sqrt{d} \, \|x\|_\infty \leq 2^d \|x\|_\infty$
+for $x \in \R^d$. For $1 \leq p \leq \infty$ the restriction $R \colon L_p(\R^d) \to L_p(Q)$,
+$R F = F|_Q$, and the extension by zero $\operatorname{Ext} \colon L_p(Q) \to L_p(\R^d)$ are bounded
+linear operators.
 \end{definition}
 
 \begin{lemma}[Restriction and extension by zero]
@@ -6285,17 +6293,18 @@ operators.
 \uses{def:euclidean-cube, lem:indicator-lp}
 Let $1 \leq p \leq \infty$, $g \in L_p(Q)$ and $F, G \in L_p(\R^d)$.
 \begin{enumerate}
-  \item $R(E g) = g$.
-  \item $\mathbf 1_{Q_E} E(R F) = \mathbf 1_{Q_E} F$.
-  \item $\|R F\|_p = \|\mathbf 1_{Q_E} F\|_p$ and $\|E g\|_p = \|g\|_p$.
-  \item $\mathbf 1_{Q_E} F = \mathbf 1_{Q_E} G$ implies $R F = R G$.
+  \item $R(\operatorname{Ext} g) = g$.
+  \item $\mathbf 1_{Q_{\mathrm E}} \operatorname{Ext}(R F) = \mathbf 1_{Q_{\mathrm E}} F$.
+  \item $\|R F\|_p = \|\mathbf 1_{Q_{\mathrm E}} F\|_p$ and $\|\operatorname{Ext} g\|_p = \|g\|_p$.
+  \item $\mathbf 1_{Q_{\mathrm E}} F = \mathbf 1_{Q_{\mathrm E}} G$ implies $R F = R G$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \leanok
 \uses{lem:indicator-lp-eq-iff}
-$R F = F$ and $E g = g$ almost everywhere on the cube, and $E g = 0$ outside of it.
+$R F = F$ and $\operatorname{Ext} g = g$ almost everywhere on the cube, and
+$\operatorname{Ext} g = 0$ outside of it.
 \end{proof}
 
 \begin{lemma}[The Euclidean and the isotropic modulus on the cube]
@@ -6304,11 +6313,11 @@ $R F = F$ and $E g = g$ almost everywhere on the cube, and $E g = 0$ outside of 
 \leanok
 \uses{def:euclidean-cube, def:iso-modulus, def:rd-modulus-on}
 Let $1 \leq p \leq \infty$, $r, k \in \N$ and $F \in L_p(\R^d)$, and let
-$\omega_r(F, t, Q_E)_p$ be the modulus on $Q_E$ for the Euclidean norm
+$\omega_r(F, t, Q_{\mathrm E})_p$ be the modulus on $Q_{\mathrm E}$ for the Euclidean norm
 (\Cref{def:rd-modulus-on}). Then
 \begin{align*}
-  \omega_r(F, 2^{-k}, Q_E)_p &\leq \omega^{\mathrm{iso}}_r(R F, 2^{-k})_p , \\
-  \omega^{\mathrm{iso}}_r(R F, 2^{-(k+d)})_p &\leq \omega_r(F, 2^{-k}, Q_E)_p .
+  \omega_r(F, 2^{-k}, Q_{\mathrm E})_p &\leq \omega^{\mathrm{iso}}_r(R F, 2^{-k})_p , \\
+  \omega^{\mathrm{iso}}_r(R F, 2^{-(k+d)})_p &\leq \omega_r(F, 2^{-k}, Q_{\mathrm E})_p .
 \end{align*}
 \end{lemma}
 
@@ -6328,19 +6337,20 @@ class of the function on the cube.
 \uses{def:euclidean-cube, def:iso-modulus, lem:modnorm-on}
 Let $1 \leq p \leq \infty$, $r \in \N$, $s \geq 0$, $1 \leq q \leq \infty$ and
 $F \in L_p(\R^d)$, and let
-$N_{Q_E}(F) = \|F\|_{L_p(Q_E)} + \|(2^{ks} \omega_r(F, 2^{-k}, Q_E)_p)_k\|_{\ell_q}$. Then
+$\mathcal B_{Q_{\mathrm E}}(F) = \|F\|_{L_p(Q_{\mathrm E})}
++ \|(2^{ks} \omega_r(F, 2^{-k}, Q_{\mathrm E})_p)_k\|_{\ell_q}$. Then
 \[
-  N_{Q_E}(F) \leq \|R F\|_p
+  \mathcal B_{Q_{\mathrm E}}(F) \leq \|R F\|_p
     + \bigl\|\bigl(2^{ks} \omega^{\mathrm{iso}}_r(R F, 2^{-k})_p\bigr)_k\bigr\|_{\ell_q}
-  \leq \bigl(1 + 2^{ds} (d \, 2^r + 1)\bigr) N_{Q_E}(F) .
+  \leq \bigl(1 + 2^{ds} (d \, 2^r + 1)\bigr) \mathcal B_{Q_{\mathrm E}}(F) .
 \]
 \end{proposition}
 
 \begin{proof}
 \leanok
 \uses{lem:euclidean-cube-moduli, lem:lq-basic, lem:euclidean-cube-transport, lem:iso-modulus}
-By \Cref{lem:euclidean-cube-transport}, $\|R F\|_p = \|F\|_{L_p(Q_E)}$. The first bound is the
-first comparison of \Cref{lem:euclidean-cube-moduli}. For the second, the isotropic modulus at
+By \Cref{lem:euclidean-cube-transport}, $\|R F\|_p = \|F\|_{L_p(Q_{\mathrm E})}$. The first bound is
+the first comparison of \Cref{lem:euclidean-cube-moduli}. For the second, the isotropic modulus at
 level $k + d$ is at most the Euclidean one at level $k$, the first $d$ levels are at most
 $2^r \|R F\|_p$ (\Cref{lem:iso-modulus}), and a shift by $d$ levels costs the factor $2^{ds}$
 (\Cref{lem:lq-basic}).
@@ -6354,21 +6364,22 @@ $2^r \|R F\|_p$ (\Cref{lem:iso-modulus}), and a shift by $d$ levels costs the fa
 \uses{thm:iso-besov, prop:euclidean-cube-norms, thm:modulus-coincidence}
 Let $1 \leq p < \infty$, $1 \leq q \leq \infty$, $r \geq 1$ and $F \in L_p(\R^d)$, and for
 $s \geq 0$ let
-$N_{Q_E}(F) = \|F\|_{L_p(Q_E)} + \|(2^{ks} \omega_r(F, 2^{-k}, Q_E)_p)_k\|_{\ell_q}$.
+$\mathcal B_{Q_{\mathrm E}}(F) = \|F\|_{L_p(Q_{\mathrm E})}
++ \|(2^{ks} \omega_r(F, 2^{-k}, Q_{\mathrm E})_p)_k\|_{\ell_q}$.
 \begin{enumerate}
   \item For $0 \leq s < r - 1 + 1/p$, $R F$ lies in the approximation space $A^s_q$ of the
-    tensor splines of order $r$ if and only if $N_{Q_E}(F) < \infty$.
+    tensor splines of order $r$ if and only if $\mathcal B_{Q_{\mathrm E}}(F) < \infty$.
   \item For $s \geq 0$ there is $C < \infty$, independent of $F$, with
-    $\|R F\|^{\mathrm{dy}}_{A^s_q} \leq C \, N_{Q_E}(F)$.
+    $\|R F\|^{\mathrm{dy}}_{A^s_q} \leq C \, \mathcal B_{Q_{\mathrm E}}(F)$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
 \leanok
-By \Cref{prop:euclidean-cube-norms} the quasi-norm $N_{Q_E}(F)$ and the isotropic quasi-norm of
-$R F$ are equivalent. Part (1) is then part (2) of \Cref{thm:iso-besov}; part (2) is Jackson's
-direction of \Cref{thm:modulus-coincidence} for the isotropic modulus, which holds for every
-$s \geq 0$.
+By \Cref{prop:euclidean-cube-norms} the quasi-norm $\mathcal B_{Q_{\mathrm E}}(F)$ and the isotropic
+quasi-norm of $R F$ are equivalent. Part (1) is then part (2) of \Cref{thm:iso-besov}; part (2) is
+Jackson's direction of \Cref{thm:modulus-coincidence} for the isotropic modulus, which holds for
+every $s \geq 0$.
 \end{proof}
 
 \chapter{Besov spaces on \texorpdfstring{$\R^d$}{R\^{}d}}
@@ -6404,13 +6415,13 @@ ball of radius $2$ and $0$ outside the ball of radius $4$.
 \leanok
 \uses{def:lp-kernels, lem:conv-op, def:comap}
 Let $1 \leq p < \infty$. The band-limited class of level $k \in \N$ is
-$E_k = \{ g \in L_p : \Theta_k * g = g \}$. The band-limited scheme has $A_0 = \{0\}$ and
-$A_n = E_{\lfloor \log_2 n \rfloor}$ for $n \geq 1$.
+$\Pi_k = \{ g \in L_p : \Theta_k * g = g \}$. The band-limited scheme has $A_0 = \{0\}$ and
+$A_n = \Pi_{\lfloor \log_2 n \rfloor}$ for $n \geq 1$.
 \end{definition}
 
 On the Fourier side $\Theta_k * g = g$ says $\widehat g = \widehat{\Theta_k} \widehat g$: the
 spectrum of $g$ lies in the ball of radius $2^{k+2}$, and every $g$ with spectrum in the ball of
-radius $2^{k+1}$ belongs to $E_k$. These are the functions of exponential type of
+radius $2^{k+1}$ belongs to $\Pi_k$. These are the functions of exponential type of
 \cite{Nikolskii}, described by a kernel, so that the definition works in every $L_p$ without
 distributions.
 
@@ -6421,15 +6432,15 @@ distributions.
 \uses{def:band-space, thm:kernel-identities}
 Let $1 \leq p < \infty$.
 \begin{enumerate}
-  \item Every $E_k$ is a closed complex linear subspace of $L_p$, and $E_k \subseteq E_{k+1}$
+  \item Every $\Pi_k$ is a closed complex linear subspace of $L_p$, and $\Pi_k \subseteq \Pi_{k+1}$
   for every $k \in \N$.
-  \item The band-limited scheme is an approximation scheme with $A_{2^k} = E_k$.
+  \item The band-limited scheme is an approximation scheme with $A_{2^k} = \Pi_k$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \leanok
-$E_k$ is the kernel of $T_{\Theta_k} - I$. For $g \in E_k$,
+$\Pi_k$ is the kernel of $T_{\Theta_k} - I$. For $g \in \Pi_k$,
 $\Theta_{k+1} * g = \Theta_{k+1} * (\Theta_k * g) = (\Theta_{k+1} * \Theta_k) * g
 = \Theta_k * g = g$ by \Cref{lem:conv-op} and \Cref{thm:kernel-identities}. The last claim is
 \Cref{def:comap}.
@@ -6439,11 +6450,11 @@ $\Theta_{k+1} * g = \Theta_{k+1} * (\Theta_k * g) = (\Theta_{k+1} * \Theta_k) * 
 
 In this section $L_p = L_p(V)$, $\Phi$ is the Littlewood--Paley kernel with the dilations
 $\Phi_J(x) = 2^{Jn} \Phi(2^J x)$, and $\psi_0 = \Phi_0$, $\psi_j = \Phi_j - \Phi_{j-1}$ for
-$j \geq 1$ (\Cref{def:lp-kernels}). $E_k$ is the band-limited class of level $k$, and $A^s_q$ and
+$j \geq 1$ (\Cref{def:lp-kernels}). $\Pi_k$ is the band-limited class of level $k$, and $A^s_q$ and
 $\|f\|^{\mathrm{dy}}_{A^s_q} = \|f\|_p + \|(2^{ks} E_{2^k}(f))_k\|_{\ell_q}$ are the approximation
 space and the dyadic quasi-norm of the band-limited scheme (\Cref{def:band-space},
 \Cref{def:approx-space}, \Cref{def:dyadic-norm}), where $E_n(f) = \inf_{g \in A_n} \|f - g\|_p$,
-so $E_{2^k}(f) = \inf_{g \in E_k} \|f - g\|_p$.
+so $E_{2^k}(f) = \inf_{g \in \Pi_k} \|f - g\|_p$.
 
 \begin{definition}[Littlewood--Paley blocks]
 \label{def:lp-blocks}
@@ -6485,9 +6496,9 @@ claim apply \Cref{lem:weighted-blocks}(1).
 \uses{lem:lp-blocks, lem:band-space, thm:kernel-identities}
 Let $1 \leq p < \infty$, $f \in L_p$ and $i, j \in \N$.
 \begin{enumerate}
-  \item $\Delta_j f \in E_j$.
-  \item If $j \geq i + 3$, then $\Delta_j g = 0$ for every $g \in E_i$, and
-  $\|\Delta_j f\|_p \leq 2 \|\Phi\|_1 \inf_{g \in E_i} \|f - g\|_p$.
+  \item $\Delta_j f \in \Pi_j$.
+  \item If $j \geq i + 3$, then $\Delta_j g = 0$ for every $g \in \Pi_i$, and
+  $\|\Delta_j f\|_p \leq 2 \|\Phi\|_1 \inf_{g \in \Pi_i} \|f - g\|_p$.
 \end{enumerate}
 \end{lemma}
 
@@ -6495,7 +6506,7 @@ Let $1 \leq p < \infty$, $f \in L_p$ and $i, j \in \N$.
 \leanok
 $\Theta_j * (\psi_j * f) = (\Theta_j * \psi_j) * f = \psi_j * f$ and
 $\psi_j * g = \psi_j * (\Theta_i * g) = (\psi_j * \Theta_i) * g = 0$ by
-\Cref{thm:kernel-identities}. Hence $\Delta_j f = \Delta_j (f - g)$ for $g \in E_i$, and
+\Cref{thm:kernel-identities}. Hence $\Delta_j f = \Delta_j (f - g)$ for $g \in \Pi_i$, and
 \Cref{lem:lp-blocks} bounds it by $2 \|\Phi\|_1 \|f - g\|_p$.
 \end{proof}
 
@@ -6521,7 +6532,7 @@ scheme. Let $f \in L_p$.
 
 \begin{proof}
 \leanok
-By \Cref{lem:lp-blocks-band}, $\Delta_j f \in E_j = A_{2^j}$, and by \Cref{lem:lp-blocks} a
+By \Cref{lem:lp-blocks-band}, $\Delta_j f \in \Pi_j = A_{2^j}$, and by \Cref{lem:lp-blocks} a
 finite Littlewood--Paley quasi-norm makes $f = \sum_j \Delta_j f$ a block decomposition, so
 \Cref{thm:block-decomposition} gives the first inequality. For the second, apply
 \Cref{lem:weighted-blocks}(2) with $M = 3$ and $C = 2\|\Phi\|_1$ (\Cref{lem:lp-blocks},
@@ -6535,7 +6546,7 @@ With the Besov space $\Besov{s}{p}{q}(V)$ defined through Littlewood--Paley bloc
 
 In this section $V$ is a finite-dimensional real inner product space of dimension $n$ with
 Lebesgue measure and $L_p = L_p(V)$; some statements allow an additive Haar measure on a normed
-space instead. $K * f$ is the convolution of \Cref{ch:fourier-rd}, and
+space instead. $\kappa * f$ is the convolution of \Cref{ch:fourier-rd}, and
 $\Phi_\lambda(x) = \lambda^n \Phi(\lambda x)$ is the dilation of $\Phi$ by $\lambda$
 (\Cref{lem:dilate}).
 
@@ -6559,14 +6570,14 @@ $\omega_r(f, t)_p = \sup_{\|h\| \leq t} \|\Delta_h^r f\|_p$.
   Rd.measurable_enorm_higherDiff_uncurry}
 \leanok
 \uses{def:rd-modulus, lem:conv-assoc, lem:dilate}
-Let $1 \leq p < \infty$, $f \in L_p$, $K \in L_1$, $\Phi : V \to \C$, $h, c \in V$, $m, r \in \N$
-and $\lambda > 0$. Then:
+Let $1 \leq p < \infty$, $f \in L_p$, $\kappa \in L_1$, $\Phi : V \to \C$, $h, c \in V$,
+$m, r \in \N$ and $\lambda > 0$. Then:
 \begin{enumerate}
   \item $\Delta_h^r (f(\cdot + c)) = (\Delta_h^r f)(\cdot + c)$ and
     $\Delta_{mh} f = \sum_{i<m} (\Delta_h f)(\cdot + i h)$;
   \item $\|f(\cdot + c)\|_p = \|f\|_p$ and $\|\Delta_h^r f\|_p \leq 2^r \|f\|_p$;
-  \item $\Delta_h^r K$ is integrable, and $\Delta_h^r (K * f) = (\Delta_h^r K) * f$ almost
-    everywhere;
+  \item $\Delta_h^r \kappa$ is integrable, and $\Delta_h^r (\kappa * f) = (\Delta_h^r \kappa) * f$
+    almost everywhere;
   \item $\Delta_h^r (\Phi_\lambda) = (\Delta_{\lambda h}^r \Phi)_\lambda$;
   \item $\Delta_{-h}^r f(x) = (-1)^r \Delta_h^r f(x - r h)$ for every $x \in V$;
   \item for every measurable $u : V \to \C$, $(x, v) \mapsto |\Delta_v^r u(x)|$ is measurable on
@@ -6577,8 +6588,9 @@ and $\lambda > 0$. Then:
 \begin{proof}
 \leanok
 Parts (1) and (4) follow by induction on $r$, and (2) holds since translations preserve Lebesgue
-measure. For (3), $(K * f)(x + c) = (K(\cdot + c) * f)(x)$ by the substitution $y \mapsto y + c$,
-and \Cref{lem:conv-assoc} gives the linearity in the kernel. Part (5) reflects the sum of
+measure. For (3), $(\kappa * f)(x + c) = (\kappa(\cdot + c) * f)(x)$ by the substitution
+$y \mapsto y + c$, and \Cref{lem:conv-assoc} gives the linearity in the kernel. Part (5) reflects
+the sum of
 \Cref{def:rd-modulus} at $l \mapsto r - l$, with $(-1)^r (-1)^{r-l} = (-1)^l$, and in (6) that
 sum is a finite sum of measurable functions of $(x, v)$.
 \end{proof}
@@ -6627,15 +6639,15 @@ $m = \lfloor c \rfloor + 1 \leq 1 + c$.
 \lean{Rd.lpModulus_convLp_le}
 \leanok
 \uses{lem:rd-differences, thm:young}
-Let $1 \leq p < \infty$, $r, k \in \N$, $B \geq 0$ and $K \in L_1$ with
-$\|\Delta_v^r K\|_1 \leq B$ for all $\|v\| \leq 2^{-k}$. Then
-$\omega_r(K * h, 2^{-k})_p \leq B \, \|h\|_p$ for every $h \in L_p$.
+Let $1 \leq p < \infty$, $r, k \in \N$, $B \geq 0$ and $\kappa \in L_1$ with
+$\|\Delta_v^r \kappa\|_1 \leq B$ for all $\|v\| \leq 2^{-k}$. Then
+$\omega_r(\kappa * h, 2^{-k})_p \leq B \, \|h\|_p$ for every $h \in L_p$.
 \end{lemma}
 
 \begin{proof}
 \leanok
-$\Delta_v^r (K * h) = (\Delta_v^r K) * h$ almost everywhere by \Cref{lem:rd-differences}, and
-Young's inequality gives $\|\Delta_v^r (K * h)\|_p \leq \|\Delta_v^r K\|_1 \|h\|_p$.
+$\Delta_v^r (\kappa * h) = (\Delta_v^r \kappa) * h$ almost everywhere by \Cref{lem:rd-differences},
+and Young's inequality gives $\|\Delta_v^r (\kappa * h)\|_p \leq \|\Delta_v^r \kappa\|_1 \|h\|_p$.
 \end{proof}
 
 \begin{lemma}[The modulus at small scales]
@@ -6786,9 +6798,9 @@ at most the modulus of $G$ on $V$ (\Cref{lem:rd-modulus-on}).
   Rd.modNormOn_finsetSum_le}
 \leanok
 \uses{def:rd-modulus-on, lem:rd-modulus-on}
-On a measurable set $\Omega$, $N_\Omega(G) = \|G\|_{L_p(\Omega)} + \|(2^{ks} \omega_r(G, 2^{-k},
-\Omega)_p)_k\|_{\ell_q}$ vanishes at $0$, is homogeneous and, for $q \geq 1$, subadditive, also
-for finite sums.
+On a measurable set $\Omega$, $\mathcal B_\Omega(G) = \|G\|_{L_p(\Omega)} + \|(2^{ks} \omega_r(G,
+2^{-k}, \Omega)_p)_k\|_{\ell_q}$ vanishes at $0$, is homogeneous and, for $q \geq 1$, subadditive,
+also for finite sums.
 \end{lemma}
 
 \begin{proof}
@@ -6805,7 +6817,7 @@ $L_p$ and $\ell_q$ norms.
 \uses{def:rd-modulus-on, lem:modnorm-on}
 If $U$ and $U'$ agree up to a null set, so do their step sets $U_{rh}$ and $U'_{rh}$, and
 $\omega_r(f, t, U)_p = \omega_r(f, t, U')_p$, $1_U f = 1_{U'} f$ in $L_p$ and
-$N_U(f) = N_{U'}(f)$.
+$\mathcal B_U(f) = \mathcal B_{U'}(f)$.
 \end{lemma}
 
 \begin{proof}
@@ -6869,9 +6881,9 @@ measure $\mu$, let $a \in V$, $L > 0$ and $A x = a + L x$, and let $1 \leq p \le
     \omega_r(f \circ A, t, A^{-1}U)_p \leq L^{-n/p} \, \omega_r(f, L t, U)_p .
   \]
   \item For measurable $U$, $r \in \N$, $s \geq 0$ and $1 \leq q \leq \infty$ there is
-  $C < \infty$ with $N_{A^{-1}U}(G \circ A) \leq C \, N_U(G)$ for every $G \in L_p(\mu)$, with
-  the intrinsic quasi-norms
-  $N_U(G) = \|G\|_{L_p(U)} + \|(2^{ks} \omega_r(G, 2^{-k}, U)_p)_k\|_{\ell_q}$ of
+  $C < \infty$ with $\mathcal B_{A^{-1}U}(G \circ A) \leq C \, \mathcal B_U(G)$ for every $G \in
+  L_p(\mu)$, with the intrinsic quasi-norms
+  $\mathcal B_U(G) = \|G\|_{L_p(U)} + \|(2^{ks} \omega_r(G, 2^{-k}, U)_p)_k\|_{\ell_q}$ of
   \Cref{lem:modnorm-on}.
 \end{enumerate}
 \end{lemma}
@@ -7020,7 +7032,7 @@ The case $U = T = V$ is the second statement, by \Cref{lem:rd-modulus-on}.
 \section{Jackson's inequality}
 
 In this section $L_p = L_p(V)$, $\Phi$ is the Littlewood--Paley kernel (\Cref{def:lp-kernels})
-with the dilations $\Phi_c(x) = c^n \Phi(c x)$ (\Cref{lem:dilate}), $E_k$ is the band-limited
+with the dilations $\Phi_c(x) = c^n \Phi(c x)$ (\Cref{lem:dilate}), $\Pi_k$ is the band-limited
 class of level $k$ (\Cref{def:band-space}), and $\omega_r(f, t)_p$ is the modulus of smoothness
 (\Cref{def:rd-modulus}).
 
@@ -7037,7 +7049,7 @@ Let $1 \leq p < \infty$, $r, k \in \N$ and $f \in L_p$, and let
   J_k f = \sum_{l=1}^r (-1)^{l+1} \binom{r}{l} \, \Phi_{2^k/l} * f .
 \]
 \begin{enumerate}
-  \item $J_k f \in E_k$.
+  \item $J_k f \in \Pi_k$.
   \item For almost every $x \in V$,
   \[
     f(x) - J_k f(x) = (-1)^r \int_V \Phi(z) \, \Delta^r_{-2^{-k} z} f(x) \, dz .
@@ -7093,10 +7105,10 @@ $N$. By \Cref{lem:weighted-jensen},
 \leanok
 \uses{lem:jackson-approx, lem:rd-modulus, lem:jackson-weighted-average}
 Let $1 \leq p < \infty$ and $r \in \N$, and for $f \in L_p$ and $k \in \N$ let
-$J_k f = \sum_{l=1}^r (-1)^{l+1} \binom{r}{l} \, \Phi_{2^k/l} * f \in E_k$
+$J_k f = \sum_{l=1}^r (-1)^{l+1} \binom{r}{l} \, \Phi_{2^k/l} * f \in \Pi_k$
 (\Cref{lem:jackson-approx}). There is $C < \infty$ with
 \[
-  \inf_{g \in E_k} \|f - g\|_p \leq \|f - J_k f\|_p \leq C \, \omega_r(f, 2^{-k})_p
+  \inf_{g \in \Pi_k} \|f - g\|_p \leq \|f - J_k f\|_p \leq C \, \omega_r(f, 2^{-k})_p
 \]
 for all $f \in L_p$ and $k \in \N$; one can take
 $C^p = \|\Phi\|_1^{p-1} \int_V |\Phi(z)| (1 + |z|)^{rp} \, dz$.
@@ -7116,7 +7128,7 @@ $M = \omega_r(f, 2^{-k})_p$ gives the bound.
 In this section $L_p = L_p(V)$, $\partial_v G$ is the derivative of $G$ in the direction $v$ and
 $D^r G$ its derivative of order $r$. $\Delta_h^r$ and $\omega_r(f, t)_p$ are the differences and
 the modulus of smoothness (\Cref{def:rd-modulus}), $\Theta$ is the band-limiting kernel
-(\Cref{def:lp-kernels}), and $E_j$ is the band-limited class of level $j$
+(\Cref{def:lp-kernels}), and $\Pi_j$ is the band-limited class of level $j$
 (\Cref{def:band-space}).
 
 \begin{lemma}[Differences of Schwartz functions in $L_p$]
@@ -7206,7 +7218,7 @@ $\Delta_v$ is the translation by $v$, an isometry, minus the identity. The bound
 \leanok
 \uses{lem:schwartz-differences, lem:rd-differences, lem:rd-modulus, thm:young, def:band-space}
 Let $1 \leq p < \infty$, $r \in \N$ and $C = 2^r + \int_V \|D^r \Theta(x)\| \, dx$. For all
-$j, k \in \N$ and $a \in E_j$,
+$j, k \in \N$ and $a \in \Pi_j$,
 \[
   \omega_r(a, 2^{-k})_p \leq C \, 2^{-\max(k - j, 0) r} \, \|a\|_p .
 \]
@@ -7711,14 +7723,14 @@ by $2^{js}$, take the $\ell_q$ norm and apply the displayed bound to $(m_i)_i$.
   Rd.LocalMeansBump.modNorm_le_of_tendsto, Rd.LocalMeansBump.modNorm_le_localMeansNorm}
 \leanok
 \uses{lem:dual-kernel-moduli, lem:almost-diagonal, lem:reproducing-formula, lem:rd-modulus}
-In (1) and (2) let $E$ be a normed group and let the partial sums of $\sum_j u_j$ converge to $F$
-in $E$.
+In (1) and (2) let $G$ be a normed group and let the partial sums of $\sum_j u_j$ converge to $F$
+in $G$.
 \begin{enumerate}
-  \item For every $C < \infty$ and every subadditive $Q \colon E \to [0, \infty]$ with
+  \item For every $C < \infty$ and every subadditive $Q \colon G \to [0, \infty]$ with
   $Q \leq C \|\cdot\|$, $Q(F) \leq \sum_j Q(u_j)$.
-  \item For every real $s$, every $1 \leq q \leq \infty$, every $K \in [0, \infty]$ and all
-  $b_j \in [0, \infty]$ with $\|u_j\| \leq K b_j$ for every $j$,
-  $\|F\| \leq K (1 - 2^{-s})^{-1} \|(2^{js} b_j)_j\|_{\ell_q}$.
+  \item For every real $s$, every $1 \leq q \leq \infty$, every $M \in [0, \infty]$ and all
+  $b_j \in [0, \infty]$ with $\|u_j\| \leq M b_j$ for every $j$,
+  $\|F\| \leq M (1 - 2^{-s})^{-1} \|(2^{js} b_j)_j\|_{\ell_q}$.
   \item With the notation of \Cref{def:local-means}, let $0 < s < L$ and $1 \leq q \leq \infty$.
   There is $C < \infty$ such that for all $h_j \in L_p$ and $F \in L_p$ with
   $\sum_{j=0}^J \eta_j * h_j \to F$ in $L_p$,
@@ -7817,7 +7829,7 @@ and the modulus of smoothness of \Cref{def:rd-modulus}.
 \lean{Rd.norm_iteratedFDeriv_fwdDiff_le_of_segment, Rd.norm_higherDiff_le_of_segment}
 \leanok
 \uses{def:rd-modulus}
-Let $E$ be a real normed space, $l \in \N$, $G : V \to E$ of class $C^l$, $h, x \in V$ and
+Let $X$ be a real normed space, $l \in \N$, $G : V \to X$ of class $C^l$, $h, x \in V$ and
 $C \in \R$ with $\|D^l G(x + t h)\| \leq C$ for every $t \in [0, l]$. Then
 $\|\Delta_h^l G(x)\| \leq C \|h\|^l$.
 \end{lemma}
@@ -7837,7 +7849,7 @@ functions that decay.
 \lean{Rd.norm_higherDiff_le_of_iteratedFDeriv, Rd.norm_le_of_iteratedFDeriv_le}
 \leanok
 \uses{lem:differences-segment}
-Let $E$ be a normed space, $l \in \N$, $C \geq 0$ and $G : V \to E$ smooth with
+Let $X$ be a normed space, $l \in \N$, $C \geq 0$ and $G : V \to X$ smooth with
 $\|D^l G(x)\| \leq C$ for all $x$. Then $\|\Delta_h^l G(x)\| \leq C \|h\|^l$ for all $h, x \in V$.
 \end{lemma}
 
@@ -7898,10 +7910,10 @@ and translations preserve $L_p$ norms.
 \leanok
 \uses{thm:rd-besov, def:modulus-data, thm:modulus-coincidence}
 Let $1 \leq p < \infty$, $r \in \N$, $s < r$, $1 \leq q \leq \infty$ and $0 \leq l \leq r$. There
-is $K_l < \infty$ with
+is $M_l < \infty$ with
 \[
   \bigl\| \bigl( 2^{k(s-l)} \omega_{r-l}(F, 2^{-k})_p \bigr)_k \bigr\|_{\ell_q}
-  \leq K_l \bigl( \|F\|_p + \|(2^{ks} \omega_r(F, 2^{-k})_p)_k\|_{\ell_q} \bigr)
+  \leq M_l \bigl( \|F\|_p + \|(2^{ks} \omega_r(F, 2^{-k})_p)_k\|_{\ell_q} \bigr)
 \]
 for every $F \in L_p$.
 \end{lemma}
@@ -7921,10 +7933,10 @@ $\sum_k 2^{k(s-l)q} < \infty$.
 \leanok
 \uses{lem:product-modulus, lem:lower-order-moduli}
 Let $1 \leq p < \infty$, $r \in \N$, $s < r$, $1 \leq q \leq \infty$ and $\psi : V \to \C$
-smooth with bounded derivatives up to order $r$. There is $K < \infty$ with
+smooth with bounded derivatives up to order $r$. There is $M < \infty$ with
 \[
   \|\psi F\|_p + \|(2^{ks} \omega_r(\psi F, 2^{-k})_p)_k\|_{\ell_q}
-  \leq K \bigl( \|F\|_p + \|(2^{ks} \omega_r(F, 2^{-k})_p)_k\|_{\ell_q} \bigr)
+  \leq M \bigl( \|F\|_p + \|(2^{ks} \omega_r(F, 2^{-k})_p)_k\|_{\ell_q} \bigr)
 \]
 for every $F \in L_p$.
 \end{theorem}
@@ -8039,7 +8051,7 @@ $\|\lambda\|_{b^s_{p,q}} = \|(2^{j(s - n/p)} \|\lambda_{j,\cdot}\|_{\ell_p})_j\|
 
 The Lip atoms of \cite[Definition 2.1]{SchneiderVybiral}, with $|a| \leq 1$ and
 $|a(x) - a(y)| \leq 2^j |x - y|$, are regular atoms with $\sigma = r = 1$, and their smooth atoms of
-\cite[Definition 1.3]{SchneiderVybiral} are regular atoms with $\sigma = r = K$
+\cite[Definition 1.3]{SchneiderVybiral} are regular atoms with $\sigma = r = J$
 (\Cref{lem:pointwise-atoms}).
 
 \begin{lemma}[Level sums]
@@ -8080,7 +8092,7 @@ $j > k$, $\omega_r(f, t)_p \leq 2^r \|f\|_p$.
 \leanok
 \uses{lem:level-sums, lem:almost-diagonal, lem:rd-modulus-on, lem:local-means-synthesis}
 Let $1 \leq p < \infty$, $1 \leq q \leq \infty$, $r, N \in \N$, $d, C \geq 0$ and
-$0 < s < \sigma$. There is a constant $K < \infty$, depending only on $p$, $s$, $\sigma$, $r$, $C$
+$0 < s < \sigma$. There is a constant $M < \infty$, depending only on $p$, $s$, $\sigma$, $r$, $C$
 and $N$, with the following property. Let $a_{j,m}$ be regular atoms of level $j$, exponent
 $\sigma$ and order $r$ with centres $c_{j,m}$ and the constants $d$ and $C$ of
 \Cref{def:regular-atoms}, and $\lambda_{j,m}$ coefficients such that at every level $j$ at most
@@ -8090,18 +8102,18 @@ everywhere.
 \begin{enumerate}
   \item The synthesis is bounded:
   \[
-    \|F\|_p + \|(2^{ks} \omega_r(F, 2^{-k})_p)_k\|_{\ell_q} \leq K \|\lambda\|_{b^s_{p,q}} .
+    \|F\|_p + \|(2^{ks} \omega_r(F, 2^{-k})_p)_k\|_{\ell_q} \leq M \|\lambda\|_{b^s_{p,q}} .
   \]
   \item For regular atoms on a measurable set $\Omega$,
   \[
     \|F\|_{L_p(\Omega)} + \|(2^{ks} \omega_r(F, 2^{-k}, \Omega)_p)_k\|_{\ell_q} \leq
-    K \|\lambda\|_{b^s_{p,q}} .
+    M \|\lambda\|_{b^s_{p,q}} .
   \]
 \end{enumerate}
 \end{theorem}
 
 The constant is
-$K = N^{1-1/p} C \bigl((1 - 2^{-s})^{-1} + 2^r ((1 - 2^{-(\sigma - s)})^{-1} +
+$M = N^{1-1/p} C \bigl((1 - 2^{-s})^{-1} + 2^r ((1 - 2^{-(\sigma - s)})^{-1} +
 (1 - 2^{-s})^{-1})\bigr)$. The factor $N^{1-1/p} C$ bounds the norm and, up to $2^r$, the modulus of
 one level of atoms (\Cref{lem:level-sums}); the two geometric series sum the levels with the
 weights $2^{ks}$ and are finite exactly for $0 < s < \sigma$ (\Cref{lem:almost-diagonal}).
@@ -8122,18 +8134,18 @@ with exponent $\sigma$ sums the levels, since $2^{js} b_j = 2^{j(s - n/p)}
 \leanok
 \uses{thm:rd-atomic-synthesis, lem:lq-basic}
 Let $1 \leq p < \infty$, $1 \leq q \leq \infty$, $r, N \in \N$, $d, C \geq 0$ and
-$0 < s < \sigma$. There is a constant $K < \infty$, depending only on $p$, $s$, $\sigma$, $r$, $C$
+$0 < s < \sigma$. There is a constant $M < \infty$, depending only on $p$, $s$, $\sigma$, $r$, $C$
 and $N$, such that for every $j \in \N$, all regular atoms $a_m$ of level $j$, exponent $\sigma$
 and order $r$ with centres $c_m$ and the constants $d$ and $C$, all coefficients $\lambda_m$ such
 that at most $N$ of the centres $c_m$ with $\lambda_m \neq 0$ lie in a closed ball of radius
 $(d + r) 2^{-j}$, and $F = \sum_m \lambda_m a_m$ in $L_p$,
 \[
   \|F\|_p + \|(2^{ks} \omega_r(F, 2^{-k})_p)_k\|_{\ell_q}
-  \leq K 2^{j(s - n/p)} \|\lambda\|_{\ell_p} .
+  \leq M 2^{j(s - n/p)} \|\lambda\|_{\ell_p} .
 \]
 \end{lemma}
 
-The constant is $K$ of \Cref{thm:rd-atomic-synthesis}.
+The constant is $M$ of \Cref{thm:rd-atomic-synthesis}.
 
 \begin{proof}
 \leanok
@@ -8212,14 +8224,14 @@ Countable additivity of the integral, and \Cref{lem:dyadic-cells}.
 \uses{def:conv}
 Let $1 \leq p < \infty$, $g \in L_p$ and $r \in \N$.
 \begin{enumerate}
-  \item Let $|K| \leq A$ with $K = 0$ outside $\overline{B}(0, \rho)$. Then
+  \item Let $|\kappa| \leq A$ with $\kappa = 0$ outside $\overline{B}(0, \rho)$. Then
   $\int_{\overline{B}(x, \rho)} |g| \leq |\overline{B}(x, \rho)|^{1 - 1/p} \|g\|_p$ and
   \[
-    |(K * g)(x)| \leq A |\overline{B}(0, \rho)|^{1-1/p} \|g\|_p \quad (x \in V).
+    |(\kappa * g)(x)| \leq A |\overline{B}(0, \rho)|^{1-1/p} \|g\|_p \quad (x \in V).
   \]
-  \item For a continuous $K$ with compact support the integrals $\int K(y + v) g(x - y) \, dy$
-  converge absolutely, they equal $(K * g)(x + v)$, and $\Delta_h^r (K * g) = (\Delta_h^r K) * g$
-  at every point.
+  \item For a continuous $\kappa$ with compact support the integrals
+  $\int \kappa(y + v) g(x - y) \, dy$ converge absolutely, they equal $(\kappa * g)(x + v)$, and
+  $\Delta_h^r (\kappa * g) = (\Delta_h^r \kappa) * g$ at every point.
   \item For every $f : V \to \C$ and all $h, x \in V$,
   $|\Delta_h^r f(x)| \leq \sum_{l \leq r} \binom{r}{l} |f(x + l h)|$; if $|f(x + l h)| \leq B$
   for $l = 0, \dots, r$, then $|\Delta_h^r f(x)| \leq 2^r B$, and if $|f| \leq B$, then
@@ -8239,12 +8251,12 @@ differences are finite sums of translates.
   Rd.cellCoef_indicator, Rd.cellAtom_indicator, Rd.cellCoef_mul_cellAtom_of_indicator}
 \leanok
 \uses{def:dyadic-cells}
-For $1 \leq p < \infty$, a kernel $K$, a function $g : V \to \C$ and $j \in \N$, the
+For $1 \leq p < \infty$, a kernel $\kappa$, a function $g : V \to \C$ and $j \in \N$, the
 coefficients of the cells of level $j$ are $\lambda_{j,m} = 2^{jn/p} \|1_{P_{j,m}} g\|_p$ when this
 is finite and $\lambda_{j,m} = 0$ otherwise, and the cell atoms are
-$a_{j,m} = \lambda_{j,m}^{-1} K * (1_{P_{j,m}} g)$, with $a_{j,m} = 0$ if $\lambda_{j,m} = 0$.
+$a_{j,m} = \lambda_{j,m}^{-1} \kappa * (1_{P_{j,m}} g)$, with $a_{j,m} = 0$ if $\lambda_{j,m} = 0$.
 The coefficient and the atom of a cell depend only on the values of $g$ on that cell, and
-$\lambda_{j,m} a_{j,m} = K * (1_{P_{j,m}} g)$ for every $m \in \Z^n$ with
+$\lambda_{j,m} a_{j,m} = \kappa * (1_{P_{j,m}} g)$ for every $m \in \Z^n$ with
 $1_{P_{j,m}} g \in L_p$.
 \end{definition}
 
@@ -8261,14 +8273,14 @@ Let $1 \leq p < \infty$ and $j \in \N$.
   \item For every $m \in \Z^n$ the cell $P_{j,m}$ has finite volume, and
     $1_{P_{j,m}} g \in L_1$ for every $g \in L_p$.
   \item For every $g : V \to \C$ and every $y \in V$, $g(y) = \sum_m (1_{P_{j,m}} g)(y)$.
-  \item For every continuous $K$ with compact support, all locally integrable
+  \item For every continuous $\kappa$ with compact support, all locally integrable
     $u_i : V \to \C$, $i \in I$, every $x \in V$ and every finite $T \subseteq I$ with
-    $u_i(x - y) = 0$ whenever $i \notin T$ and $K(y) \neq 0$,
-    $\bigl(K * \sum_i u_i\bigr)(x) = \sum_i (K * u_i)(x)$.
-  \item For every $\rho \geq 0$, every continuous $K$ with $K = 0$ outside
+    $u_i(x - y) = 0$ whenever $i \notin T$ and $\kappa(y) \neq 0$,
+    $\bigl(\kappa * \sum_i u_i\bigr)(x) = \sum_i (\kappa * u_i)(x)$.
+  \item For every $\rho \geq 0$, every continuous $\kappa$ with $\kappa = 0$ outside
     $\overline{B}(0, \rho)$ and every $g : V \to \C$ with $1_{P_{j,m}} g \in L_p$ for every
-    $m \in \Z^n$, $(K * g)(x) = \sum_m \lambda_{j,m} a_{j,m}(x)$ at every $x \in V$, with finitely
-    many nonzero terms. If moreover $g \in L_p$, the cell atoms are continuous.
+    $m \in \Z^n$, $(\kappa * g)(x) = \sum_m \lambda_{j,m} a_{j,m}(x)$ at every $x \in V$, with
+    finitely many nonzero terms. If moreover $g \in L_p$, the cell atoms are continuous.
 \end{enumerate}
 \end{lemma}
 
@@ -8290,9 +8302,9 @@ Item (4) applies in particular to every $g \in L_p$.
   Rd.cellAtomConst, Rd.cellAtomConst_ne_top, Rd.isRegularAtom_cellAtom}
 \leanok
 \uses{lem:cell-decomposition, lem:conv-pointwise, lem:pointwise-atoms}
-Let $K$ be continuous with $K = 0$ outside $\overline{B}(0, \rho 2^{-j})$ and
-$|\Delta_h^l K| \leq A 2^{jn} \min(1, (2^j \|h\|)^l)$ for $l \in \{0, r\}$. Then the cell atoms of
-level $j$ vanish outside $\overline{B}(c_{j,m}, (\rho + n) 2^{-j})$,
+Let $\kappa$ be continuous with $\kappa = 0$ outside $\overline{B}(0, \rho 2^{-j})$ and
+$|\Delta_h^l \kappa| \leq A 2^{jn} \min(1, (2^j \|h\|)^l)$ for $l \in \{0, r\}$. Then the cell atoms
+of level $j$ vanish outside $\overline{B}(c_{j,m}, (\rho + n) 2^{-j})$,
 \begin{gather*}
   |a_{j,m}| \leq A (\rho^n |B_1|)^{1 - 1/p}, \\
   |\Delta_h^r a_{j,m}| \leq 2^r A ((\rho + r)^n |B_1|)^{1 - 1/p} \min(1, (2^j \|h\|)^r),
@@ -8304,7 +8316,7 @@ so they are regular atoms of order and exponent $r$ with radius factor $\rho + n
 \leanok
 By \Cref{lem:conv-pointwise} with $\lambda_{j,m} = 2^{jn/p} \|1_{P_{j,m}} g\|_p$: the factors
 $2^{jn}$, $|\overline{B}(0, \rho 2^{-j})|^{1-1/p} = (\rho^n |B_1|)^{1-1/p} 2^{-jn(1-1/p)}$ and
-$2^{-jn/p}$ cancel. For $\|h\| \leq 2^{-j}$ the kernel $\Delta_h^r K$ of $\Delta_h^r a_{j,m}$
+$2^{-jn/p}$ cancel. For $\|h\| \leq 2^{-j}$ the kernel $\Delta_h^r \kappa$ of $\Delta_h^r a_{j,m}$
 vanishes outside $\overline{B}(0, (\rho + r) 2^{-j})$; for larger $h$,
 $|\Delta_h^r a_{j,m}| \leq 2^r \sup |a_{j,m}|$. \Cref{lem:pointwise-atoms} concludes.
 \end{proof}
@@ -8449,17 +8461,17 @@ $2^r r^r r! / (r - 1)! = 2^r r^{r+1}$.
 \lean{Rd.IsSmoothAtom, Rd.isSmoothAtom_zero, Rd.IsSmoothAtom.of_univ}
 \leanok
 \uses{def:regular-atoms}
-Let $\Omega \subseteq V$, $K \in \N$ and $d, A \geq 0$. A smooth atom on $\Omega$ of level $j$
-and order $K$ with centre $c$ is a measurable $a : V \to \C$ with $a = 0$ outside
-$\overline{B}(c, d 2^{-j})$ that is $K$ times continuously differentiable within $\Omega$ with
+Let $\Omega \subseteq V$, $J \in \N$ and $d, A \geq 0$. A smooth atom on $\Omega$ of level $j$
+and order $J$ with centre $c$ is a measurable $a : V \to \C$ with $a = 0$ outside
+$\overline{B}(c, d 2^{-j})$ that is $J$ times continuously differentiable within $\Omega$ with
 \[
-  \|D^l a(y)\| \leq A 2^{jl} \qquad (l \leq K,\ y \in \Omega).
+  \|D^l a(y)\| \leq A 2^{jl} \qquad (l \leq J,\ y \in \Omega).
 \]
 The function $0$ is a smooth atom, and a smooth atom on $V$ is a smooth atom on every set of
 unique differentiability, where the derivatives within the set are the derivatives.
 \end{definition}
 
-These are the $K$-atoms of \cite[Definition 1.3]{SchneiderVybiral} on a set, without moment
+These are the $J$-atoms of \cite[Definition 1.3]{SchneiderVybiral} on a set, without moment
 conditions.
 
 \begin{lemma}[Smooth atoms are regular atoms]
@@ -8468,7 +8480,7 @@ conditions.
 \leanok
 \uses{def:smooth-atoms, lem:convex-differences, lem:pointwise-atoms}
 Let $\Omega$ be measurable and convex with nonempty interior, and let $a$ be a smooth atom on
-$\Omega$ of order $K$ and level $j$. Let $1 \leq r \leq K$.
+$\Omega$ of order $J$ and level $j$. Let $1 \leq r \leq J$.
 \begin{enumerate}
   \item For $h \in V$ and $x \in \Omega_{rh}$,
   $|\Delta_h^r a(x)| \leq 2^r r^{r+1} A \min(1, (2^j \|h\|)^r)$.
@@ -8492,21 +8504,21 @@ $|\Delta_h^r a| \leq 2^r A$ on $\Omega_{rh}$ since all its points lie in $\Omega
   Rd.iteratedFDeriv_conv_apply, Rd.norm_iteratedFDeriv_const_mul_conv_le}
 \leanok
 \uses{def:conv}
-Let $K$ be smooth with compact support and $g$ locally integrable.
+Let $\kappa$ be smooth with compact support and $g$ locally integrable.
 \begin{enumerate}
-  \item $K * g$ is smooth and
+  \item $\kappa * g$ is smooth and
   \[
-    D^l (K * g)(x)(v_1, \dots, v_l) = \bigl((D^l K)(\cdot)(v_1, \dots, v_l) * g\bigr)(x) .
+    D^l (\kappa * g)(x)(v_1, \dots, v_l) = \bigl((D^l \kappa)(\cdot)(v_1, \dots, v_l) * g\bigr)(x) .
   \]
-  \item Hence $\|D^l (c\, K * g)(x)\| \leq B$ as soon as
-  $|c\, ((D^l K)(\cdot)(v_1, \dots, v_l) * g)(x)| \leq B \prod_i \|v_i\|$ for all $v_i$.
+  \item Hence $\|D^l (c\, \kappa * g)(x)\| \leq B$ as soon as
+  $|c\, ((D^l \kappa)(\cdot)(v_1, \dots, v_l) * g)(x)| \leq B \prod_i \|v_i\|$ for all $v_i$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \leanok
 Mathlib's \texttt{HasCompactSupport.hasFDerivAt\_convolution\_left} differentiates under the
-integral; induction on $l$ applies it to the directional derivatives of $K$.
+integral; induction on $l$ applies it to the directional derivatives of $\kappa$.
 \end{proof}
 
 \begin{lemma}[Derivatives of the dual kernels]
@@ -8522,9 +8534,9 @@ integral; induction on $l$ applies it to the directional derivatives of $K$.
 \begin{enumerate}
   \item Dilations of smooth functions are smooth, with
   $\|D^l (\Phi_c)(x)\| \leq |c|^{n+l} \sup_y \|D^l \Phi(y)\|$.
-  \item For a bump $g$ and $L, K \in \N$ the kernels $m_{2^j}$ and $\eta_j$ are smooth, and with
-  $A_{L,K} = 2 \sum_{l=0}^K \sup_y \|D^l m(y)\| < \infty$,
-  $\|D^l \eta_j(y)\| \leq A_{L,K} 2^{j(n+l)}$ for all $l \leq K$, $j \in \N$ and $y \in V$.
+  \item For a bump $g$ and $L, J \in \N$ the kernels $m_{2^j}$ and $\eta_j$ are smooth, and with
+  $A_{L,J} = 2 \sum_{l=0}^J \sup_y \|D^l m(y)\| < \infty$,
+  $\|D^l \eta_j(y)\| \leq A_{L,J} 2^{j(n+l)}$ for all $l \leq J$, $j \in \N$ and $y \in V$.
 \end{enumerate}
 \end{lemma}
 
@@ -8546,9 +8558,9 @@ $\eta_j$ is a sum of two dilations.
   $\|D^l \kappa\| \leq A 2^{j(n+l)}$. Then the cell atoms of $\kappa * g$, $g \in L_p$, have
   $\|D^l a_{j,m}\| \leq A 2^{jl} (\rho^n |B_1|)^{1-1/p}$.
   \item For a bump of radius $R$ with the moment kernel $m$ and the dual kernels $\eta_j$ of
-  order $L$, every order $K$, every level $j$ and every $g \in L_p$, every cell atom of
-  $\eta_j * g$ is a smooth atom on $V$ of order $K$ with radius factor $2LR + n$ and constant
-  $A_{L,K} ((2LR)^n |B_1|)^{1-1/p}$, where $A_{L,K} = 2 \sum_{l=0}^K \sup_y \|D^l m(y)\|$
+  order $L$, every order $J$, every level $j$ and every $g \in L_p$, every cell atom of
+  $\eta_j * g$ is a smooth atom on $V$ of order $J$ with radius factor $2LR + n$ and constant
+  $A_{L,J} ((2LR)^n |B_1|)^{1-1/p}$, where $A_{L,J} = 2 \sum_{l=0}^J \sup_y \|D^l m(y)\|$
   bounds the derivatives of the dual kernels (\Cref{lem:dual-kernel-derivatives}).
 \end{enumerate}
 \end{lemma}
@@ -8567,10 +8579,10 @@ $2^{jn}$ against the coefficient as in \Cref{lem:cell-atoms-regular}.
 \leanok
 \uses{thm:atomic-decomposition, lem:cell-atoms-smooth, lem:bump-of-smooth-bump}
 \begin{enumerate}
-  \item Let $g$ be a bump of radius $R$, $1 \leq p < \infty$ and $L, K \in \N$. There is $A$ such
+  \item Let $g$ be a bump of radius $R$, $1 \leq p < \infty$ and $L, J \in \N$. There is $A$ such
   that for every $F \in L_p$ the terms of the reproducing formula are
   $\eta_j * (k_j * F) = \sum_m \lambda_{j,m} a_{j,m}$ almost everywhere, with cell atoms that are
-  smooth atoms on $V$ of order $K$, radius factor $2LR + n$ and constant $A$, and
+  smooth atoms on $V$ of order $J$, radius factor $2LR + n$ and constant $A$, and
   $\|\lambda\|_{b^s_{p,q}} = \|(2^{js} \|k_j * F\|_p)_j\|_{\ell_q}$.
   \item The normalised smooth bump of radius $1$ around $0$ is a bump of $L_1$ norm $1$.
 \end{enumerate}
@@ -8594,13 +8606,13 @@ $1$, so its $L_1$ norm is $1$.
 Let $\Omega \subseteq V$. A smooth change of variables with a cut-off on $\Omega$ consists of open
 sets $U, U'$, a bijection $\Phi : \Omega \cap U \to \Omega \cap U'$ that is smooth within
 $\Omega \cap U$ with inverse $\Psi$ smooth within $\Omega \cap U'$, a compact
-$K_0 \subseteq \Omega \cap U'$, and a function $\chi$ that is smooth within $\Omega \cap U'$ and
-vanishes on $\Omega \setminus K_0$. It acts on functions by
+$S_0 \subseteq \Omega \cap U'$, and a function $\chi$ that is smooth within $\Omega \cap U'$ and
+vanishes on $\Omega \setminus S_0$. It acts on functions by
 \[
   T f = 1_{\Omega \cap U}\, (\chi f) \circ \Phi .
 \]
-$T f$ vanishes outside the compact set $\Psi(K_0) \subseteq \Omega \cap U$, and $T a = 0$ if $a$
-vanishes on a ball that contains no point of $K_0$, and $T f$ is continuous on $\Omega$ for
+$T f$ vanishes outside the compact set $\Psi(S_0) \subseteq \Omega \cap U$, and $T a = 0$ if $a$
+vanishes on a ball that contains no point of $S_0$, and $T f$ is continuous on $\Omega$ for
 continuous $f$. If $\Omega$ is convex with nonempty interior, $\Omega \cap U$ and $\Omega \cap U'$
 are sets of unique differentiability.
 \end{definition}
@@ -8617,13 +8629,13 @@ $\Omega = V$ and $\Phi = \mathrm{id}$, $T$ is a pointwise multiplier.
 \leanok
 \uses{def:cutoff-diffeo, lem:bounded-derivatives-compact}
 Let $T$ be a smooth change of variables with a cut-off on a convex set $\Omega$, with the sets
-$U$, $U'$, $K_0$ and the functions $\Phi$, $\Psi$, $\chi$ of \Cref{def:cutoff-diffeo}.
+$U$, $U'$, $S_0$ and the functions $\Phi$, $\Psi$, $\chi$ of \Cref{def:cutoff-diffeo}.
 \begin{enumerate}
   \item A map of class $C^1$ within a relatively open part $\Omega \cap U$ of a convex set is
   Lipschitz on the compact subsets of $\Omega \cap U$.
-  \item Hence $\Psi$ is Lipschitz on $K_0$ and $\Phi$ on $\Psi(K_0)$.
-  \item If $\Omega$ has nonempty interior, then for every $K$ the derivatives of $\chi$ of order
-  at most $K$ are bounded on $\Omega \cap U'$, and those of $\Phi$ on $\Psi(K_0)$.
+  \item Hence $\Psi$ is Lipschitz on $S_0$ and $\Phi$ on $\Psi(S_0)$.
+  \item If $\Omega$ has nonempty interior, then for every $J$ the derivatives of $\chi$ of order
+  at most $J$ are bounded on $\Omega \cap U'$, and those of $\Phi$ on $\Psi(S_0)$.
 \end{enumerate}
 \end{lemma}
 
@@ -8631,9 +8643,9 @@ $U$, $U'$, $K_0$ and the functions $\Phi$, $\Psi$, $\chi$ of \Cref{def:cutoff-di
 \leanok
 The mean value inequality on the convex sets $\Omega \cap B$ for small balls $B$ gives local
 Lipschitz bounds within $\Omega$; on a compact set finitely many of them suffice. The derivatives
-are continuous within the sets, hence bounded on the compact sets $K_0$ and $\Psi(K_0)$
+are continuous within the sets, hence bounded on the compact sets $S_0$ and $\Psi(S_0)$
 (\Cref{lem:bounded-derivatives-compact}); the
-derivatives of $\chi$ vanish on $\Omega \cap U' \setminus K_0$, where $\chi$ vanishes near
+derivatives of $\chi$ vanish on $\Omega \cap U' \setminus S_0$, where $\chi$ vanishes near
 every point.
 \end{proof}
 
@@ -8661,34 +8673,34 @@ centres in the ball around $\Phi(z_{m_0})$.
 \leanok
 \uses{def:smooth-atoms, def:cutoff-diffeo, lem:cutoff-diffeo-bounds}
 Let $\Omega$ be measurable and convex with nonempty interior, $T$ a smooth change of variables
-with a cut-off on $\Omega$, and $K \in \N$. There are $L, A' \geq 0$ such that for every smooth
-atom $a$ on $V$ of order $K$, level $j$, radius factor $d$, constant $A$ and centre $c$, and every
-$y_0 \in K_0$ with $\|y_0 - c\| \leq d 2^{-j}$, $T a$ is a smooth atom on $\Omega$ of order $K$
+with a cut-off on $\Omega$, and $J \in \N$. There are $L, A' \geq 0$ such that for every smooth
+atom $a$ on $V$ of order $J$, level $j$, radius factor $d$, constant $A$ and centre $c$, and every
+$y_0 \in S_0$ with $\|y_0 - c\| \leq d 2^{-j}$, $T a$ is a smooth atom on $\Omega$ of order $J$
 and level $j$ with centre $\Psi(y_0)$, radius factor $2Ld$ and constant $A' A$.
 \end{theorem}
 
 \begin{proof}
 \leanok
-If $T a(x) \neq 0$, then $\Phi(x) \in K_0$ and $\|\Phi(x) - c\| \leq d 2^{-j}$, so
+If $T a(x) \neq 0$, then $\Phi(x) \in S_0$ and $\|\Phi(x) - c\| \leq d 2^{-j}$, so
 $\|x - \Psi(y_0)\| \leq L \|\Phi(x) - y_0\| \leq 2 L d 2^{-j}$ with a Lipschitz constant $L$ of
-$\Psi$ on $K_0$. By Leibniz's rule within $\Omega \cap U'$,
+$\Psi$ on $S_0$. By Leibniz's rule within $\Omega \cap U'$,
 $\|D^i (\chi a)\| \leq 2^i M A 2^{ji}$ (Mathlib's \texttt{norm\_iteratedFDerivWithin\_mul\_le}),
 and by the chain rule within sets (Mathlib's \texttt{norm\_iteratedFDerivWithin\_comp\_le}),
-$\|D^l (T a)(x)\| \leq l!\, 2^l M A D^l 2^{jl}$ on $\Psi(K_0)$, with the bounds $M$ of $\chi$ and
-$D \geq 1$ of $\Phi$ from \Cref{lem:cutoff-diffeo-bounds}. Outside the compact $\Psi(K_0)$ the
+$\|D^l (T a)(x)\| \leq l!\, 2^l M A D^l 2^{jl}$ on $\Psi(S_0)$, with the bounds $M$ of $\chi$ and
+$D \geq 1$ of $\Phi$ from \Cref{lem:cutoff-diffeo-bounds}. Outside the compact $\Psi(S_0)$ the
 function $T a$ vanishes near every point of $\Omega$, so its derivatives within $\Omega$ vanish.
-Hence $A' = K!\, 2^K M D^K$.
+Hence $A' = J!\, 2^J M D^J$.
 \end{proof}
 
 \section{Invariance under changes of variables}
 
 In this section a smooth change of variables with a cut-off on $\Omega$ acts by
-$T f = 1_{\Omega \cap U} (\chi f) \circ \Phi$, with the sets $U$, $U'$, $K_0$ and the maps $\Phi$,
+$T f = 1_{\Omega \cap U} (\chi f) \circ \Phi$, with the sets $U$, $U'$, $S_0$ and the maps $\Phi$,
 $\Psi = \Phi^{-1}$ and $\chi$ of \Cref{def:cutoff-diffeo}. $\omega_r(f, t, \Omega)_p$ is the
 modulus of smoothness on $\Omega$ (\Cref{def:rd-modulus-on}), and
-$N_\Omega(f) = \|f\|_{L_p(\Omega)} + \|(2^{ks} \omega_r(f, 2^{-k}, \Omega)_p)_k\|_{\ell_q}$ is the
-intrinsic quasi-norm (\Cref{lem:modnorm-on}). A smooth change of variables with a cut-off maps
-the Besov spaces of $V$ into the intrinsic Besov spaces of a convex set, and, on sets with a
+$\mathcal B_\Omega(f) = \|f\|_{L_p(\Omega)} + \|(2^{ks} \omega_r(f, 2^{-k}, \Omega)_p)_k\|_{\ell_q}$
+is the intrinsic quasi-norm (\Cref{lem:modnorm-on}). A smooth change of variables with a cut-off
+maps the Besov spaces of $V$ into the intrinsic Besov spaces of a convex set, and, on sets with a
 bounded extension, the intrinsic spaces into themselves. The proof transports smooth atoms
 (\Cref{thm:smooth-atoms-change-of-variables}).
 
@@ -8708,7 +8720,7 @@ with a cut-off on $\Omega$.
   $\Omega$.
   \item For $e > 0$ and every $g$,
   \[
-    \int |T g|^e = \int_{K_0} |\det D\Psi(y)|\, |\chi(y)|^e |g(y)|^e \, dy .
+    \int |T g|^e = \int_{S_0} |\det D\Psi(y)|\, |\chi(y)|^e |g(y)|^e \, dy .
   \]
   \item Hence $T$ is a bounded linear operator on $L_p$, $1 \leq p < \infty$.
   \item If for every $m$ either $\lambda'_m = \lambda_m$ or $T a_m = 0$, then
@@ -8718,12 +8730,12 @@ with a cut-off on $\Omega$.
 
 \begin{proof}
 \leanok
-If $T g_1(x) \neq T g_2(x)$, then $x = \Psi(y)$ with $y \in K_0$ and $g_1(y) \neq g_2(y)$; the
+If $T g_1(x) \neq T g_2(x)$, then $x = \Psi(y)$ with $y \in S_0$ and $g_1(y) \neq g_2(y)$; the
 differentiable map $\Psi$ maps the null set of these $y$ to a null set (Mathlib's
 \texttt{addHaar\_image\_eq\_zero\_of\_differentiableOn\_of\_addHaar\_eq\_zero}). $T g$ vanishes
-outside $\Psi(K_0)$, and the change of variables $x = \Psi(y)$ on the compact $K_0$ (Mathlib's
+outside $\Psi(S_0)$, and the change of variables $x = \Psi(y)$ on the compact $S_0$ (Mathlib's
 \texttt{lintegral\_image\_eq\_lintegral\_abs\_det\_fderiv\_mul}) gives the integral; the Jacobian
-and $\chi$ are bounded on $K_0$.
+and $\chi$ are bounded on $S_0$.
 \end{proof}
 
 \begin{lemma}[Transport of smooth atoms]
@@ -8743,10 +8755,10 @@ and at most $N$ centres with $\lambda'_{j,m} \neq 0$ lie in a ball of radius $(d
 
 \begin{proof}
 \leanok
-If a point $y \in K_0$ lies within $d 2^{-j}$ of $c_{j,m}$, the new centre is $\Psi(y)$ and
+If a point $y \in S_0$ lies within $d 2^{-j}$ of $c_{j,m}$, the new centre is $\Psi(y)$ and
 $\lambda'_{j,m} = \lambda_{j,m}$ (\Cref{thm:smooth-atoms-change-of-variables},
 \Cref{lem:smooth-atoms-regular}); otherwise $T a_{j,m} = 0$ and $\lambda'_{j,m} = 0$. Since
-$\Phi(\Psi(y)) = y$ and $\Phi$ is Lipschitz on $\Psi(K_0)$, \Cref{lem:transported-centres} counts
+$\Phi(\Psi(y)) = y$ and $\Phi$ is Lipschitz on $\Psi(S_0)$, \Cref{lem:transported-centres} counts
 the centres.
 \end{proof}
 
@@ -8772,7 +8784,7 @@ standard bump. $T$ is continuous on $L_p$, so $T F = \sum_j T f_j$ in $L_p$, and
 $T f_j = \sum_m \lambda'_{j,m} T a_{j,m}$ almost everywhere by \Cref{lem:cutoff-diffeo-lp}. The
 transported atoms (\Cref{lem:transported-atoms}) are regular atoms on $\Omega$ of exponent
 $r > s$, and the synthesis on $\Omega$ (\Cref{thm:rd-atomic-synthesis}) bounds the left side by
-$K \|\lambda'\|_{b^s_{p,q}} \leq K \|\lambda\|_{b^s_{p,q}}$, which is the local means quasi-norm of
+$M \|\lambda'\|_{b^s_{p,q}} \leq M \|\lambda\|_{b^s_{p,q}}$, which is the local means quasi-norm of
 $F$, bounded by the right side (\Cref{thm:local-means}).
 \end{proof}
 
@@ -8784,10 +8796,10 @@ $F$, bounded by the right side (\Cref{thm:local-means}).
 A \emph{Besov domain} is a closed convex set $\Omega \subseteq V$ with nonempty interior such that
 for every $1 \leq p < \infty$, all $r \in \N$ and $s \in \R$ with $0 < s < r$, and every
 $1 \leq q \leq \infty$ there is $C < \infty$: every $f \in L_p(V)$ with
-$N_\Omega(f) = \|f\|_{L_p(\Omega)} + \|(2^{ks} \omega_r(f, 2^{-k}, \Omega)_p)_k\|_{\ell_q} < \infty$
-agrees on $\Omega$ with some $F \in L_p(V)$ with
-$\|F\|_p + \|(2^{ks} \omega_r(F, 2^{-k})_p)_k\|_{\ell_q} \leq C N_\Omega(f)$. The space $V$ is a
-Besov domain, with $F = f$.
+$\mathcal B_\Omega(f) = \|f\|_{L_p(\Omega)} + \|(2^{ks} \omega_r(f, 2^{-k}, \Omega)_p)_k\|_{\ell_q}
+< \infty$ agrees on $\Omega$ with some $F \in L_p(V)$ with
+$\|F\|_p + \|(2^{ks} \omega_r(F, 2^{-k})_p)_k\|_{\ell_q} \leq C \mathcal B_\Omega(f)$. The space $V$
+is a Besov domain, with $F = f$.
 \end{definition}
 
 The extension is part of the definition, so a Besov domain is a hypothesis. Its instances are
@@ -8811,20 +8823,21 @@ Lipschitz domain, convex or not, satisfies the extension condition of
 Let $\Omega$ be a Besov domain, $T$ a smooth change of variables with a cut-off on $\Omega$,
 $1 \leq p < \infty$, $r \in \N$, $0 < s < r$ and $1 \leq q \leq \infty$.
 \begin{enumerate}
-  \item There is $C < \infty$ with $N_\Omega(T f) \leq C N_\Omega(f)$ for all $f$ with
-  $N_\Omega(f) < \infty$.
+  \item There is $C < \infty$ with $\mathcal B_\Omega(T f) \leq C \mathcal B_\Omega(f)$ for all $f$
+  with $\mathcal B_\Omega(f) < \infty$.
   \item For $r' \in \N$ with $s < r'$ there is $C < \infty$ with
-  $N_\Omega(f; r') \leq C N_\Omega(f; r)$ for every $f \in L_p(V)$ with $N_\Omega(f; r) < \infty$,
-  where $N_\Omega(f; r)$ uses the differences of order $r$; so the order is a free parameter.
+  $\mathcal B_\Omega(f; r') \leq C \mathcal B_\Omega(f; r)$ for every $f \in L_p(V)$ with
+  $\mathcal B_\Omega(f; r) < \infty$, where $\mathcal B_\Omega(f; r)$ uses the differences of order
+  $r$; so the order is a free parameter.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
 \leanok
 $T f$ depends only on $f$ almost everywhere on $\Omega$ (\Cref{lem:cutoff-diffeo-lp}). Extend $f$
-to $F$ with $\|F\|_p + \|(2^{ks} \omega_r(F, 2^{-k})_p)_k\|_{\ell_q} \leq C N_\Omega(f)$; then
-$T f = T F$, and \Cref{thm:diffeo-invariance} applies. For the order, change it on $V$
-(\Cref{thm:rd-besov}) and restrict, $N_\Omega(f; r') \leq
+to $F$ with $\|F\|_p + \|(2^{ks} \omega_r(F, 2^{-k})_p)_k\|_{\ell_q} \leq C \mathcal B_\Omega(f)$;
+then $T f = T F$, and \Cref{thm:diffeo-invariance} applies. For the order, change it on $V$
+(\Cref{thm:rd-besov}) and restrict, $\mathcal B_\Omega(f; r') \leq
 \|F\|_p + \|(2^{ks} \omega_{r'}(F, 2^{-k})_p)_k\|_{\ell_q}$ (\Cref{lem:rd-modulus-on}).
 \end{proof}
 
@@ -8835,10 +8848,10 @@ $T f = T F$, and \Cref{thm:diffeo-invariance} applies. For the order, change it 
 \uses{def:besov-domain}
 A measurable set $\Omega \subseteq V$ has the extension property if for every $1 \leq p < \infty$,
 all $r \in \N$ and $s \in \R$ with $0 < s < r$, and every $1 \leq q \leq \infty$ there is
-$C < \infty$ such that every $f \in L_p(V)$ with $N_\Omega(f) < \infty$ agrees on $\Omega$ with
-some $F \in L_p(V)$ with $\|F\|_p + \|(2^{ks} \omega_r(F, 2^{-k})_p)_k\|_{\ell_q} \leq
-C N_\Omega(f)$. For every closed convex set $\Omega \subseteq V$ with nonempty interior, $\Omega$ is
-a Besov domain if and only if $\Omega$ has the extension property.
+$C < \infty$ such that every $f \in L_p(V)$ with $\mathcal B_\Omega(f) < \infty$ agrees on $\Omega$
+with some $F \in L_p(V)$ with $\|F\|_p + \|(2^{ks} \omega_r(F, 2^{-k})_p)_k\|_{\ell_q} \leq
+C \mathcal B_\Omega(f)$. For every closed convex set $\Omega \subseteq V$ with nonempty interior,
+$\Omega$ is a Besov domain if and only if $\Omega$ has the extension property.
 \end{definition}
 
 The extension property is the extension condition of \Cref{def:besov-domain} without convexity.
@@ -8868,9 +8881,9 @@ $(\varepsilon, \delta)$-domains \cite[Section~5]{DeVoreSharpley}.
 \begin{proof}
 \leanok
 The cut-offs $1_U f$, $1_{U'} f$ and the moduli on $U$ and $U'$ agree (\Cref{lem:null-set-domains}),
-so $N_U = N_{U'}$, and $F$ agrees with $f$ on $U$ if and only if it does on $U'$; the proof keeps
-the constant $C$. The range of a real model with corners is closed, convex and has nonempty
-interior (Mathlib's
+so $\mathcal B_U = \mathcal B_{U'}$, and $F$ agrees with $f$ on $U$ if and only if it does on $U'$;
+the proof keeps the constant $C$. The range of a real model with corners is closed, convex and has
+nonempty interior (Mathlib's
 \texttt{ModelWithCorners.\allowbreak isClosed\_\allowbreak range},
 \texttt{ModelWithCorners.\allowbreak convex\_\allowbreak range} and
 \texttt{ModelWithCorners.\allowbreak nonempty\_\allowbreak interior}).
@@ -8883,15 +8896,15 @@ interior (Mathlib's
 \uses{def:besov-extension-property, thm:rd-besov, lem:rd-modulus-on}
 For every measurable set $\Omega \subseteq V$ with the extension property, every
 $1 \leq p < \infty$, all $r, r' \in \N$ and $s \in \R$ with $0 < s < r$ and $s < r'$, and every
-$1 \leq q \leq \infty$, there is $C < \infty$ with $N_\Omega(f; r') \leq C N_\Omega(f; r)$ for every
-$f \in L_p(V)$ with $N_\Omega(f; r) < \infty$.
+$1 \leq q \leq \infty$, there is $C < \infty$ with $\mathcal B_\Omega(f; r') \leq C
+\mathcal B_\Omega(f; r)$ for every $f \in L_p(V)$ with $\mathcal B_\Omega(f; r) < \infty$.
 \end{corollary}
 
 \begin{proof}
 \leanok
 Extend $f$ to $F$ with $\|F\|_p + \|(2^{ks} \omega_r(F, 2^{-k})_p)_k\|_{\ell_q} \leq
-C_1 N_\Omega(f; r)$, change the order on $V$ (\Cref{thm:rd-besov}) and restrict,
-$N_\Omega(f; r') \leq \|F\|_p + \|(2^{ks} \omega_{r'}(F, 2^{-k})_p)_k\|_{\ell_q}$
+C_1 \mathcal B_\Omega(f; r)$, change the order on $V$ (\Cref{thm:rd-besov}) and restrict,
+$\mathcal B_\Omega(f; r') \leq \|F\|_p + \|(2^{ks} \omega_{r'}(F, 2^{-k})_p)_k\|_{\ell_q}$
 (\Cref{lem:rd-modulus-on}).
 \end{proof}
 
@@ -8970,21 +8983,21 @@ This is \Cref{thm:approximation-spaces-reiteration} for the band-limited scheme.
 \uses{thm:rd-besov, def:modulus-couples, cor:modulus-spaces-interpolate, def:lp-blocks}
 Let $1 \leq p < \infty$, let $r \geq 1$ be an integer, let $0 < \eta < 1$,
 $q_0, q_1, q \in [1, \infty]$ and $f \in L_p$, and write
-$N_{s, q}(f) = \|f\|_p + \|(2^{ks} \omega_r(f, 2^{-k})_p)_k\|_{\ell_q}$.
+$\mathcal B_{s, q}(f) = \|f\|_p + \|(2^{ks} \omega_r(f, 2^{-k})_p)_k\|_{\ell_q}$.
 \begin{enumerate}
   \item For every $0 < s_0 < s_1 < r$, with $s = (1 - \eta) s_0 + \eta s_1$, the following are
     equivalent: $f$ lies in the space of the continuous $K$-method with $(\eta, q)$ of the
-    couple $(N_{s_0, q_0}, N_{s_1, q_1})$; $N_{s, q}(f) < \infty$;
+    couple $(\mathcal B_{s_0, q_0}, \mathcal B_{s_1, q_1})$; $\mathcal B_{s, q}(f) < \infty$;
     $\|f\|^{\mathrm{LP}}_{s, q} < \infty$.
   \item For every $0 < s_1 < r$, $f$ lies in the space of the continuous $K$-method with
-    $(\eta, q)$ of the couple $(\|\cdot\|_p, N_{s_1, q_1})$ if and only if
-    $N_{\eta s_1, q}(f) < \infty$.
+    $(\eta, q)$ of the couple $(\|\cdot\|_p, \mathcal B_{s_1, q_1})$ if and only if
+    $\mathcal B_{\eta s_1, q}(f) < \infty$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
 \leanok
-$N_{s, q}$ is the classical quasi-norm of the modulus $\omega_r(f, 2^{-k})_p$, which is
+$\mathcal B_{s, q}$ is the classical quasi-norm of the modulus $\omega_r(f, 2^{-k})_p$, which is
 compatible with the band-limited scheme with inverse order $r$ (\Cref{thm:rd-besov}). Apply
 \Cref{cor:modulus-spaces-interpolate}; the Littlewood--Paley form is part (2) of
 \Cref{thm:rd-besov}.
@@ -9009,17 +9022,17 @@ rate of approximation on hyperbolic crosses.
 \section{Tensor kernels}
 
 In this section $x = (x_1, \dots, x_d) \in \R^d$, $\R$ and $\R^d$ carry Lebesgue measure,
-$K * f$ is the convolution (\Cref{def:conv}), and $K_c(x) = c^n K(c x)$ is the dilation of a
-kernel $K$ on $\R^n$, $n \in \{1, d\}$ (\Cref{lem:dilate}).
+$\kappa * f$ is the convolution (\Cref{def:conv}), and $\kappa_c(x) = c^n \kappa(c x)$ is the
+dilation of a kernel $\kappa$ on $\R^n$, $n \in \{1, d\}$ (\Cref{lem:dilate}).
 
 \begin{definition}[Tensor kernels]
 \label{def:tensor-kernel}
 \lean{Rd.tensorKernel, Rd.tensorKernel_apply, Rd.integrable_tensorKernel,
   Rd.continuous_tensorKernel, Rd.aestronglyMeasurable_tensorKernel}
 \leanok
-For one-dimensional kernels $K_1, \dots, K_d$ the tensor product is
-$(\otimes K)(x) = \prod_i K_i(x_i)$. Tensor products of integrable (continuous, measurable)
-kernels are integrable (continuous, measurable).
+For one-dimensional kernels $\kappa_1, \dots, \kappa_d$ the tensor product is
+$(\otimes \kappa)(x) = \prod_i \kappa_i(x_i)$. Tensor products of integrable (continuous,
+measurable) kernels are integrable (continuous, measurable).
 \end{definition}
 
 \begin{lemma}[Integrals and convolutions of tensor kernels]
@@ -9030,22 +9043,22 @@ kernels are integrable (continuous, measurable).
 \leanok
 \uses{def:tensor-kernel, thm:young}
 \begin{enumerate}
-  \item $\int \otimes K = \prod_i \int K_i$,
-  $\|\otimes K\|_1 = \prod_i \|K_i\|_1$, $(\otimes K) * (\otimes K') = \otimes (K_i * K'_i)$,
-  $(\otimes K)_c = \otimes (K_i)_c$, and
-  $\sum_{k \in T_1 \times \dots \times T_d} \otimes (K_i(k_i))
-  = \otimes \bigl(\sum_{j \in T_i} K_i(j)\bigr)$ for finite sets $T_i$.
+  \item $\int \otimes \kappa = \prod_i \int \kappa_i$,
+  $\|\otimes \kappa\|_1 = \prod_i \|\kappa_i\|_1$, $(\otimes \kappa) * (\otimes \kappa') = \otimes
+  (\kappa_i * \kappa'_i)$, $(\otimes \kappa)_c = \otimes (\kappa_i)_c$, and
+  $\sum_{k \in T_1 \times \dots \times T_d} \otimes (\kappa_i(k_i))
+  = \otimes \bigl(\sum_{j \in T_i} \kappa_i(j)\bigr)$ for finite sets $T_i$.
   \item For measurable $f_1, \dots, f_d : \R \to [0, \infty]$,
   $\int_{\R^d} \prod_i f_i(x_i) \, dx = \prod_i \int_\R f_i$.
-  \item For $0 < p < \infty$ and measurable $K_1, \dots, K_d$,
-  $\|\otimes K\|_p = \prod_i \|K_i\|_p$.
+  \item For $0 < p < \infty$ and measurable $\kappa_1, \dots, \kappa_d$,
+  $\|\otimes \kappa\|_p = \prod_i \|\kappa_i\|_p$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \leanok
 Fubini's theorem for product measures (Tonelli's theorem for nonnegative functions, by
-induction on $d$), applied to $|K_i|^p$ for the $L_p$ norms, and $\prod_i \sum_j = \sum \prod$
+induction on $d$), applied to $|\kappa_i|^p$ for the $L_p$ norms, and $\prod_i \sum_j = \sum \prod$
 for finite sums.
 \end{proof}
 
@@ -9145,8 +9158,8 @@ coordinates.
 In this section $e_i$ are the unit vectors of $\R^d$, $\delta_v f = f(\cdot + v)$ are the
 translations, which generate the commutative algebra of translations
 (\Cref{def:translation-algebra}), and $\Delta^L_v = (\delta_v - 1)^L$ is the difference of order
-$L$. $\otimes K$ is the tensor product of one-dimensional kernels (\Cref{def:tensor-kernel}), and
-$|k|_1 = k_1 + \dots + k_d$ for $k \in \N^d$.
+$L$. $\otimes \kappa$ is the tensor product of one-dimensional kernels (\Cref{def:tensor-kernel}),
+and $|k|_1 = k_1 + \dots + k_d$ for $k \in \N^d$.
 
 \begin{definition}[Mixed differences]
 \label{def:mixed-differences}
@@ -9171,9 +9184,9 @@ Mixed differences
 \begin{enumerate}
   \item keep measurability and integrability, and depend only on the class of $f$;
   \item satisfy $\|\Delta^{L,e}_h f\|_p \leq 2^{L|e|} \|f\|_p$ and
-  $\Delta^{L,e}_h (K * f) = (\Delta^{L,e}_h K) * f$ almost everywhere;
-  \item act on tensor kernels factorwise: $\Delta^{L,e}_h (\otimes K) = \otimes K'$ with
-  $K'_i = \Delta^L_{h_i} K_i$ for $i \in e$ and $K'_i = K_i$ otherwise.
+  $\Delta^{L,e}_h (\kappa * f) = (\Delta^{L,e}_h \kappa) * f$ almost everywhere;
+  \item act on tensor kernels factorwise: $\Delta^{L,e}_h (\otimes \kappa) = \otimes \kappa'$ with
+  $\kappa'_i = \Delta^L_{h_i} \kappa_i$ for $i \in e$ and $\kappa'_i = \kappa_i$ otherwise.
 \end{enumerate}
 \end{lemma}
 
@@ -9207,7 +9220,7 @@ Induction over $e$ with the one-dimensional properties (\Cref{lem:rd-differences
 
 In this section $\delta_v$ are the translations of the algebra of translations
 (\Cref{def:translation-algebra}), $g_c(t) = c \, g(c t)$ is the dilation of a function $g$ on $\R$
-(\Cref{lem:dilate}), and $\otimes K$ is the tensor product of one-dimensional kernels
+(\Cref{lem:dilate}), and $\otimes \kappa$ is the tensor product of one-dimensional kernels
 (\Cref{def:tensor-kernel}).
 
 \begin{lemma}[Bounded polynomials in translations]
@@ -9531,7 +9544,7 @@ Let $s > 0$ and $a \geq 0$.
 
 \begin{proof}
 \leanok
-$(l + 1)^a \leq (l + 1)^{\lceil a \rceil}$ and $\sum_l l^K r^l < \infty$ for $r < 1$;
+$(l + 1)^a \leq (l + 1)^{\lceil a \rceil}$ and $\sum_l l^M r^l < \infty$ for $r < 1$;
 $n + 1 \leq (n - N + 1)(N + 1)$ for $n \geq N$.
 \end{proof}
 
