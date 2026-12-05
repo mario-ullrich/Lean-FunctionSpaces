@@ -1087,8 +1087,8 @@ For every Daubechies mask and every $\xi \in \R$, $\Phi(2\xi) = m_0(\xi) \Phi(\x
 \lean{Daubechies.symbolProduct_ne_zero, Daubechies.exists_pos_le_norm_symbolProduct}
 \leanok
 \uses{def:daub-symbol-product}
-For every Daubechies mask there is $\kappa > 0$ such that $\Phi(\xi) \neq 0$ and
-$|\Phi(\xi)| \geq \kappa$ for every $\xi \in \R$ with $|\xi| \leq \frac12$.
+For every Daubechies mask there is $\varepsilon > 0$ such that $\Phi(\xi) \neq 0$ and
+$|\Phi(\xi)| \geq \varepsilon$ for every $\xi \in \R$ with $|\xi| \leq \frac12$.
 \end{proposition}
 
 \begin{proof}
@@ -2351,19 +2351,19 @@ First, domination and convergence of the truncated products: for every $\xi \in 
 sufficiently large $n \in \N$, $\xi \in [-2^n/2, 2^n/2)$, since $2^n \to \infty$; so the cut-off
 factor at $\xi$ is $1$ for all large $n$, and $\Phi_n(\xi) \to \Phi(\xi)$ as $n \to \infty$,
 since the partial products converge to $\Phi(\xi)$ (\Cref{thm:daub-symbol-product-continuous}).
-If $\kappa > 0$ satisfies $|\Phi(\eta)| \geq \kappa$ for every $\eta \in [-\frac12, \frac12]$,
-then $|\Phi_n(\xi)| \leq |\Phi(\xi)|/\kappa$ for every $n \in \N$: for
-$\xi \in [-2^n/2, 2^n/2)$, $|\xi/2^n| \leq \frac12$ and
+If $\varepsilon > 0$ satisfies $|\Phi(\eta)| \geq \varepsilon$ for every
+$\eta \in [-\frac12, \frac12]$, then $|\Phi_n(\xi)| \leq |\Phi(\xi)|/\varepsilon$ for every
+$n \in \N$: for $\xi \in [-2^n/2, 2^n/2)$, $|\xi/2^n| \leq \frac12$ and
 $\Phi(\xi) = \prod_{j<n} m_0(\xi/2^{j+1}) \cdot \Phi(\xi/2^n)$
-(\Cref{lem:daub-symbol-product-split}), so $|\Phi(\xi)| \geq \kappa |\Phi_n(\xi)|$; for the
+(\Cref{lem:daub-symbol-product-split}), so $|\Phi(\xi)| \geq \varepsilon |\Phi_n(\xi)|$; for the
 other $\xi$, $\Phi_n(\xi) = 0$.
 
 Now $\Phi$ is continuous and square integrable
 (\Cref{thm:daub-symbol-product-continuous} and \Cref{prop:daub-symbol-product-integrable}), so
-$|\Phi|^2$ is integrable. Take $\kappa$ from \Cref{prop:daub-symbol-product-nonzero} and a bound $B$
-of the continuous periodic function $|w|$. The functions $w |\Phi_n|^2$ converge pointwise to
-$w |\Phi|^2$ and are bounded by the integrable function $B \kappa^{-2} |\Phi|^2$. By dominated
-convergence and \Cref{prop:daub-trunc-integral},
+$|\Phi|^2$ is integrable. Take $\varepsilon$ from \Cref{prop:daub-symbol-product-nonzero} and a
+bound $B$ of the continuous periodic function $|w|$. The functions $w |\Phi_n|^2$ converge
+pointwise to $w |\Phi|^2$ and are bounded by the integrable function $B \varepsilon^{-2} |\Phi|^2$.
+By dominated convergence and \Cref{prop:daub-trunc-integral},
 $\int w |\Phi|^2 = \lim_n \int w |\Phi_n|^2 = \int_0^1 w$.
 \end{proof}
 
@@ -3231,13 +3231,13 @@ $2 \cdot k/2^{n+1} - d = q/2^n$.
 \label{lem:daub-descent-halving}
 \lean{Daubechies.norm_sub_le_of_halving}
 \leanok
-Let $X$ be a seminormed abelian group, let $C_A \in \R$, and let $A : \R \to X$ satisfy
-$\|A(x) - A(y)\| \leq C_A$ for all $x, y \in [0, 1)$ and
+Let $X$ be a seminormed abelian group, let $D_A \in \R$, and let $A : \R \to X$ satisfy
+$\|A(x) - A(y)\| \leq D_A$ for all $x, y \in [0, 1)$ and
 \[
   \|A(x) - A(y)\| \leq \tfrac12 \, \|A(2x - d) - A(2y - d)\|
 \]
 for every $d \in \{0, 1\}$ and all $x, y \in [d/2, (d+1)/2)$. Then for all $n, k \in \N$ with
-$k < 2^n$ and all $x, y \in [k/2^n, (k+1)/2^n)$, $\|A(x) - A(y)\| \leq C_A/2^n$.
+$k < 2^n$ and all $x, y \in [k/2^n, (k+1)/2^n)$, $\|A(x) - A(y)\| \leq D_A/2^n$.
 \end{lemma}
 
 \begin{proof}
@@ -3253,17 +3253,17 @@ $[d/2, (d+1)/2)$, and $x \mapsto 2x - d$ maps them into a dyadic interval of lev
 \lean{Daubechies.norm_sub_le_of_triangular}
 \leanok
 Let $X$ be a seminormed abelian group, let $A, B : \R \to X$, and let
-$C_A, C_B, \beta, \rho, C \in \R$ with $\beta, \rho \geq 0$ and
-$\beta C_A \leq (\rho - \frac12) C$. Suppose that $\|A(x) - A(y)\| \leq C_A/2^n$ for all
+$D_A, D_B, \beta, \rho, C \in \R$ with $\beta, \rho \geq 0$ and
+$\beta D_A \leq (\rho - \frac12) C$. Suppose that $\|A(x) - A(y)\| \leq D_A/2^n$ for all
 $n, k \in \N$ with $k < 2^n$ and all $x, y \in [k/2^n, (k+1)/2^n)$, that
-$\|B(x) - B(y)\| \leq C_B$ for all $x, y \in [0, 1)$, and that
+$\|B(x) - B(y)\| \leq D_B$ for all $x, y \in [0, 1)$, and that
 \[
   \|B(x) - B(y)\| \leq \beta \, \|A(2x - d) - A(2y - d)\| + \rho \, \|B(2x - d) - B(2y - d)\|
 \]
 for every $d \in \{0, 1\}$ and all $x, y \in [d/2, (d+1)/2)$. Then for all $n, k \in \N$ with
 $k < 2^n$ and all $x, y \in [k/2^n, (k+1)/2^n)$,
 \[
-  \|B(x) - B(y)\| \leq \rho^n (C_B + C) - \frac{C}{2^n} .
+  \|B(x) - B(y)\| \leq \rho^n (D_B + C) - \frac{C}{2^n} .
 \]
 \end{lemma}
 
@@ -3272,9 +3272,9 @@ $k < 2^n$ and all $x, y \in [k/2^n, (k+1)/2^n)$,
 \uses{lem:daub-dyadic-intervals}
 Induction on $n$ with \Cref{lem:daub-dyadic-intervals}. At level $n + 1$ the recursion, the
 bound for $A$ and the induction hypothesis bound $\|B(x) - B(y)\|$ by
-$\beta C_A/2^n + \rho (\rho^n (C_B + C) - C/2^n)$, which equals
+$\beta D_A/2^n + \rho (\rho^n (D_B + C) - C/2^n)$, which equals
 \[
-  \rho^{n+1} (C_B + C) - \frac{C}{2^{n+1}} + \frac{\beta C_A - (\rho - \frac12) C}{2^n} ,
+  \rho^{n+1} (D_B + C) - \frac{C}{2^{n+1}} + \frac{\beta D_A - (\rho - \frac12) C}{2^n} ,
 \]
 and the last term is at most $0$.
 \end{proof}
@@ -3491,9 +3491,9 @@ $i \in \Z$ and all $x, y \in [k/2^n, (k+1)/2^n)$,
 Let $A$ and $B$ be the coordinates of \Cref{def:daub-d4-coordinates}. By the triangle
 inequality, $|A(x)| \leq 3M$, $|B(x)| \leq 4M$, $|A(x) - A(y)| \leq 6M$ and
 $|B(x) - B(y)| \leq 8M$ for all $x, y \in \R$. By \Cref{lem:daub-d4-difference-recursions},
-\Cref{lem:daub-descent-halving} applies to $A$ with $C_A = 6M$ and gives
+\Cref{lem:daub-descent-halving} applies to $A$ with $D_A = 6M$ and gives
 $|A(x) - A(y)| \leq 6M/2^n$, and \Cref{lem:daub-descent-triangular} applies to $B$ with
-$\beta = \rho - \frac12 = (\sqrt 3 - 1)/4 \geq 0$ (\Cref{lem:daub-d4-rate}), $C_B = 8M$ and
+$\beta = \rho - \frac12 = (\sqrt 3 - 1)/4 \geq 0$ (\Cref{lem:daub-d4-rate}), $D_B = 8M$ and
 $C = 6M$, and gives $|B(x) - B(y)| \leq 14 M \rho^n - 6M/2^n$.
 
 From $A$ and $B$ back to $\varphi$: for every $x \in \R$, $\varphi(x) = B(x) - A(x)$, and for

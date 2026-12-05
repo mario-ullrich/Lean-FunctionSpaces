@@ -1860,10 +1860,10 @@ Calder\'on--Zygmund averages and the good part of $h$ are
 \[
   A h = \sum_{Q \text{ maximal big}} h_Q \, \mathbf 1_Q,
   \qquad
-  \mathcal G h = \mathbf 1_{V \setminus \Omega} \, h + A h,
+  \mathfrak g h = \mathbf 1_{V \setminus \Omega} \, h + A h,
 \]
 with the means $h_Q = |Q|^{-1} \int_Q h$ of $h$ over the maximal big cubes $Q$. The function
-$A h$ is measurable, and $\mathcal G h$ is almost everywhere measurable if $h$ is.
+$A h$ is measurable, and $\mathfrak g h$ is almost everywhere measurable if $h$ is.
 \end{definition}
 
 \begin{lemma}[Properties of the averages]
@@ -1932,28 +1932,28 @@ a series.
 \uses{def:calderon-zygmund-good-part, lem:calderon-zygmund-averages, lem:lq-norm-means,
   thm:calderon-zygmund, lem:maximal-function-basic, lem:lp-norm-nonnegative}
 Let $1 \leq q \leq \infty$, let $G' : V \to [0, \infty]$ and $t \in [0, \infty]$, and let
-$\Omega$, $\Omega^*$, $A$ and $\mathcal G$ be the exceptional sets, the averages and the good
+$\Omega$, $\Omega^*$, $A$ and $\mathfrak g$ be the exceptional sets, the averages and the good
 part for the maximal big cubes of $G'$ at height $t$. Let $g_j : V \to [0, \infty]$,
 $j \in \N$, be almost everywhere measurable, with $G(x) = \|(g_j(x))_j\|_{\ell_q}$.
 \begin{enumerate}
-  \item Every $h : V \to [0, \infty]$ satisfies $\int \mathcal G h = \int h$.
+  \item Every $h : V \to [0, \infty]$ satisfies $\int \mathfrak g h = \int h$.
   \item If $n \geq 1$, $G'$ is almost everywhere measurable, $\int G' < \infty$ and $t > 0$,
-  then $\mathcal G G'(x) \leq 2^n t$ for almost every $x \in V$.
+  then $\mathfrak g G'(x) \leq 2^n t$ for almost every $x \in V$.
   \item Every $x \in V$ satisfies
   \[
-    \|(\mathcal G g_j(x))_j\|_{\ell_q} \leq \mathbf 1_{V \setminus \Omega}(x) \, G(x) + A G(x),
+    \|(\mathfrak g g_j(x))_j\|_{\ell_q} \leq \mathbf 1_{V \setminus \Omega}(x) \, G(x) + A G(x),
   \]
   and
   \[
-    \int \|(\mathcal G g_j(x))_j\|_{\ell_q} \, dx \leq \int G .
+    \int \|(\mathfrak g g_j(x))_j\|_{\ell_q} \, dx \leq \int G .
   \]
   \item For every almost everywhere measurable $h : V \to [0, \infty]$ and every
-  $x \notin \Omega^*$, $M h(x) \leq (1 + 3^n) \, M(\mathcal G h)(x)$.
+  $x \notin \Omega^*$, $M h(x) \leq (1 + 3^n) \, M(\mathfrak g h)(x)$.
   \item If $n \geq 1$, $G' = G$, $\int G < \infty$ and $t > 0$, then
-  $\|(\mathcal G g_j(x))_j\|_{\ell_q} \leq 2^n t$ for almost every $x$, and for
+  $\|(\mathfrak g g_j(x))_j\|_{\ell_q} \leq 2^n t$ for almost every $x$, and for
   $1 < q < \infty$
   \[
-    \int \|(\mathcal G g_j(x))_j\|_{\ell_q}^q \, dx \leq (2^n t)^{q-1} \int G .
+    \int \|(\mathfrak g g_j(x))_j\|_{\ell_q}^q \, dx \leq (2^n t)^{q-1} \int G .
   \]
   \item For every measure space $(X, \mu)$, every $r \geq 1$, every $c \in [0, \infty]$ and every
   almost everywhere measurable $u : X \to [0, \infty]$ with $u \leq c$ almost everywhere,
@@ -1964,18 +1964,18 @@ $j \in \N$, be almost everywhere measurable, with $G(x) = \|(g_j(x))_j\|_{\ell_q
 \begin{proof}
 \leanok
 By \Cref{lem:calderon-zygmund-averages},
-$\int \mathcal G h = \int_{V \setminus \Omega} h + \int A h = \int_{V \setminus \Omega} h
-+ \int_\Omega h = \int h$. Outside $\Omega$, $\mathcal G G' = G' \leq t$ almost everywhere by
-\Cref{thm:calderon-zygmund}; on a maximal big cube $Q$, $\mathcal G G' = G'_Q \leq 2^n t$.
+$\int \mathfrak g h = \int_{V \setminus \Omega} h + \int A h = \int_{V \setminus \Omega} h
++ \int_\Omega h = \int h$. Outside $\Omega$, $\mathfrak g G' = G' \leq t$ almost everywhere by
+\Cref{thm:calderon-zygmund}; on a maximal big cube $Q$, $\mathfrak g G' = G'_Q \leq 2^n t$.
 Off $\Omega$ the good parts are the functions $g_j$ themselves. On a maximal big cube $Q$ they
 are the means $(g_j)_Q$, and \Cref{lem:lq-norm-means} gives
-$\|((g_j)_Q)_j\|_{\ell_q} \leq G_Q = A G$, so the left side is at most $\mathcal G G$, whose
+$\|((g_j)_Q)_j\|_{\ell_q} \leq G_Q = A G$, so the left side is at most $\mathfrak g G$, whose
 integral is $\int G$. For $x \notin \Omega^*$,
 $h = \mathbf 1_{V \setminus \Omega} h + \mathbf 1_\Omega h$, the first part is at most
-$\mathcal G h$, and $M(\mathbf 1_\Omega h)(x) \leq 3^n M(A h)(x) \leq 3^n M(\mathcal G h)(x)$.
-For $G' = G$ the pointwise bound gives $\|(\mathcal G g_j(x))_j\|_{\ell_q} \leq \mathcal G G(x)
+$\mathfrak g h$, and $M(\mathbf 1_\Omega h)(x) \leq 3^n M(A h)(x) \leq 3^n M(\mathfrak g h)(x)$.
+For $G' = G$ the pointwise bound gives $\|(\mathfrak g g_j(x))_j\|_{\ell_q} \leq \mathfrak g G(x)
 \leq 2^n t$ for almost every $x$. Finally $u^r = u \, u^{r-1} \leq c^{r-1} u$ almost everywhere,
-which with $u = \|(\mathcal G g_j)_j\|_{\ell_q}$, $r = q$ and $c = 2^n t$ gives the bound of the
+which with $u = \|(\mathfrak g g_j)_j\|_{\ell_q}$, $r = q$ and $c = 2^n t$ gives the bound of the
 $q$-th power.
 \end{proof}
 
@@ -2032,12 +2032,12 @@ second contains the constant $C_{n,q} = q \, 2^q \, 5^n / (q - 1)$ of the maxima
 \leanok
 \uses{lem:chebyshev-power}
 Decompose $G$ at height $t$. Off $\Omega^*$, \Cref{lem:calderon-zygmund-good-parts} gives
-$\overline M g \leq (1 + 3^n) \|(M(\mathcal G g_j))_j\|_{\ell_q}$, so the level set lies in the
+$\overline M g \leq (1 + 3^n) \|(M(\mathfrak g g_j))_j\|_{\ell_q}$, so the level set lies in the
 union of $\Omega^*$ and the set $Y$ where the right side exceeds $t$. By
 \Cref{lem:chebyshev-power} with $r = q$, \Cref{lem:fefferman-stein-diagonal} and
 \Cref{lem:calderon-zygmund-good-parts},
 \[
-  t^q |Y| \leq (1 + 3^n)^q \, C_{n,q} \int \|(\mathcal G g_j(x))_j\|_{\ell_q}^q \, dx
+  t^q |Y| \leq (1 + 3^n)^q \, C_{n,q} \int \|(\mathfrak g g_j(x))_j\|_{\ell_q}^q \, dx
   \leq (1 + 3^n)^q \, C_{n,q} \, (2^n t)^{q-1} \int G,
 \]
 and \Cref{lem:calderon-zygmund-averages} bounds $|\Omega^*|$.
@@ -2226,7 +2226,7 @@ $f$ is not integrable on $Q$. For $G : V \to [0, \infty]$ and $t \in [0, \infty]
 $Q$ is big if $G_Q > t$, the maximal big cubes are the big cubes none of whose ancestors is big,
 and $\Omega$ is their union (\Cref{def:calderon-zygmund-cubes}). For $h : V \to [0, \infty]$,
 the averages $A h = \sum_Q h_Q \mathbf 1_Q$, summed over the maximal big cubes, and the good part
-$\mathcal G h = \mathbf 1_{V \setminus \Omega} h + A h$ are those of
+$\mathfrak g h = \mathbf 1_{V \setminus \Omega} h + A h$ are those of
 \Cref{def:calderon-zygmund-good-part}.
 
 The Calder\'on--Zygmund decomposition of \Cref{thm:calderon-zygmund} selects the maximal big
@@ -2310,18 +2310,18 @@ signed averages, the good part and the bad part of $f$ are
 \[
   A f = \sum_{Q \text{ maximal big}} f_Q \, \mathbf 1_Q ,
   \qquad
-  \mathcal G f = \mathbf 1_{V \setminus \Omega} \, f + A f ,
+  \mathfrak g f = \mathbf 1_{V \setminus \Omega} \, f + A f ,
   \qquad
-  \mathcal B f = f - \mathcal G f ,
+  \mathfrak b f = f - \mathfrak g f ,
 \]
 and the bad piece of $f$ on a dyadic cube $Q$ is $b_Q f = \mathbf 1_Q \, (f - f_Q)$. The
-series converges at every point, the function $A f$ is strongly measurable, and $\mathcal G f$
+series converges at every point, the function $A f$ is strongly measurable, and $\mathfrak g f$
 is almost everywhere strongly measurable if $f$ is.
 \end{definition}
 
 Every point lies in at most one maximal big cube (\Cref{thm:calderon-zygmund}), so at most one
 term of the series is nonzero. For functions $h : V \to [0, \infty]$ the same formulas are
-$A h$ and $\mathcal G h$ of \Cref{def:calderon-zygmund-good-part}; the signed versions are
+$A h$ and $\mathfrak g h$ of \Cref{def:calderon-zygmund-good-part}; the signed versions are
 compared with them through the norm.
 
 \begin{lemma}[Signed averages and good parts]
@@ -2335,9 +2335,9 @@ For every real normed space $W$, every $G : V \to [0, \infty]$, every $t \in [0,
 every $f : V \to W$:
 \begin{enumerate}
   \item $A f = f_Q$ on every maximal big cube $Q$, and $A f = 0$ outside $\Omega$;
-  \item $\|A f(x)\| \leq A \|f\|(x)$ and $\|\mathcal G f(x)\| \leq \mathcal G \|f\|(x)$ for
+  \item $\|A f(x)\| \leq A \|f\|(x)$ and $\|\mathfrak g f(x)\| \leq \mathfrak g \|f\|(x)$ for
     every $x \in V$;
-  \item $\int \|\mathcal G f\| \leq \int \|f\|$, and $\mathcal G f$ is integrable if $f$ is.
+  \item $\int \|\mathfrak g f\| \leq \int \|f\|$, and $\mathfrak g f$ is integrable if $f$ is.
 \end{enumerate}
 \end{lemma}
 
@@ -2346,7 +2346,7 @@ every $f : V \to W$:
 At a point of $\Omega$ only one term of $A f$ survives, and outside $\Omega$ none does. On a
 maximal big cube $Q$, $\|f_Q\| \leq \|f\|_Q$ by \Cref{lem:norm-mean-square-bound}, which gives
 the first bound, and the second follows with the triangle inequality. Integrating it,
-$\int \|\mathcal G f\| \leq \int \mathcal G \|f\| = \int \|f\|$ by
+$\int \|\mathfrak g f\| \leq \int \mathfrak g \|f\| = \int \|f\|$ by
 \Cref{lem:calderon-zygmund-good-parts}.
 \end{proof}
 
@@ -2357,20 +2357,20 @@ $\int \|\mathcal G f\| \leq \int \mathcal G \|f\| = \int \|f\|$ by
 \uses{lem:calderon-zygmund-signed-good, lem:calderon-zygmund-good-parts,
   lem:norm-mean-square-bound}
 Let $n \geq 1$, let $W$ be a real normed space, $f : V \to W$ integrable and
-$t \in (0, \infty]$, and let $\mathcal G f$ be the good part of $f$ for the maximal big cubes of
+$t \in (0, \infty]$, and let $\mathfrak g f$ be the good part of $f$ for the maximal big cubes of
 $\|f\|$ at height $t$.
 \begin{enumerate}
-  \item $\|\mathcal G f(x)\| \leq 2^n t$ for almost every $x \in V$.
-  \item $\int \|\mathcal G f\|^2 \leq 2^n t \int \|f\|$.
+  \item $\|\mathfrak g f(x)\| \leq 2^n t$ for almost every $x \in V$.
+  \item $\int \|\mathfrak g f\|^2 \leq 2^n t \int \|f\|$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
 \leanok
-By \Cref{lem:calderon-zygmund-signed-good}, $\|\mathcal G f\| \leq \mathcal G \|f\|$, which is
+By \Cref{lem:calderon-zygmund-signed-good}, $\|\mathfrak g f\| \leq \mathfrak g \|f\|$, which is
 at most $2^n t$ almost everywhere by \Cref{lem:calderon-zygmund-good-parts} with
 $G' = \|f\|$. Then \Cref{lem:norm-mean-square-bound} gives
-$\int \|\mathcal G f\|^2 \leq 2^n t \int \|\mathcal G f\| \leq 2^n t \int \|f\|$.
+$\int \|\mathfrak g f\|^2 \leq 2^n t \int \|\mathfrak g f\| \leq 2^n t \int \|f\|$.
 \end{proof}
 
 \begin{lemma}[The bad part and its pieces]
@@ -2385,24 +2385,24 @@ $\int \|\mathcal G f\|^2 \leq 2^n t \int \|\mathcal G f\| \leq 2^n t \int \|f\|$
 For every real normed space $W$, every $G : V \to [0, \infty]$, every $t \in [0, \infty]$ and
 every $f : V \to W$:
 \begin{enumerate}
-  \item $\mathcal G f + \mathcal B f = f$, $\mathcal B f = 0$ outside $\Omega$,
-    $\mathcal B f = f - f_Q$ on every maximal big cube $Q$, and
-    $\mathcal B f(x) = \sum_Q b_Q f(x)$ for every $x \in V$, the sum over the maximal big cubes,
+  \item $\mathfrak g f + \mathfrak b f = f$, $\mathfrak b f = 0$ outside $\Omega$,
+    $\mathfrak b f = f - f_Q$ on every maximal big cube $Q$, and
+    $\mathfrak b f(x) = \sum_Q b_Q f(x)$ for every $x \in V$, the sum over the maximal big cubes,
     with at most one nonzero term;
   \item every dyadic cube $Q$ satisfies $\int \|b_Q f\| \leq 2 \int_Q \|f\|$, and $b_Q f$ is
     integrable if $f$ is integrable on $Q$;
   \item if $f$ is almost everywhere strongly measurable, then
-    $\int \|\mathcal B f\| \leq 2 \int \|f\|$, and $\mathcal B f$ is integrable if $f$ is.
+    $\int \|\mathfrak b f\| \leq 2 \int \|f\|$, and $\mathfrak b f$ is integrable if $f$ is.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \leanok
-The identity $\mathcal G f + \mathcal B f = f$ is the definition of $\mathcal B f$, and the rest
+The identity $\mathfrak g f + \mathfrak b f = f$ is the definition of $\mathfrak b f$, and the rest
 of the first part follows from \Cref{lem:calderon-zygmund-signed-good}. Since
 $|Q| < \infty$ (\Cref{lem:dyadic-cubes}), \Cref{lem:norm-mean-square-bound} gives
 $\int \|b_Q f\| = \int_Q \|f - f_Q\| \leq 2 \int_Q \|f\|$. Finally
-$\|\mathcal B f\| \leq \|f\| + \|\mathcal G f\|$, and
+$\|\mathfrak b f\| \leq \|f\| + \|\mathfrak g f\|$, and
 \Cref{lem:calderon-zygmund-signed-good} bounds the integral of the second term.
 \end{proof}
 
@@ -2412,11 +2412,11 @@ $\|\mathcal B f\| \leq \|f\| + \|\mathcal G f\|$, and
 \leanok
 \uses{lem:calderon-zygmund-bad-pieces, lem:calderon-zygmund-averages, lem:dyadic-cubes}
 Let $W$ be a real normed space, $f : V \to W$, $G : V \to [0, \infty]$ and $t \in [0, \infty]$,
-and let $\mathcal B f$ be the bad part of $f$ for the maximal big cubes of $G$ at height $t$.
+and let $\mathfrak b f$ be the bad part of $f$ for the maximal big cubes of $G$ at height $t$.
 \begin{enumerate}
   \item For every dyadic cube $Q$, the bad piece $b_Q f = \mathbf 1_Q (f - f_Q)$ satisfies
   $\int b_Q f = 0$.
-  \item For every maximal big cube $Q$ of $G$ at height $t$, $\int_Q \mathcal B f = 0$.
+  \item For every maximal big cube $Q$ of $G$ at height $t$, $\int_Q \mathfrak b f = 0$.
   \item The bad pieces on the maximal big cubes satisfy
   \[
     \sum_{Q \text{ maximal big}} \int \|b_Q f\| \leq 2 \int \|f\| .
@@ -2430,7 +2430,7 @@ If $f$ is integrable on $Q$, then $\int_Q (f - f_Q) = \int_Q f - |Q| \, f_Q = 0$
 \texttt{setAverage\_\allowbreak sub\_\allowbreak setAverage}); otherwise $f - f_Q$ is not
 integrable on $Q$ either, and both integrals are $0$ by convention, as they are for every
 function when $W$ is not complete. On a maximal big cube,
-$\mathcal B f = f - f_Q$ by \Cref{lem:calderon-zygmund-bad-pieces}. By the same lemma,
+$\mathfrak b f = f - f_Q$ by \Cref{lem:calderon-zygmund-bad-pieces}. By the same lemma,
 $\int \|b_Q f\| \leq 2 \int_Q \|f\|$ for every maximal big cube $Q$, and
 \Cref{lem:calderon-zygmund-averages} sums these bounds to $2 \int \|f\|$.
 \end{proof}
@@ -2444,12 +2444,12 @@ $\int \|b_Q f\| \leq 2 \int_Q \|f\|$ for every maximal big cube $Q$, and
   lem:norm-mean-square-bound, lem:calderon-zygmund-averages, lem:dyadic-cubes}
 Let $1 \leq q \leq \infty$, let $W$ be a real normed space, and let $g_j : V \to W$, $j \in \N$,
 be almost everywhere strongly measurable, with $G(x) = \|(\|g_j(x)\|)_j\|_{\ell_q}$. Let
-$G' : V \to [0, \infty]$ and $t \in [0, \infty]$, and let $\mathcal G g_j$ be the good parts for
+$G' : V \to [0, \infty]$ and $t \in [0, \infty]$, and let $\mathfrak g g_j$ be the good parts for
 the maximal big cubes of $G'$ at height $t$.
 \begin{enumerate}
   \item The good parts satisfy
   \[
-    \int \|(\|\mathcal G g_j(x)\|)_j\|_{\ell_q} \, dx \leq \int G .
+    \int \|(\|\mathfrak g g_j(x)\|)_j\|_{\ell_q} \, dx \leq \int G .
   \]
   \item Every dyadic cube $Q$ satisfies
   \[
@@ -2461,18 +2461,18 @@ the maximal big cubes of $G'$ at height $t$.
   \]
   \item If $n \geq 1$, $\int G < \infty$, $t > 0$ and $G' = G$, then
   \[
-    \|(\|\mathcal G g_j(x)\|)_j\|_{\ell_q} \leq 2^n t \quad \text{for almost every } x \in V .
+    \|(\|\mathfrak g g_j(x)\|)_j\|_{\ell_q} \leq 2^n t \quad \text{for almost every } x \in V .
   \]
   \item If $n \geq 1$, $\int G < \infty$, $t > 0$ and $G' = G$, then
   \[
-    \int \|(\|\mathcal G g_j(x)\|)_j\|_{\ell_q}^2 \, dx \leq 2^n t \int G .
+    \int \|(\|\mathfrak g g_j(x)\|)_j\|_{\ell_q}^2 \, dx \leq 2^n t \int G .
   \]
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
 \leanok
-By \Cref{lem:calderon-zygmund-signed-good}, $\|\mathcal G g_j\| \leq \mathcal G \|g_j\|$ for
+By \Cref{lem:calderon-zygmund-signed-good}, $\|\mathfrak g g_j\| \leq \mathfrak g \|g_j\|$ for
 every $j$, so the first and the fourth bound are those of
 \Cref{lem:calderon-zygmund-good-parts} for the family $(\|g_j\|)_j$, and the fifth follows by
 \Cref{lem:norm-mean-square-bound}. For the bad pieces,

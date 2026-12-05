@@ -2495,10 +2495,10 @@ Let $J$ be a finite set and $m \in \N$. Then:
   \item for all $a_{k,w} \in [0, \infty]$ ($k \in \N$, $w \in J^k$),
     $\sum_{k' \leq k} \sum_{w' \in J^{k'}} a_{k',w'} \leq \sum_{k' \leq m}
     \sum_{w' \in J^{k'}} a_{k',w'}$ for every $k \leq m$;
-  \item for every finite set $\kappa$ and all $\lambda_{l,k}, c_l \in [0, \infty]$
-    ($l \in \kappa$, $k \in \N$),
-    $\sum_{k \leq m} \sum_{w \in J^k} \sum_{l \in \kappa} \lambda_{l,k} c_l
-      = \sum_{l \in \kappa} \bigl(\sum_{k \leq m} \sum_{w \in J^k} \lambda_{l,k}\bigr) c_l$;
+  \item for every finite set $S$ and all $\lambda_{l,k}, c_l \in [0, \infty]$
+    ($l \in S$, $k \in \N$),
+    $\sum_{k \leq m} \sum_{w \in J^k} \sum_{l \in S} \lambda_{l,k} c_l
+      = \sum_{l \in S} \bigl(\sum_{k \leq m} \sum_{w \in J^k} \lambda_{l,k}\bigr) c_l$;
   \item for every nonempty set $A$ and every property $P(k, w, a)$ of $k \in \N$, $w \in J^k$
     and $a \in A$: if for every $k \leq m$ and every $w \in J^k$ some $a \in A$ satisfies
     $P(k, w, a)$, then there is a family $(a_{k,w})_{k \in \N, w \in J^k}$ in $A$ with
@@ -6958,7 +6958,7 @@ $q_0 = q_1 = 2$.
 
 \paragraph{The couple of $H^1(V) \hookrightarrow L_2(V)$.}
 For $p = 2$ and $s_1 = 1$ the second space of the couple $(L_2, H^{1,2})$ is the image of the
-embedding $\mathcal L \colon H^1(V) \to L_2(V)$ of \Cref{def:sobolev-one-to-l2}, with the quotient
+map $\mathcal L \colon H^1(V) \to L_2(V)$ of \Cref{def:sobolev-one-to-l2}, with the quotient
 norm of the couple of $\mathcal L$ (\Cref{def:map-couple}).
 
 \begin{lemma}[The quotient norm of $\mathcal L$]
@@ -6967,7 +6967,7 @@ norm of the couple of $\mathcal L$ (\Cref{def:map-couple}).
 \leanok
 \uses{def:map-couple, def:sobolev-one-to-l2, lem:sobolev-one-to-l2, def:bessel-potential-norm,
   def:bessel-potential-couples}
-Let $\mathcal L \colon H^1(V) \to L_2(V)$ be the embedding of \Cref{def:sobolev-one-to-l2}, and
+Let $\mathcal L \colon H^1(V) \to L_2(V)$ be the map of \Cref{def:sobolev-one-to-l2}, and
 $\|\cdot\|_{H^{1,2}}$ the Bessel potential norm of \Cref{def:bessel-potential-norm}.
 \begin{enumerate}
   \item For every $f \in L_2(V)$,
@@ -6995,7 +6995,7 @@ distribution of $f$ is that of $U$ (\Cref{lem:sobolev-one-to-l2}), so $\|U\| = \
 \leanok
 \uses{lem:sobolev-one-map-couple, thm:bessel-potential-interpolate, thm:rd-besov}
 Let $n \geq 1$, $0 < \theta < 1$, $q \in [1, \infty]$, $r \in \N$ with $r > \theta$ and
-$F \in L_2(V)$, let $\mathcal L \colon H^1(V) \to L_2(V)$ be the embedding of
+$F \in L_2(V)$, let $\mathcal L \colon H^1(V) \to L_2(V)$ be the map of
 \Cref{def:sobolev-one-to-l2}, and let
 $\omega_r(F, t)_2 = \sup_{\|h\| \leq t} \|\Delta_h^r F\|_2$ be the modulus of smoothness of
 order $r$ (\Cref{def:rd-modulus}). Then $F$ lies in the real interpolation space

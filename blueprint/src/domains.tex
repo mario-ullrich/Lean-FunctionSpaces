@@ -744,7 +744,7 @@ $S \subseteq \operatorname{int} L \subseteq L \subseteq \bigcup_i U_i$ (Mathlib'
 \label{lem:pasting-agrees}
 \lean{Rd.ae_sum_mul_eq}
 \leanok
-Let $\kappa$ be a finite set, $O, U_l \subseteq V$ and $\psi_l \colon V \to \R$ ($l \in \kappa$)
+Let $J$ be a finite set, $O, U_l \subseteq V$ and $\psi_l \colon V \to \R$ ($l \in J$)
 with the closed support of $\psi_l$ in $U_l$ and $\sum_l \psi_l = 1$ on $O$, and let $F_l$,
 $f \colon V \to \C$ with $F_l = f$ almost everywhere on $O \cap U_l$. Then
 $\sum_l \psi_l F_l = f$ almost everywhere on $O$.
@@ -7971,10 +7971,10 @@ terms and the convergence follow as in \Cref{thm:local-extension}, and
 \uses{def:tl-local-norm-on, lem:local-means-on-sets, lem:lq-basic, lem:countable-minkowski}
 Let $1 \leq p < \infty$, $g$ a bump with the moment kernel $\mu$ of order $L \in \N$, $s \in \R$,
 $W \subseteq V$ measurable, $\varphi \colon V \to \C$, $F \in L_p(V)$ with $F = \varphi$ almost
-everywhere, $c \in [0, \infty]$, $(\theta_i)_{i \in \kappa}$ a finite family of Schwartz functions
-and $(h_i)_{i \in \kappa}$ functions on $V$, and assume
+everywhere, $c \in [0, \infty]$, $(\theta_i)_{i \in J}$ a finite family of Schwartz functions
+and $(h_i)_{i \in J}$ functions on $V$, and assume
 \[
-  2^{(j+1)s} \bigl|(k_{j+1} * \varphi)(x)\bigr| \leq c \sum_{i \in \kappa}
+  2^{(j+1)s} \bigl|(k_{j+1} * \varphi)(x)\bigr| \leq c \sum_{i \in J}
   \bigl|\bigl((\theta_i)_{2^j} * h_i\bigr)(x)\bigr|
 \]
 for every $x \in W$ and every $j \in \N$, where $k_j$ are the local means kernels of order $L$ of
@@ -7984,12 +7984,12 @@ $g$.
   \begin{align*}
     \bigl\|(2^{js} |\mathbf 1_W (k_j * F)(x)|)_j\bigr\|_{\ell_2}
     &\leq |\mathbf 1_W (k_0 * F)(x)| \\
-    &\quad + c \sum_{i \in \kappa}
+    &\quad + c \sum_{i \in J}
       \bigl\|\bigl(((\theta_i)_{2^j} * h_i)(x)\bigr)_j\bigr\|_{\ell_2} .
   \end{align*}
   \item If every $h_i$ is measurable, then
   \[
-    \|F\|^{W,L}_{s,2} \leq \|\mu\|_1 \|F\|_p + c \sum_{i \in \kappa} \Bigl\| x \mapsto
+    \|F\|^{W,L}_{s,2} \leq \|\mu\|_1 \|F\|_p + c \sum_{i \in J} \Bigl\| x \mapsto
     \bigl\|\bigl(((\theta_i)_{2^j} * h_i)(x)\bigr)_j\bigr\|_{\ell_2} \Bigr\|_p .
   \]
 \end{enumerate}
@@ -8163,7 +8163,7 @@ everywhere on $U$.
 \leanok
 \uses{def:extends-sobolev, lem:product-rule-lp, lem:resolution-of-unity, lem:product-modulus,
   lem:weak-derivative-basic, lem:pasting-agrees}
-Let $O \subseteq V$ be open, $1 \leq p \leq \infty$, and $(U_k)_{k \in \kappa}$ a finite family of
+Let $O \subseteq V$ be open, $1 \leq p \leq \infty$, and $(U_k)_{k \in J}$ a finite family of
 bounded open sets covering the closure of $O$. If for every $k$ Sobolev functions on $O$ extend
 from $O \cap U_k$ with a finite constant $C_k$, then Sobolev functions on $O$ extend from $O$
 with a finite constant.
@@ -10126,7 +10126,7 @@ where $C_k(\chi) = 2^k \sup_{x \in V} \sum_{j \leq k} \|D^j \chi(x)\|$ is the Le
 \uses{def:extends-sobolev-order, lem:extends-sobolev-order, lem:leibniz-pasting,
   lem:pasting-agrees, lem:sums-over-words, lem:resolution-of-unity, lem:leibniz-constant,
   lem:weak-derivative-basic}
-Let $O \subseteq V$ be open, $1 \leq p \leq \infty$, $m \in \N$, and $(U_l)_{l \in \kappa}$ a
+Let $O \subseteq V$ be open, $1 \leq p \leq \infty$, $m \in \N$, and $(U_l)_{l \in J}$ a
 finite family of bounded open sets covering the closure of $O$. If for every $l$ Sobolev
 functions of order $m$ on $O$ extend from $O \cap U_l$ with a finite constant $C_l$, then
 Sobolev functions of order $m$ on $O$ extend from $O$ with a finite constant.
@@ -12819,7 +12819,7 @@ intersected with the source of $\Phi$ is the preimage of $B$ under $\Phi^{-1}$ w
   \item Let $e, e'$ be charts of the atlas and $c \colon M \to \R$ smooth with
   $\operatorname{tsupport} c \subseteq e.\mathrm{source} \cap e'.\mathrm{source}$. Then the change
   of charts $\Phi = \kappa' \circ \kappa^{-1}$ with the cut-off $\chi = c \circ \kappa'^{-1}$ and
-  $F_0 = \kappa'(\operatorname{tsupport} c)$ is a smooth change of variables with a cut-off on
+  $S_0 = \kappa'(\operatorname{tsupport} c)$ is a smooth change of variables with a cut-off on
   $\Omega$ (\Cref{def:cutoff-diffeo}).
   \item Let $A, A'$ be Besov atlases, $i$ a chart of $A$ and $j$ a chart of $A'$. The cut-off
   $c = \psi_i \theta'_j$ gives the change of variables $T_{ij}$, with
@@ -13394,9 +13394,9 @@ first coordinate is $\geq 0$ and not $> 0$.
 \leanok
 \uses{lem:coord-change-boundary, def:chart-transition, def:cutoff-diffeo}
 Let $T$ be the change of charts with a cut-off of \Cref{def:chart-transition}, with $\Phi$, $\chi$
-and $F_0$, and let $T^\partial$ be its restriction to $H_0$, with the change of charts
+and $S_0$, and let $T^\partial$ be its restriction to $H_0$, with the change of charts
 $P \circ \Phi$ on $H_0 \cap U$, its inverse $P \circ \Phi^{-1}$ on $H_0 \cap U'$, the cut-off
-$\chi|_{H_0}$ and the compact set $F_0 \cap H_0$ ($U$, $U'$ as in \Cref{lem:coord-change}).
+$\chi|_{H_0}$ and the compact set $S_0 \cap H_0$ ($U$, $U'$ as in \Cref{lem:coord-change}).
 \begin{enumerate}
   \item $T^\partial$ is a smooth change of variables with a cut-off on the whole space $H_0$.
   \item $(T G)|_{H_0} = T^\partial(G|_{H_0})$ for every $G \colon \R^n \to \C$.

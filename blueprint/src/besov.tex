@@ -294,7 +294,7 @@ Descriptions & Range & Result \\
 \paragraph{The line $\R$ with Daubechies wavelets.} The scheme consists of the spans $V_j$ of the
 functions $\varphi(2^j \cdot - k)$, $k \in \Z$, for the scaling function $\varphi$ of a Daubechies
 mask of order $N \geq 2$; the differences are of order $N$. The order $\theta$ is that of a bound
-$\omega_N(\varphi, t)_p \leq C t^\theta$ (\Cref{def:daub-bernstein-bound}), and $\lambda$ is the
+$\omega_N(\varphi, t)_p \leq C' t^\theta$ (\Cref{def:daub-bernstein-bound}), and $\lambda$ is the
 rate of a growth bound $T^n 1 \leq C \lambda^n$ for the transfer operator.
 \begin{center}
 \small
@@ -330,7 +330,7 @@ $V_j$ of the functions $\Phi(2^j \cdot - k)$, $k \in \Z^n$, for the tensor produ
 copies of the scaling function $\varphi$ of a Daubechies mask of order $N \geq 2$; the
 coefficients are those of $\Phi$ and of the $2^n - 1$ tensor wavelets. Here $\R^n$ carries the
 maximum norm, the differences are of order $N$, and $\theta$ is the order of a bound
-$\omega_N(\varphi, t)_p \leq C t^\theta$.
+$\omega_N(\varphi, t)_p \leq C' t^\theta$.
 \begin{center}
 \small
 \begin{tabular}{p{0.4\textwidth}p{0.25\textwidth}p{0.22\textwidth}}
@@ -489,7 +489,7 @@ Littlewood--Paley blocks and Fourier coefficients have no such bound. The approx
 space below the inverse order $\theta$ of the scheme: $\theta = 1/p$ for piecewise polynomials and
 step functions, $\theta = r - 1 + 1/p$ for splines of order $r$, and every $\theta$ for
 band-limited functions (\Cref{thm:rd-besov}). For the spaces of a Daubechies scaling function
-$\varphi$ it is the order of a bound $\omega_N(\varphi, t)_p \leq C t^\theta$, so the range of
+$\varphi$ it is the order of a bound $\omega_N(\varphi, t)_p \leq C' t^\theta$, so the range of
 the wavelet coefficients is set by the regularity of $\varphi$ (\Cref{thm:daub-besov}). A scheme
 of piecewise polynomials contains
 functions with jumps, and these lie in its approximation spaces for every $s$ but in no Besov
@@ -4812,7 +4812,7 @@ $\lambda_n(g) = c_n(T(\cdot 2^{-k}))$. (2) The coordinates in the B-spline basis
 are linear functionals on a space of dimension $r$, hence bounded by $C_b \|\cdot\|_{L_p[0,1]}$;
 by the coordinate consistency of \Cref{thm:marsden}, $\lambda_n(g)$ is such a coordinate of
 $\tilde P(\cdot + \max(n, 0))$, whose norm on $[0, 1]$ is $2^{k/p} \|\Pi_{J(n)} g\|_{L_p(J(n))}
-\leq 2^{k/p} r M^2 \|g\|_{L_p(J(n))}$. With $|M_r| \leq C_M$ and
+\leq 2^{k/p} r M^2 \|g\|_{L_p(J(n))}$. With $|M_r| \leq \|M_r\|_\infty$ and
 $|I_{k,i}| = 2^{-k}$ this gives (2).
 \end{proof}
 
@@ -6415,13 +6415,13 @@ ball of radius $2$ and $0$ outside the ball of radius $4$.
 \leanok
 \uses{def:lp-kernels, lem:conv-op, def:comap}
 Let $1 \leq p < \infty$. The band-limited class of level $k \in \N$ is
-$\Pi_k = \{ g \in L_p : \Theta_k * g = g \}$. The band-limited scheme has $A_0 = \{0\}$ and
-$A_n = \Pi_{\lfloor \log_2 n \rfloor}$ for $n \geq 1$.
+$\mathrm{PW}_k = \{ g \in L_p : \Theta_k * g = g \}$. The band-limited scheme has $A_0 = \{0\}$ and
+$A_n = \mathrm{PW}_{\lfloor \log_2 n \rfloor}$ for $n \geq 1$.
 \end{definition}
 
 On the Fourier side $\Theta_k * g = g$ says $\widehat g = \widehat{\Theta_k} \widehat g$: the
 spectrum of $g$ lies in the ball of radius $2^{k+2}$, and every $g$ with spectrum in the ball of
-radius $2^{k+1}$ belongs to $\Pi_k$. These are the functions of exponential type of
+radius $2^{k+1}$ belongs to $\mathrm{PW}_k$. These are the functions of exponential type of
 \cite{Nikolskii}, described by a kernel, so that the definition works in every $L_p$ without
 distributions.
 
@@ -6432,15 +6432,15 @@ distributions.
 \uses{def:band-space, thm:kernel-identities}
 Let $1 \leq p < \infty$.
 \begin{enumerate}
-  \item Every $\Pi_k$ is a closed complex linear subspace of $L_p$, and $\Pi_k \subseteq \Pi_{k+1}$
-  for every $k \in \N$.
-  \item The band-limited scheme is an approximation scheme with $A_{2^k} = \Pi_k$.
+  \item Every $\mathrm{PW}_k$ is a closed complex linear subspace of $L_p$, and
+  $\mathrm{PW}_k \subseteq \mathrm{PW}_{k+1}$ for every $k \in \N$.
+  \item The band-limited scheme is an approximation scheme with $A_{2^k} = \mathrm{PW}_k$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \leanok
-$\Pi_k$ is the kernel of $T_{\Theta_k} - I$. For $g \in \Pi_k$,
+$\mathrm{PW}_k$ is the kernel of $T_{\Theta_k} - I$. For $g \in \mathrm{PW}_k$,
 $\Theta_{k+1} * g = \Theta_{k+1} * (\Theta_k * g) = (\Theta_{k+1} * \Theta_k) * g
 = \Theta_k * g = g$ by \Cref{lem:conv-op} and \Cref{thm:kernel-identities}. The last claim is
 \Cref{def:comap}.
@@ -6450,11 +6450,11 @@ $\Theta_{k+1} * g = \Theta_{k+1} * (\Theta_k * g) = (\Theta_{k+1} * \Theta_k) * 
 
 In this section $L_p = L_p(V)$, $\Phi$ is the Littlewood--Paley kernel with the dilations
 $\Phi_J(x) = 2^{Jn} \Phi(2^J x)$, and $\psi_0 = \Phi_0$, $\psi_j = \Phi_j - \Phi_{j-1}$ for
-$j \geq 1$ (\Cref{def:lp-kernels}). $\Pi_k$ is the band-limited class of level $k$, and $A^s_q$ and
-$\|f\|^{\mathrm{dy}}_{A^s_q} = \|f\|_p + \|(2^{ks} E_{2^k}(f))_k\|_{\ell_q}$ are the approximation
-space and the dyadic quasi-norm of the band-limited scheme (\Cref{def:band-space},
+$j \geq 1$ (\Cref{def:lp-kernels}). $\mathrm{PW}_k$ is the band-limited class of level $k$, and
+$A^s_q$ and $\|f\|^{\mathrm{dy}}_{A^s_q} = \|f\|_p + \|(2^{ks} E_{2^k}(f))_k\|_{\ell_q}$ are the
+approximation space and the dyadic quasi-norm of the band-limited scheme (\Cref{def:band-space},
 \Cref{def:approx-space}, \Cref{def:dyadic-norm}), where $E_n(f) = \inf_{g \in A_n} \|f - g\|_p$,
-so $E_{2^k}(f) = \inf_{g \in \Pi_k} \|f - g\|_p$.
+so $E_{2^k}(f) = \inf_{g \in \mathrm{PW}_k} \|f - g\|_p$.
 
 \begin{definition}[Littlewood--Paley blocks]
 \label{def:lp-blocks}
@@ -6496,9 +6496,9 @@ claim apply \Cref{lem:weighted-blocks}(1).
 \uses{lem:lp-blocks, lem:band-space, thm:kernel-identities}
 Let $1 \leq p < \infty$, $f \in L_p$ and $i, j \in \N$.
 \begin{enumerate}
-  \item $\Delta_j f \in \Pi_j$.
-  \item If $j \geq i + 3$, then $\Delta_j g = 0$ for every $g \in \Pi_i$, and
-  $\|\Delta_j f\|_p \leq 2 \|\Phi\|_1 \inf_{g \in \Pi_i} \|f - g\|_p$.
+  \item $\Delta_j f \in \mathrm{PW}_j$.
+  \item If $j \geq i + 3$, then $\Delta_j g = 0$ for every $g \in \mathrm{PW}_i$, and
+  $\|\Delta_j f\|_p \leq 2 \|\Phi\|_1 \inf_{g \in \mathrm{PW}_i} \|f - g\|_p$.
 \end{enumerate}
 \end{lemma}
 
@@ -6506,7 +6506,7 @@ Let $1 \leq p < \infty$, $f \in L_p$ and $i, j \in \N$.
 \leanok
 $\Theta_j * (\psi_j * f) = (\Theta_j * \psi_j) * f = \psi_j * f$ and
 $\psi_j * g = \psi_j * (\Theta_i * g) = (\psi_j * \Theta_i) * g = 0$ by
-\Cref{thm:kernel-identities}. Hence $\Delta_j f = \Delta_j (f - g)$ for $g \in \Pi_i$, and
+\Cref{thm:kernel-identities}. Hence $\Delta_j f = \Delta_j (f - g)$ for $g \in \mathrm{PW}_i$, and
 \Cref{lem:lp-blocks} bounds it by $2 \|\Phi\|_1 \|f - g\|_p$.
 \end{proof}
 
@@ -6532,8 +6532,8 @@ scheme. Let $f \in L_p$.
 
 \begin{proof}
 \leanok
-By \Cref{lem:lp-blocks-band}, $\Delta_j f \in \Pi_j = A_{2^j}$, and by \Cref{lem:lp-blocks} a
-finite Littlewood--Paley quasi-norm makes $f = \sum_j \Delta_j f$ a block decomposition, so
+By \Cref{lem:lp-blocks-band}, $\Delta_j f \in \mathrm{PW}_j = A_{2^j}$, and by \Cref{lem:lp-blocks}
+a finite Littlewood--Paley quasi-norm makes $f = \sum_j \Delta_j f$ a block decomposition, so
 \Cref{thm:block-decomposition} gives the first inequality. For the second, apply
 \Cref{lem:weighted-blocks}(2) with $M = 3$ and $C = 2\|\Phi\|_1$ (\Cref{lem:lp-blocks},
 \Cref{lem:lp-blocks-band}), and $3 \cdot 2 \leq 8$.
@@ -7032,9 +7032,9 @@ The case $U = T = V$ is the second statement, by \Cref{lem:rd-modulus-on}.
 \section{Jackson's inequality}
 
 In this section $L_p = L_p(V)$, $\Phi$ is the Littlewood--Paley kernel (\Cref{def:lp-kernels})
-with the dilations $\Phi_c(x) = c^n \Phi(c x)$ (\Cref{lem:dilate}), $\Pi_k$ is the band-limited
-class of level $k$ (\Cref{def:band-space}), and $\omega_r(f, t)_p$ is the modulus of smoothness
-(\Cref{def:rd-modulus}).
+with the dilations $\Phi_c(x) = c^n \Phi(c x)$ (\Cref{lem:dilate}), $\mathrm{PW}_k$ is the
+band-limited class of level $k$ (\Cref{def:band-space}), and $\omega_r(f, t)_p$ is the modulus of
+smoothness (\Cref{def:rd-modulus}).
 
 \begin{lemma}[The Jackson approximant]
 \label{lem:jackson-approx}
@@ -7049,7 +7049,7 @@ Let $1 \leq p < \infty$, $r, k \in \N$ and $f \in L_p$, and let
   J_k f = \sum_{l=1}^r (-1)^{l+1} \binom{r}{l} \, \Phi_{2^k/l} * f .
 \]
 \begin{enumerate}
-  \item $J_k f \in \Pi_k$.
+  \item $J_k f \in \mathrm{PW}_k$.
   \item For almost every $x \in V$,
   \[
     f(x) - J_k f(x) = (-1)^r \int_V \Phi(z) \, \Delta^r_{-2^{-k} z} f(x) \, dz .
@@ -7105,10 +7105,10 @@ $N$. By \Cref{lem:weighted-jensen},
 \leanok
 \uses{lem:jackson-approx, lem:rd-modulus, lem:jackson-weighted-average}
 Let $1 \leq p < \infty$ and $r \in \N$, and for $f \in L_p$ and $k \in \N$ let
-$J_k f = \sum_{l=1}^r (-1)^{l+1} \binom{r}{l} \, \Phi_{2^k/l} * f \in \Pi_k$
+$J_k f = \sum_{l=1}^r (-1)^{l+1} \binom{r}{l} \, \Phi_{2^k/l} * f \in \mathrm{PW}_k$
 (\Cref{lem:jackson-approx}). There is $C < \infty$ with
 \[
-  \inf_{g \in \Pi_k} \|f - g\|_p \leq \|f - J_k f\|_p \leq C \, \omega_r(f, 2^{-k})_p
+  \inf_{g \in \mathrm{PW}_k} \|f - g\|_p \leq \|f - J_k f\|_p \leq C \, \omega_r(f, 2^{-k})_p
 \]
 for all $f \in L_p$ and $k \in \N$; one can take
 $C^p = \|\Phi\|_1^{p-1} \int_V |\Phi(z)| (1 + |z|)^{rp} \, dz$.
@@ -7128,7 +7128,7 @@ $M = \omega_r(f, 2^{-k})_p$ gives the bound.
 In this section $L_p = L_p(V)$, $\partial_v G$ is the derivative of $G$ in the direction $v$ and
 $D^r G$ its derivative of order $r$. $\Delta_h^r$ and $\omega_r(f, t)_p$ are the differences and
 the modulus of smoothness (\Cref{def:rd-modulus}), $\Theta$ is the band-limiting kernel
-(\Cref{def:lp-kernels}), and $\Pi_j$ is the band-limited class of level $j$
+(\Cref{def:lp-kernels}), and $\mathrm{PW}_j$ is the band-limited class of level $j$
 (\Cref{def:band-space}).
 
 \begin{lemma}[Differences of Schwartz functions in $L_p$]
@@ -7218,7 +7218,7 @@ $\Delta_v$ is the translation by $v$, an isometry, minus the identity. The bound
 \leanok
 \uses{lem:schwartz-differences, lem:rd-differences, lem:rd-modulus, thm:young, def:band-space}
 Let $1 \leq p < \infty$, $r \in \N$ and $C = 2^r + \int_V \|D^r \Theta(x)\| \, dx$. For all
-$j, k \in \N$ and $a \in \Pi_j$,
+$j, k \in \N$ and $a \in \mathrm{PW}_j$,
 \[
   \omega_r(a, 2^{-k})_p \leq C \, 2^{-\max(k - j, 0) r} \, \|a\|_p .
 \]

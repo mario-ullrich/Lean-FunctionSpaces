@@ -2262,8 +2262,8 @@ $k_j = m_{2^j} - m_{2^{j-1}}$ and the dual kernels are $\eta_0 = m$,
 $\eta_j = m_{2^j} + m_{2^{j-1}}$ for $j \geq 1$ (\Cref{def:local-means}), and
 $\|f\|^{g,L}_{F^s_{p,q}}$ is the $L_p$ norm of $x \mapsto \|(2^{js} |(k_j * f)(x)|)_j\|_{\ell_q}$
 (\Cref{def:tl-local-means}). $A_{L,N}$ is the constant with
-$\|D^l \eta_j\| \leq A_{L,N} 2^{j(n+l)}$ for $l \leq N$ (\Cref{lem:dual-kernel-derivatives}), and
-$c^L_{ji} = 2^{-(j-i)L}$ for $i \leq j$,
+$\|D^l \eta_j\| \leq A_{L,N} 2^{j(n+l)}$ for $l \leq N$ (\Cref{lem:dual-kernel-derivatives} with
+$J = N$), and $c^L_{ji} = 2^{-(j-i)L}$ for $i \leq j$,
 $c^L_{ji} = 1$ for $i > j$. Let $r = \lceil R \rceil$, the least natural number at least
 $R \geq 0$, so that $R < 2^r$, and $B_j = B(0, 2^{-j})$.
 
@@ -2610,7 +2610,7 @@ side $2^{-j}$ with centre $c_{j,m}$, and the cells of level $j$ partition $V$
 (\Cref{def:dyadic-cells}). A smooth atom on $V$ of level $j$ and order $N$ with centre $c$, radius
 factor $d$ and constant $A$ is a measurable function $a$ with $a = 0$ outside
 $\overline B(c, d 2^{-j})$ that is $N$ times continuously differentiable with
-$\|D^l a\| \leq A 2^{jl}$ for $l \leq N$ (\Cref{def:smooth-atoms}).
+$\|D^l a\| \leq A 2^{jl}$ for $l \leq N$ (\Cref{def:smooth-atoms} with $J = N$).
 
 This section describes $\TL{s}{p}{q}$ by atomic decompositions, in the range $1 < p < \infty$,
 $1 < q \leq \infty$, $0 < s < L$. The atoms are normalised in $L_\infty$; their constants are
@@ -4154,8 +4154,8 @@ maximal big cube is a dyadic cube $Q$ on which the mean of $G$ exceeds $t$ while
 over all larger dyadic cubes containing $Q$ are at most $t$; the exceptional set $\Omega$ is the
 union of these cubes (\Cref{def:calderon-zygmund-cubes}). With the means
 $f_Q = |Q|^{-1} \int_Q f$, the good part of $f$ is
-$\mathcal G f = \mathbf 1_{V \setminus \Omega} f + \sum_Q f_Q \mathbf 1_Q$, the bad part is
-$\mathcal B f = f - \mathcal G f$, and $b_Q f = \mathbf 1_Q (f - f_Q)$ is the bad piece on $Q$
+$\mathfrak g f = \mathbf 1_{V \setminus \Omega} f + \sum_Q f_Q \mathbf 1_Q$, the bad part is
+$\mathfrak b f = f - \mathfrak g f$, and $b_Q f = \mathbf 1_Q (f - f_Q)$ is the bad piece on $Q$
 (\Cref{def:calderon-zygmund-signed}). A maximal big cube $Q = Q_{k,m}$ has centre $c_Q$ and lies
 in the closed ball $\bar B(c_Q, \rho_Q)$ with $\rho_Q = n 2^{-k}$ (\Cref{lem:dyadic-cubes}), and
 the enlarged exceptional set $\Omega^*$ is the union of the balls $\bar B(c_Q, 2 \rho_Q)$
@@ -4165,8 +4165,8 @@ This section proves the weak type $(1,1)$ of
 the analysis operator $f \mapsto (\theta_j * f)_j$ and of the synthesis operators
 $(g_j)_j \mapsto \sum_{j \in s} \theta_j * g_j$ for finite sets $s \subseteq \N$. At a height
 $t$, the signed Calder\'on--Zygmund decomposition of \Cref{sec:calderon-zygmund-signed} splits
-$f$ into the good part $\mathcal G f$, which the Plancherel bounds of
-\Cref{cor:cz-family-l2-bounds} control in $L_2$, and the bad part $\mathcal B f$, a sum of
+$f$ into the good part $\mathfrak g f$, which the Plancherel bounds of
+\Cref{cor:cz-family-l2-bounds} control in $L_2$, and the bad part $\mathfrak b f$, a sum of
 pieces $b_Q f$ with mean zero. Off $\Omega^*$ the mean zero of the pieces lets the
 H\"ormander condition act. This is the classical argument for singular integrals with values in a
 Hilbert space~\cite{BenedekCalderonPanzone}; see also Stein~\cite{SteinSingular} and
@@ -4257,7 +4257,7 @@ Let $G \colon V \to [0, \infty]$ and $t \in [0, \infty]$, and let $Q$ run over t
 cubes of $G$ at height $t$. Then for every continuous bounded $\kappa \colon V \to \C$, every
 integrable $f \colon V \to \C$ and every $x \in V$,
 \[
-  (\kappa * \mathcal B f)(x) = \sum_Q (\kappa * b_Q f)(x) ,
+  (\kappa * \mathfrak b f)(x) = \sum_Q (\kappa * b_Q f)(x) ,
 \]
 and the series converges absolutely.
 \end{lemma}
@@ -4268,7 +4268,7 @@ With $|\kappa| \leq M$,
 $\sum_Q \int |\kappa(x - y)| \, |b_Q f(y)| \, dy \leq M \sum_Q \int |b_Q f| \leq 2 M \int |f|$
 by \Cref{thm:calderon-zygmund-bad-pieces-mean-mass}, so the series of the integrals
 $\int \kappa(x - y) \, b_Q f(y) \, dy$ converges absolutely to the integral of the series, which is
-$\int \kappa(x - y) \, \mathcal B f(y) \, dy$ by \Cref{lem:calderon-zygmund-bad-pieces}. Both sides
+$\int \kappa(x - y) \, \mathfrak b f(y) \, dy$ by \Cref{lem:calderon-zygmund-bad-pieces}. Both sides
 are convolutions by \Cref{lem:reflect-basic}.
 \end{proof}
 
@@ -4293,12 +4293,12 @@ let $\Omega^*$ be the enlarged exceptional set of the maximal big cubes $Q$ of $
   \]
   \item For every integrable $f \colon V \to \C$,
   \[
-    \int_{V \setminus \Omega^*} \|((\theta_j * \mathcal B f)(x))_j\|_{\ell_2} \, dx
+    \int_{V \setminus \Omega^*} \|((\theta_j * \mathfrak b f)(x))_j\|_{\ell_2} \, dx
     \leq 2 H \int |f| .
   \]
   \item For every finite set $s \subseteq \N$ and all integrable $g_j \colon V \to \C$,
   \[
-    \int_{V \setminus \Omega^*} \Bigl|\sum_{j \in s} (\theta_j * \mathcal B g_j)(x)\Bigr| \, dx
+    \int_{V \setminus \Omega^*} \Bigl|\sum_{j \in s} (\theta_j * \mathfrak b g_j)(x)\Bigr| \, dx
     \leq 2 H \int \|(g_j(x))_j\|_{\ell_2} \, dx .
   \]
 \end{enumerate}
@@ -4312,7 +4312,7 @@ and $Q \subseteq \bar B(c_Q, \rho_Q)$ (\Cref{lem:dyadic-cubes}). Monotone conver
 Minkowski's inequality for series (\Cref{lem:lp-series-minkowski}) and
 \Cref{lem:mean-zero-pieces-conv},
 \[
-  \|((\theta_j * \mathcal B f)(x))_j\|_{\ell_2}
+  \|((\theta_j * \mathfrak b f)(x))_j\|_{\ell_2}
   \leq \sum_Q \int_Q \|(\theta_j(x - y) - \theta_j(x - c_Q))_j\|_{\ell_2} \,
   |b_Q f(y)| \, dy
 \]
@@ -4335,27 +4335,27 @@ $B$ and H\"ormander constant $H$, and let $G \colon V \to [0, \infty]$ and $t \i
 \begin{enumerate}
   \item For every integrable $f \colon V \to \C$ and almost every $x \in V$,
   \[
-    \|((\theta_j * f)(x))_j\|_{\ell_2} \leq \|((\theta_j * \mathcal G f)(x))_j\|_{\ell_2}
-    + \|((\theta_j * \mathcal B f)(x))_j\|_{\ell_2} .
+    \|((\theta_j * f)(x))_j\|_{\ell_2} \leq \|((\theta_j * \mathfrak g f)(x))_j\|_{\ell_2}
+    + \|((\theta_j * \mathfrak b f)(x))_j\|_{\ell_2} .
   \]
   \item For every finite set $s \subseteq \N$, all integrable $g_j \colon V \to \C$ and almost
   every $x \in V$,
   \[
     \Bigl|\sum_{j \in s} (\theta_j * g_j)(x)\Bigr|
-    \leq \Bigl|\sum_{j \in s} (\theta_j * \mathcal G g_j)(x)\Bigr|
-    + \Bigl|\sum_{j \in s} (\theta_j * \mathcal B g_j)(x)\Bigr| .
+    \leq \Bigl|\sum_{j \in s} (\theta_j * \mathfrak g g_j)(x)\Bigr|
+    + \Bigl|\sum_{j \in s} (\theta_j * \mathfrak b g_j)(x)\Bigr| .
   \]
   \item If $n \geq 1$ and $0 < t < \infty$, then for every integrable $f \colon V \to \C$, with
   the cubes of $|f|$ at height $t$,
   \[
-    \int \|((\theta_j * \mathcal G f)(x))_j\|_{\ell_2}^2 \, dx \leq B \, 2^n t \int |f| .
+    \int \|((\theta_j * \mathfrak g f)(x))_j\|_{\ell_2}^2 \, dx \leq B \, 2^n t \int |f| .
   \]
   \item If $n \geq 1$ and $0 < t < \infty$, then for every finite set $s \subseteq \N$ and all
   almost everywhere strongly measurable $g_j \colon V \to \C$ with
   $\int \|(g_j(x))_j\|_{\ell_2} \, dx < \infty$, with the cubes of
   $x \mapsto \|(g_j(x))_j\|_{\ell_2}$ at height $t$,
   \[
-    \int \Bigl|\sum_{j \in s} (\theta_j * \mathcal G g_j)(x)\Bigr|^2 \, dx
+    \int \Bigl|\sum_{j \in s} (\theta_j * \mathfrak g g_j)(x)\Bigr|^2 \, dx
     \leq B \, 2^n t \int \|(g_j(x))_j\|_{\ell_2} \, dx .
   \]
 \end{enumerate}
@@ -4363,14 +4363,14 @@ $B$ and H\"ormander constant $H$, and let $G \colon V \to [0, \infty]$ and $t \i
 
 \begin{proof}
 \leanok
-By \Cref{lem:calderon-zygmund-bad-pieces}, $f = \mathcal G f + \mathcal B f$, and both parts
+By \Cref{lem:calderon-zygmund-bad-pieces}, $f = \mathfrak g f + \mathfrak b f$, and both parts
 are integrable
 (\Cref{lem:calderon-zygmund-signed-good}, \Cref{lem:calderon-zygmund-bad-pieces}); convolution
 is additive almost everywhere (\Cref{lem:conv-assoc}), and Minkowski's inequality in $\ell_2$
 (\Cref{lem:lq-basic}) gives the first bound, the triangle inequality the second. For the good
-parts, $\int |\mathcal G f|^2 \leq 2^n t \int |f| < \infty$
+parts, $\int |\mathfrak g f|^2 \leq 2^n t \int |f| < \infty$
 (\Cref{thm:calderon-zygmund-signed-good-bounds}), and
-$|\mathcal G g_j| \leq \|(\mathcal G g_i)_i\|_{\ell_2}$, whose square has integral at most
+$|\mathfrak g g_j| \leq \|(\mathfrak g g_i)_i\|_{\ell_2}$, whose square has integral at most
 $2^n t \int \|(g_i)_i\|_{\ell_2}$ (\Cref{thm:calderon-zygmund-signed-family}). So the good parts
 lie in $L_2$ (\Cref{lem:weak-type-elementary}), and \Cref{cor:cz-family-l2-bounds} gives the
 last two bounds.
