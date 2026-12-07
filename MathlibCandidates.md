@@ -218,8 +218,8 @@ declarations.
 * **A fractional Hardy inequality on `(0, 1]`**
   (`FunctionSpaces/Analysis/Lp/HalfLineHardy.lean`): for `s > 1/2` and a measurable `u : ℝ → ℂ`
   that vanishes almost everywhere on some `(0, ε)`,
-  `∫_0^1 |u(t)|² t^(-2s) dt ≤ K_s ∫_0^1 ∫_0^1 |u(t) - u(τ)|² / |t - τ|^(1+2s) dτ dt` with
-  `K_s = 2^(2s+2) (1 - 2^(-(s-1/2)))^(-2)` (`Rd.lintegral_div_rpow_le_halfLineForm`,
+  `∫_0^1 |u(t)|² t^(-2s) dt ≤ C_s ∫_0^1 ∫_0^1 |u(t) - u(τ)|² / |t - τ|^(1+2s) dτ dt` with
+  `C_s = 2^(2s+2) (1 - 2^(-(s-1/2)))^(-2)` (`Rd.lintegral_div_rpow_le_halfLineForm`,
   `Rd.halfLineForm`, `Rd.halfLineHardyConst`). Mathlib has no fractional Hardy inequality. Two
   general steps of the proof are candidates on their own: Minkowski's inequality twice,
   `μ(B)^(1/2) ‖u‖_{L_2(A)} ≤ (∫_A ∫_B |u(t) - u(τ)|²)^(1/2) + μ(A)^(1/2) ‖u‖_{L_2(B)}` on every
@@ -279,8 +279,8 @@ declarations.
   (`MeasureTheory.tendsto_eLpNorm_of_tendsto_eLpNorm_of_ae_bound`).
 * **Schur's test for integral operators** (`FunctionSpaces/Analysis/Lp/SchurTest.lean`): for
   s-finite measures and a jointly measurable kernel with the row bound
-  `∫ |K(x, y)| dν(y) ≤ A` for a.e. `x` and the column bound `∫ |K(x, y)| dμ(x) ≤ B` for a.e. `y`,
-  `‖∫ K(·, y) f(y) dν(y)‖_p ≤ A^(1 - 1/p) B^(1/p) ‖f‖_p` for `1 ≤ p ≤ ∞`
+  `∫ |κ(x, y)| dν(y) ≤ A` for a.e. `x` and the column bound `∫ |κ(x, y)| dμ(x) ≤ B` for a.e. `y`,
+  `‖∫ κ(·, y) f(y) dν(y)‖_p ≤ A^(1 - 1/p) B^(1/p) ‖f‖_p` for `1 ≤ p ≤ ∞`
   (`MeasureTheory.eLpNorm_integral_mul_le_of_schur`), with the forms in `[0, ∞]`
   (`MeasureTheory.lintegral_rpow_lintegral_mul_le_of_schur`,
   `MeasureTheory.eLpNorm_lintegral_mul_le_of_schur`,
@@ -317,7 +317,7 @@ declarations.
   test functions `conj(g)/(|g| + δ)`. Mathlib v4.36.0 has no norm of `L_1` by duality with `C_b`.
 * **Conditional expectation on `L_p`**
   (`FunctionSpaces/MeasureSpaces/Martingales/Filtration.lean`): for a finite measure and
-  `1 ≤ p ≤ ∞`, `E[· | m]` as a contraction `Lp E p μ →L Lp E p μ`
+  `1 ≤ p ≤ ∞`, `𝔼[· | m]` as a contraction `Lp E p μ →L Lp E p μ`
   (`MeasureTheory.Lp.condExpLp`); Mathlib bundles it only on `L_1` and `L_2`.
 * **Conditional expectation onto a countable partition**
   (`FunctionSpaces/MeasureSpaces/Martingales/Partition.lean`): for `φ : α → ι` with `ι` countable,
@@ -391,17 +391,17 @@ declarations.
   such link to the group algebra.
 * **Young's inequality and convolution operators**
   (`FunctionSpaces/Analysis/Fourier/Convolution.lean`): for a Haar measure on a finite-dimensional
-  space, `1 ≤ p < ∞`, integrable `K` and `f ∈ L_p`, `‖K ⋆ f‖_p ≤ ‖K‖_1 ‖f‖_p`
+  space, `1 ≤ p < ∞`, integrable `κ` and `f ∈ L_p`, `‖κ ⋆ f‖_p ≤ ‖κ‖_1 ‖f‖_p`
   (`Rd.eLpNorm_conv_le`), from the weighted Jensen inequality `(∫ a g)^p ≤ (∫ a)^(p-1) ∫ a g^p`
-  (`MeasureTheory.lintegral_mul_rpow_le`); associativity `(K ⋆ L) ⋆ f = K ⋆ (L ⋆ f)` a.e.
+  (`MeasureTheory.lintegral_mul_rpow_le`); associativity `(κ ⋆ L) ⋆ f = κ ⋆ (L ⋆ f)` a.e.
   (`Rd.conv_conv_ae`), convolution as a bounded operator on `L_p` (`Rd.convLp`), and Minkowski's
   integral inequality in the weighted form
   `‖∫ Φ(z) G(·, z) dz‖_p^p ≤ ‖Φ‖_1^(p-1) ∫ |Φ(z)| ‖G(·, z)‖_p^p dz`
   (`MeasureTheory.eLpNorm_integral_kernel_le`). Mathlib has only pointwise bounds of convolutions.
 * **The adjoint of a convolution** (`FunctionSpaces/Rd/SingularIntegrals/ConvolutionAdjoint.lean`):
-  for integrable `K`, `f ∈ L_p(V)` and `g ∈ L_q(V)` with `1/p + 1/q = 1`, `p < ∞`, and the
-  reflection `K^∨(x) = K(-x)`, `∫ (K ⋆ f) g = ∫ f (K^∨ ⋆ g)` (`Rd.integral_conv_mul`), and with the
-  adjoint kernel `K^*(x) = conj K(-x)`, `∫ (K ⋆ f) conj g = ∫ f conj(K^* ⋆ g)`
+  for integrable `κ`, `f ∈ L_p(V)` and `g ∈ L_q(V)` with `1/p + 1/q = 1`, `p < ∞`, and the
+  reflection `κ^∨(x) = κ(-x)`, `∫ (κ ⋆ f) g = ∫ f (κ^∨ ⋆ g)` (`Rd.integral_conv_mul`), and with the
+  adjoint kernel `κ^*(x) = conj κ(-x)`, `∫ (κ ⋆ f) conj g = ∫ f conj(κ^* ⋆ g)`
   (`Rd.integral_conv_mul_conj`). Mathlib has the associativity of convolutions but no such transpose
   formula for `L_p` functions.
 * **Approximate identities in `L_p`** (`FunctionSpaces/Analysis/Fourier/ApproxIdentity.lean`): for
@@ -412,11 +412,11 @@ declarations.
 * **The Fourier transform of dilations and kernel identities**
   (`FunctionSpaces/Analysis/Fourier/LittlewoodPaleyKernels.lean`): `𝓕(c^n Φ(c ·))(ξ) = 𝓕Φ(c⁻¹ ξ)`
   (`Rd.fourier_dilate`), `𝓕(f - g) = 𝓕f - 𝓕g` for integrable functions (`Rd.fourier_sub_apply`),
-  and `K ⋆ L = M` from `𝓕K · 𝓕L = 𝓕M` by Fourier inversion (`Rd.conv_eq_of_fourier`).
+  and `κ ⋆ L = M` from `𝓕κ · 𝓕L = 𝓕M` by Fourier inversion (`Rd.conv_eq_of_fourier`).
 * **Moduli of smoothness on finite-dimensional spaces**
   (`FunctionSpaces/Analysis/Differences/Differences.lean`): for Mathlib's `fwdDiff` and a Haar
   measure, `‖Δ_h^r f‖_p ≤ 2^r ‖f‖_p`, the dilation property `ω_r(f, c t)_p ≤ (1 + c)^r ω_r(f, t)_p`
-  (`Rd.smoothnessModulus_mul_le`), and `Δ_h^r (K ⋆ f) = (Δ_h^r K) ⋆ f` almost everywhere
+  (`Rd.smoothnessModulus_mul_le`), and `Δ_h^r (κ ⋆ f) = (Δ_h^r κ) ⋆ f` almost everywhere
   (`Rd.higherDiff_conv_ae`); the modulus on a subset `U`, with the differences restricted to the
   points `x` with `x, …, x + rh ∈ U` (`Rd.modulusOn`,
   `FunctionSpaces/Analysis/Differences/DomainModuli.lean`); `ω_r(f, t)_p → 0` as `t → 0` for
@@ -438,7 +438,7 @@ declarations.
   `MeasureTheory.Measure.map_addHaar_smul` but no `L_p` form.
 * **Operator norms of `PiLp.continuousLinearEquiv`**
   (`FunctionSpaces/Analysis/Differences/LinearEquivModuli.lean`): `‖ofLp‖ ≤ 1` and
-  `‖toLp‖ ≤ (#ι)^(1/p)` (`PiLp.norm_continuousLinearEquiv_le`,
+  `‖toLp‖ ≤ (#I)^(1/p)` (`PiLp.norm_continuousLinearEquiv_le`,
   `PiLp.norm_continuousLinearEquiv_symm_le`); Mathlib has the Lipschitz constants
   (`PiLp.lipschitzWith_ofLp`, `PiLp.lipschitzWith_toLp`) but no operator-norm form.
 * **Componentwise maps and orthogonal complements in finite `L_2` sums**
@@ -450,8 +450,8 @@ declarations.
   linear equivalences and semilinear isometric equivalences acting componentwise
   (`PiLp.congrRightL`, `PiLp.congrRightSL`), `⟪single i a, x⟫ = ⟪a, x i⟫` for a general inner
   product space (`PiLp.inner_single_left_eq_inner`, `PiLp.inner_single_right_eq_inner`), the
-  orthogonal complement `(K^m)ᗮ = (Kᗮ)^m` of `Submodule.pi` for every submodule `K`
-  (`PiLp.orthogonal_piSubmodule`, with `K^m = PiLp.piSubmodule m K`), and for a Hilbert space
+  orthogonal complement `(M^m)ᗮ = (Mᗮ)^m` of `Submodule.pi` for every submodule `M`
+  (`PiLp.orthogonal_piSubmodule`, with `M^m = PiLp.piSubmodule m M`), and for a Hilbert space
   `E` the linear isometric equivalence of the dual of `WithLp 2 (Fin m → E)` with
   `WithLp 2 (Fin m → StrongDual ℂ E)`, `ℓ ↦ (ℓ ∘ PiLp.single 2 i)_i`, built from Riesz's maps
   (`PiLp.strongDualEquiv`), stated over `ℂ`. The upstream form would take any `RCLike` field and
@@ -524,22 +524,22 @@ declarations.
   (`Rd.card_le_of_norm_cellCenter_sub_le`).
 * **Pointwise bounds of convolutions** (`FunctionSpaces/Rd/Atoms/AtomAnalysis.lean`): Hölder's
   inequality on a ball `∫_B |g| ≤ |B|^(1-1/p) ‖g‖_p` (`Rd.lintegral_closedBall_le`),
-  `|(K ⋆ g)(x)| ≤ sup |K| |B(0, ρ)|^(1-1/p) ‖g‖_p` for `K` vanishing outside `B(0, ρ)`
-  (`Rd.enorm_conv_le_of_bound`), and `Δ_h^r (K ⋆ g) = (Δ_h^r K) ⋆ g` at every point
+  `|(κ ⋆ g)(x)| ≤ sup |κ| |B(0, ρ)|^(1-1/p) ‖g‖_p` for `κ` vanishing outside `B(0, ρ)`
+  (`Rd.enorm_conv_le_of_bound`), and `Δ_h^r (κ ⋆ g) = (Δ_h^r κ) ⋆ g` at every point
   (`Rd.higherDiff_conv_apply`).
 * **Continuity of convolutions with `L_p` functions**
   (`FunctionSpaces/Rd/Sobolev/SobolevEmbedding.lean`): for `1 ≤ p < ∞`, an integrable bounded kernel
-  `K` and `f ∈ L_p`, `K ⋆ f` is continuous (`Rd.continuous_conv_of_enorm_le`). Mathlib's
+  `κ` and `f ∈ L_p`, `κ ⋆ f` is continuous (`Rd.continuous_conv_of_enorm_le`). Mathlib's
   `HasCompactSupport.continuous_convolution_right` needs a continuous function of compact support.
 * **Approximate identities at points of continuity**
   (`FunctionSpaces/Domains/Traces/GraphTrace.lean`): for integrable `Φ` with `∫ Φ = 1` and bounded
   support, `(Φ_{2^J} ⋆ F_J)(z) → z₀` as `J → ∞` and `z → y` whenever `F_J(z) → z₀`
   (`Rd.conv_dilate_near`). Mathlib's `convolution_tendsto_right` needs nonnegative kernels.
 * **Convolution with Lipschitz functions** (`FunctionSpaces/Domains/Traces/MollifiedGraph.lean`):
-  for an integrable kernel `K` with bounded support and an `M`-Lipschitz `u`, `K ⋆ u` is Lipschitz
-  with constant `M ‖K‖_1` (`Rd.norm_conv_sub_conv_le`), `|K ⋆ u - u| ≤ M R ‖K‖_1` for `∫ K = 1`
-  (`Rd.norm_conv_sub_self_le`), and `|Δ_h^2 (K ⋆ u)| ≤ M (R + 2‖h‖) ‖Δ_h^2 K‖_1`
-  (`Rd.norm_higherDiff_two_conv_le`); `∫ Δ_h^r K = 0` for `r ≥ 1`
+  for an integrable kernel `κ` with bounded support and an `M`-Lipschitz `u`, `κ ⋆ u` is Lipschitz
+  with constant `M ‖κ‖_1` (`Rd.norm_conv_sub_conv_le`), `|κ ⋆ u - u| ≤ M R ‖κ‖_1` for `∫ κ = 1`
+  (`Rd.norm_conv_sub_self_le`), and `|Δ_h^2 (κ ⋆ u)| ≤ M (R + 2‖h‖) ‖Δ_h^2 κ‖_1`
+  (`Rd.norm_higherDiff_two_conv_le`); `∫ Δ_h^r κ = 0` for `r ≥ 1`
   (`Rd.integral_higherDiff_eq_zero`).
 * **Lipschitz images of null sets** (`FunctionSpaces/Domains/Traces/GraphTraceCharts.lean`): a
   Lipschitz map between finite-dimensional inner product spaces of the same dimension maps null sets
@@ -553,14 +553,14 @@ declarations.
   (`Rd.quadrant_ae_eq`) overlap Mathlib PR #44352 (`closure_quadrant`, `frontier_quadrant`,
   `range_modelWithCornersEuclideanQuadrant`), which is newer than the Mathlib tag of the project.
 * **Tensor products of functions** (`FunctionSpaces/Rd/MixedSmoothness/TensorKernels.lean`): for
-  `(⊗K)(x) = ∏_i K_i(x_i)` on `ℝ^d`, `‖⊗K‖_1 = ∏_i ‖K_i‖_1` (`Rd.lintegral_enorm_tensorKernel`),
-  `‖⊗K‖_p = ∏_i ‖K_i‖_p` for `0 < p < ∞` and a.e. strongly measurable `K_i`
+  `(⊗κ)(x) = ∏_i κ_i(x_i)` on `ℝ^d`, `‖⊗κ‖_1 = ∏_i ‖κ_i‖_1` (`Rd.lintegral_enorm_tensorKernel`),
+  `‖⊗κ‖_p = ∏_i ‖κ_i‖_p` for `0 < p < ∞` and a.e. strongly measurable `κ_i`
   (`Rd.eLpNorm_tensorKernel`), from the `lintegral` product formula
   `∫⁻ ∏_i f_i(x_i) dx = ∏_i ∫⁻ f_i` for all a.e. measurable `f_i : ℝ → [0, ∞]`
   (`Rd.lintegral_fin_nat_prod_volume_eq_prod`; Mathlib has only the Bochner form
   `integral_fintype_prod_eq_prod`, TauCeti has the general `Measure.pi` form
   `TauCeti.lintegral_fintype_prod_eq_prod`),
-  `(⊗K) ⋆ (⊗K') = ⊗(K_i ⋆ K'_i)` (`Rd.conv_tensorKernel`), and diagonal changes of variables
+  `(⊗κ) ⋆ (⊗κ') = ⊗(κ_i ⋆ κ'_i)` (`Rd.conv_tensorKernel`), and diagonal changes of variables
   `∫ F((a_i z_i)_i) dz = (∏_i a_i)⁻¹ ∫ F` (`Rd.integral_comp_diagMap`).
 * **`L_p` norms on `Fin (n+1) → ℝ` through slices**
   (`FunctionSpaces/Analysis/Lp/CoordinateSlices.lean`): integrating out the coordinate `i`,
@@ -625,8 +625,8 @@ declarations.
   of a Calderón–Zygmund decomposition.
 * **Level sets of a split function**
   (`FunctionSpaces/Analysis/Lp/Marcinkiewicz.lean`): if `u ≤ a + b` almost
-  everywhere, `∫⁻ a² ≤ A t I`, `μ S ≤ D t⁻¹ I` and `∫⁻_{Sᶜ} b ≤ K I`, then
-  `μ {u > t} ≤ (4A + D + 2K) t⁻¹ I` (`MeasureTheory.measure_lt_le_of_ae_le_add`), from the two forms
+  everywhere, `∫⁻ a² ≤ A t I`, `μ S ≤ D t⁻¹ I` and `∫⁻_{Sᶜ} b ≤ B I`, then
+  `μ {u > t} ≤ (4A + D + 2B) t⁻¹ I` (`MeasureTheory.measure_lt_le_of_ae_le_add`), from the two forms
   of Chebyshev's inequality at half height (`MeasureTheory.measure_half_lt_le_lintegral_sq`,
   `MeasureTheory.measure_half_lt_le_add_setLIntegral_compl`): the level-set bookkeeping of a
   Calderón–Zygmund argument; the first form is Chebyshev's inequality with a power in lintegral
@@ -741,7 +741,7 @@ declarations.
   (`Rd.tendsto_cutoffMul`), so tempered distributions are determined by test functions
   (`Rd.eq_zero_of_testSchwartz`).
 * **The convolution theorem on `L_2`** (`FunctionSpaces/Rd/Sobolev/SobolevTwoLittlewoodPaley.lean`):
-  for integrable `K` and `f ∈ L_2(V)`, `𝓕(K ⋆ f) = 𝓕K · 𝓕f` almost everywhere, with Plancherel's
+  for integrable `κ` and `f ∈ L_2(V)`, `𝓕(κ ⋆ f) = 𝓕κ · 𝓕f` almost everywhere, with Plancherel's
   Fourier transform on `L_2` (`Rd.fourier_convLp`), from the multiplication formulas
   `∫ 𝓕u · g = ∫ u · 𝓕g` and `∫ 𝓕⁻u · g = ∫ u · 𝓕⁻g` for Schwartz `u` and integrable `g` (Mathlib's
   `VectorFourier.integral_fourierIntegral_smul_eq_flip`, in the `𝓕` form
@@ -894,8 +894,8 @@ declarations.
   (`LinearMap.euclideanHausdorffMeasure_image`,
   `LinearMap.euclideanHausdorffMeasure_image_eq_normDet_mul_volume`, with `LinearMap.normDet` in
   `Mathlib/Analysis/InnerProductSpace/NormDet.lean`), and lacks the one for Lipschitz maps
-  (2026-10-14). Two steps are general: a map that is `K`-Lipschitz on `s` satisfies
-  `μHE[d] (f '' s) ≤ K^d μHE[d] s` (`LipschitzOnWith.euclideanHausdorffMeasure_image_le_pow_mul`,
+  (2026-10-14). Two steps are general: a map that is `L`-Lipschitz on `s` satisfies
+  `μHE[d] (f '' s) ≤ L^d μHE[d] s` (`LipschitzOnWith.euclideanHausdorffMeasure_image_le_pow_mul`,
   next to `Isometry.euclideanHausdorffMeasure_image`), and images under two maps with nearby
   increments have comparable measures (`Rd.euclideanHausdorffMeasure_image_le_of_near`). For the
   graph `γ(x') = x' + φ(x') e` of a Lipschitz function over the hyperplane `H = e^⊥`, the area
@@ -1010,7 +1010,7 @@ declarations.
   (`Rd.integrable_lineDeriv`, `Rd.integral_lineDeriv_eq_zero`,
   `Rd.integral_lineDeriv_eq_zero_complex`, next to `LipschitzWith.integral_lineDeriv_mul_eq` in
   `Mathlib/Analysis/Calculus/Rademacher.lean`), and
-  `D(K ⋆ h)(x) v = (K ⋆ g)(x)` for a smooth compactly supported `K` and `g = ∂_v h` weakly
+  `D(κ ⋆ h)(x) v = (κ ⋆ g)(x)` for a smooth compactly supported `κ` and `g = ∂_v h` weakly
   (`Rd.fderiv_conv_apply_eq_conv`); Lipschitz functions are weakly differentiable
   (`Rd.hasWeakLineDeriv_of_lipschitzWith`), weak derivatives are linear in the direction
   (`Rd.HasWeakLineDeriv.sum_smul_dir`), satisfy the product rule with cutoffs
@@ -1044,6 +1044,6 @@ declarations.
 * **Weighted dilation averages as divergences** (same file): `A_w G = ∑_i ∂_{e_i} A_W(⟪e_i, ·⟫ G)`
   for `∫_a^b w = 0` with the anti-weight `W` (`Rd.weightedDilation_eq_sum_fderiv`,
   `Rd.antiWeight`).
-* **Weighted dilation averages as derivatives of order `m`** (same file): `A_w G = ∑_i ∂^{e_i} K_i`
+* **Weighted dilation averages as derivatives of order `m`** (same file): `A_w G = ∑_i ∂^{e_i} θ_i`
   for weights with `m` vanishing moments (`Rd.weightedDilation_eq_sum_iteratedLineDeriv`,
   `Rd.higherDivKernel`), the kernels of Calderón's and Rychkov's extension.

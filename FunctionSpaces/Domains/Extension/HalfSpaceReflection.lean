@@ -21,9 +21,9 @@ isometry that preserves Lebesgue measure.
   `MeasureTheory.locallyIntegrable_of_forall_integrableOn_ball`): the derivative of Mathlib's
   smooth step is bounded and vanishes outside `[0, 1]`, and a function integrable on every ball
   around a point is locally integrable.
-* **The even reflection** (`Rd.evenReflection`): `E u = 1_{H₊} u + (1_{H₊} u) ∘ σ`, that is `u` on
+* **The even reflection** (`Rd.evenReflection`): `Ext u = 1_{H₊} u + (1_{H₊} u) ∘ σ`, that is `u` on
   `H₊` and `u ∘ σ` on `σ(H₊)`, linear in `u` (`Rd.evenReflection_add`, `Rd.evenReflection_smul`),
-  with `‖E u‖_{L_p(V)} ≤ 2 ‖u‖_{L_p(H₊)}` for `1 ≤ p` (`Rd.eLpNorm_evenReflection_le`).
+  with `‖Ext u‖_{L_p(V)} ≤ 2 ‖u‖_{L_p(H₊)}` for `1 ≤ p` (`Rd.eLpNorm_evenReflection_le`).
 * **Cutoffs near the hyperplane** (`Rd.halfSpaceCutoff`): `η_n(y) = s((n + 1)⟪y, e⟫ - 1)` with
   Mathlib's smooth step `s = Real.smoothTransition`; their derivatives have size `n + 1` on a
   strip of width `1/(n + 1)`.
@@ -33,8 +33,8 @@ isometry that preserves Lebesgue measure.
   cutoffs and dominated convergence give the limit.
 * **Weak derivatives of the even reflection** (`Rd.hasWeakLineDeriv_evenReflection`; Brezis 2011,
   Chapter 9): if `u` and its weak derivatives `h_i = ∂_{e_i} u` on `H₊` are integrable on the
-  bounded parts of `H₊`, then `∂_v E u = 1_{H₊} ∑_i ⟪v, e_i⟫ h_i + (1_{H₊} ∑_i ⟪σ v, e_i⟫ h_i) ∘ σ`
-  weakly on `V`.
+  bounded parts of `H₊`, then
+  `∂_v Ext u = 1_{H₊} ∑_i ⟪v, e_i⟫ h_i + (1_{H₊} ∑_i ⟪σ v, e_i⟫ h_i) ∘ σ` weakly on `V`.
 -/
 
 @[expose] public section
@@ -169,7 +169,7 @@ theorem norm_sub_halfSpaceReflection (he : ‖e‖ = 1) (y : V) :
 
 variable (e) in
 /-- The **even reflection** of `u` across the hyperplane `e^⊥`:
-`E u (y) = 1_{H₊} u (y) + 1_{H₊} u (σ y)`, that is `u` on `H₊`, `u ∘ σ` on `σ(H₊)` and `0` on
+`Ext u (y) = 1_{H₊} u (y) + 1_{H₊} u (σ y)`, that is `u` on `H₊`, `u ∘ σ` on `σ(H₊)` and `0` on
 the hyperplane. -/
 noncomputable def evenReflection (u : V → ℂ) (y : V) : ℂ :=
   (openHalfSpace e : Set V).indicator u y +
@@ -190,7 +190,7 @@ theorem evenReflection_of_reflection_mem (he : ‖e‖ = 1) (u : V → ℂ) {y :
   rw [evenReflection, indicator_of_notMem hy', indicator_of_mem hy, zero_add]
 
 variable (e) in
-/-- The even reflection is additive: `E(u + u') = E u + E u'`. -/
+/-- The even reflection is additive: `Ext(u + u') = Ext u + Ext u'`. -/
 theorem evenReflection_add (u u' : V → ℂ) :
     evenReflection e (u + u') = evenReflection e u + evenReflection e u' := by
   funext y
@@ -198,7 +198,7 @@ theorem evenReflection_add (u u' : V → ℂ) :
   ring
 
 variable (e) in
-/-- The even reflection is homogeneous: `E(c u) = c E u`. -/
+/-- The even reflection is homogeneous: `Ext(c u) = c Ext u`. -/
 theorem evenReflection_smul (c : ℂ) (u : V → ℂ) :
     evenReflection e (c • u) = c • evenReflection e u := by
   funext y
@@ -650,7 +650,7 @@ theorem abs_inner_mul_add_inner_halfSpaceReflection_mul_le (he : ‖e‖ = 1) {�
 Section 4.4): let `e` be a unit vector, `u` and its weak derivatives `g_w = ∂_w u` on `H₊`
 integrable on every bounded part `H₊ ∩ B(0, R)` of `H₊`. Then for every `v ∈ V` the function
 `y ↦ 1_{H₊} g_v (y) + 1_{H₊} g_{σ v} (σ y)` is the weak derivative `∂_v` of the even reflection
-`E u` on `V`. Tested against `φ`, both sides are integrals over `H₊` after the change of
+`Ext u` on `V`. Tested against `φ`, both sides are integrals over `H₊` after the change of
 variables `y ↦ σ y` (`Rd.integral_smul_indicator_comp_halfSpaceReflection`), and they agree by
 the integration by parts of `Rd.setIntegral_openHalfSpace_smul_add_eq` with `χ_1 = φ` and
 `χ_2 = φ ∘ σ`, whose boundary term vanishes by
@@ -715,7 +715,7 @@ theorem hasWeakLineDeriv_evenReflection_of_forall (he : ‖e‖ = 1) {u : V → 
 `Rd.hasWeakLineDeriv_evenReflection_of_forall` with the derivatives `h_i = ∂_{e_i} u` along the
 basis `e_i = Rd.gridBasis V i`): for a unit vector `e`, if `u` and the `h_i` are integrable on
 every bounded part `H₊ ∩ B(0, R)` of `H₊`,
-then for every `v ∈ V` the weak derivative `∂_v` of the even reflection `E u` on `V` is
+then for every `v ∈ V` the weak derivative `∂_v` of the even reflection `Ext u` on `V` is
 `y ↦ 1_{H₊} (∑_i ⟪v, e_i⟫ h_i) (y) + 1_{H₊} (∑_i ⟪σ v, e_i⟫ h_i) (σ y)`; on `H₊` the derivative
 along `w` is `∑_i ⟪w, e_i⟫ h_i` (`Rd.hasWeakLineDeriv_of_forall_gridBasis`). -/
 theorem hasWeakLineDeriv_evenReflection (he : ‖e‖ = 1) {u : V → ℂ}
@@ -753,7 +753,7 @@ theorem eLpNorm_indicator_add_indicator_comp_halfSpaceReflection_le {E : Type*}
       rw [eLpNorm_indicator_eq_eLpNorm_restrict hs.nullMeasurableSet,
         eLpNorm_indicator_eq_eLpNorm_restrict hs.nullMeasurableSet]
 
-/-- **The `L_p` norm of the even reflection**: `‖E u‖_{L_p(V)} ≤ 2 ‖u‖_{L_p(H₊)}` for `1 ≤ p`
+/-- **The `L_p` norm of the even reflection**: `‖Ext u‖_{L_p(V)} ≤ 2 ‖u‖_{L_p(H₊)}` for `1 ≤ p`
 (`Rd.eLpNorm_indicator_add_indicator_comp_halfSpaceReflection_le`). -/
 theorem eLpNorm_evenReflection_le {p : ℝ≥0∞} (hp : 1 ≤ p) (u : V → ℂ) :
     eLpNorm (evenReflection e u) p volume ≤ 2 * eLpNorm u p (volume.restrict (openHalfSpace e)) :=

@@ -20,14 +20,14 @@ outside the ball `B(c, d 2^(-j))` and satisfies, with a constant `C`,
 `‖a‖_p ≤ C 2^(-jn/p)`,  `‖Δ_h^r a‖_p ≤ C 2^(-jn/p) min(1, (2^j ‖h‖)^σ)`,
 
 `n = dim V`. Lip atoms (Schneider–Vybíral, Definition 2.1: `|a| ≤ 1`, `|a(x) - a(y)| ≤ 2^j |x - y|`)
-are regular with `σ = r = 1`, smooth `K`-atoms (`|D^α a| ≤ 2^(j|α|)`, Definition 1.3) with
-`σ = r = K`; both follow from pointwise bounds (`Rd.isRegularAtom_of_pointwise`).
+are regular with `σ = r = 1`, smooth `J`-atoms (`|D^α a| ≤ 2^(j|α|)`, Definition 1.3) with
+`σ = r = J`; both follow from pointwise bounds (`Rd.isRegularAtom_of_pointwise`).
 
 **Synthesis** (`Rd.modNorm_le_coeffNorm`; Schneider–Vybíral, Theorem 2.6 and Corollary 2.8,
 direction ⇐): if the centres of each level have bounded overlap and `F = ∑_j f_j` with the level
 sums `f_j = ∑_m λ_{j,m} a_{j,m}`, then for `0 < s < σ`
 
-`‖F‖_p + ‖(2^(ks) ω_r(F, 2^(-k))_p)_k‖_{ℓ_q} ≤ K ‖λ‖_{b^s_{p,q}}`,
+`‖F‖_p + ‖(2^(ks) ω_r(F, 2^(-k))_p)_k‖_{ℓ_q} ≤ M ‖λ‖_{b^s_{p,q}}`,
 `‖λ‖_{b^s_{p,q}} = ‖(2^(j(s - n/p)) ‖λ_{j,·}‖_{ℓ_p})_j‖_{ℓ_q}` (`Rd.coeffNorm`).
 
 The proof: by bounded overlap (`Rd.eLpNorm_rpow_le_of_overlap`),
@@ -363,7 +363,7 @@ theorem lpModulusOn_le_tsum {p : ℝ≥0∞} [Fact (1 ≤ p)] {Ω : Set V} (hΩ 
 at most `N` on balls of radius `(d + r) 2^(-j)` at every level `j`, `F = ∑_j f_j` in `L_p` with the
 level sums `f_j = ∑_m λ_{j,m} a_{j,m}` of regular atoms on `Ω` of exponent `σ` and order `r`, and
 `0 < s < σ`, then
-`‖F‖_{L_p(Ω)} + ‖(2^(ks) ω_r(F, 2^(-k), Ω)_p)_k‖_{ℓ_q} ≤ K ‖λ‖_{b^s_{p,q}}`. -/
+`‖F‖_{L_p(Ω)} + ‖(2^(ks) ω_r(F, 2^(-k), Ω)_p)_k‖_{ℓ_q} ≤ M ‖λ‖_{b^s_{p,q}}`. -/
 theorem modNormOn_le_coeffNorm {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) {Ω : Set V}
     (hΩ : MeasurableSet Ω) {ι : Type*} [Countable ι]
     [MeasurableSpace ι] [MeasurableSingletonClass ι]
@@ -433,7 +433,7 @@ centres of the atoms with nonzero coefficients have overlap at most `N` on balls
 `(d + r) 2^(-j)` at every level `j`,
 `F = ∑_j f_j` in `L_p` with the level sums `f_j = ∑_m λ_{j,m} a_{j,m}` of regular atoms of
 exponent `σ` and order `r`, and `0 < s < σ`, then
-`‖F‖_p + ‖(2^(ks) ω_r(F, 2^(-k))_p)_k‖_{ℓ_q} ≤ K ‖λ‖_{b^s_{p,q}}`, the case `Ω = V` of
+`‖F‖_p + ‖(2^(ks) ω_r(F, 2^(-k))_p)_k‖_{ℓ_q} ≤ M ‖λ‖_{b^s_{p,q}}`, the case `Ω = V` of
 `Rd.modNormOn_le_coeffNorm`. -/
 theorem modNorm_le_coeffNorm {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) {ι : Type*} [Countable ι]
     [MeasurableSpace ι] [MeasurableSingletonClass ι]
@@ -470,7 +470,7 @@ theorem isRegularAtomOn_zero {Ω : Set V} {p : ℝ≥0∞} {σ : ℝ} {r : ℕ} 
 
 /-- **Synthesis of one level**: for regular atoms of level `j` with overlap `N` and
 `F = ∑_m λ_m a_m` in `L_p`, `0 < s < σ`:
-`‖F‖_p + ‖(2^(ks) ω_r(F, 2^(-k))_p)_k‖_{ℓ_q} ≤ K 2^(j(s - n/p)) ‖λ‖_{ℓ_p}`, the case of
+`‖F‖_p + ‖(2^(ks) ω_r(F, 2^(-k))_p)_k‖_{ℓ_q} ≤ M 2^(j(s - n/p)) ‖λ‖_{ℓ_p}`, the case of
 `Rd.modNorm_le_coeffNorm` with one nonzero level. -/
 theorem modNorm_level_le {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) {ι : Type*} [Countable ι]
     [MeasurableSpace ι] [MeasurableSingletonClass ι]

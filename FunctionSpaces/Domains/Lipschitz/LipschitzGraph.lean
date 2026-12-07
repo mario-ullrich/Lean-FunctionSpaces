@@ -17,27 +17,27 @@ A **Lipschitz graph domain** in `V` is `Ω = {x : φ(x) < ⟪x, e⟫}` for a uni
 `e = e_d` this is `{x_d > φ(x_1, …, x_(d-1))}`. The function `φ` is Lipschitz in Mathlib's sense
 (`Rd.LipschitzGraph.lipschitzWith_phi`), `Ω` is open (`Rd.LipschitzGraph.toOpens`), and its
 closure is `{x : φ(x) ≤ ⟪x, e⟫}` (`Rd.LipschitzGraph.closure_domain`). With the
-cone `K = {y : M ‖y - ⟪y, e⟫ e‖ < ⟪y, e⟫}` (`Rd.LipschitzGraph.graphCone`), `Ω + K ⊆ Ω`
+cone `𝒞 = {y : M ‖y - ⟪y, e⟫ e‖ < ⟪y, e⟫}` (`Rd.LipschitzGraph.graphCone`), `Ω + 𝒞 ⊆ Ω`
 (`Rd.LipschitzGraph.add_mem`): a step into the cone raises `⟪·, e⟫` faster than `φ`. The cone is
 closed under positive scaling and contains a ball around `e/4`
-(`Rd.LipschitzGraph.ball_subset_graphCone`). The closed cone `K̄ = {y : M ‖y - ⟪y, e⟫ e‖ ≤ ⟪y, e⟫}`
-(`Rd.LipschitzGraph.closedCone`) is closed under nonnegative scaling, and still `Ω + K̄ ⊆ Ω`
-(`Rd.LipschitzGraph.add_mem_of_mem_closedCone`); for the closure, `Ω̄ + K ⊆ Ω`
+(`Rd.LipschitzGraph.ball_subset_graphCone`). The closed cone `𝒞̄ = {y : M ‖y - ⟪y, e⟫ e‖ ≤ ⟪y, e⟫}`
+(`Rd.LipschitzGraph.closedCone`) is closed under nonnegative scaling, and still `Ω + 𝒞̄ ⊆ Ω`
+(`Rd.LipschitzGraph.add_mem_of_mem_closedCone`); for the closure, `Ω̄ + 𝒞 ⊆ Ω`
 (`Rd.LipschitzGraph.add_mem_of_mem_closure`). Both rest on `φ(x + y) ≤ φ(x) + M ‖y - ⟪y, e⟫ e‖`
-(`Rd.LipschitzGraph.phi_add_le`). If the closed support of `η` lies in `K`, so does that of every
+(`Rd.LipschitzGraph.phi_add_le`). If the closed support of `η` lies in `𝒞`, so does that of every
 dilate `η_c`, `c > 0` (`Rd.LipschitzGraph.mem_graphCone_of_mem_tsupport_dilate`).
 
 The **cone bump** (`Rd.LipschitzGraph.coneBump`) is a bump for local means supported in
-`-K ∩ B(0, 1/2)`: the bump of the smooth bump function around `-e/4` of radius `ρ`
-(`Rd.LocalMeansBump.ofContDiffBump`). A kernel `k` is **supported in `-K`** if `k(y) ≠ 0` implies
-`-y ∈ K` (`Rd.LipschitzGraph.ConeSupported`); this passes to sums, differences and dilations, so
-the moment kernels and the dual kernels of every bump supported in `-K` are supported in `-K`
+`-𝒞 ∩ B(0, 1/2)`: the bump of the smooth bump function around `-e/4` of radius `ρ`
+(`Rd.LocalMeansBump.ofContDiffBump`). A kernel `k` is **supported in `-𝒞`** if `k(y) ≠ 0` implies
+`-y ∈ 𝒞` (`Rd.LipschitzGraph.ConeSupported`); this passes to sums, differences and dilations, so
+the moment kernels and the dual kernels of every bump supported in `-𝒞` are supported in `-𝒞`
 (`Rd.LipschitzGraph.coneSupported_momentKernel_of`,
 `Rd.LipschitzGraph.coneSupported_dualKernel_of`), and so are the local means kernels of the cone
 bump (`Rd.LipschitzGraph.coneSupported_meansKernel`).
 
-**Support principle** (`Rd.LipschitzGraph.conv_indicator_eq`): for a kernel supported in `-K` and
-`x ∈ Ω`, `(k ⋆ f)(x)` depends only on `f` on `Ω`, since `x - y ∈ x + K ⊆ Ω` whenever `k(y) ≠ 0`.
+**Support principle** (`Rd.LipschitzGraph.conv_indicator_eq`): for a kernel supported in `-𝒞` and
+`x ∈ Ω`, `(k ⋆ f)(x)` depends only on `f` on `Ω`, since `x - y ∈ x + 𝒞 ⊆ Ω` whenever `k(y) ≠ 0`.
 This is the support principle for two sets, `(k ⋆ 1_W f)(x) = (k ⋆ f)(x)` if `x - y ∈ W` whenever
 `k(y) ≠ 0` (`Rd.conv_indicator_eq_of_forall`, `Rd.indicatorLp_convLp_indicatorLp`), for `W = Ω`.
 On `L_p`, with the cut-off `f ↦ 1_Ω f` (`Rd.LipschitzGraph.graphCutoff`, from `Rd.indicatorLp`):
@@ -120,10 +120,10 @@ variable (Ω : LipschitzGraph V)
 /-- The domain `{x : φ(x) < ⟪x, e⟫}`. -/
 def domain : Set V := {x | Ω.phi x < inner ℝ x Ω.e}
 
-/-- The cone `K = {y : M ‖y - ⟪y, e⟫ e‖ < ⟪y, e⟫}`. -/
+/-- The cone `𝒞 = {y : M ‖y - ⟪y, e⟫ e‖ < ⟪y, e⟫}`. -/
 def graphCone : Set V := {y | Ω.M * ‖y - inner ℝ y Ω.e • Ω.e‖ < inner ℝ y Ω.e}
 
-/-- The closed cone `K̄ = {y : M ‖y - ⟪y, e⟫ e‖ ≤ ⟪y, e⟫}`, which contains `K`. -/
+/-- The closed cone `𝒞̄ = {y : M ‖y - ⟪y, e⟫ e‖ ≤ ⟪y, e⟫}`, which contains `𝒞`. -/
 def closedCone : Set V := {y | Ω.M * ‖y - inner ℝ y Ω.e • Ω.e‖ ≤ inner ℝ y Ω.e}
 
 /-- The cone lies in the closed cone. -/
@@ -145,7 +145,7 @@ theorem phi_add_le (x y : V) : Ω.phi (x + y) ≤ Ω.phi x + Ω.M * ‖y - inner
   rw [h1]
   linarith [le_abs_self (Ω.phi (x + d) - Ω.phi x)]
 
-/-- **Steps into the closed cone stay in the domain**: `Ω + K̄ ⊆ Ω`, since the domain is defined by
+/-- **Steps into the closed cone stay in the domain**: `Ω + 𝒞̄ ⊆ Ω`, since the domain is defined by
 a strict inequality (`Rd.LipschitzGraph.phi_add_le`). -/
 theorem add_mem_of_mem_closedCone {x y : V} (hx : x ∈ Ω.domain) (hy : y ∈ Ω.closedCone) :
     x + y ∈ Ω.domain := by
@@ -155,7 +155,7 @@ theorem add_mem_of_mem_closedCone {x y : V} (hx : x ∈ Ω.domain) (hy : y ∈ �
   rw [inner_add_left]
   linarith [Ω.phi_add_le x y]
 
-/-- **Steps into the cone stay in the domain**: `Ω + K ⊆ Ω`, the case `K ⊆ K̄` of
+/-- **Steps into the cone stay in the domain**: `Ω + 𝒞 ⊆ Ω`, the case `𝒞 ⊆ 𝒞̄` of
 `Rd.LipschitzGraph.add_mem_of_mem_closedCone`. -/
 theorem add_mem {x y : V} (hx : x ∈ Ω.domain) (hy : y ∈ Ω.graphCone) : x + y ∈ Ω.domain :=
   Ω.add_mem_of_mem_closedCone hx (Ω.graphCone_subset_closedCone hy)
@@ -198,7 +198,7 @@ theorem lipschitzWith_phi : LipschitzWith ⟨Ω.M, Ω.M_nonneg⟩ Ω.phi :=
 theorem continuous_phi : Continuous Ω.phi :=
   Ω.lipschitzWith_phi.continuous
 
-/-- **Steps into the open cone from the closure stay in the domain**: `Ω̄ + K ⊆ Ω`, since
+/-- **Steps into the open cone from the closure stay in the domain**: `Ω̄ + 𝒞 ⊆ Ω`, since
 `φ(x) ≤ ⟪x, e⟫` on the closure of `Ω` and the cone is defined by a strict inequality
 (`Rd.LipschitzGraph.phi_add_le`). -/
 theorem add_mem_of_mem_closure {x y : V} (hx : x ∈ closure Ω.domain) (hy : y ∈ Ω.graphCone) :
@@ -260,7 +260,7 @@ theorem two_mul_add_one_mul_coneRadius_le : (2 * Ω.M + 1) * Ω.coneRadius ≤ 1
   rw [mul_one_div, div_le_div_iff₀ (by positivity) (by norm_num)]
   nlinarith
 
-/-- **A ball inside the cone**: `B(e/4, ρ) ⊆ K`, since the component orthogonal to `e` of a point
+/-- **A ball inside the cone**: `B(e/4, ρ) ⊆ 𝒞`, since the component orthogonal to `e` of a point
 of the ball is at most `2ρ` and its component along `e` at least `1/4 - ρ`. -/
 theorem ball_subset_graphCone : Metric.ball ((1 / 4 : ℝ) • Ω.e) Ω.coneRadius ⊆ Ω.graphCone := by
   intro w hw
@@ -293,28 +293,28 @@ theorem ball_subset_graphCone : Metric.ball ((1 / 4 : ℝ) • Ω.e) Ω.coneRadi
   rw [hperp, hinner]
   nlinarith
 
-/-! ### Kernels supported in `-K` -/
+/-! ### Kernels supported in `-𝒞` -/
 
-/-- A kernel `k` is **supported in `-K`** if `k(y) ≠ 0` implies `-y ∈ K`. -/
+/-- A kernel `k` is **supported in `-𝒞`** if `k(y) ≠ 0` implies `-y ∈ 𝒞`. -/
 def ConeSupported (k : V → ℂ) : Prop := ∀ y, k y ≠ 0 → -y ∈ Ω.graphCone
 
 variable {Ω}
 
-/-- Sums of kernels supported in `-K` are supported in `-K`. -/
+/-- Sums of kernels supported in `-𝒞` are supported in `-𝒞`. -/
 theorem ConeSupported.add {k k' : V → ℂ} (hk : Ω.ConeSupported k) (hk' : Ω.ConeSupported k') :
     Ω.ConeSupported (k + k') := fun y hy => by
   by_cases h : k y = 0
   · exact hk' y fun h' => hy (by simp [h, h'])
   · exact hk y h
 
-/-- Differences of kernels supported in `-K` are supported in `-K`. -/
+/-- Differences of kernels supported in `-𝒞` are supported in `-𝒞`. -/
 theorem ConeSupported.sub {k k' : V → ℂ} (hk : Ω.ConeSupported k) (hk' : Ω.ConeSupported k') :
     Ω.ConeSupported (k - k') := fun y hy => by
   by_cases h : k y = 0
   · exact hk' y fun h' => hy (by simp [h, h'])
   · exact hk y h
 
-/-- Dilations of kernels supported in `-K` are supported in `-K`. -/
+/-- Dilations of kernels supported in `-𝒞` are supported in `-𝒞`. -/
 theorem ConeSupported.dilate {k : V → ℂ} (hk : Ω.ConeSupported k) {c : ℝ} (hc : 0 < c) :
     Ω.ConeSupported (Rd.dilate c k) := fun y hy => by
   have hky : k (c • y) ≠ 0 := fun h => hy (by simp [Rd.dilate, h])
@@ -323,8 +323,8 @@ theorem ConeSupported.dilate {k : V → ℂ} (hk : Ω.ConeSupported k) {c : ℝ}
 
 variable (Ω) in
 /-- **Dilates of a cone kernel are cone kernels**: if the closed support of `η` lies in the cone
-`K` and `c > 0`, so does the closed support of `η_c`, since `c x ∈ supp η` for `x ∈ supp η_c`
-(`Rd.smul_mem_tsupport_of_mem_tsupport_dilate`) and `c⁻¹ K ⊆ K`
+`𝒞` and `c > 0`, so does the closed support of `η_c`, since `c x ∈ supp η` for `x ∈ supp η_c`
+(`Rd.smul_mem_tsupport_of_mem_tsupport_dilate`) and `c⁻¹ 𝒞 ⊆ 𝒞`
 (`Rd.LipschitzGraph.smul_mem_graphCone`). -/
 theorem mem_graphCone_of_mem_tsupport_dilate {η : V → ℂ} (hη : tsupport η ⊆ Ω.graphCone) {c : ℝ}
     (hc : 0 < c) {x : V} (hx : x ∈ tsupport (Rd.dilate c η)) : x ∈ Ω.graphCone := by
@@ -332,15 +332,15 @@ theorem mem_graphCone_of_mem_tsupport_dilate {η : V → ℂ} (hη : tsupport η
     (hη (smul_mem_tsupport_of_mem_tsupport_dilate hc.ne' hx))
   rwa [inv_smul_smul₀ hc.ne'] at h
 
-/-- Finite combinations of kernels supported in `-K` are supported in `-K`. -/
+/-- Finite combinations of kernels supported in `-𝒞` are supported in `-𝒞`. -/
 theorem ConeSupported.finsetSum {ι : Type*} (s : Finset ι) (a : ι → ℂ) {k : ι → V → ℂ}
     (hk : ∀ i ∈ s, Ω.ConeSupported (k i)) :
     Ω.ConeSupported (fun x => ∑ i ∈ s, a i * k i x) := fun y hy => by
   obtain ⟨i, hi, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero hy
   exact hk i hi y (right_ne_zero_of_mul hne)
 
-/-- **Kernels supported in `-K` look into `Ω` from points of `Ω`**: if `x ∈ Ω` and `k(y) ≠ 0`,
-then `x - y ∈ x + K ⊆ Ω` (`Rd.LipschitzGraph.add_mem`). -/
+/-- **Kernels supported in `-𝒞` look into `Ω` from points of `Ω`**: if `x ∈ Ω` and `k(y) ≠ 0`,
+then `x - y ∈ x + 𝒞 ⊆ Ω` (`Rd.LipschitzGraph.add_mem`). -/
 theorem ConeSupported.sub_mem {k : V → ℂ} (hk : Ω.ConeSupported k) {x y : V}
     (hx : x ∈ Ω.domain) (hy : k y ≠ 0) : x - y ∈ Ω.domain := by
   rw [sub_eq_add_neg]
@@ -357,7 +357,7 @@ noncomputable def coneBumpBase : ContDiffBump (-((1 / 4 : ℝ) • Ω.e)) :=
   ⟨Ω.coneRadius / 2, Ω.coneRadius, by have := Ω.coneRadius_pos; positivity,
     by have := Ω.coneRadius_pos; linarith⟩
 
-/-- The **cone bump**: a bump for local means supported in `-K ∩ B(0, 1/2)`, the normalised
+/-- The **cone bump**: a bump for local means supported in `-𝒞 ∩ B(0, 1/2)`, the normalised
 `ContDiffBump` around `-e/4` of radius `ρ` (`Rd.LocalMeansBump.ofContDiffBump`, since
 `‖-e/4‖ + ρ ≤ 1/4 + 1/8 ≤ 1/2`). -/
 noncomputable def coneBump : LocalMeansBump V :=
@@ -369,7 +369,7 @@ noncomputable def coneBump : LocalMeansBump V :=
 /-- The cone bump vanishes outside the ball of radius `1/2`. -/
 theorem coneBump_radius : Ω.coneBump.radius = 1 / 2 := rfl
 
-/-- The cone bump is supported in `-K`. -/
+/-- The cone bump is supported in `-𝒞`. -/
 theorem coneSupported_coneBump : Ω.ConeSupported Ω.coneBump.toFun := fun y hy => by
   have hy' : y ∈ Function.support (Ω.coneBumpBase.normed volume) := fun h =>
     hy (show ((Ω.coneBumpBase.normed volume y : ℝ) : ℂ) = 0 by rw [h, Complex.ofReal_zero])
@@ -379,17 +379,17 @@ theorem coneSupported_coneBump : Ω.ConeSupported Ω.coneBump.toFun := fun y hy 
     by abel, norm_neg]
   exact hy'
 
-/-- The moment kernels of a bump supported in `-K` are supported in `-K`. -/
+/-- The moment kernels of a bump supported in `-𝒞` are supported in `-𝒞`. -/
 theorem coneSupported_momentKernel_of {b : LocalMeansBump V} (hb : Ω.ConeSupported b.toFun)
     (L : ℕ) : Ω.ConeSupported (momentKernel b.toFun L) :=
   ConeSupported.finsetSum _ _ fun _ _ => hb.dilate (by positivity)
 
-/-- The dilated moment kernels of a bump supported in `-K` are supported in `-K`. -/
+/-- The dilated moment kernels of a bump supported in `-𝒞` are supported in `-𝒞`. -/
 theorem coneSupported_scaledMoment_of {b : LocalMeansBump V} (hb : Ω.ConeSupported b.toFun)
     (L j : ℕ) : Ω.ConeSupported (b.scaledMoment L j) :=
   (Ω.coneSupported_momentKernel_of hb L).dilate (by positivity)
 
-/-- The dual kernels of a bump supported in `-K` are supported in `-K`. -/
+/-- The dual kernels of a bump supported in `-𝒞` are supported in `-𝒞`. -/
 theorem coneSupported_dualKernel_of {b : LocalMeansBump V} (hb : Ω.ConeSupported b.toFun)
     (L j : ℕ) : Ω.ConeSupported (b.dualKernel L j) := by
   cases j with
@@ -398,22 +398,22 @@ theorem coneSupported_dualKernel_of {b : LocalMeansBump V} (hb : Ω.ConeSupporte
     exact (Ω.coneSupported_scaledMoment_of hb L (j + 1)).add
       (Ω.coneSupported_scaledMoment_of hb L j)
 
-/-- The moment kernels of the cone bump are supported in `-K`. -/
+/-- The moment kernels of the cone bump are supported in `-𝒞`. -/
 theorem coneSupported_momentKernel (L : ℕ) :
     Ω.ConeSupported (momentKernel Ω.coneBump.toFun L) :=
   Ω.coneSupported_momentKernel_of Ω.coneSupported_coneBump L
 
-/-- The dilated moment kernels of the cone bump are supported in `-K`. -/
+/-- The dilated moment kernels of the cone bump are supported in `-𝒞`. -/
 theorem coneSupported_scaledMoment (L j : ℕ) : Ω.ConeSupported (Ω.coneBump.scaledMoment L j) :=
   Ω.coneSupported_scaledMoment_of Ω.coneSupported_coneBump L j
 
-/-- The local means kernels of the cone bump are supported in `-K`. -/
+/-- The local means kernels of the cone bump are supported in `-𝒞`. -/
 theorem coneSupported_meansKernel (L j : ℕ) : Ω.ConeSupported (Ω.coneBump.meansKernel L j) := by
   cases j with
   | zero => exact Ω.coneSupported_scaledMoment L 0
   | succ j => exact (Ω.coneSupported_scaledMoment L (j + 1)).sub (Ω.coneSupported_scaledMoment L j)
 
-/-- The dual kernels of the cone bump are supported in `-K`. -/
+/-- The dual kernels of the cone bump are supported in `-𝒞`. -/
 theorem coneSupported_dualKernel (L j : ℕ) : Ω.ConeSupported (Ω.coneBump.dualKernel L j) :=
   Ω.coneSupported_dualKernel_of Ω.coneSupported_coneBump L j
 
@@ -424,7 +424,7 @@ omit [FiniteDimensional ℝ V] in
 theorem measurableSet_domain : MeasurableSet Ω.domain := Ω.isOpen_domain.measurableSet
 
 omit [FiniteDimensional ℝ V] [BorelSpace V] in
-/-- **The support principle**: for a kernel supported in `-K` and `x ∈ Ω`,
+/-- **The support principle**: for a kernel supported in `-𝒞` and `x ∈ Ω`,
 `(k ⋆ (1_Ω f))(x) = (k ⋆ f)(x)`. -/
 theorem conv_indicator_eq {k : V → ℂ} (hk : Ω.ConeSupported k) (f : V → ℂ) {x : V}
     (hx : x ∈ Ω.domain) (μ : Measure V) :
@@ -459,7 +459,7 @@ theorem indicator_ae_eq_of_graphCutoff_eq {F f : Lp ℂ p (volume : Measure V)}
   rw [← h1, ← h2, hFf]
 
 /-- **The support principle on `L_p`**: `1_Ω (k ⋆ (1_Ω h)) = 1_Ω (k ⋆ h)` for an integrable
-kernel supported in `-K` (`Rd.indicatorLp_convLp_indicatorLp` for `U = W = Ω`). -/
+kernel supported in `-𝒞` (`Rd.indicatorLp_convLp_indicatorLp` for `U = W = Ω`). -/
 theorem graphCutoff_convLp_graphCutoff (hp : p ≠ ∞) {k : V → ℂ} (hk : Integrable k)
     (hks : Ω.ConeSupported k) (h : Lp ℂ p (volume : Measure V)) :
     Ω.graphCutoff (convLp hp hk (Ω.graphCutoff h)) = Ω.graphCutoff (convLp hp hk h) :=
@@ -467,7 +467,7 @@ theorem graphCutoff_convLp_graphCutoff (hp : p ≠ ∞) {k : V → ℂ} (hk : In
     (fun _ hx _ hy => hks.sub_mem hx hy) h
 
 /-- **Convolutions of functions that agree on `Ω` agree on `Ω`**: if `1_Ω F = 1_Ω f`, then
-`1_Ω (k ⋆ F) = 1_Ω (k ⋆ f)` for an integrable kernel supported in `-K`. -/
+`1_Ω (k ⋆ F) = 1_Ω (k ⋆ f)` for an integrable kernel supported in `-𝒞`. -/
 theorem graphCutoff_convLp_eq (hp : p ≠ ∞) {k : V → ℂ} (hk : Integrable k)
     (hks : Ω.ConeSupported k) {F f : Lp ℂ p (volume : Measure V)}
     (hFf : Ω.graphCutoff F = Ω.graphCutoff f) :

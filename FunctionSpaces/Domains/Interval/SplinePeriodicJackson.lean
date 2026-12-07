@@ -113,8 +113,8 @@ theorem qiCoeff_add_two_pow {r : ℕ} (hr : 1 ≤ r) {g : ℝ → ℂ} (hg : Fun
     omega
   rw [qiCoeff, qiCoeff, htoNat, locProjScaled_add_two_pow hg, bsplineCoef_comp_sub]
 
-/-- **Translates of the B-spline pieces**: the pieces of `N_r(2^k x - (n + 2^k))` on
-`I_{k,m+2^k}`, moved by `1`, are those of `N_r(2^k x - n)` on `I_{k,m}`. -/
+/-- **Translates of the B-spline pieces**: the pieces of `M_r(2^k x - (n + 2^k))` on
+`I_{k,m+2^k}`, moved by `1`, are those of `M_r(2^k x - n)` on `I_{k,m}`. -/
 theorem bsplinePieces_add_two_pow_comp (r k : ℕ) (n : ℤ) (m : ℕ) :
     (bsplinePieces r k (n + 2 ^ k) (m + 2 ^ k)).comp (X + C 1) = bsplinePieces r k n m := by
   have h : ((m + 2 ^ k : ℕ) : ℤ) - (n + 2 ^ k) = (m : ℤ) - n := by push_cast; ring

@@ -75,9 +75,9 @@ theorem iSup_enorm_lt_top_of_bddAbove {α E : Type*} [SeminormedAddCommGroup E] 
 
 omit [Fact (1 ≤ p)] in
 /-- **Pointwise bound of a convolution with a bounded kernel**: for `1 ≤ p < ∞`, a measurable
-kernel `K` with `|K| ≤ B` and a measurable `f`, at every point `x`,
-`|(K ⋆ f)(x)| ≤ ‖K‖_1^(1-1/p) B^(1/p) ‖f‖_p`. This is the weighted Jensen inequality with the
-weight `|K|`, followed by `|K| ≤ B` and the translation invariance of `‖f‖_p`; it covers `p = 1`,
+kernel `κ` with `|κ| ≤ B` and a measurable `f`, at every point `x`,
+`|(κ ⋆ f)(x)| ≤ ‖κ‖_1^(1-1/p) B^(1/p) ‖f‖_p`. This is the weighted Jensen inequality with the
+weight `|κ|`, followed by `|κ| ≤ B` and the translation invariance of `‖f‖_p`; it covers `p = 1`,
 where the bound is `B ‖f‖_1`. -/
 theorem enorm_conv_le_of_enorm_le (hp1 : 1 ≤ p) (hp : p ≠ ∞) {K f : V → ℂ}
     (hK : AEStronglyMeasurable K volume) {B : ℝ≥0∞} (hB : ∀ y, ‖K y‖ₑ ≤ B)

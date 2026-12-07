@@ -40,7 +40,7 @@ continuous (`Daubechies.continuous_symbolProduct`).
 (`Daubechies.prod_range_succ_symbol`). For `|ξ| ≤ 1/2` every argument
 `ξ/2^(j+1)` lies in `[-1/4, 1/4]`, where `m_0` has no zeros, so `Φ(ξ) ≠ 0`
 (`Daubechies.symbolProduct_ne_zero`, from Mathlib's `tprod_one_add_ne_zero_of_summable`), and by
-compactness `|Φ| ≥ κ > 0` on `[-1/2, 1/2]` (`Daubechies.exists_pos_le_norm_symbolProduct`).
+compactness `|Φ| ≥ ε > 0` on `[-1/2, 1/2]` (`Daubechies.exists_pos_le_norm_symbolProduct`).
 
 **The modulus.** The cosine product `∏_{j ≥ 0} cos(x/2^(j+1)) = sinc x` (`Daubechies.tprod_cos`)
 follows from the identity `sinc(x/2^n) ∏_{j<n} cos(x/2^(j+1)) = sinc x`
@@ -279,7 +279,7 @@ theorem multipliable_symbolProduct (ξ : ℝ) :
   simpa only [add_sub_cancel] using
     multipliable_one_add_of_summable (summable_norm_symbol_sub_one m ξ)
 
-/-- **Uniform convergence on compact sets**: on every compact set `K ⊆ ℝ`, say `K ⊆ [-R, R]`, the
+/-- **Uniform convergence on compact sets**: on every compact set `S ⊆ ℝ`, say `S ⊆ [-R, R]`, the
 symbol product converges uniformly, since there `|m_0(ξ/2^(j+1)) - 1| ≤ (CR/2)/2^j` (Mathlib's
 `Summable.hasProdUniformlyOn_nat_one_add`). -/
 theorem hasProdUniformlyOn_symbolProduct {K : Set ℝ} (hK : IsCompact K) :
@@ -402,7 +402,7 @@ theorem symbolProduct_ne_zero {ξ : ℝ} (h : |ξ| ≤ 1 / 2) : symbolProduct m 
   simp only [add_sub_cancel] at h3
   exact h3
 
-/-- **`|Φ|` is bounded below on `[-1/2, 1/2]`**: there is `κ > 0` with `κ ≤ |Φ(ξ)|` for all
+/-- **`|Φ|` is bounded below on `[-1/2, 1/2]`**: there is `ε > 0` with `ε ≤ |Φ(ξ)|` for all
 `|ξ| ≤ 1/2`, namely the minimum of the continuous function `|Φ|` on the compact interval, which is
 positive since `Φ` has no zeros there. -/
 theorem exists_pos_le_norm_symbolProduct :

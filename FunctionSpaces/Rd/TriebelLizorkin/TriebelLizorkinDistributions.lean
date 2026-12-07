@@ -240,7 +240,7 @@ theorem coe_kernelLpBlockS (j : ℕ) :
     (K.kernelLpBlockS j : V → ℂ) = dilate (2 ^ j) (K.kernelBase j : V → ℂ) :=
   coe_schwartzDilate _ _ _
 
-/-- The **blocks of a tempered distribution** for the kernel `K`: `Δ'_j u = (𝓕ψ'_j)(D) u`, as
+/-- The **blocks of a tempered distribution** for the kernel `κ`: `Δ'_j u = (𝓕ψ'_j)(D) u`, as
 `Rd.distribBlock` for the kernel of the project. -/
 noncomputable def kernelDistribBlock (j : ℕ) : 𝓢'(V, ℂ) →L[ℂ] 𝓢'(V, ℂ) :=
   TemperedDistribution.fourierMultiplierCLM ℂ (𝓕 (K.kernelLpBlockS j) : 𝓢(V, ℂ))
@@ -278,8 +278,8 @@ end LPKernel
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The **partial sums of convolutions in `L_p`**: for Schwartz kernels `K_j`, `g_j ∈ L_p(V)`,
-`1 ≤ p < ∞` and a finite set `t`, the sum `∑_{j ∈ t} K_j ⋆ g_j` of the classes in `L_p(V)` is
+/-- The **partial sums of convolutions in `L_p`**: for Schwartz kernels `κ_j`, `g_j ∈ L_p(V)`,
+`1 ≤ p < ∞` and a finite set `t`, the sum `∑_{j ∈ t} κ_j ⋆ g_j` of the classes in `L_p(V)` is
 almost everywhere the pointwise sum of the convolutions (`Rd.convLp_apply_ae`). -/
 theorem coeFn_sum_convLp_ae (hp : p ≠ ∞) (K : ℕ → 𝓢(V, ℂ))
     (g : ℕ → Lp ℂ p (volume : Measure V)) (t : Finset ℕ) :
@@ -303,7 +303,7 @@ namespace LPKernel
 variable (K : LPKernel V)
 
 variable (p) in
-/-- The **Triebel–Lizorkin quasi-norm of a tempered distribution for the kernel `K`**:
+/-- The **Triebel–Lizorkin quasi-norm of a tempered distribution for the kernel `κ`**:
 `‖ x ↦ ‖(2^{js} |g_j(x)|)_j‖_{ℓ_q} ‖_p` when every block `Δ'_j u` is (the tempered distribution
 of) an `L_p` function `g_j`, and `∞` otherwise (the infimum over the families `(g_j)` with
 `Δ'_j u = g_j`; there is at most one, `Rd.LPKernel.kernelTriebelLizorkinNormDistr_eq`). The kernel
@@ -319,7 +319,7 @@ theorem kernelTriebelLizorkinNormDistr_le {s : ℝ} {q : ℝ≥0∞} {u : 𝓢'(
       eLpNorm (fun x => lqNorm q fun j => dyadicWeight s j * ‖g j x‖ₑ) p volume :=
   iInf₂_le g hg
 
-/-- **The quasi-norm of the representing family**: if the blocks of `u` for `K` are the `L_p`
+/-- **The quasi-norm of the representing family**: if the blocks of `u` for `κ` are the `L_p`
 functions `g_j`, the quasi-norm is `‖ x ↦ ‖(2^{js} |g_j(x)|)_j‖_{ℓ_q} ‖_p`, since `L_p` functions
 are determined by their tempered distributions (`Rd.eq_of_toTemperedDistribution_eq`). -/
 theorem kernelTriebelLizorkinNormDistr_eq {s : ℝ} {q : ℝ≥0∞} {u : 𝓢'(V, ℂ)}
@@ -329,7 +329,7 @@ theorem kernelTriebelLizorkinNormDistr_eq {s : ℝ} {q : ℝ≥0∞} {u : 𝓢'(
   refine le_antisymm (K.kernelTriebelLizorkinNormDistr_le hg) (le_iInf₂ fun g' hg' => ?_)
   rw [funext fun j => eq_of_toTemperedDistribution_eq ((hg' j).symm.trans (hg j))]
 
-/-- If some block of `u` for `K` is no `L_p` function, the quasi-norm is `∞`. -/
+/-- If some block of `u` for `κ` is no `L_p` function, the quasi-norm is `∞`. -/
 theorem kernelTriebelLizorkinNormDistr_eq_top {s : ℝ} {q : ℝ≥0∞} {u : 𝓢'(V, ℂ)}
     (h : ¬ ∃ g : ℕ → Lp ℂ p (volume : Measure V),
       ∀ j, K.kernelDistribBlock j u = (g j : 𝓢'(V, ℂ))) :
@@ -337,8 +337,8 @@ theorem kernelTriebelLizorkinNormDistr_eq_top {s : ℝ} {q : ℝ≥0∞} {u : �
   iInf_eq_top.2 fun g => iInf_eq_top.2 fun hg => (h ⟨g, hg⟩).elim
 
 /-- **Bounding by the quasi-norm**: if `x ≤ C ‖ x ↦ ‖(2^{js} |g_j(x)|)_j‖_{ℓ_q} ‖_p` for every
-family of `L_p` functions `g_j` representing the blocks of `u` for `K`, and `C ≠ 0`, then
-`x ≤ C ‖u‖_{F^s_{p,q}, K}` (`Rd.LPKernel.kernelTriebelLizorkinNormDistr_eq`,
+family of `L_p` functions `g_j` representing the blocks of `u` for `κ`, and `C ≠ 0`, then
+`x ≤ C ‖u‖_{F^s_{p,q}, κ}` (`Rd.LPKernel.kernelTriebelLizorkinNormDistr_eq`,
 `Rd.LPKernel.kernelTriebelLizorkinNormDistr_eq_top`). -/
 theorem le_mul_kernelTriebelLizorkinNormDistr {s : ℝ} {q : ℝ≥0∞} {u : 𝓢'(V, ℂ)} {x C : ℝ≥0∞}
     (hC : C ≠ 0) (h : ∀ g : ℕ → Lp ℂ p (volume : Measure V),
@@ -353,7 +353,7 @@ theorem le_mul_kernelTriebelLizorkinNormDistr {s : ℝ} {q : ℝ≥0∞} {u : �
   · rw [K.kernelTriebelLizorkinNormDistr_eq_top hex, ENNReal.mul_top hC]
     exact le_top
 
-/-- **The quasi-norm decreases in `q`**: `‖u‖_{F^s_{p,r}, K} ≤ ‖u‖_{F^s_{p,q}, K}` for
+/-- **The quasi-norm decreases in `q`**: `‖u‖_{F^s_{p,r}, κ} ≤ ‖u‖_{F^s_{p,q}, κ}` for
 `1 ≤ q ≤ r ≤ ∞` (`MeasureTheory.eLpNorm_lqNorm_mono_exponent`). -/
 theorem kernelTriebelLizorkinNormDistr_mono_exponent {s : ℝ} {q r : ℝ≥0∞} (hq : 1 ≤ q) (hqr : q ≤ r)
     (u : 𝓢'(V, ℂ)) :
@@ -362,7 +362,7 @@ theorem kernelTriebelLizorkinNormDistr_mono_exponent {s : ℝ} {q r : ℝ≥0∞
     (eLpNorm_lqNorm_mono_exponent (zero_lt_one.trans_le hq).ne' hqr fun j =>
       (Lp.aestronglyMeasurable (g j)).eNorm.const_mul _)
 
-/-- **The quasi-norm increases in `s`**: `‖u‖_{F^s_{p,q}, K} ≤ ‖u‖_{F^t_{p,q}, K}` for `s ≤ t`
+/-- **The quasi-norm increases in `s`**: `‖u‖_{F^s_{p,q}, κ} ≤ ‖u‖_{F^t_{p,q}, κ}` for `s ≤ t`
 (`MeasureTheory.eLpNorm_lqNorm_dyadicWeight_mono_smoothness`). -/
 theorem kernelTriebelLizorkinNormDistr_mono_smoothness {s t : ℝ} (hst : s ≤ t) (q : ℝ≥0∞)
     (u : 𝓢'(V, ℂ)) :
@@ -445,7 +445,7 @@ namespace LPKernel
 
 variable (K : LPKernel V)
 
-/-- The **Triebel–Lizorkin quasi-norm of `f ∈ L_p` for the kernel `K`**:
+/-- The **Triebel–Lizorkin quasi-norm of `f ∈ L_p` for the kernel `κ`**:
 `‖ x ↦ ‖(2^{js} |(ψ'_j ⋆ f)(x)|)_j‖_{ℓ_q} ‖_p`. -/
 noncomputable def kernelTriebelLizorkinNorm (s : ℝ) (q : ℝ≥0∞) (f : Lp ℂ p (volume : Measure V)) :
     ℝ≥0∞ :=
@@ -453,7 +453,7 @@ noncomputable def kernelTriebelLizorkinNorm (s : ℝ) (q : ℝ≥0∞) (f : Lp �
     p volume
 
 /-- **Compatibility with `L_p`**: for `1 ≤ p < ∞` and `f ∈ L_p(V)`, the quasi-norm of the tempered
-distribution of `f` for the kernel `K` is `K.kernelTriebelLizorkinNorm s q f`, since the blocks of
+distribution of `f` for the kernel `κ` is `K.kernelTriebelLizorkinNorm s q f`, since the blocks of
 `f` are the convolutions `ψ'_j ⋆ f` (`Rd.fourierMultiplierCLM_fourier_toLp_eq_conv`). -/
 theorem kernelTriebelLizorkinNormDistr_toTemperedDistribution (hp : p ≠ ∞) (s : ℝ) (q : ℝ≥0∞)
     (f : Lp ℂ p (volume : Measure V)) :

@@ -12,15 +12,15 @@ public import FunctionSpaces.Domains.Manifolds.BesovAtlas
 
 Let `M` be a compact manifold with model `I` whose range `Ω = range I` is a Besov domain (the
 half-space for manifolds with boundary, the quadrant `{y : ∀ i, 0 ≤ y_i}` for manifolds with
-corners, `E` for manifolds without boundary), `μ` a smooth measure and `1 ≤ p < ∞`. For a
+corners, `X` for manifolds without boundary), `μ` a smooth measure and `1 ≤ p < ∞`. For a
 Besov atlas `A` with charts `κ_i` and partition of unity `ψ_i`, the **Besov quasi-norm** of
 `f ∈ L_p(μ)` is the sum of the intrinsic quasi-norms of the chart pieces
 (`Manifold.BesovAtlas.atlasBesovNorm`):
 
-`‖f‖_{A, r, s, q} = ∑_i N_Ω((ψ_i f) ∘ κ_i⁻¹)`,
-`N_Ω(G) = ‖1_Ω G‖_p + ‖(2^(ks) ω_r(G, 2^(-k), Ω)_p)_k‖_{ℓ_q}`.
+`‖f‖_{A, r, s, q} = ∑_i 𝓑_Ω((ψ_i f) ∘ κ_i⁻¹)`,
+`𝓑_Ω(G) = ‖1_Ω G‖_p + ‖(2^(ks) ω_r(G, 2^(-k), Ω)_p)_k‖_{ℓ_q}`.
 
-Each term `N_Ω((ψ_i f) ∘ κ_i⁻¹)` is at most `‖f‖_{A, r, s, q}`
+Each term `𝓑_Ω((ψ_i f) ∘ κ_i⁻¹)` is at most `‖f‖_{A, r, s, q}`
 (`Manifold.BesovAtlas.modNormOn_pieceLp_le_atlasBesovNorm`).
 
 **Independence of the atlas** (`Manifold.BesovAtlas.atlasBesovNorm_le_atlasBesovNorm`): for two
@@ -36,9 +36,9 @@ finite sums of the pieces of `A'` transported by the changes of charts with cut-
 Membership is a condition on each piece: `f ∈ B^s_{p,q}` for `A` iff every piece has a finite
 intrinsic quasi-norm (`Manifold.BesovAtlas.memAtlasBesov_iff_forall_modNormOn_lt_top`).
 
-**Lifts from a chart**: the lift `L_k F = θ_k · F ∘ κ_k` is linear on `L_p(E)`
+**Lifts from a chart**: the lift `L_k F = θ_k · F ∘ κ_k` is linear on `L_p(X)`
 (`Manifold.BesovAtlas.chartLiftLp_add`, `Manifold.BesovAtlas.chartLiftLp_smul`), and for
-`F ∈ B^s_{p,q}(E)` it lies in `B^s_{p,q}(M)` (`Manifold.BesovAtlas.memAtlasBesov_chartLiftLp`),
+`F ∈ B^s_{p,q}(X)` it lies in `B^s_{p,q}(M)` (`Manifold.BesovAtlas.memAtlasBesov_chartLiftLp`),
 since its pieces are the images `T_{ik} F` under the changes of charts
 (`Manifold.BesovAtlas.pieceLp_chartLiftLp`).
 
@@ -355,7 +355,7 @@ theorem MemAtlasBesov.finsetSum {s : ℝ} {q : ℝ≥0∞} (hq : 1 ≤ q) {ι : 
 
 omit hB in
 variable (μ) in
-/-- The **lift from the `k`-th chart** of `F ∈ L_p(E)` to `L_p(μ)`: `θ_k · F ∘ κ_k`
+/-- The **lift from the `k`-th chart** of `F ∈ L_p(X)` to `L_p(μ)`: `θ_k · F ∘ κ_k`
 (`Manifold.chartLift`). -/
 noncomputable def chartLiftLp (k : Fin A.n) (F : Lp ℂ p (volume : Measure E)) : Lp ℂ p μ :=
   (memLp_chartLift (I := I) μ (A.chart_mem k) (A.contMDiff_theta k).continuous
@@ -406,7 +406,7 @@ theorem pieceLp_chartLiftLp [IsManifold I ∞ M] (i k : Fin A.n)
       (Rd.BesovDomain.measurableSet (range I)) hp F] with y h1 h2 h3
   rw [h1, h2, h3, piece_chartLift]
 
-/-- **Lifts from a chart are in `B^σ_{p,q}(M)`**: for `F ∈ L_p(E)` with
+/-- **Lifts from a chart are in `B^σ_{p,q}(M)`**: for `F ∈ L_p(X)` with
 `‖F‖_p + ‖(2^(kσ) ω_r(F, 2^(-k))_p)_k‖_{ℓ_q} < ∞`, `0 < σ < r`, the lift `θ_k · F ∘ κ_k` lies in
 `B^σ_{p,q}(M)`: its pieces are `T_{ik} F`, bounded on `range I`
 (`Rd.CutoffDiffeo.modNormOn_applyLp_le`). -/

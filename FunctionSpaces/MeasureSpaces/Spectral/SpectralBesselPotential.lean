@@ -22,7 +22,7 @@ the kernel bound (`ContinuousSpectralBasis.KernelBound`) makes it bounded on eve
 * **Dyadic partition of unity**: with the spectral cut-off `η`
   (`ContinuousSpectralBasis.spectralCutoff`) and the dyadic bump `φ(v) = η(v) - η(4v)`
   (`ContinuousSpectralBasis.dyadicBump`), which vanishes for `|v| ≤ 1/4` and for `|v| ≥ 4`,
-  `η(u) + ∑_{k=1}^K φ(u/4^k) = η(u/4^K)`, which is `1` for `|u| ≤ 4^K`
+  `η(u) + ∑_{k=1}^N φ(u/4^k) = η(u/4^N)`, which is `1` for `|u| ≤ 4^N`
   (`ContinuousSpectralBasis.spectralCutoff_add_sum_dyadicBump`,
   `ContinuousSpectralBasis.hasSum_dyadicBump`). The multiplier of the dyadic bump is a block of
   the cut-off multipliers, `T_{φ,k+1} = T_{η,k+1} - T_{η,k}`
@@ -30,7 +30,7 @@ the kernel bound (`ContinuousSpectralBasis.KernelBound`) makes it bounded on eve
 * **The weight** `w_r(u) = η(u) + (1 - η(u)) |u|^(-r/2)`
   (`ContinuousSpectralBasis.potentialWeight`) is smooth and positive, and
   `(1 + u)^(-r/2) ≤ w_r(u) ≤ 5^(r/2) (1 + u)^(-r/2)` for `u ≥ 0` and `r ≥ 0`; above a cut-off
-  scale it is the power, `(1 - η(u/4^K)) w_r(u) = (1 - η(u/4^K)) |u|^(-r/2)` for `K ≥ 1`
+  scale it is the power, `(1 - η(u/4^N)) w_r(u) = (1 - η(u/4^N)) |u|^(-r/2)` for `N ≥ 1`
   (`ContinuousSpectralBasis.one_sub_spectralCutoff_mul_potentialWeight`). With the smooth
   compactly supported functions `ψ_a(v) = φ(v) |v|^a` (`ContinuousSpectralBasis.rpowBump`),
   `h_r = ψ_{-r/2}`, `g_r = ψ_{r/2}` and `g_0(u) = η(u/4) / w_r(u)`
@@ -93,7 +93,7 @@ theorem hasCompactSupport_dyadicBump : HasCompactSupport dyadicBump :=
     rw [Metric.mem_closedBall, Real.dist_0_eq_abs, not_le] at hv
     exact dyadicBump_eq_zero_of_le_abs hv.le
 
-/-- **Telescoping**: `∑_{k < K} φ(u/4^(m+k+1)) = η(u/4^(m+K)) - η(u/4^m)`, since
+/-- **Telescoping**: `∑_{k < N} φ(u/4^(m+k+1)) = η(u/4^(m+N)) - η(u/4^m)`, since
 `φ(u/4^(j+1)) = η(u/4^(j+1)) - η(u/4^j)`. -/
 theorem sum_dyadicBump (u : ℝ) (m K : ℕ) :
     ∑ k ∈ Finset.range K, dyadicBump (u / 4 ^ (m + k + 1)) =
@@ -106,7 +106,7 @@ theorem sum_dyadicBump (u : ℝ) (m K : ℕ) :
   exact (Finset.sum_range_sub (fun k => spectralCutoff (u / 4 ^ (m + k))) K).trans (by
     rw [add_zero])
 
-/-- **The dyadic partition of unity**: `η(u) + ∑_{k=1}^K φ(u/4^k) = η(u/4^K)` for every `u`. -/
+/-- **The dyadic partition of unity**: `η(u) + ∑_{k=1}^N φ(u/4^k) = η(u/4^N)` for every `u`. -/
 theorem spectralCutoff_add_sum_dyadicBump (u : ℝ) (K : ℕ) :
     spectralCutoff u + ∑ k ∈ Finset.range K, dyadicBump (u / 4 ^ (k + 1)) =
       spectralCutoff (u / 4 ^ K) := by
@@ -115,7 +115,7 @@ theorem spectralCutoff_add_sum_dyadicBump (u : ℝ) (K : ℕ) :
   rw [h]
   ring
 
-/-- `η(u) + ∑_{k=1}^K φ(u/4^k) = 1` for `|u| ≤ 4^K`. -/
+/-- `η(u) + ∑_{k=1}^N φ(u/4^k) = 1` for `|u| ≤ 4^N`. -/
 theorem spectralCutoff_add_sum_dyadicBump_eq_one {u : ℝ} {K : ℕ} (hu : |u| ≤ 4 ^ K) :
     spectralCutoff u + ∑ k ∈ Finset.range K, dyadicBump (u / 4 ^ (k + 1)) = 1 := by
   rw [spectralCutoff_add_sum_dyadicBump]
@@ -162,8 +162,8 @@ theorem potentialWeight_eq_rpow (r : ℝ) {u : ℝ} (hu : 4 ≤ |u|) :
     potentialWeight r u = |u| ^ (-r / 2) := by
   rw [potentialWeight, spectralCutoff_eq_zero hu, sub_zero, one_mul, zero_add]
 
-/-- **The weight above a cut-off scale**: for `K ≥ 1`,
-`(1 - η(u/4^K)) w_r(u) = (1 - η(u/4^K)) |u|^(-r/2)`, since `η(u/4^K) = 1` for `|u| ≤ 4^K` and
+/-- **The weight above a cut-off scale**: for `N ≥ 1`,
+`(1 - η(u/4^N)) w_r(u) = (1 - η(u/4^N)) |u|^(-r/2)`, since `η(u/4^N) = 1` for `|u| ≤ 4^N` and
 `w_r(u) = |u|^(-r/2)` for `|u| ≥ 4`. -/
 theorem one_sub_spectralCutoff_mul_potentialWeight (r u : ℝ) {K : ℕ} (hK1 : 1 ≤ K) :
     (1 - spectralCutoff (u / 4 ^ K)) * potentialWeight r u =
@@ -364,8 +364,8 @@ theorem inv_potentialWeight_eq_tsum (r u : ℝ) :
   rw [(hasSum_inv_potentialWeight r u).tsum_eq]
   ring
 
-/-- **Finite expansion of the inverse weight**: for `|u| ≤ 4^(K+1)`,
-`w_r(u)⁻¹ = g_0(u) + ∑_{k=2}^{K+1} 2^(kr) g_r(u/4^k)`, since the terms with `k ≥ K + 2` vanish. -/
+/-- **Finite expansion of the inverse weight**: for `|u| ≤ 4^(N+1)`,
+`w_r(u)⁻¹ = g_0(u) + ∑_{k=2}^{N+1} 2^(kr) g_r(u/4^k)`, since the terms with `k ≥ N + 2` vanish. -/
 theorem inv_potentialWeight_eq_sum (r : ℝ) {u : ℝ} {K : ℕ} (hu : |u| ≤ 4 ^ (K + 1)) :
     (potentialWeight r u)⁻¹ = lowInvWeight r u + ∑ k ∈ Finset.range K,
       (2 : ℝ) ^ (((k + 2 : ℕ) : ℝ) * r) * rpowBump (r / 2) (u / 4 ^ (k + 2)) := by

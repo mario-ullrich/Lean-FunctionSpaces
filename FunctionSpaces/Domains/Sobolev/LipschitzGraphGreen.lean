@@ -200,8 +200,8 @@ theorem fderiv_rayIntegral_self [CompleteSpace E] (hg : ContDiff ℝ 1 g)
     (fun t _ => hasDerivAt_comp_add_smul hg y w t) hint hlim
   rw [h, zero_smul, add_zero, zero_sub]
 
-/-- **The derivative of the ray integral is bounded**: there is `K` with `‖DΨ(y)‖ ≤ K` for every
-`y`; the proof takes `K = C max(2R, 0)` for `‖Dg‖ ≤ C` and `tsupport g ⊆ B̄(0, R)`, since each line
+/-- **The derivative of the ray integral is bounded**: there is `A` with `‖DΨ(y)‖ ≤ A` for every
+`y`; the proof takes `A = C max(2R, 0)` for `‖Dg‖ ≤ C` and `tsupport g ⊆ B̄(0, R)`, since each line
 meets the support of `g` in an interval of length at most `2R`. -/
 theorem exists_norm_fderiv_rayIntegral_le (hg : ContDiff ℝ 1 g) (hgc : HasCompactSupport g)
     {w : V} (hw : ‖w‖ = 1) : ∃ K : ℝ, ∀ y, ‖fderiv ℝ (rayIntegral g w) y‖ ≤ K := by

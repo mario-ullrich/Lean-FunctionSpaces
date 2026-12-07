@@ -140,7 +140,7 @@ theorem lt_norm_of_fourier_kernelLpBlockS_succ_ne_zero {j : ℕ} {ξ : V}
 
 /-! ### The finite identity -/
 
-/-- **A window for two kernels**: for admissible kernels `K`, `K'` there is `c ∈ ℕ` with
+/-- **A window for two kernels**: for admissible kernels `κ`, `κ'` there is `c ∈ ℕ` with
 `b ≤ 2^c a'` and `b' ≤ 2^c a` (Mathlib's `pow_unbounded_of_one_lt`). -/
 theorem exists_window : ∃ c : ℕ, K.b ≤ 2 ^ c * K'.a ∧ K'.b ≤ 2 ^ c * K.a := by
   obtain ⟨c, hc⟩ := pow_unbounded_of_one_lt (max (K.b / K'.a) (K'.b / K.a)) one_lt_two
@@ -190,8 +190,8 @@ theorem fourier_kernelLpBlockS_mul_sum_Icc {c : ℕ} (hb : K.b ≤ 2 ^ c * K'.a)
 
 /-- **The finite identity for tempered distributions**: under the hypotheses of
 `Rd.LPKernel.sum_Icc_fourier_kernelLpBlockS_eq_one`, for every tempered distribution `u` and every
-`j`, `Δ_j u = ∑_{k = j - c}^{j + c} (𝓕ψ_j)(D) Δ'_k u`, with the blocks `Δ_j` of `K` and `Δ'_k` of
-`K'`. Both sides are Fourier multipliers of `u` (Mathlib's
+`j`, `Δ_j u = ∑_{k = j - c}^{j + c} (𝓕ψ_j)(D) Δ'_k u`, with the blocks `Δ_j` of `κ` and `Δ'_k` of
+`κ'`. Both sides are Fourier multipliers of `u` (Mathlib's
 `TemperedDistribution.fourierMultiplierCLM_fourierMultiplierCLM_apply`,
 `TemperedDistribution.fourierMultiplierCLM_sum`), with the same symbol by
 `Rd.LPKernel.fourier_kernelLpBlockS_mul_sum_Icc`. -/
@@ -212,7 +212,7 @@ theorem kernelDistribBlock_eq_sum {c : ℕ} (hb : K.b ≤ 2 ^ c * K'.a) (hb' : K
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The blocks of `K` from those of `K'`**: under the hypotheses of
+/-- **The blocks of `κ` from those of `κ'`**: under the hypotheses of
 `Rd.LPKernel.kernelDistribBlock_eq_sum`, `1 ≤ p < ∞`, if the blocks `Δ'_k u` are `L_p` functions
 `g_k`, then `Δ_j u` is the `L_p` function `∑_{k = j - c}^{j + c} ψ_j ⋆ g_k`
 (`Rd.fourierMultiplierCLM_fourier_toLp_eq_conv`). -/
@@ -231,7 +231,7 @@ theorem kernelDistribBlock_eq_sum_convLp (hp : p ≠ ∞) {c : ℕ} (hb : K.b �
 /-- **The pointwise bound**: let `N > n`, `c, j ∈ ℕ` and `s` real. For every family
 `g_k : V → ℂ` and every `x`,
 `2^{js} |∑_{k = j - c}^{j + c} (ψ_j ⋆ g_k)(x)| ≤ 2^{c|s|} C_{n,N} C_{A,0,N} ∑_k M(2^{ks} |g_k|)(x)`
-with the bounds `A = K.baseBound` of the bases of `K`: the convolutions lie below the maximal
+with the bounds `A = K.baseBound` of the bases of `κ`: the convolutions lie below the maximal
 function (`Rd.IsUniformSchwartz.enorm_conv_dilate_le_maximalFunction`), and every `k` in the window
 has `|j - k| ≤ c`, so `2^{js} ≤ 2^{c|s|} 2^{ks}` (`ENNReal.dyadicWeight_le_of_mem_Icc`). -/
 theorem dyadicWeight_mul_enorm_sum_conv_le {N : ℕ} (hN : finrank ℝ V < N) (c : ℕ) (s : ℝ)
@@ -262,7 +262,7 @@ theorem dyadicWeight_mul_enorm_sum_conv_le {N : ℕ} (hN : finrank ℝ V < N) (c
         ring
 
 /-- The **comparison constant** `2^{c|s|} C_{n,N} C_{A,0,N} (2c + 1)` of two kernels, with the
-window `c`, `N > n` and the bounds `A = K.baseBound` of the bases of `K`. -/
+window `c`, `N > n` and the bounds `A = K.baseBound` of the bases of `κ`. -/
 noncomputable def comparisonConst (N c : ℕ) (s : ℝ) : ℝ≥0∞ :=
   dyadicWeight |s| c * (decayMaximalConst V N * familyDecayConst K.baseBound 0 N) * (2 * c + 1)
 
@@ -273,9 +273,9 @@ theorem comparisonConst_ne_top {N : ℕ} (hN : finrank ℝ V < N) (c : ℕ) (s :
     (decayMaximalConst_mul_familyDecayConst_ne_top hN _)) (by finiteness)
 
 /-- **The comparison for one family of blocks**: let `1 < p < ∞`, `1 < q ≤ ∞`, `N > n` and
-`b ≤ 2^c a'`, `b' ≤ 2^c a`. If the blocks of `u` for `K'` are `L_p` functions `g_k`, then
-`‖u‖_{F^s_{p,q}, K} ≤ C C_{FS} ‖ x ↦ ‖(2^{ks} |g_k(x)|)_k‖_{ℓ_q} ‖_p` with the comparison constant
-`C = K.comparisonConst N c s` and the Fefferman–Stein constant `C_{FS}`. The blocks of `u` for `K`
+`b ≤ 2^c a'`, `b' ≤ 2^c a`. If the blocks of `u` for `κ'` are `L_p` functions `g_k`, then
+`‖u‖_{F^s_{p,q}, κ} ≤ C C_{FS} ‖ x ↦ ‖(2^{ks} |g_k(x)|)_k‖_{ℓ_q} ‖_p` with the comparison constant
+`C = K.comparisonConst N c s` and the Fefferman–Stein constant `C_{FS}`. The blocks of `u` for `κ`
 are window sums of convolutions of the `g_k` (`Rd.LPKernel.kernelDistribBlock_eq_sum_convLp`),
 bounded pointwise by maximal functions (`Rd.LPKernel.dyadicWeight_mul_enorm_sum_conv_le`); the
 window sums cost `2c + 1` in `ℓ_q` (`ENNReal.lqNorm_sum_Icc_le`), and
@@ -314,10 +314,10 @@ theorem kernelTriebelLizorkinNormDistr_le_of_blocks (hp1 : 1 < p) (hp : p ≠ �
 
 /-- **Any two admissible kernels give equivalent quasi-norms, with explicit constant**: let
 `1 < p < ∞`, `1 < q ≤ ∞`, `N > n` and `b ≤ 2^c a'`, `b' ≤ 2^c a`. For every tempered distribution
-`u`, `‖u‖_{F^s_{p,q}, K} ≤ max(1, C C_{FS}) ‖u‖_{F^s_{p,q}, K'}` with the comparison constant
+`u`, `‖u‖_{F^s_{p,q}, κ} ≤ max(1, C C_{FS}) ‖u‖_{F^s_{p,q}, κ'}` with the comparison constant
 `C = K.comparisonConst N c s` and the Fefferman–Stein constant `C_{FS}`
 (`Rd.LPKernel.kernelTriebelLizorkinNormDistr_le_of_blocks` for every family of `L_p` functions
-representing the blocks of `u` for `K'`, and
+representing the blocks of `u` for `κ'`, and
 `Rd.LPKernel.le_mul_kernelTriebelLizorkinNormDistr`). -/
 theorem kernelTriebelLizorkinNormDistr_le_mul (hp1 : 1 < p) (hp : p ≠ ∞) {q : ℝ≥0∞} (hq1 : 1 < q)
     {N : ℕ} (hN : finrank ℝ V < N) {c : ℕ} (hb : K.b ≤ 2 ^ c * K'.a) (hb' : K'.b ≤ 2 ^ c * K.a)
@@ -330,11 +330,11 @@ theorem kernelTriebelLizorkinNormDistr_le_mul (hp1 : 1 < p) (hp : p ≠ ∞) {q 
   refine (K.kernelTriebelLizorkinNormDistr_le_of_blocks K' hp1 hp hq1 hN hb hb' s hg).trans ?_
   exact mul_le_mul_of_nonneg_right (le_max_right _ _) (zero_le (a := _))
 
-/-- **Any two admissible kernels give equivalent quasi-norms**: for admissible kernels `K`, `K'`,
+/-- **Any two admissible kernels give equivalent quasi-norms**: for admissible kernels `κ`, `κ'`,
 `1 < p < ∞`, `1 < q ≤ ∞` and every real `s` there is a finite constant `C` with
-`‖u‖_{F^s_{p,q}, K} ≤ C ‖u‖_{F^s_{p,q}, K'}` for every tempered distribution `u`
+`‖u‖_{F^s_{p,q}, κ} ≤ C ‖u‖_{F^s_{p,q}, κ'}` for every tempered distribution `u`
 (`Rd.LPKernel.kernelTriebelLizorkinNormDistr_le_mul` with a window from `Rd.LPKernel.exists_window`
-and `N = n + 1`). Exchanging `K` and `K'` gives the converse. -/
+and `N = n + 1`). Exchanging `κ` and `κ'` gives the converse. -/
 theorem exists_kernelTriebelLizorkinNormDistr_le (hp1 : 1 < p) (hp : p ≠ ∞) {q : ℝ≥0∞} (hq1 : 1 < q)
     (s : ℝ) :
     ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ u : 𝓢'(V, ℂ),
@@ -347,9 +347,9 @@ theorem exists_kernelTriebelLizorkinNormDistr_le (hp1 : 1 < p) (hp : p ≠ ∞) 
     K.kernelTriebelLizorkinNormDistr_le_mul K' hp1 hp hq1 hN hb hb' s⟩
 
 /-- **Every admissible kernel gives the same spaces of tempered distributions**: for `1 < p < ∞`,
-`1 < q ≤ ∞` and every real `s`, a tempered distribution has finite quasi-norm for the kernel `K`
+`1 < q ≤ ∞` and every real `s`, a tempered distribution has finite quasi-norm for the kernel `κ`
 iff it lies in `F^s_{p,q}` of the project (`Rd.LPKernel.exists_kernelTriebelLizorkinNormDistr_le`
-for `K` and `Rd.LPKernel.standardKernel` in both orders). -/
+for `κ` and `Rd.LPKernel.standardKernel` in both orders). -/
 theorem memTriebelLizorkinDistr_iff (hp1 : 1 < p) (hp : p ≠ ∞) {q : ℝ≥0∞} (hq1 : 1 < q)
     (s : ℝ) (u : 𝓢'(V, ℂ)) :
     K.kernelTriebelLizorkinNormDistr p s q u < ∞ ↔ MemTriebelLizorkinDistr p s q u := by
@@ -371,10 +371,10 @@ theorem memTriebelLizorkin_iff (hp1 : 1 < p) (hp : p ≠ ∞) {q : ℝ≥0∞} (
   rw [← K.kernelTriebelLizorkinNormDistr_toTemperedDistribution hp,
     K.memTriebelLizorkinDistr_iff hp1 hp hq1, memTriebelLizorkinDistr_toTemperedDistribution_iff hp]
 
-/-- **Equivalent quasi-norms on `L_p`**: for admissible kernels `K`, `K'`, `1 < p < ∞`,
+/-- **Equivalent quasi-norms on `L_p`**: for admissible kernels `κ`, `κ'`, `1 < p < ∞`,
 `1 < q ≤ ∞` and every real `s` there is a finite constant `C` with
-`‖f‖_{F^s_{p,q}, K} ≤ C ‖f‖_{F^s_{p,q}, K'}` for every `f ∈ L_p(V)`
-(`Rd.LPKernel.exists_kernelTriebelLizorkinNormDistr_le`). For `K' = Rd.LPKernel.standardKernel` the
+`‖f‖_{F^s_{p,q}, κ} ≤ C ‖f‖_{F^s_{p,q}, κ'}` for every `f ∈ L_p(V)`
+(`Rd.LPKernel.exists_kernelTriebelLizorkinNormDistr_le`). For `κ' = Rd.LPKernel.standardKernel` the
 right side is the quasi-norm `Rd.triebelLizorkinNorm` of the project
 (`Rd.LPKernel.standardKernel_kernelTriebelLizorkinNorm`). -/
 theorem exists_kernelTriebelLizorkinNorm_le (hp1 : 1 < p) (hp : p ≠ ∞) {q : ℝ≥0∞} (hq1 : 1 < q)

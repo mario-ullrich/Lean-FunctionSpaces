@@ -17,8 +17,8 @@ In breadth-first order the Haar system on `[0, 1]` is `φ_0 = 1` and `φ_{2^k+i}
 `φ_n` are orthonormal in `L_2[0, 1]` (`Haar.integral_haarSystem_mul`): Haar functions of one
 level have disjoint supports, and a Haar function of a lower level is constant on the support of
 one of a higher level, which has mean zero (`Haar.integral_haarFunction_mul`). Their span
-contains every conditional expectation `E[f | ℱ_j]`, by the telescoping sum
-`E[f | ℱ_j] = E[f | ℱ_0] + ∑_{k<j} (E[f | ℱ_{k+1}] - E[f | ℱ_k])` of Haar sums
+contains every conditional expectation `𝔼[f | ℱ_j]`, by the telescoping sum
+`𝔼[f | ℱ_j] = 𝔼[f | ℱ_0] + ∑_{k<j} (𝔼[f | ℱ_{k+1}] - 𝔼[f | ℱ_k])` of Haar sums
 (`Haar.condExpLp_succ_sub_ae_eq`), and these step functions are dense
 (`Haar.closure_iUnion_haarScheme`). So the `φ_n` form a Hilbert basis (`Haar.haarBasis`), with the
 coefficients `⟨φ_0, f⟩ = ∫_0^1 f` and `⟨φ_{2^k+i}, f⟩ = ⟨f, h_{k,i}⟩`
@@ -249,9 +249,9 @@ theorem orthonormal_haarVec : Orthonormal ℂ haarVec := by
 
 /-! ### Completeness -/
 
-/-- **The conditional expectations lie in the span of the Haar vectors**: `E[f | ℱ_j]` is a finite
+/-- **The conditional expectations lie in the span of the Haar vectors**: `𝔼[f | ℱ_j]` is a finite
 combination of the `φ_n`, by the telescoping sum
-`E[f | ℱ_j] = E[f | ℱ_0] + ∑_{k<j} (E[f | ℱ_{k+1}] - E[f | ℱ_k])`, where `E[f | ℱ_0] = ∫_0^1 f`
+`𝔼[f | ℱ_j] = 𝔼[f | ℱ_0] + ∑_{k<j} (𝔼[f | ℱ_{k+1}] - 𝔼[f | ℱ_k])`, where `𝔼[f | ℱ_0] = ∫_0^1 f`
 and every difference is a Haar sum of level `k` (`Haar.condExpLp_succ_sub_ae_eq`). -/
 theorem condExpLp_mem_span_haarVec (j : ℕ) (f : Lp ℂ 2 vol) :
     Lp.condExpLp (dyadicFiltration j) f ∈ Submodule.span ℂ (range haarVec) := by

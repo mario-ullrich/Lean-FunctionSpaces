@@ -15,9 +15,9 @@ public import FunctionSpaces.Rd.Sobolev.SobolevTwoDifferences
 # `H̃^s(Ω)` by supports, `s ≥ 0`
 
 Let `V` be a finite-dimensional real inner product space, such as `ℝ^d`, with Lebesgue measure,
-`s ≥ 0`, `ι_s U` the `L_2` function of `U ∈ H^s(V)` (`Rd.sobolevToL2`) and `H̃^s(Ω)` the closure
+`s ≥ 0`, `𝓛_s U` the `L_2` function of `U ∈ H^s(V)` (`Rd.sobolevToL2`) and `H̃^s(Ω)` the closure
 of the test functions of an open set `Ω` in `H^s(V)` (`Rd.tildeSpace`). On a bounded Lipschitz
-domain `Ω`, `H̃^s(Ω)` consists of the `U ∈ H^s(V)` with `ι_s U = 0` almost everywhere outside
+domain `Ω`, `H̃^s(Ω)` consists of the `U ∈ H^s(V)` with `𝓛_s U = 0` almost everywhere outside
 `Ω`: `H̃^s(Ω) = Ĥ^s(Ω)` in the notation of Chandler-Wilde, Hewett and Moiola (Lemma 3.15). Since
 the boundary `Γ` is a null set, this is McLean's `H̃^s(Ω) = H^s_{Ω̄}` (Theorem 3.29) for
 `s ≥ 0`; the case `s = 1` is `Rd.BoundedLipschitzDomain.mem_tildeSpace_iff`. The proof uses
@@ -25,27 +25,27 @@ mollification in `H^s(V)` (`Rd.tendsto_sobolevConv_dilate`) and smooth cut-offs
 (`Rd.exists_sobolevToL2_eq_mulLp`).
 
 * **Localised functions**: for a resolution of unity `ψ` of a bounded Lipschitz domain, every
-  `ψ_j ι_s U` is `ι_s W` for some `W ∈ H^s(V)`
+  `ψ_j 𝓛_s U` is `𝓛_s W` for some `W ∈ H^s(V)`
   (`Rd.BoundedLipschitzDomain.BoundaryPartition.exists_sobolevToL2_eq_localizeL2`).
 * **Mollified functions**: smoothing a function that vanishes outside a compact set `S` with a
-  smooth kernel of compact support gives a Schwartz function supported in `supp K + S`
+  smooth kernel of compact support gives a Schwartz function supported in `supp κ + S`
   (`Rd.exists_schwartz_eq_conv`). Let `η` be smooth with compact support and `∫ η = 1`, and
-  `η_c(x) = c^d η(c x)` its dilates (`Rd.dilate`, `d = dim V`). If `ι_s U` vanishes almost
+  `η_c(x) = c^d η(c x)` its dilates (`Rd.dilate`, `d = dim V`). If `𝓛_s U` vanishes almost
   everywhere outside a compact set `S` and `supp η_{2^n} + S ⊆ Ω` for large `n`, then
   `U ∈ H̃^s(Ω)` (`Rd.mem_tildeSpace_of_dilate_of_nonneg`); in particular, every `U` with
-  `ι_s U = 0` almost everywhere outside a compact subset of `Ω` lies in `H̃^s(Ω)`
+  `𝓛_s U = 0` almost everywhere outside a compact subset of `Ω` lies in `H̃^s(Ω)`
   (`Rd.mem_tildeSpace_of_isCompact_of_nonneg`).
 * **Cone mollifiers**: for a Lipschitz graph domain, a normalised bump function supported in the
   open cone of the graph and in `B̄(0, 1/2)` (`Rd.LipschitzGraph.coneMollifier`,
   `Rd.LipschitzGraph.tsupport_coneMollifier_subset`); convolution with its dilates moves the
   closure of the graph domain into the domain.
-* **`H̃^s(Ω)` by supports**: on a bounded Lipschitz domain, every `U` with `ι_s U = 0` almost
+* **`H̃^s(Ω)` by supports**: on a bounded Lipschitz domain, every `U` with `𝓛_s U = 0` almost
   everywhere outside `Ω` is `U = ∑_j ψ_j U + χ U`, for a resolution of unity `ψ` equal to one
   near `Γ` and an interior cut-off `χ` with `χ + ∑_j ψ_j = 1` on `Ω`
   (`Rd.BoundedLipschitzDomain.eq_sum_add_of_ae_eq_zero_of_nonneg`); the chart pieces lie in
   `H̃^s(Ω)` by the cone mollifiers of the charts
   (`Rd.BoundedLipschitzDomain.mem_tildeSpace_of_mulLp_chart_of_nonneg`), and so
-  `U ∈ H̃^s(Ω)` iff `ι_s U = 0` almost everywhere outside `Ω`
+  `U ∈ H̃^s(Ω)` iff `𝓛_s U = 0` almost everywhere outside `Ω`
   (`Rd.BoundedLipschitzDomain.mem_tildeSpace_iff_of_nonneg`).
 -/
 
@@ -64,7 +64,7 @@ variable {s : ℝ}
 /-! ### Localised functions -/
 
 /-- **Localised `H^s(V)` functions, `s ≥ 0`**: for every resolution of unity `ψ` of a bounded
-Lipschitz domain, every chart `j` and `U ∈ H^s(V)` there is `W ∈ H^s(V)` with `ι_s W = ψ_j ι_s U`,
+Lipschitz domain, every chart `j` and `U ∈ H^s(V)` there is `W ∈ H^s(V)` with `𝓛_s W = ψ_j 𝓛_s U`,
 since `ψ_j` is smooth with closed support in the bounded ball `B_j`
 (`Rd.BoundedLipschitzDomain.BoundaryPartition.hasCompactSupport`,
 `Rd.exists_sobolevToL2_eq_mulLp`). At `s = 1` this is
@@ -76,9 +76,9 @@ theorem BoundedLipschitzDomain.BoundaryPartition.exists_sobolevToL2_eq_localizeL
 
 /-! ### Smooth functions supported in `Ω` -/
 
-/-- **Smoothing a function that vanishes outside a compact set**: for a smooth kernel `K` with
-compact support and a locally integrable `f` vanishing outside a compact set `S`, `K ⋆ f` is a
-Schwartz function with compact support in `supp K + S` (Mathlib's
+/-- **Smoothing a function that vanishes outside a compact set**: for a smooth kernel `κ` with
+compact support and a locally integrable `f` vanishing outside a compact set `S`, `κ ⋆ f` is a
+Schwartz function with compact support in `supp κ + S` (Mathlib's
 `HasCompactSupport.contDiff_convolution_left`, `HasCompactSupport.convolution`,
 `support_convolution_subset`). -/
 theorem exists_schwartz_eq_conv {K f : V → ℂ} (hK : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) K)
@@ -94,10 +94,10 @@ theorem exists_schwartz_eq_conv {K f : V → ℂ} (hK : ContDiff ℝ ((⊤ : ℕ
     (add_subset_add (subset_tsupport K) (Function.support_subset_iff'.2 hfS)))
     (hKc.isCompact.add hS).isClosed⟩
 
-/-- **Mollified functions in `H̃^s(Ω)`, `s ≥ 0`**: let `Ω` be open, `U ∈ H^s(V)` with `ι_s U = 0`
+/-- **Mollified functions in `H̃^s(Ω)`, `s ≥ 0`**: let `Ω` be open, `U ∈ H^s(V)` with `𝓛_s U = 0`
 almost everywhere outside a compact set `S`, and `η` a smooth function with compact support and
 `∫ η = 1`. If `supp η_{2^n} + S ⊆ Ω` for all large `n`, then `U ∈ H̃^s(Ω)`: `η_{2^n} ⋆ U` has the
-`L_2` function `η_{2^n} ⋆ ι_s U` (`Rd.sobolevToL2_sobolevConv`), a Schwartz function with compact
+`L_2` function `η_{2^n} ⋆ 𝓛_s U` (`Rd.sobolevToL2_sobolevConv`), a Schwartz function with compact
 support in `supp η_{2^n} + S` (`Rd.exists_schwartz_eq_conv`), hence, for large `n`, in the span
 of the test functions of `Ω` (`Rd.ofSchwartz_mem_testSpan`), and `η_{2^n} ⋆ U → U` in `H^s(V)`
 (`Rd.tendsto_sobolevConv_dilate`). At `s = 1` this is `Rd.mem_tildeSpace_of_dilate`. -/
@@ -135,7 +135,7 @@ theorem mem_tildeSpace_of_dilate_of_nonneg (hs : 0 ≤ s) {Ω : Opens V} {U : H^
   exact ofSchwartz_mem_testSpan s (hwc n) ((hws n).trans hn)
 
 /-- **Functions with compact support in `Ω` lie in `H̃^s(Ω)`, `s ≥ 0`**: for an open set `Ω`,
-every `U ∈ H^s(V)` with `ι_s U = 0` almost everywhere outside a compact subset `S` of `Ω` lies in
+every `U ∈ H^s(V)` with `𝓛_s U = 0` almost everywhere outside a compact subset `S` of `Ω` lies in
 `H̃^s(Ω)`. Some thickening `S_δ` lies in `Ω` (Mathlib's `IsCompact.exists_thickening_subset_open`),
 and for the mollifier of the standard bump `Rd.stdBumpBase`, supported in `B̄(0, 1)`, eventually
 `supp η_{2^n} + S ⊆ S_δ` (`Rd.eventually_tsupport_dilate_add_subset_thickening`,
@@ -163,13 +163,13 @@ noncomputable def coneMollifierBase : ContDiffBump ((1 / 4 : ℝ) • Ω.e) :=
     by have := Ω.coneRadius_pos; linarith⟩
 
 /-- **The cone mollifier**: a smooth function with integral `1` and compact support in the open
-cone `K` of the graph and in `B̄(0, 1/2)` (`Rd.LipschitzGraph.tsupport_coneMollifier_subset`), the
+cone `𝒞` of the graph and in `B̄(0, 1/2)` (`Rd.LipschitzGraph.tsupport_coneMollifier_subset`), the
 mollifier of the bump `Rd.LipschitzGraph.coneMollifierBase`. Convolution with its dilates moves
 the closure of the graph domain into the domain (`Rd.LipschitzGraph.add_mem_of_mem_closure`). -/
 noncomputable def coneMollifier : V → ℂ := bumpMollifier Ω.coneMollifierBase
 
 /-- The cone mollifier is supported in the open cone and in `B̄(0, 1/2)`: its closed support is
-`B̄(e/4, ρ/2) ⊆ B(e/4, ρ) ⊆ K` (`Rd.LipschitzGraph.ball_subset_graphCone`), and
+`B̄(e/4, ρ/2) ⊆ B(e/4, ρ) ⊆ 𝒞` (`Rd.LipschitzGraph.ball_subset_graphCone`), and
 `‖e/4‖ + ρ/2 ≤ 1/2`. -/
 theorem tsupport_coneMollifier_subset :
     tsupport Ω.coneMollifier ⊆ Ω.graphCone ∩ closedBall 0 (1 / 2) := by
@@ -198,9 +198,9 @@ namespace BoundedLipschitzDomain
 variable (Ω : BoundedLipschitzDomain V)
 
 /-- **The local lemma: chart pieces of functions vanishing outside `Ω` lie in `H̃^s(Ω)`**, for
-`s ≥ 0`: let `U ∈ H^s(V)` with `ι_s U = 0` almost everywhere outside `Ω`, and let `ζ` be a
+`s ≥ 0`: let `U ∈ H^s(V)` with `𝓛_s U = 0` almost everywhere outside `Ω`, and let `ζ` be a
 continuous bounded real function with closed support in the boundary ball `B_j`. Every
-`W ∈ H^s(V)` with `ι_s W = ζ ι_s U` lies in `H̃^s(Ω)`. `ι_s W` vanishes outside the compact set
+`W ∈ H^s(V)` with `𝓛_s W = ζ 𝓛_s U` lies in `H̃^s(Ω)`. `𝓛_s W` vanishes outside the compact set
 `S = Ω̄_j ∩ supp ζ`, since `Ω ∩ B_j` is the graph domain `Ω_j` inside `B_j`; the cone mollifier of
 the chart moves `S` into `Ω_j` (`Rd.LipschitzGraph.add_mem_of_mem_closure`,
 `Rd.LipschitzGraph.mem_graphCone_of_mem_tsupport_dilate`), and its small dilates keep it inside
@@ -270,9 +270,9 @@ theorem eq_sum_localizeL2_add_mulLp (ψ : Ω.BoundaryPartition) {χ : V → ℝ}
   · rw [h1 hx, mul_zero]
 
 /-- **The decomposition of a function vanishing outside `Ω`**, for `s ≥ 0`: if `χ + ∑_j ψ_j = 1`
-on `Ω`, `U ∈ H^s(V)` has `ι_s U = 0` almost everywhere outside `Ω`, `ι_s W_j = ψ_j ι_s U` and
-`ι_s W_0 = χ ι_s U`, then `U = ∑_j W_j + W_0` in `H^s(V)`: the `L_2` functions agree
-(`Rd.BoundedLipschitzDomain.eq_sum_localizeL2_add_mulLp`), and `ι_s` is injective
+on `Ω`, `U ∈ H^s(V)` has `𝓛_s U = 0` almost everywhere outside `Ω`, `𝓛_s W_j = ψ_j 𝓛_s U` and
+`𝓛_s W_0 = χ 𝓛_s U`, then `U = ∑_j W_j + W_0` in `H^s(V)`: the `L_2` functions agree
+(`Rd.BoundedLipschitzDomain.eq_sum_localizeL2_add_mulLp`), and `𝓛_s` is injective
 (`Rd.sobolevToL2_injective`). At `s = 1` this is
 `Rd.BoundedLipschitzDomain.eq_sum_add_of_ae_eq_zero`. -/
 theorem eq_sum_add_of_ae_eq_zero_of_nonneg (hs : 0 ≤ s) (ψ : Ω.BoundaryPartition)
@@ -288,7 +288,7 @@ theorem eq_sum_add_of_ae_eq_zero_of_nonneg (hs : 0 ≤ s) (ψ : Ω.BoundaryParti
   exact Ω.eq_sum_localizeL2_add_mulLp ψ hχ1 hc hC hU
 
 /-- **Functions vanishing outside `Ω` lie in `H̃^s(Ω)`, `s ≥ 0`**: on a bounded Lipschitz
-domain, every `U ∈ H^s(V)` with `ι_s U = 0` almost everywhere outside `Ω` lies in the closure of
+domain, every `U ∈ H^s(V)` with `𝓛_s U = 0` almost everywhere outside `Ω` lies in the closure of
 the test functions of `Ω`. With a resolution of unity `ψ` equal to one near `Γ`
 (`Rd.BoundedLipschitzDomain.exists_boundaryPartition_nhds`) and the interior cut-off `χ`
 (`Rd.BoundedLipschitzDomain.exists_interior_cutoff`), `U = ∑_j ψ_j U + χ U`
@@ -316,7 +316,7 @@ theorem mem_tildeSpace_of_ae_eq_zero_of_nonneg (hs : 0 ≤ s) {U : H^{s}(V)}
   rw [hx, image_eq_zero_of_notMem_tsupport hxS, Complex.ofReal_zero, zero_mul]
 
 /-- **`H̃^s(Ω)` is the space of `H^s(V)` functions vanishing outside `Ω`, `s ≥ 0`**: on a bounded
-Lipschitz domain, `U ∈ H^s(V)` lies in `H̃^s(Ω)` iff `ι_s U = 0` almost everywhere outside `Ω`
+Lipschitz domain, `U ∈ H^s(V)` lies in `H̃^s(Ω)` iff `𝓛_s U = 0` almost everywhere outside `Ω`
 (`Rd.sobolevToL2_ae_eq_zero_of_mem_tildeSpace`,
 `Rd.BoundedLipschitzDomain.mem_tildeSpace_of_ae_eq_zero_of_nonneg`). In the notation of
 Chandler-Wilde, Hewett and Moiola this is `H̃^s(Ω) = Ĥ^s(Ω)` (Lemma 3.15). Since `Γ` is a null

@@ -18,18 +18,18 @@ scaling function `φ = 𝓕⁻ Φ` (`Daubechies.scalingFun`), this file bounds t
 `fwdDiff h f` and `Δ_h^r = (fwdDiff h)^[r]` its `r`-fold iterate. Under a growth bound
 `T^n 1 ≤ C λ^n` for the transfer operator `T` (`Daubechies.TransferGrowth N λ C`), for every real
 `a` with `0 ≤ a < N - log₄ λ - 1/2` and every order `r ∈ ℕ` with `r ≥ a` there is a constant
-`K` with
+`C'` with
 
-`|Δ_h^r φ(x)| ≤ K |h|^a` for all `x, h ∈ ℝ` (`Daubechies.norm_higherDiff_scalingFun_le`).
+`|Δ_h^r φ(x)| ≤ C' |h|^a` for all `x, h ∈ ℝ` (`Daubechies.norm_higherDiff_scalingFun_le`).
 
-For `r = 1` and `a ≤ 1` this is the Hölder estimate `|φ(x) - φ(y)| ≤ K |x - y|^a`
-(`Daubechies.holder_scalingFun_fourier`); in `L^∞` it reads `ω_r(φ, t)_∞ ≤ K t^a`
+For `r = 1` and `a ≤ 1` this is the Hölder estimate `|φ(x) - φ(y)| ≤ C_H |x - y|^a`
+(`Daubechies.holder_scalingFun_fourier`); in `L^∞` it reads `ω_r(φ, t)_∞ ≤ C' t^a`
 (`Daubechies.smoothnessModulus_scalingFun_top_le`). Interpolation with the `L²` bound
-`ω_r(φ, t)_2 ≤ K t^s`, `0 ≤ s < N - log₄ λ`, of
+`ω_r(φ, t)_2 ≤ C' t^s`, `0 ≤ s < N - log₄ λ`, of
 `FunctionSpaces.Wavelets.Examples.Daubechies.SobolevRegularity` gives, for `N ≥ 2`, `2 ≤ p ≤ ∞` and
 `0 < t ≤ 1`,
 
-`ω_r(φ, t)_p ≤ K t^θ`, `θ = (2/p) s + (1 - 2/p) a`
+`ω_r(φ, t)_p ≤ C' t^θ`, `θ = (2/p) s + (1 - 2/p) a`
 (`Daubechies.smoothnessModulus_scalingFun_interp`).
 
 * **Differences on the Fourier side.** For integrable `F : ℝ → ℂ`, the translate of `𝓕⁻ F` by `h`
@@ -50,13 +50,13 @@ For `r = 1` and `a ≤ 1` this is the Hölder estimate `|φ(x) - φ(y)| ≤ K |x
 * **Interpolation.** For `2 ≤ p < ∞`, `‖g‖_p ≤ ‖g‖_∞^(1 - 2/p) ‖g‖_2^(2/p)`
   (`Daubechies.eLpNorm_le_rpow_mul_rpow_of_eLpNorm_two_le`, from the project's
   `MeasureTheory.eLpNorm_le_rpow_mul_eLpNorm_rpow`). For differences with a uniform bound
-  `|Δ_h^r f(x)| ≤ K |h|^a` and an `L²` bound `‖Δ_h^r f‖_2 ≤ B |h|^s` it gives
-  `ω_r(f, t)_p ≤ K^(1 - 2/p) B^(2/p) t^θ`
+  `|Δ_h^r f(x)| ≤ C_1 |h|^a` and an `L²` bound `‖Δ_h^r f‖_2 ≤ B |h|^s` it gives
+  `ω_r(f, t)_p ≤ C_1^(1 - 2/p) B^(2/p) t^θ`
   (`Daubechies.smoothnessModulus_le_of_norm_le_of_eLpNorm_two_le`). For the scaling function the
   uniform bound may be the Fourier one (`Daubechies.smoothnessModulus_scalingFun_interp`) or come
-  from any Hölder estimate `|φ(x) - φ(y)| ≤ K₀ |x - y|^a`
+  from any Hölder estimate `|φ(x) - φ(y)| ≤ C_H |x - y|^a`
   (`Daubechies.smoothnessModulus_scalingFun_interp_of_holder`), through
-  `|Δ_h^r f(x)| ≤ 2^(r-1) K₀ |h|^a` for `r ≥ 1` (`Daubechies.norm_iterate_fwdDiff_le_of_holder`);
+  `|Δ_h^r f(x)| ≤ 2^(r-1) C_H |h|^a` for `r ≥ 1` (`Daubechies.norm_iterate_fwdDiff_le_of_holder`);
   the Hölder estimate of the mask D4 by the matrix method is of this kind.
 * **Orders two and three.** The growth bounds `T^n 1 ≤ 4^n` for `N = 2` and `T^n 1 ≤ 2 · 9^n` for
   `N = 3` (`Daubechies.transferGrowth_two`, `Daubechies.transferGrowth_three`) give the Hölder
@@ -198,8 +198,8 @@ theorem norm_higherDiff_scalingFun_le_mul_rpow {lam C a : ℝ} {r : ℕ}
 
 /-- **Uniform bounds for the differences of the scaling function**: let `T^n 1 ≤ C λ^n` be a
 growth bound for the transfer operator (`Daubechies.TransferGrowth`), and let `a ∈ ℝ`, `r ∈ ℕ`
-with `0 ≤ a ≤ r` and `a < N - log₄ λ - 1/2`. Then there is a constant `K` with
-`|Δ_h^r φ(x)| ≤ K |h|^a` for all `x, h ∈ ℝ`, namely `K = (2π)^r ∫ (1 + |ξ|)^a |Φ(ξ)| dξ`
+with `0 ≤ a ≤ r` and `a < N - log₄ λ - 1/2`. Then there is a constant `C'` with
+`|Δ_h^r φ(x)| ≤ C' |h|^a` for all `x, h ∈ ℝ`, namely `C' = (2π)^r ∫ (1 + |ξ|)^a |Φ(ξ)| dξ`
 (`Daubechies.norm_higherDiff_scalingFun_le_mul_rpow`). -/
 theorem norm_higherDiff_scalingFun_le {lam C a : ℝ} {r : ℕ} (hg : TransferGrowth N lam C)
     (ha0 : 0 ≤ a) (har : a ≤ r) (ha : a < N - Real.logb 4 lam - 1 / 2) :
@@ -208,7 +208,7 @@ theorem norm_higherDiff_scalingFun_le {lam C a : ℝ} {r : ℕ} (hg : TransferGr
 
 /-- **The Hölder estimate of the scaling function** (Fourier route): let `T^n 1 ≤ C λ^n` be a
 growth bound for the transfer operator (`Daubechies.TransferGrowth`), and let `0 ≤ a ≤ 1` with
-`a < N - log₄ λ - 1/2`. Then there is a constant `K` with `|φ(x) - φ(y)| ≤ K |x - y|^a` for all
+`a < N - log₄ λ - 1/2`. Then there is a constant `C_H` with `|φ(x) - φ(y)| ≤ C_H |x - y|^a` for all
 `x, y ∈ ℝ`: the case `r = 1` of `Daubechies.norm_higherDiff_scalingFun_le`, with step
 `h = x - y` at the point `y`. -/
 theorem holder_scalingFun_fourier {lam C a : ℝ} (hg : TransferGrowth N lam C) (ha0 : 0 ≤ a)
@@ -231,9 +231,9 @@ theorem eLpNorm_top_le_of_norm_le {α E : Type*} [MeasurableSpace α] {μ : Meas
   exact eLpNormEssSup_le_of_ae_bound (Eventually.of_forall hB)
 
 /-- **The uniform modulus from a pointwise bound**: let `f : ℝ → ℂ` be almost everywhere strongly
-measurable, `r ∈ ℕ` and `a ≥ 0`, and suppose `|Δ_h^r f(x)| ≤ K |h|^a` for all `x, h ∈ ℝ`. Then
-`ω_r(f, t)_∞ ≤ K t^a` for every `t ∈ ℝ`, since every step `|h| ≤ t` has
-`‖Δ_h^r f‖_∞ ≤ K |h|^a ≤ K t^a` (`Daubechies.eLpNorm_top_le_of_norm_le`). -/
+measurable, `r ∈ ℕ` and `a ≥ 0`, and suppose `|Δ_h^r f(x)| ≤ C' |h|^a` for all `x, h ∈ ℝ`. Then
+`ω_r(f, t)_∞ ≤ C' t^a` for every `t ∈ ℝ`, since every step `|h| ≤ t` has
+`‖Δ_h^r f‖_∞ ≤ C' |h|^a ≤ C' t^a` (`Daubechies.eLpNorm_top_le_of_norm_le`). -/
 theorem smoothnessModulus_top_le_of_norm_le {f : ℝ → ℂ} (hf : AEStronglyMeasurable f) {r : ℕ}
     {K a : ℝ} (ha0 : 0 ≤ a) (hK : ∀ x h : ℝ, ‖(fwdDiff h)^[r] f x‖ ≤ K * |h| ^ a) (t : ℝ) :
     Rd.smoothnessModulus volume r ∞ f t ≤ ENNReal.ofReal K * ENNReal.ofReal (t ^ a) := by
@@ -245,10 +245,10 @@ theorem smoothnessModulus_top_le_of_norm_le {f : ℝ → ℂ} (hf : AEStronglyMe
 
 /-- **The uniform modulus of smoothness of the scaling function**: let `T^n 1 ≤ C λ^n` be a
 growth bound for the transfer operator (`Daubechies.TransferGrowth`), and let `a ∈ ℝ`, `r ∈ ℕ`
-with `0 ≤ a ≤ r` and `a < N - log₄ λ - 1/2`. Then there is a finite constant `K` with
-`ω_r(φ, t)_∞ ≤ K t^a` for all `0 < t ≤ 1` (`Daubechies.smoothnessModulus_top_le_of_norm_le` with the
-pointwise bound `Daubechies.norm_higherDiff_scalingFun_le_mul_rpow`). The scaling function is
-continuous as the inverse Fourier transform of the integrable function `Φ`
+with `0 ≤ a ≤ r` and `a < N - log₄ λ - 1/2`. Then there is a finite constant `C'` with
+`ω_r(φ, t)_∞ ≤ C' t^a` for all `0 < t ≤ 1` (`Daubechies.smoothnessModulus_top_le_of_norm_le` with
+the pointwise bound `Daubechies.norm_higherDiff_scalingFun_le_mul_rpow`). The scaling function
+is continuous as the inverse Fourier transform of the integrable function `Φ`
 (`Daubechies.integrable_symbolProduct_of_growth`). -/
 theorem smoothnessModulus_scalingFun_top_le {lam C a : ℝ} {r : ℕ} (hg : TransferGrowth N lam C)
     (ha0 : 0 ≤ a) (har : a ≤ r) (ha : a < N - Real.logb 4 lam - 1 / 2) :
@@ -297,12 +297,12 @@ theorem one_sub_two_div_toReal_nonneg {p : ℝ≥0∞} (hp2 : 2 ≤ p) (hp : p �
 
 /-- **The `L_p` modulus by interpolation**: let `f : ℝ → ℂ` be almost everywhere strongly
 measurable, `r ∈ ℕ`, `a, s ≥ 0`, and suppose that for all `x, h ∈ ℝ` the differences satisfy the
-uniform bound `|Δ_h^r f(x)| ≤ K |h|^a` and the `L²` bound `‖Δ_h^r f‖_2 ≤ B |h|^s`. Then for every
+uniform bound `|Δ_h^r f(x)| ≤ C_1 |h|^a` and the `L²` bound `‖Δ_h^r f‖_2 ≤ B |h|^s`. Then for every
 `2 ≤ p < ∞` and every `t ∈ ℝ`,
-`ω_r(f, t)_p ≤ K^(1 - 2/p) B^(2/p) t^θ` with `θ = (2/p) s + (1 - 2/p) a`.
+`ω_r(f, t)_p ≤ C_1^(1 - 2/p) B^(2/p) t^θ` with `θ = (2/p) s + (1 - 2/p) a`.
 For each step `h` the interpolation inequality
 `‖g‖_p ≤ ‖g‖_∞^(1 - 2/p) ‖g‖_2^(2/p)` (`Daubechies.eLpNorm_le_rpow_mul_rpow_of_eLpNorm_two_le`)
-gives `‖Δ_h^r f‖_p ≤ K^(1 - 2/p) B^(2/p) |h|^θ` (`Daubechies.mul_rpow_mul_mul_rpow`), and
+gives `‖Δ_h^r f‖_p ≤ C_1^(1 - 2/p) B^(2/p) |h|^θ` (`Daubechies.mul_rpow_mul_mul_rpow`), and
 `|h|^θ ≤ t^θ` for `|h| ≤ t`. -/
 theorem smoothnessModulus_le_of_norm_le_of_eLpNorm_two_le {f : ℝ → ℂ} (hf : AEStronglyMeasurable f)
     {r : ℕ} {K a s : ℝ} {B : ℝ≥0∞} (ha0 : 0 ≤ a) (hs0 : 0 ≤ s)
@@ -335,8 +335,8 @@ theorem smoothnessModulus_le_of_norm_le_of_eLpNorm_two_le {f : ℝ → ℂ} (hf 
 /-- **The `L_p` modulus of the scaling function from a uniform bound, `p ≥ 2`**: let `N ≥ 2`, let
 `T^n 1 ≤ C λ^n` be a growth bound for the transfer operator (`Daubechies.TransferGrowth`), let
 `s ∈ ℝ`, `r ∈ ℕ` with `0 ≤ s ≤ r` and `s < N - log₄ λ`, and suppose that the differences of `φ`
-satisfy a uniform bound `|Δ_h^r φ(x)| ≤ K₀ |h|^a` for all `x, h ∈ ℝ`, with `a ≥ 0`. Then for
-every `p ∈ [2, ∞]` there is a finite constant `K` with `ω_r(φ, t)_p ≤ K t^θ` for all
+satisfy a uniform bound `|Δ_h^r φ(x)| ≤ C_H |h|^a` for all `x, h ∈ ℝ`, with `a ≥ 0`. Then for
+every `p ∈ [2, ∞]` there is a finite constant `C'` with `ω_r(φ, t)_p ≤ C' t^θ` for all
 `0 < t ≤ 1`, where `θ = (2/p) s + (1 - 2/p) a`; for `p = ∞` the weight `2/p` is `0` (in Lean,
 `(∞ : ℝ≥0∞).toReal = 0`), so `θ = a`. For `p < ∞` this is the interpolation
 `Daubechies.smoothnessModulus_le_of_norm_le_of_eLpNorm_two_le` with the `L²` bound
@@ -365,8 +365,8 @@ theorem smoothnessModulus_scalingFun_interp_of_norm_le (hN : 2 ≤ N) {p : ℝ�
 /-- **The `L_p` modulus of the scaling function, `p ≥ 2`** (Fourier route): let `N ≥ 2`, let
 `T^n 1 ≤ C λ^n` be a growth bound for the transfer operator (`Daubechies.TransferGrowth`), and
 let `s, a ∈ ℝ`, `r ∈ ℕ` with `0 ≤ s ≤ r`, `s < N - log₄ λ`, `0 ≤ a ≤ r` and
-`a < N - log₄ λ - 1/2`. Then for every `p ∈ [2, ∞]` there is a finite constant `K` with
-`ω_r(φ, t)_p ≤ K t^θ` for all `0 < t ≤ 1`, where `θ = (2/p) s + (1 - 2/p) a` interpolates between
+`a < N - log₄ λ - 1/2`. Then for every `p ∈ [2, ∞]` there is a finite constant `C'` with
+`ω_r(φ, t)_p ≤ C' t^θ` for all `0 < t ≤ 1`, where `θ = (2/p) s + (1 - 2/p) a` interpolates between
 the `L²` exponent `s` (`p = 2`) and the uniform exponent `a` (`p = ∞`, where `2/p = 0`). The
 uniform bound is `Daubechies.norm_higherDiff_scalingFun_le`, and
 `Daubechies.smoothnessModulus_scalingFun_interp_of_norm_le` interpolates. -/
@@ -381,8 +381,8 @@ theorem smoothnessModulus_scalingFun_interp (hN : 2 ≤ N) {p : ℝ≥0∞} (hp2
 
 /-! ### Hölder estimates from other sources -/
 
-/-- **Higher differences of a Hölder function**: if `|f(x) - f(y)| ≤ K |x - y|^a` for all
-`x, y ∈ ℝ`, then `|Δ_h^(r+1) f(x)| ≤ 2^r K |h|^a` for every `r ∈ ℕ` and all `x, h ∈ ℝ`. By
+/-- **Higher differences of a Hölder function**: if `|f(x) - f(y)| ≤ C_H |x - y|^a` for all
+`x, y ∈ ℝ`, then `|Δ_h^(r+1) f(x)| ≤ 2^r C_H |h|^a` for every `r ∈ ℕ` and all `x, h ∈ ℝ`. By
 induction on `r`: the case `r = 0` is the Hölder estimate at `x + h` and `x`, and
 `Δ_h^(r+2) f(x) = Δ_h^(r+1) f(x + h) - Δ_h^(r+1) f(x)`. -/
 theorem norm_iterate_fwdDiff_le_of_holder {E : Type*} [NormedAddCommGroup E] {f : ℝ → E}
@@ -405,10 +405,10 @@ theorem norm_iterate_fwdDiff_le_of_holder {E : Type*} [NormedAddCommGroup E] {f 
 /-- **The `L_p` modulus of the scaling function from a Hölder estimate, `p ≥ 2`**: let `N ≥ 2`,
 let `T^n 1 ≤ C λ^n` be a growth bound for the transfer operator (`Daubechies.TransferGrowth`), let
 `s ∈ ℝ` and an order `r ≥ 1` with `0 ≤ s ≤ r` and `s < N - log₄ λ`, and suppose
-`|φ(x) - φ(y)| ≤ K₀ |x - y|^a` for all `x, y ∈ ℝ`, with `a ≥ 0`. Then for every `p ∈ [2, ∞]`
-there is a finite constant `K` with `ω_r(φ, t)_p ≤ K t^θ` for all `0 < t ≤ 1`, where
+`|φ(x) - φ(y)| ≤ C_H |x - y|^a` for all `x, y ∈ ℝ`, with `a ≥ 0`. Then for every `p ∈ [2, ∞]`
+there is a finite constant `C'` with `ω_r(φ, t)_p ≤ C' t^θ` for all `0 < t ≤ 1`, where
 `θ = (2/p) s + (1 - 2/p) a`. The Hölder estimate bounds the differences,
-`|Δ_h^r φ(x)| ≤ 2^(r-1) K₀ |h|^a` (`Daubechies.norm_iterate_fwdDiff_le_of_holder`), and
+`|Δ_h^r φ(x)| ≤ 2^(r-1) C_H |h|^a` (`Daubechies.norm_iterate_fwdDiff_le_of_holder`), and
 `Daubechies.smoothnessModulus_scalingFun_interp_of_norm_le` interpolates. The Hölder exponent may
 come from any source, such as the matrix method for the mask D4. -/
 theorem smoothnessModulus_scalingFun_interp_of_holder (hN : 2 ≤ N) {p : ℝ≥0∞} (hp2 : 2 ≤ p)
@@ -434,8 +434,8 @@ theorem three_halves_lt_logb_two_three : 3 / 2 < Real.logb 2 3 := by
   linarith
 
 /-- **The Hölder estimate of the scaling function of order two** (Fourier route): for every
-Daubechies mask of order `N = 2` and every `0 ≤ a < 1/2` there is a constant `K` with
-`|φ(x) - φ(y)| ≤ K |x - y|^a` for all `x, y ∈ ℝ`. The growth bound `T^n 1 ≤ 4^n`
+Daubechies mask of order `N = 2` and every `0 ≤ a < 1/2` there is a constant `C_H` with
+`|φ(x) - φ(y)| ≤ C_H |x - y|^a` for all `x, y ∈ ℝ`. The growth bound `T^n 1 ≤ 4^n`
 (`Daubechies.transferGrowth_two`) gives `N - log₄ λ - 1/2 = 2 - 1 - 1/2 = 1/2`
 (`Daubechies.two_sub_logb_four_four`), so `Daubechies.holder_scalingFun_fourier` applies. -/
 theorem holder_scalingFun_order_two (m : Mask 2) {a : ℝ} (ha0 : 0 ≤ a) (ha : a < 1 / 2) :
@@ -444,8 +444,8 @@ theorem holder_scalingFun_order_two (m : Mask 2) {a : ℝ} (ha0 : 0 ≤ a) (ha :
     (by rw [Nat.cast_ofNat, two_sub_logb_four_four]; linarith)
 
 /-- **The Hölder estimate of the scaling function of order three** (Fourier route): for every
-Daubechies mask of order `N = 3` and every `0 ≤ a < 5/2 - log₂ 3 ≈ 0.915` there is a constant `K`
-with `|φ(x) - φ(y)| ≤ K |x - y|^a` for all `x, y ∈ ℝ`. The growth bound `T^n 1 ≤ 2 · 9^n`
+Daubechies mask of order `N = 3` and every `0 ≤ a < 5/2 - log₂ 3 ≈ 0.915` there is a constant `C_H`
+with `|φ(x) - φ(y)| ≤ C_H |x - y|^a` for all `x, y ∈ ℝ`. The growth bound `T^n 1 ≤ 2 · 9^n`
 (`Daubechies.transferGrowth_three`) gives `N - log₄ λ - 1/2 = 3 - log₂ 3 - 1/2`
 (`Daubechies.three_sub_logb_four_nine`), and `a < 1` by
 `Daubechies.three_halves_lt_logb_two_three`, so `Daubechies.holder_scalingFun_fourier`
@@ -459,8 +459,8 @@ theorem holder_scalingFun_order_three (m : Mask 3) {a : ℝ} (ha0 : 0 ≤ a)
 
 /-- **The `L_p` modulus of the scaling function of order two, `p ≥ 2`**: for every Daubechies
 mask of order `N = 2`, every `p ∈ [2, ∞]`, all real `s, a` with `0 ≤ s < 1` and `0 ≤ a < 1/2`,
-and every order `r ∈ ℕ` with `r ≥ s` and `r ≥ a`, there is a finite constant `K` with
-`ω_r(φ, t)_p ≤ K t^θ` for all `0 < t ≤ 1`, where `θ = (2/p) s + (1 - 2/p) a`
+and every order `r ∈ ℕ` with `r ≥ s` and `r ≥ a`, there is a finite constant `C'` with
+`ω_r(φ, t)_p ≤ C' t^θ` for all `0 < t ≤ 1`, where `θ = (2/p) s + (1 - 2/p) a`
 (`Daubechies.smoothnessModulus_scalingFun_interp` with the growth bound
 `Daubechies.transferGrowth_two`, whose exponents are `2 - log₄ 4 = 1` and `1 - 1/2 = 1/2`). -/
 theorem smoothnessModulus_scalingFun_interp_order_two (m : Mask 2) {p : ℝ≥0∞} (hp2 : 2 ≤ p)
@@ -476,7 +476,7 @@ theorem smoothnessModulus_scalingFun_interp_order_two (m : Mask 2) {p : ℝ≥0�
 /-- **The `L_p` modulus of the scaling function of order three, `p ≥ 2`**: for every Daubechies
 mask of order `N = 3`, every `p ∈ [2, ∞]`, all real `s, a` with `0 ≤ s < 3 - log₂ 3` and
 `0 ≤ a < 5/2 - log₂ 3`, and every order `r ∈ ℕ` with `r ≥ s` and `r ≥ a`, there is a finite
-constant `K` with `ω_r(φ, t)_p ≤ K t^θ` for all `0 < t ≤ 1`, where `θ = (2/p) s + (1 - 2/p) a`
+constant `C'` with `ω_r(φ, t)_p ≤ C' t^θ` for all `0 < t ≤ 1`, where `θ = (2/p) s + (1 - 2/p) a`
 (`Daubechies.smoothnessModulus_scalingFun_interp` with the growth bound
 `Daubechies.transferGrowth_three`, whose exponent is `3 - log₄ 9 = 3 - log₂ 3`). -/
 theorem smoothnessModulus_scalingFun_interp_order_three (m : Mask 3) {p : ℝ≥0∞} (hp2 : 2 ≤ p)

@@ -14,7 +14,7 @@ public import FunctionSpaces.Wavelets.Examples.Daubechies.ScalingMoments
 
 The scaling function `φ` of the Daubechies mask D4 (`Daubechies.d4`, filter coefficients
 `c_0, …, c_3 = (1 + √3)/4, (3 + √3)/4, (3 - √3)/4, (1 - √3)/4`) is Hölder continuous with every
-exponent `0 ≤ a ≤ α = 2 - log₂(1 + √3)`: there is `K` with `‖φ(x) - φ(y)‖ ≤ K |x - y|^a` for all
+exponent `0 ≤ a ≤ α = 2 - log₂(1 + √3)`: there is `C_H` with `‖φ(x) - φ(y)‖ ≤ C_H |x - y|^a` for all
 `x, y ∈ ℝ` (`Daubechies.holder_d4`), and `α > 0.55`
 (`Daubechies.two_sub_logb_two_one_add_sqrt_three_gt`). The exponent `α ≈ 0.5500` is the Hölder
 exponent of D4 determined by Daubechies–Lagarias; the proof is their matrix method in a scalar
@@ -391,7 +391,7 @@ theorem norm_d4B_sub_d4B_le {M : ℝ} (hM : ∀ x, ‖scalingFun d4 x‖ ≤ M) 
 `‖φ(x + i) - φ(y + i)‖ ≤ 28 M ρ^n`.
 The dyadic descent gives `‖A(x) - A(y)‖ ≤ 6M / 2^n` (`Daubechies.norm_sub_le_of_halving`) and
 `‖B(x) - B(y)‖ ≤ 14 M ρ^n - 6M / 2^n` (`Daubechies.norm_sub_le_of_triangular` with
-`β = ρ - 1/2 = (√3 - 1)/4` and `C = E_A = 6M`), and
+`β = ρ - 1/2 = (√3 - 1)/4` and `C = D_A = 6M`), and
 `Daubechies.norm_scalingFun_d4_sub_le` combines them. -/
 theorem norm_scalingFun_d4_sub_le_dyadic {M : ℝ} (hM : ∀ x, ‖scalingFun d4 x‖ ≤ M) (n : ℕ)
     (i : ℤ) {k : ℕ} (hk : k < 2 ^ n) {x y : ℝ}
@@ -425,8 +425,8 @@ theorem one_add_sqrt_three_div_four_le {a : ℝ} (ha : a ≤ 2 - Real.logb 2 (1 
 
 /-- **The Hölder exponent of D4** (Daubechies–Lagarias): the scaling function `φ` of the
 Daubechies mask D4 is Hölder continuous with every exponent `0 ≤ a ≤ 2 - log₂(1 + √3)`
-(`≈ 0.5500`): there is `K` with `‖φ(x) - φ(y)‖ ≤ K |x - y|^a` for all `x, y ∈ ℝ`. The exponent is
-`-log₂ ρ` for the rate `ρ = (1 + √3)/4` of `Daubechies.norm_scalingFun_d4_sub_le_dyadic`, and
+(`≈ 0.5500`): there is `C_H` with `‖φ(x) - φ(y)‖ ≤ C_H |x - y|^a` for all `x, y ∈ ℝ`. The exponent
+is `-log₂ ρ` for the rate `ρ = (1 + √3)/4` of `Daubechies.norm_scalingFun_d4_sub_le_dyadic`, and
 `Daubechies.exists_holder_of_unit_dyadic` turns the dyadic bounds `28 M ρ^n` into the Hölder
 estimate (`M = ∫ ‖Φ‖ ≥ sup ‖φ‖`, `Daubechies.norm_scalingFun_le`). -/
 theorem holder_d4 {a : ℝ} (ha0 : 0 ≤ a) (ha : a ≤ 2 - Real.logb 2 (1 + √3)) :

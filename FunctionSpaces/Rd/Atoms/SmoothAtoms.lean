@@ -12,21 +12,21 @@ public import Mathlib.Analysis.Calculus.ContDiff.Convolution
 /-!
 # Smooth atoms
 
-A **smooth atom on `Ω`** of level `j` and order `K` (`Rd.IsSmoothAtom`) vanishes outside
-`B(c, d 2^(-j))`, is of class `C^K` within `Ω`, and satisfies `‖D^l a‖ ≤ A 2^(jl)` within `Ω` for
-`l ≤ K` (Triebel's `K`-atoms, Schneider–Vybíral, Definition 1.3, on a set). It is bounded by its
+A **smooth atom on `Ω`** of level `j` and order `J` (`Rd.IsSmoothAtom`) vanishes outside
+`B(c, d 2^(-j))`, is of class `C^J` within `Ω`, and satisfies `‖D^l a‖ ≤ A 2^(jl)` within `Ω` for
+`l ≤ J` (Triebel's `J`-atoms, Schneider–Vybíral, Definition 1.3, on a set). It is bounded by its
 constant `A` on `Ω` (`Rd.IsSmoothAtom.norm_le`), and `A ≥ 0` for an atom on `V`
 (`Rd.IsSmoothAtom.const_nonneg`). On a convex set `Ω`
-with nonempty interior, smooth atoms of order `K` are regular atoms on `Ω` of order and exponent
-`r` for every `1 ≤ r ≤ K` (`Rd.isRegularAtomOn_of_isSmoothAtom`), by the bound of differences
+with nonempty interior, smooth atoms of order `J` are regular atoms on `Ω` of order and exponent
+`r` for every `1 ≤ r ≤ J` (`Rd.isRegularAtomOn_of_isSmoothAtom`), by the bound of differences
 through derivatives within `Ω` (`Rd.norm_higherDiff_le_of_iteratedFDerivWithin`).
 
 **The cell atoms are smooth atoms of every order** (`Rd.LocalMeansBump.isSmoothAtom_cellAtom`).
-Derivatives fall on the kernel: for a smooth kernel `K` with compact support and a locally
-integrable `g`, `D^l (K ⋆ g)(x)(v_1, …, v_l) = ((D^l K)(v_1, …, v_l) ⋆ g)(x)`
+Derivatives fall on the kernel: for a smooth kernel `κ` with compact support and a locally
+integrable `g`, `D^l (κ ⋆ g)(x)(v_1, …, v_l) = ((D^l κ)(v_1, …, v_l) ⋆ g)(x)`
 (`Rd.iteratedFDeriv_conv_apply`, from Mathlib's `HasCompactSupport.hasFDerivAt_convolution_left`).
 The dual kernels are dilations, `‖D^l η_j‖ ≤ A 2^(j(n+l))` (`Rd.norm_iteratedFDeriv_dilate_le`),
-with the explicit constant `A = 2 ∑_{l ≤ K} sup ‖D^l m‖` of the moment kernel `m`
+with the explicit constant `A = 2 ∑_{l ≤ J} sup ‖D^l m‖` of the moment kernel `m`
 (`Rd.LocalMeansBump.dualDerivConst`, `Rd.LocalMeansBump.norm_iteratedFDeriv_dualKernel_le`), and the
 cell coefficients cancel the factor `2^(jn)` as for the atoms themselves
 (`Rd.enorm_inv_cellCoef_mul_conv_le`). The standard bump `Rd.LocalMeansBump.std`, the normalised
@@ -62,8 +62,8 @@ theorem contDiff_conv {K g : V → ℂ} (hK : ContDiff ℝ ((⊤ : ℕ∞) : Wit
   rw [conv_eq_convolution_mul_real]
   exact hKs.contDiff_convolution_left _ hK hg
 
-/-- **Directional derivatives of a convolution**: for a `C^1` kernel `K` of compact support and a
-locally integrable `g`, `D_v (K ⋆ g)(x) = ((D_v K) ⋆ g)(x)`. -/
+/-- **Directional derivatives of a convolution**: for a `C^1` kernel `κ` of compact support and a
+locally integrable `g`, `D_v (κ ⋆ g)(x) = ((D_v κ) ⋆ g)(x)`. -/
 theorem fderiv_conv_apply {K g : V → ℂ} (hK : ContDiff ℝ 1 K) (hKs : HasCompactSupport K)
     (hg : LocallyIntegrable g volume) (x v : V) :
     fderiv ℝ (conv K g volume) x v = conv (fun y => fderiv ℝ K y v) g volume x := by
@@ -73,8 +73,8 @@ theorem fderiv_conv_apply {K g : V → ℂ} (hK : ContDiff ℝ 1 K) (hKs : HasCo
       ((ContinuousLinearMap.mul ℝ ℂ).precompL V) (hK.continuous_fderiv one_ne_zero) hg x)]
   rfl
 
-/-- **Iterated derivatives of a convolution**: for a smooth kernel `K` of compact support and a
-locally integrable `g`, `D^n (K ⋆ g)(x)(v) = ((D^n K)(·)(v) ⋆ g)(x)`. -/
+/-- **Iterated derivatives of a convolution**: for a smooth kernel `κ` of compact support and a
+locally integrable `g`, `D^n (κ ⋆ g)(x)(v) = ((D^n κ)(·)(v) ⋆ g)(x)`. -/
 theorem iteratedFDeriv_conv_apply {K g : V → ℂ} (hK : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) K)
     (hKs : HasCompactSupport K) (hg : LocallyIntegrable g volume) (n : ℕ) (x : V)
     (v : Fin n → V) :
@@ -102,9 +102,9 @@ theorem iteratedFDeriv_conv_apply {K g : V → ℂ} (hK : ContDiff ℝ ((⊤ : �
     rw [DifferentiableAt.iteratedFDeriv_succ_apply_left'
       ((hK.differentiable_iteratedFDeriv (by exact_mod_cast WithTop.coe_lt_top _)) y)]
 
-/-- **Bounds for the derivatives of a convolution**: if `‖D^n K‖ ≤ M` and `K = 0` outside
-`B̄(0, ρ)`, the derivative of order `n` of `c (K ⋆ g)` is bounded through the convolutions with the
-directional derivatives `(D^n K)(·)(v)`, which satisfy `|(D^n K)(·)(v)| ≤ M ∏ ‖v_i‖`. -/
+/-- **Bounds for the derivatives of a convolution**: if `‖D^n κ‖ ≤ M` and `κ = 0` outside
+`B̄(0, ρ)`, the derivative of order `n` of `c (κ ⋆ g)` is bounded through the convolutions with the
+directional derivatives `(D^n κ)(·)(v)`, which satisfy `|(D^n κ)(·)(v)| ≤ M ∏ ‖v_i‖`. -/
 theorem norm_iteratedFDeriv_const_mul_conv_le {K g : V → ℂ}
     (hK : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) K) (hKs : HasCompactSupport K)
     (hg : LocallyIntegrable g volume) (c : ℂ) (n : ℕ) (x : V) {B : ℝ} (hB : 0 ≤ B)
@@ -179,7 +179,7 @@ theorem contDiff_dualKernel (L j : ℕ) : ContDiff ℝ ((⊤ : ℕ∞) : WithTop
   | zero => exact b.contDiff_scaledMoment L 0
   | succ j => exact (b.contDiff_scaledMoment L (j + 1)).add (b.contDiff_scaledMoment L j)
 
-/-- The constant `A = 2 ∑_{l ≤ K} sup ‖D^l m‖` of the derivatives of the dual kernels, where the
+/-- The constant `A = 2 ∑_{l ≤ J} sup ‖D^l m‖` of the derivatives of the dual kernels, where the
 suprema of the derivatives of the moment kernel `m` are its Schwartz seminorms. -/
 noncomputable def dualDerivConst (L K : ℕ) : ℝ :=
   2 * ∑ l ∈ Finset.range (K + 1), SchwartzMap.seminorm ℝ 0 l (b.momentSchwartz L)
@@ -188,8 +188,8 @@ noncomputable def dualDerivConst (L K : ℕ) : ℝ :=
 theorem dualDerivConst_nonneg (L K : ℕ) : 0 ≤ b.dualDerivConst L K :=
   mul_nonneg zero_le_two (Finset.sum_nonneg fun _ _ => apply_nonneg _ _)
 
-/-- The derivatives of order `l ≤ K` of the moment kernel `m` are bounded by the sum of the
-suprema `∑_{i ≤ K} sup ‖D^i m‖`, its Schwartz seminorms. -/
+/-- The derivatives of order `l ≤ J` of the moment kernel `m` are bounded by the sum of the
+suprema `∑_{i ≤ J} sup ‖D^i m‖`, its Schwartz seminorms. -/
 theorem norm_iteratedFDeriv_momentKernel_le (L K : ℕ) {l : ℕ} (hl : l ≤ K) (x : V) :
     ‖iteratedFDeriv ℝ l (momentKernel b.toFun L) x‖ ≤
       ∑ i ∈ Finset.range (K + 1), SchwartzMap.seminorm ℝ 0 i (b.momentSchwartz L) :=
@@ -197,8 +197,8 @@ theorem norm_iteratedFDeriv_momentKernel_le (L K : ℕ) {l : ℕ} (hl : l ≤ K)
     (Finset.single_le_sum (f := fun i => SchwartzMap.seminorm ℝ 0 i (b.momentSchwartz L))
       (fun _ _ => apply_nonneg _ _) (Finset.mem_range.2 (Nat.lt_succ_of_le hl)))
 
-/-- **Derivatives of the dual kernels**: `‖D^l η_j‖ ≤ A 2^(j(n+l))` for `l ≤ K` and every level
-`j`, with the explicit constant `A = Rd.LocalMeansBump.dualDerivConst L K`. -/
+/-- **Derivatives of the dual kernels**: `‖D^l η_j‖ ≤ A 2^(j(n+l))` for `l ≤ J` and every level
+`j`, with the explicit constant `A = Rd.LocalMeansBump.dualDerivConst L J`. -/
 theorem norm_iteratedFDeriv_dualKernel_le (L K : ℕ) {l : ℕ} (hl : l ≤ K) (j : ℕ) (y : V) :
     ‖iteratedFDeriv ℝ l (b.dualKernel L j) y‖ ≤
       b.dualDerivConst L K * 2 ^ (j * (finrank ℝ V + l)) := by
@@ -230,8 +230,8 @@ theorem norm_iteratedFDeriv_dualKernel_le (L K : ℕ) {l : ℕ} (hl : l ≤ K) (
       pow_le_pow_right₀ one_le_two (Nat.mul_le_mul_right _ (Nat.le_succ j))
     nlinarith
 
-/-- **Derivatives of the dual kernels**: for every order `K` there is `A` with
-`‖D^l η_j‖ ≤ A 2^(j(n+l))` for `l ≤ K` and every level `j`. -/
+/-- **Derivatives of the dual kernels**: for every order `J` there is `A` with
+`‖D^l η_j‖ ≤ A 2^(j(n+l))` for `l ≤ J` and every level `j`. -/
 theorem exists_iteratedFDeriv_dualKernel_bound (L K : ℕ) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ l ≤ K, ∀ j y,
       ‖iteratedFDeriv ℝ l (b.dualKernel L j) y‖ ≤ A * 2 ^ (j * (finrank ℝ V + l)) :=
@@ -242,9 +242,9 @@ end LocalMeansBump
 
 /-! ### Smooth atoms -/
 
-/-- A **smooth atom on `Ω`** of level `j` and order `K` with centre `c`, radius factor `d` and
-constant `A`: `a = 0` outside `B(c, d 2^(-j))`, `a` is of class `C^K` within `Ω`, and
-`‖D^l a‖ ≤ A 2^(jl)` within `Ω` for `l ≤ K`. -/
+/-- A **smooth atom on `Ω`** of level `j` and order `J` with centre `c`, radius factor `d` and
+constant `A`: `a = 0` outside `B(c, d 2^(-j))`, `a` is of class `C^J` within `Ω`, and
+`‖D^l a‖ ≤ A 2^(jl)` within `Ω` for `l ≤ J`. -/
 structure IsSmoothAtom (Ω : Set V) (K : ℕ) (d A : ℝ) (j : ℕ) (c : V) (a : V → ℂ) : Prop where
   aestronglyMeasurable : AEStronglyMeasurable a volume
   eq_zero : ∀ x, d / 2 ^ j < ‖x - c‖ → a x = 0
@@ -263,7 +263,7 @@ theorem IsSmoothAtom.const_nonneg {K : ℕ} {d A : ℝ} {j : ℕ} {c : V} {a : V
     (ha : IsSmoothAtom univ K d A j c a) : 0 ≤ A :=
   (norm_nonneg _).trans (ha.norm_le (mem_univ 0))
 
-/-- **Differences of smooth atoms**: for a smooth atom on the convex set `Ω` of order `K ≥ r ≥ 1`,
+/-- **Differences of smooth atoms**: for a smooth atom on the convex set `Ω` of order `J ≥ r ≥ 1`,
 `|Δ_h^r a(x)| ≤ 2^r r^(r+1) A min(1, (2^j ‖h‖)^r)` at the points whose steps stay in `Ω`. -/
 theorem IsSmoothAtom.enorm_higherDiff_le {Ω : Set V} (hΩ : Convex ℝ Ω)
     (hint : (interior Ω).Nonempty) {K : ℕ} {d A : ℝ} (hA : 0 ≤ A) {j : ℕ} {c : V} {a : V → ℂ}
@@ -322,7 +322,7 @@ theorem IsSmoothAtom.higherDiff_eq_zero_of_lt {Ω : Set V} {K : ℕ} {d A : ℝ}
   rw [ha.eq_zero _ (by linarith), mul_zero]
 
 /-- **Smooth atoms are regular atoms**: on a measurable convex set `Ω` with nonempty interior, a
-smooth atom of order `K` is a regular atom on `Ω` of order and exponent `r` for `1 ≤ r ≤ K`, with
+smooth atom of order `J` is a regular atom on `Ω` of order and exponent `r` for `1 ≤ r ≤ J`, with
 the constant `2^r r^(r+1) A ((r + 1) d^n |B_1|)^(1/p)`. -/
 theorem isRegularAtomOn_of_isSmoothAtom {Ω : Set V} (hΩ : Convex ℝ Ω) (hΩm : MeasurableSet Ω)
     (hint : (interior Ω).Nonempty) {p : ℝ≥0∞} {K r : ℕ} (hr : 1 ≤ r) (hrK : r ≤ K) {d A : ℝ}
@@ -365,8 +365,8 @@ theorem isSmoothAtom_zero (Ω : Set V) (K : ℕ) (d : ℝ) {A : ℝ} (hA : 0 ≤
 
 /-! ### Smooth cell atoms -/
 
-/-- **Derivatives of cell atoms**: if `K` is smooth, vanishes outside `B̄(0, ρ 2^(-j))` and
-`‖D^l K‖ ≤ A 2^(j(n+l))`, then `‖D^l a_{j,m}‖ ≤ A 2^(jl) (ρ^n |B_1|)^(1-1/p)`. -/
+/-- **Derivatives of cell atoms**: if `κ` is smooth, vanishes outside `B̄(0, ρ 2^(-j))` and
+`‖D^l κ‖ ≤ A 2^(j(n+l))`, then `‖D^l a_{j,m}‖ ≤ A 2^(jl) (ρ^n |B_1|)^(1-1/p)`. -/
 theorem norm_iteratedFDeriv_cellAtom_le {p : ℝ≥0∞} (hp1 : 1 ≤ p) {K g : V → ℂ}
     (hK : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) K) (hg : MemLp g p volume) {j : ℕ}
     (m : Fin (finrank ℝ V) → ℤ) {ρ : ℝ} (hρ : 0 ≤ ρ) (hKρ : ∀ y, ρ / 2 ^ j < ‖y‖ → K y = 0)
@@ -417,8 +417,8 @@ namespace LocalMeansBump
 variable (b : LocalMeansBump V)
 
 /-- **Cell atoms of the dual kernels are smooth atoms of every order**: every cell atom of
-`η_j ⋆ g`, `g ∈ L_p`, is a smooth atom on `V` of order `K`, radius factor `2LR + n` and constant
-`A ((2LR)^n |B_1|)^(1-1/p)` with `A = Rd.LocalMeansBump.dualDerivConst L K`. -/
+`η_j ⋆ g`, `g ∈ L_p`, is a smooth atom on `V` of order `J`, radius factor `2LR + n` and constant
+`A ((2LR)^n |B_1|)^(1-1/p)` with `A = Rd.LocalMeansBump.dualDerivConst L J`. -/
 theorem isSmoothAtom_cellAtom {p : ℝ≥0∞} (hp1 : 1 ≤ p) (L K j : ℕ) {g : V → ℂ}
     (hg : MemLp g p volume) (m : Fin (finrank ℝ V) → ℤ) :
     IsSmoothAtom Set.univ K (2 * L * b.radius + finrank ℝ V)
@@ -443,8 +443,8 @@ theorem isSmoothAtom_cellAtom {p : ℝ≥0∞} (hp1 : 1 ≤ p) (L K j : ℕ) {g 
     y).trans_eq ?_
   ring
 
-/-- **Cell atoms of the dual kernels are smooth atoms of every order**: for every order `K` there
-is `A` such that every cell atom of `η_j ⋆ g`, `g ∈ L_p`, is a smooth atom on `V` of order `K`,
+/-- **Cell atoms of the dual kernels are smooth atoms of every order**: for every order `J` there
+is `A` such that every cell atom of `η_j ⋆ g`, `g ∈ L_p`, is a smooth atom on `V` of order `J`,
 radius factor `2LR + n` and constant `A`. -/
 theorem exists_isSmoothAtom_cellAtom {p : ℝ≥0∞} (hp1 : 1 ≤ p) (L K : ℕ) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ (j : ℕ) {g : V → ℂ}, MemLp g p volume → ∀ m,
@@ -455,9 +455,9 @@ theorem exists_isSmoothAtom_cellAtom {p : ℝ≥0∞} (hp1 : 1 ≤ p) (L K : ℕ
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Atomic decomposition into smooth atoms**: for every order `K` there is `A` such that for
+/-- **Atomic decomposition into smooth atoms**: for every order `J` there is `A` such that for
 every `F ∈ L_p` the terms of the reproducing formula are `η_j ⋆ (k_j ⋆ F) = ∑_m λ_{j,m} a_{j,m}`
-with cell atoms that are smooth atoms on `V` of order `K`, radius factor `2LR + n` and
+with cell atoms that are smooth atoms on `V` of order `J`, radius factor `2LR + n` and
 constant `A`, and `‖λ‖_{b^s_{p,q}}` is the local means quasi-norm. -/
 theorem atomic_decomposition_smooth (hp : p ≠ ∞) (L K : ℕ) : ∃ A : ℝ, 0 ≤ A ∧
     ∀ F : Lp ℂ p (volume : Measure V),

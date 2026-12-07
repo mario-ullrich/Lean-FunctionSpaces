@@ -502,8 +502,8 @@ theorem modNormOn_mono_set {T : Set V} (hT : MeasurableSet T) (hTΩ : T ⊆ Ω.c
   Rd.modNormOn_mono_of_subset hT Ω.measurableSet hTΩ r s q f
 
 /-- **The boundary patches with a bound**: there is `C < ∞` such that on `Ω ∩ B(c_j, ρ_j - 2ε)`
-every `f` with `N_Ω(f) = ‖f‖_{L_p(Ω)} + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q} < ∞` agrees with a
-function `F` with `‖F‖_p + ‖(2^(ks) ω_r(F, 2^(-k))_p)_k‖_{ℓ_q} ≤ C N_Ω(f)`, by the local extension
+every `f` with `𝓑_Ω(f) = ‖f‖_{L_p(Ω)} + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q} < ∞` agrees with a
+function `F` with `‖F‖_p + ‖(2^(ks) ω_r(F, 2^(-k))_p)_k‖_{ℓ_q} ≤ C 𝓑_Ω(f)`, by the local extension
 with the cone bump of `Ω_j` rescaled to radius `≤ ε / r`
 (`Rd.LipschitzGraph.exists_coneBump_radius_le`, `Rd.LocalMeansBump.exists_local_extension_le`);
 the bump and `C` depend only on `ε`, `r`, `s` and `j`. -/
@@ -558,8 +558,8 @@ theorem exists_local_extension_boundary (hp : p ≠ ∞) {r : ℕ} (hr : 1 ≤ r
   exact ⟨F, hF.trans_lt (ENNReal.mul_lt_top hC.lt_top hf), hFf⟩
 
 /-- **The inner patch with a bound**: there is `C < ∞` such that on `{infDist(·, Ωᶜ) > 2δ}` every
-`f` with `N_Ω(f) = ‖f‖_{L_p(Ω)} + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q} < ∞` agrees with a
-function `F` with `‖F‖_p + ‖(2^(ks) ω_r(F, 2^(-k))_p)_k‖_{ℓ_q} ≤ C N_Ω(f)`, by the local extension
+`f` with `𝓑_Ω(f) = ‖f‖_{L_p(Ω)} + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q} < ∞` agrees with a
+function `F` with `‖F‖_p + ‖(2^(ks) ω_r(F, 2^(-k))_p)_k‖_{ℓ_q} ≤ C 𝓑_Ω(f)`, by the local extension
 with a centred bump of radius `≤ δ / r` (`Rd.LocalMeansBump.exists_local_extension_le`); the bump
 and `C` depend only on `δ`, `r` and `s`. -/
 theorem exists_local_extension_interior_le (hp : p ≠ ∞) {r : ℕ} (hr : 1 ≤ r) {s : ℝ}
@@ -631,8 +631,8 @@ theorem modNorm_eq_modNormOn_of_carrier_eq_univ (hu : Ω.carrier = Set.univ) (r 
 
 /-- **The extension for bounded Lipschitz domains with a bound** (Rychkov): for `1 ≤ p < ∞`,
 `0 < s < r` and `1 ≤ q ≤ ∞` there is `C < ∞` such that every `f` with
-`N_Ω(f) = ‖f‖_{L_p(Ω)} + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q} < ∞` agrees on
-`Ω` with some `F` with `‖F‖_p + ‖(2^(ks) ω_r(F, 2^(-k))_p)_k‖_{ℓ_q} ≤ C N_Ω(f)`. The patches, the
+`𝓑_Ω(f) = ‖f‖_{L_p(Ω)} + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q} < ∞` agrees on
+`Ω` with some `F` with `‖F‖_p + ‖(2^(ks) ω_r(F, 2^(-k))_p)_k‖_{ℓ_q} ≤ C 𝓑_Ω(f)`. The patches, the
 bumps of the local extensions and the resolution of unity depend only on `Ω` and `r`, so `C`
 is fixed before `f`: it is the pasting constant times the sum of the local constants
 (`Rd.exists_pasting_le`, `Rd.BoundedLipschitzDomain.exists_local_extension_boundary_le`,
@@ -726,8 +726,8 @@ theorem exists_memApprox_extension_iff_indicator (hp : p ≠ ∞) {r : ℕ} {s :
 variable (p) in
 /-- **The Besov space `B^s_{p,q}(Ω)` by intrinsic differences** (DeVore–Sharpley, (2.2), in dyadic
 form): the functions `f ∈ L_p(V)` that vanish outside `Ω`, `1_Ω f = f`, with a finite intrinsic
-quasi-norm `N_Ω(f) = ‖f‖_{L_p(Ω)} + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q}` (`Rd.modNormOn`),
-differences of order `r`. For `1 ≤ q ≤ ∞` it is a Banach space with the norm `N_Ω`
+quasi-norm `𝓑_Ω(f) = ‖f‖_{L_p(Ω)} + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q}` (`Rd.modNormOn`),
+differences of order `r`. For `1 ≤ q ≤ ∞` it is a Banach space with the norm `𝓑_Ω`
 (`Rd.BoundedLipschitzDomain.completeSpace_domainBesov`); for `1 ≤ p < ∞`, `0 < s < r` and
 `1 ≤ q ≤ ∞` its elements are the restrictions to `Ω` of the functions of `B^s_{p,q}(V)`
 (`Rd.BoundedLipschitzDomain.exists_besov_extension_iff_modulusOn_indicator`). Storing `1_Ω f`
@@ -802,11 +802,11 @@ noncomputable def toLpAddMonoidHom [Fact (1 ≤ q)] :
 noncomputable instance instModule [Fact (1 ≤ q)] : Module ℂ (Ω.DomainBesov p r s q) :=
   Function.Injective.module (R := ℂ) toLpAddMonoidHom toLp_injective fun _ _ => rfl
 
-/-- **The norm of `B^s_{p,q}(Ω)`**: the intrinsic quasi-norm `N_Ω(f)`. -/
+/-- **The norm of `B^s_{p,q}(Ω)`**: the intrinsic quasi-norm `𝓑_Ω(f)`. -/
 noncomputable instance instNorm : Norm (Ω.DomainBesov p r s q) :=
   ⟨fun a => (modNormOn Ω.measurableSet r s q a.toLp).toReal⟩
 
-/-- The norm of `B^s_{p,q}(Ω)` is the intrinsic quasi-norm `N_Ω(f)`. -/
+/-- The norm of `B^s_{p,q}(Ω)` is the intrinsic quasi-norm `𝓑_Ω(f)`. -/
 protected theorem norm_def (a : Ω.DomainBesov p r s q) :
     ‖a‖ = (modNormOn Ω.measurableSet r s q a.toLp).toReal :=
   rfl
@@ -825,7 +825,7 @@ protected theorem norm_add_le [Fact (1 ≤ q)] (a b : Ω.DomainBesov p r s q) :
   exact ENNReal.toReal_mono (ENNReal.add_ne_top.2 ⟨a.mem.ne, b.mem.ne⟩)
     (modNormOn_add_le _ r s Fact.out _ _)
 
-/-- **The norm is definite**: `N_Ω(f) = 0` gives `1_Ω f = 0`, and `f = 1_Ω f`. -/
+/-- **The norm is definite**: `𝓑_Ω(f) = 0` gives `1_Ω f = 0`, and `f = 1_Ω f`. -/
 protected theorem norm_eq_zero_iff [Fact (1 ≤ q)] (a : Ω.DomainBesov p r s q) :
     ‖a‖ = 0 ↔ a = 0 := by
   constructor
@@ -857,13 +857,13 @@ noncomputable instance instNormedAddCommGroup [Fact (1 ≤ q)] :
 noncomputable instance instNormedSpace [Fact (1 ≤ q)] : NormedSpace ℂ (Ω.DomainBesov p r s q) :=
   NormedSpace.ofCore normedSpaceCore
 
-/-- The extended norm of `f ∈ B^s_{p,q}(Ω)` is the intrinsic quasi-norm `N_Ω(f)`. -/
+/-- The extended norm of `f ∈ B^s_{p,q}(Ω)` is the intrinsic quasi-norm `𝓑_Ω(f)`. -/
 theorem enorm_eq [Fact (1 ≤ q)] (a : Ω.DomainBesov p r s q) :
     ‖a‖ₑ = modNormOn Ω.measurableSet r s q a.toLp := by
   rw [← ofReal_norm, DomainBesov.norm_def, ENNReal.ofReal_toReal a.mem.ne]
 
 /-- **The inclusion `B^s_{p,q}(Ω) → L_p(V)`** as a bounded operator of norm at most `1`:
-`‖f‖_p = ‖1_Ω f‖_p ≤ N_Ω(f)`. -/
+`‖f‖_p = ‖1_Ω f‖_p ≤ 𝓑_Ω(f)`. -/
 noncomputable def toLpL [Fact (1 ≤ q)] :
     Ω.DomainBesov p r s q →L[ℂ] Lp ℂ p (volume : Measure V) :=
   LinearMap.mkContinuous
@@ -884,10 +884,10 @@ theorem toLpL_apply [Fact (1 ≤ q)] (a : Ω.DomainBesov p r s q) : toLpL a = a.
 
 end DomainBesov
 
-/-- **`B^s_{p,q}(Ω)` is a Banach space**, `1 ≤ q ≤ ∞`. A Cauchy sequence `(f_n)` for `N_Ω` is a
+/-- **`B^s_{p,q}(Ω)` is a Banach space**, `1 ≤ q ≤ ∞`. A Cauchy sequence `(f_n)` for `𝓑_Ω` is a
 Cauchy sequence in `L_p(V)` (`Rd.BoundedLipschitzDomain.DomainBesov.toLpL`); its limit `g`
-vanishes outside `Ω`, and `N_Ω(g - f_n) → 0` (`Rd.tendsto_modNormOn_sub_of_cauchy`), so `g` has
-a finite intrinsic quasi-norm and is the limit for `N_Ω`. -/
+vanishes outside `Ω`, and `𝓑_Ω(g - f_n) → 0` (`Rd.tendsto_modNormOn_sub_of_cauchy`), so `g` has
+a finite intrinsic quasi-norm and is the limit for `𝓑_Ω`. -/
 instance completeSpace_domainBesov {r : ℕ} {s : ℝ} {q : ℝ≥0∞} [Fact (1 ≤ q)] :
     CompleteSpace (Ω.DomainBesov p r s q) := by
   refine EMetric.complete_of_cauchySeq_tendsto fun u hu => ?_

@@ -22,26 +22,26 @@ with the vertical cut-off `v_j` of the mollified graph (`Rd.LipschitzGraph.vertC
 (`Rd.LipschitzGraph.enorm_higherDiff_two_extendAtom_le`), so the extended atoms are regular atoms of
 order and exponent `2` on `V` (`Rd.LipschitzGraph.isRegularAtom_extendAtom`). With the terms
 `g_j` of moment order `Lh`, the levels of the extension are `F_j(x) = g_j(Px) v_j(x)`
-(`Rd.LipschitzGraph.extLevel`) and `E g = ∑_j F_j` (`Rd.LipschitzGraph.graphExtension`). The
+(`Rd.LipschitzGraph.extLevel`) and `Ext_H g = ∑_j F_j` (`Rd.LipschitzGraph.graphExtension`). The
 levels are linear in `g` (`Rd.LipschitzGraph.traceExtTerm_add`,
-`Rd.LipschitzGraph.traceExtTerm_smul`), hence so is `E` on the functions for which the series
+`Rd.LipschitzGraph.traceExtTerm_smul`), hence so is `Ext_H` on the functions for which the series
 converges (`Rd.LipschitzGraph.graphExtension_add`, `Rd.LipschitzGraph.graphExtension_smul`).
 
 The order-dependent bounds are stated once for a **package of extended atoms** of order `r`
 (`Rd.LipschitzGraph.HasExtensionAtoms`). For `s > 0`, `s + 1/p < r`, `C < ∞` and `g` with a finite
-local means quasi-norm, `E g` has a finite `B^{s+1/p}_{p,q}`-norm with differences of order `r`
+local means quasi-norm, `Ext_H g` has a finite `B^{s+1/p}_{p,q}`-norm with differences of order `r`
 (`Rd.LipschitzGraph.modNorm_graphExtension_le_of_atoms`), since the coefficient quasi-norm with
 smoothness `s + 1/p` on `V` is the one with smoothness `s` on `H`:
 `(s + 1/p) - n/p = s - (n-1)/p`. Its trace is `g`
 (`Rd.LipschitzGraph.graphTrace_graphExtension_of_atoms`): the partial sums `∑_{j ≤ J} F_j` are
 continuous with traces `∑_{j ≤ J} g_j → g` (`Rd.LipschitzGraph.graphTrace_sum_traceExtTerm`), and
-they converge to `E g` in `B^{1/p}_{p,1}`, where the trace is linear and continuous
+they converge to `Ext_H g` in `B^{1/p}_{p,1}`, where the trace is linear and continuous
 (`Rd.LipschitzGraph.graphTrace_sub`, `Rd.LipschitzGraph.enorm_graphTrace_le`).
 
 On a Lipschitz graph the extended atoms form a package of order `2`
 (`Rd.LipschitzGraph.exists_extension_atoms`). This gives the bound for `0 < s < 1`
 (`Rd.LipschitzGraph.modNorm_graphExtension_le`, `Rd.LipschitzGraph.modNorm_graphExtension_lt_top`),
-`Tr (E g) = g` (`Rd.LipschitzGraph.graphTrace_graphExtension`), and with the boundedness of the
+`Tr (Ext_H g) = g` (`Rd.LipschitzGraph.graphTrace_graphExtension`), and with the boundedness of the
 trace the trace space (`Rd.LipschitzGraph.exists_graphTrace_eq_iff`; Schneider–Vybíral, Theorem 4.11
 for graph domains and `p ≥ 1`): `g` is the trace of a function with finite intrinsic
 `B^{s+1/p}_{p,q}`-norm on `Ω` iff `g ∈ B^s_{p,q}(H)`. On the half-space the extended atoms form
@@ -384,7 +384,7 @@ theorem continuous_extLevel (hp : p ≠ ∞) (Lh j : ℕ)
     (g : Lp ℂ p (volume : Measure Ω.hyperplane)) : Continuous (Ω.extLevel hp Lh j g) :=
   Ω.continuous_extendAtom j (Ω.continuous_extLevelH hp Lh j g)
 
-/-- **The levels of the extension in `L_p`**: `‖F_j‖_p ≤ K 2^(-j/p) ‖k_j ⋆ g‖_p`, from the
+/-- **The levels of the extension in `L_p`**: `‖F_j‖_p ≤ C̄ 2^(-j/p) ‖k_j ⋆ g‖_p`, from the
 extended atoms of order `2` (`Rd.LipschitzGraph.exists_extension_atoms`). -/
 theorem eLpNorm_extLevel_le (hp : p ≠ ∞) (Lh : ℕ) :
     ∃ K : ℝ≥0∞, K ≠ ∞ ∧ ∀ j (g : Lp ℂ p (volume : Measure Ω.hyperplane)),
@@ -435,13 +435,14 @@ theorem traceExtTerm_ae (hp : p ≠ ∞) (Lh j : ℕ) (g : Lp ℂ p (volume : Me
     Ω.traceExtTerm hp Lh j g =ᵐ[volume] Ω.extLevel hp Lh j g :=
   MemLp.coeFn_toLp _
 
-/-- The **extension** `E g = ∑_j F_j` of `g` from the boundary, with moment order `Lh` on `H`. -/
+/-- The **extension** `Ext_H g = ∑_j F_j` of `g` from the boundary, with moment order `Lh`
+on `H`. -/
 noncomputable def graphExtension (hp : p ≠ ∞) (Lh : ℕ)
     (g : Lp ℂ p (volume : Measure Ω.hyperplane)) : Lp ℂ p (volume : Measure V) :=
   ∑' j, Ω.traceExtTerm hp Lh j g
 
 /-- **The extension converges absolutely** for `s > 0` and a finite local means quasi-norm
-`X = ‖(2^(js) ‖k_j ⋆ g‖_p)_j‖_{ℓ_q}`: `‖F_j‖_p ≤ K X 2^(-js)`. -/
+`X = ‖(2^(js) ‖k_j ⋆ g‖_p)_j‖_{ℓ_q}`: `‖F_j‖_p ≤ C̄ X 2^(-js)`. -/
 theorem summable_traceExtTerm (hp : p ≠ ∞) (Lh : ℕ) {s : ℝ} (hs : 0 < s) {q : ℝ≥0∞} (hq : 1 ≤ q)
     {g : Lp ℂ p (volume : Measure Ω.hyperplane)}
     (hX : Ω.graphBump.localMeansNorm hp Lh s q g < ∞) :
@@ -524,7 +525,7 @@ theorem traceExtTerm_smul (hp : p ≠ ∞) (Lh j : ℕ) (c : ℂ)
   simp only [extLevel, extendAtom, Ω.extLevelH_smul, mul_assoc]
 
 /-- **The extension is additive** on functions with a finite local means quasi-norm,
-`s > 0`, `q ≥ 1`: `E(g + g') = E g + E g'`, since both series converge
+`s > 0`, `q ≥ 1`: `Ext_H(g + g') = Ext_H g + Ext_H g'`, since both series converge
 (`Rd.LipschitzGraph.summable_traceExtTerm`) and the levels are additive
 (`Rd.LipschitzGraph.traceExtTerm_add`). -/
 theorem graphExtension_add (hp : p ≠ ∞) (Lh : ℕ) {s : ℝ} (hs : 0 < s) {q : ℝ≥0∞} (hq : 1 ≤ q)
@@ -535,7 +536,7 @@ theorem graphExtension_add (hp : p ≠ ∞) (Lh : ℕ) {s : ℝ} (hs : 0 < s) {q
   simp only [graphExtension, Ω.traceExtTerm_add]
   exact (Ω.summable_traceExtTerm hp Lh hs hq hg).tsum_add (Ω.summable_traceExtTerm hp Lh hs hq hg')
 
-/-- **The extension is homogeneous**: `E(c g) = c E g` for every `g ∈ L_p(H)`
+/-- **The extension is homogeneous**: `Ext_H(c g) = c Ext_H g` for every `g ∈ L_p(H)`
 (`Rd.LipschitzGraph.traceExtTerm_smul`, Mathlib's `tsum_const_smul''`). -/
 theorem graphExtension_smul (hp : p ≠ ∞) (Lh : ℕ) (c : ℂ)
     (g : Lp ℂ p (volume : Measure Ω.hyperplane)) :
@@ -563,8 +564,8 @@ theorem coeffNorm_cellCoef_eq (hp : p ≠ ∞) (Lh : ℕ) (s : ℝ) (q : ℝ≥0
 /-- **The extension is bounded by the local means**: for a package of extended atoms of order `r`
 (`Rd.LipschitzGraph.HasExtensionAtoms`), `s > 0`, `s + 1/p < r` and every `g` with a finite local
 means quasi-norm,
-`‖E g‖_p + ‖(2^(k(s+1/p)) ω_r(E g, 2^(-k))_p)_k‖_{ℓ_q} ≤ K ‖(2^(js) ‖k_j ⋆ g‖_p)_j‖_{ℓ_q}` with
-`K = Rd.atomSynthConst p N C r (s + 1/p) r`, by the atomic synthesis on `V`
+`‖Ext_H g‖_p + ‖(2^(k(s+1/p)) ω_r(Ext_H g, 2^(-k))_p)_k‖_{ℓ_q} ≤ C̄ ‖(2^(js) ‖k_j ⋆ g‖_p)_j‖_{ℓ_q}`
+with `C̄ = Rd.atomSynthConst p N C r (s + 1/p) r`, by the atomic synthesis on `V`
 (`Rd.modNorm_le_coeffNorm`). -/
 theorem modNorm_graphExtension_le_localMeansNorm (hp : p ≠ ∞) (Lh : ℕ) {r : ℕ} {d : ℝ}
     {C : ℝ≥0∞} {N : ℕ} (hat : Ω.HasExtensionAtoms p Lh r d C N) {s : ℝ} (hs : 0 < s)
@@ -589,9 +590,9 @@ theorem modNorm_graphExtension_le_localMeansNorm (hp : p ≠ ∞) (Lh : ℕ) {r 
 
 /-- **The extension is bounded by the moduli of `g`**: for a package of extended atoms of order
 `r`, `s > 0`, `s + 1/p < r` and every `g` with a finite right side,
-`‖E g‖_p + ‖(2^(k(s+1/p)) ω_r(E g, 2^(-k))_p)_k‖_{ℓ_q} ≤
-K (‖g‖_{L_p(H)} + ‖(2^(ks) ω_{Lh}(g, 2^(-k))_p)_k‖_{ℓ_q})` with
-`K = Rd.atomSynthConst p N C r (s + 1/p) r · upperConst Lh s`
+`‖Ext_H g‖_p + ‖(2^(k(s+1/p)) ω_r(Ext_H g, 2^(-k))_p)_k‖_{ℓ_q} ≤
+C̄ (‖g‖_{L_p(H)} + ‖(2^(ks) ω_{Lh}(g, 2^(-k))_p)_k‖_{ℓ_q})` with
+`C̄ = Rd.atomSynthConst p N C r (s + 1/p) r · upperConst Lh s`
 (`Rd.LipschitzGraph.modNorm_graphExtension_le_localMeansNorm`,
 `Rd.LocalMeansBump.localMeansNorm_le`). -/
 theorem modNorm_graphExtension_le_of_atoms (hp : p ≠ ∞) (Lh : ℕ) {r : ℕ} {d : ℝ}
@@ -610,9 +611,9 @@ theorem modNorm_graphExtension_le_of_atoms (hp : p ≠ ∞) (Lh : ℕ) {r : ℕ}
     (mul_le_mul' le_rfl hLM)
 
 /-- **The extension is bounded** (Schneider–Vybíral, Theorem 4.10, for `p ≥ 1`): for `0 < s < 1`
-there is `K < ∞` with
-`‖E g‖_p + ‖(2^(k(s+1/p)) ω_2(E g, 2^(-k))_p)_k‖_{ℓ_q} ≤
-K (‖g‖_{L_p(H)} + ‖(2^(ks) ω_1(g, 2^(-k))_p)_k‖_{ℓ_q})` for the extension of moment order `1`, by
+there is `C̄ < ∞` with
+`‖Ext_H g‖_p + ‖(2^(k(s+1/p)) ω_2(Ext_H g, 2^(-k))_p)_k‖_{ℓ_q} ≤
+C̄ (‖g‖_{L_p(H)} + ‖(2^(ks) ω_1(g, 2^(-k))_p)_k‖_{ℓ_q})` for the extension of moment order `1`, by
 the atomic synthesis on `V` with the extended atoms of order `2`. -/
 theorem modNorm_graphExtension_le (hp : p ≠ ∞) {s : ℝ} (hs : 0 < s) (hs1 : s < 1) {q : ℝ≥0∞}
     (hq : 1 ≤ q) :
@@ -646,7 +647,7 @@ theorem intrinsicNorm_lt_top_of_modNorm (hp : p ≠ ∞) (L : ℕ) {σ : ℝ} {q
 
 /-- **The extension has a finite norm of every order `L ≥ 2`**: for `1 ≤ p < ∞`, `0 < s < 1`,
 `1 ≤ q ≤ ∞` and `g ∈ B^s_{p,q}(H)`, the extension of moment order `1` has
-`‖E g‖_p + ‖(2^(k(s+1/p)) ω_L(E g, 2^(-k))_p)_k‖_{ℓ_q} < ∞`
+`‖Ext_H g‖_p + ‖(2^(k(s+1/p)) ω_L(Ext_H g, 2^(-k))_p)_k‖_{ℓ_q} < ∞`
 (`Rd.LipschitzGraph.modNorm_graphExtension_le`, `Rd.modNorm_order_le_of_le`). -/
 theorem modNorm_graphExtension_lt_top (hp : p ≠ ∞) {L : ℕ} (hL : 2 ≤ L) {s : ℝ} (hs : 0 < s)
     (hs1 : s < 1) {q : ℝ≥0∞} (hq : 1 ≤ q) {g : Lp ℂ p (volume : Measure Ω.hyperplane)}
@@ -659,8 +660,8 @@ theorem modNorm_graphExtension_lt_top (hp : p ≠ ∞) {L : ℕ} (hL : 2 ≤ L) 
 
 /-- **One level of the extension**: for a package of extended atoms of order `r`, `0 < σ < r`,
 `1 ≤ q ≤ ∞`, `g ∈ L_p(H)` and every level `j`,
-`‖F_j‖_p + ‖(2^(kσ) ω_r(F_j, 2^(-k))_p)_k‖_{ℓ_q} ≤ K_σ 2^(j(σ - 1/p)) ‖k_j ⋆ g‖_p` with
-`K_σ = Rd.atomSynthConst p N C r σ r`: the level is a sum of the extended atoms
+`‖F_j‖_p + ‖(2^(kσ) ω_r(F_j, 2^(-k))_p)_k‖_{ℓ_q} ≤ C̄_σ 2^(j(σ - 1/p)) ‖k_j ⋆ g‖_p` with
+`C̄_σ = Rd.atomSynthConst p N C r σ r`: the level is a sum of the extended atoms
 (`Rd.modNorm_level_le`). -/
 theorem modNorm_traceExtTerm_le (hp : p ≠ ∞) (Lh : ℕ) {r : ℕ} {d : ℝ} {C : ℝ≥0∞} {N : ℕ}
     (hat : Ω.HasExtensionAtoms p Lh r d C N) {σ : ℝ} (hσ : 0 < σ) (hσr : σ < r) {q : ℝ≥0∞}
@@ -719,8 +720,8 @@ theorem graphTrace_sum_traceExtTerm (hp : p ≠ ∞) {L : ℕ} (hL : 1 ≤ L) (L
 
 /-- **One level of the extension in `B^{1/p}_{p,1}` of order `L`**: for a package of extended
 atoms of order `r ≤ L`, `s > 0` with `s + 1/p < r` and every level `j`,
-`‖F_j‖_p + ‖(2^(k/p) ω_L(F_j, 2^(-k))_p)_k‖_{ℓ_1} ≤ 2^(L-r) K_{1/p} ‖k_j ⋆ g‖_p` with
-`K_{1/p} = Rd.atomSynthConst p N C r (1/p) r` (`Rd.LipschitzGraph.modNorm_traceExtTerm_le`,
+`‖F_j‖_p + ‖(2^(k/p) ω_L(F_j, 2^(-k))_p)_k‖_{ℓ_1} ≤ 2^(L-r) C̄_{1/p} ‖k_j ⋆ g‖_p` with
+`C̄_{1/p} = Rd.atomSynthConst p N C r (1/p) r` (`Rd.LipschitzGraph.modNorm_traceExtTerm_le`,
 `Rd.modNorm_order_le_of_le`). -/
 theorem modNorm_one_traceExtTerm_le (hp : p ≠ ∞) (Lh : ℕ) {r L : ℕ} (hrL : r ≤ L) {d : ℝ}
     {C : ℝ≥0∞} {N : ℕ} (hat : Ω.HasExtensionAtoms p Lh r d C N) {s : ℝ} (hs : 0 < s)
@@ -767,9 +768,10 @@ theorem modNorm_graphExtension_lt_top_of_atoms (hp : p ≠ ∞) (Lh : ℕ) {r L 
 /-- **The trace of the extension, from a package of extended atoms**: for a package of extended
 atoms of order `r ≤ L` with constant `C < ∞` (`Rd.LipschitzGraph.HasExtensionAtoms`), `Lh ≥ 1`,
 `s > 0` with `s + 1/p < r` and `g ∈ L_p(H)` with a finite local means quasi-norm
-`‖(2^(js) ‖k_j ⋆ g‖_p)_j‖_{ℓ_q}`, `Tr (E g) = g`. The partial sums `∑_{j ≤ J} F_j` are continuous
-with traces `∑_{j ≤ J} η_j ⋆ (k_j ⋆ g) → g` (`Rd.LipschitzGraph.graphTrace_sum_traceExtTerm`), and
-they converge to `E g` in `B^{1/p}_{p,1}` with order `L`, where the trace is continuous
+`‖(2^(js) ‖k_j ⋆ g‖_p)_j‖_{ℓ_q}`, `Tr (Ext_H g) = g`. The partial sums `∑_{j ≤ J} F_j` are
+continuous with traces `∑_{j ≤ J} η_j ⋆ (k_j ⋆ g) → g`
+(`Rd.LipschitzGraph.graphTrace_sum_traceExtTerm`), and they converge to `Ext_H g` in `B^{1/p}_{p,1}`
+with order `L`, where the trace is continuous
 (`Rd.LipschitzGraph.tendsto_graphTrace_of_modNorm_sub_le`). -/
 theorem graphTrace_graphExtension_of_atoms (hp : p ≠ ∞) {Lh : ℕ} (hLh : 1 ≤ Lh) {r L : ℕ}
     (hrL : r ≤ L) {d : ℝ} {C : ℝ≥0∞} {N : ℕ} (hC : C ≠ ∞) (hat : Ω.HasExtensionAtoms p Lh r d C N)
@@ -818,7 +820,7 @@ theorem graphTrace_graphExtension_of_atoms (hp : p ≠ ∞) {Lh : ℕ} (hLh : 1 
 
 /-- **The trace of the extension** (Schneider–Vybíral, Theorem 4.11, for `p ≥ 1`): for
 `0 < s < 1`, `L ≥ 2` and `g ∈ L_p(H)` with `‖g‖_p + ‖(2^(ks) ω_1(g, 2^(-k))_p)_k‖_{ℓ_q} < ∞`,
-the extension of moment order `1` has `Tr (E g) = g`, from the extended atoms of order `2`
+the extension of moment order `1` has `Tr (Ext_H g) = g`, from the extended atoms of order `2`
 (`Rd.LipschitzGraph.exists_extension_atoms`,
 `Rd.LipschitzGraph.graphTrace_graphExtension_of_atoms`). -/
 theorem graphTrace_graphExtension (hp : p ≠ ∞) {L : ℕ} (hL : 2 ≤ L) {s : ℝ} (hs : 0 < s)
@@ -835,7 +837,7 @@ theorem graphTrace_graphExtension (hp : p ≠ ∞) {L : ℕ} (hL : 2 ≤ L) {s :
 `p ≥ 1`): for `1 ≤ p < ∞`, `0 < s < 1`, `1 ≤ q ≤ ∞` and `L ≥ 2`, `g ∈ L_p(H)` is the trace of some
 `f` with `‖f‖_{L_p(Ω)} + ‖(2^(k(s+1/p)) ω_L(f, 2^(-k), Ω)_p)_k‖_{ℓ_q} < ∞` iff
 `‖g‖_p + ‖(2^(ks) ω_1(g, 2^(-k))_p)_k‖_{ℓ_q} < ∞`. The trace is bounded
-(`Rd.LipschitzGraph.modNorm_graphTrace_le`), and `E g` is such an `f`
+(`Rd.LipschitzGraph.modNorm_graphTrace_le`), and `Ext_H g` is such an `f`
 (`Rd.LipschitzGraph.graphTrace_graphExtension`). -/
 theorem exists_graphTrace_eq_iff (hp : p ≠ ∞) {L : ℕ} (hL : 2 ≤ L) {s : ℝ} (hs : 0 < s)
     (hs1 : s < 1) {q : ℝ≥0∞} (hq : 1 ≤ q) (g : Lp ℂ p (volume : Measure Ω.hyperplane)) :

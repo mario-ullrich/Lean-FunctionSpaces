@@ -10,11 +10,11 @@ public import FunctionSpaces.Domains.Extension.RychkovExtension
 /-!
 # Besov spaces on Lipschitz graph domains by intrinsic differences
 
-Let `Ω` be a Lipschitz graph domain with cone `K`. **Steps in the cone stay in `Ω`**: for `h ∈ K`
+Let `Ω` be a Lipschitz graph domain with cone `𝒞`. **Steps in the cone stay in `Ω`**: for `h ∈ 𝒞`
 and `x ∈ Ω`, all points `x + l h`, `l ∈ ℕ`, lie in `Ω` (`Rd.LipschitzGraph.subset_diffStepSet`), so
 for such steps the differences on `Ω` (`Rd.modulusOn`) are the differences on `V`. The cone bump `g`
-vanishes outside `-K ∩ B(0, 1/2)`, so the steps `-c^(-1) z`, `g(z) ≠ 0`, of the averaged
-differences lie in `K` and have length at most `1/(2c)`, and
+vanishes outside `-𝒞 ∩ B(0, 1/2)`, so the steps `-c^(-1) z`, `g(z) ≠ 0`, of the averaged
+differences lie in `𝒞` and have length at most `1/(2c)`, and
 
 `‖1_Ω (f - m_{2^j} ⋆ f)‖_p ≤ ‖g‖_1 ω_L(f, 2^(-(j+1)), Ω)_p`
 
@@ -124,12 +124,12 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (Ω : Lips
 
 /-! ### Steps in the cone -/
 
-/-- **Steps in the cone stay in `Ω`**: `Ω ⊆ Ω_{rh}` for `h ∈ K`. -/
+/-- **Steps in the cone stay in `Ω`**: `Ω ⊆ Ω_{rh}` for `h ∈ 𝒞`. -/
 theorem subset_diffStepSet {h : V} (hh : h ∈ Ω.graphCone) (r : ℕ) :
     Ω.domain ⊆ diffStepSet Ω.domain r h :=
   fun _ hx l _ => Ω.add_nsmul_mem hx hh l
 
-/-- The steps of the averaged differences of a kernel supported in `-K` lie in the cone:
+/-- The steps of the averaged differences of a kernel supported in `-𝒞` lie in the cone:
 `Ω ⊆ Ω_{r h}` for `h = -c^(-1) z`, `c > 0` and `g(z) ≠ 0`. -/
 theorem subset_diffStepSet_of_coneSupported {g : V → ℂ} (hg : Ω.ConeSupported g) {c : ℝ}
     (hc : 0 < c) (r : ℕ) {z : V} (hz : g z ≠ 0) : Ω.domain ⊆ diffStepSet Ω.domain r (-c⁻¹ • z) := by

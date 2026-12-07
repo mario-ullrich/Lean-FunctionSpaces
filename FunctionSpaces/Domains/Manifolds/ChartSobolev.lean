@@ -17,13 +17,13 @@ public import Mathlib.Geometry.Manifold.Instances.Real
 Let `M` be a compact manifold with model `I` whose range `Ω_I = range I` is a Besov domain (no
 boundary, the half-space, the quadrant), `μ` a smooth measure and `A` a Besov atlas with charts
 `κ_i`, partition of unity `ψ_i` and cut-offs `θ_i`. Write `O_I = interior Ω_I`
-(`Manifold.modelInterior`): all of `E` for manifolds without boundary
+(`Manifold.modelInterior`): all of `X` for manifolds without boundary
 (`Manifold.modelInterior_eq_top`), the open half-space `{y_0 > 0}` for manifolds with boundary
 (`Manifold.modelInterior_euclideanHalfSpace`); `Ω_I \ O_I` is a null set
 (`Manifold.modelInterior_ae_eq_range`).
 
 * **Pieces and lifts as operators**: `P_i f = (ψ_i f) ∘ κ_i⁻¹` and `L_k F = θ_k · F ∘ κ_k` are
-  bounded linear operators `L_p(μ) → L_p(E)` and `L_p(E) → L_p(μ)` (`Manifold.BesovAtlas.pieceCLM`,
+  bounded linear operators `L_p(μ) → L_p(X)` and `L_p(X) → L_p(μ)` (`Manifold.BesovAtlas.pieceCLM`,
   `Manifold.BesovAtlas.chartLiftCLM`), and `∑_k L_k P_k = id`
   (`Manifold.BesovAtlas.sum_chartLiftCLM_comp_pieceCLM`). The lift `L_k F` sees `F` only on
   `κ_k(tsupport θ_k) ∩ O_I`, where `κ_k(tsupport θ_k)` is compact
@@ -61,14 +61,14 @@ section ModelInterior
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
 
-/-- The **open model set** `O_I = interior (range I)`, as an open set of `E`: the open half-space
-for manifolds with boundary, the open quadrant for manifolds with corners, `E` for manifolds without
+/-- The **open model set** `O_I = interior (range I)`, as an open set of `X`: the open half-space
+for manifolds with boundary, the open quadrant for manifolds with corners, `X` for manifolds without
 boundary. -/
 noncomputable abbrev modelInterior : Opens E :=
   Opens.interior (range I)
 
 omit [FiniteDimensional ℝ E] in
-/-- **Without boundary the open model set is `E`**, since `range I = E`. -/
+/-- **Without boundary the open model set is `X`**, since `range I = X`. -/
 theorem modelInterior_eq_top [I.Boundaryless] : modelInterior I = ⊤ :=
   Opens.ext (by simp [ModelWithCorners.Boundaryless.range_eq_univ])
 
@@ -99,7 +99,7 @@ variable (A : BesovAtlas I M) {μ : Measure M} [IsSmoothMeasure I μ] {p : ℝ�
 /-! ### Pieces and lifts as bounded operators -/
 
 variable (μ) in
-/-- **The `i`-th piece as a bounded operator** `L_p(μ) → L_p(E)`, `f ↦ (ψ_i f) ∘ κ_i⁻¹`: linear
+/-- **The `i`-th piece as a bounded operator** `L_p(μ) → L_p(X)`, `f ↦ (ψ_i f) ∘ κ_i⁻¹`: linear
 (`Manifold.BesovAtlas.pieceLp_add`, `Manifold.BesovAtlas.pieceLp_smul`) and bounded
 (`Manifold.BesovAtlas.exists_eLpNorm_piece_le`). -/
 noncomputable def pieceCLM (i : Fin A.n) : Lp ℂ p μ →L[ℂ] Lp ℂ p (volume : Measure E) :=
@@ -122,7 +122,7 @@ theorem pieceCLM_apply (i : Fin A.n) (f : Lp ℂ p μ) : A.pieceCLM μ hp i f = 
   rfl
 
 variable (μ) in
-/-- **The lift from the `k`-th chart as a bounded operator** `L_p(E) → L_p(μ)`,
+/-- **The lift from the `k`-th chart as a bounded operator** `L_p(X) → L_p(μ)`,
 `F ↦ θ_k · F ∘ κ_k` (`Manifold.exists_eLpNorm_chartLift_le`). -/
 noncomputable def chartLiftCLM (k : Fin A.n) : Lp ℂ p (volume : Measure E) →L[ℂ] Lp ℂ p μ :=
   LinearMap.mkContinuousOfExistsBound
@@ -190,7 +190,7 @@ theorem sum_chartLiftCLM_comp_pieceCLM :
 /-! ### Where lifts and pieces live -/
 
 /-- **The carrier of the `k`-th lift**: the compact set `κ_k(tsupport θ_k) ⊆ range I`, the only
-part of `E` that the lift `θ_k · F ∘ κ_k` sees. -/
+part of `X` that the lift `θ_k · F ∘ κ_k` sees. -/
 noncomputable def liftCarrier (k : Fin A.n) : Set E :=
   A.extChart k '' tsupport (A.theta k)
 
@@ -268,7 +268,7 @@ theorem exists_pieceLp_eq_zero_off_ball (i : Fin A.n) :
 
 variable (μ) in
 /-- **Values and chart gradients**: the Hilbert space `L_2(μ) × ∏_{(i,j)} L_2(O_I)` of pairs
-`(f, g)`, `i` over the charts and `j < dim E`, with the inner product
+`(f, g)`, `i` over the charts and `j < dim X`, with the inner product
 `⟨f, f'⟩_{L_2(μ)} + ∑_{i,j} ⟨g_{ij}, g'_{ij}⟩_{L_2(O_I)}`. -/
 abbrev chartValueGradientL2 : Type _ :=
   WithLp 2 (Lp ℂ 2 μ × PiLp 2 (fun _ : Fin A.n × Fin (finrank ℝ E) =>

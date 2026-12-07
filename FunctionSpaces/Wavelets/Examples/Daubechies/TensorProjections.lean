@@ -25,7 +25,7 @@ and the **wavelet part of level `j`** is `Q_j f = ∑_{e ≠ ∅} ∑_k ⟨f, Ψ
 
 * **Kernels.** For a finite family of continuous generators vanishing outside a cube, the
   expansion of the coefficients of a locally integrable `f` is the integral of `f` against the
-  kernel `K_j(x, y) = ∑_{(ν,k)} G_{ν,j,k}(x) conj G_{ν,j,k}(y)` (`Daubechies.expansionKernel`,
+  kernel `κ_j(x, y) = ∑_{(ν,k)} G_{ν,j,k}(x) conj G_{ν,j,k}(y)` (`Daubechies.expansionKernel`,
   `Daubechies.tensorExpand_tensorCoeff_eq_integral`). For a tensor product the kernel is the
   product of the one-dimensional kernels (`Daubechies.tsum_tensorScaled_tensorKernel_mul_conj`),
   since a sum over `ℤ^d` of products of finitely supported factors is the product of the sums
@@ -63,8 +63,8 @@ and the **wavelet part of level `j`** is `Q_j f = ∑_{e ≠ ∅} ∑_k ⟨f, Ψ
   bounds `‖Q_j f‖_p ≤ C 2^(jd(1/2 - 1/p)) ‖(⟨f, Ψ^e_{j,k}⟩)_{e,k}‖_{ℓ_p}` and
   `‖P_0 f‖_p ≤ C_0 ‖(⟨f, Φ(· - k)⟩)_k‖_{ℓ_p}` hold for every `f : ℝ^d → ℂ`
   (`Daubechies.eLpNorm_tensorDetailFun_le`, `Daubechies.eLpNorm_tensorProjFun_zero_le`).
-* **The inverse inequality.** If `‖Δ_h^N Φ‖_p ≤ K ‖h‖^θ` for `‖h‖ ≤ 1`, then
-  `ω_N(a, 2^(-k))_p ≤ C K 2^(-(k-j)θ) ‖a‖_p` for every `a ∈ V_j` and `k ≥ j`
+* **The inverse inequality.** If `‖Δ_h^N Φ‖_p ≤ C' ‖h‖^θ` for `‖h‖ ≤ 1`, then
+  `ω_N(a, 2^(-k))_p ≤ C C' 2^(-(k-j)θ) ‖a‖_p` for every `a ∈ V_j` and `k ≥ j`
   (`Daubechies.lpModulus_le_of_mem_tensorScalingSpace`), from Bernstein's inequality for
   expansions (`Daubechies.smoothnessModulus_tensorExpand_le`). If `φ` has a Bernstein bound of order
   `θ` with differences of order `N` and `0 ≤ θ' ≤ θ`, `θ' < N`, the moduli of the generators give
@@ -103,16 +103,16 @@ variable {d : ℕ} {ι : Type*} [Fintype ι] {G : ι → (Fin d → ℝ) → ℂ
 
 omit [Fintype ι] in
 /-- **The kernel of level `j`** of a family of generators `G_ν`, `ν ∈ ι`:
-`K_j(x, y) = ∑_{(ν,k) ∈ ι × ℤ^d} G_{ν,j,k}(x) conj G_{ν,j,k}(y)`. For finitely many generators
+`κ_j(x, y) = ∑_{(ν,k) ∈ ι × ℤ^d} G_{ν,j,k}(x) conj G_{ν,j,k}(y)`. For finitely many generators
 that vanish outside a cube it is a finite sum at each `x` (`Daubechies.expansionKernel_eq_sum`),
 and, if the generators are continuous and `f` is locally integrable, the expansion of the
-coefficients of level `j` of `f` is `x ↦ ∫ f(y) K_j(x, y) dy`
+coefficients of level `j` of `f` is `x ↦ ∫ f(y) κ_j(x, y) dy`
 (`Daubechies.tensorExpand_tensorCoeff_eq_integral`). -/
 noncomputable def expansionKernel (G : ι → (Fin d → ℝ) → ℂ) (j : ℕ) (x y : Fin d → ℝ) : ℂ :=
   ∑' νk : ι × (Fin d → ℤ), tensorScaled (G νk.1) j νk.2 x * conj (tensorScaled (G νk.1) j νk.2 y)
 
 /-- **The kernel is a finite sum at each point**: if every `G_ν` vanishes outside `[a, b]^d`, then
-`K_j(x, y)` is the sum over the generators and the positions in the box at `x`
+`κ_j(x, y)` is the sum over the generators and the positions in the box at `x`
 (`Daubechies.tensorBox`). -/
 theorem expansionKernel_eq_sum (hsupp : ∀ ν x, (∃ i, x i ∉ Set.Icc a b) → G ν x = 0) (j : ℕ)
     (x y : Fin d → ℝ) :
@@ -123,7 +123,7 @@ theorem expansionKernel_eq_sum (hsupp : ∀ ν x, (∃ i, x i ∉ Set.Icc a b) �
       ⟨Finset.mem_univ _, mem_tensorBox_of_mem_tensorWindow hx⟩), zero_mul]
 
 /-- **The kernel generator by generator**: if every `G_ν` vanishes outside `[a, b]^d`, then
-`K_j(x, y) = ∑_ν ∑_{k ∈ ℤ^d} G_{ν,j,k}(x) conj G_{ν,j,k}(y)`
+`κ_j(x, y) = ∑_ν ∑_{k ∈ ℤ^d} G_{ν,j,k}(x) conj G_{ν,j,k}(y)`
 (`Daubechies.expansionKernel_eq_sum`). -/
 theorem expansionKernel_eq_sum_tsum (hsupp : ∀ ν x, (∃ i, x i ∉ Set.Icc a b) → G ν x = 0)
     (j : ℕ) (x y : Fin d → ℝ) :
@@ -136,7 +136,7 @@ theorem expansionKernel_eq_sum_tsum (hsupp : ∀ ν x, (∃ i, x i ∉ Set.Icc a
 
 /-- **The kernel against a locally integrable function is integrable**: if every `G_ν` is
 continuous and vanishes outside `[a, b]^d` and `f` is locally integrable, then
-`y ↦ f(y) K_j(x, y)` is integrable for every `x`, as a finite sum of the integrable functions
+`y ↦ f(y) κ_j(x, y)` is integrable for every `x`, as a finite sum of the integrable functions
 `G_{ν,j,k}(x) f(y) conj G_{ν,j,k}(y)`
 (`Daubechies.integrable_mul_conj_tensorScaled_of_locallyIntegrable`). -/
 theorem integrable_mul_expansionKernel (hG : ∀ ν, Continuous (G ν))
@@ -152,7 +152,7 @@ theorem integrable_mul_expansionKernel (hG : ∀ ν, Continuous (G ν))
 
 /-- **The kernel form of the expansion of the coefficients**: if every `G_ν` is continuous and
 vanishes outside `[a, b]^d` and `f` is locally integrable, then for every level `j` and point `x`,
-`∑_{(ν,k)} ⟨f, G_{ν,j,k}⟩ G_{ν,j,k}(x) = ∫ f(y) K_j(x, y) dy`. Both sides are finite sums over the
+`∑_{(ν,k)} ⟨f, G_{ν,j,k}⟩ G_{ν,j,k}(x) = ∫ f(y) κ_j(x, y) dy`. Both sides are finite sums over the
 box at `x` (`Daubechies.tensorExpand_eq_sum`, `Daubechies.expansionKernel_eq_sum`), and the
 integral is linear on the integrable terms. -/
 theorem tensorExpand_tensorCoeff_eq_integral (hG : ∀ ν, Continuous (G ν))
@@ -176,10 +176,10 @@ section TensorKernels
 
 variable {d : ℕ} {a b : ℝ}
 
-/-- **The kernel of a tensor product is the product of the kernels**: if every `K_i : ℝ → ℂ`
+/-- **The kernel of a tensor product is the product of the kernels**: if every `κ_i : ℝ → ℂ`
 vanishes outside `[a, b]`, then for every level `j` and all `x, y ∈ ℝ^d`,
-`∑_{k ∈ ℤ^d} (⊗K)_{j,k}(x) conj (⊗K)_{j,k}(y)` equals
-`∏_i ∑_{n ∈ ℤ} (K_i)_{j,n}(x_i) conj (K_i)_{j,n}(y_i)`, with the one-dimensional `(K_i)_{j,n}`
+`∑_{k ∈ ℤ^d} (⊗κ)_{j,k}(x) conj (⊗κ)_{j,k}(y)` equals
+`∏_i ∑_{n ∈ ℤ} (κ_i)_{j,n}(x_i) conj (κ_i)_{j,n}(y_i)`, with the one-dimensional `(κ_i)_{j,n}`
 (`Daubechies.scaledFun`). The term of `k` is the product over `i` of the terms of `k_i`
 (`Daubechies.tensorScaled_tensorKernel`), each vanishing unless `2^j x_i - k_i ∈ [a, b]`
 (`Rd.tsum_prod_eq_prod_tsum`). -/
@@ -851,8 +851,8 @@ theorem enorm_tensorProj_zero_equiv (hN : 2 ≤ N) (hp : p ≠ ∞) :
 /-! ### The inverse inequality -/
 
 /-- **The modulus of an element of `V_j` at the dyadic scales `2^(-k)`, `k ≥ j`**: let `N ≥ 2`,
-`1 ≤ p < ∞`, `θ ≥ 0`, and let `‖Δ_h^N Φ‖_p ≤ K ‖h‖^θ` for every `h ∈ ℝ^d` with `‖h‖ ≤ 1`. Then for
-all levels `j ≤ k` and every `a ∈ V_j`, `ω_N(a, 2^(-k))_p ≤ C K 2^(-(k-j)θ) ‖a‖_p` with the
+`1 ≤ p < ∞`, `θ ≥ 0`, and let `‖Δ_h^N Φ‖_p ≤ C' ‖h‖^θ` for every `h ∈ ℝ^d` with `‖h‖ ≤ 1`. Then for
+all levels `j ≤ k` and every `a ∈ V_j`, `ω_N(a, 2^(-k))_p ≤ C C' 2^(-(k-j)θ) ‖a‖_p` with the
 constant `C` of Bernstein's inequality for the scaling family
 (`Daubechies.tensorBernsteinConst`). The element `a` is almost everywhere the expansion of its
 own coefficients of level `j` (`Daubechies.tensorProj_eq_self_of_mem`), so Bernstein's inequality
@@ -898,7 +898,7 @@ have a Bernstein bound of order `θ` with differences of order `N`
 constant `C_B` with `ω_N(a, 2^(-k))_p ≤ C_B 2^(-(k-j)θ') ‖a‖_p` for all `j, k ∈ ℕ` and every
 approximant `a` of complexity `2^j` of the tensor scheme (the elements of `V_j`), where `k - j` is
 truncated at `0`. For `k ≥ j` this is `Daubechies.lpModulus_le_of_mem_tensorScalingSpace` with
-the bound `‖Δ_h^N Φ‖_p ≤ K ‖h‖^{θ'}` of `Daubechies.eLpNorm_higherDiff_tensorGen_le`; for `k < j`
+the bound `‖Δ_h^N Φ‖_p ≤ C' ‖h‖^{θ'}` of `Daubechies.eLpNorm_higherDiff_tensorGen_le`; for `k < j`
 the weight is `1` and `ω_N(a, t)_p ≤ 2^N ‖a‖_p` (`Rd.lpModulus_le`). -/
 theorem tensor_inverse_scheme (hN : 2 ≤ N) (hp : p ≠ ∞) {θ θ' : ℝ} (hB : BernsteinBound m p θ N)
     (hθ'0 : 0 ≤ θ') (hθ' : θ' ≤ θ) (hθ'N : θ' < N) :

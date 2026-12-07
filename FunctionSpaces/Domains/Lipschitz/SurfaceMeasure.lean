@@ -383,7 +383,7 @@ surface measure. -/
 noncomputable abbrev BoundaryL2 := Lp ℂ 2 Ω.surfaceMeasure
 
 /-- **The boundary trace of `H^s(V)` lies in `L_2(Γ)`**, `1/2 < s < 3/2`: for every resolution
-of unity `ψ` and `U ∈ H^s(V)`, `Tr_Γ ι_s U ∈ L_2(σ)`
+of unity `ψ` and `U ∈ H^s(V)`, `Tr_Γ 𝓛_s U ∈ L_2(σ)`
 (`Rd.BoundedLipschitzDomain.memLp_boundaryTrace` at smoothness `s - 1/2`, `p = q = 2`,
 `L = 2`). -/
 theorem memLp_boundaryTrace_sobolevToL2 (ψ : Ω.BoundaryPartition) (s : ℝ) (U : H^{s}(V))
@@ -394,7 +394,7 @@ theorem memLp_boundaryTrace_sobolevToL2 (ψ : Ω.BoundaryPartition) (s : ℝ) (U
     one_le_two (modNorm_sobolevToL2_lt_top hs (by linarith) U)
 
 /-- **The `L_2(Γ)` bound of the trace of `H^s(V)`**, `1/2 < s < 3/2`:
-`‖Tr_Γ ι_s U‖_{L_2(Γ)} ≤ C ‖U‖` for every resolution of unity and every `U ∈ H^s(V)`, with
+`‖Tr_Γ 𝓛_s U‖_{L_2(Γ)} ≤ C ‖U‖` for every resolution of unity and every `U ∈ H^s(V)`, with
 `C = (∑_j √(1 + M_j²) K_j²)^(1/2)` for the constants `K_j` of the traces of the graph domains
 `Ω_j` (`Rd.LipschitzGraph.exists_enorm_graphTrace_sobolevToL2_le`,
 `Rd.BoundedLipschitzDomain.lintegral_enorm_boundaryTrace_le`). -/
@@ -433,7 +433,7 @@ theorem exists_eLpNorm_boundaryTrace_sobolevToL2_le (s : ℝ) (hs : 1 / 2 < s :=
           ← ENNReal.rpow_mul]
         norm_num
 
-/-- `Tr_Γ ι_s (U + W) = Tr_Γ ι_s U + Tr_Γ ι_s W` almost everywhere on `Γ`, for every resolution of
+/-- `Tr_Γ 𝓛_s (U + W) = Tr_Γ 𝓛_s U + Tr_Γ 𝓛_s W` almost everywhere on `Γ`, for every resolution of
 unity and `1/2 < s < 3/2` (`Rd.BoundedLipschitzDomain.boundaryTrace_sobolevToL2_sub`). -/
 theorem boundaryTrace_sobolevToL2_add (ψ : Ω.BoundaryPartition) (s : ℝ) (U W : H^{s}(V))
     (hs : 1 / 2 < s := by norm_num) (hs' : s < 3 / 2 := by norm_num) :
@@ -445,8 +445,8 @@ theorem boundaryTrace_sobolevToL2_add (ψ : Ω.BoundaryPartition) (s : ℝ) (U W
   filter_upwards [h] with y hy
   rw [Pi.add_apply, hy, Pi.sub_apply, sub_add_cancel]
 
-/-- `Tr_Γ ι_s (c U) = c Tr_Γ ι_s U` almost everywhere on `Γ`, for every resolution of unity and
-`1/2 < s < 3/2`, since `ι_s (c U) = c ι_s U` and the boundary trace is homogeneous
+/-- `Tr_Γ 𝓛_s (c U) = c Tr_Γ 𝓛_s U` almost everywhere on `Γ`, for every resolution of unity and
+`1/2 < s < 3/2`, since `𝓛_s (c U) = c 𝓛_s U` and the boundary trace is homogeneous
 (`Rd.BoundedLipschitzDomain.boundaryTrace_smul`, `Rd.modNorm_sobolevToL2_lt_top`). -/
 theorem boundaryTrace_sobolevToL2_smul (ψ : Ω.BoundaryPartition) (s : ℝ) (c : ℂ) (U : H^{s}(V))
     (hs : 1 / 2 < s := by norm_num) (hs' : s < 3 / 2 := by norm_num) :
@@ -457,7 +457,7 @@ theorem boundaryTrace_sobolevToL2_smul (ψ : Ω.BoundaryPartition) (s : ℝ) (c 
   exact Ω.boundaryTrace_smul ψ two_ne_top (sub_pos.2 hs) (by norm_num; linarith) one_le_two c
     (modNorm_sobolevToL2_lt_top hs (by linarith) U)
 
-/-- **The trace of `H^s(V)` in `L_2(Γ)` as a linear map**, `1/2 < s < 3/2`: `U ↦ Tr_Γ ι_s U`,
+/-- **The trace of `H^s(V)` in `L_2(Γ)` as a linear map**, `1/2 < s < 3/2`: `U ↦ Tr_Γ 𝓛_s U`,
 with the canonical resolution of unity. -/
 noncomputable def ambientTraceLinear (s : ℝ) (hs : 1 / 2 < s := by norm_num)
     (hs' : s < 3 / 2 := by norm_num) : H^{s}(V) →ₗ[ℂ] Ω.BoundaryL2 where
@@ -470,7 +470,7 @@ noncomputable def ambientTraceLinear (s : ℝ) (hs : 1 / 2 < s := by norm_num)
     exact Ω.ae_surfaceMeasure_iff_aeBoundary.2 (Ω.boundaryTrace_sobolevToL2_smul _ s c U hs hs')
 
 /-- **The trace `T^s_Γ` of `H^s(V)` on `Γ`**, `1/2 < s < 3/2`, as a bounded operator
-`H^s(V) → L_2(Γ)`, `U ↦ Tr_Γ ι_s U`; `T_Γ = T^1_Γ`
+`H^s(V) → L_2(Γ)`, `U ↦ Tr_Γ 𝓛_s U`; `T_Γ = T^1_Γ`
 (`Rd.BoundedLipschitzDomain.exists_eLpNorm_boundaryTrace_sobolevToL2_le`). -/
 noncomputable def ambientTraceL2 (s : ℝ) (hs : 1 / 2 < s := by norm_num)
     (hs' : s < 3 / 2 := by norm_num) : H^{s}(V) →L[ℂ] Ω.BoundaryL2 :=
@@ -481,7 +481,7 @@ noncomputable def ambientTraceL2 (s : ℝ) (hs : 1 / 2 < s := by norm_num)
     rw [Lp.norm_toLp, ← toReal_eNorm U, ← ENNReal.toReal_mul]
     exact ENNReal.toReal_mono (ENNReal.mul_ne_top hC eNorm_ne_top) (hle _ U))
 
-/-- The trace of `U ∈ H^s(V)` in `L_2(Γ)` is the boundary trace `Tr_Γ ι_s U` almost everywhere on
+/-- The trace of `U ∈ H^s(V)` in `L_2(Γ)` is the boundary trace `Tr_Γ 𝓛_s U` almost everywhere on
 `Γ`, for every resolution of unity (`Rd.BoundedLipschitzDomain.boundaryTrace_eventuallyEq`). -/
 theorem ambientTraceL2_apply_ae (ψ : Ω.BoundaryPartition) (s : ℝ) (U : H^{s}(V))
     (hs : 1 / 2 < s := by norm_num) (hs' : s < 3 / 2 := by norm_num) :
@@ -492,7 +492,7 @@ theorem ambientTraceL2_apply_ae (ψ : Ω.BoundaryPartition) (s : ℝ) (U : H^{s}
     (Ω.boundaryTrace_eventuallyEq Ω.boundaryPartition ψ two_ne_top one_le_two (sub_pos.2 hs)
       (by norm_num; linarith) one_le_two (modNorm_sobolevToL2_lt_top hs (by linarith) U)))
 
-/-- The trace of `U ∈ H^1(V)` in `L_2(Γ)` is the boundary trace `Tr_Γ ι U` of its `L_2` function
+/-- The trace of `U ∈ H^1(V)` in `L_2(Γ)` is the boundary trace `Tr_Γ 𝓛 U` of its `L_2` function
 `Rd.toL2 U`, the case `s = 1` of `Rd.BoundedLipschitzDomain.ambientTraceL2_apply_ae`
 (`Rd.sobolevToL2_one`). -/
 theorem ambientTraceL2_one_apply_ae (ψ : Ω.BoundaryPartition) (U : H^{1}(V)) :
@@ -502,7 +502,7 @@ theorem ambientTraceL2_one_apply_ae (ψ : Ω.BoundaryPartition) (U : H^{1}(V)) :
   rwa [sobolevToL2_one] at h
 
 /-- **The trace of `H^s(V)` in `L_2(Γ)` lies in `B^{s-1/2}_{2,2}(Γ)`**, `1/2 < s < 3/2`: for every
-resolution of unity `ψ` and `U ∈ H^s(V)`, `T^s_Γ U` is the boundary trace `Tr_Γ ι_s U` almost
+resolution of unity `ψ` and `U ∈ H^s(V)`, `T^s_Γ U` is the boundary trace `Tr_Γ 𝓛_s U` almost
 everywhere on `Γ` (`Rd.BoundedLipschitzDomain.ambientTraceL2_apply_ae`), which lies in
 `B^{s-1/2}_{2,2}(Γ)` (`Rd.BoundedLipschitzDomain.memBoundaryBesov_sobolevToL2`). -/
 theorem memBoundaryBesov_ambientTraceL2 (ψ : Ω.BoundaryPartition) (s : ℝ) (U : H^{s}(V))
@@ -512,13 +512,13 @@ theorem memBoundaryBesov_ambientTraceL2 (ψ : Ω.BoundaryPartition) (s : ℝ) (U
     (Ω.ae_surfaceMeasure_iff_aeBoundary.1 (Ω.ambientTraceL2_apply_ae ψ s U hs hs')))
 
 /-- **The trace of the trace space in `L_2(Γ)`**, `1/2 < s < 3/2`: an element `t` of the trace
-space of `H^s(Ω)` goes to the boundary trace of its extension `E_s t ∈ H^s(Ω)`. It is injective
+space of `H^s(Ω)` goes to the boundary trace of its extension `Ext_s t ∈ H^s(Ω)`. It is injective
 (`Rd.BoundedLipschitzDomain.traceL2_injective`). -/
 noncomputable def traceL2 (s : ℝ) (hs : 1 / 2 < s := by norm_num)
     (hs' : s < 3 / 2 := by norm_num) : Ω.TraceSpace s hs hs' →L[ℂ] Ω.BoundaryL2 :=
   Ω.ambientTraceL2 s hs hs' ∘L (vanishOn s Ω.toOpens)ᗮ.subtypeL ∘L Ω.domainExtend s hs hs'
 
-/-- `traceL2 s t = Tr_Γ ι_s (E_s t)` almost everywhere on `Γ`, for every resolution of unity. -/
+/-- `traceL2 s t = Tr_Γ 𝓛_s (Ext_s t)` almost everywhere on `Γ`, for every resolution of unity. -/
 theorem traceL2_apply_ae (ψ : Ω.BoundaryPartition) {s : ℝ} {hs : 1 / 2 < s} {hs' : s < 3 / 2}
     (t : Ω.TraceSpace s hs hs') :
     (Ω.traceL2 s hs hs' t : V → ℂ) =ᵐ[Ω.surfaceMeasure] Ω.boundaryTrace ψ two_ne_top 2
@@ -526,7 +526,7 @@ theorem traceL2_apply_ae (ψ : Ω.BoundaryPartition) {s : ℝ} {hs : 1 / 2 < s} 
         ((Ω.domainExtend s hs hs' t : RestrictionSpace s Ω.toOpens) : H^{s}(V))) :=
   Ω.ambientTraceL2_apply_ae ψ s _ hs hs'
 
-/-- `traceL2 1 t = Tr_Γ ι (E_1 t)` almost everywhere on `Γ` with the `L_2` function `Rd.toL2`, the
+/-- `traceL2 1 t = Tr_Γ 𝓛 (Ext_1 t)` almost everywhere on `Γ` with the `L_2` function `Rd.toL2`, the
 case `s = 1` of `Rd.BoundedLipschitzDomain.traceL2_apply_ae` (`Rd.sobolevToL2_one`). -/
 theorem traceL2_one_apply_ae (ψ : Ω.BoundaryPartition) (t : Ω.TraceSpace 1) :
     ((Ω.traceL2 1) t : V → ℂ) =ᵐ[Ω.surfaceMeasure] Ω.boundaryTrace ψ two_ne_top 2
@@ -553,7 +553,7 @@ noncomputable def boundaryTraceL2 (s : ℝ) (hs : 1 / 2 < s := by norm_num)
     (hs' : s < 3 / 2 := by norm_num) : RestrictionSpace s Ω.toOpens →L[ℂ] Ω.BoundaryL2 :=
   Ω.traceL2 s hs hs' ∘L Ω.domainTrace s hs hs'
 
-/-- **`γ^s_{L_2} u` is the boundary trace of `u`**: `γ^s_{L_2} u = Tr_Γ ι_s u` almost everywhere
+/-- **`γ^s_{L_2} u` is the boundary trace of `u`**: `γ^s_{L_2} u = Tr_Γ 𝓛_s u` almost everywhere
 on `Γ`, for every resolution of unity
 (`Rd.BoundedLipschitzDomain.boundaryTrace_domainExtend_domainTrace`). -/
 theorem boundaryTraceL2_apply_ae (ψ : Ω.BoundaryPartition) (s : ℝ)
@@ -574,7 +574,7 @@ theorem boundaryTraceL2_one_apply_ae (ψ : Ω.BoundaryPartition) (u : Ω.Sobolev
 
 /-- **`γ^s_{L_2} u` is the trace of `u` read in `H^s(V)`**: `γ^s_{L_2} u = T^s_Γ u`, that is
 `boundaryTraceL2 s u = ambientTraceL2 s u`, for every `u ∈ H^s(Ω)`; both are the boundary trace
-`Tr_Γ ι_s u` almost everywhere on `Γ` (`Rd.BoundedLipschitzDomain.boundaryTraceL2_apply_ae`,
+`Tr_Γ 𝓛_s u` almost everywhere on `Γ` (`Rd.BoundedLipschitzDomain.boundaryTraceL2_apply_ae`,
 `Rd.BoundedLipschitzDomain.ambientTraceL2_apply_ae`). -/
 theorem boundaryTraceL2_eq_ambientTraceL2 (s : ℝ) (u : RestrictionSpace s Ω.toOpens)
     (hs : 1 / 2 < s := by norm_num) (hs' : s < 3 / 2 := by norm_num) :

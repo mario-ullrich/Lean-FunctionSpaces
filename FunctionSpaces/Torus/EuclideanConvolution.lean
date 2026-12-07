@@ -316,9 +316,9 @@ theorem periodicEconvLp_apply_ae (hp : p ≠ ∞) {Φ : EuclideanSpace ℝ d →
   MemLp.coeFn_toLp
     (memLp_periodicEconv Fact.out hp hΦ (Lp.stronglyMeasurable f).measurable (Lp.memLp f))
 
-/-- **Sums of convolutions are pointwise sums**: for integrable kernels `K_j` on `ℝ^d`,
-`u_j ∈ L_p(𝕋^d)` and every finite set `s`, the class `∑_{j ∈ s} K_j ⋆ u_j` is represented by
-`t ↦ ∑_{j ∈ s} (K_j ⋆ u_j)(t)` (`Torus.periodicEconvLp_apply_ae`, Mathlib's
+/-- **Sums of convolutions are pointwise sums**: for integrable kernels `κ_j` on `ℝ^d`,
+`u_j ∈ L_p(𝕋^d)` and every finite set `s`, the class `∑_{j ∈ s} κ_j ⋆ u_j` is represented by
+`t ↦ ∑_{j ∈ s} (κ_j ⋆ u_j)(t)` (`Torus.periodicEconvLp_apply_ae`, Mathlib's
 `Lp.coeFn_fun_finsetSum`). -/
 theorem coeFn_sum_periodicEconvLp_ae (hp : p ≠ ∞) {ι : Type*} (s : Finset ι)
     {K : ι → EuclideanSpace ℝ d → ℂ} (hK : ∀ j, Integrable (K j))

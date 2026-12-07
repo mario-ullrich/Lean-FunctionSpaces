@@ -64,7 +64,7 @@ theorem convLp_congr (hp : p ≠ ∞) {K K' : V → ℂ} (hK : Integrable K μ) 
   subst h
   rfl
 
-/-- **Convolution is linear in the kernel**: `∑_i K_i ⋆ f = (∑_i K_i) ⋆ f` on `L_p`. -/
+/-- **Convolution is linear in the kernel**: `∑_i κ_i ⋆ f = (∑_i κ_i) ⋆ f` on `L_p`. -/
 theorem convLp_finsetSum_kernel (hp : p ≠ ∞) {ι : Type*} (s : Finset ι) {K : ι → V → ℂ}
     (hK : ∀ i, Integrable (K i) μ) (f : Lp ℂ p μ) :
     ∑ i ∈ s, convLp hp (hK i) f = convLp hp (integrable_finsetSum s fun i _ => hK i) f := by

@@ -260,10 +260,10 @@ theorem IsSmoothAtom.lintegral_enorm_le {K : ℕ} {d A : ℝ} (hd : 0 ≤ d) {j 
     exact ENNReal.ofReal_le_ofReal (ha.norm_le (mem_univ y))
   · rw [ENNReal.toReal_one, div_one, ENNReal.rpow_one]
 
-/-- **Convolution with a series of atoms, term by term**: for a continuous kernel `K` that
+/-- **Convolution with a series of atoms, term by term**: for a continuous kernel `κ` that
 vanishes outside `B̄(0, ρ)`, `ρ ≥ 0`, and smooth atoms `a_m` of level `j` centred at the cells
-with radius factor `d ≥ 0`, `K ⋆ (∑_m λ_m a_m) = ∑_m λ_m K ⋆ a_m` at every point. Near each
-point only finitely many atoms meet the support of `y ↦ K(x - y)`. -/
+with radius factor `d ≥ 0`, `κ ⋆ (∑_m λ_m a_m) = ∑_m λ_m κ ⋆ a_m` at every point. Near each
+point only finitely many atoms meet the support of `y ↦ κ(x - y)`. -/
 theorem conv_tsum_atom {K : V → ℂ} (hKc : Continuous K) {ρ : ℝ} (hρ : 0 ≤ ρ)
     (hKρ : ∀ y, ρ < ‖y‖ → K y = 0) {k : ℕ} {d A : ℝ} (hd : 0 ≤ d) {j : ℕ}
     (coef : (Fin (finrank ℝ V) → ℤ) → ℂ) {a : (Fin (finrank ℝ V) → ℤ) → V → ℂ}
@@ -295,7 +295,7 @@ theorem conv_tsum_atom {K : V → ℂ} (hKc : Continuous K) {ρ : ℝ} (hρ : 0 
 
 /-- **Convolution with a series of atoms, bounded term by term**: if `f = ∑_m λ_m a_m` almost
 everywhere, for smooth atoms `a_m` of level `j` centred at the cells with radius factor `d ≥ 0`,
-then `|K ⋆ f(x)| ≤ ∑_m |λ_m| |K ⋆ a_m(x)|` at every point, for a continuous kernel `K` that
+then `|κ ⋆ f(x)| ≤ ∑_m |λ_m| |κ ⋆ a_m(x)|` at every point, for a continuous kernel `κ` that
 vanishes outside `B̄(0, ρ)`, `ρ ≥ 0`. -/
 theorem enorm_conv_le_tsum_atom {K : V → ℂ} (hKc : Continuous K) {ρ : ℝ} (hρ : 0 ≤ ρ)
     (hKρ : ∀ y, ρ < ‖y‖ → K y = 0) {k : ℕ} {d A : ℝ} (hd : 0 ≤ d) {j : ℕ}
@@ -698,12 +698,12 @@ theorem tlLocalMeansNorm_le_tlCoeffNorm {L : ℕ} (hL : 1 ≤ L) (hp1 : 1 < p) (
 
 /-! ### Analysis -/
 
-/-- **Atomic decomposition with `L_1`-normalised coefficients**: for `L ≥ 1`, every order `K`,
+/-- **Atomic decomposition with `L_1`-normalised coefficients**: for `L ≥ 1`, every order `N`,
 `1 ≤ p < ∞` and `F ∈ L_p`, with `g_j = k_j ⋆ F`, the coefficients
 `λ_{j,m} = Rd.cellCoef 1 j g_j m = 2^(jn) ∫_{P_{j,m}} |g_j|` and the cell atoms
 `a_{j,m} = Rd.cellAtom 1 η_j j g_j m = λ_{j,m}⁻¹ η_j ⋆ (1_{P_{j,m}} g_j)` with exponent one
-satisfy: every `a_{j,m}` is a smooth atom on `V` of level `j` and order `K` with radius factor
-`2LR + n` and constant `Rd.LocalMeansBump.dualDerivConst L K`; `η_j ⋆ g_j = ∑_m λ_{j,m} a_{j,m}`
+satisfy: every `a_{j,m}` is a smooth atom on `V` of level `j` and order `N` with radius factor
+`2LR + n` and constant `Rd.LocalMeansBump.dualDerivConst L N`; `η_j ⋆ g_j = ∑_m λ_{j,m} a_{j,m}`
 at every point; and `∑_{j ≤ J} η_j ⋆ g_j → F` in `L_p`. -/
 theorem tl_atomic_decomposition {L : ℕ} (hL : 1 ≤ L) (K : ℕ) (hp : p ≠ ∞)
     (F : Lp ℂ p (volume : Measure V)) :

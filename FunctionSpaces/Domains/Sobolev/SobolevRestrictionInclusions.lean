@@ -72,7 +72,7 @@ theorem denseRange_sobolevInclusion (hts : t ≤ s) : DenseRange (sobolevInclusi
     exact ⟨ofSchwartz s w, sobolevInclusion_ofSchwartz hts w⟩)
 
 /-- **The `L_2` function of a Schwartz function** in `H^s(V)`, `s ≥ 0`, is the function itself:
-`ι_s w = w` in `L_2(V)`, since both have the tempered distribution `w`
+`𝓛_s w = w` in `L_2(V)`, since both have the tempered distribution `w`
 (`Rd.sobolevToL2_eq_of_toDistr_eq`; at `s = 1` this is `Rd.toL2_ofSchwartz`). -/
 theorem sobolevToL2_ofSchwartz (hs : 0 ≤ s) (w : 𝓢(V, ℂ)) :
     sobolevToL2 hs (ofSchwartz s w) = w.toLp 2 :=

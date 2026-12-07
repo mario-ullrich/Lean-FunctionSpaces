@@ -79,10 +79,10 @@ theorem are in [Triebel–Lizorkin spaces](TriebelLizorkin.md).
   `χ g + (∂_w χ) f = ∂_w (χ f)` on `O` (`Rd.HasWeakLineDeriv.mul_of_tsupport_subset`). On every
   compact `L ⊆ O`, smooth compactly supported functions approximate a locally integrable `f` and
   its weak derivatives in `L_1(L)` (`Rd.exists_tendsto_contDiff_of_hasWeakLineDeriv`). For a
-  `K`-Lipschitz map `Φ` that preserves Lebesgue measure and maps `U` into `O`,
+  `M`-Lipschitz map `Φ` that preserves Lebesgue measure and maps `U` into `O`,
   `∂_v (f ∘ Φ)(x) = ∑_i ⟪DΦ(x) v, e_i⟫ g_i(Φ x)` weakly on `U`
   (`Rd.HasWeakLineDeriv.comp_lipschitzWith`), with
-  `‖∑_i ⟪DΦ v, e_i⟫ h_i ∘ Φ‖_{L_p(U)} ≤ K ‖v‖ ∑_i ‖h_i‖_{L_p(O)}` for `1 ≤ p ≤ ∞`
+  `‖∑_i ⟪DΦ v, e_i⟫ h_i ∘ Φ‖_{L_p(U)} ≤ M ‖v‖ ∑_i ‖h_i‖_{L_p(O)}` for `1 ≤ p ≤ ∞`
   (`Rd.eLpNorm_sum_inner_fderiv_mul_comp_le`).
 * **Sobolev spaces.** For `m ∈ ℕ` and `1 ≤ p ≤ ∞`, `W^m_p(Ω)` consists of the `f ∈ L_p(Ω)` whose
   weak derivatives `∂^v f` of every order `k ≤ m` in all directions exist on `Ω` and lie in
@@ -118,8 +118,8 @@ theorem are in [Triebel–Lizorkin spaces](TriebelLizorkin.md).
   (`Rd.memSobolev_two_iff_exists_memApprox`). For `s ≥ 0`, every element `F` of the bundled
   space `H^{s}(V)` is an `L_2(V)` function `f ∈ F^s_{2,2}(V)` with
   `‖f‖_{F^s_{2,2}} ≤ (2 · 4^s)^{1/2} ‖F‖` (`Rd.exists_eq_toDistr_two`). The proof is
-  Plancherel's theorem: the convolution theorem `𝓕(K ⋆ f) = 𝓕K · 𝓕f` on `L_2(V)` for integrable
-  `K` (`Rd.fourier_convLp`), and, at every frequency, at most two Littlewood–Paley blocks whose
+  Plancherel's theorem: the convolution theorem `𝓕(κ ⋆ f) = 𝓕κ · 𝓕f` on `L_2(V)` for integrable
+  `κ` (`Rd.fourier_convLp`), and, at every frequency, at most two Littlewood–Paley blocks whose
   Fourier transforms add up to `1` (`Rd.exists_fourier_lpBlockKernel_window`), so that
   `∑_j 2^(2js) |𝓕ψ_j(ξ)|² ≤ 2 · 4^s ⟨ξ⟩^{2s}` and `⟨ξ⟩^{2s} ≤ 2 · 5^s ∑_j 2^(2js) |𝓕ψ_j(ξ)|²`
   (`Rd.tsum_dyadicWeight_fourier_lpBlockKernel_sq_le`, `Rd.ofReal_besselWeight_sq_le_tsum`).
@@ -140,9 +140,9 @@ theorem are in [Triebel–Lizorkin spaces](TriebelLizorkin.md).
   sequence `f_n ∈ L_2(V)` with weak derivatives `∂_{e_i} f_n ∈ L_2(V)` along an orthonormal
   basis `(e_i)` and `‖f_n‖_2² + ∑_i ‖∂_{e_i} f_n‖_2² ≤ M²`
   (`Rd.exists_subseq_tendsto_restr_of_hasWeakLineDeriv`). The proof truncates in frequency:
-  cutting `𝓕F` off to the ball `|ξ| ≤ K` changes `F` by at most `K⁻¹ ‖F‖_{H^1}` in `L_2(V)`
-  (`Rd.norm_toL2_sub_truncL2_le`); the truncated functions are bounded by `|B_K|^{1/2}` and
-  Lipschitz with constant `2πK |B_K|^{1/2}` on `V` for `‖F‖_{H^1} ≤ 1`
+  cutting `𝓕F` off to the ball `|ξ| ≤ R` changes `F` by at most `R⁻¹ ‖F‖_{H^1}` in `L_2(V)`
+  (`Rd.norm_toL2_sub_truncL2_le`); the truncated functions are bounded by `|B_R|^{1/2}` and
+  Lipschitz with constant `2πR |B_R|^{1/2}` on `V` for `‖F‖_{H^1} ≤ 1`
   (`Rd.norm_fourierInv_indicator_le`, `Rd.lipschitzWith_fourierInv_indicator`), so the
   Arzelà–Ascoli theorem on the compact closure of `Ω` (`Rd.totallyBounded_setOf_lipschitzWith`)
   makes the truncated operators compact (`Rd.isCompactOperator_restr_truncL2`). On the way, the
@@ -151,24 +151,24 @@ theorem are in [Triebel–Lizorkin spaces](TriebelLizorkin.md).
 * **The scale of Sobolev spaces.** For every real `s`, Mathlib's `H^s(V)` lies in `H^t(V)` for
   `t ≤ s`, by an inclusion of norm at most `1` that keeps the distribution
   (`Rd.sobolevInclusion`, `Rd.toDistr_sobolevInclusion`, `Rd.norm_sobolevInclusion_apply_le`); for
-  `s ≥ 0` every `U ∈ H^s(V)` is an `L_2(V)` function `ι_s U` with `‖ι_s U‖_2 ≤ ‖U‖`
-  (`Rd.sobolevToL2`, `Rd.toTemperedDistribution_sobolevToL2`), `ι_0` is an isometry of `H^0(V)`
+  `s ≥ 0` every `U ∈ H^s(V)` is an `L_2(V)` function `𝓛_s U` with `‖𝓛_s U‖_2 ≤ ‖U‖`
+  (`Rd.sobolevToL2`, `Rd.toTemperedDistribution_sobolevToL2`), `𝓛_0` is an isometry of `H^0(V)`
   onto `L_2(V)` (`Rd.norm_sobolevToL2_zero`, `Rd.sobolevToL2_zero_surjective`), and `∂_v` is a
   bounded operator `H^{s+1}(V) → H^s(V)` of norm at most `2π ‖v‖` (`Rd.sobolevLineDeriv`,
   `Rd.toDistr_sobolevLineDeriv`). For every orthonormal basis `(e_i)` of `V`,
   `(2π)² ‖U‖²_{H^{s+1}} = (2π)² ‖U‖²_{H^s} + ∑_i ‖∂_{e_i} U‖²_{H^s}`
-  (`Rd.sq_norm_eq_add_sum_sobolevLineDeriv`). For an integrable `K`, convolution `U ↦ K ⋆ U` is
-  a bounded operator on `H^s(V)` with `J_s (K ⋆ U) = K ⋆ J_s U` (`Rd.sobolevConv`,
-  `Rd.toLp_sobolevConv`), for `s ≥ 0` with `ι_s (K ⋆ U) = K ⋆ ι_s U`
+  (`Rd.sq_norm_eq_add_sum_sobolevLineDeriv`). For an integrable `κ`, convolution `U ↦ κ ⋆ U` is
+  a bounded operator on `H^s(V)` with `J_s (κ ⋆ U) = κ ⋆ J_s U` (`Rd.sobolevConv`,
+  `Rd.toLp_sobolevConv`), for `s ≥ 0` with `𝓛_s (κ ⋆ U) = κ ⋆ 𝓛_s U`
   (`Rd.sobolevToL2_sobolevConv`), and for an integrable `η` with `∫ η = 1` the dilates satisfy
   `η_c ⋆ U → U` in `H^s(V)` as `c → ∞` (`Rd.tendsto_sobolevConv_dilate`). Each map is a Fourier
   multiplier between the `L_2` functions `J_s U`, with the symbols `⟨ξ⟩^{t-s}`,
   `2πi ⟪ξ, v⟫ ⟨ξ⟩^{-1}` and `𝓕K`. For `0 < s < r`,
   `H^s(V) = B^s_{2,2}(V)` by the moduli of order `r`, with explicit constants in both directions:
-  `‖ι_s U‖_2 + ‖(2^{ks} ω_r(ι_s U, 2^{-k})_2)_k‖_{ℓ_2} ≤ C ‖U‖` and conversely
+  `‖𝓛_s U‖_2 + ‖(2^{ks} ω_r(𝓛_s U, 2^{-k})_2)_k‖_{ℓ_2} ≤ C ‖U‖` and conversely
   (`Rd.modNorm_sobolevToL2_le`, `Rd.enorm_le_modNorm_sobolevToL2`,
   `Rd.exists_sobolevToL2_eq_of_modNorm_lt_top`); with the pointwise multiplier theorem, for
-  `s ≥ 0` and a smooth real `χ` with compact support, `χ ι_s U = ι_s W` for some `W ∈ H^s(V)`
+  `s ≥ 0` and a smooth real `χ` with compact support, `χ 𝓛_s U = 𝓛_s W` for some `W ∈ H^s(V)`
   (`Rd.exists_sobolevToL2_eq_mulLp`), and for `s > 1/2` the `ℓ_1` quantity of
   smoothness `1/2`, the one that bounds traces, is at most `‖(2^{-k(s-1/2)})_k‖_{ℓ_2}` times the
   `ℓ_2` quantity of smoothness `s` (`Rd.modNorm_half_one_le_of_lt`).
@@ -190,8 +190,8 @@ theorem are in [Triebel–Lizorkin spaces](TriebelLizorkin.md).
   `∂^w (G_c) = c^k (∂^w G)_c` for the dilation `G_c(x) = c^n G(cx)`
   (`Rd.iteratedLineDerivOp_schwartzDilate`).
 * **Divergence kernels.** Let `(e_i)` be an orthonormal basis of `V`, `n = dim V`, and
-  `m_c(x) = c^n m(c x)`. For every smooth `m`, `m_2 - m = ∑_i ∂_{e_i} K_i` with the divergence
-  kernels `K_i(x) = ⟪e_i, x⟫ ∫_1^2 t⁻¹ m_t(x) dt` (`Rd.divergenceKernel`,
+  `m_c(x) = c^n m(c x)`. For every smooth `m`, `m_2 - m = ∑_i ∂_{e_i} κ_i` with the divergence
+  kernels `κ_i(x) = ⟪e_i, x⟫ ∫_1^2 t⁻¹ m_t(x) dt` (`Rd.divergenceKernel`,
   `Rd.dilationAverage_eq_integral_inv_mul`, `Rd.sum_fderiv_divergenceKernel`), by Euler's identity
   `d/ds m_{e^s}(x) = n m_{e^s}(x) + D(m_{e^s})(x) x` (`Rd.hasDerivAt_dilate_exp`). The kernels
   are smooth, since parametric integrals of smooth functions are smooth
@@ -207,7 +207,7 @@ theorem are in [Triebel–Lizorkin spaces](TriebelLizorkin.md).
   constants in both directions. If the weak derivatives
   `g_α = ∂_{e_{α_0}} ⋯ ∂_{e_{α_{m-1}}} f` along the orthonormal basis `e` of `Rd.gridBasis` lie in
   `L_p(V)` for all multi-indices `α`, then
-  `‖f‖_{F^m_{p,2}} ≤ ‖Φ‖_1 ‖f‖_p + 2^m ∑_α K_{V,p,α} ‖g_α‖_p`
+  `‖f‖_{F^m_{p,2}} ≤ ‖Φ‖_1 ‖f‖_p + 2^m ∑_α C̃_{V,p,α} ‖g_α‖_p`
   (`Rd.triebelLizorkinNorm_le_of_hasWeakLineDeriv`, `Rd.sobolevToTLConst`); if
   `f ∈ F^k_{p,2}(V)`, then for all directions `w ∈ V^k` the weak derivative `∂^w f` is a
   function `g ∈ L_p(V)` with `‖g‖_p ≤ C_{V,p,w} ‖f‖_{F^k_{p,2}}`
@@ -227,37 +227,37 @@ theorem are in [Triebel–Lizorkin spaces](TriebelLizorkin.md).
 * **Sobolev and Besov embeddings.** Let `n = dim V`, `1 ≤ p ≤ r ≤ ∞`, `p < ∞`,
   `α = n(1/p - 1/r)` (`nikolskiiExponent`) and `1 ≤ q ≤ ∞`. The blocks `ψ_j ⋆ f` of
   `f ∈ L_p(V)` are continuous (`Rd.continuous_blockFun`) and satisfy the Nikolskii inequality
-  `‖ψ_j ⋆ f‖_r ≤ N_p^(1-p/r) 2^(jα) ‖ψ_j ⋆ f‖_p` (`Rd.eLpNorm_blockFun_le_nikolskii`,
+  `‖ψ_j ⋆ f‖_r ≤ Λ_p^(1-p/r) 2^(jα) ‖ψ_j ⋆ f‖_p` (`Rd.eLpNorm_blockFun_le_nikolskii`,
   `Rd.nikolskiiBlockConst`). For `s > α`, every `f ∈ B^s_{p,q}` has a representative `g ∈ L_r(V)`
-  with `‖g‖_r ≤ K_{V,p,r,s} ‖(2^(js) ‖ψ_j ⋆ f‖_p)_j‖_{ℓ_q}`
+  with `‖g‖_r ≤ C̃_{V,p,r,s} ‖(2^(js) ‖ψ_j ⋆ f‖_p)_j‖_{ℓ_q}`
   (`Rd.exists_memLp_ae_eq_of_memApprox`, `Rd.besovEmbeddingConst`); for `s > n/p` it has a
   bounded continuous representative with the same bound for `r = ∞`
   (`Rd.exists_boundedContinuous_ae_eq_of_memApprox`). For `dim V ≥ 1`, `1 < p < ∞` and
   `f ∈ L_p(V)` whose weak derivatives `g_α` of order `m` along the basis of `Rd.gridBasis` lie
-  in `L_p(V)`, put `M_f = ‖Φ‖_1 ‖f‖_p + 2^m ∑_α K_α ‖g_α‖_p` (`Rd.sobolevToTLConst`). If
-  `m > n(1/p - 1/r)`, `f` has a representative `u ∈ L_r(V)` with `‖u‖_r ≤ K_{V,p,r,m} M_f`
+  in `L_p(V)`, put `M_f = ‖Φ‖_1 ‖f‖_p + 2^m ∑_α C̃_α ‖g_α‖_p` (`Rd.sobolevToTLConst`). If
+  `m > n(1/p - 1/r)`, `f` has a representative `u ∈ L_r(V)` with `‖u‖_r ≤ C̃_{V,p,r,m} M_f`
   (`Rd.exists_memLp_ae_eq_of_hasWeakLineDeriv`); if `m > n/p`, a bounded continuous one with
-  `sup |a| ≤ K_{V,p,∞,m} M_f` (`Rd.exists_boundedContinuous_ae_eq_of_hasWeakLineDeriv`). In
+  `sup |a| ≤ C̃_{V,p,∞,m} M_f` (`Rd.exists_boundedContinuous_ae_eq_of_hasWeakLineDeriv`). In
   particular every `f ∈ W^m_p(V)` has these representatives
   (`Rd.exists_memLp_ae_eq_of_memSobolevW`, `Rd.exists_boundedContinuous_ae_eq_of_memSobolevW`).
   The constants are named formulas in norms and Schwartz seminorms of fixed kernels, proved
   finite (`Rd.besovEmbeddingConst_ne_top`, `Rd.sobolevToTLConst_ne_top`).
 * **The critical Sobolev embedding.** Let `dim V = n ≥ 1`, `1 ≤ p₀ < p₁ < ∞`, `θ = p₀/p₁` and
   `α = n(1/p₀ - 1/p₁)`. At every point, `∑_j 2^(js₁) |(ψ_j ⋆ f)(x)|` with `s₀ - s₁ = α` is at most
-  `c G(x)^θ (N_{p₀} ‖(2^(js₀) ‖ψ_j ⋆ f‖_{p₀})_j‖_{ℓ_∞})^(1-θ)` with
+  `c G(x)^θ (Λ_{p₀} ‖(2^(js₀) ‖ψ_j ⋆ f‖_{p₀})_j‖_{ℓ_∞})^(1-θ)` with
   `G(x) = sup_j 2^(js₀) |(ψ_j ⋆ f)(x)|`
   (`Rd.tsum_dyadicWeight_enorm_blockFun_le`), by the interpolation inequality for dyadic suprema
   (`ENNReal.tsum_dyadicWeight_mul_le_iSup`) and the Nikolskii inequality; integrated, its `L_{p₁}`
-  norm is at most `K_{V,p₀,p₁} ‖f‖_{F^{s₀}_{p₀,∞}}`
+  norm is at most `C̃_{V,p₀,p₁} ‖f‖_{F^{s₀}_{p₀,∞}}`
   (`Rd.eLpNorm_tsum_dyadicWeight_enorm_blockFun_le`,
   `Rd.criticalEmbeddingConst`). Hence every `f ∈ F^α_{p₀,q}`, `1 ≤ q ≤ ∞`, has a representative
-  `g ∈ L_{p₁}(V)` with `‖g‖_{p₁} ≤ K_{V,p₀,p₁} ‖f‖_{F^α_{p₀,∞}}`
+  `g ∈ L_{p₁}(V)` with `‖g‖_{p₁} ≤ C̃_{V,p₀,p₁} ‖f‖_{F^α_{p₀,∞}}`
   (`Rd.exists_memLp_ae_eq_of_triebelLizorkinNorm_lt_top`,
   `Rd.exists_memLp_ae_eq_of_memTriebelLizorkin`),
   for `p₀ = 1` as well, and Jawerth's embedding `F^{s₀}_{p₀,∞} ↪ F^{s₁}_{p₁,q}` holds for `s₁ ≥ 0`
   and every `q` (`Rd.exists_triebelLizorkinNorm_le_of_nikolskiiExponent`). For `1 < p < ∞`, `r < ∞`
   and `m = n(1/p - 1/r) ≥ 1`, `f` with weak derivatives `g_α ∈ L_p(V)` of order `m` has a
-  representative `u ∈ L_r(V)` with `‖u‖_r ≤ K_{V,p,r} M_f`
+  representative `u ∈ L_r(V)` with `‖u‖_r ≤ C̃_{V,p,r} M_f`
   (`Rd.exists_memLp_ae_eq_of_hasWeakLineDeriv_of_eq`), and `W^m_p(V) ↪ L_r(V)` for every
   `p ≤ r < ∞` with `n(1/p - 1/r) ≤ m` (`Rd.exists_memLp_ae_eq_of_memSobolevW_of_le`,
   `Rd.exists_memLp_ae_eq_of_memSobolevW_of_eq`).
@@ -282,16 +282,16 @@ theorem are in [Triebel–Lizorkin spaces](TriebelLizorkin.md).
   `T` a continuous linear map of the Schwartz space, then `(T G_j)` is a uniform Schwartz family
   (`Rd.IsUniformSchwartz.exists_map`), in particular for `T = 𝓕⁻¹`. Let `ω̂` be a Schwartz
   function vanishing outside the annulus `{a ≤ ‖ζ‖ ≤ b}`, `a > 0`, and `σ` real. The Bessel
-  kernels `K_j = 𝓕⁻¹[(2^{-2j} + ‖ζ‖²)^{σ/2} ω̂]` (`Rd.besselKernelFamily`) form a uniform
+  kernels `κ_j = 𝓕⁻¹[(2^{-2j} + ‖ζ‖²)^{σ/2} ω̂]` (`Rd.besselKernelFamily`) form a uniform
   Schwartz family (`Rd.exists_isUniformSchwartz_besselKernelFamily`), because the shifted
   symbols `(ε + ‖ζ‖²)^{σ/2}` have derivatives bounded on the annulus uniformly in `ε ∈ (0, 1]`
   (`Rd.exists_norm_iteratedFDeriv_besselSymbol_le`). For every Schwartz `ω` with `𝓕ω = ω̂`,
   the Bessel potential on Schwartz functions, the Fourier multiplier with Mathlib's Bessel symbol
-  `⟨ξ⟩^σ` (`Rd.besselSchwartz`), maps the dilate `ω_{2^j}` to `2^{jσ} (K_j)_{2^j}`
+  `⟨ξ⟩^σ` (`Rd.besselSchwartz`), maps the dilate `ω_{2^j}` to `2^{jσ} (κ_j)_{2^j}`
   (`Rd.besselSchwartz_schwartzDilate`), and so does Mathlib's Bessel potential on tempered
   distributions (`Rd.besselPotential_schwartzDilate`); this identity needs no annulus. For
   `b = 2^N a`
-  the dilates `((K_j)_{2^j})_j` form a Calderón–Zygmund family with overlap
+  the dilates `((κ_j)_{2^j})_j` form a Calderón–Zygmund family with overlap
   `(N + 1) (max((a²)^{σ/2}, (1 + b²)^{σ/2}) sup |ω̂|)²` (`Rd.besselOverlap`) and a finite
   Hörmander constant (`Rd.exists_isCZFamily_besselKernelFamily`); the seminorm bounds and the
   Hörmander constant are existential. The Fourier transforms of `ψ_1`, of `Φ - δ_{1/2} Φ` and
@@ -344,9 +344,9 @@ theorem are in [Triebel–Lizorkin spaces](TriebelLizorkin.md).
   (`Rd.hasSymbolGrowth_besselWeight`, from the derivative bounds for powers of the Japanese
   bracket mirrored from TauCeti), `⟪ξ, v⟫` one of order `1` and `‖ξ‖²` one of order `2`. For a
   symbol `m` of order `σ` and a Schwartz `ω̂` vanishing outside an annulus `{a ≤ ‖ζ‖ ≤ b}`,
-  `a > 0`, the kernels `K_j = 𝓕⁻¹[2^{-jσ} m(2^j ·) ω̂]` are uniformly Schwartz
+  `a > 0`, the kernels `κ_j = 𝓕⁻¹[2^{-jσ} m(2^j ·) ω̂]` are uniformly Schwartz
   (`Rd.HasSymbolGrowth.exists_isUniformSchwartz_symbolKernelFamily`), and
-  `m(D) ω_{2^j} = 2^{jσ} (K_j)_{2^j}` with `ω = 𝓕⁻¹ ω̂` (`Rd.fourierMultiplierCLM_schwartzDilate`);
+  `m(D) ω_{2^j} = 2^{jσ} (κ_j)_{2^j}` with `ω = 𝓕⁻¹ ω̂` (`Rd.fourierMultiplierCLM_schwartzDilate`);
   in particular `m(D) ψ̃_j = 2^{jσ} (G_j)_{2^j}` for the synthesis kernels with a uniform family
   `(G_j)` (`Rd.HasSymbolGrowth.exists_isUniformSchwartz_dualLpBlockKernelS`). Convolutions with the
   dilates of a uniform family lie below the maximal function, uniformly in `j`
@@ -424,7 +424,7 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | Fourier multipliers of `L_2` functions, Bessel weights of nonpositive order as multipliers, the inclusions `H^s ⊆ H^t` for `t ≤ s` of norm at most `1`, the `L_2` functions of `H^s` for `s ≥ 0`, isometric and onto `L_2` for `s = 0`; for `s ≥ 0` an `L_2` function lies in `H^s` as a tempered distribution iff it is the `L_2` function of an element; the derivatives `H^{s+1} → H^s` of norm at most `2π ‖v‖`, the norm recursion `(2π)² ‖U‖²_{s+1} = (2π)² ‖U‖²_s + ∑_i ‖∂_{e_i} U‖²_s`, and convolution with integrable kernels and mollification, for every real `s` | ✅ | ✗ | `Rd/Sobolev/SobolevScale` |
 | `H^s = B^s_{2,2}` by the moduli of order `r`, `0 < s < r`, with explicit constants in both directions, `L_2` functions of finite Besov quantity as elements of `H^s`, smooth cut-offs in `H^s` for `s ≥ 0`, the quantity of `B^{1/2}_{p,1}` below that of `B^s_{p,2}` for `s > 1/2`, `1 ≤ p ≤ ∞`, and the trace hypothesis for `H^s`, `1/2 < s < 2` | ✅ | ✗ | `Rd/Sobolev/SobolevTwoDifferences` |
 | Fourier transforms of iterated derivatives, the derivative symbols and kernels, the block `ψ_1` as a sum of derivatives of order `m`, and the Calderón–Zygmund families of the dilated derivative kernels and of the rescaled derivatives `2^{-jk} ∂^w ψ̃_j` of the synthesis kernels | ✅ | ✗ | `Rd/Sobolev/DerivativeKernels` |
-| Smoothness of parametric integrals, the dilation identity `m_2 - m = ∑_i ∂_{e_i} K_i` with the divergence kernels `K_i(x) = ⟪e_i, x⟫ ∫_1^2 t⁻¹ m_t(x) dt`, their supports and those of dyadic dilates, mean zero, the local means kernels as dilation differences `k_{j+1} = (m_2 - m)_{2^j}`, and the Calderón–Zygmund families of the dilates of mean-zero Schwartz functions | ✅ | ✗ | `Rd/Sobolev/DivergenceKernels` |
+| Smoothness of parametric integrals, the dilation identity `m_2 - m = ∑_i ∂_{e_i} κ_i` with the divergence kernels `κ_i(x) = ⟪e_i, x⟫ ∫_1^2 t⁻¹ m_t(x) dt`, their supports and those of dyadic dilates, mean zero, the local means kernels as dilation differences `k_{j+1} = (m_2 - m)_{2^j}`, and the Calderón–Zygmund families of the dilates of mean-zero Schwartz functions | ✅ | ✗ | `Rd/Sobolev/DivergenceKernels` |
 | `W^m_p = F^m_{p,2}` for `1 < p < ∞` with named constants in both directions: the blocks as convolutions with the weak derivatives, convergent synthesis sums, the derivatives of the reproducing sums and their limit, the Besov sandwich `B^m_{p,min(p,2)} ⊆ W^m_p ⊆ B^m_{p,max(p,2)}` and `W^m_2 = B^m_{2,2}` for `m ≥ 1` | ✅ | ✗ | `Rd/Sobolev/SobolevTriebelLizorkin` |
 | Continuity of convolutions of integrable bounded kernels with `L_p` functions, the Nikolskii inequality for the Littlewood–Paley blocks, almost everywhere convergence of the block series, the Besov embeddings into `L_r` for `s > n(1/p - 1/r)` and into bounded continuous functions for `s > n/p`, and the Sobolev embeddings `W^m_p ↪ L_r` and `W^m_p ↪ C_b` with named constants | ✅ | ✗ | `Rd/Sobolev/SobolevEmbedding` |
 | The Nikolskii inequality in supremum form, the pointwise and the integrated bound of the weighted blocks, `F^{n(1/p₀ - 1/p₁)}_{p₀,q} ↪ L_{p₁}`, Jawerth's embedding `F^{s₀}_{p₀,∞} ↪ F^{s₁}_{p₁,q}` and the critical Sobolev embedding `W^m_p ↪ L_r` for `1/r = 1/p - m/n` with named constants | ✅ | ✗ | `Rd/Sobolev/CriticalSobolevEmbedding` |
@@ -436,7 +436,7 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | Even Fourier multipliers, among them Mathlib's Bessel potential, commuting with translations and reflections of Schwartz functions and with convolutions, the Bessel kernels of the Littlewood–Paley kernels, `H^{s,p} ∩ L_p = F^s_{p,2}` for real `s`, `H^{s,p} = F^s_{p,2}` for `s ≥ 0` and `W^m_p = H^{m,p}` for `1 < p < ∞`, with existential constants | ✅ | ✗ | `Rd/BesselPotentials/BesselPotentialLifting` |
 | `H^{s,p} ↪ L_r` for `1 < p ≤ r < ∞` and `s ≥ n(1/p - 1/r)`, also in Mathlib's bundled space | ✅ | ✗ | `Rd/BesselPotentials/BesselPotentialEmbedding` |
 | `H^{s,p} = F^s_{p,2}` for tempered distributions and every real `s`, `1 < p < ∞`, with existential constants, also in Mathlib's bundled space; the blocks of `J_s u` and convergent synthesis sums of `L_p` families | ✅ | ✗ | `Rd/BesselPotentials/BesselPotentialDistributions` |
-| Derivative bounds for powers of the Japanese bracket (mirrored from TauCeti), symbols of order `σ` between the Schwartz functions and the functions of temperate growth, their algebra, the Bessel weight, `⟪ξ, v⟫` and `‖ξ‖²` as symbols, rescaled symbols on annuli, the uniformly Schwartz symbol kernels with `m(D) ω_{2^j} = 2^{jσ} (K_j)_{2^j}`, and the maximal bound of convolutions with dilates of uniform families | ✅ | ✗ | `Rd/FourierMultipliers/SymbolKernels` |
+| Derivative bounds for powers of the Japanese bracket (mirrored from TauCeti), symbols of order `σ` between the Schwartz functions and the functions of temperate growth, their algebra, the Bessel weight, `⟪ξ, v⟫` and `‖ξ‖²` as symbols, rescaled symbols on annuli, the uniformly Schwartz symbol kernels with `m(D) ω_{2^j} = 2^{jσ} (κ_j)_{2^j}`, and the maximal bound of convolutions with dilates of uniform families | ✅ | ✗ | `Rd/FourierMultipliers/SymbolKernels` |
 | The blocks of `m(D) u` as convolutions of the blocks of `u`, and symbols of order `σ` as maps from `F^s_{p,q}` to `F^{s-σ}_{p,q}` of tempered distributions for every real `s`, `1 < p < ∞`, `1 < q ≤ ∞`, also on `L_p` | ✅ | ✗ | `Rd/FourierMultipliers/TriebelLizorkinMultipliers` |
 | Mihlin's theorem on `L_p`, `1 < p < ∞`, for symbols of order `0`, and the multiplier as a bounded operator on `L_p` | ✅ | ✗ | `Rd/FourierMultipliers/MihlinMultipliers` |
 | Symbols of order `σ` from `H^{s,p}` to `H^{s-σ,p}` for `1 < p < ∞`, `H^{s,p} ⊆ H^{s',p}`, derivatives and the Laplacian on `H^{s,p}`, `J_2 = 1 - (2π)^{-2} Δ`, the derivative characterisation of `H^{s+1,p}` (mirrored from TauCeti), and the lifting property of `J_σ` on `F^s_{p,q}` for `1 < q ≤ ∞` | ✅ | ✗ | `Rd/FourierMultipliers/BesselPotentialMultipliers` |

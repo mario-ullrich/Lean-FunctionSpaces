@@ -181,7 +181,7 @@ theorem qiWindow_subset (r k i : ℕ) :
   Icc_subset_Icc (div_le_div_of_nonneg_right (natCast_add_one_sub_le i r) (by positivity)) le_rfl
 
 /-- **The local error of the quasi-interpolant**: for every polynomial `T` of degree `< r`,
-`‖g - Q_k g‖_{L_p(I_{k,i})} ≤ (1 + r M_N C_b r M²) ‖g - T‖_{L_p(W_i)}`. -/
+`‖g - Q_k g‖_{L_p(I_{k,i})} ≤ (1 + r ‖M_r‖_∞ C_b r M²) ‖g - T‖_{L_p(W_i)}`. -/
 theorem eLpNorm_sub_qiPieces_le {r : ℕ} (hr : 1 ≤ r) {Cb : ℝ≥0∞}
     (hCb : ∀ R ∈ degreeLT ℂ r, ∀ j : ℕ,
       ‖bcoord hr R j‖ₑ ≤ Cb * eLpNorm (polyFun R) p (volume.restrict (Icc 0 1)))
@@ -222,8 +222,8 @@ theorem eLpNorm_sub_qiPieces_le {r : ℕ} (hr : 1 ≤ r) {Cb : ℝ≥0∞}
 /-- **Summing the local errors of the quasi-interpolant**: let `F` be measurable and integrable on
 the intervals `I_{k,m}`, `m < N`, and let `s ⊆ {0, …, N - 1}`. If on the window `W_i` of every
 `i ∈ s` some polynomial `T` of degree `< r` has `‖F - T‖_{L_p(W_i)}^p ≤ ∫_{W_i} H`, then
-`∑_{i ∈ s} ‖F - Q_k F‖_{L_p(I_{k,i})}^p ≤ C_q^p r ∫ H` with `C_q = 1 + r M_N C_b r M²`, since the
-windows overlap at most `r` times (`Interval.sum_lintegral_window_le`). -/
+`∑_{i ∈ s} ‖F - Q_k F‖_{L_p(I_{k,i})}^p ≤ C_q^p r ∫ H` with `C_q = 1 + r ‖M_r‖_∞ C_b r M²`,
+since the windows overlap at most `r` times (`Interval.sum_lintegral_window_le`). -/
 theorem sum_eLpNorm_sub_qiPieces_le {r : ℕ} (hr : 1 ≤ r) {Cb : ℝ≥0∞}
     (hCb : ∀ R ∈ degreeLT ℂ r, ∀ j : ℕ,
       ‖bcoord hr R j‖ₑ ≤ Cb * eLpNorm (polyFun R) p (volume.restrict (Icc 0 1)))

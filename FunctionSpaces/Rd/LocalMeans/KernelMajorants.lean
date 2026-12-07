@@ -36,10 +36,10 @@ spaces. Every constant is explicit.
   `ψ_j ⋆ η_i = ψ_j ⋆ (η_i - μ_{2^(j-2)} ⋆ η_i)`, and `η_i - μ_{2^(j-2)} ⋆ η_i` averages
   differences of `η_i` with short steps; the remaining cases use the small support of `η_i`.
 
-Both bounds have the shape `|K(y)| ≤ C c_{ji} 2^(mn) (1 + 2^m ‖y‖)^(-N)` with `m = min(i, j)` and
+Both bounds have the shape `|κ(y)| ≤ C c_{ji} 2^(mn) (1 + 2^m ‖y‖)^(-N)` with `m = min(i, j)` and
 `c_{ji} = 1` for `i > j`; for `i ≤ j`, `c_{ji} = 2^(-(j-i)L)` for `k_j ⋆ Θ_i` and
 `c_{ji} = 2^(-(j-i)L')` for `ψ_j ⋆ η_i`, with the free order `L'` of the moment kernel of `Φ`.
-Such kernels act below the Hardy–Littlewood maximal function: `|K ⋆ h(x)| ≤ C_{n,N} C M|h|(x)`
+Such kernels act below the Hardy–Littlewood maximal function: `|κ ⋆ h(x)| ≤ C_{n,N} C M|h|(x)`
 for every function `h` (`Rd.enorm_conv_le_maximalFunction_of_decay`).
 -/
 
@@ -1450,8 +1450,8 @@ end LocalMeansBump
 
 /-! ### Maximal function bounds of convolutions -/
 
-/-- **Convolutions under a Peetre majorant**: if `|K(y)| ≤ C 2^(mn) (1 + 2^m ‖y‖)^(-N)` almost
-everywhere with `C < ∞` and `N > n`, then `|K ⋆ h(x)| ≤ C_{n,N} C M|h|(x)` for every function
+/-- **Convolutions under a Peetre majorant**: if `|κ(y)| ≤ C 2^(mn) (1 + 2^m ‖y‖)^(-N)` almost
+everywhere with `C < ∞` and `N > n`, then `|κ ⋆ h(x)| ≤ C_{n,N} C M|h|(x)` for every function
 `h` and every `x`, with `C_{n,N} = Rd.decayMaximalConst V N`. -/
 theorem enorm_conv_le_maximalFunction_of_decay {N m : ℕ} (hN : finrank ℝ V < N) {C : ℝ≥0∞}
     (hC : C ≠ ∞) {K : V → ℂ}

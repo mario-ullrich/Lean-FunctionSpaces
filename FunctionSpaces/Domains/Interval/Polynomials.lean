@@ -19,9 +19,9 @@ The polynomials of degree `< r` with complex coefficients, `Polynomial.degreeLT 
 at real points (`Interval.polyFun`), form a space of dimension `r` (`Interval.finrank_degreeLT`,
 from Mathlib's monomial basis `Polynomial.degreeLT.basis`).  On such a space all norms are
 equivalent, and with an affine change of variables this gives the **Nikolskii inequality for
-polynomials on intervals** (`Interval.enorm_polyFun_le`): for `1 ≤ p < ∞` there is `K` with
+polynomials on intervals** (`Interval.enorm_polyFun_le`): for `1 ≤ p < ∞` there is `C̃` with
 
-`|P(x)| ≤ K L^(-1/p) ‖P‖_{L_p[u, u + L]}`   for `x ∈ [u, u + 2L]`, `P` of degree `< r`
+`|P(x)| ≤ C̃ L^(-1/p) ‖P‖_{L_p[u, u + L]}`   for `x ∈ [u, u + 2L]`, `P` of degree `< r`
 
 (`Interval.NikolskiiBound`).  The bound reaches the doubled interval, so that one piece of a
 piecewise polynomial also controls its values on the neighbouring interval.
@@ -30,7 +30,7 @@ The equivalence of norms is Mathlib's `LinearMap.injective_iff_antilipschitz` fo
 map from the coefficients to `L_p[α, β]` (a nonzero polynomial has only finitely many zeros,
 `Polynomial.eq_zero_of_infinite_isRoot`). In coordinates every linear map `Φ` of the polynomials
 of degree `< r` into themselves is a linear map of `ℂ^r`, so
-`|Φ P(x)| ≤ K ‖P‖_{L_p[α, β]}` for `x ∈ [0, 1]` (`Interval.exists_enorm_linearMap_le_eLpNorm`);
+`|Φ P(x)| ≤ C̃_Φ ‖P‖_{L_p[α, β]}` for `x ∈ [0, 1]` (`Interval.exists_enorm_linearMap_le_eLpNorm`);
 `Φ = id` is the equivalence of norms (`Interval.exists_enorm_le_eLpNorm`).
 -/
 
@@ -175,9 +175,9 @@ theorem norm_polyFun_degreeLTEquiv_symm_le (r : ℕ) (c : Fin r → ℂ) {x : �
 
 /-- **Linear maps of polynomials are bounded by the norm**: let `Φ` be a linear map of the
 polynomials that preserves the degree bound `< r`, and `[α, β]` an interval of positive length.
-There is `K` with `|Φ P(x)| ≤ K ‖P‖_{L_p[α, β]}` for all `x ∈ [0, 1]` and `P` of degree `< r`. In
-coordinates `Φ` is a linear map of `ℂ^r`, hence bounded, and the coordinates are bounded by the
-`L_p` norm, since `coeffToLp` is injective on a space of finite dimension. -/
+There is `C̃_Φ` with `|Φ P(x)| ≤ C̃_Φ ‖P‖_{L_p[α, β]}` for all `x ∈ [0, 1]` and `P` of degree
+`< r`. In coordinates `Φ` is a linear map of `ℂ^r`, hence bounded, and the coordinates are bounded
+by the `L_p` norm, since `coeffToLp` is injective on a space of finite dimension. -/
 theorem exists_enorm_linearMap_le_eLpNorm (r : ℕ) (Φ : ℂ[X] →ₗ[ℂ] ℂ[X])
     (hΦ : ∀ P ∈ degreeLT ℂ r, Φ P ∈ degreeLT ℂ r) {α β : ℝ} (hαβ : α < β) :
     ∃ K : ℝ≥0∞, K ≠ ∞ ∧ ∀ P ∈ degreeLT ℂ r, ∀ x ∈ Icc (0 : ℝ) 1,
@@ -215,7 +215,7 @@ theorem exists_enorm_linearMap_le_eLpNorm (r : ℕ) (Φ : ℂ[X] →ₗ[ℂ] ℂ
     _ = _ := by ring
 
 /-- **Equivalence of norms on polynomials**: for an interval `[α, β]` of positive length there
-is `K` with `|P(x)| ≤ K ‖P‖_{L_p[α, β]}` for all `x ∈ [0, 1]` and `P` of degree `< r`, the
+is `C̃` with `|P(x)| ≤ C̃ ‖P‖_{L_p[α, β]}` for all `x ∈ [0, 1]` and `P` of degree `< r`, the
 case `Φ = id` of `Interval.exists_enorm_linearMap_le_eLpNorm`. -/
 theorem exists_enorm_le_eLpNorm (r : ℕ) {α β : ℝ} (hαβ : α < β) :
     ∃ K : ℝ≥0∞, K ≠ ∞ ∧ ∀ P ∈ degreeLT ℂ r, ∀ x ∈ Icc (0 : ℝ) 1,
@@ -256,8 +256,8 @@ theorem interval_eLpNorm_comp_affine {g : ℝ → ℂ} (hg : Measurable g) {q : 
 
 omit [Fact (1 ≤ p)] in
 variable (p) in
-/-- **Nikolskii's bound** with constant `K` for the polynomials of degree `< r`:
-`|P(x)| ≤ K L^(-1/p) ‖P‖_{L_p[u, u + L]}` for `x ∈ [u, u + 2L]`. -/
+/-- **Nikolskii's bound** with constant `C̃` for the polynomials of degree `< r`:
+`|P(x)| ≤ C̃ L^(-1/p) ‖P‖_{L_p[u, u + L]}` for `x ∈ [u, u + 2L]`. -/
 def NikolskiiBound (r : ℕ) (K : ℝ≥0∞) : Prop :=
   ∀ P ∈ degreeLT ℂ r, ∀ (u : ℝ) {L : ℝ}, 0 < L → ∀ x ∈ Icc u (u + 2 * L),
     ‖polyFun P x‖ₑ ≤ K * ENNReal.ofReal L⁻¹ ^ (1 / p.toReal) *
@@ -271,8 +271,8 @@ theorem NikolskiiBound.enorm_le {r : ℕ} {K : ℝ≥0∞} (hK : NikolskiiBound 
       eLpNorm (polyFun P) p (volume.restrict (Icc u (u + L))) :=
   hK P hP u hL x ⟨hx.1, by linarith [hx.2]⟩
 
-/-- **Nikolskii inequality for polynomials on intervals**: for `1 ≤ p < ∞` there is `K` with
-`|P(x)| ≤ K L^(-1/p) ‖P‖_{L_p[u, u + L]}` for `x ∈ [u, u + 2L]` and `P` of degree `< r`. The values
+/-- **Nikolskii inequality for polynomials on intervals**: for `1 ≤ p < ∞` there is `C̃` with
+`|P(x)| ≤ C̃ L^(-1/p) ‖P‖_{L_p[u, u + L]}` for `x ∈ [u, u + 2L]` and `P` of degree `< r`. The values
 on `[0, 1]` are bounded by the norm on `[0, 1/2]`, and `x ↦ u + 2L x` rescales. -/
 theorem enorm_polyFun_le (r : ℕ) (hp : p ≠ ∞) : ∃ K : ℝ≥0∞, K ≠ ∞ ∧ NikolskiiBound p r K := by
   obtain ⟨K, hK, hP⟩ := exists_enorm_le_eLpNorm (p := p) r (by norm_num : (0 : ℝ) < 1 / 2)

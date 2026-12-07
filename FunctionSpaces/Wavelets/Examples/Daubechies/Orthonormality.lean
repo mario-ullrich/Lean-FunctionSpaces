@@ -31,7 +31,7 @@ and `0` otherwise.
   of `[0, 1]`, the periodicity of `w` and the quadrature mirror filter identity
   `|m_0(ζ)|² + |m_0(ζ + 1/2)|² = 1` (`Daubechies.qmf`) reduce it to `2 ∫_0^(1/2) w(2ζ) dζ`, which
   is `∫_0^1 w` (`Daubechies.two_mul_intervalIntegral_comp_two_mul_mul_normSq_symbol`).
-* **The limit.** With `κ > 0` a lower bound of `|Φ|` on `[-1/2, 1/2]`, `|Φ_n| ≤ |Φ|/κ`
+* **The limit.** With `ε > 0` a lower bound of `|Φ|` on `[-1/2, 1/2]`, `|Φ_n| ≤ |Φ|/ε`
   (`Daubechies.norm_truncProduct_le`), since `Φ(ξ) = Φ_n(ξ) Φ(ξ/2^n)` for `ξ ∈ [-2^n/2, 2^n/2)`,
   and `Φ_n → Φ` pointwise (`Daubechies.tendsto_truncProduct`). As `|Φ|²` is integrable, dominated
   convergence gives `∫ w(ξ) |Φ(ξ)|² dξ = ∫_0^1 w(ξ) dξ`
@@ -220,12 +220,12 @@ theorem integral_periodic_mul_normSq_truncProduct {w : ℝ → ℂ} (hw : Contin
 
 /-! ### Convergence of the truncated products -/
 
-/-- **The truncated products are dominated by the symbol product**: if `κ > 0` and
-`κ ≤ |Φ(ξ)|` for all `|ξ| ≤ 1/2` (such a `κ` exists by
-`Daubechies.exists_pos_le_norm_symbolProduct`), then `|Φ_n(ξ)| ≤ |Φ(ξ)|/κ` for every `n` and
+/-- **The truncated products are dominated by the symbol product**: if `ε > 0` and
+`ε ≤ |Φ(ξ)|` for all `|ξ| ≤ 1/2` (such a `ε` exists by
+`Daubechies.exists_pos_le_norm_symbolProduct`), then `|Φ_n(ξ)| ≤ |Φ(ξ)|/ε` for every `n` and
 every `ξ ∈ ℝ`. Outside `[-2^n/2, 2^n/2)` the left side is `0`. Inside, `|ξ/2^n| ≤ 1/2` and
 `Φ(ξ) = ∏_{j<n} m_0(ξ/2^(j+1)) · Φ(ξ/2^n)` (`Daubechies.symbolProduct_eq_prod_mul`), so
-`|Φ(ξ)| ≥ |Φ_n(ξ)| κ`. -/
+`|Φ(ξ)| ≥ |Φ_n(ξ)| ε`. -/
 theorem norm_truncProduct_le {κ : ℝ} (hκ : 0 < κ)
     (h : ∀ ξ : ℝ, |ξ| ≤ 1 / 2 → κ ≤ ‖symbolProduct m ξ‖) (n : ℕ) (ξ : ℝ) :
     ‖truncProduct m n ξ‖ ≤ ‖symbolProduct m ξ‖ / κ := by
@@ -270,8 +270,8 @@ theorem integrable_normSq_symbolProduct (hN : 2 ≤ N) :
 /-- **The integral identity for the symbol product**: for a mask of order `N ≥ 2` and every
 continuous `1`-periodic `w : ℝ → ℂ`, `∫ w(ξ) |Φ(ξ)|² dξ = ∫_0^1 w(ξ) dξ`. The integrands
 `w |Φ_n|²` converge pointwise to `w |Φ|²` (`Daubechies.tendsto_truncProduct`) and are bounded by
-`(B/κ²) |Φ|²` (`Daubechies.norm_truncProduct_le`), where `B` bounds the continuous periodic
-function `|w|` (Mathlib's `Function.Periodic.isBounded_of_continuous`) and `κ > 0` bounds `|Φ|`
+`(B/ε²) |Φ|²` (`Daubechies.norm_truncProduct_le`), where `B` bounds the continuous periodic
+function `|w|` (Mathlib's `Function.Periodic.isBounded_of_continuous`) and `ε > 0` bounds `|Φ|`
 from below on `[-1/2, 1/2]`; this bound is integrable
 (`Daubechies.integrable_normSq_symbolProduct`). Dominated convergence (Mathlib's
 `MeasureTheory.tendsto_integral_of_dominated_convergence`) and `∫ w |Φ_n|² = ∫_0^1 w` for every

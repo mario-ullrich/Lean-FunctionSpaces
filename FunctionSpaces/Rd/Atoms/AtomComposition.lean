@@ -14,20 +14,20 @@ Let `Ω` be a closed convex set with nonempty interior, the model being the clos
 **smooth change of variables with a cut-off** on `Ω` (`Rd.CutoffDiffeo`) consists of a map `Φ`
 from a relatively open part `Ω ∩ U` onto another one `Ω ∩ U'`, smooth within `Ω` with smooth
 inverse `Ψ`, and a function `χ` that is smooth within `Ω ∩ U'` and vanishes on `Ω` outside a
-compact set `K₀ ⊆ Ω ∩ U'`. It acts on functions by
+compact set `S₀ ⊆ Ω ∩ U'`. It acts on functions by
 
 `T f = 1_{Ω ∩ U} (χ f) ∘ Φ`   (`Rd.CutoffDiffeo.apply`).
 
 The pieces of a function on a manifold in two overlapping charts are related in this way; on
 `Ω = V`, `χ` a smooth cut-off and `Φ = id` it is a pointwise multiplier. `T f` vanishes outside
-the compact set `Ψ(K₀)` and is continuous on `Ω` for continuous `f`
+the compact set `Ψ(S₀)` and is continuous on `Ω` for continuous `f`
 (`Rd.CutoffDiffeo.continuousOn_apply`).
 
 **Smooth atoms stay smooth atoms** (`Rd.CutoffDiffeo.isSmoothAtom_apply`): there are `L` and `A'`,
-depending only on `T` and the order `K`, such that for a smooth atom `a` on `V` of level `j`,
-radius factor `d` and constant `A`, and a point `y₀ ∈ K₀` within `d 2^(-j)` of its centre,
+depending only on `T` and the order `J`, such that for a smooth atom `a` on `V` of level `j`,
+radius factor `d` and constant `A`, and a point `y₀ ∈ S₀` within `d 2^(-j)` of its centre,
 `T a` is a smooth atom on `Ω` with centre `Ψ y₀`, radius factor `2 L d` and constant `A' A`.
-Only `Ψ(K₀)` carries `T a`; there the derivatives of `Φ` are bounded, `Ψ` is Lipschitz on `K₀`
+Only `Ψ(S₀)` carries `T a`; there the derivatives of `Φ` are bounded, `Ψ` is Lipschitz on `S₀`
 (`Rd.exists_lipschitzOnWith_of_contDiffOn_inter`), and Leibniz's rule and the chain rule within
 sets (Mathlib's `norm_iteratedFDerivWithin_mul_le`, `norm_iteratedFDerivWithin_comp_le`) give
 `‖D^l (T a)‖ ≤ l! 2^l M_χ A D^l 2^(jl)`.
@@ -85,7 +85,7 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-- A **smooth change of variables with a cut-off** on `Ω`: a bijection `Φ : Ω ∩ U → Ω ∩ U'`,
 smooth within `Ω` with smooth inverse `Ψ`, and a function `χ` that is smooth within `Ω ∩ U'` and
-vanishes on `Ω` outside a compact set `K₀ ⊆ Ω ∩ U'`. -/
+vanishes on `Ω` outside a compact set `S₀ ⊆ Ω ∩ U'`. -/
 structure CutoffDiffeo (Ω : Set V) where
   /-- The open set cutting out the source. -/
   U : Set V
@@ -120,19 +120,19 @@ variable {Ω : Set V} (T : CutoffDiffeo Ω)
 noncomputable def apply (f : V → ℂ) : V → ℂ :=
   (Ω ∩ T.U).indicator fun x => T.chi (T.Phi x) * f (T.Phi x)
 
-/-- The compact set `Ψ(K₀)` that carries the images. -/
+/-- The compact set `Ψ(S₀)` that carries the images. -/
 def imageCompact : Set V := T.Psi '' T.K0
 
-/-- `Ψ(K₀)` is compact. -/
+/-- `Ψ(S₀)` is compact. -/
 theorem isCompact_imageCompact : IsCompact T.imageCompact :=
   T.isCompact_K0.image_of_continuousOn (T.contDiffOn_Psi.continuousOn.mono T.K0_subset)
 
-/-- `Ψ(K₀) ⊆ Ω ∩ U`. -/
+/-- `Ψ(S₀) ⊆ Ω ∩ U`. -/
 theorem imageCompact_subset : T.imageCompact ⊆ Ω ∩ T.U := by
   rintro _ ⟨y, hy, rfl⟩
   exact T.mapsTo_Psi (T.K0_subset hy)
 
-/-- **`T f` vanishes on `Ω` outside `Ψ(K₀)`**: if `Φ x ∉ K₀`, the cut-off vanishes. -/
+/-- **`T f` vanishes on `Ω` outside `Ψ(S₀)`**: if `Φ x ∉ S₀`, the cut-off vanishes. -/
 theorem apply_eq_zero_of_notMem (f : V → ℂ) {x : V} (hx : x ∉ T.imageCompact) :
     T.apply f x = 0 := by
   by_cases hxs : x ∈ Ω ∩ T.U
@@ -142,7 +142,7 @@ theorem apply_eq_zero_of_notMem (f : V → ℂ) {x : V} (hx : x ∉ T.imageCompa
   · rw [apply, Set.indicator_of_notMem hxs]
 
 /-- **`T` keeps continuity on `Ω`**: for continuous `f`, `T f` is continuous on `Ω`. Near a point
-of `Ψ(K₀)` it is `(χ f) ∘ Φ`, and off the compact set `Ψ(K₀)` it vanishes. -/
+of `Ψ(S₀)` it is `(χ f) ∘ Φ`, and off the compact set `Ψ(S₀)` it vanishes. -/
 theorem continuousOn_apply {f : V → ℂ} (hf : Continuous f) : ContinuousOn (T.apply f) Ω := by
   intro x hx
   by_cases hxK : x ∈ T.imageCompact
@@ -161,8 +161,8 @@ theorem continuousOn_apply {f : V → ℂ} (hf : Continuous f) : ContinuousOn (T
       exact T.apply_eq_zero_of_notMem f hy
     exact (continuousAt_const.congr hev.symm).continuousWithinAt
 
-/-- **`T a` vanishes if `a` lives far from `K₀`**: if `a = 0` outside `B(c, d 2^(-j))` and no
-point of `K₀` lies in that ball, then `T a = 0`. -/
+/-- **`T a` vanishes if `a` lives far from `S₀`**: if `a = 0` outside `B(c, d 2^(-j))` and no
+point of `S₀` lies in that ball, then `T a = 0`. -/
 theorem apply_eq_zero_of_forall_far {d : ℝ} {j : ℕ} {c : V} {a : V → ℂ}
     (ha : ∀ x, d / 2 ^ j < ‖x - c‖ → a x = 0) (hfar : ∀ y ∈ T.K0, d / 2 ^ j < ‖y - c‖) (x : V) :
     T.apply a x = 0 := by
@@ -185,19 +185,19 @@ theorem uniqueDiffOn_target : UniqueDiffOn ℝ (Ω ∩ T.U') :=
   (uniqueDiffOn_convex hΩ hint).inter T.isOpen_U'
 
 omit hint in
-/-- `Ψ` is Lipschitz on `K₀`. -/
+/-- `Ψ` is Lipschitz on `S₀`. -/
 theorem exists_lipschitzOnWith_Psi : ∃ L : ℝ≥0, LipschitzOnWith L T.Psi T.K0 :=
   exists_lipschitzOnWith_of_contDiffOn_inter hΩ T.isOpen_U' (by exact_mod_cast le_top)
     T.contDiffOn_Psi T.isCompact_K0 T.K0_subset
 
 omit hint in
-/-- `Φ` is Lipschitz on `Ψ(K₀)`. -/
+/-- `Φ` is Lipschitz on `Ψ(S₀)`. -/
 theorem exists_lipschitzOnWith_Phi : ∃ L : ℝ≥0, LipschitzOnWith L T.Phi T.imageCompact :=
   exists_lipschitzOnWith_of_contDiffOn_inter hΩ T.isOpen_U (by exact_mod_cast le_top)
     T.contDiffOn_Phi T.isCompact_imageCompact T.imageCompact_subset
 
-/-- **The derivatives of the cut-off are bounded**: `‖D^l χ‖ ≤ M` within `Ω ∩ U'` for `l ≤ K`;
-on the compact `K₀` by continuity (`ContDiffOn.exists_norm_iteratedFDerivWithin_le`), elsewhere
+/-- **The derivatives of the cut-off are bounded**: `‖D^l χ‖ ≤ M` within `Ω ∩ U'` for `l ≤ J`;
+on the compact `S₀` by continuity (`ContDiffOn.exists_norm_iteratedFDerivWithin_le`), elsewhere
 they vanish. -/
 theorem exists_iteratedFDerivWithin_chi_bound (K : ℕ) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ l ≤ K, ∀ y ∈ Ω ∩ T.U', ‖iteratedFDerivWithin ℝ l T.chi (Ω ∩ T.U') y‖ ≤ M := by
@@ -212,8 +212,8 @@ theorem exists_iteratedFDerivWithin_chi_bound (K : ℕ) :
     rw [hzero, norm_zero]
     exact le_max_right _ _
 
-/-- **The derivatives of `Φ` are bounded on `Ψ(K₀)`**: `‖D^i Φ‖ ≤ D` within `Ω ∩ U` for
-`i ≤ K`, with `D ≥ 1` (`ContDiffOn.exists_norm_iteratedFDerivWithin_le`). -/
+/-- **The derivatives of `Φ` are bounded on `Ψ(S₀)`**: `‖D^i Φ‖ ≤ D` within `Ω ∩ U` for
+`i ≤ J`, with `D ≥ 1` (`ContDiffOn.exists_norm_iteratedFDerivWithin_le`). -/
 theorem exists_iteratedFDerivWithin_Phi_bound (K : ℕ) :
     ∃ D : ℝ, 1 ≤ D ∧ ∀ i ≤ K, ∀ x ∈ T.imageCompact,
       ‖iteratedFDerivWithin ℝ i T.Phi (Ω ∩ T.U) x‖ ≤ D := by
@@ -264,7 +264,7 @@ namespace CutoffDiffeo
 variable {Ω : Set V} (T : CutoffDiffeo Ω)
 
 /-- **Derivatives of `χ a`**: for a smooth atom `a` on `V` with constant `A` and `‖D^k χ‖ ≤ M`
-within `Ω ∩ U'`, `‖D^i (χ a)‖ ≤ 2^i M A 2^(ji)` within `Ω ∩ U'` for `i ≤ K`. -/
+within `Ω ∩ U'`, `‖D^i (χ a)‖ ≤ 2^i M A 2^(ji)` within `Ω ∩ U'` for `i ≤ J`. -/
 theorem norm_iteratedFDerivWithin_mul_atom_le (hΩ : Convex ℝ Ω) (hint : (interior Ω).Nonempty)
     {K : ℕ} {M : ℝ} (hM : ∀ l ≤ K, ∀ y ∈ Ω ∩ T.U', ‖iteratedFDerivWithin ℝ l T.chi (Ω ∩ T.U') y‖ ≤ M)
     {d A : ℝ} (hA : 0 ≤ A) {j : ℕ} {c : V} {a : V → ℂ} (ha : IsSmoothAtom Set.univ K d A j c a)
@@ -308,7 +308,7 @@ theorem norm_iteratedFDerivWithin_mul_atom_le (hΩ : Convex ℝ Ω) (hint : (int
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
 /-- **The changed atom vanishes far from `Ψ(y₀)`**: if `a` vanishes outside `B(c, d 2^(-j))`,
-`y₀ ∈ K₀` lies within `d 2^(-j)` of `c` and `Ψ` is `L`-Lipschitz on `K₀`, then `T a` vanishes
+`y₀ ∈ S₀` lies within `d 2^(-j)` of `c` and `Ψ` is `L`-Lipschitz on `S₀`, then `T a` vanishes
 outside `B(Ψ y₀, 2 L d 2^(-j))`. -/
 theorem apply_eq_zero_of_far {L : ℝ≥0} (hL : LipschitzOnWith L T.Psi T.K0) {d : ℝ} {j : ℕ} {c : V}
     {a : V → ℂ} (ha : ∀ x, d / 2 ^ j < ‖x - c‖ → a x = 0) {y₀ : V} (hy₀ : y₀ ∈ T.K0)
@@ -338,9 +338,9 @@ theorem apply_eq_zero_of_far {L : ℝ≥0} (hL : LipschitzOnWith L T.Psi T.K0) {
   exact absurd hx (not_lt.2 h3)
 
 /-- **Smooth atoms stay smooth atoms** under a smooth change of variables with a cut-off: there are
-`L` and `A'` such that for every smooth atom `a` on `V` of order `K`, level `j`, radius factor `d`
-and constant `A`, and every `y₀ ∈ K₀` within `d 2^(-j)` of its centre, `T a` is a smooth atom on
-`Ω` of order `K` with centre `Ψ y₀`, radius factor `2 L d` and constant `A' A`. -/
+`L` and `A'` such that for every smooth atom `a` on `V` of order `J`, level `j`, radius factor `d`
+and constant `A`, and every `y₀ ∈ S₀` within `d 2^(-j)` of its centre, `T a` is a smooth atom on
+`Ω` of order `J` with centre `Ψ y₀`, radius factor `2 L d` and constant `A' A`. -/
 theorem isSmoothAtom_apply (hΩ : Convex ℝ Ω) (hΩm : MeasurableSet Ω)
     (hint : (interior Ω).Nonempty) (K : ℕ) :
     ∃ L A' : ℝ, 0 ≤ L ∧ 0 ≤ A' ∧ ∀ {d A : ℝ} {j : ℕ} {c : V} {a : V → ℂ}, 0 ≤ A →

@@ -23,7 +23,7 @@ integrals on the torus, applied to the Calderón–Zygmund families of
 
 * **`W^m_p ⊆ F^m_{p,2}`** (`Torus.periodicTriebelLizorkinNorm_le_of_hasPeriodicWeakLineDeriv`): with
   the weak derivatives `g_α = ∂_{e_{α_0}} ⋯ ∂_{e_{α_{m-1}}} f` along the orthonormal basis
-  `e = Rd.gridBasis` of `ℝ^d`, `‖f‖_{F^m_{p,2}} ≤ ‖Φ‖_1 ‖f‖_p + 2^m ∑_α K_α ‖g_α‖_p`. The dilated
+  `e = Rd.gridBasis` of `ℝ^d`, `‖f‖_{F^m_{p,2}} ≤ ‖Φ‖_1 ‖f‖_p + 2^m ∑_α C̃_α ‖g_α‖_p`. The dilated
   derivative kernels give `2^{jm} ψ_{j+1} ⋆ f = ∑_α (η_α)_{2^j} ⋆ g_α`
   (`Torus.two_pow_mul_periodicBlockFun_succ_ae`; on the Fourier side,
   `Torus.fourier_two_pow_smul_lpBlockKernel_succ`), and the analysis bound on the torus
@@ -145,7 +145,7 @@ theorem lqNorm_periodicBlockFun_succ_le_sum_ae (hp : p ≠ ∞) {m : ℕ}
 /-! ### `W^m_p ⊆ F^m_{p,2}` -/
 
 variable (d) in
-/-- The constant `K_α` of the bound `W^m_p ⊆ F^m_{p,2}` on the torus for the multi-index `α`: the
+/-- The constant `C̃_α` of the bound `W^m_p ⊆ F^m_{p,2}` on the torus for the multi-index `α`: the
 constant `Torus.periodicCZConst d p 2 (4 H_{A^α}) (2 T_{A^α})` of the Calderón–Zygmund family of
 the dilated derivative kernels `(η_α)_{2^j}` (`Rd.isCZFamily_derivKernelFamily`), with the far mass
 bound `2 T_{A^α}` (`Torus.farMass_derivKernelFamily_le`), where `A^α = Rd.derivKernelBound α`. -/
@@ -165,8 +165,8 @@ theorem periodicSobolevToTLConst_ne_top (hp1 : 1 < p) (hp : p ≠ ∞) {m : ℕ}
 
 /-- **The higher blocks in `L_p(ℓ_2)`**: for `d ≥ 1`, `1 < p < ∞` and weak derivatives `g_α` as in
 `Torus.two_pow_smul_periodicLpBlock_succ`,
-`‖ t ↦ ‖(2^{(j+1)m} (ψ_{j+1} ⋆ f)(t))_j‖_{ℓ_2} ‖_p ≤ 2^m ∑_α K_α ‖g_α‖_p` with
-`K_α = Torus.periodicSobolevToTLConst d p α`: the pointwise bound, Minkowski's inequality in `L_p`
+`‖ t ↦ ‖(2^{(j+1)m} (ψ_{j+1} ⋆ f)(t))_j‖_{ℓ_2} ‖_p ≤ 2^m ∑_α C̃_α ‖g_α‖_p` with
+`C̃_α = Torus.periodicSobolevToTLConst d p α`: the pointwise bound, Minkowski's inequality in `L_p`
 (`MeasureTheory.eLpNorm_le_const_mul_sum_of_ae_le`), and the analysis bound on the torus
 (`Torus.eLpNorm_lqNorm_periodicEconv_le`). -/
 theorem eLpNorm_lqNorm_periodicBlockFun_succ_le [Nonempty d] (hp1 : 1 < p) (hp : p ≠ ∞) {m : ℕ}
@@ -194,8 +194,8 @@ theorem eLpNorm_lqNorm_periodicBlockFun_succ_le [Nonempty d] (hp1 : 1 < p) (hp :
 /-- **`W^m_p(𝕋^d) ⊆ F^m_{p,2}(𝕋^d)` with named constants**: for `d ≥ 1`, `1 < p < ∞` and
 `f ∈ L_p(𝕋^d)` whose weak derivatives `g_α = ∂_{e_{α_0}} ⋯ ∂_{e_{α_{m-1}}} f` along the
 orthonormal basis `e = Rd.gridBasis` of `ℝ^d` lie in `L_p(𝕋^d)` for every multi-index `α`,
-`‖f‖_{F^m_{p,2}} ≤ ‖Φ‖_1 ‖f‖_p + 2^m ∑_α K_α ‖g_α‖_p` with
-`K_α = Torus.periodicSobolevToTLConst d p α`. The block `j = 0` is split off from the `ℓ_2` norm
+`‖f‖_{F^m_{p,2}} ≤ ‖Φ‖_1 ‖f‖_p + 2^m ∑_α C̃_α ‖g_α‖_p` with
+`C̃_α = Torus.periodicSobolevToTLConst d p α`. The block `j = 0` is split off from the `ℓ_2` norm
 (`MeasureTheory.eLpNorm_lqNorm_dyadicWeight_le_zero_add_succ`) and bounded by Young's inequality
 (`Torus.eLpNorm_periodicBlockFun_zero_le`); the other blocks by
 `Torus.eLpNorm_lqNorm_periodicBlockFun_succ_le`. -/
@@ -452,7 +452,7 @@ theorem memPeriodicSobolev_of_memBesov [Nonempty d] (hp1 : 1 < p) (hp : p ≠ �
 /-- **`W^m_p(𝕋^d) ⊆ B^m_{p,max(p,2)}(𝕋^d)` with named constants**: under the hypotheses of
 `Torus.periodicTriebelLizorkinNorm_le_of_hasPeriodicWeakLineDeriv` and `m ≥ 1`, the approximation
 norm of `f` in `A^m_{max(p,2)}` of the trigonometric polynomials is at most
-`2 · 2^m (1 - 2^{-m})⁻¹ (‖Φ‖_1 ‖f‖_p + 2^m ∑_α K_α ‖g_α‖_p)`
+`2 · 2^m (1 - 2^{-m})⁻¹ (‖Φ‖_1 ‖f‖_p + 2^m ∑_α C̃_α ‖g_α‖_p)`
 (`Torus.approxNormDyadic_le_periodicTriebelLizorkinNorm`). -/
 theorem approxNormDyadic_le_of_hasPeriodicWeakLineDeriv [Nonempty d] (hp1 : 1 < p) (hp : p ≠ ∞)
     {m : ℕ} (hm : 1 ≤ m) {f : Lp ℂ p (volume : Measure (UnitAddTorus d))}

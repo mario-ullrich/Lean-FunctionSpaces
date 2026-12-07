@@ -779,7 +779,7 @@ theorem lintegral_rpow_sum_maximalFunction_le_mul {q u u' : ℝ} (hq1 : 1 < q)
 /-- **The Fefferman–Stein inequality for `q < p` and finitely many functions**: for `1 < q < p` and
 almost everywhere measurable `g_j`, `∫ (∑_{j ∈ S} (M g_j)^q)^(p/q) ≤ C ∫ (∑_{j ∈ S} g_j^q)^(p/q)`
 with `C = dualityConst n p q`. The duality step `Rd.lintegral_rpow_sum_maximalFunction_le_mul` with
-`u = p/q` and `u' = p/(p - q)` gives `X ≤ K A^{1/u} X^{1/u'}`, and since `X < ∞` the factor
+`u = p/q` and `u' = p/(p - q)` gives `X ≤ D A^{1/u} X^{1/u'}`, and since `X < ∞` the factor
 `X^{1/u'}` cancels (`ENNReal.le_rpow_mul_of_le_mul_rpow`). -/
 theorem lintegral_rpow_sum_maximalFunction_le {p q : ℝ} (hq1 : 1 < q) (hqp : q < p) (S : Finset ℕ)
     {g : ℕ → V → ℝ≥0∞} (hg : ∀ j, AEMeasurable (g j) volume) :

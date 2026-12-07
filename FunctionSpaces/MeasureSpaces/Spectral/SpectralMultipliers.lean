@@ -15,7 +15,7 @@ public import Mathlib.Tactic.NormNum.RealSqrt
 # Spectral multipliers of a continuous spectral basis on `L_p`
 
 Let `(e_i)` be a continuous spectral basis of `L_2(μ)` (`ContinuousSpectralBasis`), with bounded
-continuous representatives `ẽ_i` and levels `λ(i)`, and let `ν : ι → ℝ` be **frequencies**
+continuous representatives `ẽ_i` and levels `λ(i)`, and let `ν : I → ℝ` be **frequencies**
 comparable to the levels: `λ(i) ≤ c (ν_i + 1)` and `ν_i ≤ c (λ(i) + 1)` with `c ≥ 1`
 (`ContinuousSpectralBasis.FrequencyBound`). For the eigenbasis of a Laplacian, `ν_i = √λ_i` is
 the square root of the eigenvalue. For a real function `h` and `k ∈ ℕ` the **spectral multiplier**
@@ -43,14 +43,14 @@ For `h` with compact support and frequencies comparable to the levels the sum is
   map `ẽ_j` to `h(ν_j²/4^k) ẽ_j` (`ContinuousSpectralBasis.multiplier_toLp_basisFun`) and take
   values in the span of the basis functions of low level
   (`ContinuousSpectralBasis.multiplier_mem_basisScheme`).
-* **The kernel** `K_{h,k}(x, y) = ∑_i h(ν_i²/4^k) ẽ_i(x) conj(ẽ_i(y))`
+* **The kernel** `κ_{h,k}(x, y) = ∑_i h(ν_i²/4^k) ẽ_i(x) conj(ẽ_i(y))`
   (`ContinuousSpectralBasis.multiplierKernel`) represents the multiplier,
-  `T_{h,k} f(x) = ∫ K_{h,k}(x, y) f(y) dμ(y)` (`ContinuousSpectralBasis.multiplierBCF_apply`),
-  satisfies `|K(x, y)| = |K(y, x)|` (`ContinuousSpectralBasis.norm_multiplierKernel_symm`), and is
+  `T_{h,k} f(x) = ∫ κ_{h,k}(x, y) f(y) dμ(y)` (`ContinuousSpectralBasis.multiplierBCF_apply`),
+  satisfies `|κ(x, y)| = |κ(y, x)|` (`ContinuousSpectralBasis.norm_multiplierKernel_symm`), and is
   bounded and continuous in `y` (`ContinuousSpectralBasis.multiplierKernelBCF`,
   `ContinuousSpectralBasis.multiplierKernelBCF_apply`).
 * **The kernel bound** (`ContinuousSpectralBasis.KernelBound`) is the analytic hypothesis: for every
-  smooth compactly supported real `h` there is `C_h < ∞` with `∫ |K_{h,k}(x, y)| dμ(y) ≤ C_h` for
+  smooth compactly supported real `h` there is `C_h < ∞` with `∫ |κ_{h,k}(x, y)| dμ(y) ≤ C_h` for
   all `k` and `x`. It is a theorem in the literature: Coulhon–Kerkyacharian–Petrushev, J. Fourier
   Anal. Appl. 18 (2012), Theorem 3.4 with the estimate (2.10), for Dirichlet spaces with Gaussian
   heat-kernel bounds; Mhaskar, arXiv:1612.02368, states the localisation as Theorem 6, proved by
@@ -93,7 +93,7 @@ variable {ι : Type*} {μ : Measure M} [IsFiniteMeasure μ] (B : ContinuousSpect
 
 /-! ### Frequencies comparable to the levels -/
 
-/-- **Frequencies comparable to the levels**: `ν : ι → ℝ` with `ν_i ≥ 0`,
+/-- **Frequencies comparable to the levels**: `ν : I → ℝ` with `ν_i ≥ 0`,
 `λ(i) ≤ c (ν_i + 1)` and `ν_i ≤ c (λ(i) + 1)` for a constant `c ≥ 1`. For the eigenbasis of a
 Laplacian with eigenvalues `λ_i`, `ν_i = √λ_i` is the frequency, and levels such as
 `⌊√(1 + λ_i)⌋` satisfy the bound with `c = 1`; the `+ 1` on both sides allows level `1` at
@@ -434,7 +434,7 @@ theorem multiplier_comp_mul_four (h : ℝ → ℝ) (k : ℕ) :
 /-! ### The kernel -/
 
 variable (B ν) in
-/-- The **kernel** of the multiplier: `K_{h,k}(x, y) = ∑_i h(ν_i²/4^k) ẽ_i(x) conj(ẽ_i(y))`, a sum
+/-- The **kernel** of the multiplier: `κ_{h,k}(x, y) = ∑_i h(ν_i²/4^k) ẽ_i(x) conj(ẽ_i(y))`, a sum
 over the finitely many `i` with `h(ν_i²/4^k) ≠ 0` (as a `finsum`). -/
 noncomputable def multiplierKernel (h : ℝ → ℝ) (k : ℕ) (x y : M) : ℂ :=
   ∑ᶠ i, ((h (ν i ^ 2 / 4 ^ k) : ℝ) : ℂ) * (B.basisFun i x * conj (B.basisFun i y))
@@ -449,14 +449,14 @@ theorem multiplierKernel_eq_sum_of_support_subset {s : Finset ι}
   exact mem_support.1 hi (by rw [h0, Complex.ofReal_zero, zero_mul])
 
 /-- **The kernel as a sum over a level set**: if `h(u) = 0` for `u > R` and
-`c (√R 2^k + 1) < n`, then `K_{h,k}(x, y) = ∑_{λ(i) < n} h(ν_i²/4^k) ẽ_i(x) conj(ẽ_i(y))`. -/
+`c (√R 2^k + 1) < n`, then `κ_{h,k}(x, y) = ∑_{λ(i) < n} h(ν_i²/4^k) ẽ_i(x) conj(ẽ_i(y))`. -/
 theorem multiplierKernel_eq_sum (hν : B.FrequencyBound ν c) {R : ℝ}
     (hR : ∀ u, R < u → h u = 0) {n : ℕ} (hn : c * (√R * 2 ^ k + 1) < n) (x y : M) :
     B.multiplierKernel ν h k x y = ∑ i ∈ B.spectralLevelSet n,
       ((h (ν i ^ 2 / 4 ^ k) : ℝ) : ℂ) * (B.basisFun i x * conj (B.basisFun i y)) :=
   multiplierKernel_eq_sum_of_support_subset (hν.support_subset_spectralLevelSet hR hn) x y
 
-/-- **Hermitian symmetry of the kernel** for real `h`: `K(y, x) = conj(K(x, y))`. -/
+/-- **Hermitian symmetry of the kernel** for real `h`: `κ(y, x) = conj(κ(x, y))`. -/
 theorem multiplierKernel_swap (x y : M) :
     B.multiplierKernel ν h k y x = conj (B.multiplierKernel ν h k x y) := by
   rw [multiplierKernel, multiplierKernel, starRingEnd_apply, ← starAddEquiv_apply,
@@ -465,7 +465,7 @@ theorem multiplierKernel_swap (x y : M) :
   rw [starAddEquiv_apply, star_mul', star_mul', ← starRingEnd_apply, ← starRingEnd_apply,
     ← starRingEnd_apply, Complex.conj_ofReal, Complex.conj_conj, mul_comm (B.basisFun i y)]
 
-/-- **The kernel is symmetric in absolute value**: `|K(x, y)| = |K(y, x)|`, so its row and column
+/-- **The kernel is symmetric in absolute value**: `|κ(x, y)| = |κ(y, x)|`, so its row and column
 integrals agree. -/
 theorem norm_multiplierKernel_symm (x y : M) :
     ‖B.multiplierKernel ν h k x y‖ = ‖B.multiplierKernel ν h k y x‖ := by
@@ -485,7 +485,7 @@ theorem measurable_multiplierKernel (hν : B.FrequencyBound ν c) (hh : HasCompa
     ((Complex.continuous_conj.comp (B.basisFun i).continuous).measurable.comp measurable_snd)
 
 /-- **The kernel is continuous in the second variable** for compactly supported `h`: for every
-point `x`, `y ↦ K_{h,k}(x, y)` is a finite sum of continuous functions of `y`
+point `x`, `y ↦ κ_{h,k}(x, y)` is a finite sum of continuous functions of `y`
 (`ContinuousSpectralBasis.multiplierKernel_eq_sum_of_support_subset`). -/
 theorem continuous_multiplierKernel_right (hν : B.FrequencyBound ν c) (hh : HasCompactSupport h)
     (k : ℕ) (x : M) : Continuous (B.multiplierKernel ν h k x) := by
@@ -501,13 +501,13 @@ variable (B ν) in
 /-- The **kernel at a point as a bounded continuous function**: for `x ∈ M`, the function
 `y ↦ ∑_i h(ν_i²/4^k) ẽ_i(x) conj(ẽ_i(y))` in `C_b(M)`, a sum over the finitely many `i` with
 `h(ν_i²/4^k) ≠ 0` (as a `finsum`; it is `0` if there are infinitely many). For compactly
-supported `h` and frequencies comparable to the levels it is `K_{h,k}(x, ·)`
+supported `h` and frequencies comparable to the levels it is `κ_{h,k}(x, ·)`
 (`ContinuousSpectralBasis.multiplierKernelBCF_apply`). -/
 noncomputable def multiplierKernelBCF (h : ℝ → ℝ) (k : ℕ) (x : M) : M →ᵇ ℂ :=
   ∑ᶠ i, (((h (ν i ^ 2 / 4 ^ k) : ℝ) : ℂ) * B.basisFun i x) • star (B.basisFun i)
 
 /-- The bounded continuous function `ContinuousSpectralBasis.multiplierKernelBCF` at `x` is the
-kernel `y ↦ K_{h,k}(x, y)`, for compactly supported `h`: both are the sum over the same finite set
+kernel `y ↦ κ_{h,k}(x, y)`, for compactly supported `h`: both are the sum over the same finite set
 of indices. -/
 theorem multiplierKernelBCF_apply (hν : B.FrequencyBound ν c) (hh : HasCompactSupport h)
     (k : ℕ) (x y : M) : B.multiplierKernelBCF ν h k x y = B.multiplierKernel ν h k x y := by
@@ -524,7 +524,7 @@ theorem multiplierKernelBCF_apply (hν : B.FrequencyBound ν c) (hh : HasCompact
     starRingEnd_apply]
 
 /-- **The multiplier is the integral operator of the kernel**: for compactly supported `h`,
-`T_{h,k} f(x) = ∫ K_{h,k}(x, y) f(y) dμ(y)` for every `f ∈ L_1` and every point `x`. -/
+`T_{h,k} f(x) = ∫ κ_{h,k}(x, y) f(y) dμ(y)` for every `f ∈ L_1` and every point `x`. -/
 theorem multiplierBCF_apply (hν : B.FrequencyBound ν c) (hh : HasCompactSupport h)
     (f : Lp ℂ 1 μ) (x : M) :
     B.multiplierBCF ν h k f x = ∫ y, B.multiplierKernel ν h k x y * f y ∂μ := by
@@ -543,7 +543,7 @@ theorem multiplierBCF_apply (hν : B.FrequencyBound ν c) (hh : HasCompactSuppor
   ring
 
 /-- **The multiplier on `L_p` is the integral operator of the kernel**: for compactly supported
-`h` and `f ∈ L_p`, `T_{h,k} f = ∫ K_{h,k}(·, y) f(y) dμ(y)` almost everywhere. -/
+`h` and `f ∈ L_p`, `T_{h,k} f = ∫ κ_{h,k}(·, y) f(y) dμ(y)` almost everywhere. -/
 theorem coeFn_multiplier (hν : B.FrequencyBound ν c) (hh : HasCompactSupport h) (f : Lp ℂ p μ) :
     B.multiplier ν h k f =ᵐ[μ] fun x => ∫ y, B.multiplierKernel ν h k x y * f y ∂μ := by
   filter_upwards [BoundedContinuousFunction.coeFn_toLp (E := ℂ) p μ ℂ (B.multiplierBCF ν h k
@@ -559,7 +559,7 @@ theorem coeFn_multiplier (hν : B.FrequencyBound ν c) (hh : HasCompactSupport h
 variable (B ν) in
 /-- The **kernel bound**, the analytic hypothesis of the theory of diffusion polynomials in `L_p`:
 for every smooth compactly supported real `h` there is `C_h < ∞` with
-`∫ |K_{h,k}(x, y)| dμ(y) ≤ C_h` for every scale `k` and every point `x`. It is a theorem in the
+`∫ |κ_{h,k}(x, y)| dμ(y) ≤ C_h` for every scale `k` and every point `x`. It is a theorem in the
 literature under geometric assumptions: from Gaussian heat-kernel bounds
 (Coulhon–Kerkyacharian–Petrushev, J. Fourier Anal. Appl. 18 (2012), Theorem 3.4 with the
 estimate (2.10)), and from finite speed of wave propagation and a bound of the Christoffel
@@ -567,12 +567,12 @@ function (Maggioni–Mhaskar, Appl. Comput. Harmon. Anal. 24 (2008); stated as T
 Proposition 4(b) of Mhaskar, arXiv:1612.02368). Here it is an assumption of the theorems that
 use it. -/
 structure KernelBound : Prop where
-  /-- For every smooth compactly supported real `h`, the row integrals `∫ |K_{h,k}(x, ·)|` are
+  /-- For every smooth compactly supported real `h`, the row integrals `∫ |κ_{h,k}(x, ·)|` are
   bounded uniformly in `k` and `x`. -/
   bound : ∀ h : ℝ → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) h → HasCompactSupport h →
     ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ (k : ℕ) (x : M), ∫⁻ y, ‖B.multiplierKernel ν h k x y‖ₑ ∂μ ≤ C
 
-/-- **Schur's test for a multiplier**: if `∫ |K_{h,k}(x, y)| dμ(y) ≤ C` for every `x`, then
+/-- **Schur's test for a multiplier**: if `∫ |κ_{h,k}(x, y)| dμ(y) ≤ C` for every `x`, then
 `‖T_{h,k} f‖_p ≤ C ‖f‖_p` for every `1 ≤ p ≤ ∞`, since the column integrals equal the row
 integrals (`ContinuousSpectralBasis.norm_multiplierKernel_symm`) and
 `C^(1 - 1/p) C^(1/p) = C` (`MeasureTheory.eLpNorm_integral_mul_le_of_schur`). -/
@@ -593,7 +593,7 @@ theorem eLpNorm_multiplier_le (hν : B.FrequencyBound ν c) (hh : HasCompactSupp
   rw [← ENNReal.rpow_add_of_nonneg _ _ (sub_nonneg.2 ht) (inv_nonneg.2 ENNReal.toReal_nonneg),
     sub_add_cancel, ENNReal.rpow_one]
 
-/-- **Operator norm of a multiplier**: if `∫ |K_{h,k}(x, y)| dμ(y) ≤ C < ∞` for every `x`, then
+/-- **Operator norm of a multiplier**: if `∫ |κ_{h,k}(x, y)| dμ(y) ≤ C < ∞` for every `x`, then
 `‖T_{h,k}‖_{L_p → L_p} ≤ C` for every `1 ≤ p ≤ ∞`. -/
 theorem norm_multiplier_le (hν : B.FrequencyBound ν c) (hh : HasCompactSupport h) {C : ℝ≥0∞}
     (hCt : C ≠ ∞) (hC : ∀ x, ∫⁻ y, ‖B.multiplierKernel ν h k x y‖ₑ ∂μ ≤ C) :

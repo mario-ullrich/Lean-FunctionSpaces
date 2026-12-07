@@ -37,7 +37,7 @@ Two kinds of patches satisfy the conditions:
   these sets lie in `O` (`Rd.setOf_lt_infDist_compl_subset`), and so does `x - y` for
   `δ < infDist(x, Oᶜ)` and `‖y‖ ≤ δ` (`Rd.sub_mem_of_lt_infDist_of_norm_le`).
 
-Short steps `-y ∈ K̄`, `‖y‖ ≤ ε`, take `Ω ∩ B(c, ρ - ε)` into `Ω ∩ B(c, ρ)`
+Short steps `-y ∈ 𝒞̄`, `‖y‖ ≤ ε`, take `Ω ∩ B(c, ρ - ε)` into `Ω ∩ B(c, ρ)`
 (`Rd.LipschitzGraph.sub_mem_patch_of_mem_closedCone`); this gives the support conditions of all
 cone-supported kernels of small support.
 
@@ -117,13 +117,13 @@ namespace LipschitzGraph
 
 variable (Ω : LipschitzGraph V)
 
-/-- Rescaled bumps supported in `-K` are supported in `-K`. -/
+/-- Rescaled bumps supported in `-𝒞` are supported in `-𝒞`. -/
 theorem coneSupported_bumpRescale {b : LocalMeansBump V} (hb : Ω.ConeSupported b.toFun) {c : ℝ}
     (hc : 0 < c) : Ω.ConeSupported (b.bumpRescale hc).toFun :=
   hb.dilate hc
 
 /-- **Cone bumps of small radius**: for `a ≥ 0` and `ε > 0` the cone bump rescaled by
-`1 + a / ε` is supported in `-K` and has a radius `R ≤ 1/2` with `a R ≤ ε`
+`1 + a / ε` is supported in `-𝒞` and has a radius `R ≤ 1/2` with `a R ≤ ε`
 (`Rd.LipschitzGraph.coneBump_radius`). -/
 theorem exists_coneBump_radius_le {a ε : ℝ} (ha : 0 ≤ a) (hε : 0 < ε) :
     ∃ b : LocalMeansBump V, Ω.ConeSupported b.toFun ∧ b.radius ≤ 1 / 2 ∧ a * b.radius ≤ ε := by
@@ -137,7 +137,7 @@ theorem exists_coneBump_radius_le {a ε : ℝ} (ha : 0 ≤ a) (hε : 0 < ε) :
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
 /-- **Short steps into the reflected closed cone stay in a patch**: if `x ∈ Ω ∩ B(c, ρ - ε)`,
-`-y ∈ K̄` and `‖y‖ ≤ ε`, then `x - y ∈ Ω ∩ B(c, ρ)` (`Rd.LipschitzGraph.add_mem_of_mem_closedCone`
+`-y ∈ 𝒞̄` and `‖y‖ ≤ ε`, then `x - y ∈ Ω ∩ B(c, ρ)` (`Rd.LipschitzGraph.add_mem_of_mem_closedCone`
 and the triangle inequality). -/
 theorem sub_mem_patch_of_mem_closedCone {ε ρ : ℝ} {c x y : V}
     (hx : x ∈ Ω.domain ∩ ball c (ρ - ε)) (hy : -y ∈ Ω.closedCone) (hyR : ‖y‖ ≤ ε) :
@@ -151,7 +151,7 @@ theorem sub_mem_patch_of_mem_closedCone {ε ρ : ℝ} {c x y : V}
     _ < ρ - ε + ε := by linarith
     _ = ρ := by ring
 
-/-- **Boundary patches, the support condition**: for a bump supported in `-K` with `L R ≤ ε`, the
+/-- **Boundary patches, the support condition**: for a bump supported in `-𝒞` with `L R ≤ ε`, the
 dual kernels at points of `Ω ∩ B(c, ρ - 2ε)` only see `Ω ∩ B(c, ρ - ε)`
 (`Rd.LipschitzGraph.sub_mem_patch_of_mem_closedCone`). -/
 theorem patch_support {b : LocalMeansBump V} (hb : Ω.ConeSupported b.toFun) {L : ℕ} {ε ρ : ℝ}
@@ -164,7 +164,7 @@ theorem patch_support {b : LocalMeansBump V} (hb : Ω.ConeSupported b.toFun) {L 
   exact Ω.sub_mem_patch_of_mem_closedCone hx
     (Ω.graphCone_subset_closedCone (Ω.coneSupported_dualKernel_of hb L j y hy)) (hyR.trans hLR)
 
-/-- **Boundary patches, the step condition**: for a bump supported in `-K` with `L R ≤ ε`, the steps
+/-- **Boundary patches, the step condition**: for a bump supported in `-𝒞` with `L R ≤ ε`, the steps
 `-c'^(-1) z`, `c' ≥ 1`, `b(z) ≠ 0`, take `Ω ∩ B(c, ρ - ε)` into `Ω ∩ B(c, ρ)`. -/
 theorem patch_step {b : LocalMeansBump V} (hb : Ω.ConeSupported b.toFun) {L : ℕ} {ε ρ : ℝ}
     {c : V} (hLR : L * b.radius ≤ ε) :
@@ -292,9 +292,9 @@ theorem localExtConst_ne_top {L : ℕ} {s : ℝ} (hs : 0 < s) (hsL : s < L) :
 /-- **The local extension theorem with a bound**: let `U ⊆ W`, `U ⊆ T` be measurable sets such
 that the dual kernels at points of `U` only see `W` and the steps take `W` into `T`, and let the
 bump have radius `R ≤ 1/2`. For `1 ≤ p < ∞`, `0 < s`, `1 ≤ q ≤ ∞` and `f` with
-`N_T(f) = ‖f‖_{L_p(T)} + ‖(2^(ks) ω_L(f, 2^(-k), T)_p)_k‖_{ℓ_q} < ∞` there is `F` with
+`𝓑_T(f) = ‖f‖_{L_p(T)} + ‖(2^(ks) ω_L(f, 2^(-k), T)_p)_k‖_{ℓ_q} < ∞` there is `F` with
 `F = f` almost everywhere on `U` and
-`‖F‖_p + ‖(2^(ks) ω_L(F, 2^(-k))_p)_k‖_{ℓ_q} ≤ C_b(L, s) (‖m‖_1 + 2 ‖g‖_1) N_T(f)`
+`‖F‖_p + ‖(2^(ks) ω_L(F, 2^(-k))_p)_k‖_{ℓ_q} ≤ C_b(L, s) (‖m‖_1 + 2 ‖g‖_1) 𝓑_T(f)`
 (`Rd.LocalMeansBump.localExtConst`): the local extension of `1_T f`
 (`Rd.LocalMeansBump.modNorm_localExtension_le`, `Rd.LocalMeansBump.localNormOn_le`). The constant
 is finite for `s < L` (`Rd.LocalMeansBump.localExtConst_ne_top`); for `s ≥ L` the factor

@@ -57,9 +57,9 @@ namespace Real
 /-! ### Poisson summation with vanishing Fourier coefficients -/
 
 /-- For a continuous function `f : ℝ → E` vanishing outside a bounded interval `[a, b]` and a
-compact set `K ⊆ ℝ`, the sup norms over `K` of the translates `x ↦ f(x + n)`, `n ∈ ℤ`, are
-summable: only the finitely many `n` with `K + n` meeting `[a, b]` give a translate that is
-nonzero on `K`. This is the hypothesis of Mathlib's Poisson summation formula
+compact set `S ⊆ ℝ`, the sup norms over `S` of the translates `x ↦ f(x + n)`, `n ∈ ℤ`, are
+summable: only the finitely many `n` with `S + n` meeting `[a, b]` give a translate that is
+nonzero on `S`. This is the hypothesis of Mathlib's Poisson summation formula
 `Real.tsum_eq_tsum_fourier`. -/
 theorem summable_norm_restrict_comp_addRight {E : Type*} [NormedAddCommGroup E] {f : C(ℝ, E)}
     {a b : ℝ} (hf : ∀ x ∉ Set.Icc a b, f x = 0) (K : TopologicalSpace.Compacts ℝ) :

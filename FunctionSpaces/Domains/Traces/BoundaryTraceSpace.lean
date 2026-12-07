@@ -15,7 +15,7 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 Let `Ω` be a bounded Lipschitz domain with boundary `Γ` in a finite-dimensional real inner
 product space `V`, such as `ℝ^d`, with Lebesgue measure, `1/2 < s < 3/2`, and `H^s(Ω)` the
 Hilbert space `Rd.RestrictionSpace s Ω`; `H^1(Ω)` is `Rd.BoundedLipschitzDomain.SobolevOne`. For
-`U ∈ H^s(V)`, `ι_s U` is its `L_2` function (`Rd.sobolevToL2`). The trace space of `H^s(Ω)` is
+`U ∈ H^s(V)`, `𝓛_s U` is its `L_2` function (`Rd.sobolevToL2`). The trace space of `H^s(Ω)` is
 defined as the orthogonal complement of the trace kernel `ker γ_s` in `H^s(Ω)`, a Hilbert space;
 the trace, the extension and the quotient isometry below hold by this definition. The family is
 indexed by `s` with the hypotheses `1/2 < s` and `s < 3/2` as explicit arguments, filled in by
@@ -23,23 +23,23 @@ indexed by `s` with the hypotheses `1/2 < s` and `s < 3/2` as explicit arguments
 equivalent to the norm of `B^{1/2}_{2,2}(Γ)`
 (`Rd.BoundedLipschitzDomain.exists_traceL2_norm_equiv`).
 
-* **`H^1(V)` in Besov spaces, with constants**: for `U ∈ H^1(V)` with `L_2` function `ι U`
-  (`Rd.toL2`), `‖ι U‖_2 + ‖(2^k ω_2(ι U, 2^(-k))_2)_k‖_{ℓ_2} ≤ C ‖U‖` with an explicit `C`
+* **`H^1(V)` in Besov spaces, with constants**: for `U ∈ H^1(V)` with `L_2` function `𝓛 U`
+  (`Rd.toL2`), `‖𝓛 U‖_2 + ‖(2^k ω_2(𝓛 U, 2^(-k))_2)_k‖_{ℓ_2} ≤ C ‖U‖` with an explicit `C`
   (`Rd.modNorm_two_le_norm`), and the `B^{1/2}_{2,1}` quantity is at most `√2` times the
   `B^1_{2,2}` quantity (`Rd.modNorm_half_one_le`, by the Cauchy–Schwarz inequality
   `ENNReal.lqNorm_one_mul_le` and `‖(2^(-k/2))_k‖_{ℓ_2} = √2`,
   `ENNReal.lqNorm_two_dyadicWeight_neg_half`); together `H^1(V) ⊆ B^{1/2}_{2,1}(V)` with
   constant `√2 C` (`Rd.modNorm_half_one_le_norm`). Conversely
-  `‖U‖ ≤ C' (‖ι U‖_2 + ‖(2^k ω_2(ι U, 2^(-k))_2)_k‖_{ℓ_2})` with an explicit `C'`
+  `‖U‖ ≤ C' (‖𝓛 U‖_2 + ‖(2^k ω_2(𝓛 U, 2^(-k))_2)_k‖_{ℓ_2})` with an explicit `C'`
   (`Rd.enorm_le_modNorm_two`). The trace of `H^1(V)` on one Lipschitz
   graph is bounded (`Rd.LipschitzGraph.exists_enorm_graphTrace_toL2_le`): a bounded operator
   `H^1(V) → L_2(H)` (`Rd.LipschitzGraph.traceH1`), equal to `w ∘ γ` for Schwartz functions `w`
   (`Rd.LipschitzGraph.traceH1_ofSchwartz_ae`).
-* **`H^s(V)` in `B^{1/2}_{2,1}(V)`, `1/2 < s < 2`**: for `U ∈ H^s(V)` with `L_2` function `ι_s U`
-  (`Rd.sobolevToL2`), `‖ι_s U‖_2 + ∑_k 2^(k/2) ω_2(ι_s U, 2^(-k))_2 ≤ c C ‖U‖` with explicit
+* **`H^s(V)` in `B^{1/2}_{2,1}(V)`, `1/2 < s < 2`**: for `U ∈ H^s(V)` with `L_2` function `𝓛_s U`
+  (`Rd.sobolevToL2`), `‖𝓛_s U‖_2 + ∑_k 2^(k/2) ω_2(𝓛_s U, 2^(-k))_2 ≤ c C ‖U‖` with explicit
   `c` and `C` (`Rd.modNorm_half_one_le_norm_of_lt`), so the trace of `H^s(V)` on one Lipschitz
   graph is bounded (`Rd.LipschitzGraph.exists_enorm_graphTrace_sobolevToL2_le`).
-* **Chart traces**: `u ↦ Tr_j(ψ_j ι_s u)` is a bounded operator from `H^s(Ω)` to `L_2` of the
+* **Chart traces**: `u ↦ Tr_j(ψ_j 𝓛_s u)` is a bounded operator from `H^s(Ω)` to `L_2` of the
   hyperplane of the chart `j` (`Rd.BoundedLipschitzDomain.chartTrace`), for the canonical
   resolution of unity `Rd.BoundedLipschitzDomain.boundaryPartition`.
 * **The trace kernel**: `Rd.BoundedLipschitzDomain.traceKer` is the closed subspace of the
@@ -48,8 +48,8 @@ equivalent to the norm of `B^{1/2}_{2,2}(Γ)`
   trace (`Rd.BoundedLipschitzDomain.boundaryTrace_restrictProj`).
 * **The trace space of `H^s(Ω)`** is its orthogonal complement
   (`Rd.BoundedLipschitzDomain.TraceSpace`), with the trace `γ_s`
-  (`Rd.BoundedLipschitzDomain.domainTrace`), the orthogonal projection, and the extension `E_s`
-  (`Rd.BoundedLipschitzDomain.domainExtend`), the inclusion: `γ_s ∘ E_s = id`, both have norm at
+  (`Rd.BoundedLipschitzDomain.domainTrace`), the orthogonal projection, and the extension `Ext_s`
+  (`Rd.BoundedLipschitzDomain.domainExtend`), the inclusion: `γ_s ∘ Ext_s = id`, both have norm at
   most `1`, the kernel of the trace is the trace kernel, and `H^s(Ω) ⧸ traceKer` is isometrically
   isomorphic to the trace space (`Rd.BoundedLipschitzDomain.quotientEquivTraceSpace`). Two
   elements of `H^s(Ω)` have the same trace iff their boundary traces agree almost everywhere on
@@ -141,12 +141,12 @@ theorem sobolevOneBesovConst_ne_top : sobolevOneBesovConst V ≠ ∞ := by
       (ENNReal.mul_ne_top (by norm_num) (ENNReal.rpow_ne_top_of_nonneg zero_le_one (by norm_num))))
 
 /-- **`H^1(V) ⊆ B^1_{2,2}(V)` with an explicit constant**: for every `U ∈ H^1(V)` with `L_2`
-function `ι U`, `‖ι U‖_2 + ‖(2^k ω_2(ι U, 2^(-k))_2)_k‖_{ℓ_2} ≤ C ‖U‖` with
+function `𝓛 U`, `‖𝓛 U‖_2 + ‖(2^k ω_2(𝓛 U, 2^(-k))_2)_k‖_{ℓ_2} ≤ C ‖U‖` with
 `C = Rd.sobolevOneBesovConst V`: the moduli are bounded by the band-limited approximation norm
 (`ApproximationScheme.ModulusData.modNorm_le_approxNormDyadic`), which is bounded by the norm of
 `F^1_{2,2}` (`Rd.approxNormDyadic_le_triebelLizorkinNorm`), which is at most
-`(2 · 4)^{1/2} ‖J_1 ι U‖_2` (`Rd.triebelLizorkinNorm_le_of_besselPotential_eq`), and
-`‖J_1 ι U‖_2 = ‖U‖` (`BesselPotentialSpace.enorm_toLp_eq`). -/
+`(2 · 4)^{1/2} ‖J_1 𝓛 U‖_2` (`Rd.triebelLizorkinNorm_le_of_besselPotential_eq`), and
+`‖J_1 𝓛 U‖_2 = ‖U‖` (`BesselPotentialSpace.enorm_toLp_eq`). -/
 theorem modNorm_two_le_norm (U : H^{1}(V)) :
     ‖toL2 U‖ₑ + lqNorm 2 (fun k => dyadicWeight 1 k * lpModulus 2 2 (toL2 U) k) ≤
       sobolevOneBesovConst V * ‖U‖ₑ := by
@@ -194,9 +194,9 @@ theorem sobolevOneInvConst_ne_top : sobolevOneInvConst V ≠ ∞ :=
     ((bandModulusData two_ne_top 2).directConst_ne_top 1)
 
 /-- **The norm of `H^1(V)` by the `B^1_{2,2}(V)` quantity, with an explicit constant**, the
-converse of `Rd.modNorm_two_le_norm`: for every `U ∈ H^1(V)` with `L_2` function `ι U`,
-`‖U‖ ≤ C (‖ι U‖_2 + ‖(2^k ω_2(ι U, 2^(-k))_2)_k‖_{ℓ_2})` with `C = Rd.sobolevOneInvConst V`:
-`‖U‖ = ‖J_1 ι U‖_2` (`BesselPotentialSpace.enorm_toLp_eq`) is at most `(2 · 5)^{1/2}` times the
+converse of `Rd.modNorm_two_le_norm`: for every `U ∈ H^1(V)` with `L_2` function `𝓛 U`,
+`‖U‖ ≤ C (‖𝓛 U‖_2 + ‖(2^k ω_2(𝓛 U, 2^(-k))_2)_k‖_{ℓ_2})` with `C = Rd.sobolevOneInvConst V`:
+`‖U‖ = ‖J_1 𝓛 U‖_2` (`BesselPotentialSpace.enorm_toLp_eq`) is at most `(2 · 5)^{1/2}` times the
 norm of `F^1_{2,2}` (`Rd.enorm_besselPotential_le_triebelLizorkinNorm`), which is bounded by the
 band-limited approximation norm (`Rd.triebelLizorkinNorm_le_approxNormDyadic`), which is bounded by
 the moduli (`ApproximationScheme.ModulusData.approxNormDyadic_le_modNorm`). -/
@@ -228,7 +228,7 @@ theorem enorm_le_modNorm_two (U : H^{1}(V)) :
         ring
 
 /-- **`H^1(V) ⊆ B^{1/2}_{2,1}(V)` with an explicit constant**: for every `U ∈ H^1(V)` with `L_2`
-function `ι U`, `‖ι U‖_2 + ∑_k 2^(k/2) ω_2(ι U, 2^(-k))_2 ≤ √2 C ‖U‖` with
+function `𝓛 U`, `‖𝓛 U‖_2 + ∑_k 2^(k/2) ω_2(𝓛 U, 2^(-k))_2 ≤ √2 C ‖U‖` with
 `C = Rd.sobolevOneBesovConst V` (`Rd.modNorm_half_one_le`, `Rd.modNorm_two_le_norm`). The left
 side bounds the traces on Lipschitz graph domains (`Rd.LipschitzGraph.enorm_graphTrace_le`). -/
 theorem modNorm_half_one_le_norm (U : H^{1}(V)) :
@@ -238,7 +238,7 @@ theorem modNorm_half_one_le_norm (U : H^{1}(V)) :
   exact (modNorm_half_one_le _).trans (mul_le_mul' le_rfl (modNorm_two_le_norm U))
 
 /-- **The hypothesis of the trace theorems for `H^1(V)`**: for every `U ∈ H^1(V)`,
-`‖ι U‖_2 + ‖(2^(k(1/2 + 1/2)) ω_2(ι U, 2^(-k))_2)_k‖_{ℓ_2} < ∞`, the finiteness that the boundary
+`‖𝓛 U‖_2 + ‖(2^(k(1/2 + 1/2)) ω_2(𝓛 U, 2^(-k))_2)_k‖_{ℓ_2} < ∞`, the finiteness that the boundary
 traces at `s = 1/2`, `p = q = 2` and order `L = 2` ask for (`Rd.modNorm_two_le_norm`). -/
 theorem modNorm_toL2_lt_top (U : H^{1}(V)) :
     ‖toL2 U‖ₑ + lqNorm 2 (fun k => dyadicWeight (1 / 2 + 1 / (2 : ℝ≥0∞).toReal) k *
@@ -248,9 +248,9 @@ theorem modNorm_toL2_lt_top (U : H^{1}(V)) :
   exact (modNorm_two_le_norm U).trans_lt
     (ENNReal.mul_lt_top sobolevOneBesovConst_ne_top.lt_top eNorm_lt_top)
 
-/-- **The trace of `H^1(V)` on a Lipschitz graph is bounded**: `‖Tr ι U‖_{L_2(H)} ≤ C ‖U‖` for every
-`U ∈ H^1(V)` with `L_2` function `ι U` (`Rd.toL2`), with `C = K √2 Rd.sobolevOneBesovConst V` for
-the constant `K` of the trace bound in the `B^{1/2}_{2,1}` quantity
+/-- **The trace of `H^1(V)` on a Lipschitz graph is bounded**: `‖Tr 𝓛 U‖_{L_2(H)} ≤ C ‖U‖` for every
+`U ∈ H^1(V)` with `L_2` function `𝓛 U` (`Rd.toL2`), with `C = C̄ √2 Rd.sobolevOneBesovConst V` for
+the constant `C̄` of the trace bound in the `B^{1/2}_{2,1}` quantity
 (`Rd.LipschitzGraph.enorm_graphTrace_le`, `Rd.modNorm_half_one_le_norm`). -/
 theorem LipschitzGraph.exists_enorm_graphTrace_toL2_le (Ω : LipschitzGraph V) :
     ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ U : H^{1}(V), ‖Ω.graphTrace two_ne_top 2 (toL2 U)‖ₑ ≤ C * ‖U‖ₑ := by
@@ -276,8 +276,8 @@ theorem intrinsicNorm_toL2_lt_top (U : H^{1}(V)) :
     Ω.intrinsicNorm two_ne_top 2 (1 / 2 + 1 / (2 : ℝ≥0∞).toReal) 2 (toL2 U) < ∞ :=
   (Ω.intrinsicNorm_lt_top_of_modNorm two_ne_top 2 one_le_two (modNorm_toL2_lt_top U)).2
 
-/-- The trace of `H^1(V)` on the graph as a linear map, `U ↦ Tr(ι U)` for the `L_2` function
-`ι U` (`Rd.LipschitzGraph.graphTrace_sub`, `Rd.LipschitzGraph.graphTrace_smul`). -/
+/-- The trace of `H^1(V)` on the graph as a linear map, `U ↦ Tr(𝓛 U)` for the `L_2` function
+`𝓛 U` (`Rd.LipschitzGraph.graphTrace_sub`, `Rd.LipschitzGraph.graphTrace_smul`). -/
 noncomputable def traceH1Linear : H^{1}(V) →ₗ[ℂ] Lp ℂ 2 (volume : Measure Ω.hyperplane) where
   toFun U := Ω.graphTrace two_ne_top 2 (toL2 U)
   map_add' U W := by
@@ -289,7 +289,7 @@ noncomputable def traceH1Linear : H^{1}(V) →ₗ[ℂ] Lp ℂ 2 (volume : Measur
     simp only [map_smul, RingHom.id_apply, LipschitzGraph.graphTrace_smul]
 
 /-- **The trace of `H^1(V)` on a Lipschitz graph** as a bounded operator `H^1(V) → L_2(H)`,
-`U ↦ Tr(ι U)` (`Rd.LipschitzGraph.exists_enorm_graphTrace_toL2_le`). -/
+`U ↦ Tr(𝓛 U)` (`Rd.LipschitzGraph.exists_enorm_graphTrace_toL2_le`). -/
 noncomputable def traceH1 : H^{1}(V) →L[ℂ] Lp ℂ 2 (volume : Measure Ω.hyperplane) :=
   (Ω.traceH1Linear).mkContinuousOfExistsBound (by
     obtain ⟨C, hC, hle⟩ := Ω.exists_enorm_graphTrace_toL2_le
@@ -297,7 +297,7 @@ noncomputable def traceH1 : H^{1}(V) →L[ℂ] Lp ℂ 2 (volume : Measure Ω.hyp
     rw [← toReal_eNorm, ← toReal_eNorm U, ← ENNReal.toReal_mul]
     exact ENNReal.toReal_mono (ENNReal.mul_ne_top hC eNorm_ne_top) (hle U))
 
-/-- `traceH1 U = Tr(ι U)`. -/
+/-- `traceH1 U = Tr(𝓛 U)`. -/
 theorem traceH1_apply (U : H^{1}(V)) : Ω.traceH1 U = Ω.graphTrace two_ne_top 2 (toL2 U) :=
   rfl
 
@@ -317,8 +317,8 @@ end LipschitzGraph
 /-! ### `H^s(V)` in `B^{1/2}_{2,1}(V)` and the trace of `H^s(V)` on a Lipschitz graph -/
 
 /-- **`H^s(V) ⊆ B^{1/2}_{2,1}(V)` with an explicit constant**, `1/2 < s < 2`: for every
-`U ∈ H^s(V)` with `L_2` function `ι_s U` (`Rd.sobolevToL2`),
-`‖ι_s U‖_2 + ∑_k 2^(k/2) ω_2(ι_s U, 2^(-k))_2 ≤ c C ‖U‖` with
+`U ∈ H^s(V)` with `L_2` function `𝓛_s U` (`Rd.sobolevToL2`),
+`‖𝓛_s U‖_2 + ∑_k 2^(k/2) ω_2(𝓛_s U, 2^(-k))_2 ≤ c C ‖U‖` with
 `c = ‖(2^{-k(s-1/2)})_k‖_{ℓ_2}` (`Rd.modNorm_half_one_le_of_lt`) and
 `C = Rd.sobolevBesovConst V s 2` (`Rd.modNorm_sobolevToL2_le`, differences of order `2 > s`). The
 left side bounds the traces on Lipschitz graph domains (`Rd.LipschitzGraph.enorm_graphTrace_le`). At
@@ -333,8 +333,8 @@ theorem modNorm_half_one_le_norm_of_lt {s : ℝ} (hs : 1 / 2 < s) (hs2 : s < 2) 
     (modNorm_sobolevToL2_le (one_half_pos.trans hs) (by exact_mod_cast hs2) U))
 
 /-- **The trace of `H^s(V)` on a Lipschitz graph is bounded**, `1/2 < s < 2`:
-`‖Tr ι_s U‖_{L_2(H)} ≤ C ‖U‖` for every `U ∈ H^s(V)` with `L_2` function `ι_s U`
-(`Rd.sobolevToL2`), with `C = K c Rd.sobolevBesovConst V s 2` for the constant `K` of the trace
+`‖Tr 𝓛_s U‖_{L_2(H)} ≤ C ‖U‖` for every `U ∈ H^s(V)` with `L_2` function `𝓛_s U`
+(`Rd.sobolevToL2`), with `C = C̄ c Rd.sobolevBesovConst V s 2` for the constant `C̄` of the trace
 bound in the `B^{1/2}_{2,1}` quantity (`Rd.LipschitzGraph.enorm_graphTrace_le`) and
 `c = ‖(2^{-k(s-1/2)})_k‖_{ℓ_2}` (`Rd.modNorm_half_one_le_norm_of_lt`). -/
 theorem LipschitzGraph.exists_enorm_graphTrace_sobolevToL2_le (Ω : LipschitzGraph V) {s : ℝ}
@@ -427,8 +427,8 @@ noncomputable def localizeL2 (j : Fin Ω.N) (F : Lp ℂ 2 (volume : Measure V)) 
     (norm_le_of_iteratedFDeriv_le (ψ.derivBound_spec j)) F
 
 /-- **Localisations of `H^s(V)` functions satisfy the trace hypothesis**, `1/2 < s < 3/2`: for
-every resolution of unity `ψ` and `U ∈ H^s(V)` with `L_2` function `ι_s U`, the intrinsic norm of
-`ψ_j ι_s U` of smoothness `(s - 1/2) + 1/2` on the graph domain of every chart `k` is finite
+every resolution of unity `ψ` and `U ∈ H^s(V)` with `L_2` function `𝓛_s U`, the intrinsic norm of
+`ψ_j 𝓛_s U` of smoothness `(s - 1/2) + 1/2` on the graph domain of every chart `k` is finite
 (`Rd.modNorm_mulLp_lt_top`, `Rd.modNorm_sobolevToL2_lt_top`). -/
 theorem intrinsicNorm_localizeL2_lt_top (j k : Fin Ω.N) (s : ℝ) (U : H^{s}(V))
     (hs : 1 / 2 < s := by norm_num) (hs' : s < 3 / 2 := by norm_num) :
@@ -443,9 +443,9 @@ end BoundaryPartition
 
 variable (Ω : BoundedLipschitzDomain V)
 
-/-- **The chart trace as a linear map**, `1/2 < s < 3/2`: `u ↦ Tr_j(ψ_j ι_s u)` from `H^s(Ω)` to
+/-- **The chart trace as a linear map**, `1/2 < s < 3/2`: `u ↦ Tr_j(ψ_j 𝓛_s u)` from `H^s(Ω)` to
 `L_2(H_j)`, with the trace of the graph domain of the chart `j`, the canonical resolution of unity
-and the `L_2` function `ι_s u` (`Rd.sobolevToL2`). It is additive by
+and the `L_2` function `𝓛_s u` (`Rd.sobolevToL2`). It is additive by
 `Rd.LipschitzGraph.graphTrace_sub` on the localised `H^s(V)` functions and homogeneous by
 `Rd.LipschitzGraph.graphTrace_smul` and `Rd.mulLp_smul`. -/
 noncomputable def chartTraceLinear (j : Fin Ω.N) (s : ℝ) (hs : 1 / 2 < s := by norm_num)
@@ -470,18 +470,18 @@ noncomputable def chartTraceLinear (j : Fin Ω.N) (s : ℝ) (hs : 1 / 2 < s := b
     simp only [Submodule.coe_smul, map_smul, RingHom.id_apply, BoundaryPartition.localizeL2,
       mulLp_smul, LipschitzGraph.graphTrace_smul]
 
-/-- `chartTraceLinear Ω j s u = Tr_j(ψ_j ι_s u)`. -/
+/-- `chartTraceLinear Ω j s u = Tr_j(ψ_j 𝓛_s u)`. -/
 theorem chartTraceLinear_apply (j : Fin Ω.N) (s : ℝ) (u : RestrictionSpace s Ω.toOpens)
     (hs : 1 / 2 < s := by norm_num) (hs' : s < 3 / 2 := by norm_num) :
     Ω.chartTraceLinear j s hs hs' u = (Ω.graph j).graphTrace two_ne_top 2
       (Ω.boundaryPartition.localizeL2 j (sobolevToL2 (one_half_pos.trans hs).le (u : H^{s}(V)))) :=
   rfl
 
-/-- **The chart traces are bounded**, `1/2 < s < 3/2`: `‖Tr_j(ψ_j ι_s U)‖_{L_2(H_j)} ≤ C ‖U‖` for
+/-- **The chart traces are bounded**, `1/2 < s < 3/2`: `‖Tr_j(ψ_j 𝓛_s U)‖_{L_2(H_j)} ≤ C ‖U‖` for
 every `U ∈ H^s(V)`, for every resolution of unity `ψ`, with
-`C = K M c Rd.sobolevBesovConst V s 2`. The trace is at most `K` times the `B^{1/2}_{2,1}`
-quantity of `ψ_j ι_s U` (`Rd.LipschitzGraph.enorm_graphTrace_le`), which is at most `M` times that
-of `ι_s U` (`Rd.modNorm_mulLp_le`, with the multiplier constant `M = Rd.multiplierTotal` of `ψ_j`
+`C = C̄ M c Rd.sobolevBesovConst V s 2`. The trace is at most `C̄` times the `B^{1/2}_{2,1}`
+quantity of `ψ_j 𝓛_s U` (`Rd.LipschitzGraph.enorm_graphTrace_le`), which is at most `M` times that
+of `𝓛_s U` (`Rd.modNorm_mulLp_le`, with the multiplier constant `M = Rd.multiplierTotal` of `ψ_j`
 for differences of order `2` and smoothness `1/2`), which is at most
 `c Rd.sobolevBesovConst V s 2 ‖U‖` with `c = ‖(2^{-k(s-1/2)})_k‖_{ℓ_2}`
 (`Rd.modNorm_half_one_le_norm_of_lt`). -/
@@ -516,7 +516,7 @@ theorem exists_enorm_graphTrace_localizeL2_le (ψ : Ω.BoundaryPartition) (j : F
         mul_le_mul' le_rfl (h2.trans (mul_le_mul' le_rfl h3))
     _ = _ := by ring
 
-/-- **The chart traces are bounded operators**, `1/2 < s < 3/2`: `u ↦ Tr_j(ψ_j ι_s u)` from
+/-- **The chart traces are bounded operators**, `1/2 < s < 3/2`: `u ↦ Tr_j(ψ_j 𝓛_s u)` from
 `H^s(Ω)` to `L_2(H_j)`, with the canonical resolution of unity
 (`Rd.BoundedLipschitzDomain.exists_enorm_graphTrace_localizeL2_le`). -/
 noncomputable def chartTrace (j : Fin Ω.N) (s : ℝ) (hs : 1 / 2 < s := by norm_num)
@@ -528,7 +528,7 @@ noncomputable def chartTrace (j : Fin Ω.N) (s : ℝ) (hs : 1 / 2 < s := by norm
     rw [← toReal_eNorm, ← toReal_eNorm u, ← ENNReal.toReal_mul]
     exact ENNReal.toReal_mono (ENNReal.mul_ne_top hC eNorm_ne_top) (hle (u : H^{s}(V))))
 
-/-- `chartTrace Ω j s u = Tr_j(ψ_j ι_s u)`. -/
+/-- `chartTrace Ω j s u = Tr_j(ψ_j 𝓛_s u)`. -/
 theorem chartTrace_apply (j : Fin Ω.N) (s : ℝ) (u : RestrictionSpace s Ω.toOpens)
     (hs : 1 / 2 < s := by norm_num) (hs' : s < 3 / 2 := by norm_num) :
     Ω.chartTrace j s hs hs' u = (Ω.graph j).graphTrace two_ne_top 2
@@ -536,7 +536,7 @@ theorem chartTrace_apply (j : Fin Ω.N) (s : ℝ) (u : RestrictionSpace s Ω.toO
   rfl
 
 /-- **The chart trace is the localised boundary trace**:
-`Tr_j(ψ_j ι_s u) = (ψ_j Tr_Γ ι_s u) ∘ γ_j` almost everywhere on `H_j`, with the canonical
+`Tr_j(ψ_j 𝓛_s u) = (ψ_j Tr_Γ 𝓛_s u) ∘ γ_j` almost everywhere on `H_j`, with the canonical
 resolution of unity
 (`Rd.BoundedLipschitzDomain.graphTrace_mulLp_ae_boundaryTrace`). -/
 theorem chartTrace_ae_eq (j : Fin Ω.N) (s : ℝ) (u : RestrictionSpace s Ω.toOpens)
@@ -602,7 +602,7 @@ instance completeSpace_traceKer {s : ℝ} {hs : 1 / 2 < s} {hs' : s < 3 / 2} :
   (Ω.isClosed_traceKer s hs hs').completeSpace_coe
 
 /-- **The trace kernel by the boundary trace**: for every resolution of unity `ψ`, `u ∈ H^s(Ω)`
-lies in the trace kernel iff its boundary trace `Tr_Γ ι_s u` vanishes almost everywhere on `Γ`. In
+lies in the trace kernel iff its boundary trace `Tr_Γ 𝓛_s u` vanishes almost everywhere on `Γ`. In
 particular the trace kernel does not depend on the resolution of unity in its definition. The
 chart traces are the localised boundary traces (`Rd.BoundedLipschitzDomain.chartTrace_ae_eq`),
 `Rd.BoundedLipschitzDomain.eventuallyEq_zero_iff_forall_chart` collects them, and the boundary
@@ -631,8 +631,8 @@ theorem mem_traceKer_one_iff (ψ : Ω.BoundaryPartition) (u : Ω.SobolevOne) :
   rw [Ω.mem_traceKer_iff ψ 1 u, sobolevToL2_one]
 
 /-- **The boundary trace of `H^s(V)` functions is linear**, `1/2 < s < 3/2`: for every resolution
-of unity `ψ` and `U, W ∈ H^s(V)`, `Tr_Γ ι_s(U - W) = Tr_Γ ι_s U - Tr_Γ ι_s W` almost everywhere on
-`Γ`, since `ι_s(U - W) + ι_s W = ι_s U` and the boundary trace is additive
+of unity `ψ` and `U, W ∈ H^s(V)`, `Tr_Γ 𝓛_s(U - W) = Tr_Γ 𝓛_s U - Tr_Γ 𝓛_s W` almost everywhere on
+`Γ`, since `𝓛_s(U - W) + 𝓛_s W = 𝓛_s U` and the boundary trace is additive
 (`Rd.BoundedLipschitzDomain.boundaryTrace_add`, `Rd.modNorm_sobolevToL2_lt_top`). -/
 theorem boundaryTrace_sobolevToL2_sub (ψ : Ω.BoundaryPartition) (s : ℝ) (U W : H^{s}(V))
     (hs : 1 / 2 < s := by norm_num) (hs' : s < 3 / 2 := by norm_num) :
@@ -650,7 +650,7 @@ theorem boundaryTrace_sobolevToL2_sub (ψ : Ω.BoundaryPartition) (s : ℝ) (U W
   rw [Pi.sub_apply, hy, Pi.add_apply, add_sub_cancel_right]
 
 /-- **The restriction to `Ω` keeps the boundary trace**, `1/2 < s < 3/2`: for every resolution of
-unity `ψ` and `U ∈ H^s(V)`, `Tr_Γ ι_s(U|_Ω) = Tr_Γ ι_s U` almost everywhere on `Γ`, since
+unity `ψ` and `U ∈ H^s(V)`, `Tr_Γ 𝓛_s(U|_Ω) = Tr_Γ 𝓛_s U` almost everywhere on `Γ`, since
 `U - U|_Ω` vanishes on `Ω` (`Rd.sub_restrictProj_mem`, `Rd.mem_vanishOn_iff_sobolevToL2`) and the
 boundary trace depends only on the function on `Ω`
 (`Rd.BoundedLipschitzDomain.boundaryTrace_congr`). -/
@@ -675,7 +675,7 @@ theorem boundaryTrace_restrictProj (ψ : Ω.BoundaryPartition) (s : ℝ) (U : H^
   rw [map_sub, hsub, Pi.sub_apply, Pi.zero_apply, sub_eq_zero] at hx'
   exact hx'.symm
 
-/-- **The restriction to `Ω` keeps the boundary trace of `H^1(V)`**: `Tr_Γ ι(U|_Ω) = Tr_Γ ι U`
+/-- **The restriction to `Ω` keeps the boundary trace of `H^1(V)`**: `Tr_Γ 𝓛(U|_Ω) = Tr_Γ 𝓛 U`
 almost everywhere on `Γ` for the `L_2` function `Rd.toL2`, the case `s = 1` of
 `Rd.BoundedLipschitzDomain.boundaryTrace_restrictProj` (`Rd.sobolevToL2_one`). -/
 theorem boundaryTrace_restrictProj_one (ψ : Ω.BoundaryPartition) (U : H^{1}(V)) :
@@ -711,7 +711,7 @@ noncomputable def domainExtend (s : ℝ) (hs : 1 / 2 < s := by norm_num)
     (hs' : s < 3 / 2 := by norm_num) : Ω.TraceSpace s hs hs' →L[ℂ] RestrictionSpace s Ω.toOpens :=
   (Ω.traceKer s hs hs')ᗮ.subtypeL
 
-/-- **The extension is a right inverse of the trace**: `γ_s (E_s t) = t`. -/
+/-- **The extension is a right inverse of the trace**: `γ_s (Ext_s t) = t`. -/
 @[simp]
 theorem domainTrace_domainExtend {s : ℝ} {hs : 1 / 2 < s} {hs' : s < 3 / 2}
     (t : Ω.TraceSpace s hs hs') : Ω.domainTrace s hs hs' (Ω.domainExtend s hs hs' t) = t :=
@@ -723,7 +723,7 @@ theorem norm_domainTrace_apply_le (s : ℝ) (u : RestrictionSpace s Ω.toOpens)
     ‖Ω.domainTrace s hs hs' u‖ ≤ ‖u‖ :=
   Submodule.norm_orthogonalProjectionOnto_apply_le _ u
 
-/-- The extension is an isometry: `‖E_s t‖ = ‖t‖`. -/
+/-- The extension is an isometry: `‖Ext_s t‖ = ‖t‖`. -/
 theorem norm_domainExtend_apply {s : ℝ} {hs : 1 / 2 < s} {hs' : s < 3 / 2}
     (t : Ω.TraceSpace s hs hs') : ‖Ω.domainExtend s hs hs' t‖ = ‖t‖ :=
   rfl
@@ -736,7 +736,7 @@ theorem domainTrace_eq_zero_iff (s : ℝ) (u : RestrictionSpace s Ω.toOpens)
   rw [domainTrace, Submodule.orthogonalProjectionOnto_eq_zero_iff, Submodule.orthogonal_orthogonal]
 
 /-- **The kernel of the trace is the trace kernel**: the kernel of the orthogonal projection onto
-`Kᗮ` is `Kᗮᗮ = K` (Mathlib's `Submodule.ker_orthogonalProjectionOnto`,
+`Sᗮ` is `Sᗮᗮ = S` (Mathlib's `Submodule.ker_orthogonalProjectionOnto`,
 `Submodule.orthogonal_orthogonal`). -/
 theorem ker_domainTrace (s : ℝ) (hs : 1 / 2 < s := by norm_num) (hs' : s < 3 / 2 := by norm_num) :
     (Ω.domainTrace s hs hs').ker = Ω.traceKer s hs hs' := by
@@ -771,7 +771,7 @@ theorem quotientEquivTraceSpace_mk (s : ℝ) (u : RestrictionSpace s Ω.toOpens)
 /-! ### The boundary traces of the trace space -/
 
 /-- **Equal traces are equal boundary traces**: for every resolution of unity `ψ`,
-`γ_s u = γ_s u'` iff `Tr_Γ ι_s u = Tr_Γ ι_s u'` almost everywhere on `Γ`
+`γ_s u = γ_s u'` iff `Tr_Γ 𝓛_s u = Tr_Γ 𝓛_s u'` almost everywhere on `Γ`
 (`Rd.BoundedLipschitzDomain.mem_traceKer_iff` for `u - u'`,
 `Rd.BoundedLipschitzDomain.boundaryTrace_sobolevToL2_sub`). -/
 theorem domainTrace_eq_iff (ψ : Ω.BoundaryPartition) (s : ℝ) (u u' : RestrictionSpace s Ω.toOpens)
@@ -795,8 +795,8 @@ theorem domainTrace_one_eq_iff (ψ : Ω.BoundaryPartition) (u u' : Ω.SobolevOne
       =ᶠ[Ω.aeBoundary] Ω.boundaryTrace ψ two_ne_top 2 (toL2 (u' : H^{1}(V))) := by
   rw [Ω.domainTrace_eq_iff ψ 1 u u', sobolevToL2_one]
 
-/-- **The extension of the trace has the same boundary trace**: `Tr_Γ ι_s (E_s γ_s u) = Tr_Γ ι_s u`
-almost everywhere on `Γ`, for every resolution of unity. -/
+/-- **The extension of the trace has the same boundary trace**:
+`Tr_Γ 𝓛_s (Ext_s γ_s u) = Tr_Γ 𝓛_s u` almost everywhere on `Γ`, for every resolution of unity. -/
 theorem boundaryTrace_domainExtend_domainTrace (ψ : Ω.BoundaryPartition) (s : ℝ)
     (u : RestrictionSpace s Ω.toOpens) (hs : 1 / 2 < s := by norm_num)
     (hs' : s < 3 / 2 := by norm_num) :
@@ -807,8 +807,8 @@ theorem boundaryTrace_domainExtend_domainTrace (ψ : Ω.BoundaryPartition) (s : 
         (sobolevToL2 (one_half_pos.trans hs).le (u : H^{s}(V))) :=
   (Ω.domainTrace_eq_iff ψ s _ _ hs hs').1 (Ω.domainTrace_domainExtend _)
 
-/-- **Elements of the trace space are determined by their boundary traces**: `Tr_Γ ι_s (E_s t)`
-and `Tr_Γ ι_s (E_s t')` agree almost everywhere on `Γ` iff `t = t'`. -/
+/-- **Elements of the trace space are determined by their boundary traces**: `Tr_Γ 𝓛_s (Ext_s t)`
+and `Tr_Γ 𝓛_s (Ext_s t')` agree almost everywhere on `Γ` iff `t = t'`. -/
 theorem boundaryTrace_domainExtend_eventuallyEq_iff (ψ : Ω.BoundaryPartition) {s : ℝ}
     {hs : 1 / 2 < s} {hs' : s < 3 / 2} (t t' : Ω.TraceSpace s hs hs') :
     Ω.boundaryTrace ψ two_ne_top 2 (sobolevToL2 (one_half_pos.trans hs).le
@@ -830,7 +830,7 @@ theorem memBoundaryBesov_sobolevToL2 (ψ : Ω.BoundaryPartition) (s : ℝ) (U : 
     (modNorm_sobolevToL2_lt_top hs (by linarith) U)
 
 /-- **The boundary traces of the trace space lie in `B^{s-1/2}_{2,2}(Γ)`**: for every resolution
-of unity `ψ` and `t ∈ Ω.TraceSpace s`, `Tr_Γ ι_s (E_s t) ∈ B^{s-1/2}_{2,2}(Γ)`. -/
+of unity `ψ` and `t ∈ Ω.TraceSpace s`, `Tr_Γ 𝓛_s (Ext_s t) ∈ B^{s-1/2}_{2,2}(Γ)`. -/
 theorem memBoundaryBesov_domainExtend (ψ : Ω.BoundaryPartition) {s : ℝ} {hs : 1 / 2 < s}
     {hs' : s < 3 / 2} (t : Ω.TraceSpace s hs hs') :
     Ω.MemBoundaryBesov 2 ψ (s - 1 / 2) 2 (Ω.boundaryTrace ψ two_ne_top 2
@@ -840,9 +840,9 @@ theorem memBoundaryBesov_domainExtend (ψ : Ω.BoundaryPartition) {s : ℝ} {hs 
 
 /-- **Every function of `B^{s-1/2}_{2,2}(Γ)` is the boundary trace of an element of the trace
 space**, `1/2 < s < 3/2`: for every resolution of unity `ψ` and `g ∈ B^{s-1/2}_{2,2}(Γ)` there is
-`t ∈ Ω.TraceSpace s` with `Tr_Γ ι_s (E_s t) = g` almost everywhere on `Γ`. The bounded extension
+`t ∈ Ω.TraceSpace s` with `Tr_Γ 𝓛_s (Ext_s t) = g` almost everywhere on `Γ`. The bounded extension
 (`Rd.BoundedLipschitzDomain.exists_boundaryTrace_eq`) gives `F ∈ B^s_{2,2}(V)` with boundary
-trace `g`, which is `ι_s U` for some `U ∈ H^s(V)` (`Rd.exists_sobolevToL2_eq_of_modNorm_lt_top`),
+trace `g`, which is `𝓛_s U` for some `U ∈ H^s(V)` (`Rd.exists_sobolevToL2_eq_of_modNorm_lt_top`),
 and `t = γ_s(U|_Ω)` (`Rd.BoundedLipschitzDomain.boundaryTrace_restrictProj`). -/
 theorem exists_traceSpace_of_memBoundaryBesov (ψ : Ω.BoundaryPartition) (s : ℝ) {g : V → ℂ}
     (hg : Ω.MemBoundaryBesov 2 ψ (s - 1 / 2) 2 g) (hs : 1 / 2 < s := by norm_num)
@@ -892,7 +892,7 @@ theorem eq_dualTraceEquiv_of_forall {s : ℝ} {hs : 1 / 2 < s} {hs' : s < 3 / 2}
     t₀ = Ω.dualTraceEquiv s hs hs' ℓ :=
   ext_inner_right ℂ fun t => by rw [← h, dualTraceEquiv_apply]
 
-/-- **The adjoint of the trace is the extension**: `γ_s* = E_s`, the adjoint of an orthogonal
+/-- **The adjoint of the trace is the extension**: `γ_s* = Ext_s`, the adjoint of an orthogonal
 projection onto a closed subspace is its inclusion (Mathlib's
 `Submodule.adjoint_orthogonalProjectionOnto`). -/
 theorem adjoint_domainTrace (s : ℝ) (hs : 1 / 2 < s := by norm_num)

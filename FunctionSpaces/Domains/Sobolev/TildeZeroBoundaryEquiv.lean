@@ -12,9 +12,9 @@ public import FunctionSpaces.Domains.Sobolev.SobolevZeroExtension
 # `H̃^s(Ω) ≅ H^s_0(Ω)` for `s ≥ 0`, `s ∉ 1/2 + ℕ_0`
 
 Let `V` be a finite-dimensional real inner product space, such as `ℝ^d`, with Lebesgue measure,
-and `Ω ⊆ V` a bounded Lipschitz domain. The first part treats `1/2 < s < 1`. Write `ι_s U` for
+and `Ω ⊆ V` a bounded Lipschitz domain. The first part treats `1/2 < s < 1`. Write `𝓛_s U` for
 the `L_2` function of `U ∈ H^s(V)` (`Rd.sobolevToL2`) and
-`N_s(F) = ‖F‖_2 + ‖(2^(ks) ω_1(F, 2^(-k))_2)_k‖_{ℓ_2}` for the `B^s_{2,2}` quantity of first
+`𝓑_s(F) = ‖F‖_2 + ‖(2^(ks) ω_1(F, 2^(-k))_2)_k‖_{ℓ_2}` for the `B^s_{2,2}` quantity of first
 differences, equivalent to the norm of `H^s(V)` on the `L_2` functions
 (`Rd.modNorm_sobolevToL2_le`, `Rd.enorm_le_modNorm_sobolevToL2`).
 
@@ -23,7 +23,7 @@ differences, equivalent to the norm of `H^s(V)` on the `L_2` functions
   `‖U‖ ≤ C ‖U + W‖` for every `U` in the span `T^s(Ω)` of the test functions and every `W`
   vanishing on `Ω`, so restriction is an isomorphism of `H̃^s(Ω)` onto `H^s_0(Ω)`
   (`Rd.HasZeroExtensionBound.tildeEquivZeroBoundaryOfBound`; McLean, Theorem 3.33; Hewett–Moiola,
-  Lemma 2.1). With `Φ = ι_s(U + W)`, `ι_s U = 1_Ω Φ` (`Rd.sobolevToL2_eq_indicatorLp_add`).
+  Lemma 2.1). With `Φ = 𝓛_s(U + W)`, `𝓛_s U = 1_Ω Φ` (`Rd.sobolevToL2_eq_indicatorLp_add`).
 * **The decomposition** (`Rd.BoundedLipschitzDomain.indicatorLp_eq_sum_add`): for a resolution of
   unity `ψ` and an interior cut-off `χ` with `χ + ∑_j ψ_j = 1` on `Ω`,
   `1_Ω Φ = ∑_j 1_{Ω_j}(ψ_j Φ) + χ Φ`, with the graph domains `Ω_j` of the charts, since `Ω` and
@@ -37,7 +37,7 @@ differences, equivalent to the norm of `H^s(V)` on the `L_2` functions
 The extension by zero from each graph domain
 (`Rd.LipschitzGraph.exists_modNorm_indicatorLp_le_of_vanish`, which rests on the Hardy inequality
 and needs `s > 1/2`) and the smooth multipliers `ψ_j` and `χ` (`Rd.exists_mul_modNorm_le`, which
-needs `s < 1` for first differences) bound `N_s(ι_s U)` by a multiple of `N_s(Φ)`.
+needs `s < 1` for first differences) bound `𝓑_s(𝓛_s U)` by a multiple of `𝓑_s(Φ)`.
 
 **All admissible `s`.** Let `s ≥ 0` with `s - 1/2 ∉ ℕ_0`. The zero extension bound at
 `s - ⌊s⌋ ∈ [0, 1/2) ∪ (1/2, 1)` (`Rd.BoundedLipschitzDomain.exists_hasZeroExtensionBound_of_lt_one`,
@@ -122,11 +122,11 @@ theorem indicatorLp_eq_sum_add (ψ : Ω.BoundaryPartition) {χ : V → ℝ}
     · exact indicator_of_notMem (fun h => hx ((hB j x hψ).2 h)) _
 
 /-- **Extensions of test functions vanish on `Ω` outside a compact set**: for `s ≥ 0`, `U` in the
-span `T^s(Ω)` of the test functions and `W` vanishing on `Ω`, there is a compact `K ⊆ Ω` with
-`ι_s(U + W) = 0` almost everywhere on `Ω \ K`. On `Ω`, `ι_s(U + W) = ι_s U`
+span `T^s(Ω)` of the test functions and `W` vanishing on `Ω`, there is a compact `S ⊆ Ω` with
+`𝓛_s(U + W) = 0` almost everywhere on `Ω \ S`. On `Ω`, `𝓛_s(U + W) = 𝓛_s U`
 (`Rd.sobolevToL2_eq_indicatorLp_add`), the Schwartz function of `U`
 (`Rd.exists_schwartz_of_mem_testSpan`, `Rd.sobolevToL2_eq_of_toDistr_eq`), whose closed support
-`K` lies in the bounded `Ω`. -/
+`S` lies in the bounded `Ω`. -/
 theorem exists_isCompact_sobolevToL2_add_eq_zero (hs0 : 0 ≤ s) {U W : H^{s}(V)}
     (hU : U ∈ testSpan s Ω.toOpens) (hW : W ∈ vanishOn s Ω.toOpens) :
     ∃ K : Set V, IsCompact K ∧ K ⊆ Ω.carrier ∧
@@ -143,14 +143,14 @@ theorem exists_isCompact_sobolevToL2_add_eq_zero (hs0 : 0 ≤ s) {U W : H^{s}(V)
   rw [indicator_of_mem (show x ∈ (Ω.toOpens : Set V) from hxΩ)] at hix
   rw [← hix, hwx, image_eq_zero_of_notMem_tsupport hxK]
 
-/-- **Localised functions vanish near the graph**: let `K ⊆ Ω` be compact and `Φ = 0` almost
-everywhere on `Ω \ K`. For every resolution of unity `ψ` and chart `j` there is `ε > 0` with
+/-- **Localised functions vanish near the graph**: let `S ⊆ Ω` be compact and `Φ = 0` almost
+everywhere on `Ω \ S`. For every resolution of unity `ψ` and chart `j` there is `ε > 0` with
 `ψ_j Φ = 0` almost everywhere on the points of the graph domain `Ω_j` of height less than `ε`.
-Take `ε` below the distance of `K` to `V \ Ω` and of `supp ψ_j` to `V \ B_j`
+Take `ε` below the distance of `S` to `V \ Ω` and of `supp ψ_j` to `V \ B_j`
 (Mathlib's `IsCompact.exists_thickening_subset_open`). If `ψ_j(x) ≠ 0`, `x ∈ Ω_j` and
 `η_j(x) < ε`, then `x ∈ Ω` (`Rd.BoundedLipschitzDomain.mem_carrier_iff_of_mem_ball`), and the
 point `z = x - η_j(x) e_j` on the graph is at distance `η_j(x) < ε` from `x`; it lies in `B_j`
-but not in `Ω_j` (`Rd.LipschitzGraph.graphHeight_add_smul`), hence not in `Ω`, so `x ∉ K`. -/
+but not in `Ω_j` (`Rd.LipschitzGraph.graphHeight_add_smul`), hence not in `Ω`, so `x ∉ S`. -/
 theorem exists_mul_eq_zero_of_graphHeight_lt (ψ : Ω.BoundaryPartition) (j : Fin Ω.N) {K : Set V}
     (hK : IsCompact K) (hKΩ : K ⊆ Ω.carrier) {Φ : V → ℂ}
     (hΦ : ∀ᵐ x ∂volume, x ∈ Ω.carrier → x ∉ K → Φ x = 0) :
@@ -185,14 +185,14 @@ theorem exists_mul_eq_zero_of_graphHeight_lt (ψ : Ω.BoundaryPartition) (j : Fi
 Lemma 2.1): a bounded Lipschitz domain has the zero extension bound at `s` with some constant
 `C`, so restriction is an isomorphism of `H̃^s(Ω)` onto `H^s_0(Ω)`
 (`Rd.HasZeroExtensionBound.tildeEquivZeroBoundaryOfBound`). For `U ∈ T^s(Ω)` and `W` vanishing on
-`Ω` let `Φ = ι_s(U + W)`; then `ι_s U = 1_Ω Φ = ∑_j 1_{Ω_j}(ψ_j Φ) + χ Φ`
+`Ω` let `Φ = 𝓛_s(U + W)`; then `𝓛_s U = 1_Ω Φ = ∑_j 1_{Ω_j}(ψ_j Φ) + χ Φ`
 (`Rd.sobolevToL2_eq_indicatorLp_add`, `Rd.BoundedLipschitzDomain.indicatorLp_eq_sum_add`), each
 `ψ_j Φ` vanishes near the graph of `Ω_j`
 (`Rd.BoundedLipschitzDomain.exists_isCompact_sobolevToL2_add_eq_zero`,
 `Rd.BoundedLipschitzDomain.exists_mul_eq_zero_of_graphHeight_lt`), so the extension by zero from
 `Ω_j` (`Rd.LipschitzGraph.exists_modNorm_indicatorLp_le_of_vanish`, `s > 1/2`) and the smooth
-multipliers (`Rd.exists_mul_modNorm_le`, `s < 1`) give `N_s(ι_s U) ≤ C' N_s(Φ)`; the norm of
-`H^s(V)` and `N_s` are equivalent (`Rd.enorm_le_modNorm_sobolevToL2`,
+multipliers (`Rd.exists_mul_modNorm_le`, `s < 1`) give `𝓑_s(𝓛_s U) ≤ C' 𝓑_s(Φ)`; the norm of
+`H^s(V)` and `𝓑_s` are equivalent (`Rd.enorm_le_modNorm_sobolevToL2`,
 `Rd.modNorm_sobolevToL2_le`). -/
 theorem exists_hasZeroExtensionBound_of_half_lt (hs : 1 / 2 < s) (hs1 : s < 1) :
     ∃ C : ℝ, HasZeroExtensionBound s Ω.toOpens C := by

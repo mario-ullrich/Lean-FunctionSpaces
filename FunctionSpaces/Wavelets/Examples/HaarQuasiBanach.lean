@@ -32,10 +32,10 @@ of essentially bounded functions on `[0, 1]` (`Haar.stepCouple_eq_lpCouple`).
   (`Haar.haarLevelNorm`), the quasi-norms of the martingale differences
   (`Haar.haarLevelNorm_eq_eLpNorm`), are `p`-subadditive, at most `2^k ‖f‖_1`, and for a step of
   level `j ≥ k` at most `2^((j-k)(1/p - 1)) ‖a‖_p` (`Haar.haarLevelNorm_le_of_mem_lpMeas`).
-* **Martingale convergence in `L_1`**: `E[f | ℱ_N] → f` for integrable `f`
+* **Martingale convergence in `L_1`**: `𝔼[f | ℱ_N] → f` for integrable `f`
   (`Haar.tendsto_eLpNorm_condExp_sub`), so an integrable function is determined by its Haar
   coefficients (`Haar.ae_eq_zero_of_haarCoeff_eq_zero`) and
-  `‖f - E[f | ℱ_k]‖_p^p ≤ ∑_{j ≥ k} H_j(f)^p` (`Haar.eLpNorm_sub_condExp_rpow_le_tsum`).
+  `‖f - 𝔼[f | ℱ_k]‖_p^p ≤ ∑_{j ≥ k} H_j(f)^p` (`Haar.eLpNorm_sub_condExp_rpow_le_tsum`).
 
 Hardy's inequality for tails in `ℓ_{q/p}` (`ENNReal.lqNorm_rpow_le_of_rpow_le_tsum`) turns these
 bounds into the **coefficient characterisation** (`Haar.memEMethod_stepCouple_iff_haarCoeff`): for
@@ -311,7 +311,7 @@ theorem haarLevelNorm_rpow (hp0 : p ≠ 0) (hp : p ≠ ∞) (f : ℝ → ℂ) (k
   field_simp
 
 /-- **The level norm is the norm of the martingale difference**: for integrable `f` and
-`0 < p < ∞`, `‖E[f | ℱ_{k+1}] - E[f | ℱ_k]‖_p` is the level norm of `f`
+`0 < p < ∞`, `‖𝔼[f | ℱ_{k+1}] - 𝔼[f | ℱ_k]‖_p` is the level norm of `f`
 (`Haar.condExp_succ_sub_ae_eq`, `Haar.eLpNorm_sum_haar`). -/
 theorem haarLevelNorm_eq_eLpNorm (hp0 : p ≠ 0) (hp : p ≠ ∞) {f : ℝ → ℂ} (hf : Integrable f vol)
     (k : ℕ) : haarLevelNorm p f k =
@@ -712,7 +712,7 @@ theorem integrable_of_eNormDyadic_lt_top (hp0 : p ≠ 0) (hp1 : p ≤ 1) (hs : 1
 
 /-! ### Martingale convergence in `L_1` -/
 
-/-- **Martingale convergence in `L_1[0, 1]`**: for integrable `F`, `E[F | ℱ_N] → F` in `L_1`. The
+/-- **Martingale convergence in `L_1[0, 1]`**: for integrable `F`, `𝔼[F | ℱ_N] → F` in `L_1`. The
 conditional expectations form a projection scheme of bound `1` in `L_1`
 (`MeasureTheory.Filtration.filtrationProjectionScheme`) whose approximants are dense
 (`Haar.closure_iUnion_haarScheme`), so the projections converge
@@ -738,7 +738,7 @@ theorem tendsto_eLpNorm_condExp_sub {F : ℝ → ℂ} (hF : Integrable F vol) :
 
 /-- **An integrable function is determined by its Haar coefficients**: if `F ∈ L_1[0, 1]` has
 `∫_0^1 F = 0` and `⟨F, h_{k,m}⟩ = 0` for all `k` and `0 ≤ m < 2^k`, then `F = 0` almost everywhere
-on `[0, 1]`. Every conditional expectation `E[F | ℱ_N]` vanishes, by `E[F | ℱ_0] = ∫_0^1 F` and the
+on `[0, 1]`. Every conditional expectation `𝔼[F | ℱ_N]` vanishes, by `𝔼[F | ℱ_0] = ∫_0^1 F` and the
 Haar sums of the martingale differences (`Haar.condExp_zero_ae_eq`,
 `Haar.condExp_succ_sub_ae_eq`), and they converge to `F` in `L_1`
 (`Haar.tendsto_eLpNorm_condExp_sub`). -/
@@ -765,7 +765,7 @@ theorem ae_eq_zero_of_haarCoeff_eq_zero {F : ℝ → ℂ} (hF : Integrable F vol
   exact (eLpNorm_eq_zero_iff one_ne_zero).1 h1
 
 /-- **The distance to the conditional expectation by the level norms**: for `0 < p ≤ 1` and
-integrable `F`, `‖F - E[F | ℱ_k]‖_p^p ≤ ∑_{i ≥ 0} H_{k+i}(F)^p`. The conditional expectations
+integrable `F`, `‖F - 𝔼[F | ℱ_k]‖_p^p ≤ ∑_{i ≥ 0} H_{k+i}(F)^p`. The conditional expectations
 converge to `F` in `L_1` (`Haar.tendsto_eLpNorm_condExp_sub`), hence in measure, and their
 differences are the Haar sums of one level (`Haar.haarLevelNorm_eq_eLpNorm`), so Fatou's lemma
 for telescoping sums applies (`MeasureTheory.eLpNorm_sub_rpow_le_tsum`). -/
@@ -780,8 +780,8 @@ theorem eLpNorm_sub_condExp_rpow_le_tsum (hp0 : p ≠ 0) (hp1 : p ≤ 1) {F : �
     (fun _ => integrable_condExp.aestronglyMeasurable) k).trans_eq (tsum_congr fun i => ?_)
   rw [haarLevelNorm_eq_eLpNorm hp0 hp hF]
 
-/-- **The conditional expectation is a step of level `k`**: `E(2^k, f) ≤ ‖f - E[f | ℱ_k]‖_p` in
-the step couple, for every `f ∈ L_p[0, 1]`, since `E[f | ℱ_k]` is `ℱ_k`-measurable and lies in
+/-- **The conditional expectation is a step of level `k`**: `E(2^k, f) ≤ ‖f - 𝔼[f | ℱ_k]‖_p` in
+the step couple, for every `f ∈ L_p[0, 1]`, since `𝔼[f | ℱ_k]` is `ℱ_k`-measurable and lies in
 `L_p` (`Haar.memLp_of_stronglyMeasurable_dyadicFiltration`). -/
 theorem eFunctional_stepCouple_le_eLpNorm_sub_condExp (f : Lp ℂ p vol) (k : ℕ) :
     (stepCouple p).eFunctional ((2 ^ k : ℕ) : ℝ≥0∞) f ≤
@@ -855,7 +855,7 @@ theorem lqNorm_haarLevelNorm_lt_top (hp0 : p ≠ 0) (hp1 : p ≤ 1) (hs : 1 / p.
 
 /-- **The Haar coefficients bound the approximation by steps**: for `0 < p ≤ 1`, `s > 0`,
 integrable `f ∈ L_p[0, 1]` and `‖(2^(ks) H_k(f))_k‖_{ℓ_q} < ∞`, the dyadic norm
-`‖f‖_p + ‖(2^(ks) E(2^k, f))_k‖_{ℓ_q}` is finite. With `E(2^k, f)^p ≤ ‖f - E[f | ℱ_k]‖_p^p ≤
+`‖f‖_p + ‖(2^(ks) E(2^k, f))_k‖_{ℓ_q}` is finite. With `E(2^k, f)^p ≤ ‖f - 𝔼[f | ℱ_k]‖_p^p ≤
 ∑_{i ≥ 0} H_{k+i}(f)^p` (`Haar.eFunctional_stepCouple_le_eLpNorm_sub_condExp`,
 `Haar.eLpNorm_sub_condExp_rpow_le_tsum`), Hardy's inequality for tails in `ℓ_{q/p}` with the
 exponent `sp` (`ENNReal.lqNorm_rpow_le_of_rpow_le_tsum`) applies. -/

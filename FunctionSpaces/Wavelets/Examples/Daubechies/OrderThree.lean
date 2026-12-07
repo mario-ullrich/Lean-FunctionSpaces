@@ -21,12 +21,12 @@ exist (`Daubechies.exists_mask`), so every statement below applies to at least o
 
 * **Sobolev regularity.** `∫ (1 + |ξ|)^(2s) |𝓕 φ(ξ)|² dξ < ∞`, that is `φ ∈ H^s`, for every
   `s < 3 - log₂ 3` (`Daubechies.sobolev_scalingFun_order_three`). In terms of moduli of
-  smoothness, `ω_r(φ, t)_p ≤ K t^s` for `p ≤ 2`, `0 < t ≤ 1` and `0 ≤ s < 3 - log₂ 3`, `s ≤ r`
+  smoothness, `ω_r(φ, t)_p ≤ C' t^s` for `p ≤ 2`, `0 < t ≤ 1` and `0 ≤ s < 3 - log₂ 3`, `s ≤ r`
   (`Daubechies.smoothnessModulus_scalingFun_le_two_order_three`), and hence
   `‖(2^(ks) ω_r(φ, 2^(-k))_p)_k‖_{ℓ_q} < ∞` for every `q ≥ 1` and `0 ≤ s < min(r, 3 - log₂ 3)`
   (`Daubechies.lqNorm_smoothnessModulus_scalingFun_lt_top_order_three`), which for `p = q = 2` is
   the Besov description `H^s = B^s_{2,2}`.
-* **Hölder regularity.** `|φ(x) - φ(y)| ≤ K |x - y|^a` for every `0 ≤ a < 5/2 - log₂ 3 ≈ 0.915`
+* **Hölder regularity.** `|φ(x) - φ(y)| ≤ C_H |x - y|^a` for every `0 ≤ a < 5/2 - log₂ 3 ≈ 0.915`
   (`Daubechies.holder_scalingFun_order_three`), in particular for `a = 9/10`
   (`Daubechies.holder_scalingFun_order_three_nine_tenths`), since `log₂ 3 < 8/5`.
 * **Besov spaces by coefficients.** For `1 ≤ q ≤ ∞` and every `f ∈ L_p(ℝ)`,
@@ -111,9 +111,9 @@ theorem sobolev_scalingFun_order_three (m : Mask 3) {s : ℝ} (hs : s < 3 - Real
   rw [fourier_scalingFun m (by norm_num)]
   exact integrable_rpow_mul_normSq_order_three m hs
 
-/-- **Power bounds give finite Besov seminorms**: let `F : ℝ → [0, ∞]` satisfy `F(t) ≤ K t^θ`
-for all `0 < t ≤ 1`, with a finite constant `K`. Then for every `s < θ` and `1 ≤ q ≤ ∞`,
-`‖(2^(ks) F(2^(-k)))_k‖_{ℓ_q} < ∞`. Indeed `2^(ks) F(2^(-k)) ≤ K 2^(-k(θ - s))`
+/-- **Power bounds give finite Besov seminorms**: let `F : ℝ → [0, ∞]` satisfy `F(t) ≤ C' t^θ`
+for all `0 < t ≤ 1`, with a finite constant `C'`. Then for every `s < θ` and `1 ≤ q ≤ ∞`,
+`‖(2^(ks) F(2^(-k)))_k‖_{ℓ_q} < ∞`. Indeed `2^(ks) F(2^(-k)) ≤ C' 2^(-k(θ - s))`
 (`ENNReal.ofReal_one_div_two_pow_rpow`, `ENNReal.dyadicWeight_add`), and the geometric sequence
 `(2^(-k(θ - s)))_k` has `ℓ_q` norm at most `(1 - 2^(-(θ - s)))⁻¹ < ∞`
 (`ENNReal.lqNorm_dyadicWeight_neg_le`). -/
@@ -142,7 +142,7 @@ theorem lqNorm_dyadicWeight_mul_lt_top_of_le_rpow {F : ℝ → ℝ≥0∞} {K : 
         (ENNReal.one_sub_two_rpow_neg_inv_ne_top (by linarith)).lt_top
 
 /-- **A Bernstein bound gives finite Besov seminorms of `φ`**: if the scaling function `φ` of a
-Daubechies mask has a Bernstein bound `ω_r(φ, t)_p ≤ K t^θ` for `0 < t ≤ 1`
+Daubechies mask has a Bernstein bound `ω_r(φ, t)_p ≤ C' t^θ` for `0 < t ≤ 1`
 (`Daubechies.BernsteinBound`), then `‖(2^(ks) ω_r(φ, 2^(-k))_p)_k‖_{ℓ_q} < ∞` for every `s < θ`
 and `1 ≤ q ≤ ∞` (`Daubechies.lqNorm_dyadicWeight_mul_lt_top_of_le_rpow`). -/
 theorem BernsteinBound.lqNorm_smoothnessModulus_lt_top {N : ℕ} {m : Mask N} {p : ℝ≥0∞} {θ : ℝ}
@@ -174,8 +174,8 @@ theorem lqNorm_smoothnessModulus_scalingFun_lt_top_order_three (m : Mask 3) {p :
 /-! ### Hölder regularity -/
 
 /-- **The scaling function of order three is Hölder continuous of order `9/10`**: for every
-Daubechies mask of order `N = 3` there is a constant `K` with
-`|φ(x) - φ(y)| ≤ K |x - y|^(9/10)` for all `x, y ∈ ℝ`. The Hölder estimate of order three
+Daubechies mask of order `N = 3` there is a constant `C_H` with
+`|φ(x) - φ(y)| ≤ C_H |x - y|^(9/10)` for all `x, y ∈ ℝ`. The Hölder estimate of order three
 (`Daubechies.holder_scalingFun_order_three`) holds for every `0 ≤ a < 5/2 - log₂ 3 ≈ 0.915`, and
 `9/10 < 5/2 - log₂ 3` since `log₂ 3 < 8/5` (`Daubechies.logb_two_three_lt_eight_fifths`). -/
 theorem holder_scalingFun_order_three_nine_tenths (m : Mask 3) :

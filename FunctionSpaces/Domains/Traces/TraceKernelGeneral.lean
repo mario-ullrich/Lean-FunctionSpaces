@@ -16,21 +16,21 @@ public import FunctionSpaces.Rd.FourierMultipliers.BesselPotentialMultipliers
 Let `Ω` be a bounded Lipschitz domain with boundary `Γ` in a finite-dimensional real inner product
 space `V`, such as `ℝ^d`, with Lebesgue measure, `H^s(Ω)` the Hilbert space of restrictions of
 `H^s(V)`, `H̃^s(Ω)` the closure of the test functions of `Ω` in `H^s(V)`, `H^s_0(Ω)` the closure
-of their restrictions in `H^s(Ω)`, `ι_s U` the `L_2` function of `U ∈ H^s(V)`, `s ≥ 0`
+of their restrictions in `H^s(Ω)`, `𝓛_s U` the `L_2` function of `U ∈ H^s(V)`, `s ≥ 0`
 (`Rd.sobolevToL2`), `ι_{t,s} : H^s(V) → H^t(V)` and `ι^Ω_{t,s} : H^s(Ω) → H^t(Ω)` the inclusions,
 `t ≤ s` (`Rd.sobolevInclusion`, `Rd.restrictionInclusion`), and `ker γ_s = Ω.traceKer s` the
 trace kernel of `H^s(Ω)`, `1/2 < s < 3/2`.
 
 * **Zero extensions of `ker γ_s`, `1 ≤ s < 3/2`**: for `u ∈ ker γ_s`, `ι^Ω_{1,s} u ∈ ker γ_1`, so
-  `∂_v(1_Ω ι_s u) = 1_Ω ∂_v(ι_{1,s} u)`
+  `∂_v(1_Ω 𝓛_s u) = 1_Ω ∂_v(ι_{1,s} u)`
   (`Rd.BoundedLipschitzDomain.lineDerivOp_indicatorLp_of_mem_traceKer`, from Green's formula
   `Rd.BoundedLipschitzDomain.hasWeakLineDeriv_indicatorLp_of_mem_traceKer`, since on `Ω` a
   restriction has the same `L_2` function and weak derivatives, `Rd.sobolevToL2_restrictProj_ae_eq`,
   `Rd.weakDerivL2_restrictProj_ae_eq`).
   As `s - 1 < 1/2`, the indicator of `Ω` keeps `H^{s-1}(V)`
-  (`Rd.BoundedLipschitzDomain.exists_sobolevToL2_eq_indicatorLp`), so `1_Ω ι_s u` and its first
+  (`Rd.BoundedLipschitzDomain.exists_sobolevToL2_eq_indicatorLp`), so `1_Ω 𝓛_s u` and its first
   derivatives lie in `H^{s-1}(V)` (`Rd.memSobolev_bessel_iff_exists_sobolevToL2_eq`,
-  `Rd.memSobolev_bessel_weakDerivL2_sobolevInclusion`), and `1_Ω ι_s u` lies in `H^s(V)`
+  `Rd.memSobolev_bessel_weakDerivL2_sobolevInclusion`), and `1_Ω 𝓛_s u` lies in `H^s(V)`
   (`TemperedDistribution.memSobolev_add_one_iff`,
   `Rd.BoundedLipschitzDomain.exists_sobolevToL2_eq_indicatorLp_of_mem_traceKer`).
 * **`ker γ_s = H^s_0(Ω)` for `1/2 < s < 3/2`**
@@ -42,7 +42,7 @@ trace kernel of `H^s(Ω)`, `1/2 < s < 3/2`.
   (`Rd.BoundedLipschitzDomain.mem_zeroBoundarySpace_of_sobolevToL2_eq_indicatorLp`). So the
   kernel of the trace `H^s(Ω) → H^{s-1/2}(Γ)` is `H^s_0(Ω)`
   (`Rd.BoundedLipschitzDomain.ker_sobolevTrace_eq_zeroBoundarySpace`), and `u ∈ ker γ_s` iff
-  `1_Ω ι_s u = ι_s U'` for some `U' ∈ H^s(V)`
+  `1_Ω 𝓛_s u = 𝓛_s U'` for some `U' ∈ H^s(V)`
   (`Rd.BoundedLipschitzDomain.mem_traceKer_iff_exists_sobolevToL2_eq_indicatorLp`).
 * **The quotient**: `H^s(Ω) ⧸ H^s_0(Ω)` is isometrically isomorphic to the trace space of `H^s(Ω)`
   (`Rd.BoundedLipschitzDomain.quotientZeroBoundaryEquivTraceSpace`), the class of `u` going to
@@ -70,10 +70,10 @@ variable (Ω : BoundedLipschitzDomain V)
 /-! ### Zero extensions of `ker γ_s`, `1 ≤ s < 3/2` -/
 
 /-- **The derivatives of the zero extension of `u ∈ ker γ_s`**, `1 ≤ s < 3/2`: for every direction
-`v`, `∂_v(1_Ω ι_s u) = 1_Ω ∂_v(ι_{1,s} u)` as tempered distributions, with `u` read in `H^s(V)`.
+`v`, `∂_v(1_Ω 𝓛_s u) = 1_Ω ∂_v(ι_{1,s} u)` as tempered distributions, with `u` read in `H^s(V)`.
 `u₁ = ι^Ω_{1,s} u = (ι_{1,s} u)|_Ω` lies in `ker γ_1`
 (`Rd.BoundedLipschitzDomain.restrictionInclusion_mem_traceKer`), so `1_Ω ∂_v u₁` is the weak
-derivative of `1_Ω ι_1 u₁` on `V`
+derivative of `1_Ω 𝓛_1 u₁` on `V`
 (`Rd.BoundedLipschitzDomain.hasWeakLineDeriv_indicatorLp_of_mem_traceKer`); on `Ω`, `u₁` and
 `ι_{1,s} u` have the same `L_2` function and weak derivatives
 (`Rd.sobolevToL2_restrictProj_ae_eq`, `Rd.weakDerivL2_restrictProj_ae_eq`), and weak
@@ -104,8 +104,8 @@ theorem lineDerivOp_indicatorLp_of_mem_traceKer (s : ℝ) (hs1 : 1 ≤ s) (hs' :
   rwa [LineDeriv.iteratedLineDerivOp_one] at h'
 
 /-- **The zero extension of `u ∈ ker γ_s` lies in `H^s(V)`**, `1 ≤ s < 3/2`: there is
-`U' ∈ H^s(V)` with `ι_s U' = 1_Ω ι_s u`. As `0 ≤ s - 1 < 1/2`, multiplication by `1_Ω` keeps
-`H^{s-1}(V)` (`Rd.BoundedLipschitzDomain.exists_sobolevToL2_eq_indicatorLp`), so `1_Ω ι_s u` lies
+`U' ∈ H^s(V)` with `𝓛_s U' = 1_Ω 𝓛_s u`. As `0 ≤ s - 1 < 1/2`, multiplication by `1_Ω` keeps
+`H^{s-1}(V)` (`Rd.BoundedLipschitzDomain.exists_sobolevToL2_eq_indicatorLp`), so `1_Ω 𝓛_s u` lies
 in `H^{s-1}(V)`, and so do its derivatives `1_Ω ∂_v(ι_{1,s} u)`
 (`Rd.BoundedLipschitzDomain.lineDerivOp_indicatorLp_of_mem_traceKer`,
 `Rd.memSobolev_bessel_weakDerivL2_sobolevInclusion`); a tempered distribution in `H^{s-1}(V)` with
@@ -174,14 +174,14 @@ theorem ker_sobolevTrace_eq_zeroBoundarySpace (s : ℝ) (hs : 1 / 2 < s := by no
   rw [Ω.ker_sobolevTrace s hs hs', Ω.traceKer_eq_zeroBoundarySpace s hs hs']
 
 /-- **Vanishing trace by zero extension**, `1/2 < s < 3/2`: `u ∈ H^s(Ω)` lies in `ker γ_s` iff
-its zero extension `1_Ω ι_s u` is `ι_s U'` for some `U' ∈ H^s(V)`. At `s = 1`, with `W^1_2(V)` in
+its zero extension `1_Ω 𝓛_s u` is `𝓛_s U'` for some `U' ∈ H^s(V)`. At `s = 1`, with `W^1_2(V)` in
 place of `H^1(V)`, this is `Rd.BoundedLipschitzDomain.memSobolevW_indicatorLp_iff_mem_traceKer`.
-If `ι_s U' = 1_Ω ι_s u`, then `u ∈ H^s_0(Ω) ⊆ ker γ_s`
+If `𝓛_s U' = 1_Ω 𝓛_s u`, then `u ∈ H^s_0(Ω) ⊆ ker γ_s`
 (`Rd.BoundedLipschitzDomain.mem_zeroBoundarySpace_of_sobolevToL2_eq_indicatorLp`,
 `Rd.BoundedLipschitzDomain.zeroBoundarySpace_le_traceKer`). Conversely, `ker γ_s = H^s_0(Ω)`
 (`Rd.BoundedLipschitzDomain.traceKer_eq_zeroBoundarySpace`) is the image of `H̃^s(Ω)` under
 restriction, since `s ∉ 1/2 + ℕ_0` (`Rd.BoundedLipschitzDomain.tildeEquivZeroBoundaryOfNeHalf`),
-and `U ∈ H̃^s(Ω)` with `U|_Ω = u` has `ι_s U = 1_Ω ι_s u`, as `U|_Ω - U` vanishes on `Ω`
+and `U ∈ H̃^s(Ω)` with `U|_Ω = u` has `𝓛_s U = 1_Ω 𝓛_s u`, as `U|_Ω - U` vanishes on `Ω`
 (`Rd.sub_restrictProj_mem`, `Rd.sobolevToL2_eq_indicatorLp_add`). -/
 theorem mem_traceKer_iff_exists_sobolevToL2_eq_indicatorLp (s : ℝ)
     (u : RestrictionSpace s Ω.toOpens) (hs : 1 / 2 < s := by norm_num)

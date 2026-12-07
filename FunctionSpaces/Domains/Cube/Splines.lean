@@ -11,11 +11,11 @@ public import FunctionSpaces.Domains.Interval.SplineJackson
 /-!
 # Tensor splines on the cube
 
-The spline quasi-interpolant `Q_k g = ∑_n λ_n(g) N_r(2^k x - n)` of
+The spline quasi-interpolant `Q_k g = ∑_n λ_n(g) M_r(2^k x - n)` of
 `FunctionSpaces.Domains.Interval.QuasiInterp` is a finite-rank kernel operator (`Cube.qiKernel`,
 `Cube.qiKernel_apply`): its coefficients `λ_n` are combinations of the coefficients of the local
 projection on one interval (`Interval.qiCoeff_eq_sum`), so `λ_n(g) = ∫_0^1 g κ_n` with a bounded
-kernel `κ_n`, and its functions are the B-splines `N_r(2^k x - n)` on `[0, 1)`. It is bounded on
+kernel `κ_n`, and its functions are the B-splines `M_r(2^k x - n)` on `[0, 1)`. It is bounded on
 `L_p[0, 1]` uniformly in `k` (`Cube.exists_eLpNorm_qiKernel_apply_le`).
 
 A function on the cube `Q = [0, 1]^d` is a **spline of order `r` and level `k` in each variable**
@@ -54,7 +54,7 @@ theorem toNat_lt_of_mem_qiIdx {r k : ℕ} {n : ℤ} (hn : n ∈ qiIdx r (2 ^ k))
 
 /-- The **quasi-interpolant of level `k` as a kernel operator**, indexed by the B-splines
 `-r < n < 2^k`: the kernel `κ_n = ∑_i β_{n,i} κ_{J(n),i}` combines the kernels of the local
-projection on `J(n)` (`Cube.ppKernel`), and `φ_n` is the B-spline `N_r(2^k x - n)` on `[0, 1)`. -/
+projection on `J(n)` (`Cube.ppKernel`), and `φ_n` is the B-spline `M_r(2^k x - n)` on `[0, 1)`. -/
 noncomputable def qiKernel {r : ℕ} (hr : 1 ≤ r) (k : ℕ) : KernelOp (qiIdx r (2 ^ k)) where
   kernel n s := ∑ i : Fin r, bsplineCoef hr (qiBasisPoly r k (n : ℤ).toNat i) n *
     (ppKernel r k).kernel (⟨(n : ℤ).toNat, toNat_lt_of_mem_qiIdx n.2⟩, i) s
@@ -202,7 +202,7 @@ theorem isCubeSpline_cubeQI {r : ℕ} (hr : 1 ≤ r) (k : ℕ) {g : (Fin d → �
 
 /-! ### Tensor products -/
 
-/-- The quasi-interpolant reproduces its B-splines `N_r(2^k x - n)`. -/
+/-- The quasi-interpolant reproduces its B-splines `M_r(2^k x - n)`. -/
 theorem qiKernel_reproduces {r : ℕ} (hr : 1 ≤ r) (k : ℕ) : (qiKernel hr k).Reproduces :=
   fun n => by
     show (qiKernel hr k).apply (ppFun k (bsplinePieces r k n)) = ppFun k (bsplinePieces r k n)
@@ -226,7 +226,7 @@ theorem IsCubeSpline.isForm {r k : ℕ} (hr : 1 ≤ r) {g : (Fin d → ℝ) → 
     (hg.slicewise_qiKernel hr i)
 
 /-- **Splines on the cube are tensor products of B-splines**: `g` is a spline of order `r` and
-level `k` in each variable iff it is a combination of the products `∏_i N_r(2^k x_i - n_i)` of the
+level `k` in each variable iff it is a combination of the products `∏_i M_r(2^k x_i - n_i)` of the
 B-splines that meet `[0, 1)`. -/
 theorem isCubeSpline_iff_mem_span {r k : ℕ} (hr : 1 ≤ r) {g : (Fin d → ℝ) → ℂ} :
     IsCubeSpline r k g ↔ g ∈ Submodule.span ℂ (Set.range fun j : Fin d → qiIdx r (2 ^ k) =>

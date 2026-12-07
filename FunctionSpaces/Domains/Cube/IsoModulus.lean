@@ -41,7 +41,7 @@ back (`Cube.extendEuclidean`); the restriction of an extension is the identity
 `‖h‖_∞ ≤ ‖h‖_2 ≤ √d ‖h‖_∞ ≤ 2^d ‖h‖_∞` (`Cube.norm_euclideanEquiv_symm_le`), the modulus on
 `Q_E` for the Euclidean norm (`Rd.modulusOn`) and the isotropic modulus compare with a shift of `d`
 levels (`Cube.lpModulusOn_euclideanCube_le_lpIsoModulus`,
-`Cube.lpIsoModulus_add_le_lpModulusOn`), so the intrinsic quasi-norm `N_{Q_E}(F)` of
+`Cube.lpIsoModulus_add_le_lpModulusOn`), so the intrinsic quasi-norm `𝓑_{Q_E}(F)` of
 `Rd.modNormOn` and the isotropic quasi-norm of `F|_Q` are equivalent for `s ≥ 0` and
 `1 ≤ q ≤ ∞` (`Cube.modNormOn_euclideanCube_le_isoNorm`,
 `Cube.isoNorm_restrictEuclidean_le_modNormOn`).
@@ -423,7 +423,7 @@ theorem restrictEuclidean_extendEuclidean (g : Lp ℂ p (cubeVol d)) :
   rfl
 
 /-- **The extension of the restriction agrees with `F` on the cube**:
-`1_{Q_E} E(F|_Q) = 1_{Q_E} F` in `L_p(ℝ^d)` (`Rd.indicatorLp_eq_iff_ae_eq_restrict`). -/
+`1_{Q_E} Ext(F|_Q) = 1_{Q_E} F` in `L_p(ℝ^d)` (`Rd.indicatorLp_eq_iff_ae_eq_restrict`). -/
 theorem indicatorLp_extendEuclidean_restrictEuclidean
     (F : Lp ℂ p (volume : Measure (EuclideanSpace ℝ (Fin d)))) :
     Rd.indicatorLp (measurableSet_euclideanCube d)
@@ -458,7 +458,7 @@ theorem enorm_restrictEuclidean (F : Lp ℂ p (volume : Measure (EuclideanSpace 
   rw [Rd.enorm_indicatorLp_eq]
   exact Lp.enorm_compMeasurePreserving _ (measurePreserving_toLp_cubeVol d)
 
-/-- **Extension by zero keeps the norm**: `‖E g‖_{L_p(ℝ^d)} = ‖g‖_{L_p(Q)}`. -/
+/-- **Extension by zero keeps the norm**: `‖Ext g‖_{L_p(ℝ^d)} = ‖g‖_{L_p(Q)}`. -/
 theorem enorm_extendEuclidean (g : Lp ℂ p (cubeVol d)) : ‖extendEuclidean p d g‖ₑ = ‖g‖ₑ := by
   rw [Lp.eNorm_def, Lp.eNorm_def, eLpNorm_congr_ae (extendEuclidean_ae g),
     eLpNorm_indicator_eq_eLpNorm_restrict (measurableSet_euclideanCube d).nullMeasurableSet,
@@ -518,8 +518,8 @@ theorem lpIsoModulus_add_le_lpModulusOn (r : ℕ)
   exact h.trans (Rd.modulusOn_mono _ r p _ hscale)
 
 /-- **The Euclidean intrinsic quasi-norm on the cube is at most the isotropic one**:
-`N_{Q_E}(F) ≤ ‖F|_Q‖_p + ‖(2^(ks) ω^iso_r(F|_Q, 2^(-k))_p)_k‖_{ℓ_q}` for `F ∈ L_p(ℝ^d)`, with
-the intrinsic quasi-norm `N_{Q_E}` of `Rd.modNormOn` (`Cube.enorm_restrictEuclidean`,
+`𝓑_{Q_E}(F) ≤ ‖F|_Q‖_p + ‖(2^(ks) ω^iso_r(F|_Q, 2^(-k))_p)_k‖_{ℓ_q}` for `F ∈ L_p(ℝ^d)`, with
+the intrinsic quasi-norm `𝓑_{Q_E}` of `Rd.modNormOn` (`Cube.enorm_restrictEuclidean`,
 `Cube.lpModulusOn_euclideanCube_le_lpIsoModulus`). -/
 theorem modNormOn_euclideanCube_le_isoNorm (r : ℕ) (s : ℝ) (q : ℝ≥0∞)
     (F : Lp ℂ p (volume : Measure (EuclideanSpace ℝ (Fin d)))) :
@@ -531,7 +531,7 @@ theorem modNormOn_euclideanCube_le_isoNorm (r : ℕ) (s : ℝ) (q : ℝ≥0∞)
 
 /-- **The isotropic quasi-norm of the restriction is at most a multiple of the Euclidean one**:
 for `s ≥ 0`, `1 ≤ q ≤ ∞` and `F ∈ L_p(ℝ^d)`,
-`‖F|_Q‖_p + ‖(2^(ks) ω^iso_r(F|_Q, 2^(-k))_p)_k‖_{ℓ_q} ≤ (1 + 2^(ds) (d 2^r + 1)) N_{Q_E}(F)`.
+`‖F|_Q‖_p + ‖(2^(ks) ω^iso_r(F|_Q, 2^(-k))_p)_k‖_{ℓ_q} ≤ (1 + 2^(ds) (d 2^r + 1)) 𝓑_{Q_E}(F)`.
 The comparison of the moduli `d` levels apart (`Cube.lpIsoModulus_add_le_lpModulusOn`) passes to
 the quasi-norms at the cost `2^(ds)` (`ENNReal.lqNorm_dyadicWeight_le_of_shift`), and the first `d`
 levels are at most `2^r ‖F|_Q‖_p` (`Cube.lpIsoModulus_le`). -/

@@ -20,7 +20,7 @@ the Besov spaces `B^s_{p,q}(ℝ)` are described by the D4 coefficients. Let
 `‖(⟨f, φ(· - k)⟩)_k‖_{ℓ_p} + ‖(2^(j(s + 1/2 - 1/p)) ‖(⟨f, ψ_{j,k}⟩)_k‖_{ℓ_p})_j‖_{ℓ_q}`
 (`Daubechies.daubechiesCoeffNorm`).
 
-* **Hölder regularity.** `‖φ(x) - φ(y)‖ ≤ K |x - y|^a` for every `0 ≤ a ≤ 0.55`
+* **Hölder regularity.** `‖φ(x) - φ(y)‖ ≤ C_H |x - y|^a` for every `0 ≤ a ≤ 0.55`
   (`Daubechies.holder_d4_of_le_055`), which is `Daubechies.holder_d4` together with
   `0.55 < α`; moreover `α < 1` (`Daubechies.two_sub_logb_two_one_add_sqrt_three_lt_one`).
 * **`1 ≤ p ≤ 2`.** For `0 < s < 1` the Besov condition and the coefficient condition are
@@ -68,7 +68,7 @@ theorem two_sub_logb_two_one_add_sqrt_three_pos : 0 < 2 - Real.logb 2 (1 + √3)
   lt_trans (by norm_num) two_sub_logb_two_one_add_sqrt_three_gt
 
 /-- **D4 is Hölder continuous with exponent `0.55`**: for every real `a` with `0 ≤ a ≤ 0.55`
-there is `K` with `‖φ(x) - φ(y)‖ ≤ K |x - y|^a` for all `x, y ∈ ℝ`, where `φ` is the scaling
+there is `C_H` with `‖φ(x) - φ(y)‖ ≤ C_H |x - y|^a` for all `x, y ∈ ℝ`, where `φ` is the scaling
 function of D4. This is `Daubechies.holder_d4`, which holds for every
 `0 ≤ a ≤ 2 - log₂(1 + √3)`, together with `0.55 < 2 - log₂(1 + √3)`
 (`Daubechies.two_sub_logb_two_one_add_sqrt_three_gt`). -/
@@ -95,7 +95,7 @@ theorem exists_lt_mul_add_one_sub_mul {w s a b : ℝ} (hw : w ∈ Set.Icc (0 : �
 
 /-- **Bernstein bounds for D4 above a given smoothness, `p ≥ 2`**: for `2 ≤ p < ∞` and every
 real `s < 2/p + (1 - 2/p) α` with `α = 2 - log₂(1 + √3)`, the scaling function of D4 has a
-Bernstein bound `ω_2(φ, t)_p ≤ K t^θ` for `0 < t ≤ 1` (`Daubechies.BernsteinBound` with
+Bernstein bound `ω_2(φ, t)_p ≤ C' t^θ` for `0 < t ≤ 1` (`Daubechies.BernsteinBound` with
 differences of order `2`) of some order `θ` with `s < θ ≤ 1`. The order is
 `θ = (2/p) s' + (1 - 2/p) α` for an `s' ∈ [0, 1)` with `s < θ`
 (`Daubechies.exists_lt_mul_add_one_sub_mul`, the weight `2/p ∈ [0, 1]`), the bound is

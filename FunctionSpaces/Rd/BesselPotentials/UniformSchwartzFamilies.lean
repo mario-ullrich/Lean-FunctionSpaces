@@ -14,8 +14,8 @@ On a finite-dimensional real inner product space `V` with Lebesgue measure, let 
 Bessel potential on Schwartz functions, the Fourier multiplier with the Bessel weight
 `⟨ξ⟩^σ = (1 + ‖ξ‖²)^{σ/2}` (`Rd.besselSchwartz`, the restriction of Mathlib's
 `TemperedDistribution.besselPotential`). For every Schwartz function `ω` it maps the dilate
-`ω_{2^j}`, `ω_c(x) = c^n ω(c x)`, to `2^{jσ} (K_j)_{2^j}` with the **Bessel kernels**
-`K_j = 𝓕⁻¹[(2^{-2j} + ‖ζ‖²)^{σ/2} ω̂]` (`Rd.besselKernelFamily`,
+`ω_{2^j}`, `ω_c(x) = c^n ω(c x)`, to `2^{jσ} (κ_j)_{2^j}` with the **Bessel kernels**
+`κ_j = 𝓕⁻¹[(2^{-2j} + ‖ζ‖²)^{σ/2} ω̂]` (`Rd.besselKernelFamily`,
 `Rd.besselSchwartz_schwartzDilate`, and `Rd.besselPotential_schwartzDilate` for Mathlib's
 `J_σ` on tempered distributions); the factor has size `|(2^j)^σ| = 2^{jσ}`
 (`Rd.enorm_two_pow_rpow`).
@@ -31,7 +31,7 @@ Bessel potential on Schwartz functions, the Fourier multiplier with the Bessel w
   (`Rd.exists_norm_iteratedFDeriv_besselSymbol_le`), by the Faà di Bruno bound for compositions
   and compactness (`ContDiffOn.exists_norm_iteratedFDerivWithin_le`).
 * **The symbol and kernel families**: if `ω̂` vanishes outside such an annulus, then
-  `j ↦ (2^{-2j} + ‖ζ‖²)^{σ/2} ω̂` and `j ↦ K_j` are uniformly Schwartz
+  `j ↦ (2^{-2j} + ‖ζ‖²)^{σ/2} ω̂` and `j ↦ κ_j` are uniformly Schwartz
   (`Rd.exists_isUniformSchwartz_besselSymbolFamily`,
   `Rd.exists_isUniformSchwartz_besselKernelFamily`); the bounds are existential.
 * **The dilated Bessel kernels form a Calderón–Zygmund family** when `b = 2^N a`, with the
@@ -315,7 +315,7 @@ theorem exists_isUniformSchwartz_besselSymbolFamily {ωhat : 𝓢(V, ℂ)} {a b 
       mul_zero]
     exact mul_nonneg (by positivity) hsum
 
-/-- The **Bessel kernel family** `K_j = 𝓕⁻¹[(2^{-2j} + ‖ζ‖²)^{σ/2} ω̂]` of a Schwartz function
+/-- The **Bessel kernel family** `κ_j = 𝓕⁻¹[(2^{-2j} + ‖ζ‖²)^{σ/2} ω̂]` of a Schwartz function
 `ω̂`. -/
 noncomputable def besselKernelFamily (ωhat : 𝓢(V, ℂ)) (σ : ℝ) (j : ℕ) : 𝓢(V, ℂ) :=
   𝓕⁻ (besselSymbolFamily ωhat σ j)
@@ -329,7 +329,7 @@ theorem exists_isUniformSchwartz_besselKernelFamily {ωhat : 𝓢(V, ℂ)} {a b 
   obtain ⟨A, hA⟩ := exists_isUniformSchwartz_besselSymbolFamily ha hω σ
   exact exists_isUniformSchwartz_fourierInv hA
 
-/-- `𝓕K_j(ζ) = (2^{-2j} + ‖ζ‖²)^{σ/2} ω̂(ζ)`. -/
+/-- `𝓕κ_j(ζ) = (2^{-2j} + ‖ζ‖²)^{σ/2} ω̂(ζ)`. -/
 theorem fourier_besselKernelFamily (ωhat : 𝓢(V, ℂ)) (σ : ℝ) (j : ℕ) (ζ : V) :
     𝓕 (besselKernelFamily ωhat σ j : V → ℂ) ζ =
       besselSymbol (((2 : ℝ) ^ j)⁻¹ ^ 2) σ ζ * ωhat ζ := by
@@ -337,7 +337,7 @@ theorem fourier_besselKernelFamily (ωhat : 𝓢(V, ℂ)) (σ : ℝ) (j : ℕ) (
     coe_besselSymbolFamily]
 
 /-- **The Bessel potential of a dilate**: for every Schwartz function `ω`,
-`J_σ ω_{2^j} = 2^{jσ} (K_j)_{2^j}` with the Bessel kernels `K_j` of `ω̂ = 𝓕ω`, where `J_σ` is the
+`J_σ ω_{2^j} = 2^{jσ} (κ_j)_{2^j}` with the Bessel kernels `κ_j` of `ω̂ = 𝓕ω`, where `J_σ` is the
 Bessel potential on Schwartz functions (`Rd.besselSchwartz`). Both sides have the Fourier
 transform `⟨ξ⟩^σ ω̂(2^{-j} ξ)` (`Rd.besselWeight_eq_mul_besselSymbol`). -/
 theorem besselSchwartz_schwartzDilate (ω : 𝓢(V, ℂ)) (σ : ℝ) (j : ℕ) :
@@ -358,7 +358,7 @@ theorem besselSchwartz_schwartzDilate (ω : 𝓢(V, ℂ)) (σ : ℝ) (j : ℕ) :
 
 /-- **Mathlib's Bessel potential of a dilate**: for every Schwartz function `ω`, Mathlib's
 `J_σ = TemperedDistribution.besselPotential V ℂ σ` maps the tempered distribution of `ω_{2^j}`
-to that of `2^{jσ} (K_j)_{2^j}` (`Rd.besselPotential_schwartz`,
+to that of `2^{jσ} (κ_j)_{2^j}` (`Rd.besselPotential_schwartz`,
 `Rd.besselSchwartz_schwartzDilate`). -/
 theorem besselPotential_schwartzDilate (ω : 𝓢(V, ℂ)) (σ : ℝ) (j : ℕ) :
     besselPotential V ℂ σ (schwartzDilate (2 ^ j) (pow_ne_zero j two_ne_zero) ω : 𝓢'(V, ℂ)) =
@@ -378,14 +378,14 @@ theorem enorm_two_pow_rpow (j : ℕ) (σ : ℝ) :
 
 /-! ### The dilated Bessel kernels as a Calderón–Zygmund family -/
 
-/-- `𝓕(K_j)_{2^j}(ξ) = (2^{-2j} + ‖ζ‖²)^{σ/2} ω̂(ζ)` with `ζ = 2^{-j} ξ`. -/
+/-- `𝓕(κ_j)_{2^j}(ξ) = (2^{-2j} + ‖ζ‖²)^{σ/2} ω̂(ζ)` with `ζ = 2^{-j} ξ`. -/
 theorem fourier_dilate_besselKernelFamily (ωhat : 𝓢(V, ℂ)) (σ : ℝ) (j : ℕ) (ξ : V) :
     𝓕 (dilate (2 ^ j) (besselKernelFamily ωhat σ j : V → ℂ)) ξ =
       besselSymbol (((2 : ℝ) ^ j)⁻¹ ^ 2) σ (((2 : ℝ) ^ j)⁻¹ • ξ) *
         ωhat (((2 : ℝ) ^ j)⁻¹ • ξ) := by
   rw [fourier_dilate _ (by positivity), fourier_besselKernelFamily]
 
-/-- Where `𝓕(K_j)_{2^j}(ξ) ≠ 0`, the frequency `2^{-j} ξ` lies in the annulus
+/-- Where `𝓕(κ_j)_{2^j}(ξ) ≠ 0`, the frequency `2^{-j} ξ` lies in the annulus
 `{a ≤ ‖ζ‖ ≤ b}` outside which `ω̂` vanishes. -/
 theorem mem_annulus_of_fourier_dilate_besselKernelFamily_ne_zero {ωhat : 𝓢(V, ℂ)} {a b : ℝ}
     (hω : ∀ ζ, ωhat ζ ≠ 0 → a ≤ ‖ζ‖ ∧ ‖ζ‖ ≤ b) {σ : ℝ} {j : ℕ} {ξ : V}
@@ -397,7 +397,7 @@ theorem mem_annulus_of_fourier_dilate_besselKernelFamily_ne_zero {ωhat : 𝓢(V
 
 /-- **Size of the dilated Bessel kernels on the Fourier side**: if `ω̂` vanishes outside the
 annulus `{a ≤ ‖ζ‖ ≤ b}`, `a > 0`, then
-`|𝓕(K_j)_{2^j}(ξ)| ≤ max((a²)^{σ/2}, (1 + b²)^{σ/2}) sup |ω̂|` (`Rd.norm_besselSymbol_le`). -/
+`|𝓕(κ_j)_{2^j}(ξ)| ≤ max((a²)^{σ/2}, (1 + b²)^{σ/2}) sup |ω̂|` (`Rd.norm_besselSymbol_le`). -/
 theorem enorm_fourier_dilate_besselKernelFamily_le {ωhat : 𝓢(V, ℂ)} {a b : ℝ} (ha : 0 < a)
     (hω : ∀ ζ, ωhat ζ ≠ 0 → a ≤ ‖ζ‖ ∧ ‖ζ‖ ≤ b) (σ : ℝ) (j : ℕ) (ξ : V) :
     ‖𝓕 (dilate (2 ^ j) (besselKernelFamily ωhat σ j : V → ℂ)) ξ‖ₑ ≤
@@ -431,7 +431,7 @@ theorem besselOverlap_ne_top (a : ℝ) (N : ℕ) (σ : ℝ) (ωhat : 𝓢(V, ℂ
 
 /-- **At most `N + 1` dilated Bessel kernels see a frequency**: if `ω̂` vanishes outside the
 annulus `{a ≤ ‖ζ‖ ≤ 2^N a}`, `a > 0`, and `i₀` is the least index with `‖ξ‖ ≤ 2^{i₀+N} a`, then
-`𝓕(K_j)_{2^j}(ξ) ≠ 0` forces `i₀ ≤ j ≤ i₀ + N` (`Nat.le_add_of_dyadic_annulus`). -/
+`𝓕(κ_j)_{2^j}(ξ) ≠ 0` forces `i₀ ≤ j ≤ i₀ + N` (`Nat.le_add_of_dyadic_annulus`). -/
 theorem mem_Icc_of_fourier_dilate_besselKernelFamily_ne_zero {ωhat : 𝓢(V, ℂ)} {a : ℝ} {N : ℕ}
     (ha : 0 < a) (hω : ∀ ζ, ωhat ζ ≠ 0 → a ≤ ‖ζ‖ ∧ ‖ζ‖ ≤ 2 ^ N * a) {σ : ℝ} {ξ : V} {i₀ j : ℕ}
     (hi₀ : ‖ξ‖ ≤ 2 ^ i₀ * (2 ^ N * a)) (hmin : ∀ i < i₀, ¬ ‖ξ‖ ≤ 2 ^ i * (2 ^ N * a))
@@ -448,7 +448,7 @@ theorem mem_Icc_of_fourier_dilate_besselKernelFamily_ne_zero {ωhat : 𝓢(V, �
   exact Finset.mem_Icc.2 ⟨hlo, Nat.le_add_of_dyadic_annulus ha h1 hi⟩
 
 /-- **Overlap of the dilated Bessel kernels**: if `ω̂` vanishes outside the annulus
-`{a ≤ ‖ζ‖ ≤ 2^N a}`, `a > 0`, then `∑_j |𝓕(K_j)_{2^j}(ξ)|² ≤ Rd.besselOverlap a N σ ω̂` for every
+`{a ≤ ‖ζ‖ ≤ 2^N a}`, `a > 0`, then `∑_j |𝓕(κ_j)_{2^j}(ξ)|² ≤ Rd.besselOverlap a N σ ω̂` for every
 `ξ`: a nonzero term needs `‖ξ‖ / 2^j ∈ [a, 2^N a]`
 (`Rd.mem_annulus_of_fourier_dilate_besselKernelFamily_ne_zero`), so at most `N + 1` terms are
 nonzero (`ENNReal.tsum_le_of_dyadic_annulus`), each bounded by
@@ -466,7 +466,7 @@ theorem tsum_fourier_dilate_besselKernelFamily_sq_le {ωhat : 𝓢(V, ℂ)} {a :
 
 /-- **The dilated Bessel kernels form a Calderón–Zygmund family**: if `ω̂` is a Schwartz function
 vanishing outside the annulus `{a ≤ ‖ζ‖ ≤ 2^N a}` with `a > 0`, then for every real `σ` the
-family `j ↦ (K_j)_{2^j}`, `K_j = 𝓕⁻¹[(2^{-2j} + ‖ζ‖²)^{σ/2} ω̂]`, is a Calderón–Zygmund family
+family `j ↦ (κ_j)_{2^j}`, `κ_j = 𝓕⁻¹[(2^{-2j} + ‖ζ‖²)^{σ/2} ω̂]`, is a Calderón–Zygmund family
 with the overlap `Rd.besselOverlap a N σ ω̂` and some finite Hörmander constant `H` (existential,
 from the uniform Schwartz bounds of `Rd.exists_isUniformSchwartz_besselKernelFamily` and
 `Rd.IsCZFamily.of_dilation`). -/

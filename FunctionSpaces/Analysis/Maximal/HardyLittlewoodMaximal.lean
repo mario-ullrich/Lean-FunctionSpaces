@@ -245,8 +245,8 @@ theorem measurable_maximalFunction (g : V → ℝ≥0∞) : Measurable (maximalF
 
 /-! ### Kernels with radial majorants -/
 
-/-- **Kernels bounded by a ball, before the maximal function**: if `0 ≤ K ≤ A 1_{B(0,ρ)}`
-with `A < ∞`, then `∫ K(y) g(x - y) dy ≤ A ∫_{B(x,ρ)} g` for every `g : V → [0, ∞]`, by the
+/-- **Kernels bounded by a ball, before the maximal function**: if `0 ≤ κ ≤ A 1_{B(0,ρ)}`
+with `A < ∞`, then `∫ κ(y) g(x - y) dy ≤ A ∫_{B(x,ρ)} g` for every `g : V → [0, ∞]`, by the
 translation invariance of the Lebesgue measure. -/
 theorem lintegral_mul_le_setLIntegral_ball {K : V → ℝ≥0∞} {A : ℝ≥0∞} {ρ : ℝ} (hA : A ≠ ∞)
     (hK : ∀ y, K y ≤ A * (ball (0 : V) ρ).indicator 1 y) (g : V → ℝ≥0∞) (x : V) :
@@ -268,8 +268,8 @@ theorem lintegral_mul_le_setLIntegral_ball {K : V → ℝ≥0∞} {A : ℝ≥0�
         lintegral_sub_left_eq_self (fun z => (ball x ρ).indicator g z) x,
         lintegral_indicator measurableSet_ball]
 
-/-- **Kernels bounded by a ball.** If `0 ≤ K ≤ A 1_{B(0,ρ)}`, then
-`∫ K(y) g(x - y) dy ≤ A |B(0,ρ)| M g(x)` for every `g : V → [0, ∞]` and every kernel `K`
+/-- **Kernels bounded by a ball.** If `0 ≤ κ ≤ A 1_{B(0,ρ)}`, then
+`∫ κ(y) g(x - y) dy ≤ A |B(0,ρ)| M g(x)` for every `g : V → [0, ∞]` and every kernel `κ`
 (`Rd.lintegral_mul_le_setLIntegral_ball` and the definition of `M g`). -/
 theorem lintegral_mul_le_maximalFunction_of_ball {K : V → ℝ≥0∞} {A : ℝ≥0∞} {ρ : ℝ} (hA : A ≠ ∞)
     (hK : ∀ y, K y ≤ A * (ball (0 : V) ρ).indicator 1 y) (hρ : 0 < ρ) (g : V → ℝ≥0∞) (x : V) :
@@ -354,8 +354,8 @@ theorem tsum_two_inv_pow_mul_two_pow {n N : ℕ} (hN : n ≤ N) :
   simp_rw [hterm]
   rw [ENNReal.tsum_mul_left, ENNReal.tsum_geometric]
 
-/-- **Kernels with a power tail.** If `K ≤ A` on `B̄(0,ρ)` and `K(y) ≤ A (ρ/‖y‖)^N` outside, with
-`N > n`, then `∫ K(y) g(x - y) dy ≤ A |B(0,ρ)| 2^n (1 - 2^(-(N-n)))⁻¹ M g(x)` for every
+/-- **Kernels with a power tail.** If `κ ≤ A` on `B̄(0,ρ)` and `κ(y) ≤ A (ρ/‖y‖)^N` outside, with
+`N > n`, then `∫ κ(y) g(x - y) dy ≤ A |B(0,ρ)| 2^n (1 - 2^(-(N-n)))⁻¹ M g(x)` for every
 `g : V → [0, ∞]`. The proof covers `V` by the ball `B(0,2ρ)` and the dyadic shells
 `2^i ρ ≤ ‖y‖ < 2^(i+1) ρ`, `i ≥ 1`, applies the ball bound on each, and sums a geometric
 series. -/
@@ -421,8 +421,8 @@ theorem inv_one_add_two_pow_mul_pow_le {j N : ℕ} {y : V} (hy0 : 0 < ‖y‖) :
   gcongr
   exact le_add_self
 
-/-- **Kernels with Peetre decay.** If `K(y) ≤ A 2^(jn) (1 + 2^j ‖y‖)^(-N)` with `N > n`, then
-`∫ K(y) g(x - y) dy ≤ C_{n,N} A M g(x)` for every `g : V → [0, ∞]`, with the constant
+/-- **Kernels with Peetre decay.** If `κ(y) ≤ A 2^(jn) (1 + 2^j ‖y‖)^(-N)` with `N > n`, then
+`∫ κ(y) g(x - y) dy ≤ C_{n,N} A M g(x)` for every `g : V → [0, ∞]`, with the constant
 `C_{n,N} = decayMaximalConst V N` independent of the level `j`. -/
 theorem lintegral_mul_le_maximalFunction_of_one_add_norm {K : V → ℝ≥0∞} {A : ℝ≥0∞} {j N : ℕ}
     (hN : finrank ℝ V < N) (hA : A ≠ ∞)
@@ -514,9 +514,9 @@ theorem setOf_lt_maximalFunction_subset (g : V → ℝ≥0∞) (t : ℝ≥0∞) 
     (Or.inl (volume_ball_ne_top r))] at hlt
   exact Set.mem_iUnion.2 ⟨⌈r⌉₊, r, hr0, Nat.le_ceil r, hlt⟩
 
-/-- **Vitali step.** `t ∫_{E_R} w ≤ 5^n ∫ g M w` for the set `E_R = bigBallSet g t R`: Vitali's
+/-- **Vitali step.** `t ∫_{D_R} w ≤ 5^n ∫ g M w` for the set `D_R = bigBallSet g t R`: Vitali's
 covering lemma selects countably many disjoint balls `B(b, r_b)` from the balls that define
-`E_R` such that the balls `B̄(b, 4 r_b)` cover `E_R`, and each of them is estimated by
+`D_R` such that the balls `B̄(b, 4 r_b)` cover `D_R`, and each of them is estimated by
 `Rd.mul_setLIntegral_closedBall_le`. -/
 theorem mul_setLIntegral_bigBallSet_le (g w : V → ℝ≥0∞) (t : ℝ≥0∞) (R : ℝ) :
     t * ∫⁻ x in bigBallSet g t R, w x ≤ 5 ^ finrank ℝ V * ∫⁻ x, g x * maximalFunction w x := by

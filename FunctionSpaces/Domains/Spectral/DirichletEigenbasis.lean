@@ -20,7 +20,7 @@ Dirichlet Laplacian, in weak form.
   between inner product spaces gives the same identity for the inner products
   (`inner_eq_of_forall_sq_norm_eq`).
 * **The inner product of `H^1(V)`** is
-  `⟨U, W⟩ = ⟨ι U, ι W⟩_2 + (2π)⁻² ∑_k ⟨∂_{b_k} ι U, ∂_{b_k} ι W⟩_2` for every orthonormal basis
+  `⟨U, W⟩ = ⟨𝓛 U, 𝓛 W⟩_2 + (2π)⁻² ∑_k ⟨∂_{b_k} 𝓛 U, ∂_{b_k} 𝓛 W⟩_2` for every orthonormal basis
   `(b_k)` of `V`, by polarization of the norm identity (`inner_eq_of_forall_sq_norm_eq`,
   `Rd.inner_eq_of_hasWeakLineDeriv`).
 * **The Dirichlet embedding** `Rd.dirichletEmbedding Ω : H^1_0(Ω) → L_2(Ω)` is injective, of norm
@@ -52,7 +52,7 @@ section Polarization
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- **Polarization of a norm identity**: let `T : E → F` and `S_i : E → G` (`i` in a finite
+/-- **Polarization of a norm identity**: let `T : X → F` and `S_i : X → G` (`i` in a finite
 index set) be linear maps between inner product spaces over `𝕜 = ℝ` or `ℂ`, and `c` real with
 `‖x‖² = ‖T x‖² + c ∑_i ‖S_i x‖²` for every `x`. Then
 `⟨x, y⟩ = ⟨T x, T y⟩ + c ∑_i ⟨S_i x, S_i y⟩` for all `x, y`, as both sides are given by the
@@ -84,10 +84,10 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 /-! ### The inner product of `H^1(V)` -/
 
 /-- **The inner product of `H^1(V)` by the weak gradient**: let `(b_k)` be an orthonormal basis
-of `V` and `U, W ∈ H^1(V)` whose `L_2` functions have the weak derivatives `g_k = ∂_{b_k} ι U`
-and `h_k = ∂_{b_k} ι W` on `V`. Then `⟨U, W⟩ = ⟨ι U, ι W⟩_2 + (2π)⁻² ∑_k ⟨g_k, h_k⟩_2`, the
+of `V` and `U, W ∈ H^1(V)` whose `L_2` functions have the weak derivatives `g_k = ∂_{b_k} 𝓛 U`
+and `h_k = ∂_{b_k} 𝓛 W` on `V`. Then `⟨U, W⟩ = ⟨𝓛 U, 𝓛 W⟩_2 + (2π)⁻² ∑_k ⟨g_k, h_k⟩_2`, the
 polarization (`inner_eq_of_forall_sq_norm_eq`) of
-`‖U‖² = ‖ι U‖_2² + (2π)⁻² ∑_k ‖∂_{b_k} ι U‖_2²` (`Rd.sq_norm_eq_of_hasWeakLineDeriv`). -/
+`‖U‖² = ‖𝓛 U‖_2² + (2π)⁻² ∑_k ‖∂_{b_k} 𝓛 U‖_2²` (`Rd.sq_norm_eq_of_hasWeakLineDeriv`). -/
 theorem inner_eq_of_hasWeakLineDeriv {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ V)
     {U W : H^{1}(V)} {g h : ι → Lp ℂ 2 (volume : Measure V)}
     (hg : ∀ i, HasWeakLineDeriv ⊤ (fun _ : Fin 1 => b i) (toL2 U) (g i))
@@ -302,7 +302,7 @@ theorem dirichletEmbedding_dirichletEigenfunction
 
 /-- **The inner product of `H^1_0(Ω)`**: for an orthonormal basis `(b_k)` of `V` and
 `u, w ∈ H^1_0(Ω)`,
-`⟨u, w⟩ = ⟨J u, J w⟩_{L_2(Ω)} + (2π)⁻² ∑_k ⟨∂_{b_k} ι u, ∂_{b_k} ι w⟩_{L_2(V)}`
+`⟨u, w⟩ = ⟨J u, J w⟩_{L_2(Ω)} + (2π)⁻² ∑_k ⟨∂_{b_k} 𝓛 u, ∂_{b_k} 𝓛 w⟩_{L_2(V)}`
 (`Rd.inner_eq_of_hasWeakLineDeriv`, `Rd.inner_dirichletEmbedding`). -/
 theorem inner_zeroBoundarySpace_eq {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ V)
     (u w : zeroBoundarySpace 1 Ω) :
@@ -315,7 +315,7 @@ theorem inner_zeroBoundarySpace_eq {ι : Type*} [Fintype ι] (b : OrthonormalBas
 
 /-- **The weak Dirichlet eigenvalue equation**: for every bounded open `Ω`, every orthonormal
 basis `(b_k)` of `V`, every index `i` and every `w ∈ H^1_0(Ω)`,
-`∑_k ⟨∂_{b_k} ι φ_i, ∂_{b_k} ι w⟩_{L_2(V)} = λ_i ⟨ι φ_i, ι w⟩_{L_2(V)}`, the weak form of
+`∑_k ⟨∂_{b_k} 𝓛 φ_i, ∂_{b_k} 𝓛 w⟩_{L_2(V)} = λ_i ⟨𝓛 φ_i, 𝓛 w⟩_{L_2(V)}`, the weak form of
 `-Δ φ_i = λ_i φ_i` with `φ_i = 0` on `∂Ω`. It is the weak eigenvalue equation
 `⟨v_i, w⟩ = σ_i⁻² ⟨J v_i, J w⟩` of the singular basis
 (`CompactDenseEmbedding.inner_singularBasis`) with the inner product of `H^1_0(Ω)`

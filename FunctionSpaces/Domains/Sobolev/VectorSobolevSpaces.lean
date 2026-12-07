@@ -20,9 +20,9 @@ direct sum with `⟪x, y⟫ = ∑_i ⟪x_i, y_i⟫` (Mathlib's `PiLp.innerProduc
 spaces `H^s Λ^k` of differential forms are such sums in the basis `dx_I`. The maps act
 componentwise through the general maps of `FunctionSpaces.Analysis.Hilbert.PiLpMaps`:
 `PiLp.compLeftL` for bounded operators `f` and `PiLp.congrRightL` for isomorphisms, with the
-kernel `(ker f)^m` (`PiLp.ker_compLeftL`) and, for a subspace `K ⊆ X`, the range
-`K^m = PiLp.piSubmodule m K` of the componentwise inclusion (`PiLp.range_compLeftL_subtypeL`).
-For an inner product space `X` the orthogonal complement of `K^m` is `(Kᗮ)^m`
+kernel `(ker f)^m` (`PiLp.ker_compLeftL`) and, for a subspace `M ⊆ X`, the range
+`M^m = PiLp.piSubmodule m M` of the componentwise inclusion (`PiLp.range_compLeftL_subtypeL`).
+For an inner product space `X` the orthogonal complement of `M^m` is `(Mᗮ)^m`
 (`PiLp.orthogonal_piSubmodule`), and for a Hilbert space `X` the dual of `X^m` is `(X^*)^m`
 isometrically (`PiLp.strongDualEquiv`).
 
@@ -147,7 +147,7 @@ noncomputable def vecTrace (m : ℕ) (s : ℝ) (hs : 1 / 2 < s := by norm_num)
   PiLp.compLeftL m (Ω.domainTrace s hs hs')
 
 /-- **The vector extension** `Ω.VecTraceSpace m s → H^s(Ω)^m`, `1/2 < s < 3/2`: the extension
-`E_s` in each component, an isometry (`Rd.BoundedLipschitzDomain.norm_vecExtend_apply`). -/
+`Ext_s` in each component, an isometry (`Rd.BoundedLipschitzDomain.norm_vecExtend_apply`). -/
 noncomputable def vecExtend (m : ℕ) (s : ℝ) (hs : 1 / 2 < s := by norm_num)
     (hs' : s < 3 / 2 := by norm_num) :
     Ω.VecTraceSpace m s hs hs' →L[ℂ] VecRestrictionSpace m s Ω.toOpens :=
@@ -160,7 +160,7 @@ theorem vecTrace_vecExtend {m : ℕ} {s : ℝ} {hs : 1 / 2 < s} {hs' : s < 3 / 2
     (w : Ω.VecTraceSpace m s hs hs') : Ω.vecTrace m s hs hs' (Ω.vecExtend m s hs hs' w) = w :=
   PiLp.ext fun i => Ω.domainTrace_domainExtend (w i)
 
-/-- **The vector extension is an isometry**: `‖E_s^m w‖ = ‖w‖`
+/-- **The vector extension is an isometry**: `‖Ext_s^m w‖ = ‖w‖`
 (`Rd.BoundedLipschitzDomain.norm_domainExtend_apply` in each component,
 `PiLp.norm_compLeftL_apply`). -/
 theorem norm_vecExtend_apply {m : ℕ} {s : ℝ} {hs : 1 / 2 < s} {hs' : s < 3 / 2}

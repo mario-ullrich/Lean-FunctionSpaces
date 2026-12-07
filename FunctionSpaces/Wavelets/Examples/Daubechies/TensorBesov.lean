@@ -22,7 +22,7 @@ Besov spaces `B^s_{p,q}(ℝ^d)` by the coefficients `⟨f, Φ(· - k)⟩` and `�
 `‖(⟨f, Φ(· - k)⟩)_k‖_{ℓ_p} + ‖(2^(j(s + d/2 - d/p)) ‖(⟨f, Ψ^e_{j,k}⟩)_{e,k}‖_{ℓ_p})_j‖_{ℓ_q}`
 
 (`Daubechies.tensorCoeffNorm`), the main theorem (`Daubechies.tensor_besov_iff_coeff`) reads: if
-`φ` has a Bernstein bound `ω_N(φ, t)_p ≤ K t^θ` for `0 < t ≤ 1` (`Daubechies.BernsteinBound`),
+`φ` has a Bernstein bound `ω_N(φ, t)_p ≤ C' t^θ` for `0 < t ≤ 1` (`Daubechies.BernsteinBound`),
 then for `0 < s < θ` with `s < N` and every `f ∈ L_p(ℝ^d)`
 
 `‖f‖_p + ‖(2^(ks) ω_N(f, 2^(-k))_p)_k‖_{ℓ_q} < ∞  ⟺  ‖f‖_coef < ∞`,
@@ -202,7 +202,7 @@ theorem memApprox_tensorScheme_iff_coeff (hN : 2 ≤ N) (hp : p ≠ ∞) {s : �
 /-! ### Besov spaces by tensor Daubechies coefficients -/
 
 /-- **Besov spaces on `ℝ^d` by tensor Daubechies coefficients**: let `N ≥ 2`, `1 ≤ p < ∞`,
-`1 ≤ q ≤ ∞`, and let `φ` have a Bernstein bound `ω_N(φ, t)_p ≤ K t^θ` for `0 < t ≤ 1`
+`1 ≤ q ≤ ∞`, and let `φ` have a Bernstein bound `ω_N(φ, t)_p ≤ C' t^θ` for `0 < t ≤ 1`
 (`Daubechies.BernsteinBound`). Then for `0 < s < θ` with `s < N` and every `f ∈ L_p(ℝ^d)`,
 `‖f‖_p + ‖(2^(ks) ω_N(f, 2^(-k))_p)_k‖_{ℓ_q} < ∞` iff
 `‖(⟨f, Φ(· - k)⟩)_k‖_{ℓ_p} + ‖(2^(j(s + d/2 - d/p)) ‖(⟨f, Ψ^e_{j,k}⟩)_{e,k}‖_{ℓ_p})_j‖_{ℓ_q} < ∞`

@@ -12,17 +12,17 @@ public import Mathlib.MeasureTheory.Integral.Pi
 # Tensor kernels on `ℝ^d`
 
 On `ℝ^d = Fin d → ℝ` with Lebesgue measure, the **tensor product** of one-dimensional kernels
-`K_0, …, K_{d-1} : ℝ → ℂ` is `(⊗K)(x) = ∏_i K_i(x_i)` (`Rd.tensorKernel`). Tensor products of
-integrable kernels are integrable with `∫ ⊗K = ∏_i ∫ K_i` (Fubini, Mathlib's
+`κ_0, …, κ_{d-1} : ℝ → ℂ` is `(⊗κ)(x) = ∏_i κ_i(x_i)` (`Rd.tensorKernel`). Tensor products of
+integrable kernels are integrable with `∫ ⊗κ = ∏_i ∫ κ_i` (Fubini, Mathlib's
 `integral_fintype_prod_eq_prod`). Tonelli's theorem `∫⁻ ∏_i f_i(x_i) dx = ∏_i ∫⁻ f_i` holds for
 all almost everywhere measurable `f_i : ℝ → [0, ∞]` (`Rd.lintegral_fin_nat_prod_volume_eq_prod`)
-and gives `‖⊗K‖_p = ∏_i ‖K_i‖_p` for `0 < p < ∞` and almost everywhere strongly measurable
-kernels (`Rd.eLpNorm_tensorKernel`), in particular `‖⊗K‖_1 = ∏_i ‖K_i‖_1`. The operations behind
+and gives `‖⊗κ‖_p = ∏_i ‖κ_i‖_p` for `0 < p < ∞` and almost everywhere strongly measurable
+kernels (`Rd.eLpNorm_tensorKernel`), in particular `‖⊗κ‖_1 = ∏_i ‖κ_i‖_1`. The operations behind
 the function spaces of dominating mixed smoothness act coordinatewise:
 
-* convolution, `(⊗K) ⋆ (⊗K') = ⊗(K_i ⋆ K'_i)` (`Rd.conv_tensorKernel`);
-* dilation, `(⊗K)_c = ⊗((K_i)_c)` (`Rd.dilate_tensorKernel`);
-* sums over boxes, `∑_{k ∈ ∏_i t_i} ⊗(K_i(k_i)) = ⊗(∑_{j ∈ t_i} K_i(j))`
+* convolution, `(⊗κ) ⋆ (⊗κ') = ⊗(κ_i ⋆ κ'_i)` (`Rd.conv_tensorKernel`);
+* dilation, `(⊗κ)_c = ⊗((κ_i)_c)` (`Rd.dilate_tensorKernel`);
+* sums over boxes, `∑_{k ∈ ∏_i t_i} ⊗(κ_i(k_i)) = ⊗(∑_{j ∈ t_i} κ_i(j))`
   (`Rd.sum_tensorKernel_piFinset`);
 * diagonal changes of variables: for `a_i > 0`,
   `∫ (⊗φ)(z) f(x - (a_i z_i)_i) dz = ((⊗ φ_i^{(1/a_i)}) ⋆ f)(x)` with `φ^{(c)}(t) = c φ(c t)`
@@ -44,10 +44,10 @@ namespace Rd
 
 variable {d : ℕ}
 
-/-- The **tensor product** `(⊗K)(x) = ∏_i K_i(x_i)` of one-dimensional kernels. -/
+/-- The **tensor product** `(⊗κ)(x) = ∏_i κ_i(x_i)` of one-dimensional kernels. -/
 def tensorKernel (K : Fin d → ℝ → ℂ) (x : Fin d → ℝ) : ℂ := ∏ i, K i (x i)
 
-/-- `(⊗K)(x) = ∏_i K_i(x_i)`. -/
+/-- `(⊗κ)(x) = ∏_i κ_i(x_i)`. -/
 theorem tensorKernel_apply (K : Fin d → ℝ → ℂ) (x : Fin d → ℝ) :
     tensorKernel K x = ∏ i, K i (x i) := rfl
 
@@ -62,14 +62,14 @@ theorem continuous_tensorKernel {K : Fin d → ℝ → ℂ} (hK : ∀ i, Continu
   continuous_finsetProd _ fun i _ => (hK i).comp (continuous_apply i)
 
 /-- Tensor products of almost everywhere strongly measurable kernels are almost everywhere strongly
-measurable: each factor `x ↦ K_i(x_i)` is, since the coordinate projections are
+measurable: each factor `x ↦ κ_i(x_i)` is, since the coordinate projections are
 quasi-measure-preserving (Mathlib's `MeasureTheory.Measure.quasiMeasurePreserving_eval`). -/
 theorem aestronglyMeasurable_tensorKernel {K : Fin d → ℝ → ℂ}
     (hK : ∀ i, AEStronglyMeasurable (K i)) : AEStronglyMeasurable (tensorKernel K) :=
   Finset.aestronglyMeasurable_fun_prod (f := fun i (x : Fin d → ℝ) => K i (x i)) _ fun i _ =>
     (hK i).comp_quasiMeasurePreserving (Measure.quasiMeasurePreserving_eval _ i)
 
-/-- **The integral of a tensor product**: `∫ ⊗K = ∏_i ∫ K_i` (Fubini, Mathlib's
+/-- **The integral of a tensor product**: `∫ ⊗κ = ∏_i ∫ κ_i` (Fubini, Mathlib's
 `integral_fintype_prod_eq_prod`). -/
 theorem integral_tensorKernel (K : Fin d → ℝ → ℂ) :
     ∫ x, tensorKernel K x = ∏ i, ∫ t, K i t :=
@@ -105,8 +105,8 @@ theorem lintegral_fin_nat_prod_volume_eq_prod {f : Fin d → ℝ → ℝ≥0∞}
           rw [ih fun i => hf i.succ]
           exact (Fin.prod_univ_succ fun i => ∫⁻ t, f i t).symm
 
-/-- **The `L_1` norm of a tensor product**: `‖⊗K‖_1 = ∏_i ‖K_i‖_1`, Tonelli's theorem
-`Rd.lintegral_fin_nat_prod_volume_eq_prod` for `f_i = |K_i|`. -/
+/-- **The `L_1` norm of a tensor product**: `‖⊗κ‖_1 = ∏_i ‖κ_i‖_1`, Tonelli's theorem
+`Rd.lintegral_fin_nat_prod_volume_eq_prod` for `f_i = |κ_i|`. -/
 theorem lintegral_enorm_tensorKernel {K : Fin d → ℝ → ℂ} (hK : ∀ i, Integrable (K i)) :
     ∫⁻ x, ‖tensorKernel K x‖ₑ = ∏ i, ∫⁻ t, ‖K i t‖ₑ := by
   have h : ∀ x : Fin d → ℝ, ‖tensorKernel K x‖ₑ = ∏ i, ‖K i (x i)‖ₑ := fun x => by
@@ -114,8 +114,8 @@ theorem lintegral_enorm_tensorKernel {K : Fin d → ℝ → ℂ} (hK : ∀ i, In
   simp_rw [h]
   exact lintegral_fin_nat_prod_volume_eq_prod fun i => (hK i).aestronglyMeasurable.eNorm
 
-/-- **The `L_p` norm of a tensor product**: `‖⊗K‖_p = ∏_i ‖K_i‖_p` for `0 < p < ∞` and almost
-everywhere strongly measurable kernels, since `‖⊗K‖_p^p = ∫ ∏_i |K_i(x_i)|^p dx = ∏_i ‖K_i‖_p^p`
+/-- **The `L_p` norm of a tensor product**: `‖⊗κ‖_p = ∏_i ‖κ_i‖_p` for `0 < p < ∞` and almost
+everywhere strongly measurable kernels, since `‖⊗κ‖_p^p = ∫ ∏_i |κ_i(x_i)|^p dx = ∏_i ‖κ_i‖_p^p`
 (`Rd.lintegral_fin_nat_prod_volume_eq_prod`). -/
 theorem eLpNorm_tensorKernel {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp : p ≠ ∞) {K : Fin d → ℝ → ℂ}
     (hK : ∀ i, AEStronglyMeasurable (K i)) :
@@ -131,12 +131,12 @@ theorem eLpNorm_tensorKernel {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp : p ≠ ∞) {
   simp_rw [h]
   exact lintegral_fin_nat_prod_volume_eq_prod fun i => (hK i).eNorm.pow_const _
 
-/-- `‖⊗K‖_1 = ∏_i ‖K_i‖_1` with `eLpNorm`, the case `p = 1` of `Rd.eLpNorm_tensorKernel`. -/
+/-- `‖⊗κ‖_1 = ∏_i ‖κ_i‖_1` with `eLpNorm`, the case `p = 1` of `Rd.eLpNorm_tensorKernel`. -/
 theorem eLpNorm_tensorKernel_one {K : Fin d → ℝ → ℂ} (hK : ∀ i, Integrable (K i)) :
     eLpNorm (tensorKernel K) 1 volume = ∏ i, eLpNorm (K i) 1 volume :=
   eLpNorm_tensorKernel one_ne_zero ENNReal.one_ne_top fun i => (hK i).aestronglyMeasurable
 
-/-- **Convolution of tensor products**: `(⊗K) ⋆ (⊗K') = ⊗(K_i ⋆ K'_i)` (Fubini). -/
+/-- **Convolution of tensor products**: `(⊗κ) ⋆ (⊗κ') = ⊗(κ_i ⋆ κ'_i)` (Fubini). -/
 theorem conv_tensorKernel (K K' : Fin d → ℝ → ℂ) :
     conv (tensorKernel K) (tensorKernel K') volume =
       tensorKernel fun i => conv (K i) (K' i) volume := by
@@ -150,7 +150,7 @@ theorem conv_tensorKernel (K K' : Fin d → ℝ → ℂ) :
   exact integral_fintype_prod_volume_eq_prod (E := fun _ => ℝ)
     (fun i t => K i t * K' i (x i - t))
 
-/-- **Dilations of tensor products**: `(⊗K)_c = ⊗((K_i)_c)`, since `c^d = ∏_i c`. -/
+/-- **Dilations of tensor products**: `(⊗κ)_c = ⊗((κ_i)_c)`, since `c^d = ∏_i c`. -/
 theorem dilate_tensorKernel (c : ℝ) (K : Fin d → ℝ → ℂ) :
     dilate c (tensorKernel K) = tensorKernel fun i => dilate c (K i) := by
   funext x
@@ -161,7 +161,7 @@ theorem dilate_tensorKernel (c : ℝ) (K : Fin d → ℝ → ℂ) :
   rfl
 
 /-- **Sums of tensor products over boxes**:
-`∑_{k ∈ ∏_i t_i} ⊗(K_i(k_i)) = ⊗(∑_{j ∈ t_i} K_i(j))`. -/
+`∑_{k ∈ ∏_i t_i} ⊗(κ_i(k_i)) = ⊗(∑_{j ∈ t_i} κ_i(j))`. -/
 theorem sum_tensorKernel_piFinset {ι : Type*} (t : Fin d → Finset ι) (K : Fin d → ι → ℝ → ℂ) :
     ∑ k ∈ Fintype.piFinset t, tensorKernel (fun i => K i (k i)) =
       tensorKernel fun i => ∑ j ∈ t i, K i j := by

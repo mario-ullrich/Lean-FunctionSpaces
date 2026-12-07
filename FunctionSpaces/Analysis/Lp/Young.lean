@@ -13,16 +13,16 @@ public import Mathlib.MeasureTheory.Integral.Prod
 # Young's inequality on measurable groups
 
 On a measurable group `G` with a right-invariant s-finite measure `μ` (a Haar measure on `ℝ^d` or
-on the torus), the convolution `(K ⋆ f)(x) = ∫ K(y) f(x - y) dμ(y)` with the multiplication of
-`ℂ` satisfies **Young's inequality** `‖K ⋆ f‖_p ≤ ‖K‖_1 ‖f‖_p` for `1 ≤ p < ∞`
+on the torus), the convolution `(κ ⋆ f)(x) = ∫ κ(y) f(x - y) dμ(y)` with the multiplication of
+`ℂ` satisfies **Young's inequality** `‖κ ⋆ f‖_p ≤ ‖κ‖_1 ‖f‖_p` for `1 ≤ p < ∞`
 (`MeasureTheory.eLpNorm_convolution_le`). It comes from the weighted Jensen inequality
 
 `(∫ a g)^p ≤ (∫ a)^(p-1) ∫ a g^p`
 
 (`MeasureTheory.lintegral_mul_rpow_le`, Hölder's inequality for the measure `a dμ`). Integrated
-over `x` by Tonelli's theorem, it gives `∫ (∫ a(y) K(x, y) dy)^q dx ≤ (∫ a)^q C` for every kernel
-with `∫ K(x, y)^q dx ≤ C` for all `y` (`MeasureTheory.lintegral_rpow_lintegral_kernel_le`). For
-`K(x, y) = |f(x - y)|` the invariance of `μ` gives Young's inequality
+over `x` by Tonelli's theorem, it gives `∫ (∫ a(y) κ(x, y) dy)^q dx ≤ (∫ a)^q C` for every kernel
+with `∫ κ(x, y)^q dx ≤ C` for all `y` (`MeasureTheory.lintegral_rpow_lintegral_kernel_le`). For
+`κ(x, y) = |f(x - y)|` the invariance of `μ` gives Young's inequality
 (`MeasureTheory.lintegral_rpow_lintegral_le`). The same bound shows that the convolution integral
 converges absolutely almost everywhere (`MeasureTheory.ae_convolutionExistsAt`). Mathlib has the
 pointwise bounds of convolutions, not Young's inequality.
@@ -84,9 +84,9 @@ theorem lintegral_mul_rpow_le {α : Type*} [MeasurableSpace α] {μ : Measure α
 
 /-- **Young's inequality for kernels**, for nonnegative functions: for `1 ≤ q`, s-finite measures
 `μ` on `X` and `ν` on `Y`, an almost everywhere measurable `a : Y → [0, ∞]` and a jointly almost
-everywhere measurable `K : X × Y → [0, ∞]` with `∫ K(x, y)^q dμ(x) ≤ C` for every `y`,
-`∫ (∫ a(y) K(x, y) dν(y))^q dμ(x) ≤ (∫ a dν)^q C`. By the weighted Jensen inequality the inner
-power is at most `(∫ a)^(q-1) ∫ a(y) K(x, y)^q dν(y)`, and Tonelli's theorem gives
+everywhere measurable `κ : X × Y → [0, ∞]` with `∫ κ(x, y)^q dμ(x) ≤ C` for every `y`,
+`∫ (∫ a(y) κ(x, y) dν(y))^q dμ(x) ≤ (∫ a dν)^q C`. By the weighted Jensen inequality the inner
+power is at most `(∫ a)^(q-1) ∫ a(y) κ(x, y)^q dν(y)`, and Tonelli's theorem gives
 `(∫ a)^(q-1) ∫ a(y) C dν(y)`. -/
 theorem lintegral_rpow_lintegral_kernel_le {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
     {μ : Measure X} {ν : Measure Y} [SFinite μ] [SFinite ν] {q : ℝ} (hq1 : 1 ≤ q)
@@ -128,7 +128,7 @@ variable {G : Type*} [AddGroup G] [MeasurableSpace G] [MeasurableAdd₂ G] [Meas
 
 /-- **The integral form of Young's inequality** for nonnegative functions: for `1 ≤ q`,
 `∫ (∫ a(y) b(x - y) dy)^q dx ≤ (∫ a)^q ∫ b^q`. This is the kernel form
-`MeasureTheory.lintegral_rpow_lintegral_kernel_le` for `K(x, y) = b(x - y)`, since
+`MeasureTheory.lintegral_rpow_lintegral_kernel_le` for `κ(x, y) = b(x - y)`, since
 `∫ b(x - y)^q dx = ∫ b^q` by the invariance of `μ`. -/
 theorem lintegral_rpow_lintegral_mul_le {q : ℝ} (hq1 : 1 ≤ q) {a b : G → ℝ≥0∞}
     (ha : AEMeasurable a μ) (hb : AEMeasurable b μ) :
@@ -137,14 +137,14 @@ theorem lintegral_rpow_lintegral_mul_le {q : ℝ} (hq1 : 1 ≤ q) {a b : G → �
     (hb.comp_quasiMeasurePreserving (quasiMeasurePreserving_sub_of_right_invariant μ μ))
     fun y => (lintegral_sub_right_eq_self (fun x => b x ^ q) y).le
 
-/-- The integrand of `x ↦ ∫ |K(y)| |f(x - y)|^q dy` is measurable on the product. -/
+/-- The integrand of `x ↦ ∫ |κ(y)| |f(x - y)|^q dy` is measurable on the product. -/
 theorem aemeasurable_kernel_rpow {K f : G → ℂ} (hK : AEStronglyMeasurable K μ)
     (hf : AEStronglyMeasurable f μ) (q : ℝ) :
     AEMeasurable (Function.uncurry fun x y => ‖K y‖ₑ * ‖f (x - y)‖ₑ ^ q) (μ.prod μ) :=
   hK.eNorm.comp_snd.mul ((hf.eNorm.pow_const q).comp_quasiMeasurePreserving
     (quasiMeasurePreserving_sub_of_right_invariant μ μ))
 
-/-- The function `x ↦ ∫ |K(y)| |f(x - y)| dy` is measurable. -/
+/-- The function `x ↦ ∫ |κ(y)| |f(x - y)| dy` is measurable. -/
 theorem aemeasurable_lintegral_kernel {K f : G → ℂ} (hK : AEStronglyMeasurable K μ)
     (hf : AEStronglyMeasurable f μ) :
     AEMeasurable (fun x => ∫⁻ y, ‖K y‖ₑ * ‖f (x - y)‖ₑ ∂μ) μ := by
@@ -152,7 +152,7 @@ theorem aemeasurable_lintegral_kernel {K f : G → ℂ} (hK : AEStronglyMeasurab
   simpa only [ENNReal.rpow_one, Function.uncurry_apply_pair] using h
 
 /-- **The integral form of Young's inequality**: for `1 ≤ p < ∞`,
-`∫ (∫ |K(y)| |f(x - y)| dy)^p dx ≤ (‖K‖_1 ‖f‖_p)^p`. -/
+`∫ (∫ |κ(y)| |f(x - y)| dy)^p dx ≤ (‖κ‖_1 ‖f‖_p)^p`. -/
 theorem lintegral_rpow_lintegral_le {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) {K f : G → ℂ}
     (hK : AEStronglyMeasurable K μ) (hf : AEStronglyMeasurable f μ) :
     ∫⁻ x, (∫⁻ y, ‖K y‖ₑ * ‖f (x - y)‖ₑ ∂μ) ^ p.toReal ∂μ ≤
@@ -166,7 +166,7 @@ theorem lintegral_rpow_lintegral_le {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠
     eLpNorm_rpow_eq hf hp0 hp]
 
 omit [MeasurableAdd₂ G] [MeasurableNeg G] [SFinite μ] [μ.IsAddRightInvariant] in
-/-- The pointwise bound `|(K ⋆ f)(x)| ≤ ∫ |K(y)| |f(x - y)| dy`. -/
+/-- The pointwise bound `|(κ ⋆ f)(x)| ≤ ∫ |κ(y)| |f(x - y)| dy`. -/
 theorem enorm_convolution_le_lintegral (K f : G → ℂ) (x : G) :
     ‖(K ⋆[ContinuousLinearMap.mul ℂ ℂ, μ] f) x‖ₑ ≤ ∫⁻ y, ‖K y‖ₑ * ‖f (x - y)‖ₑ ∂μ := by
   rw [convolution_def]
@@ -174,7 +174,7 @@ theorem enorm_convolution_le_lintegral (K f : G → ℂ) (x : G) :
   exact lintegral_congr fun y => eNorm_mul _ _
 
 /-- **Young's inequality** for an integrable kernel on a measurable group:
-`‖K ⋆ f‖_p ≤ ‖K‖_1 ‖f‖_p`, `1 ≤ p < ∞`. -/
+`‖κ ⋆ f‖_p ≤ ‖κ‖_1 ‖f‖_p`, `1 ≤ p < ∞`. -/
 theorem eLpNorm_convolution_le {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) {K f : G → ℂ}
     (hK : AEStronglyMeasurable K μ) (hf : AEStronglyMeasurable f μ) :
     eLpNorm (K ⋆[ContinuousLinearMap.mul ℂ ℂ, μ] f) p μ ≤ eLpNorm K 1 μ * eLpNorm f p μ := by

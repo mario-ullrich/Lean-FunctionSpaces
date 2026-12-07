@@ -18,9 +18,9 @@ quasi-norm `‖g‖_{B^s_q}` uses only `g` and the scheme on `Y`, so it is *intr
 
 By functoriality the intrinsic quasi-norm is at most `‖R‖` times the quasi-norm of every
 preimage (`ApproximationScheme.approxNormDyadic_le_iInf_restrict`).  The reverse holds as soon
-as there is an **approximation-preserving extension**: a map `E : Y → X`, not necessarily
-linear, with `R (E g) = g`, `‖E g‖ ≤ C ‖g‖` and `E^A_{2^(k+γ)}(E g) ≤ C E^B_{2^k}(g)` for all `k`
-(`ApproximationScheme.ApproxExtension`).  Then `‖E g‖_{A^s_q} ≤ K ‖g‖_{B^s_q}`
+as there is an **approximation-preserving extension**: a map `Ext : Y → X`, not necessarily
+linear, with `R (Ext g) = g`, `‖Ext g‖ ≤ C ‖g‖` and `E^A_{2^(k+γ)}(Ext g) ≤ C E^B_{2^k}(g)`
+for all `k` (`ApproximationScheme.ApproxExtension`).  Then `‖Ext g‖_{A^s_q} ≤ K ‖g‖_{B^s_q}`
 (`ApproximationScheme.approxNormDyadic_extension_le`), so the two quasi-norms are equivalent
 and `B^s_q = R(A^s_q)` (`ApproximationScheme.memApprox_iff_exists_restrict`).
 
@@ -45,9 +45,9 @@ variable {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y]
   {A : ApproximationScheme X} {B : ApproximationScheme Y} {s : ℝ} {q : ℝ≥0∞}
 
-/-- An **approximation-preserving extension** for `R : X → Y`: a map `E : Y → X`, not
-necessarily linear, with `R (E g) = g`, `‖E g‖ ≤ C ‖g‖` and
-`E^A_{2^(k+γ)}(E g) ≤ C E^B_{2^k}(g)`. -/
+/-- An **approximation-preserving extension** for `R : X → Y`: a map `Ext : Y → X`, not
+necessarily linear, with `R (Ext g) = g`, `‖Ext g‖ ≤ C ‖g‖` and
+`E^A_{2^(k+γ)}(Ext g) ≤ C E^B_{2^k}(g)`. -/
 structure ApproxExtension (R : X →L[ℝ] Y) (A : ApproximationScheme X)
     (B : ApproximationScheme Y) where
   /-- The extension. -/
@@ -73,7 +73,7 @@ theorem extensionConst_ne_top {C : ℝ≥0∞} (hC : C ≠ ∞) (γ : ℕ) (s : 
     (ENNReal.dyadicWeight_ne_top s γ)⟩)
 
 /-- **The extension preserves the approximation quasi-norm**: for `s ≥ 0` and `1 ≤ q ≤ ∞`,
-`‖E g‖_{A^s_q} ≤ C (1 + (γ + 1) 2^(γs)) ‖g‖_{B^s_q}` in the dyadic quasi-norms. -/
+`‖Ext g‖_{A^s_q} ≤ C (1 + (γ + 1) 2^(γs)) ‖g‖_{B^s_q}` in the dyadic quasi-norms. -/
 theorem approxNormDyadic_extension_le {R : X →L[ℝ] Y} (Ex : ApproxExtension R A B) (hs : 0 ≤ s)
     (hq : 1 ≤ q) (g : Y) :
     A.approxNormDyadic s q (Ex.E g) ≤ extensionConst Ex.C Ex.loss s * B.approxNormDyadic s q g := by

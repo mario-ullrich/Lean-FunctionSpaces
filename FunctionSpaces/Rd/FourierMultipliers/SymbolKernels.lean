@@ -28,11 +28,11 @@ A smooth function `m` on a real normed space has **symbol growth of order `σ`**
   every annulus `{a ≤ ‖ζ‖ ≤ b}`, `a > 0`, uniformly in `j`
   (`Rd.HasSymbolGrowth.exists_norm_iteratedFDeriv_scaledSymbol_le`).
 * **Kernel families**: if `ω̂` vanishes outside such an annulus, the families
-  `j ↦ 2^{-jσ} m(2^j ·) ω̂` and their inverse Fourier transforms `K_j` are uniformly Schwartz
+  `j ↦ 2^{-jσ} m(2^j ·) ω̂` and their inverse Fourier transforms `κ_j` are uniformly Schwartz
   (`Rd.HasSymbolGrowth.exists_isUniformSchwartz_symbolKernelFamily`), and
-  `m(D) ω_{2^j} = 2^{jσ} (K_j)_{2^j}` with `ω = 𝓕⁻¹ ω̂` (`Rd.fourierMultiplierCLM_schwartzDilate`).
+  `m(D) ω_{2^j} = 2^{jσ} (κ_j)_{2^j}` with `ω = 𝓕⁻¹ ω̂` (`Rd.fourierMultiplierCLM_schwartzDilate`).
   For a family `(ω_j)` that is constant from some `M` on, with `𝓕ω_M` vanishing outside such an
-  annulus, the kernels `K_j` of `𝓕ω_j` (`Rd.symbolBase`) are uniformly Schwartz
+  annulus, the kernels `κ_j` of `𝓕ω_j` (`Rd.symbolBase`) are uniformly Schwartz
   (`Rd.HasSymbolGrowth.exists_isUniformSchwartz_symbolBase`); for the synthesis kernels `ψ̃_j`
   this gives `m(D) ψ̃_j = 2^{jσ} (G_j)_{2^j}` with a uniform family `(G_j)`
   (`Rd.HasSymbolGrowth.exists_isUniformSchwartz_dualLpBlockKernelS`).
@@ -525,7 +525,7 @@ theorem HasSymbolGrowth.exists_isUniformSchwartz_symbolFamily (hm : HasSymbolGro
       mul_zero]
     exact mul_nonneg (by positivity) hsum
 
-/-- The **symbol kernel family** `K_j = 𝓕⁻¹[2^{-jσ} m(2^j ·) ω̂]` of a Schwartz function `ω̂`. -/
+/-- The **symbol kernel family** `κ_j = 𝓕⁻¹[2^{-jσ} m(2^j ·) ω̂]` of a Schwartz function `ω̂`. -/
 noncomputable def symbolKernelFamily (m : V → ℂ) (σ : ℝ) (ωhat : 𝓢(V, ℂ)) (j : ℕ) : 𝓢(V, ℂ) :=
   𝓕⁻ (symbolFamily m σ ωhat j)
 
@@ -539,7 +539,7 @@ theorem HasSymbolGrowth.exists_isUniformSchwartz_symbolKernelFamily (hm : HasSym
   obtain ⟨A, hA⟩ := hm.exists_isUniformSchwartz_symbolFamily ha hω
   exact exists_isUniformSchwartz_fourierInv hA
 
-/-- `𝓕K_j(ζ) = 2^{-jσ} m(2^j ζ) ω̂(ζ)` for the symbol kernels. -/
+/-- `𝓕κ_j(ζ) = 2^{-jσ} m(2^j ζ) ω̂(ζ)` for the symbol kernels. -/
 theorem fourier_symbolKernelFamily (hm : m.HasTemperateGrowth) (σ : ℝ) (ωhat : 𝓢(V, ℂ))
     (j : ℕ) (ζ : V) :
     𝓕 (symbolKernelFamily m σ ωhat j : V → ℂ) ζ = scaledSymbol m σ j ζ * ωhat ζ := by
@@ -547,7 +547,7 @@ theorem fourier_symbolKernelFamily (hm : m.HasTemperateGrowth) (σ : ℝ) (ωhat
     coe_symbolFamily hm]
 
 /-- **A Fourier multiplier of a dilate**: for a function `m` of temperate growth, a real `σ` and
-a Schwartz function `ω`, `m(D) ω_{2^j} = 2^{jσ} (K_j)_{2^j}` with the symbol kernels `K_j` of
+a Schwartz function `ω`, `m(D) ω_{2^j} = 2^{jσ} (κ_j)_{2^j}` with the symbol kernels `κ_j` of
 `ω̂ = 𝓕ω`. Both sides have the Fourier transform `m(ξ) ω̂(2^{-j} ξ)`, since
 `2^{jσ} 2^{-jσ} m(2^j 2^{-j} ξ) = m(ξ)`. -/
 theorem fourierMultiplierCLM_schwartzDilate (hm : m.HasTemperateGrowth) (σ : ℝ)
@@ -567,15 +567,15 @@ theorem fourierMultiplierCLM_schwartzDilate (hm : m.HasTemperateGrowth) (σ : �
     one_mul]
 
 /-- The **symbol kernels of a family** `(ω_j)` of Schwartz functions:
-`K_j = 𝓕⁻¹[2^{-jσ} m(2^j ·) 𝓕ω_j]`, the symbol kernel of `𝓕ω_j` at the scale `j`
-(`Rd.symbolKernelFamily`), so that `m(D) (ω_j)_{2^j} = 2^{jσ} (K_j)_{2^j}`
+`κ_j = 𝓕⁻¹[2^{-jσ} m(2^j ·) 𝓕ω_j]`, the symbol kernel of `𝓕ω_j` at the scale `j`
+(`Rd.symbolKernelFamily`), so that `m(D) (ω_j)_{2^j} = 2^{jσ} (κ_j)_{2^j}`
 (`Rd.fourierMultiplierCLM_schwartzDilate`). -/
 noncomputable def symbolBase (m : V → ℂ) (σ : ℝ) (ω : ℕ → 𝓢(V, ℂ)) (j : ℕ) : 𝓢(V, ℂ) :=
   symbolKernelFamily m σ (𝓕 (ω j)) j
 
 /-- **Symbol kernels of a family that is constant from `M` on**: if `m` is a symbol of order
 `σ`, `ω_j = ω_M` for `j ≥ M` and `𝓕ω_M` vanishes outside the annulus `{a ≤ ‖ζ‖ ≤ b}`, `a > 0`,
-then the symbol kernels `j ↦ K_j` of the family (`Rd.symbolBase`) are uniformly Schwartz: from
+then the symbol kernels `j ↦ κ_j` of the family (`Rd.symbolBase`) are uniformly Schwartz: from
 `M` on they are the symbol kernels of `𝓕ω_M`
 (`Rd.HasSymbolGrowth.exists_isUniformSchwartz_symbolKernelFamily`), and the first `M` are
 exceptions (`Rd.IsUniformSchwartz.of_forall_ge_eq`). -/

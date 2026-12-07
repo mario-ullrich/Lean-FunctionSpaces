@@ -138,7 +138,7 @@ for `1 ≤ q`, an s-finite measure `ν` on `ℝ^d`, an almost everywhere measura
 `a : ℝ^d → [0, ∞]` and a measurable `G : 𝕋^d → [0, ∞]`,
 `∫_{𝕋^d} (∫ a(y) G(t - π y) dν(y))^q dt ≤ (∫ a dν)^q ∫_{𝕋^d} G^q`. This is the torus form of
 `MeasureTheory.lintegral_rpow_lintegral_mul_le`: the kernel form
-`MeasureTheory.lintegral_rpow_lintegral_kernel_le` for `K(t, y) = G(t - π y)`, with
+`MeasureTheory.lintegral_rpow_lintegral_kernel_le` for `κ(t, y) = G(t - π y)`, with
 `∫_{𝕋^d} G(t - π y)^q dt = ∫_{𝕋^d} G^q` by the translation invariance of the Haar measure. -/
 theorem lintegral_rpow_lintegral_mul_comp_sub_quotientProj_le {ν : Measure (EuclideanSpace ℝ d)}
     [SFinite ν] {q : ℝ} (hq1 : 1 ≤ q) {a : EuclideanSpace ℝ d → ℝ≥0∞} (ha : AEMeasurable a ν)

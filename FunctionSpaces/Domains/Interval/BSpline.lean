@@ -13,23 +13,23 @@ public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 /-!
 # Cardinal B-splines
 
-The **cardinal B-spline** of order `r ≥ 1` is the function `N_r` that vanishes outside `[0, r)`
+The **cardinal B-spline** of order `r ≥ 1` is the function `M_r` that vanishes outside `[0, r)`
 and on `[j, j + 1)`, `0 ≤ j < r`, is the polynomial
 `B_j(X) = ∑_{l ≤ j} (-1)^l C(r, l) (X - l)^(r-1) / (r-1)!` (`Interval.bsplinePiece`), so that
-`N_r(x) = ∑_l (-1)^l C(r, l) (x - l)_+^(r-1) / (r-1)!`. Everything here is algebra of the pieces.
+`M_r(x) = ∑_l (-1)^l C(r, l) (x - l)_+^(r-1) / (r-1)!`. Everything here is algebra of the pieces.
 
 * Consecutive pieces differ by a multiple of `(X - j)^(r-1)` (`Interval.bsplinePiece_succ`),
   and `B_r = 0` (`Interval.bsplinePiece_top`), the `r`-th difference of a polynomial of degree
-  `< r` (Mathlib's `Polynomial.fwdDiff_iter_eq_zero_of_degree_lt`). So `N_r` is a spline: its
+  `< r` (Mathlib's `Polynomial.fwdDiff_iter_eq_zero_of_degree_lt`). So `M_r` is a spline: its
   pieces agree to order `r - 2` at the knots.
-* On `[0, 1)` the `r` B-splines `N_r(· + j)`, `j < r`, are the polynomials
+* On `[0, 1)` the `r` B-splines `M_r(· + j)`, `j < r`, are the polynomials
   `β_j(X) = B_j(X + j)` (`Interval.bsplineLocal`), and these form a basis of the polynomials of
   degree `< r` (`Interval.bsplineBasis`): in terms of the shifted powers `(X + m)^(r-1)`, which
   are linearly independent by a Vandermonde argument, the change of basis is triangular.
 * `β_j(X + 1) = β_{j+1} - (const) X^(r-1)` (`Interval.bsplineLocal_comp_add_one`). Hence the
   coordinates of a polynomial in these bases on neighbouring unit intervals agree
   (`Interval.bcoord_comp_add_one`, `Interval.bcoord_comp_eq_bsplineCoef`): **every polynomial `P`
-  of degree `< r` is `∑_n c_n(P) N_r(x - n)` on all of `ℝ`**, with one coefficient `c_n(P)` per
+  of degree `< r` is `∑_n c_n(P) M_r(x - n)` on all of `ℝ`**, with one coefficient `c_n(P)` per
   B-spline (`Interval.polyFun_eq_sum_bsplineCoef`). The coefficients are linear in `P`
   (`Interval.bsplineCoef_sum`).
 * Since `B_r = 0`, every piece also has a right-sided form, `B_j = -∑_{j < l ≤ r} (…) (X - l)^(r-1)`
@@ -108,7 +108,7 @@ theorem bsplinePiece_top {r : ℕ} (hr : 1 ≤ r) : bsplinePiece r r = 0 := by
 
 /-! ### The B-spline basis on a unit interval -/
 
-/-- The **B-splines on `[0, 1)`**: `β_j(X) = B_j(X + j)` is `N_r(· + j)` on `[0, 1)`. -/
+/-- The **B-splines on `[0, 1)`**: `β_j(X) = B_j(X + j)` is `M_r(· + j)` on `[0, 1)`. -/
 noncomputable def bsplineLocal (r j : ℕ) : ℂ[X] := (bsplinePiece r j).comp (X + C (j : ℂ))
 
 /-- `β_j = ∑_{l ≤ j} (-1)^l C(r, l) (X + (j - l))^(r-1) / (r-1)!`. -/
@@ -319,13 +319,13 @@ theorem comp_X_add_C_mem {r : ℕ} {P : ℂ[X]} (hP : P ∈ degreeLT ℂ r) (a :
     P.comp (X + C a) ∈ degreeLT ℂ r :=
   (taylor_mem_degreeLT (r := a)).2 hP
 
-/-- The **B-spline coefficient** `c_n(P)` of a polynomial `P`: the coordinate of `N_r(· - n)` in
+/-- The **B-spline coefficient** `c_n(P)` of a polynomial `P`: the coordinate of `M_r(· - n)` in
 the expansion of `P` on `[n, n + 1)`. -/
 noncomputable def bsplineCoef {r : ℕ} (hr : 1 ≤ r) (P : ℂ[X]) (n : ℤ) : ℂ :=
   bcoord hr (P.comp (X + C (n : ℂ))) 0
 
 /-- **Consistency of the coefficients**: on `[i, i + 1)` the coordinate `j` of `P(X + i)` is the
-coefficient `c_{i-j}(P)` of the B-spline `N_r(· - (i - j))`, whatever the interval. -/
+coefficient `c_{i-j}(P)` of the B-spline `M_r(· - (i - j))`, whatever the interval. -/
 theorem bcoord_comp_eq_bsplineCoef {r : ℕ} (hr : 1 ≤ r) {P : ℂ[X]} (hP : P ∈ degreeLT ℂ r)
     (i : ℤ) {j : ℕ} (hj : j < r) :
     bcoord hr (P.comp (X + C (i : ℂ))) j = bsplineCoef hr P (i - j) := by
@@ -344,7 +344,7 @@ theorem bcoord_comp_eq_bsplineCoef {r : ℕ} (hr : 1 ≤ r) {P : ℂ[X]} (hP : P
     push_cast
     ring
 
-/-- The **cardinal B-spline** `N_r` of order `r`: the piece `B_j` on `[j, j + 1)`, `0 ≤ j < r`,
+/-- The **cardinal B-spline** `M_r` of order `r`: the piece `B_j` on `[j, j + 1)`, `0 ≤ j < r`,
 and `0` outside `[0, r)`. -/
 noncomputable def bspline (r : ℕ) (x : ℝ) : ℂ :=
   if 0 ≤ x ∧ x < r then polyFun (bsplinePiece r ⌊x⌋₊) x else 0
@@ -365,7 +365,7 @@ theorem bspline_eq_zero_of_lt (r : ℕ) {x : ℝ} (hx : x < 0) : bspline r x = 0
 theorem bspline_eq_zero_of_ge {r : ℕ} {x : ℝ} (hx : (r : ℝ) ≤ x) : bspline r x = 0 := by
   simp only [bspline, not_lt.2 hx, and_false, ↓reduceIte]
 
-/-- `N_r(x - (i - j)) = β_j(x - i)` for `x ∈ [i, i + 1)` and `j < r`. -/
+/-- `M_r(x - (i - j)) = β_j(x - i)` for `x ∈ [i, i + 1)` and `j < r`. -/
 theorem bspline_sub_eq {r : ℕ} {i : ℤ} {j : ℕ} (hj : j < r) {x : ℝ}
     (hx : x ∈ Set.Ico (i : ℝ) (i + 1)) :
     bspline r (x - ((i - j : ℤ) : ℝ)) = polyFun (bsplineLocal r j) (x - i) := by
@@ -379,7 +379,7 @@ theorem bspline_sub_eq {r : ℕ} {i : ℤ} {j : ℕ} (hj : j < r) {x : ℝ}
   ring
 
 /-- **Polynomials are combinations of B-splines** (Marsden's identity): for `P` of degree `< r`
-and `x ∈ [i, i + 1)`, `P(x) = ∑_{j < r} c_{i-j}(P) N_r(x - (i - j))`, with the coefficients
+and `x ∈ [i, i + 1)`, `P(x) = ∑_{j < r} c_{i-j}(P) M_r(x - (i - j))`, with the coefficients
 `c_n(P)` independent of the interval. -/
 theorem polyFun_eq_sum_bsplineCoef {r : ℕ} (hr : 1 ≤ r) {P : ℂ[X]} (hP : P ∈ degreeLT ℂ r)
     {i : ℤ} {x : ℝ} (hx : x ∈ Set.Ico (i : ℝ) (i + 1)) :

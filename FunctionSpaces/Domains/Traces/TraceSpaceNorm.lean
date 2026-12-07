@@ -13,8 +13,8 @@ public import FunctionSpaces.Domains.Traces.BoundaryBesovNorm
 Let `Ω` be a bounded Lipschitz domain with boundary `Γ`, `1/2 < s < 3/2`, `H^s(Ω)` the Hilbert
 space `Rd.RestrictionSpace s Ω`, and `Ω.TraceSpace s` the trace space of `H^s(Ω)`, the orthogonal
 complement of the trace kernel in `H^s(Ω)` (`Rd.BoundedLipschitzDomain.TraceSpace`), with the
-trace `γ_s` and the extension `E_s`. For `U ∈ H^s(V)` with `L_2` function `ι_s U`
-(`Rd.sobolevToL2`), `Tr_Γ ι_s U` is its boundary trace, and `B^{s-1/2}_{2,2}(Γ)` carries the
+trace `γ_s` and the extension `Ext_s`. For `U ∈ H^s(V)` with `L_2` function `𝓛_s U`
+(`Rd.sobolevToL2`), `Tr_Γ 𝓛_s U` is its boundary trace, and `B^{s-1/2}_{2,2}(Γ)` carries the
 quasi-norm by chart pieces (`Rd.BoundedLipschitzDomain.boundaryBesovNorm`).
 
 * **The least extension norm** (`Rd.BoundedLipschitzDomain.enorm_eq_iInf`): the norm of
@@ -75,7 +75,7 @@ theorem enorm_domainTrace_restrictProj_le (s : ℝ) (U : H^{s}(V)) (hs : 1 / 2 <
     ((Ω.norm_domainTrace_apply_le s _ hs hs').trans (norm_restrictProj_apply_le U))
 
 /-- **Functions with the boundary trace of `t` restrict to extensions of `t`**: for every
-resolution of unity `ψ`, `U ∈ H^s(V)` and `t ∈ Ω.TraceSpace s`, if `Tr_Γ ι_s U = Tr_Γ ι_s(E_s t)`
+resolution of unity `ψ`, `U ∈ H^s(V)` and `t ∈ Ω.TraceSpace s`, if `Tr_Γ 𝓛_s U = Tr_Γ 𝓛_s(Ext_s t)`
 almost everywhere on `Γ`, then `γ_s(U|_Ω) = t`
 (`Rd.BoundedLipschitzDomain.boundaryTrace_restrictProj`,
 `Rd.BoundedLipschitzDomain.domainTrace_eq_iff`,
@@ -103,8 +103,8 @@ theorem enorm_le_of_boundaryTrace_eventuallyEq (ψ : Ω.BoundaryPartition) {s : 
 /-- **The norm of the trace space of `H^s(Ω)` is the least extension norm**, `1/2 < s < 3/2` (the
 quotient norm of `γ_s(H^s(Ω))`, which McLean, Theorem 3.38, shows to be equivalent to his chart
 norm of `H^{s-1/2}(Γ)`): for every resolution of unity `ψ` and `t ∈ Ω.TraceSpace s`,
-`‖t‖ = inf {‖U‖ : U ∈ H^s(V), Tr_Γ ι_s U = Tr_Γ ι_s(E_s t) almost everywhere on Γ}`. Here the
-trace space is defined by orthogonality; the infimum is attained at `U = E_s t`. -/
+`‖t‖ = inf {‖U‖ : U ∈ H^s(V), Tr_Γ 𝓛_s U = Tr_Γ 𝓛_s(Ext_s t) almost everywhere on Γ}`. Here the
+trace space is defined by orthogonality; the infimum is attained at `U = Ext_s t`. -/
 theorem enorm_eq_iInf (ψ : Ω.BoundaryPartition) {s : ℝ} {hs : 1 / 2 < s} {hs' : s < 3 / 2}
     (t : Ω.TraceSpace s hs hs') :
     ‖t‖ₑ = ⨅ (U : H^{s}(V)) (_ : Ω.boundaryTrace ψ two_ne_top 2
@@ -119,7 +119,7 @@ theorem enorm_eq_iInf (ψ : Ω.BoundaryPartition) {s : ℝ} {hs : 1 / 2 < s} {hs
 
 /-- **The boundary trace of `H^s(V)` is bounded into `B^{s-1/2}_{2,2}(Γ)`**, `1/2 < s < 3/2`: for
 every resolution of unity `ψ` there is `C < ∞` with
-`‖Tr_Γ ι_s U‖_{B^{s-1/2}_{2,2}(Γ)} ≤ C ‖U‖` for every `U ∈ H^s(V)`: the trace bound
+`‖Tr_Γ 𝓛_s U‖_{B^{s-1/2}_{2,2}(Γ)} ≤ C ‖U‖` for every `U ∈ H^s(V)`: the trace bound
 (`Rd.BoundedLipschitzDomain.exists_boundaryBesovNorm_boundaryTrace_le` at `p = q = L = 2` and
 smoothness `s - 1/2`) and `H^s(V) ⊆ B^s_{2,2}(V)` with differences of order `2`
 (`Rd.modNorm_sobolevToL2_le`). -/
@@ -140,9 +140,9 @@ theorem exists_boundaryBesovNorm_sobolevToL2_le (ψ : Ω.BoundaryPartition) (s :
   exact h.trans (mul_le_mul' le_rfl (modNorm_sobolevToL2_le hs0 hs2 U))
 
 /-- **The trace of the trace space of `H^s(Ω)` is bounded into `B^{s-1/2}_{2,2}(Γ)`**: for every
-resolution of unity `ψ` there is `C < ∞` with `‖Tr_Γ ι_s(E_s t)‖_{B^{s-1/2}_{2,2}(Γ)} ≤ C ‖t‖`
+resolution of unity `ψ` there is `C < ∞` with `‖Tr_Γ 𝓛_s(Ext_s t)‖_{B^{s-1/2}_{2,2}(Γ)} ≤ C ‖t‖`
 for every `t ∈ Ω.TraceSpace s`
-(`Rd.BoundedLipschitzDomain.exists_boundaryBesovNorm_sobolevToL2_le`, `‖E_s t‖ = ‖t‖`). -/
+(`Rd.BoundedLipschitzDomain.exists_boundaryBesovNorm_sobolevToL2_le`, `‖Ext_s t‖ = ‖t‖`). -/
 theorem exists_boundaryBesovNorm_domainExtend_le (ψ : Ω.BoundaryPartition) (s : ℝ)
     (hs : 1 / 2 < s := by norm_num) (hs' : s < 3 / 2 := by norm_num) :
     ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ t : Ω.TraceSpace s hs hs', Ω.boundaryBesovNorm 2 ψ (s - 1 / 2) 2
@@ -153,10 +153,10 @@ theorem exists_boundaryBesovNorm_domainExtend_le (ψ : Ω.BoundaryPartition) (s 
 
 /-- **A bounded extension from `B^{s-1/2}_{2,2}(Γ)` into `H^s(V)`**, `1/2 < s < 3/2`: for every
 resolution of unity `ψ` there is `C < ∞` such that every `g ∈ B^{s-1/2}_{2,2}(Γ)` is
-`Tr_Γ ι_s U` almost everywhere on `Γ` for some `U ∈ H^s(V)` with
+`Tr_Γ 𝓛_s U` almost everywhere on `Γ` for some `U ∈ H^s(V)` with
 `‖U‖ ≤ C ‖g‖_{B^{s-1/2}_{2,2}(Γ)}`: the bounded extension
 (`Rd.BoundedLipschitzDomain.exists_boundaryTrace_eq_le` at `p = q = L = 2` and smoothness
-`s - 1/2`) gives `F ∈ B^s_{2,2}(V)`, which is `ι_s U` for some `U ∈ H^s(V)`
+`s - 1/2`) gives `F ∈ B^s_{2,2}(V)`, which is `𝓛_s U` for some `U ∈ H^s(V)`
 (`Rd.exists_sobolevToL2_eq_of_modNorm_lt_top`) with
 `‖U‖ ≤ Rd.sobolevBesovInvConst V s 2 ‖F‖_{B^s_{2,2}}` (`Rd.enorm_le_modNorm_sobolevToL2`). -/
 theorem exists_sobolevToL2_boundaryTrace_eq_le (ψ : Ω.BoundaryPartition) (s : ℝ)
@@ -182,7 +182,7 @@ theorem exists_sobolevToL2_boundaryTrace_eq_le (ψ : Ω.BoundaryPartition) (s : 
   exact (enorm_le_modNorm_sobolevToL2 hs0.le 2 U).trans (mul_le_mul' le_rfl hFle)
 
 /-- **Bounded preimages under the trace**, `1/2 < s < 3/2`: for every resolution of unity `ψ`
-there is `C < ∞` such that every `g ∈ B^{s-1/2}_{2,2}(Γ)` is `Tr_Γ ι_s(E_s t)` almost everywhere
+there is `C < ∞` such that every `g ∈ B^{s-1/2}_{2,2}(Γ)` is `Tr_Γ 𝓛_s(Ext_s t)` almost everywhere
 on `Γ` for some `t ∈ Ω.TraceSpace s` with `‖t‖ ≤ C ‖g‖_{B^{s-1/2}_{2,2}(Γ)}`; `t = γ_s(U|_Ω)` for
 the `U` of `Rd.BoundedLipschitzDomain.exists_sobolevToL2_boundaryTrace_eq_le`. By uniqueness
 (`Rd.BoundedLipschitzDomain.boundaryTrace_domainExtend_eventuallyEq_iff`) `t` is determined by `g`;
@@ -205,7 +205,7 @@ theorem exists_traceSpace_of_memBoundaryBesov_le (ψ : Ω.BoundaryPartition) (s 
 
 /-- **The norm of the trace space of `H^s(Ω)` is bounded by the norm of the boundary trace**: for
 every resolution of unity `ψ` there is `C < ∞` with
-`‖t‖ ≤ C ‖Tr_Γ ι_s(E_s t)‖_{B^{s-1/2}_{2,2}(Γ)}` for every `t ∈ Ω.TraceSpace s`: the bounded
+`‖t‖ ≤ C ‖Tr_Γ 𝓛_s(Ext_s t)‖_{B^{s-1/2}_{2,2}(Γ)}` for every `t ∈ Ω.TraceSpace s`: the bounded
 preimage (`Rd.BoundedLipschitzDomain.exists_traceSpace_of_memBoundaryBesov_le`) is `t`, since
 elements of the trace space are determined by their boundary traces
 (`Rd.BoundedLipschitzDomain.boundaryTrace_domainExtend_eventuallyEq_iff`). -/
@@ -354,16 +354,16 @@ theorem toLp_traceSpaceEquivBoundaryBesov {s : ℝ} {hs : 1 / 2 < s} {hs' : s < 
   rfl
 
 /-- **The bounded linear right inverse of the trace**, `1/2 < s < 3/2` (as in McLean,
-Theorem 3.38): the map `B^{s-1/2}_{2,2}(Γ) → H^s(Ω)`, `g ↦ E_s τ_s⁻¹ g`, the inverse of the
+Theorem 3.38): the map `B^{s-1/2}_{2,2}(Γ) → H^s(Ω)`, `g ↦ Ext_s τ_s⁻¹ g`, the inverse of the
 isomorphism `Rd.BoundedLipschitzDomain.traceSpaceEquivBoundaryBesov` followed by the extension
-`E_s`. -/
+`Ext_s`. -/
 noncomputable def traceRightInverse (s : ℝ) (hs : 1 / 2 < s := by norm_num)
     (hs' : s < 3 / 2 := by norm_num) :
     Ω.BoundaryBesov 2 (s - 1 / 2) 2 →L[ℂ] RestrictionSpace s Ω.toOpens :=
   Ω.domainExtend s hs hs' ∘L ((Ω.traceSpaceEquivBoundaryBesov s hs hs').symm :
     Ω.BoundaryBesov 2 (s - 1 / 2) 2 →L[ℂ] Ω.TraceSpace s hs hs')
 
-/-- The trace of `E_s τ_s⁻¹ g` is `τ_s⁻¹ g`
+/-- The trace of `Ext_s τ_s⁻¹ g` is `τ_s⁻¹ g`
 (`Rd.BoundedLipschitzDomain.domainTrace_domainExtend`). -/
 theorem domainTrace_traceRightInverse (s : ℝ) (b : Ω.BoundaryBesov 2 (s - 1 / 2) 2)
     (hs : 1 / 2 < s := by norm_num) (hs' : s < 3 / 2 := by norm_num) :
@@ -371,7 +371,7 @@ theorem domainTrace_traceRightInverse (s : ℝ) (b : Ω.BoundaryBesov 2 (s - 1 /
       (Ω.traceSpaceEquivBoundaryBesov s hs hs').symm b :=
   Ω.domainTrace_domainExtend _
 
-/-- **The right inverse inverts the trace**: `γ^s_{L_2}(E_s τ_s⁻¹ g) = g` in `L_2(Γ)` for every
+/-- **The right inverse inverts the trace**: `γ^s_{L_2}(Ext_s τ_s⁻¹ g) = g` in `L_2(Γ)` for every
 `g ∈ B^{s-1/2}_{2,2}(Γ)`, with the trace `γ^s_{L_2} = τ_s ∘ γ_s : H^s(Ω) → L_2(Γ)`
 (`Rd.BoundedLipschitzDomain.boundaryTraceL2`). -/
 theorem boundaryTraceL2_traceRightInverse (s : ℝ) (b : Ω.BoundaryBesov 2 (s - 1 / 2) 2)
@@ -381,8 +381,8 @@ theorem boundaryTraceL2_traceRightInverse (s : ℝ) (b : Ω.BoundaryBesov 2 (s -
   rw [Ω.domainTrace_traceRightInverse s b hs hs', ← Ω.toLp_traceSpaceEquivBoundaryBesov,
     ContinuousLinearEquiv.apply_symm_apply]
 
-/-- **The right inverse is bounded**: `‖E_s τ_s⁻¹ g‖ ≤ C ‖g‖_{B^{s-1/2}_{2,2}(Γ)}` with
-`C = Ω.traceNormConst s`, since `E_s` is an isometry
+/-- **The right inverse is bounded**: `‖Ext_s τ_s⁻¹ g‖ ≤ C ‖g‖_{B^{s-1/2}_{2,2}(Γ)}` with
+`C = Ω.traceNormConst s`, since `Ext_s` is an isometry
 (`Rd.BoundedLipschitzDomain.norm_domainExtend_apply`,
 `Rd.BoundedLipschitzDomain.norm_traceSpaceLinearEquiv_symm_le`). -/
 theorem norm_traceRightInverse_le (s : ℝ) (b : Ω.BoundaryBesov 2 (s - 1 / 2) 2)

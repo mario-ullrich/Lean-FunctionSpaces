@@ -12,7 +12,7 @@ public import Mathlib.Geometry.Manifold.Instances.Sphere
 /-!
 # Smooth measures exist
 
-Let `M` be a smooth manifold modelled on `E` with corners `I` and `A` a Besov atlas with charts
+Let `M` be a smooth manifold modelled on `X` with corners `I` and `A` a Besov atlas with charts
 `κ_k` and partition of unity `(ψ_k)`. The **chart measure** of `A`
 (`Manifold.BesovAtlas.chartMeasure`) transports the Lebesgue measure with weight `ψ_k ∘ κ_k⁻¹`
 from the target of `κ_k` to `M` and sums over `k`:
@@ -195,7 +195,7 @@ theorem chartDensity_pos {e : OpenPartialHomeomorph M H} (he : e ∈ atlas H M) 
 omit [MeasurableSpace M] [BorelSpace M] in
 /-- **The change of variables for one term**: for every chart `e` of the atlas of `M`
 (`e ∈ atlas H M`) and a measurable
-`B ⊆ E`, `∫_{B ∩ κ(e.source)} |det DΦ_k| ψ_k ∘ κ⁻¹ = ∫_{S_k} ψ_k ∘ κ_k⁻¹`, where `S_k` is the
+`B ⊆ X`, `∫_{B ∩ κ(e.source)} |det DΦ_k| ψ_k ∘ κ⁻¹ = ∫_{S_k} ψ_k ∘ κ_k⁻¹`, where `S_k` is the
 set of `y ∈ T_k` with `κ_k⁻¹ y ∈ e.source` and `κ(κ_k⁻¹ y) ∈ B`. The integrand on the left
 vanishes off the source of `Φ_k` (`Manifold.BesovAtlas.densityTerm_eq_zero`), and `Φ_k` maps
 `B ∩ source Φ_k` onto `S_k` (`Manifold.image_coordChange_inter`); Mathlib's

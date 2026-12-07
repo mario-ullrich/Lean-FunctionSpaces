@@ -57,7 +57,7 @@ the quasi-Banach space `L_τ`.
   (`Interval.memApprox_splineScheme_iff`). The proof uses cardinal B-splines with Marsden's
   identity (`Interval.polyFun_eq_sum_bsplineCoef`) and a quasi-interpolant built from local
   projections, which reproduces every spline in `S_k` (`Interval.ppFun_qiPieces_ppFun`); so the
-  B-splines `N_r(2^k x - n)`, `-r < n < 2^k`, span `S_k` (`Interval.ppFun_eq_sum_bsplinePieces`).
+  B-splines `M_r(2^k x - n)`, `-r < n < 2^k`, span `S_k` (`Interval.ppFun_eq_sum_bsplinePieces`).
 * **Splines on the circle.** Let `S_k(𝕋) ⊆ L_p(𝕋) = L_p[0, 1]` consist of the periodic splines
   of order `r ≥ 1` and level `k`, the splines whose periodic extension is a spline on `ℝ`. For
   `1 ≤ p < ∞`, `1 ≤ q ≤ ∞` and `0 ≤ s < r - 1 + 1/p`, `f ∈ A^s_q` of the periodic splines iff
@@ -128,7 +128,7 @@ the quasi-Banach space `L_τ`.
   be the Haar functions on `[0, 1)` and `A_n` the step functions on the dyadic intervals of
   length `2^(-⌊log₂ n⌋)`. For `1 ≤ p < ∞`, `s > 0` and `1 ≤ q ≤ ∞`, `f ∈ A^s_q(L_p[0, 1])` iff
   `|∫_0^1 f| + ‖(2^(k(s+1/2-1/p)) ‖(⟨f, h_{k,m}⟩)_{m<2^k}‖_{ℓ_p})_k‖_{ℓ_q} < ∞`
-  (`Haar.memApprox_iff_haarCoeff`). The proof computes `E[f | ℱ_k]` as averages over dyadic
+  (`Haar.memApprox_iff_haarCoeff`). The proof computes `𝔼[f | ℱ_k]` as averages over dyadic
   intervals, from the formula for the conditional expectation onto a countable partition
   (`MeasureTheory.condExp_comap_ae_eq`), and uses
   `‖∑_m c_m h_{k,m}‖_p = 2^(k(1/2-1/p)) ‖c‖_{ℓ_p}` (`Haar.eLpNorm_sum_haar`). The Haar scheme is

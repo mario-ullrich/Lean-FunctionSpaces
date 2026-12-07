@@ -37,10 +37,10 @@ theorem.
   transfers Jackson's inequality (`Torus.approxError_trigScheme_le`) and Bernstein's inequality
   (`Torus.lpModulus_le_of_mem_trigPolyLp`) from band-limited approximation on `ℝ^d`.
 * **Besov spaces on the torus as interpolation spaces.** With `p` and `ω_r` as above, let
-  `N_{s,q}(f) = ‖f‖_p + ‖(2^(ks) ω_r(f, 2^(-k))_p)_k‖_{ℓ_q}`, `0 < s₀ < s₁ < r`, `0 < η < 1` and
-  `1 ≤ q₀, q₁, q ≤ ∞`. The real interpolation space `(N_{s₀,q₀}, N_{s₁,q₁})_{η,q}` of the
-  continuous K-method consists of the `f ∈ L_p(𝕋^d)` with `N_{(1-η)s₀+ηs₁,q}(f) < ∞`, and
-  `(‖·‖_p, N_{s₁,q₁})_{η,q}` of the `f` with `N_{ηs₁,q}(f) < ∞`
+  `𝓑_{s,q}(f) = ‖f‖_p + ‖(2^(ks) ω_r(f, 2^(-k))_p)_k‖_{ℓ_q}`, `0 < s₀ < s₁ < r`, `0 < η < 1` and
+  `1 ≤ q₀, q₁, q ≤ ∞`. The real interpolation space `(𝓑_{s₀,q₀}, 𝓑_{s₁,q₁})_{η,q}` of the
+  continuous K-method consists of the `f ∈ L_p(𝕋^d)` with `𝓑_{(1-η)s₀+ηs₁,q}(f) < ∞`, and
+  `(‖·‖_p, 𝓑_{s₁,q₁})_{η,q}` of the `f` with `𝓑_{ηs₁,q}(f) < ∞`
   (`Torus.periodic_memKMethod_modCouple_iff`, `Torus.periodic_memKMethod_leftModCouple_iff`).
   For `0 < s < r` and every `0 < q ≤ ∞`, `B^s_{2,q}(𝕋^d) = (L_2, H^r(𝕋^d))_{s/r,q}` for the range
   couple of the Sobolev embedding (`Torus.periodic_memBesov_iff_memKMethod_sobolev`).
@@ -132,10 +132,10 @@ theorem.
   `Φ = 𝓕⁻¹[h(|·|²)]` (`Torus.norm_multiplier_fourierEigenbasis_le`), and `T_{η,k} f → f` in
   `L_p(𝕋^d)` for `1 ≤ p < ∞` and the spectral cut-off `η`
   (`Torus.tendsto_multiplier_spectralCutoff_fourierEigenbasis`). The kernel of `T_{h,k}` is
-  `κ_{h,k}(x - y)` with `κ_{h,k} = ∑_m h(|m|²/4^k) e_m`
+  `ψ_{h,k}(x - y)` with `ψ_{h,k} = ∑_m h(|m|²/4^k) e_m`
   (`Torus.multiplierKernel_fourierEigenbasis`), `T_{h,k} f = Φ_{2^k} ⋆ f` for the dilation
   `Φ_{2^k}(y) = 2^(kd) Φ(2^k y)` (`Torus.multiplier_fourierEigenbasis_eq_periodicEconvLp`), and
-  by duality with continuous functions `∫ |κ_{h,k}(x - y)| dy ≤ ‖Φ‖_1`: the torus satisfies the
+  by duality with continuous functions `∫ |ψ_{h,k}(x - y)| dy ≤ ‖Φ‖_1`: the torus satisfies the
   kernel bound of the theory of
   diffusion polynomials in `L_p` of [Besov and Sobolev spaces on measure spaces](MeasureSpaces.md)
   (`Torus.kernelBound_fourierEigenbasis`).

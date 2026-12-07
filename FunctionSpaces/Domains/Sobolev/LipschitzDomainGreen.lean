@@ -124,7 +124,7 @@ theorem integral_weakDeriv_mul_add_eq_zero (v : V) (U W : H^{1}(V)) :
 
 /-- **Integration by parts for `W^1_2(V)` functions**: for `f, g ∈ L_2(V)` with
 `f, g ∈ W^1_2(V)`, every direction `v` and the weak derivatives `f_v = ∂_v f`, `g_v = ∂_v g` in
-`L_2(V)`, `∫ f_v g + f g_v = 0`. Here `f = ι U`, `g = ι W` for `U, W ∈ H^1(V)`
+`L_2(V)`, `∫ f_v g + f g_v = 0`. Here `f = 𝓛 U`, `g = 𝓛 W` for `U, W ∈ H^1(V)`
 (`Rd.exists_toL2_eq_of_memSobolevW`), so this is `Rd.integral_weakDeriv_mul_add_eq_zero`. -/
 theorem integral_mul_add_eq_zero_of_hasWeakLineDeriv (f g : Lp ℂ 2 (volume : Measure V))
     (hf : MemSobolevW 1 f) (hg : MemSobolevW 1 g) (v : V) {fv gv : Lp ℂ 2 (volume : Measure V)}
@@ -171,7 +171,7 @@ theorem integral_smul_indicatorLp_eq_setIntegral_mul {p : ℝ≥0∞} [Fact (1 �
   · rw [indicator_of_notMem hx, indicator_of_notMem hx, smul_zero]
 
 /-- **Smooth multipliers keep `H^1(V)`**: for a smooth real `χ` with compact support and
-`W ∈ H^1(V)` there is `W' ∈ H^1(V)` whose `L_2` function is `χ ι W` (`Rd.MemSobolevW.mulLp`). -/
+`W ∈ H^1(V)` there is `W' ∈ H^1(V)` whose `L_2` function is `χ 𝓛 W` (`Rd.MemSobolevW.mulLp`). -/
 theorem exists_toL2_eq_mulLp {χ : V → ℝ} (hχ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) χ)
     (hcs : HasCompactSupport χ) {C : ℝ} (hc : Continuous fun x => (χ x : ℂ))
     (hC : ∀ x, ‖(χ x : ℂ)‖ ≤ C) (W : H^{1}(V)) :
@@ -179,7 +179,7 @@ theorem exists_toL2_eq_mulLp {χ : V → ℝ} (hχ : ContDiff ℝ ((⊤ : ℕ∞
   exists_toL2_eq_of_memSobolevW ((memSobolevW_toL2 W).mulLp hχ hcs hc hC)
 
 /-- **Green's integrand of a product vanishes outside the multiplier**: if the `L_2` function of
-`W' ∈ H^1(V)` is `χ ι W` for a continuous bounded `χ`, then `(∂_v U) W' + U ∂_v W' = 0` almost
+`W' ∈ H^1(V)` is `χ 𝓛 W` for a continuous bounded `χ`, then `(∂_v U) W' + U ∂_v W' = 0` almost
 everywhere outside the closed support of `χ` (`Rd.weakDerivL2_ae_eq_zero_of_ae_eq_zero`). -/
 theorem ae_weakDeriv_mul_add_eq_zero_of_mulLp {χ : V → ℝ} {C : ℝ}
     (hc : Continuous fun x => (χ x : ℂ)) (hC : ∀ x, ‖(χ x : ℂ)‖ ≤ C) {W W' : H^{1}(V)}
@@ -360,7 +360,7 @@ theorem exists_interior_cutoff (ψ : Ω.BoundaryPartition)
     ring
 
 /-- **Localised `H^1(V)` functions**: for every resolution of unity `ψ`, every chart `j` and
-`W ∈ H^1(V)` there is `W' ∈ H^1(V)` whose `L_2` function is `ψ_j ι W`
+`W ∈ H^1(V)` there is `W' ∈ H^1(V)` whose `L_2` function is `ψ_j 𝓛 W`
 (`Rd.exists_toL2_eq_mulLp`). -/
 theorem BoundaryPartition.exists_toL2_eq_localizeL2 (ψ : Ω.BoundaryPartition) (j : Fin Ω.N)
     (W : H^{1}(V)) : ∃ W' : H^{1}(V), toL2 W' = ψ.localizeL2 j (toL2 W) :=
@@ -368,7 +368,7 @@ theorem BoundaryPartition.exists_toL2_eq_localizeL2 (ψ : Ω.BoundaryPartition) 
 
 /-! ### Green's formula in chart form -/
 
-/-- **The chart pieces of Green's formula**: if the `L_2` function of `W' ∈ H^1(V)` is `ψ_j ι W`,
+/-- **The chart pieces of Green's formula**: if the `L_2` function of `W' ∈ H^1(V)` is `ψ_j 𝓛 W`,
 then `∫_Ω (∂_v U) W' + U ∂_v W' = ∫_{H_j} ψ_j(γ_j x') Tr_j U Tr_j W n^j_v dx'`. The integrand
 vanishes outside `B_j`, where `Ω` agrees with the graph domain `Ω_j`, so this is Green's formula
 on `Ω_j` (`Rd.LipschitzGraph.setIntegral_green_besselPotentialSpace`) with
@@ -396,7 +396,7 @@ theorem setIntegral_weakDeriv_mul_add_localizeL2 (ψ : Ω.BoundaryPartition) (j 
   ring
 
 /-- **The interior piece of Green's formula vanishes**: if the `L_2` function of `W' ∈ H^1(V)` is
-`χ ι W` for a continuous bounded `χ` with closed support in `Ω`, then
+`χ 𝓛 W` for a continuous bounded `χ` with closed support in `Ω`, then
 `∫_Ω (∂_v U) W' + U ∂_v W' = ∫_V (∂_v U) W' + U ∂_v W' = 0`
 (`Rd.integral_weakDeriv_mul_add_eq_zero`). -/
 theorem setIntegral_weakDeriv_mul_add_mulLp_eq_zero {χ : V → ℝ} (hχΩ : tsupport χ ⊆ Ω.carrier)
@@ -408,7 +408,7 @@ theorem setIntegral_weakDeriv_mul_add_mulLp_eq_zero {χ : V → ℝ} (hχΩ : ts
   exact integral_weakDeriv_mul_add_eq_zero v U W'
 
 /-- **The decomposition on `Ω`**: if `χ + ∑_j ψ_j = 1` on `Ω`, the `L_2` functions of `W_j` are
-`ψ_j ι W` and that of `W_0` is `χ ι W`, then `ι W = ι (∑_j W_j + W_0)` almost everywhere on
+`ψ_j 𝓛 W` and that of `W_0` is `χ 𝓛 W`, then `𝓛 W = 𝓛 (∑_j W_j + W_0)` almost everywhere on
 `Ω`. -/
 theorem toL2_ae_eq_sum_add (ψ : Ω.BoundaryPartition) {χ : V → ℝ}
     (hχ1 : ∀ x ∈ Ω.carrier, χ x + ∑ j, ψ.toFun j x = 1) {C : ℝ}
@@ -642,7 +642,7 @@ theorem norm_outwardNormal_ae : ∀ᵐ y ∂Ω.surfaceMeasure, ‖Ω.outwardNorm
   rw [hy j hj, (Ω.graph j).norm_normalAt]
 
 /-- **The unit normal points out of `Ω`**: for every chart `j`, `σ`-almost every `y ∈ B_j` and
-every `w` in the cone `K_j` of `Ω_j`, `⟪ν(y), w⟫ < 0`
+every `w` in the cone `𝒞_j` of `Ω_j`, `⟪ν(y), w⟫ < 0`
 (`Rd.LipschitzGraph.inner_normalAt_neg_of_mem_graphCone`). -/
 theorem inner_outwardNormal_neg_ae (j : Fin Ω.N) :
     ∀ᵐ y ∂Ω.surfaceMeasure, y ∈ ball (Ω.center j) (Ω.radius j) →

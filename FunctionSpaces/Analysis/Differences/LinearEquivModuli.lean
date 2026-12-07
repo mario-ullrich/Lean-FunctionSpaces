@@ -23,8 +23,8 @@ Let `V` and `W` be finite-dimensional real normed spaces with additive Haar meas
 * **Moduli on subsets.** The step sets of a preimage are preimages of step sets,
   `(e⁻¹(U))_{rh} = e⁻¹(U_{r(eh)})` (`Rd.diffStepSet_preimage`), so the same argument gives
   `ω_r(f ∘ e, t, e⁻¹(U))_{L_p(μ)} ≤ ω_r(f, ‖e‖ t, U)_{L_p(ν)}` for the modulus on a measurable
-  set `U` (`Rd.modulusOn_comp_le`). For the coordinates `ofLp : ℓ_p^ι → ∏_i β_i` of Mathlib's
-  `PiLp`, `‖ofLp‖ ≤ 1` and `‖ofLp⁻¹‖ ≤ (#ι)^(1/p)` (`PiLp.norm_continuousLinearEquiv_le`,
+  set `U` (`Rd.modulusOn_comp_le`). For the coordinates `ofLp : ℓ_p^I → ∏_i β_i` of Mathlib's
+  `PiLp`, `‖ofLp‖ ≤ 1` and `‖ofLp⁻¹‖ ≤ (#I)^(1/p)` (`PiLp.norm_continuousLinearEquiv_le`,
   `PiLp.norm_continuousLinearEquiv_symm_le`); on `ℝ^d` this compares the Euclidean norm with the
   maximum norm.
 * **Besov quasi-norms.** Composition with a measure preserving map keeps the `L_p` norm
@@ -42,7 +42,7 @@ Let `V` and `W` be finite-dimensional real normed spaces with additive Haar meas
   Composition with `A` is a bounded operator on `L_p`, `1 ≤ p ≤ ∞` (`Rd.compAffineLp`), with
   two-sided inverse the composition with `A⁻¹ y = -(L⁻¹ a) + L⁻¹ y`
   (`Rd.compAffineLp_inv_compAffineLp`, `Rd.compAffineLp_compAffineLp_inv`).
-  The intrinsic quasi-norms of `Rd.modNormOn` satisfy `N_{A⁻¹(U)}(G ∘ A) ≤ C N_U(G)` with `C`
+  The intrinsic quasi-norms of `Rd.modNormOn` satisfy `𝓑_{A⁻¹(U)}(G ∘ A) ≤ C 𝓑_U(G)` with `C`
   depending on `L`, `n`, `p`, `r` and `s` (`Rd.exists_modNormOn_compAffineLp_le`): the scale
   `L 2^(-k)` lies below `2^(-(k-m))` for `L < 2^m`, and the shift of `m` levels costs `2^(ms)`
   (`ENNReal.lqNorm_dyadicWeight_le_of_shift`).
@@ -66,7 +66,7 @@ theorem MeasureTheory.Lp.enorm_compMeasurePreserving {α β E : Type*} [Measurab
     eLpNorm_comp_measurePreserving (Lp.aestronglyMeasurable g) hf]
 
 /-- **The identification of `PiLp p β` with the product has norm at most `1`**: for
-`1 ≤ p ≤ ∞` and finitely many normed spaces `β_i`, the coordinates `ofLp : ℓ_p^ι(β) → ∏_i β_i`,
+`1 ≤ p ≤ ∞` and finitely many normed spaces `β_i`, the coordinates `ofLp : ℓ_p^I(β) → ∏_i β_i`,
 with the maximum norm on the product, satisfy `max_i ‖x_i‖ ≤ ‖x‖_p` (Mathlib's
 `PiLp.lipschitzWith_ofLp` and `ContinuousLinearMap.opNorm_le_of_lipschitzWith`). -/
 theorem PiLp.norm_continuousLinearEquiv_le (p : ℝ≥0∞) [Fact (1 ≤ p)] (𝕜 : Type*)
@@ -78,8 +78,8 @@ theorem PiLp.norm_continuousLinearEquiv_le (p : ℝ≥0∞) [Fact (1 ≤ p)] (�
     (PiLp.lipschitzWith_ofLp p β)
   simpa using h
 
-/-- **The inverse identification has norm at most `(#ι)^(1/p)`**: for `1 ≤ p ≤ ∞`,
-`‖x‖_p ≤ (#ι)^(1/p) max_i ‖x_i‖` for `x` in the product of finitely many normed spaces (Mathlib's
+/-- **The inverse identification has norm at most `(#I)^(1/p)`**: for `1 ≤ p ≤ ∞`,
+`‖x‖_p ≤ (#I)^(1/p) max_i ‖x_i‖` for `x` in the product of finitely many normed spaces (Mathlib's
 `PiLp.lipschitzWith_toLp`); for the Euclidean space `ℝ^d` this is `‖x‖_2 ≤ √d ‖x‖_∞`. -/
 theorem PiLp.norm_continuousLinearEquiv_symm_le (p : ℝ≥0∞) [Fact (1 ≤ p)] (𝕜 : Type*)
     [NontriviallyNormedField 𝕜] {ι : Type*} [Fintype ι] (β : ι → Type*)
@@ -407,8 +407,8 @@ theorem enorm_indicatorLp_compAffineLp (a : V) {L : ℝ} (hL : 0 < L) {U : Set V
 
 /-- **Intrinsic quasi-norms under affine maps**: let `1 ≤ p ≤ ∞`, `a ∈ V`, `L > 0`,
 `A x = a + L x`, `U` measurable, `s ≥ 0` and `1 ≤ q ≤ ∞`. Then there is `C < ∞` with
-`N_{A⁻¹(U)}(G ∘ A) ≤ C N_U(G)` for every `G ∈ L_p(μ)`, where
-`N_U(G) = ‖1_U G‖_p + ‖(2^(ks) ω_r(G, 2^(-k), U)_p)_k‖_{ℓ_q}` (`Rd.modNormOn`). With `n = dim V`
+`𝓑_{A⁻¹(U)}(G ∘ A) ≤ C 𝓑_U(G)` for every `G ∈ L_p(μ)`, where
+`𝓑_U(G) = ‖1_U G‖_p + ‖(2^(ks) ω_r(G, 2^(-k), U)_p)_k‖_{ℓ_q}` (`Rd.modNormOn`). With `n = dim V`
 and `L < 2^m`, `C = L^(-n/p) (1 + 2^(ms) (m 2^r + 1))`: the cut-off norms scale by `L^(-n/p)`
 (`Rd.enorm_indicatorLp_compAffineLp`), the modulus of `G ∘ A` at level `k + m` is at most
 `L^(-n/p)` times that of `G` at level `k` (`Rd.lpModulusOn_compAffineLp_le`), and the first `m`

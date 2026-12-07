@@ -67,7 +67,7 @@ section Lipschitz
 variable {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
   [MeasurableSpace W] [BorelSpace W]
 
-/-- `∫ Δ_h^r K = 0` for integrable `K` and `r ≥ 1`: a difference integrates to `0`. -/
+/-- `∫ Δ_h^r κ = 0` for integrable `κ` and `r ≥ 1`: a difference integrates to `0`. -/
 theorem integral_higherDiff_eq_zero {K : W → ℂ} (hK : Integrable K) {r : ℕ} (hr : 1 ≤ r) (h : W) :
     ∫ x, (fwdDiff h)^[r] K x = 0 := by
   obtain ⟨r', rfl⟩ : ∃ r', r = r' + 1 := ⟨r - 1, by omega⟩
@@ -79,7 +79,7 @@ theorem integral_higherDiff_eq_zero {K : W → ℂ} (hK : Integrable K) {r : ℕ
   rw [integral_sub (hg.comp_add_right h) hg, integral_add_right_eq_self, sub_self]
 
 /-- **Convolution keeps Lipschitz bounds**: for `u` with `‖u(x) - u(y)‖ ≤ M ‖x - y‖`,
-`‖(K ⋆ u)(x) - (K ⋆ u)(y)‖ ≤ M ‖K‖_1 ‖x - y‖`. -/
+`‖(κ ⋆ u)(x) - (κ ⋆ u)(y)‖ ≤ M ‖κ‖_1 ‖x - y‖`. -/
 theorem norm_conv_sub_conv_le {K u : W → ℂ} (hK : Integrable K) {M : ℝ}
     (hu : ∀ x y, ‖u x - u y‖ ≤ M * ‖x - y‖)
     (hint : ∀ x, Integrable (fun z => K z * u (x - z))) (x y : W) :
@@ -95,8 +95,8 @@ theorem norm_conv_sub_conv_le {K u : W → ℂ} (hK : Integrable K) {M : ℝ}
         rw [integral_mul_const]
         ring
 
-/-- **Convolution moves Lipschitz functions little**: for `∫ K = 1` and `K = 0` outside
-`B̄(0, R)`, `‖(K ⋆ u)(x) - u(x)‖ ≤ M R ‖K‖_1`. -/
+/-- **Convolution moves Lipschitz functions little**: for `∫ κ = 1` and `κ = 0` outside
+`B̄(0, R)`, `‖(κ ⋆ u)(x) - u(x)‖ ≤ M R ‖κ‖_1`. -/
 theorem norm_conv_sub_self_le {K u : W → ℂ} (hK : Integrable K) (h1 : ∫ z, K z = 1) {R : ℝ}
     (hKR : ∀ z, R < ‖z‖ → K z = 0) {M : ℝ} (hM : 0 ≤ M) (hu : ∀ x y, ‖u x - u y‖ ≤ M * ‖x - y‖)
     {x : W} (hint : Integrable (fun z => K z * u (x - z))) :
@@ -117,9 +117,9 @@ theorem norm_conv_sub_self_le {K u : W → ℂ} (hK : Integrable K) (h1 : ∫ z,
         rw [integral_mul_const]
         ring
 
-/-- **Second differences of convolutions with Lipschitz functions**: for `K = 0` outside
-`B̄(0, R)`, `‖Δ_h^2 (K ⋆ u)(x)‖ ≤ M (R + 2‖h‖) ‖Δ_h^2 K‖_1`, since
-`Δ_h^2 (K ⋆ u) = (Δ_h^2 K) ⋆ u` and `∫ Δ_h^2 K = 0`. -/
+/-- **Second differences of convolutions with Lipschitz functions**: for `κ = 0` outside
+`B̄(0, R)`, `‖Δ_h^2 (κ ⋆ u)(x)‖ ≤ M (R + 2‖h‖) ‖Δ_h^2 κ‖_1`, since
+`Δ_h^2 (κ ⋆ u) = (Δ_h^2 κ) ⋆ u` and `∫ Δ_h^2 κ = 0`. -/
 theorem norm_higherDiff_two_conv_le {K u : W → ℂ} (hK : Integrable K) {R : ℝ}
     (hKR : ∀ z, R < ‖z‖ → K z = 0) {M : ℝ} (hM : 0 ≤ M)
     (hu : ∀ x y, ‖u x - u y‖ ≤ M * ‖x - y‖)

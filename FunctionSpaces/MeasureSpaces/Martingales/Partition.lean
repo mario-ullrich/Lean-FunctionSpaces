@@ -15,7 +15,7 @@ Let `φ : α → ι` take values in a countable type and have measurable fibres 
 the partition of `α` into the fibres of `φ`.  For a finite measure the conditional expectation
 onto it is the average over the cell (`MeasureTheory.condExp_comap_ae_eq`):
 
-`E[f | φ](x) = μ(φ⁻¹{φ x})⁻¹ ∫_{φ⁻¹{φ x}} f dμ`   for almost every `x`.
+`𝔼[f | φ](x) = μ(φ⁻¹{φ x})⁻¹ ∫_{φ⁻¹{φ x}} f dμ`   for almost every `x`.
 
 The dyadic σ-algebras of the Haar system are of this form, with `φ(x) = ⌊2^j x⌋`.
 -/
@@ -50,7 +50,7 @@ theorem StronglyMeasurable.eq_of_comap_top [MeasurableSpace E] [BorelSpace E] {�
   exact hy
 
 /-- **Conditional expectation onto a countable partition**: for a finite measure and an
-integrable `f`, `E[f | φ](x)` is the average of `f` over the fibre of `φ` through `x`, for
+integrable `f`, `𝔼[f | φ](x)` is the average of `f` over the fibre of `φ` through `x`, for
 almost every `x`.  The fibres of measure `0` form a null set, which is why the formula holds
 only almost everywhere. -/
 theorem condExp_comap_ae_eq [Countable ι] [IsFiniteMeasure μ] [MeasurableSpace E] [BorelSpace E]

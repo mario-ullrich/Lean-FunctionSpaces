@@ -15,21 +15,21 @@ public import Mathlib.MeasureTheory.Measure.Haar.Unique
 # Convolution with integrable kernels in `L_p`
 
 On a finite-dimensional real vector space `V` with a Haar measure `μ`, the **convolution** of an
-integrable kernel `K` with `f ∈ L_p` is `(K ⋆ f)(x) = ∫ K(y) f(x - y) dy` (`Rd.conv`, Mathlib's
+integrable kernel `κ` with `f ∈ L_p` is `(κ ⋆ f)(x) = ∫ κ(y) f(x - y) dy` (`Rd.conv`, Mathlib's
 `MeasureTheory.convolution` with the multiplication of `ℂ`).
 
-**Young's inequality** `‖K ⋆ f‖_p ≤ ‖K‖_1 ‖f‖_p`, `1 ≤ p < ∞` (`Rd.eLpNorm_conv_le`), is the case
+**Young's inequality** `‖κ ⋆ f‖_p ≤ ‖κ‖_1 ‖f‖_p`, `1 ≤ p < ∞` (`Rd.eLpNorm_conv_le`), is the case
 of the group `V` of `MeasureTheory.eLpNorm_convolution_le`. The integral of the convolution
 converges absolutely at almost every point (`MeasureTheory.ae_convolutionExistsAt`), so
 convolution is linear in `f` almost everywhere (`Rd.conv_add_ae`, `Rd.conv_sub_ae`,
 `Rd.conv_finsetSum_ae`, and `Rd.conv_add_ae_of_memLp` for `f ∈ L_p`, `g ∈ L_r`) and defines a
-bounded operator on `L_p` of norm at most `‖K‖_1` (`Rd.convLp`). These operators compose like
-their kernels, `K ⋆ (L ⋆ f) = (K ⋆ L) ⋆ f` (`Rd.convLp_convLp`, from the associativity
+bounded operator on `L_p` of norm at most `‖κ‖_1` (`Rd.convLp`). These operators compose like
+their kernels, `κ ⋆ (L ⋆ f) = (κ ⋆ L) ⋆ f` (`Rd.convLp_convLp`, from the associativity
 `Rd.conv_conv_ae`), and are linear in the kernel (`Rd.convLp_sub_kernel`).
 
 **Pointwise
-bounds**: if `|K| ≤ A` and `K = 0` outside `B̄(0, ρ)`, Hölder's inequality on balls gives
-`|(K ⋆ g)(x)| ≤ A |B̄(0,ρ)|^(1-1/p) ‖g‖_p` (`Rd.lintegral_closedBall_le`,
+bounds**: if `|κ| ≤ A` and `κ = 0` outside `B̄(0, ρ)`, Hölder's inequality on balls gives
+`|(κ ⋆ g)(x)| ≤ A |B̄(0,ρ)|^(1-1/p) ‖g‖_p` (`Rd.lintegral_closedBall_le`,
 `Rd.enorm_conv_le_of_bound`).
 -/
 
@@ -45,13 +45,13 @@ namespace Rd
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] {μ : Measure V} [μ.IsAddHaarMeasure]
 
-/-- The **convolution** of complex functions, `(K ⋆ f)(x) = ∫ K(y) f(x - y) dy` (Mathlib's
+/-- The **convolution** of complex functions, `(κ ⋆ f)(x) = ∫ κ(y) f(x - y) dy` (Mathlib's
 `MeasureTheory.convolution` with the multiplication of `ℂ`). -/
 noncomputable def conv (K f : V → ℂ) (μ : Measure V) : V → ℂ :=
   K ⋆[ContinuousLinearMap.mul ℂ ℂ, μ] f
 
 omit [NormedSpace ℝ V] [FiniteDimensional ℝ V] [BorelSpace V] in
-/-- `(K ⋆ f)(x) = ∫ K(y) f(x - y) dy`. -/
+/-- `(κ ⋆ f)(x) = ∫ κ(y) f(x - y) dy`. -/
 theorem conv_apply (K f : V → ℂ) (μ : Measure V) (x : V) :
     conv K f μ x = ∫ y, K y * f (x - y) ∂μ := by
   rw [conv, convolution_def]
@@ -64,14 +64,14 @@ theorem aestronglyMeasurable_conv {K f : V → ℂ} (hK : AEStronglyMeasurable K
   (hK.convolution_integrand (ContinuousLinearMap.mul ℂ ℂ) hf).integral_prod_right'
 
 omit [NormedSpace ℝ V] [FiniteDimensional ℝ V] [BorelSpace V] [μ.IsAddHaarMeasure] in
-/-- The pointwise bound `|(K ⋆ f)(x)| ≤ ∫ |K(y)| |f(x - y)| dy`. -/
+/-- The pointwise bound `|(κ ⋆ f)(x)| ≤ ∫ |κ(y)| |f(x - y)| dy`. -/
 theorem enorm_conv_le_lintegral (K f : V → ℂ) (x : V) :
     ‖conv K f μ x‖ₑ ≤ ∫⁻ y, ‖K y‖ₑ * ‖f (x - y)‖ₑ ∂μ := by
   rw [conv_apply]
   refine (eNorm_integral_le_lintegral_eNorm _).trans (le_of_eq ?_)
   exact lintegral_congr fun y => eNorm_mul _ _
 
-/-- **Young's inequality** for an integrable kernel: `‖K ⋆ f‖_p ≤ ‖K‖_1 ‖f‖_p`, `1 ≤ p < ∞`
+/-- **Young's inequality** for an integrable kernel: `‖κ ⋆ f‖_p ≤ ‖κ‖_1 ‖f‖_p`, `1 ≤ p < ∞`
 (`MeasureTheory.eLpNorm_convolution_le` on the group `V`). -/
 theorem eLpNorm_conv_le {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) {K f : V → ℂ}
     (hK : AEStronglyMeasurable K μ) (hf : AEStronglyMeasurable f μ) :
@@ -86,7 +86,7 @@ theorem memLp_conv {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) {K f : V �
     (eLpNorm_conv_le hp1 hp hK.aestronglyMeasurable hf.aestronglyMeasurable))
 
 /-- **Convolution is additive** almost everywhere, in the two-exponent form: for `f ∈ L_p` and
-`g ∈ L_r` with `1 ≤ p, r < ∞`, `K ⋆ (f + g) = K ⋆ f + K ⋆ g` almost everywhere, since both
+`g ∈ L_r` with `1 ≤ p, r < ∞`, `κ ⋆ (f + g) = κ ⋆ f + κ ⋆ g` almost everywhere, since both
 convolution integrals converge absolutely at almost every point
 (`MeasureTheory.ae_convolutionExistsAt`). -/
 theorem conv_add_ae_of_memLp {p r : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) (hr1 : 1 ≤ r) (hr : r ≠ ∞)
@@ -109,9 +109,9 @@ theorem conv_smul (K f : V → ℂ) (c : ℂ) : conv K (c • f) μ = c • conv
   convolution_smul
 
 /-- **The double convolution integral converges absolutely almost everywhere**: for integrable
-`K`, `L` and `f ∈ L_p`, `1 ≤ p < ∞`, for almost every `x₀`,
-`∫∫ |K(y)| |L(x - y)| |f(x₀ - x)| dx dy < ∞`. The double integral is
-`∫ |K(y)| F(x₀ - y) dy` with `F(z) = ∫ |L(w)| |f(z - w)| dw`, and the integral form of Young's
+`κ`, `L` and `f ∈ L_p`, `1 ≤ p < ∞`, for almost every `x₀`,
+`∫∫ |κ(y)| |L(x - y)| |f(x₀ - x)| dx dy < ∞`. The double integral is
+`∫ |κ(y)| F(x₀ - y) dy` with `F(z) = ∫ |L(w)| |f(z - w)| dw`, and the integral form of Young's
 inequality, applied twice, bounds the integral of its `p`-th power. -/
 theorem ae_integrable_conv_conv {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) {K L f : V → ℂ}
     (hK : Integrable K μ) (hL : Integrable L μ) (hf : MemLp f p μ) :
@@ -184,8 +184,8 @@ theorem ae_integrable_conv_conv {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞
   rw [HasFiniteIntegral, hdouble x₀]
   exact hG
 
-/-- **Convolution is associative**: `(K ⋆ L) ⋆ f = K ⋆ (L ⋆ f)` almost everywhere for integrable
-`K`, `L` and `f ∈ L_p`, `1 ≤ p < ∞` (Mathlib's `convolution_assoc'`, with the absolute convergence
+/-- **Convolution is associative**: `(κ ⋆ L) ⋆ f = κ ⋆ (L ⋆ f)` almost everywhere for integrable
+`κ`, `L` and `f ∈ L_p`, `1 ≤ p < ∞` (Mathlib's `convolution_assoc'`, with the absolute convergence
 of `Rd.ae_integrable_conv_conv`). -/
 theorem conv_conv_ae {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) {K L f : V → ℂ}
     (hK : Integrable K μ) (hL : Integrable L μ) (hf : MemLp f p μ) :
@@ -221,8 +221,8 @@ theorem sub_conv_ae {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) {K K' f : 
   filter_upwards [add_conv_ae hp1 hp hK hK'.neg hf] with x hx
   rw [sub_eq_add_neg K K', hx, Pi.add_apply, hneg, Pi.neg_apply, Pi.sub_apply, sub_eq_add_neg]
 
-/-- **Convolution is subtractive in `f`** almost everywhere: `K ⋆ (f - g) = K ⋆ f - K ⋆ g` a.e.
-for `K ∈ L_1` and `f, g ∈ L_p`, `1 ≤ p < ∞`. -/
+/-- **Convolution is subtractive in `f`** almost everywhere: `κ ⋆ (f - g) = κ ⋆ f - κ ⋆ g` a.e.
+for `κ ∈ L_1` and `f, g ∈ L_p`, `1 ≤ p < ∞`. -/
 theorem conv_sub_ae {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) {K f g : V → ℂ}
     (hK : Integrable K μ) (hf : MemLp f p μ) (hg : MemLp g p μ) :
     conv K (f - g) μ =ᵐ[μ] conv K f μ - conv K g μ := by
@@ -232,8 +232,8 @@ theorem conv_sub_ae {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) {K f g : V
   filter_upwards [conv_add_ae hp1 hp hK hf hg.neg] with x hx
   rw [sub_eq_add_neg f g, hx, Pi.add_apply, hneg, Pi.neg_apply, Pi.sub_apply, sub_eq_add_neg]
 
-/-- **Convolution is linear in `f`** almost everywhere: `K ⋆ ∑_i f_i = ∑_i K ⋆ f_i` a.e. for
-`K ∈ L_1` and finitely many `f_i ∈ L_p`, `1 ≤ p < ∞`. -/
+/-- **Convolution is linear in `f`** almost everywhere: `κ ⋆ ∑_i f_i = ∑_i κ ⋆ f_i` a.e. for
+`κ ∈ L_1` and finitely many `f_i ∈ L_p`, `1 ≤ p < ∞`. -/
 theorem conv_finsetSum_ae {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) {ι : Type*} {K : V → ℂ}
     (hK : Integrable K μ) {s : Finset ι} {f : ι → V → ℂ} (hf : ∀ i ∈ s, MemLp (f i) p μ) :
     conv K (∑ i ∈ s, f i) μ =ᵐ[μ] ∑ i ∈ s, conv K (f i) μ := by
@@ -254,7 +254,7 @@ theorem conv_finsetSum_ae {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) {ι 
 theorem conv_congr_ae {K f g : V → ℂ} (hfg : f =ᵐ[μ] g) : conv K f μ = conv K g μ :=
   convolution_congr (ContinuousLinearMap.mul ℂ ℂ) (Filter.EventuallyEq.refl _ K) hfg
 
-/-- **Convolution is commutative**: `K ⋆ L = L ⋆ K` (Mathlib's `convolution_flip`). -/
+/-- **Convolution is commutative**: `κ ⋆ L = L ⋆ κ` (Mathlib's `convolution_flip`). -/
 theorem conv_comm (K L : V → ℂ) : conv K L μ = conv L K μ := by
   rw [conv, conv, ← convolution_flip, ContinuousLinearMap.flip_mul]
 
@@ -267,7 +267,7 @@ theorem integrable_conv {K L : V → ℂ} (hK : Integrable K μ) (hL : Integrabl
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 /-- **Young's inequality for the classes in `L_p`**:
-`‖K ⋆ f‖_p ≤ ‖K‖_1 ‖f‖_p` for `f ∈ L_p`. -/
+`‖κ ⋆ f‖_p ≤ ‖κ‖_1 ‖f‖_p` for `f ∈ L_p`. -/
 theorem norm_toLp_conv_le (hp : p ≠ ∞) {K : V → ℂ} (hK : Integrable K μ) (f : Lp ℂ p μ) :
     ‖(memLp_conv Fact.out hp hK (Lp.memLp f)).toLp (conv K f μ)‖ ≤
       (eLpNorm K 1 μ).toReal * ‖f‖ := by
@@ -277,7 +277,7 @@ theorem norm_toLp_conv_le (hp : p ≠ ∞) {K : V → ℂ} (hK : Integrable K μ
       (Lp.aestronglyMeasurable f))
 
 /-- **Convolution with an integrable kernel as a bounded operator on `L_p`**, `1 ≤ p < ∞`, of
-norm at most `‖K‖_1` (Young's inequality). -/
+norm at most `‖κ‖_1` (Young's inequality). -/
 noncomputable def convLp (hp : p ≠ ∞) {K : V → ℂ} (hK : Integrable K μ) :
     Lp ℂ p μ →L[ℂ] Lp ℂ p μ :=
   LinearMap.mkContinuous
@@ -307,18 +307,18 @@ theorem convLp_apply_ae (hp : p ≠ ∞) {K : V → ℂ} (hK : Integrable K μ) 
     convLp hp hK f =ᵐ[μ] conv K f μ :=
   MemLp.coeFn_toLp (memLp_conv Fact.out hp hK (Lp.memLp f))
 
-/-- **Young's inequality on `L_p`**: `‖K ⋆ f‖_p ≤ ‖K‖_1 ‖f‖_p`. -/
+/-- **Young's inequality on `L_p`**: `‖κ ⋆ f‖_p ≤ ‖κ‖_1 ‖f‖_p`. -/
 theorem norm_convLp_le (hp : p ≠ ∞) {K : V → ℂ} (hK : Integrable K μ) (f : Lp ℂ p μ) :
     ‖convLp hp hK f‖ ≤ (eLpNorm K 1 μ).toReal * ‖f‖ :=
   norm_toLp_conv_le hp hK f
 
-/-- **Young's inequality on `L_p`** in extended norms: `‖K ⋆ f‖_p ≤ ‖K‖_1 ‖f‖_p`. -/
+/-- **Young's inequality on `L_p`** in extended norms: `‖κ ⋆ f‖_p ≤ ‖κ‖_1 ‖f‖_p`. -/
 theorem enorm_convLp_le (hp : p ≠ ∞) {K : V → ℂ} (hK : Integrable K μ) (f : Lp ℂ p μ) :
     ‖convLp hp hK f‖ₑ ≤ eLpNorm K 1 μ * ‖f‖ₑ := by
   rw [Lp.eNorm_def, Lp.eNorm_def, eLpNorm_congr_ae (convLp_apply_ae hp hK f)]
   exact eLpNorm_conv_le Fact.out hp hK.aestronglyMeasurable (Lp.aestronglyMeasurable f)
 
-/-- **Convolution operators compose like their kernels**: `K ⋆ (L ⋆ f) = (K ⋆ L) ⋆ f` in `L_p`
+/-- **Convolution operators compose like their kernels**: `κ ⋆ (L ⋆ f) = (κ ⋆ L) ⋆ f` in `L_p`
 (`Rd.conv_conv_ae`). -/
 theorem convLp_convLp (hp : p ≠ ∞) {K L : V → ℂ} (hK : Integrable K μ) (hL : Integrable L μ)
     (f : Lp ℂ p μ) : convLp hp hK (convLp hp hL f) = convLp hp (integrable_conv hK hL) f := by
@@ -330,7 +330,7 @@ theorem convLp_convLp (hp : p ≠ ∞) {K L : V → ℂ} (hK : Integrable K μ) 
     with x hx1 hx2 hx3
   rw [hx1, h1, hx2, hx3]
 
-/-- If `K ⋆ L = M`, then `K ⋆ (L ⋆ f) = M ⋆ f` in `L_p`. -/
+/-- If `κ ⋆ L = M`, then `κ ⋆ (L ⋆ f) = M ⋆ f` in `L_p`. -/
 theorem convLp_convLp_of_eq (hp : p ≠ ∞) {K L M : V → ℂ} (hK : Integrable K μ)
     (hL : Integrable L μ) (hM : Integrable M μ) (h : conv K L μ = M) (f : Lp ℂ p μ) :
     convLp hp hK (convLp hp hL f) = convLp hp hM f := by
@@ -347,12 +347,12 @@ theorem convLp_of_eq_zero (hp : p ≠ ∞) {K : V → ℂ} (hK : Integrable K μ
   rw [hx, conv_apply]
   simp
 
-/-- **Convolution operators commute**: `K ⋆ (L ⋆ f) = L ⋆ (K ⋆ f)` in `L_p`. -/
+/-- **Convolution operators commute**: `κ ⋆ (L ⋆ f) = L ⋆ (κ ⋆ f)` in `L_p`. -/
 theorem convLp_comm (hp : p ≠ ∞) {K L : V → ℂ} (hK : Integrable K μ) (hL : Integrable L μ)
     (f : Lp ℂ p μ) : convLp hp hK (convLp hp hL f) = convLp hp hL (convLp hp hK f) := by
   rw [convLp_convLp_of_eq hp hK hL (integrable_conv hL hK) (conv_comm K L), convLp_convLp]
 
-/-- **Convolution operators are additive in the kernel**: `(K + K') ⋆ f = K ⋆ f + K' ⋆ f` in
+/-- **Convolution operators are additive in the kernel**: `(κ + κ') ⋆ f = κ ⋆ f + κ' ⋆ f` in
 `L_p`. -/
 theorem convLp_add_kernel (hp : p ≠ ∞) {K K' : V → ℂ} (hK : Integrable K μ)
     (hK' : Integrable K' μ) (f : Lp ℂ p μ) :
@@ -363,7 +363,7 @@ theorem convLp_add_kernel (hp : p ≠ ∞) {K K' : V → ℂ} (hK : Integrable K
     add_conv_ae Fact.out hp hK hK' (Lp.memLp f)] with x h1 h2 h3 h4 h5
   rw [h1, h4, Pi.add_apply, h2, h3, h5, Pi.add_apply]
 
-/-- **Convolution operators are subtractive in the kernel**: `(K - K') ⋆ f = K ⋆ f - K' ⋆ f`
+/-- **Convolution operators are subtractive in the kernel**: `(κ - κ') ⋆ f = κ ⋆ f - κ' ⋆ f`
 in `L_p`. -/
 theorem convLp_sub_kernel (hp : p ≠ ∞) {K K' : V → ℂ} (hK : Integrable K μ)
     (hK' : Integrable K' μ) (f : Lp ℂ p μ) :
@@ -406,7 +406,7 @@ theorem lintegral_closedBall_le {p : ℝ≥0∞} (hp1 : 1 ≤ p) {g : V → ℂ}
   rw [mul_comm]
   exact mul_le_mul' le_rfl (eLpNorm_mono_measure _ Measure.restrict_le_self)
 
-/-- `∫ |K(y)| |g(x - y)| dy ≤ A |B̄(0,ρ)|^(1-1/p) ‖g‖_p` if `|K| ≤ A` and `K = 0` outside
+/-- `∫ |κ(y)| |g(x - y)| dy ≤ A |B̄(0,ρ)|^(1-1/p) ‖g‖_p` if `|κ| ≤ A` and `κ = 0` outside
 `B̄(0, ρ)`. -/
 theorem lintegral_kernel_mul_le {p : ℝ≥0∞} (hp1 : 1 ≤ p) {K g : V → ℂ}
     (hg : AEStronglyMeasurable g volume) {A : ℝ≥0∞} (hK : ∀ y, ‖K y‖ₑ ≤ A) {ρ : ℝ}
@@ -432,8 +432,8 @@ theorem lintegral_kernel_mul_le {p : ℝ≥0∞} (hp1 : 1 ≤ p) {K g : V → �
         mul_le_mul' le_rfl (lintegral_closedBall_le hp1 hg x ρ)
     _ = _ := by rw [Measure.addHaar_closedBall_center, mul_assoc]
 
-/-- **Pointwise bound of a convolution**: if `|K| ≤ A` and `K = 0` outside `B̄(0, ρ)`, then
-`|(K ⋆ g)(x)| ≤ A |B̄(0,ρ)|^(1-1/p) ‖g‖_p`, by Hölder's inequality on the ball `B̄(x, ρ)`. -/
+/-- **Pointwise bound of a convolution**: if `|κ| ≤ A` and `κ = 0` outside `B̄(0, ρ)`, then
+`|(κ ⋆ g)(x)| ≤ A |B̄(0,ρ)|^(1-1/p) ‖g‖_p`, by Hölder's inequality on the ball `B̄(x, ρ)`. -/
 theorem enorm_conv_le_of_bound {p : ℝ≥0∞} (hp1 : 1 ≤ p) {K g : V → ℂ}
     (hg : AEStronglyMeasurable g volume) {A : ℝ≥0∞} (hK : ∀ y, ‖K y‖ₑ ≤ A) {ρ : ℝ}
     (hKρ : ∀ y, ρ < ‖y‖ → K y = 0) (x : V) :
@@ -451,7 +451,7 @@ theorem integrable_translate_mul_of_locallyIntegrable {K g : V → ℂ} (hKc : C
   exact (hc.convolutionExists_left (ContinuousLinearMap.mul ℂ ℂ)
     (hKc.comp (continuous_id.add continuous_const)) hg) x
 
-/-- `(K ⋆ g)(x + v) = ∫ K(y + v) g(x - y) dy`, by translation invariance. -/
+/-- `(κ ⋆ g)(x + v) = ∫ κ(y + v) g(x - y) dy`, by translation invariance. -/
 theorem conv_add_apply (K g : V → ℂ) (x v : V) :
     conv K g volume (x + v) = ∫ y, K (y + v) * g (x - y) := by
   rw [conv_apply, ← integral_add_right_eq_self (fun y => K y * g (x + v - y)) v]

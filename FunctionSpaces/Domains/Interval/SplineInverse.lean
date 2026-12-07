@@ -185,7 +185,7 @@ theorem higherDiff_eq_sum_jumps {r j N : ℕ} {P : ℕ → ℂ[X]} (hP : ∀ m, 
 /-! ### The local estimate -/
 
 /-- **The jumps are bounded by the neighbouring pieces**: for `0 < m < N` and `L = 2^(-j)`,
-`|c_m| L^(r-1) ≤ K 2^(j/p) (m_m^(1/p) + m_{m-1}^(1/p))`, from
+`|c_m| L^(r-1) ≤ C̃ 2^(j/p) (m_m^(1/p) + m_{m-1}^(1/p))`, from
 `c_m L^(r-1) = P_m(ξ_m + L) - P_{m-1}(ξ_m + L)` and Nikolskii's inequality, for `P_{m-1}` on the
 doubled interval. -/
 theorem enorm_jumpCoeff_le {r j N : ℕ} {P : ℕ → ℂ[X]} (hP : ∀ m, P m ∈ degreeLT ℂ r)
@@ -232,7 +232,7 @@ theorem enorm_jumpCoeff_le {r j N : ℕ} {P : ℕ → ℂ[X]} (hP : ∀ m, P m �
 
 /-- **A jump term of a spline, for every order**: for `h ≥ 0` and a knot `l 2^(-j)` with
 `n₀ < l ≤ n₀ + r`, `n₀ = ⌊2^j x⌋`, the term `c_l Δ_h^m (· - l 2^(-j))_+^(r-1)(x)` is at most
-`2 · 2^m m^(r-1) K (2^j h)^(r-1) 2^(j/p) (∑_{l' ≤ r} M_{n₀+l'})^(1/p)`: the jump coefficient is
+`2 · 2^m m^(r-1) C̃ (2^j h)^(r-1) 2^(j/p) (∑_{l' ≤ r} M_{n₀+l'})^(1/p)`: the jump coefficient is
 bounded by `Interval.enorm_jumpCoeff_le` and the difference of the truncated power by
 `2^m (mh)^(r-1)`. -/
 theorem enorm_jumpCoeff_mul_higherDiff_truncPow_le_any_order {r j N : ℕ} (m : ℕ) {P : ℕ → ℂ[X]}
@@ -289,7 +289,7 @@ theorem enorm_jumpCoeff_mul_higherDiff_truncPow_le_any_order {r j N : ℕ} (m : 
     exact zero_le
 
 /-- The constant of the pointwise bound,
-`G = 2 r 2^r K (r 2^j h)^(r-1) 2^(j/p)`. -/
+`G = 2 r 2^r C̃ (r 2^j h)^(r-1) 2^(j/p)`. -/
 noncomputable def splineStripConst (r j : ℕ) (K : ℝ≥0∞) (h : ℝ) (p : ℝ≥0∞) : ℝ≥0∞ :=
   2 * r * 2 ^ r * K * ENNReal.ofReal (r * (2 ^ j * h)) ^ (r - 1) *
     ENNReal.ofReal (2 ^ j) ^ (1 / p.toReal)
@@ -338,7 +338,7 @@ theorem eLpNorm_higherDiff_spline_le {r j N : ℕ} {P : ℕ → ℂ[X]} (hP : �
   exact enorm_higherDiff_spline_le hP hJ hu hK hp hh0 hh (hS hxS).1 hxN
 
 /-- The constant of the inverse inequality for splines,
-`2 r 2^r K r^(r-1) (r (r + 1))^(1/p)`. -/
+`2 r 2^r C̃ r^(r-1) (r (r + 1))^(1/p)`. -/
 noncomputable def splineInverseConst (r : ℕ) (K p : ℝ≥0∞) : ℝ≥0∞ :=
   2 * r * 2 ^ r * K * (r : ℝ≥0∞) ^ (r - 1) * ((r * (r + 1) : ℕ) : ℝ≥0∞) ^ (1 / p.toReal)
 

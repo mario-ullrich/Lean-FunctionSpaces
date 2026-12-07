@@ -220,7 +220,7 @@ gives the central statements of one area. The block documents listed under
   for the Littlewood–Paley blocks `ψ_j ⋆ f`; `‖f‖_p + ‖(2^(ks) ω_r(f, 2^(-k))_p)_k‖_{ℓ_q} < ∞`
   (`Rd.memApprox_bandScheme_iff_modulus`, `Rd.littlewoodPaleyNorm_lt_top_iff_modulus`).
 * **Daubechies wavelets.** Let `1 ≤ p < ∞` and `1 ≤ q ≤ ∞`, let `φ`, `ψ` be the scaling
-  function and wavelet of a mask of order `N ≥ 2` with `ω_N(φ, t)_p ≤ K t^θ` for `0 < t ≤ 1`,
+  function and wavelet of a mask of order `N ≥ 2` with `ω_N(φ, t)_p ≤ C' t^θ` for `0 < t ≤ 1`,
   `Φ = φ ⊗ ⋯ ⊗ φ` and, for nonempty `e ⊆ {1, …, d}`, `Ψ^e` the tensor product with `ψ` in the
   coordinates of `e` and `φ` in the others.
   - For `0 < s < min(θ, N)`, `f ∈ L_p(ℝ^d)`, with the maximum norm on `ℝ^d`, has
@@ -324,7 +324,7 @@ gives the central statements of one area. The block documents listed under
 * **Diffusion polynomials in `L_p`.** Let `μ` be a finite measure on `M` and `(e_i)` an orthonormal
   basis of `L_2(μ)` with bounded continuous representatives `ẽ_i`, levels `λ(i)` and frequencies
   `ν_i ≥ 0` with `λ(i) ≤ c (ν_i + 1)` and `ν_i ≤ c (λ(i) + 1)`. Let the kernels
-  `K_{h,k}(x, y) = ∑_i h(ν_i²/4^k) ẽ_i(x) conj(ẽ_i(y))` satisfy `∫ |K_{h,k}(x, y)| dμ(y) ≤ C_h`
+  `κ_{h,k}(x, y) = ∑_i h(ν_i²/4^k) ẽ_i(x) conj(ẽ_i(y))` satisfy `∫ |κ_{h,k}(x, y)| dμ(y) ≤ C_h`
   for every smooth compactly supported real `h`, all `k ∈ ℕ` and `x ∈ M` (a hypothesis; a theorem
   of Coulhon–Kerkyacharian–Petrushev and of Maggioni–Mhaskar under geometric assumptions). Let
   `1 ≤ p ≤ ∞`, `0 < s < r` and `1 ≤ q ≤ ∞`, and let `J_r` be the Bessel potential on `L_p(μ)`,
@@ -401,9 +401,9 @@ gives the central statements of one area. The block documents listed under
     (`FunctionScheme.memBesov_iff_memKMethod_lpBesovCouple`).
   - Embeddings: let `D ≥ 0`, and let there be `C < ∞` with `‖a‖_∞ ≤ C n^(D/p) ‖a‖_p` for all
     `n ≥ 1` and `a ∈ S_n` (`FunctionScheme.HasNikolskiiAt`). Let `p ≤ r ≤ ∞` and
-    `α = D(1/p - 1/r) < s`. There is `K < ∞` such that every `f ∈ B^s_{p,q}(S)` is the class in
+    `α = D(1/p - 1/r) < s`. There is `M < ∞` such that every `f ∈ B^s_{p,q}(S)` is the class in
     `L_p(μ)` of some `g ∈ L_r(μ)` with
-    `‖g‖_r + ‖(2^(k(s-α)) E_{2^k}(g)_r)_k‖_{ℓ_q} ≤ K (‖f‖_p + ‖(2^(ks) E_{2^k}(f)_p)_k‖_{ℓ_q})`,
+    `‖g‖_r + ‖(2^(k(s-α)) E_{2^k}(g)_r)_k‖_{ℓ_q} ≤ M (‖f‖_p + ‖(2^(ks) E_{2^k}(f)_p)_k‖_{ℓ_q})`,
     so `g ∈ B^{s-α}_{r,q}(S)` (`FunctionScheme.exists_uniform_inclusion_eq_of_nikolskii`). The
     embedding holds for the trigonometric polynomials on `𝕋^d` with `D = d`
     (`Torus.memBesov_exists_inclusion_eq`), and for the dyadic step functions on `[0, 1)` with

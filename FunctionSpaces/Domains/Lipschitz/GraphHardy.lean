@@ -17,14 +17,14 @@ Let `V` be a finite-dimensional real inner product space, such as `ℝ^d`, with 
 `Ω = {x : φ(x) < ⟪x, e⟫}` a Lipschitz graph domain with Lipschitz constant `M`, and
 `η(x) = ⟪x, e⟫ - φ(x)` the height above the graph (`Rd.LipschitzGraph.graphHeight`). For `s > 1/2`
 and `G ∈ L_2(V)` with `G = 0` almost everywhere on `{x ∈ Ω : η(x) < ε}` for some `ε > 0`, write
-`N_{s,Ω}(G) = ‖1_Ω G‖_2 + ‖(2^(ks) ω_1(G, 2^(-k), Ω)_2)_k‖_{ℓ_2}` for the intrinsic `B^s_{2,2}`
+`𝓑_{s,Ω}(G) = ‖1_Ω G‖_2 + ‖(2^(ks) ω_1(G, 2^(-k), Ω)_2)_k‖_{ℓ_2}` for the intrinsic `B^s_{2,2}`
 quantity of first differences on `Ω` (`Rd.modNormOn`).
 
 * **The Hardy inequality** (`Rd.LipschitzGraph.lintegral_div_min_graphHeight_le`,
   `Rd.LipschitzGraph.lintegral_div_min_graphHeight_le_modNormOn`,
   `Rd.LipschitzGraph.exists_lintegral_div_graphHeight_le`):
-  `∫_Ω |G|² / min(η, 1)^(2s) ≤ ∫_Ω |G|² + K_s 2^(2s+2) ∑_k 2^(2ks) ω_1(G, 2^(-k), Ω)_2²
-  ≤ (1 + K_s 2^(2s+2)) N_{s,Ω}(G)²`, with `K_s` the constant of the Hardy inequality on `(0, 1]`
+  `∫_Ω |G|² / min(η, 1)^(2s) ≤ ∫_Ω |G|² + C_s 2^(2s+2) ∑_k 2^(2ks) ω_1(G, 2^(-k), Ω)_2²
+  ≤ (1 + C_s 2^(2s+2)) 𝓑_{s,Ω}(G)²`, with `C_s` the constant of the Hardy inequality on `(0, 1]`
   (`Rd.halfLineHardyConst`); the constants depend only on `s`. In the graph coordinates
   `(x', t) ↦ γ(x') + t e`, which preserve the Lebesgue measure
   (`Rd.LipschitzGraph.lintegral_eq_lintegral_graphEquiv`, `Rd.LipschitzGraph.ae_ae_graphEquiv`),
@@ -43,7 +43,7 @@ quantity of first differences on `Ω` (`Rd.modNormOn`).
   Theorem 1.1, as recorded by Edmunds, Hurri-Syrjänen and Vähäkangas), whose case `p = 2` needs
   `0 < s < 1`.
 * **Extension by zero** (`Rd.LipschitzGraph.exists_modNorm_indicatorLp_le_of_vanish`):
-  `‖1_Ω G‖_2 + ‖(2^(ks) ω_1(1_Ω G, 2^(-k))_2)_k‖_{ℓ_2} ≤ C N_{s,Ω}(G)`. Pointwise,
+  `‖1_Ω G‖_2 + ‖(2^(ks) ω_1(1_Ω G, 2^(-k))_2)_k‖_{ℓ_2} ≤ C 𝓑_{s,Ω}(G)`. Pointwise,
   `|Δ_y(1_Ω G)| ≤ 1_{Ω_y} |Δ_y G| + 1_L |G| + (1_L |G|)(· + y)` with the layer
   `L = {0 < η ≤ (1 + M) ‖y‖}` (`Rd.LipschitzGraph.enorm_fwdDiff_indicator_le`,
   `Rd.LipschitzGraph.eLpNorm_fwdDiff_indicator_le`), so the modulus of `1_Ω G` is at most the
@@ -128,7 +128,7 @@ theorem halfLineForm_graphEquiv (s : ℝ) (G : V → ℂ) (x' : Ω.hyperplane) :
 
 /-- **The Hardy inequality on `(0, 1]` along the vertical lines**: for `s > 1/2`, a measurable
 `G` and `ε > 0` with `G = 0` almost everywhere on `{x ∈ Ω : η(x) < ε}`,
-`∫_{0 < η ≤ 1} |G|² η^(-2s) ≤ K_s ∫_{0 < η ≤ 1} (vertical form of G)`. In graph coordinates
+`∫_{0 < η ≤ 1} |G|² η^(-2s) ≤ C_s ∫_{0 < η ≤ 1} (vertical form of G)`. In graph coordinates
 (`Rd.LipschitzGraph.lintegral_eq_lintegral_graphEquiv`) the left side is an integral over `x' ∈ H`
 of Hardy integrals on `(0, 1]`, `G` vanishes near `0` on almost every line
 (`Rd.LipschitzGraph.ae_ae_graphEquiv`), and `Rd.lintegral_div_rpow_le_halfLineForm` with
@@ -297,8 +297,8 @@ theorem lintegral_verticalForm_le {s : ℝ} (hs : -(1 / 2) ≤ s) (G : Lp ℂ 2 
 /-- **The Hardy inequality on a Lipschitz graph domain** (for `1/2 < s < 1` a weaker, directional
 form of Dyda 2004, Theorem 1.1, for `p = 2`): for `s > 1/2`, `G ∈ L_2(V)` and `ε > 0` with `G = 0`
 almost everywhere on `{x ∈ Ω : η(x) < ε}`,
-`∫_Ω |G|² / min(η, 1)^(2s) ≤ ∫_Ω |G|² + K_s 2^(2s+2) ∑_k (2^(ks) ω_1(G, 2^(-k), Ω)_2)²`,
-with `K_s` of `Rd.halfLineHardyConst`; the constant depends neither on `ε` nor on `Ω`. On
+`∫_Ω |G|² / min(η, 1)^(2s) ≤ ∫_Ω |G|² + C_s 2^(2s+2) ∑_k (2^(ks) ω_1(G, 2^(-k), Ω)_2)²`,
+with `C_s` of `Rd.halfLineHardyConst`; the constant depends neither on `ε` nor on `Ω`. On
 `{0 < η ≤ 1}` this is `Rd.LipschitzGraph.lintegral_Ioc_graphHeight_le` with
 `Rd.LipschitzGraph.lintegral_verticalForm_le`; on `{η > 1}` the integrand is `|G|²`. -/
 theorem lintegral_div_min_graphHeight_le {s : ℝ} (hs : 1 / 2 < s) (G : Lp ℂ 2 (volume : Measure V))
@@ -341,11 +341,11 @@ theorem lintegral_div_min_graphHeight_le {s : ℝ} (hs : 1 / 2 < s) (G : Lp ℂ 
 
 /-- **The Hardy inequality on a Lipschitz graph domain by the intrinsic quasi-norm**: for
 `s > 1/2`, `G ∈ L_2(V)` and `ε > 0` with `G = 0` almost everywhere on `{x ∈ Ω : η(x) < ε}`,
-`∫_Ω |G|² / min(η, 1)^(2s) ≤ (1 + K_s 2^(2s+2)) N_{s,Ω}(G)²` with `K_s` of
+`∫_Ω |G|² / min(η, 1)^(2s) ≤ (1 + C_s 2^(2s+2)) 𝓑_{s,Ω}(G)²` with `C_s` of
 `Rd.halfLineHardyConst` and the intrinsic quasi-norm
-`N_{s,Ω}(G) = ‖1_Ω G‖_2 + ‖(2^(ks) ω_1(G, 2^(-k), Ω)_2)_k‖_{ℓ_2}` (`Rd.modNormOn`); the constant
+`𝓑_{s,Ω}(G) = ‖1_Ω G‖_2 + ‖(2^(ks) ω_1(G, 2^(-k), Ω)_2)_k‖_{ℓ_2}` (`Rd.modNormOn`); the constant
 depends neither on `ε` nor on `Ω`. From `Rd.LipschitzGraph.lintegral_div_min_graphHeight_le`, since
-`∫_Ω |G|² = ‖1_Ω G‖_2²` and the sum is the square of the `ℓ_2` norm in `N_{s,Ω}(G)`. -/
+`∫_Ω |G|² = ‖1_Ω G‖_2²` and the sum is the square of the `ℓ_2` norm in `𝓑_{s,Ω}(G)`. -/
 theorem lintegral_div_min_graphHeight_le_modNormOn {s : ℝ} (hs : 1 / 2 < s)
     (G : Lp ℂ 2 (volume : Measure V)) {ε : ℝ} (hε : 0 < ε)
     (hG0 : ∀ᵐ x ∂volume, x ∈ Ω.domain → Ω.graphHeight x < ε → G x = 0) :
@@ -367,9 +367,9 @@ theorem lintegral_div_min_graphHeight_le_modNormOn {s : ℝ} (hs : 1 / 2 < s)
     _ = (1 + halfLineHardyConst s * 2 ^ (2 * s + 2)) * N ^ 2 := by ring
 
 /-- **The Hardy inequality on a Lipschitz graph domain with a finite constant**: for `s > 1/2`
-there is `C < ∞` such that `∫_Ω |G|² / min(η, 1)^(2s) ≤ C N_{s,Ω}(G)²` for every `G ∈ L_2(V)`
+there is `C < ∞` such that `∫_Ω |G|² / min(η, 1)^(2s) ≤ C 𝓑_{s,Ω}(G)²` for every `G ∈ L_2(V)`
 that vanishes almost everywhere on `{x ∈ Ω : η(x) < ε}` for some `ε > 0`; the constant
-`C = 1 + K_s 2^(2s+2)` of `Rd.LipschitzGraph.lintegral_div_min_graphHeight_le_modNormOn` is finite
+`C = 1 + C_s 2^(2s+2)` of `Rd.LipschitzGraph.lintegral_div_min_graphHeight_le_modNormOn` is finite
 (`Rd.halfLineHardyConst_ne_top`). -/
 theorem exists_lintegral_div_graphHeight_le {s : ℝ} (hs : 1 / 2 < s) :
     ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ G : Lp ℂ 2 (volume : Measure V),
@@ -494,10 +494,10 @@ theorem tsum_sq_eLpNorm_layer_le {s : ℝ} (hs : 0 < s) (G : Lp ℂ 2 (volume : 
 
 /-- **Extension by zero from a Lipschitz graph domain**: for `s > 1/2` there is `C < ∞` such that
 for every `G ∈ L_2(V)` that vanishes almost everywhere on `{x ∈ Ω : η(x) < ε}` for some `ε > 0`,
-`‖1_Ω G‖_2 + ‖(2^(ks) ω_1(1_Ω G, 2^(-k))_2)_k‖_{ℓ_2} ≤ C N_{s,Ω}(G)` with the intrinsic
-quasi-norm `N_{s,Ω}` (`Rd.modNormOn`). The modulus of `1_Ω G` is at most the modulus on `Ω`
+`‖1_Ω G‖_2 + ‖(2^(ks) ω_1(1_Ω G, 2^(-k))_2)_k‖_{ℓ_2} ≤ C 𝓑_{s,Ω}(G)` with the intrinsic
+quasi-norm `𝓑_{s,Ω}` (`Rd.modNormOn`). The modulus of `1_Ω G` is at most the modulus on `Ω`
 plus twice the layer norms (`Rd.LipschitzGraph.lpModulus_indicatorLp_le`), and the weighted layer
-norms are at most a multiple of `N_{s,Ω}(G)` by the Hardy inequality
+norms are at most a multiple of `𝓑_{s,Ω}(G)` by the Hardy inequality
 (`Rd.LipschitzGraph.tsum_sq_eLpNorm_layer_le`,
 `Rd.LipschitzGraph.exists_lintegral_div_graphHeight_le`). -/
 theorem exists_modNorm_indicatorLp_le_of_vanish {s : ℝ} (hs : 1 / 2 < s) :

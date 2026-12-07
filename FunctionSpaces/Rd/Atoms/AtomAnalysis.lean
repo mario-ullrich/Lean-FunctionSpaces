@@ -11,11 +11,11 @@ public import FunctionSpaces.Rd.Atoms.AtomSynthesis
 # Atomic decompositions
 
 Every `F ∈ L_p(V)`, `1 ≤ p < ∞`, is a sum of atoms built from its local means
-(Schneider–Vybíral, Theorem 2.6, direction ⇒). For a kernel `K` and `g ∈ L_p`, the dyadic cells
+(Schneider–Vybíral, Theorem 2.6, direction ⇒). For a kernel `κ` and `g ∈ L_p`, the dyadic cells
 `P_{j,m}` split the convolution into **cell atoms** (`Rd.cellAtom`):
 
-`K ⋆ g = ∑_m λ_{j,m} a_{j,m}`,  `λ_{j,m} = 2^(jn/p) ‖1_{P_{j,m}} g‖_p`,
-`a_{j,m} = λ_{j,m}⁻¹ K ⋆ (1_{P_{j,m}} g)`
+`κ ⋆ g = ∑_m λ_{j,m} a_{j,m}`,  `λ_{j,m} = 2^(jn/p) ‖1_{P_{j,m}} g‖_p`,
+`a_{j,m} = λ_{j,m}⁻¹ κ ⋆ (1_{P_{j,m}} g)`
 
 (`Rd.conv_eq_tsum_cellAtom`), with `‖λ_{j,·}‖_{ℓ_p} = 2^(jn/p) ‖g‖_p`, since the cells partition
 `V` (`Rd.levelNorm_cellCoef`). Coefficients and atoms of a cell depend only on `g` on that cell,
@@ -23,9 +23,9 @@ so the decomposition holds as soon as every `1_{P_{j,m}} g` lies in `L_p`
 (`Rd.conv_eq_tsum_cellAtom_of_indicator`, from the termwise convolution of locally finite series
 `Rd.conv_tsum_of_finset`); the cells have finite volume, so this holds with `p = 1` for every
 `g ∈ L_p` (`Rd.memLp_one_indicator_dyadicCell`), and then the coefficients are at most the averages
-`2^(jn) ∫_{P_{j,m}} |g|` (`Rd.enorm_cellCoef_one_le`). If `K` vanishes outside
-`B(0, ρ 2^(-j))` and `|Δ_h^l K| ≤ A 2^(jn) min(1, (2^j ‖h‖)^l)` for `l ≤ r`, Hölder's
-inequality on balls (`Rd.enorm_conv_le_of_bound`) and `Δ_h^r (K ⋆ g) = (Δ_h^r K) ⋆ g`
+`2^(jn) ∫_{P_{j,m}} |g|` (`Rd.enorm_cellCoef_one_le`). If `κ` vanishes outside
+`B(0, ρ 2^(-j))` and `|Δ_h^l κ| ≤ A 2^(jn) min(1, (2^j ‖h‖)^l)` for `l ≤ r`, Hölder's
+inequality on balls (`Rd.enorm_conv_le_of_bound`) and `Δ_h^r (κ ⋆ g) = (Δ_h^r κ) ⋆ g`
 (`Rd.higherDiff_conv_apply`) give the pointwise bounds of atoms of order and exponent `r`
 (`Rd.enorm_higherDiff_cellAtom_le`); by `Rd.isRegularAtom_of_pointwise` the cell atoms are
 regular atoms (`Rd.isRegularAtom_cellAtom`).
@@ -59,7 +59,7 @@ noncomputable def cellCoef (p : ℝ≥0∞) (j : ℕ) (g : V → ℂ) (m : Fin (
   ((dyadicWeight (finrank ℝ V / p.toReal) j *
     eLpNorm ((dyadicCell j m).indicator g) p volume).toReal : ℂ)
 
-/-- The **cell atom** `a_{j,m} = λ_{j,m}⁻¹ K ⋆ (1_{P_{j,m}} g)` (zero if `λ_{j,m} = 0`). -/
+/-- The **cell atom** `a_{j,m} = λ_{j,m}⁻¹ κ ⋆ (1_{P_{j,m}} g)` (zero if `λ_{j,m} = 0`). -/
 noncomputable def cellAtom (p : ℝ≥0∞) (K : V → ℂ) (j : ℕ) (g : V → ℂ)
     (m : Fin (finrank ℝ V) → ℤ) (x : V) : ℂ :=
   (cellCoef p j g m)⁻¹ * conv K ((dyadicCell j m).indicator g) volume x
@@ -91,7 +91,7 @@ theorem enorm_cellCoef_one_le (j : ℕ) {g : V → ℂ} (hg : AEStronglyMeasurab
   simp_rw [eNorm_indicator_eq_indicator_eNorm]
   rw [lintegral_indicator (measurableSet_dyadicCell j m)]
 
-/-- `λ_{j,m} a_{j,m} = K ⋆ (1_{P_{j,m}} g)`. -/
+/-- `λ_{j,m} a_{j,m} = κ ⋆ (1_{P_{j,m}} g)`. -/
 theorem cellCoef_mul_cellAtom {p : ℝ≥0∞} (hp0 : p ≠ 0) {g : V → ℂ} (hg : MemLp g p volume)
     (K : V → ℂ) (j : ℕ) (m : Fin (finrank ℝ V) → ℤ) (x : V) :
     cellCoef p j g m * cellAtom p K j g m x = conv K ((dyadicCell j m).indicator g) volume x := by
@@ -135,7 +135,7 @@ theorem memLp_one_indicator_dyadicCell {p : ℝ≥0∞} (hp1 : 1 ≤ p) {g : V �
     (measurableSet_dyadicCell j m).nullMeasurableSet).mono_exponent_of_measure_support_ne_top
     (fun _ hx => Set.indicator_of_notMem hx g) (volume_dyadicCell_ne_top j m) hp1
 
-/-- `λ_{j,m} a_{j,m} = K ⋆ (1_{P_{j,m}} g)` as soon as `1_{P_{j,m}} g ∈ L_p`. -/
+/-- `λ_{j,m} a_{j,m} = κ ⋆ (1_{P_{j,m}} g)` as soon as `1_{P_{j,m}} g ∈ L_p`. -/
 theorem cellCoef_mul_cellAtom_of_indicator {p : ℝ≥0∞} (hp0 : p ≠ 0) {g : V → ℂ} {j : ℕ}
     {m : Fin (finrank ℝ V) → ℤ} (hg : MemLp ((dyadicCell j m).indicator g) p volume) (K : V → ℂ)
     (x : V) :
@@ -143,9 +143,9 @@ theorem cellCoef_mul_cellAtom_of_indicator {p : ℝ≥0∞} (hp0 : p ≠ 0) {g :
   have h := cellCoef_mul_cellAtom hp0 hg K j m x
   rwa [cellCoef_indicator, cellAtom_indicator, Set.indicator_indicator, Set.inter_self] at h
 
-/-- **Convolution with a locally finite series, term by term**: for a continuous kernel `K` with
+/-- **Convolution with a locally finite series, term by term**: for a continuous kernel `κ` with
 compact support and locally integrable `u_m`, if only the indices of a finite set `T` have
-`u_m(x - y) ≠ 0` for some `y` with `K(y) ≠ 0`, then `K ⋆ (∑_m u_m)(x) = ∑_m (K ⋆ u_m)(x)`. -/
+`u_m(x - y) ≠ 0` for some `y` with `κ(y) ≠ 0`, then `κ ⋆ (∑_m u_m)(x) = ∑_m (κ ⋆ u_m)(x)`. -/
 theorem conv_tsum_of_finset {ι : Type*} {K : V → ℂ} (hKc : Continuous K)
     (hKs : HasCompactSupport K) {u : ι → V → ℂ} (hu : ∀ m, LocallyIntegrable (u m) volume)
     (x : V) (T : Finset ι) (hT : ∀ m ∉ T, ∀ y, K y ≠ 0 → u m (x - y) = 0) :
@@ -177,8 +177,8 @@ theorem tsum_indicator_dyadicCell (j : ℕ) (g : V → ℂ) (y : V) :
       (fun hy : y ∈ dyadicCell j m => hm (show cellIndex j y = m from hy).symm) _]
   exact Set.indicator_of_mem (mem_dyadicCell_cellIndex j y) g
 
-/-- **Cell decomposition of a convolution, cellwise hypothesis**: `K ⋆ g = ∑_m λ_{j,m} a_{j,m}` at
-every point, with finitely many nonzero terms, for a continuous `K` that vanishes outside
+/-- **Cell decomposition of a convolution, cellwise hypothesis**: `κ ⋆ g = ∑_m λ_{j,m} a_{j,m}` at
+every point, with finitely many nonzero terms, for a continuous `κ` that vanishes outside
 `B̄(0, ρ)`, as soon as `1_{P_{j,m}} g ∈ L_p` for every cell. -/
 theorem conv_eq_tsum_cellAtom_of_indicator {p : ℝ≥0∞} (hp1 : 1 ≤ p) {K g : V → ℂ}
     (hKc : Continuous K) {ρ : ℝ} (hρ : 0 ≤ ρ) (hKρ : ∀ y, ρ < ‖y‖ → K y = 0) {j : ℕ}
@@ -210,8 +210,8 @@ theorem conv_eq_tsum_cellAtom_of_indicator {p : ℝ≥0∞} (hp1 : 1 ≤ p) {K g
           fun m hm y hy => Set.indicator_of_notMem (fun hxy => hm (hT m (hnear m y hy hxy))) _
     _ = _ := tsum_congr fun m => (cellCoef_mul_cellAtom_of_indicator hp0 (hg m) K x).symm
 
-/-- **Cell decomposition of a convolution**: `K ⋆ g = ∑_m λ_{j,m} a_{j,m}` at every point, with
-finitely many nonzero terms, for a continuous `K` that vanishes outside `B̄(0, ρ)`. -/
+/-- **Cell decomposition of a convolution**: `κ ⋆ g = ∑_m λ_{j,m} a_{j,m}` at every point, with
+finitely many nonzero terms, for a continuous `κ` that vanishes outside `B̄(0, ρ)`. -/
 theorem conv_eq_tsum_cellAtom {p : ℝ≥0∞} (hp1 : 1 ≤ p) {K g : V → ℂ} (hKc : Continuous K)
     {ρ : ℝ} (hρ : 0 ≤ ρ) (hKρ : ∀ y, ρ < ‖y‖ → K y = 0) (hg : MemLp g p volume) (j : ℕ)
     (x : V) :
@@ -226,7 +226,7 @@ theorem continuous_cellAtom {p : ℝ≥0∞} (hp1 : 1 ≤ p) {K g : V → ℂ} (
   continuous_const.mul (hKs.continuous_convolution_left (ContinuousLinearMap.mul ℂ ℂ) hKc
     ((hg.indicator (measurableSet_dyadicCell j m).nullMeasurableSet).locallyIntegrable hp1))
 
-/-- Cell atoms vanish outside `B̄(c_{j,m}, (ρ + n) 2^(-j))` if `K` vanishes outside
+/-- Cell atoms vanish outside `B̄(c_{j,m}, (ρ + n) 2^(-j))` if `κ` vanishes outside
 `B̄(0, ρ 2^(-j))`. -/
 theorem cellAtom_eq_zero {p : ℝ≥0∞} {K g : V → ℂ} {ρ : ℝ} {j : ℕ}
     (hKρ : ∀ y, ρ / 2 ^ j < ‖y‖ → K y = 0) (m : Fin (finrank ℝ V) → ℤ) {x : V}
@@ -254,8 +254,8 @@ theorem volume_closedBall_div_two_pow_rpow {ρ : ℝ} (hρ : 0 ≤ ρ) (j : ℕ)
   rw [volume_closedBall_div_two_pow hρ j, ENNReal.mul_rpow_of_nonneg _ _ ht,
     ENNReal.dyadicWeight_rpow, neg_mul]
 
-/-- **The scaling of cell atoms**: if `K'` vanishes outside `B̄(0, ρ 2^(-j))` and
-`|K'| ≤ A 2^(jn)`, then `|λ_{j,m}⁻¹ (K' ⋆ (1_{P_{j,m}} g))(x)| ≤ A (ρ^n |B_1|)^(1-1/p)`:
+/-- **The scaling of cell atoms**: if `κ'` vanishes outside `B̄(0, ρ 2^(-j))` and
+`|κ'| ≤ A 2^(jn)`, then `|λ_{j,m}⁻¹ (κ' ⋆ (1_{P_{j,m}} g))(x)| ≤ A (ρ^n |B_1|)^(1-1/p)`:
 the factors `2^(jn)`, `2^(-jn(1-1/p))` and `2^(-jn/p)` cancel. -/
 theorem enorm_inv_cellCoef_mul_conv_le {p : ℝ≥0∞} (hp1 : 1 ≤ p) {g : V → ℂ}
     (hg : MemLp g p volume) {j : ℕ} (m : Fin (finrank ℝ V) → ℤ) {K' : V → ℂ} {A : ℝ≥0∞}
@@ -293,7 +293,7 @@ theorem enorm_inv_cellCoef_mul_conv_le {p : ℝ≥0∞} (hp1 : 1 ≤ p) {g : V �
     _ = A * X ^ (1 - 1 / p.toReal) := by
         rw [hW, ENNReal.inv_mul_cancel he0 he, mul_one, mul_one]
 
-/-- **Cell atoms are bounded**: `|a_{j,m}| ≤ A (ρ^n |B_1|)^(1-1/p)` if `|K| ≤ A 2^(jn)` and `K`
+/-- **Cell atoms are bounded**: `|a_{j,m}| ≤ A (ρ^n |B_1|)^(1-1/p)` if `|κ| ≤ A 2^(jn)` and `κ`
 vanishes outside `B̄(0, ρ 2^(-j))`. -/
 theorem enorm_cellAtom_le {p : ℝ≥0∞} (hp1 : 1 ≤ p) {K g : V → ℂ} (hg : MemLp g p volume)
     {j : ℕ} (m : Fin (finrank ℝ V) → ℤ) {A : ℝ≥0∞}
@@ -303,10 +303,10 @@ theorem enorm_cellAtom_le {p : ℝ≥0∞} (hp1 : 1 ≤ p) {K g : V → ℂ} (hg
       A * (ENNReal.ofReal (ρ ^ finrank ℝ V) * volume (ball (0 : V) 1)) ^ (1 - 1 / p.toReal) :=
   enorm_inv_cellCoef_mul_conv_le hp1 hg m hK hρ hKρ x
 
-/-- **Differences of cell atoms**: if `K` is continuous with `|K| ≤ A 2^(jn)`,
-`|Δ_h^r K| ≤ A 2^(jn) min(1, (2^j ‖h‖)^r)` and `K = 0` outside `B̄(0, ρ 2^(-j))`, then
+/-- **Differences of cell atoms**: if `κ` is continuous with `|κ| ≤ A 2^(jn)`,
+`|Δ_h^r κ| ≤ A 2^(jn) min(1, (2^j ‖h‖)^r)` and `κ = 0` outside `B̄(0, ρ 2^(-j))`, then
 `|Δ_h^r a_{j,m}| ≤ 2^r A ((ρ + r)^n |B_1|)^(1-1/p) min(1, (2^j ‖h‖)^r)`. For `‖h‖ ≤ 2^(-j)` the
-kernel `Δ_h^r K` of `Δ_h^r a_{j,m}` vanishes outside `B̄(0, (ρ + r) 2^(-j))`; for larger `h` the
+kernel `Δ_h^r κ` of `Δ_h^r a_{j,m}` vanishes outside `B̄(0, (ρ + r) 2^(-j))`; for larger `h` the
 bound `2^r sup |a_{j,m}|` suffices. -/
 theorem enorm_higherDiff_cellAtom_le {p : ℝ≥0∞} (hp1 : 1 ≤ p) {K g : V → ℂ} (hKc : Continuous K)
     (hg : MemLp g p volume) {j : ℕ} (m : Fin (finrank ℝ V) → ℤ) {A : ℝ≥0∞} {r : ℕ}
@@ -394,7 +394,7 @@ theorem cellAtomConst_ne_top {p : ℝ≥0∞} (hp1 : 1 ≤ p) {A : ℝ≥0∞} (
         (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hball)))
 
 /-- **Cell atoms are regular atoms** of order and exponent `r`, with radius factor `ρ + n` and the
-constant `Rd.cellAtomConst`, for a continuous kernel `K` with `|Δ_h^l K| ≤ A 2^(jn) min(1,
+constant `Rd.cellAtomConst`, for a continuous kernel `κ` with `|Δ_h^l κ| ≤ A 2^(jn) min(1,
 (2^j ‖h‖)^l)` (`l = 0, r`) that vanishes outside `B̄(0, ρ 2^(-j))`. -/
 theorem isRegularAtom_cellAtom {p : ℝ≥0∞} (hp1 : 1 ≤ p) {K g : V → ℂ} (hKc : Continuous K)
     (hg : MemLp g p volume) {j : ℕ} (m : Fin (finrank ℝ V) → ℤ) {A : ℝ≥0∞} {r : ℕ}

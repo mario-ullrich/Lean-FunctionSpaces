@@ -25,7 +25,7 @@ a finite constant (`Rd.BoundedLipschitzDomain.exists_sobolevExtensionOp`).
 * **One patch** (`Rd.LocalMeansBump.sobolevExtensionOp`): Rychkov's local extension
   `∑_j η_j ⋆ 1_W (k_j ⋆ 1_T f)` converges for every jet, so it is linear in the jet; applied to
   one function it is the extension from one patch (`Rd.LocalMeansBump.extendsSobolev`).
-* **Pasting** (`Rd.sobolevExtensionOp_of_cover`): `∑_k ψ_k E_k u` for a smooth resolution of unity
+* **Pasting** (`Rd.sobolevExtensionOp_of_cover`): `∑_k ψ_k Ext_k u` for a smooth resolution of unity
   `(ψ_k)`, with the derivatives of the product rule.
 * **Bounded Lipschitz domains**: the boundary and inner patches carry extension operators
   (`Rd.BoundedLipschitzDomain.exists_sobolevExtensionOp_boundary`,
@@ -54,17 +54,17 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 /-! ### Extension operators -/
 
 variable (p) in
-/-- An **extension operator for `W^1_p` from `U` with constant `C`**: a linear map `E` from the jets
-of `W^1_p(O)` to the jets of `W^1_p(V)` whose values lie in `W^1_p(V)`, agree with the value of the
-jet almost everywhere on `U`, and satisfy
-`‖F‖_p + ∑_i ‖G_i‖_p ≤ C (‖f‖_{L_p(O)} + ∑_i ‖g_i‖_{L_p(O)})` for `E (f, g) = (F, G)`. The
+/-- An **extension operator for `W^1_p` from `U` with constant `C`**: a linear map `Ext` from the
+jets of `W^1_p(O)` to the jets of `W^1_p(V)` whose values lie in `W^1_p(V)`, agree with the value of
+the jet almost everywhere on `U`, and satisfy
+`‖F‖_p + ∑_i ‖G_i‖_p ≤ C (‖f‖_{L_p(O)} + ∑_i ‖g_i‖_{L_p(O)})` for `Ext (f, g) = (F, G)`. The
 condition on `U` is meant for `U ⊆ O`, the case of every use. -/
 structure SobolevExtensionOp (O : Opens V) (U : Set V) (C : ℝ≥0∞) where
   /-- The linear map on jets. -/
   toLinearMap : weakSobolevJet p O →ₗ[ℂ] sobolevJet (V := V) p
   /-- The values lie in `W^1_p(V)`. -/
   memSobolevW : ∀ u, MemSobolevW 1 (toLinearMap u).1.1
-  /-- The value of `E u` agrees with the value of `u` almost everywhere on `U`. -/
+  /-- The value of `Ext u` agrees with the value of `u` almost everywhere on `U`. -/
   ae_eq : ∀ u, ∀ᵐ x ∂volume, x ∈ U → (toLinearMap u).1.1 x = u.1.1 x
   /-- The bound with the constant `C`. -/
   bound : ∀ u, ‖(toLinearMap u).1.1‖ₑ + ∑ i, ‖(toLinearMap u).1.2 i‖ₑ ≤
@@ -92,7 +92,7 @@ theorem extendsSobolev (E : SobolevExtensionOp p O U C) (hUO : U ⊆ O) :
     simp only [u, Lp.eNorm_toLp]
 
 /-- The norm bound of an extension operator in the product norm of the jets:
-`‖E u‖ ≤ (n + 1) C ‖u‖` for finite `C` (`Rd.prod_pi_norm_le_norm_fst_add_sum`,
+`‖Ext u‖ ≤ (n + 1) C ‖u‖` for finite `C` (`Rd.prod_pi_norm_le_norm_fst_add_sum`,
 `Rd.prod_pi_norm_fst_add_sum_le`). -/
 theorem norm_apply_le (E : SobolevExtensionOp p O U C) (hC : C ≠ ∞) (u : weakSobolevJet p O) :
     ‖E.toLinearMap u‖ ≤ (finrank ℝ V + 1) * C.toReal * ‖u‖ := by
@@ -120,7 +120,7 @@ theorem norm_toContinuousLinearMap_le (E : SobolevExtensionOp p O U C) (hC : C �
   LinearMap.mkContinuous_norm_le _ (by positivity) _
 
 /-- **Restriction after extension is the identity** for an extension operator from `U ⊇ O`: the
-restriction of `E u` to `O` has the value of `u`, hence it is `u`
+restriction of `Ext u` to `O` has the value of `u`, hence it is `u`
 (`Rd.weakSobolevJet.ext_of_fst_eq`). -/
 theorem restrictL_comp_toContinuousLinearMap (E : SobolevExtensionOp p O U C) (hC : C ≠ ∞)
     (hOU : (O : Set V) ⊆ U) :
@@ -239,7 +239,7 @@ theorem enorm_localExtensionJet_add_le [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ 
 /-- **The extension operator from one patch** (Rychkov's local extension with the local means of
 the gradient): let `U ⊆ T ⊆ O` with `T` and `O` open, let the dual kernels at points of `U` only
 see `W`, and let `x - y ∈ T` for every `x ∈ W`, every level `j` and every `y` in the support of
-`(K_i)_{2^j}`. Then for `1 < p < ∞` the local extension of jets
+`(θ_i)_{2^j}`. Then for `1 < p < ∞` the local extension of jets
 (`Rd.LocalMeansBump.localExtensionJet`) with its weak derivatives (`Rd.sobolevJet.liftJet`) is an
 extension operator from `U` with the constant `Rd.LocalMeansBump.bumpExtensionConst b p`. -/
 noncomputable def sobolevExtensionOp [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ ∞) {U W : Set V}
@@ -259,7 +259,7 @@ noncomputable def sobolevExtensionOp [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ �
 omit [Fact (1 ≤ p)] in
 /-- **The extension from one patch** (Rychkov's local extension with the local means of the
 gradient): let `U ⊆ T` with `T` open, let the dual kernels at points of `U` only see `W`, and let
-`x - y ∈ T` for every `x ∈ W`, every level `j` and every `y` in the support of `(K_i)_{2^j}`. Then
+`x - y ∈ T` for every `x ∈ W`, every level `j` and every `y` in the support of `(θ_i)_{2^j}`. Then
 for `1 < p < ∞` the local extension `F = ∑_j η_j ⋆ 1_W (k_j ⋆ 1_T f)` of order two lies in
 `F^1_{p,2}(V) = W^1_p(V)` and agrees with `f` on `U`, with the constant
 `Rd.LocalMeansBump.bumpExtensionConst b p`: the extension operator from one patch
@@ -282,7 +282,7 @@ namespace SobolevExtensionOp
 variable {ι : Type*} [Fintype ι] {O : Opens V} {U : ι → Set V} {C : ι → ℝ≥0∞}
   {ψ : ι → V → ℝ} {a : ι → ℝ} {d : ι → Fin (finrank ℝ V) → ℝ}
 
-/-- **The values of the pasted extension**: `u ↦ ∑_k ψ_k F_k` with `F_k` the value of `E_k u`, a
+/-- **The values of the pasted extension**: `u ↦ ∑_k ψ_k F_k` with `F_k` the value of `Ext_k u`, a
 linear map from the jets of `W^1_p(O)` into `L_p(V)` (`Rd.mulLp`, `Rd.mulLp_add`,
 `Rd.mulLp_smul`). -/
 noncomputable def pasteValue (E : ∀ k, SobolevExtensionOp p O ((O : Set V) ∩ U k) (C k))
@@ -297,7 +297,7 @@ noncomputable def pasteValue (E : ∀ k, SobolevExtensionOp p O ((O : Set V) ∩
 
 /-- **The derivatives of the pasted extension** (the product rule, `Rd.hasWeakLineDeriv_mulLp`):
 `∂_{e_i} ∑_k ψ_k F_k = ∑_k (ψ_k G_{k,i} + (∂_{e_i} ψ_k) F_k)` weakly on `V`, for
-`E_k u = (F_k, (G_{k,i})_i)`. -/
+`Ext_k u = (F_k, (G_{k,i})_i)`. -/
 theorem hasWeakLineDeriv_pasteValue (E : ∀ k, SobolevExtensionOp p O ((O : Set V) ∩ U k) (C k))
     (hψ : ∀ k, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (ψ k))
     (hc : ∀ k, Continuous fun x => ((ψ k x : ℝ) : ℂ)) (ha : ∀ k x, ‖((ψ k x : ℝ) : ℂ)‖ ≤ a k)
@@ -328,9 +328,9 @@ theorem ae_pasteValue_eq (E : ∀ k, SobolevExtensionOp p O ((O : Set V) ∩ U k
   rw [h1, ← h3 hxO]
   exact Finset.sum_congr rfl fun k _ => h2 k
 
-/-- **The pasted extension operator**: for extension operators `E_k` from `O ∩ U_k` and a smooth,
+/-- **The pasted extension operator**: for extension operators `Ext_k` from `O ∩ U_k` and a smooth,
 compactly supported resolution of unity `(ψ_k)` on `O` subordinate to `(U_k)` with `|ψ_k| ≤ a_k`,
-`|∂_{e_i} ψ_k| ≤ d_{k,i}`, the map `u ↦ ∑_k ψ_k E_k u` with the derivatives of the product rule is
+`|∂_{e_i} ψ_k| ≤ d_{k,i}`, the map `u ↦ ∑_k ψ_k Ext_k u` with the derivatives of the product rule is
 an extension operator from `O` with the constant `∑_k (a_k + ∑_i d_{k,i}) C_k`
 (`Rd.pasting_bound`). -/
 noncomputable def paste (E : ∀ k, SobolevExtensionOp p O ((O : Set V) ∩ U k) (C k))
@@ -358,7 +358,7 @@ noncomputable def paste (E : ∀ k, SobolevExtensionOp p O ((O : Set V) ∩ U k)
 end SobolevExtensionOp
 
 /-- **Pasting extension operators**: let `(U_k)` be a finite cover of `Ō` by bounded open sets and
-let `E_k` be extension operators from `O ∩ U_k` with finite constants. Then there is an extension
+let `Ext_k` be extension operators from `O ∩ U_k` with finite constants. Then there is an extension
 operator from `O` with a finite constant (`Rd.SobolevExtensionOp.paste` with a smooth resolution of
 unity, `Rd.exists_smooth_partition`). -/
 theorem sobolevExtensionOp_of_cover {ι : Type*} [Fintype ι] {O : Opens V} (U : ι → Set V)

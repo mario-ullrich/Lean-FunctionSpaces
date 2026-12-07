@@ -364,9 +364,9 @@ theorem memApprox_cubeSplineScheme_restrictEuclidean_iff {r : ℕ} (hr : 1 ≤ r
       (ENNReal.mul_lt_top (ENNReal.one_add_dyadicWeight_mul_ne_top s d r).lt_top h)
 
 /-- **Jackson's direction with the Euclidean modulus, with a constant**: for `1 ≤ p < ∞`,
-`r ≥ 1`, `s ≥ 0` and `1 ≤ q ≤ ∞` there is `C < ∞` with `‖F|_Q‖_{A^s_q} ≤ C N_{Q_E}(F)` for every
+`r ≥ 1`, `s ≥ 0` and `1 ≤ q ≤ ∞` there is `C < ∞` with `‖F|_Q‖_{A^s_q} ≤ C 𝓑_{Q_E}(F)` for every
 `F ∈ L_p(ℝ^d)`, in the dyadic quasi-norm of the tensor splines of order `r` and with the intrinsic
-quasi-norm `N_{Q_E}` of `Rd.modNormOn`. Jackson's direction for the isotropic modulus
+quasi-norm `𝓑_{Q_E}` of `Rd.modNormOn`. Jackson's direction for the isotropic modulus
 (`ApproximationScheme.ModulusData.approxNormDyadic_le_modNorm` for
 `Cube.cubeSplineIsoModulusData`) and `Cube.isoNorm_restrictEuclidean_le_modNormOn`; this holds
 for every `s ≥ 0`. -/

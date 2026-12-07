@@ -27,7 +27,7 @@ resolution of unity `(ψ_j)` on `Γ` (`Rd.BoundedLipschitzDomain.BoundaryPartiti
 * **The extension is bounded** (`Rd.BoundedLipschitzDomain.exists_boundaryTrace_eq_le`): every
   `g ∈ B^s_{p,q}(Γ)` is `Tr_Γ F` almost everywhere on `Γ` for an `F` with
   `‖F‖_p + ‖(2^(k(s+1/p)) ω_L(F, 2^(-k))_p)_k‖_{ℓ_q} ≤ C ‖g‖_{B^s_{p,q}(Γ)}`, namely
-  `F = ∑_j ζ_j E_j G_j` (`Rd.LipschitzGraph.exists_modNorm_mulLp_graphExtension_le`).
+  `F = ∑_j ζ_j Ext_j G_j` (`Rd.LipschitzGraph.exists_modNorm_mulLp_graphExtension_le`).
 * **Independence of the resolution of unity**
   (`Rd.BoundedLipschitzDomain.exists_boundaryBesovNorm_le_of_partition`): two resolutions
   of unity give equivalent quasi-norms.
@@ -56,8 +56,8 @@ With the surface measure `σ` of `Γ` and the linearity of the boundary trace
   (`Rd.BoundedLipschitzDomain.besovTrace_surjective`).
 * **A bounded linear right inverse** (`Rd.BoundedLipschitzDomain.besovExtend`; Mayboroda builds
   one in the proof of Theorem 1.1.3(i), (4.2.19)): for `0 < t < 1`,
-  `g ↦ 1_Ω ∑_j ζ_j E_j G_j` with the chart pieces `G_j`, the extensions `E_j` of the graph domains
-  and the cut-offs `ζ_j` of the canonical resolution of unity
+  `g ↦ 1_Ω ∑_j ζ_j Ext_j G_j` with the chart pieces `G_j`, the extensions `Ext_j` of the graph
+  domains and the cut-offs `ζ_j` of the canonical resolution of unity
   (`Rd.BoundedLipschitzDomain.besovExtendLp`, `Rd.BoundedLipschitzDomain.boundaryCutoff`), a
   bounded operator `B^t_{p,q}(Γ) → B^{t+1/p}_{p,q}(Ω)` whose trace is the identity
   (`Rd.BoundedLipschitzDomain.toLp_besovTrace_besovExtend`). It is linear since the extensions of
@@ -81,11 +81,11 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   [MeasurableSpace V] [BorelSpace V] (Ω : LipschitzGraph V) {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 /-- **The localised extension is bounded**: for `1 ≤ p < ∞`, `0 < s < 1`, `1 ≤ q ≤ ∞`, `L ≥ 2`
-and a smooth `ζ` with derivatives bounded by `M` up to order `L`, there is `K < ∞` with
-`‖ζ E g‖_p + ‖(2^(k(s+1/p)) ω_L(ζ E g, 2^(-k))_p)_k‖_{ℓ_q} ≤
-K (‖g‖_p + ‖(2^(ks) ω_1(g, 2^(-k))_p)_k‖_{ℓ_q})` for every `g ∈ B^s_{p,q}(H)`, with
-`K = M_ζ 2^(L-2) K_E`: the multiplier bound (`Rd.modNorm_mulLp_le`), the change of the order of the
-differences (`Rd.modNorm_order_le_of_le`) and the bound of the extension
+and a smooth `ζ` with derivatives bounded by `M` up to order `L`, there is `C < ∞` with
+`‖ζ Ext_H g‖_p + ‖(2^(k(s+1/p)) ω_L(ζ Ext_H g, 2^(-k))_p)_k‖_{ℓ_q} ≤
+C (‖g‖_p + ‖(2^(ks) ω_1(g, 2^(-k))_p)_k‖_{ℓ_q})` for every `g ∈ B^s_{p,q}(H)`, with
+`C = M_ζ 2^(L-2) C_ext`: the multiplier bound (`Rd.modNorm_mulLp_le`), the change of the order of
+the differences (`Rd.modNorm_order_le_of_le`) and the bound of the extension
 (`Rd.LipschitzGraph.modNorm_graphExtension_le`). -/
 theorem exists_modNorm_mulLp_graphExtension_le (hp : p ≠ ∞) {L : ℕ} (hL : 2 ≤ L) {s : ℝ}
     (hs : 0 < s) (hs1 : s < 1) {q : ℝ≥0∞} (hq : 1 ≤ q) {ζ : V → ℂ}
@@ -309,7 +309,7 @@ theorem chart_ae_eq_zero_of_boundaryBesovNorm_eq_zero (ψ : Ω.BoundaryPartition
 `‖Tr_Γ F‖_{B^s_{p,q}(Γ)} ≤ C (‖F‖_p + ‖(2^(k(s+1/p)) ω_L(F, 2^(-k))_p)_k‖_{ℓ_q})` for every `F`
 with a finite right side. The chart pieces of `Tr_Γ F` are the traces `Tr_j(ψ_j F)`
 (`Rd.BoundedLipschitzDomain.graphTrace_mulLp_ae_boundaryTrace`), bounded chart by chart
-(`Rd.LipschitzGraph.exists_modNorm_graphTrace_mulLp_le`); `C = ∑_j K_j`. -/
+(`Rd.LipschitzGraph.exists_modNorm_graphTrace_mulLp_le`); `C = ∑_j C_j`. -/
 theorem exists_boundaryBesovNorm_boundaryTrace_le (ψ : Ω.BoundaryPartition) (hp : p ≠ ∞)
     {L : ℕ} {s : ℝ} (hs : 0 < s) (hs1 : s < 1) (hsL : s + 1 / p.toReal < L)
     {q : ℝ≥0∞} (hq : 1 ≤ q) :
@@ -333,10 +333,10 @@ theorem exists_boundaryBesovNorm_boundaryTrace_le (ψ : Ω.BoundaryPartition) (h
 `p ≥ 1`): for `1 ≤ p < ∞`, `0 < s < 1`, `1 ≤ q ≤ ∞` and `L ≥ 2`, there is `C < ∞` such that every
 `g ∈ B^s_{p,q}(Γ)` is `Tr_Γ F` almost everywhere on `Γ` for some `F` with
 `‖F‖_p + ‖(2^(k(s+1/p)) ω_L(F, 2^(-k))_p)_k‖_{ℓ_q} ≤ C ‖g‖_{B^s_{p,q}(Γ)}`. The function is
-`F = ∑_j ζ_j E_j G_j` for the chart pieces `G_j` and the cut-offs `ζ_j`
+`F = ∑_j ζ_j Ext_j G_j` for the chart pieces `G_j` and the cut-offs `ζ_j`
 (`Rd.BoundedLipschitzDomain.boundaryTrace_extensionSum_eventuallyEq`), with the triangle inequality
 `Rd.modNorm_finsetSum_le` and the chart bounds
-`Rd.LipschitzGraph.exists_modNorm_mulLp_graphExtension_le`; `C = ∑_j K_j`. -/
+`Rd.LipschitzGraph.exists_modNorm_mulLp_graphExtension_le`; `C = ∑_j C_j`. -/
 theorem exists_boundaryTrace_eq_le (ψ : Ω.BoundaryPartition) (hp : p ≠ ∞) {L : ℕ} (hL : 2 ≤ L)
     {s : ℝ} (hs : 0 < s) (hs1 : s < 1) {q : ℝ≥0∞} (hq : 1 ≤ q) :
     ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ g : V → ℂ, Ω.MemBoundaryBesov p ψ s q g →
@@ -1016,7 +1016,7 @@ theorem besovTraceLp_smul (hp : p ≠ ∞) {s : ℝ} {q : ℝ≥0∞} [Fact (1 �
   rw [h1, h3, Pi.smul_apply, Pi.smul_apply, h2]
 
 /-- **The bound of the Besov trace** (following Schneider–Vybíral, Theorem 4.11, for `p ≥ 1`):
-there is `C < ∞` with `‖Tr_Γ f‖_{B^{s-1/p}_{p,q}(Γ)} ≤ C N_Ω(f)` for every `f ∈ B^s_{p,q}(Ω)`.
+there is `C < ∞` with `‖Tr_Γ f‖_{B^{s-1/p}_{p,q}(Γ)} ≤ C 𝓑_Ω(f)` for every `f ∈ B^s_{p,q}(Ω)`.
 Rychkov's extension with a bound (`Rd.BoundedLipschitzDomain.exists_besov_extension_le`) and the
 bound of the boundary trace
 (`Rd.BoundedLipschitzDomain.exists_boundaryBesovNorm_boundaryTrace_le`) give `C = C₂ C₁`. -/
@@ -1122,9 +1122,9 @@ theorem boundaryCutoffBound_spec (j : Fin Ω.N) :
   (exists_iteratedFDeriv_bound (Ω.contDiff_boundaryCutoff j)
     (Ω.hasCompactSupport_boundaryCutoff j) 2).choose_spec
 
-/-- **The extension from the boundary** `E_Γ g = ∑_j ζ_j E_j G_j` for `g ∈ L_p(Γ)`, `1 ≤ p < ∞`,
+/-- **The extension from the boundary** `Ext_Γ g = ∑_j ζ_j Ext_j G_j` for `g ∈ L_p(Γ)`, `1 ≤ p < ∞`,
 with the chart pieces `G_j = (ψ_j g) ∘ γ_j` (`Rd.BoundedLipschitzDomain.chartPieceLp`) of the
-canonical resolution of unity, the extensions `E_j` of the graph domains
+canonical resolution of unity, the extensions `Ext_j` of the graph domains
 (`Rd.LipschitzGraph.graphExtension`, moment order `1`) and the cut-offs `ζ_j`
 (`Rd.BoundedLipschitzDomain.boundaryCutoff`). The same operator serves every smoothness index. -/
 noncomputable def besovExtendLp (hp : p ≠ ∞) (g : Lp ℂ p Ω.surfaceMeasure) :
@@ -1135,7 +1135,7 @@ noncomputable def besovExtendLp (hp : p ≠ ∞) (g : Lp ℂ p Ω.surfaceMeasure
 
 /-- **The extension from the boundary has a finite quasi-norm**: for `1 ≤ p < ∞`, `0 < t < 1`,
 `1 ≤ q ≤ ∞` and `g ∈ B^t_{p,q}(Γ)`,
-`‖E_Γ g‖_p + ‖(2^(k(t+1/p)) ω_2(E_Γ g, 2^(-k))_p)_k‖_{ℓ_q} < ∞`
+`‖Ext_Γ g‖_p + ‖(2^(k(t+1/p)) ω_2(Ext_Γ g, 2^(-k))_p)_k‖_{ℓ_q} < ∞`
 (`Rd.BoundedLipschitzDomain.modNorm_extensionSum_lt_top`). -/
 theorem modNorm_besovExtendLp_lt_top (hp : p ≠ ∞) {t : ℝ} (ht : 0 < t) (ht1 : t < 1)
     {q : ℝ≥0∞} (hq : 1 ≤ q) {g : Lp ℂ p Ω.surfaceMeasure}
@@ -1147,9 +1147,9 @@ theorem modNorm_besovExtendLp_lt_top (hp : p ≠ ∞) {t : ℝ} (ht : 0 < t) (ht
 
 /-- **The extension from the boundary is bounded** (following Schneider–Vybíral, Theorem 4.11,
 for `p ≥ 1`): for `1 ≤ p < ∞`, `0 < t < 1` and `1 ≤ q ≤ ∞` there is `C < ∞` with
-`‖E_Γ g‖_p + ‖(2^(k(t+1/p)) ω_2(E_Γ g, 2^(-k))_p)_k‖_{ℓ_q} ≤ C ‖g‖_{B^t_{p,q}(Γ)}` for every
+`‖Ext_Γ g‖_p + ‖(2^(k(t+1/p)) ω_2(Ext_Γ g, 2^(-k))_p)_k‖_{ℓ_q} ≤ C ‖g‖_{B^t_{p,q}(Γ)}` for every
 `g ∈ B^t_{p,q}(Γ)`: the triangle inequality `Rd.modNorm_finsetSum_le` and the chart bounds
-`Rd.LipschitzGraph.exists_modNorm_mulLp_graphExtension_le`, `C = ∑_j K_j`. -/
+`Rd.LipschitzGraph.exists_modNorm_mulLp_graphExtension_le`, `C = ∑_j C_j`. -/
 theorem exists_modNorm_besovExtendLp_le (hp : p ≠ ∞) {t : ℝ} (ht : 0 < t) (ht1 : t < 1)
     {q : ℝ≥0∞} (hq : 1 ≤ q) :
     ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ g : Lp ℂ p Ω.surfaceMeasure,
@@ -1166,7 +1166,7 @@ theorem exists_modNorm_besovExtendLp_le (hp : p ≠ ∞) {t : ℝ} (ht : 0 < t) 
     (mul_le_mul' (Finset.single_le_sum (fun _ _ => zero_le) (Finset.mem_univ j)) le_rfl)
 
 /-- **The extension from the boundary is a right inverse of the boundary trace**: for
-`1 ≤ p < ∞`, `0 < t < 1`, `1 ≤ q ≤ ∞` and `g ∈ B^t_{p,q}(Γ)`, `Tr_Γ E_Γ g = g` almost everywhere
+`1 ≤ p < ∞`, `0 < t < 1`, `1 ≤ q ≤ ∞` and `g ∈ B^t_{p,q}(Γ)`, `Tr_Γ Ext_Γ g = g` almost everywhere
 on `Γ` (`Rd.BoundedLipschitzDomain.boundaryTrace_extensionSum_eventuallyEq`). -/
 theorem boundaryTrace_besovExtendLp (hp : p ≠ ∞) {t : ℝ} (ht : 0 < t) (ht1 : t < 1)
     {q : ℝ≥0∞} (hq : 1 ≤ q) {g : Lp ℂ p Ω.surfaceMeasure}
@@ -1197,7 +1197,7 @@ theorem besovExtendLp_add (hp : p ≠ ∞) {t : ℝ} (ht : 0 < t) {q : ℝ≥0�
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [map_add, (Ω.graph j).graphExtension_add hp 1 ht hq (hloc hg j) (hloc hg' j), mulLp_add]
 
-/-- **The extension from the boundary is homogeneous**: `E_Γ(c g) = c E_Γ g` for every
+/-- **The extension from the boundary is homogeneous**: `Ext_Γ(c g) = c Ext_Γ g` for every
 `g ∈ L_p(Γ)` (`Rd.LipschitzGraph.graphExtension_smul`, `Rd.mulLp_smul`). -/
 theorem besovExtendLp_smul (hp : p ≠ ∞) (c : ℂ) (g : Lp ℂ p Ω.surfaceMeasure) :
     Ω.besovExtendLp hp (c • g) = c • Ω.besovExtendLp hp g := by
@@ -1207,7 +1207,7 @@ theorem besovExtendLp_smul (hp : p ≠ ∞) (c : ℂ) (g : Lp ℂ p Ω.surfaceMe
   rw [map_smul, (Ω.graph j).graphExtension_smul, mulLp_smul]
 
 /-- **The extension restricted to `Ω` is bounded by the extension**: for every smoothness `s`,
-`N_Ω(1_Ω E_Γ g) ≤ ‖E_Γ g‖_p + ‖(2^(ks) ω_2(E_Γ g, 2^(-k))_p)_k‖_{ℓ_q}`
+`𝓑_Ω(1_Ω Ext_Γ g) ≤ ‖Ext_Γ g‖_p + ‖(2^(ks) ω_2(Ext_Γ g, 2^(-k))_p)_k‖_{ℓ_q}`
 (`Rd.modNormOn_le_modNorm_of_indicatorLp`, `Rd.indicatorLp_indicatorLp`). -/
 theorem modNormOn_indicatorLp_besovExtendLp_le (hp : p ≠ ∞) (s : ℝ) (q : ℝ≥0∞)
     (g : Lp ℂ p Ω.surfaceMeasure) :
@@ -1221,7 +1221,7 @@ theorem modNormOn_indicatorLp_besovExtendLp_le (hp : p ≠ ∞) (s : ℝ) (q : �
 `1 ≤ q ≤ ∞`, a bounded linear right inverse as Mayboroda's `Ex` in the proof of Theorem 1.1.3(i),
 (4.2.19); the extension of Schneider–Vybíral, Theorem 4.10, is non-linear, and their Theorem 4.11
 gives the range of the trace. The operator `B^t_{p,q}(Γ) → B^{t+1/p}_{p,q}(Ω)`,
-`g ↦ 1_Ω E_Γ g` (`Rd.BoundedLipschitzDomain.besovExtendLp`), linear
+`g ↦ 1_Ω Ext_Γ g` (`Rd.BoundedLipschitzDomain.besovExtendLp`), linear
 (`Rd.BoundedLipschitzDomain.besovExtendLp_add`, `Rd.BoundedLipschitzDomain.besovExtendLp_smul`)
 and bounded (`Rd.BoundedLipschitzDomain.exists_modNorm_besovExtendLp_le`), with
 `Tr_Γ ∘ besovExtend = id` (`Rd.BoundedLipschitzDomain.toLp_besovTrace_besovExtend`). -/
@@ -1248,7 +1248,7 @@ noncomputable def besovExtend (hp : p ≠ ∞) (t : ℝ) (q : ℝ≥0∞) [Fact 
     exact ENNReal.toReal_mono (ENNReal.mul_ne_top hC g.boundaryBesovNorm_lt_top.ne)
       ((Ω.modNormOn_indicatorLp_besovExtendLp_le hp _ q _).trans (hle _ g.mem)))
 
-/-- The right inverse sends `g` to `1_Ω E_Γ g`. -/
+/-- The right inverse sends `g` to `1_Ω Ext_Γ g`. -/
 theorem toLp_besovExtend (hp : p ≠ ∞) {t : ℝ} {q : ℝ≥0∞} [Fact (1 ≤ q)] (ht : 0 < t)
     (ht1 : t < 1) (g : Ω.BoundaryBesov p t q) :
     (Ω.besovExtend hp t q ht ht1 g).toLp =
@@ -1257,7 +1257,7 @@ theorem toLp_besovExtend (hp : p ≠ ∞) {t : ℝ} {q : ℝ≥0∞} [Fact (1 �
 
 /-- **The Besov trace inverts the extension**: for `1 ≤ p < ∞`, `0 < t < 1`, `1 ≤ q ≤ ∞` and
 `g ∈ B^t_{p,q}(Γ)`, the trace of `besovExtend g ∈ B^{t+1/p}_{p,q}(Ω)` is `g`
-(`Rd.BoundedLipschitzDomain.besovTrace_ae` with the extension `E_Γ g`,
+(`Rd.BoundedLipschitzDomain.besovTrace_ae` with the extension `Ext_Γ g`,
 `Rd.BoundedLipschitzDomain.boundaryTrace_besovExtendLp`). The statement compares the functions in
 `L_p(Γ)`, since the trace lands in `B^{(t+1/p)-1/p}_{p,q}(Γ)`, whose index is `t` only up to a
 computation. -/
@@ -1271,9 +1271,9 @@ theorem toLp_besovTrace_besovExtend (hp : p ≠ ∞) {t : ℝ} {q : ℝ≥0∞} 
     (Ω.boundaryTrace_besovExtendLp hp ht ht1 Fact.out g.mem)
 
 /-- **The Besov trace is onto**: for `1 ≤ p < ∞`, `1/p < s < 1 + 1/p` and `1 ≤ q ≤ ∞`, every
-`g ∈ B^{s-1/p}_{p,q}(Γ)` is the trace of `1_Ω E_Γ g ∈ B^s_{p,q}(Ω)`, since `E_Γ g` is an extension
-of it with a finite quasi-norm (`Rd.BoundedLipschitzDomain.besovTrace_ae`) and
-`Tr_Γ E_Γ g = g` (`Rd.BoundedLipschitzDomain.boundaryTrace_besovExtendLp`). -/
+`g ∈ B^{s-1/p}_{p,q}(Γ)` is the trace of `1_Ω Ext_Γ g ∈ B^s_{p,q}(Ω)`, since `Ext_Γ g` is an
+extension of it with a finite quasi-norm (`Rd.BoundedLipschitzDomain.besovTrace_ae`) and
+`Tr_Γ Ext_Γ g = g` (`Rd.BoundedLipschitzDomain.boundaryTrace_besovExtendLp`). -/
 theorem besovTrace_surjective (hp : p ≠ ∞) {s : ℝ} {q : ℝ≥0∞} [Fact (1 ≤ q)]
     (hs : 1 / p.toReal < s) (hs' : s < 1 + 1 / p.toReal) :
     Function.Surjective (Ω.besovTrace hp s q hs hs') := by

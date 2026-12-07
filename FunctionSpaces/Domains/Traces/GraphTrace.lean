@@ -25,7 +25,7 @@ any `h_j ∈ L_p(V)`.
 for `p ≥ 1`): for `1 ≤ p < ∞`, `0 < s < 1` and `1 ≤ q ≤ ∞`,
 
 `‖Tr f‖_{L_p(H)} + ‖(2^(ks) ω_1(Tr f, 2^(-k))_p)_k‖_{ℓ_q}
-  ≤ K (‖f‖_{L_p(Ω)} + ‖(2^(k(s+1/p)) ω_L(f, 2^(-k), Ω)_p)_k‖_{ℓ_q})`.
+  ≤ C (‖f‖_{L_p(Ω)} + ‖(2^(k(s+1/p)) ω_L(f, 2^(-k), Ω)_p)_k‖_{ℓ_q})`.
 
 The proof follows Schneider–Vybíral with atoms: the cell atoms `a_{j,m}` of `η_j ⋆ h_j`
 (`Rd.cellAtom`) satisfy pointwise Lipschitz bounds, so their restrictions `a_{j,m} ∘ γ` are
@@ -117,8 +117,8 @@ theorem levelNorm_traceCoef_le {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp : p ≠ ∞)
       dyadicWeight (finrank ℝ V / p.toReal) j * eLpNorm h p volume :=
   (levelNorm_mono p (Ω.enorm_traceCoef_le b p L j h)).trans_eq (levelNorm_cellCoef hp0 hp hh j)
 
-/-- **The centres of the trace atoms lie near the graph**: if the cell atom `a_{j,m}` of `K ⋆ g`,
-`K = 0` outside `B(0, ρ 2^(-j))`, does not vanish on the graph and the projection of its centre lies
+/-- **The centres of the trace atoms lie near the graph**: if the cell atom `a_{j,m}` of `κ ⋆ g`,
+`κ = 0` outside `B(0, ρ 2^(-j))`, does not vanish on the graph and the projection of its centre lies
 within `(d + t) 2^(-j)` of `x'`, `d = ρ + n`, then the centre lies within
 `(d + (1 + M)(2d + t)) 2^(-j)` of `γ x'`. -/
 theorem norm_graphMap_sub_cellCenter_le {p : ℝ≥0∞} {K g : V → ℂ} {ρ t : ℝ} {j : ℕ}
@@ -227,7 +227,7 @@ theorem finrank_hyperplane_eq : (finrank ℝ Ω.hyperplane : ℝ) = finrank ℝ 
   push_cast
   ring
 
-/-- **The traces of the terms are in `L_p(H)`**: `‖(η_j ⋆ h) ∘ γ‖_{L_p(H)} ≤ K 2^(j/p) ‖h‖_p`, by
+/-- **The traces of the terms are in `L_p(H)`**: `‖(η_j ⋆ h) ∘ γ‖_{L_p(H)} ≤ C 2^(j/p) ‖h‖_p`, by
 the level sums of the trace atoms (`Rd.eLpNorm_levelSum_le` on `H`). -/
 theorem eLpNorm_traceFun_le {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) (L : ℕ) :
     ∃ K : ℝ≥0∞, K ≠ ∞ ∧ ∀ j {h : V → ℂ}, MemLp h p volume →
@@ -294,8 +294,8 @@ noncomputable def traceSeries (hp : p ≠ ∞) (L : ℕ) (h : ℕ → Lp ℂ p (
   ∑' j, Ω.traceTerm b hp L j (h j)
 
 /-- **The trace series converges absolutely** for `s > 0` and
-`X = ‖(2^(j(s+1/p)) ‖h_j‖_p)_j‖_{ℓ_q} < ∞`: `‖(η_j ⋆ h_j) ∘ γ‖_{L_p(H)} ≤ K 2^(j/p) ‖h_j‖_p ≤
-K X 2^(-js)`. -/
+`X = ‖(2^(j(s+1/p)) ‖h_j‖_p)_j‖_{ℓ_q} < ∞`: `‖(η_j ⋆ h_j) ∘ γ‖_{L_p(H)} ≤ C̄ 2^(j/p) ‖h_j‖_p ≤
+C̄ X 2^(-js)`. -/
 theorem summable_traceTerm (hp : p ≠ ∞) (L : ℕ) {s : ℝ} (hs : 0 < s) {q : ℝ≥0∞} (hq : 1 ≤ q)
     {h : ℕ → Lp ℂ p (volume : Measure V)}
     (hX : lqNorm q (fun j => dyadicWeight (s + 1 / p.toReal) j * ‖h j‖ₑ) < ∞) :
@@ -336,8 +336,8 @@ restrictions `a_{j,m} ∘ γ` of the cell atoms of `η_j ⋆ h`, for every level
 regular atoms on `H` of order and exponent `r` with radius factor `d` and constant `C < ∞`,
 centred at `P c_{j,m}`, and for every `x' ∈ H` let at most `N` of the centres `P c_{j,m}` with
 nonzero coefficient `λ'_{j,m}` lie within `(d + r) 2^(-j)` of `x'`. Then
-there is `K < ∞` such that the trace `Tr = ∑_j (η_j ⋆ h_j) ∘ γ` has
-`‖Tr‖_{L_p(H)} + ‖(2^(ks) ω_r(Tr, 2^(-k))_p)_k‖_{ℓ_q} ≤ K ‖(2^(j(s+1/p)) ‖h_j‖_p)_j‖_{ℓ_q}`,
+there is `C̄ < ∞` such that the trace `Tr = ∑_j (η_j ⋆ h_j) ∘ γ` has
+`‖Tr‖_{L_p(H)} + ‖(2^(ks) ω_r(Tr, 2^(-k))_p)_k‖_{ℓ_q} ≤ C̄ ‖(2^(j(s+1/p)) ‖h_j‖_p)_j‖_{ℓ_q}`,
 by the atomic synthesis on `H` (`Rd.modNorm_le_coeffNorm`) and
 `2^(j(s-(n-1)/p)) ‖λ'_{j,·}‖_{ℓ_p} ≤ 2^(j(s+1/p)) ‖h_j‖_p`. -/
 theorem modNorm_traceSeries_le_of_atoms (hp : p ≠ ∞) (L : ℕ) {r : ℕ} {s : ℝ} (hs : 0 < s)
@@ -378,8 +378,8 @@ theorem modNorm_traceSeries_le_of_atoms (hp : p ≠ ∞) (L : ℕ) {r : ℕ} {s 
         ring
 
 /-- **The trace of a series** (Schneider–Vybíral, Theorem 4.2): for `0 < s < 1`
-there is `K < ∞` such that the trace `Tr = ∑_j (η_j ⋆ h_j) ∘ γ` has
-`‖Tr‖_{L_p(H)} + ‖(2^(ks) ω_1(Tr, 2^(-k))_p)_k‖_{ℓ_q} ≤ K ‖(2^(j(s+1/p)) ‖h_j‖_p)_j‖_{ℓ_q}`,
+there is `C < ∞` such that the trace `Tr = ∑_j (η_j ⋆ h_j) ∘ γ` has
+`‖Tr‖_{L_p(H)} + ‖(2^(ks) ω_1(Tr, 2^(-k))_p)_k‖_{ℓ_q} ≤ C ‖(2^(j(s+1/p)) ‖h_j‖_p)_j‖_{ℓ_q}`,
 by the atomic synthesis on `H` with the trace atoms of order `1`
 (`Rd.LipschitzGraph.exists_trace_atoms`, `Rd.LipschitzGraph.modNorm_traceSeries_le_of_atoms`). -/
 theorem modNorm_traceSeries_le (hp : p ≠ ∞) (L : ℕ) {s : ℝ} (hs : 0 < s) (hs1 : s < 1)
@@ -409,9 +409,9 @@ noncomputable def graphTrace (hp : p ≠ ∞) (L : ℕ) (f : Lp ℂ p (volume : 
   Ω.traceSeries Ω.coneBump hp L fun j => Ω.graphCutoff (Ω.coneBump.localMean hp L j f)
 
 /-- **The trace theorem on Lipschitz graph domains** (Schneider–Vybíral, Theorem 4.2,
-for `p ≥ 1`): for `1 ≤ p < ∞`, `0 < s < 1` and `1 ≤ q ≤ ∞` there is `K < ∞` with
+for `p ≥ 1`): for `1 ≤ p < ∞`, `0 < s < 1` and `1 ≤ q ≤ ∞` there is `C < ∞` with
 `‖Tr f‖_{L_p(H)} + ‖(2^(ks) ω_1(Tr f, 2^(-k))_p)_k‖_{ℓ_q} ≤
-K (‖f‖_{L_p(Ω)} + ‖(2^(k(s+1/p)) ω_L(f, 2^(-k), Ω)_p)_k‖_{ℓ_q})`. -/
+C (‖f‖_{L_p(Ω)} + ‖(2^(k(s+1/p)) ω_L(f, 2^(-k), Ω)_p)_k‖_{ℓ_q})`. -/
 theorem modNorm_graphTrace_le (hp : p ≠ ∞) (L : ℕ) {s : ℝ} (hs : 0 < s) (hs1 : s < 1) {q : ℝ≥0∞}
     (hq : 1 ≤ q) :
     ∃ K : ℝ≥0∞, K ≠ ∞ ∧ ∀ f : Lp ℂ p (volume : Measure V),
@@ -431,7 +431,7 @@ theorem modNorm_graphTrace_le (hp : p ≠ ∞) (L : ℕ) {s : ℝ} (hs : 0 < s) 
 
 /-- **The partial sums of the trace at a boundary point**:
 `∑_{j ≤ J} (η_j ⋆ 1_Ω (k_j ⋆ f))(γ x') = (m_{2^J} ⋆ (m_{2^J} ⋆ f))(γ x')`: at boundary points the
-cut-off does not matter (the kernels are supported in `-K` and `γ x' + K ⊆ Ω`), and the partial
+cut-off does not matter (the kernels are supported in `-𝒞` and `γ x' + 𝒞 ⊆ Ω`), and the partial
 sums of the reproducing formula are `m_{2^J} ⋆ m_{2^J} ⋆ f` at every point. -/
 theorem sum_traceFun_eq_conv (hp : p ≠ ∞) (L J : ℕ) (f : Lp ℂ p (volume : Measure V))
     (x' : Ω.hyperplane) :
@@ -605,7 +605,7 @@ theorem graphTrace_smul (hp : p ≠ ∞) (L : ℕ) (c : ℂ) (f : Lp ℂ p (volu
   exact tsum_const_smul'' c
 
 /-- **The trace is bounded by the intrinsic norm of `B^{1/p}_{p,1}`**:
-`‖Tr f‖_{L_p(H)} ≤ K (‖f‖_{L_p(Ω)} + ∑_k 2^(k/p) ω_L(f, 2^(-k), Ω)_p)`, by the bounds of the terms
+`‖Tr f‖_{L_p(H)} ≤ C (‖f‖_{L_p(Ω)} + ∑_k 2^(k/p) ω_L(f, 2^(-k), Ω)_p)`, by the bounds of the terms
 (`Rd.LipschitzGraph.eLpNorm_traceFun_le`) and the comparison of the intrinsic local means with the
 moduli on `Ω`. -/
 theorem enorm_graphTrace_le_modNormOn (hp : p ≠ ∞) (L : ℕ) :
@@ -629,7 +629,7 @@ theorem enorm_graphTrace_le_modNormOn (hp : p ≠ ∞) (L : ℕ) :
     _ = _ := by ring
 
 /-- **The trace in `L_p(H)` is bounded by the `B^{1/p}_{p,1}`-norm**:
-`‖Tr f‖_{L_p(H)} ≤ K (‖f‖_p + ∑_k 2^(k/p) ω_L(f, 2^(-k))_p)`, since the intrinsic quantity of
+`‖Tr f‖_{L_p(H)} ≤ C (‖f‖_p + ∑_k 2^(k/p) ω_L(f, 2^(-k))_p)`, since the intrinsic quantity of
 `Rd.LipschitzGraph.enorm_graphTrace_le_modNormOn` is at most this one
 (`Rd.LipschitzGraph.modNormOn_le_modNorm`). -/
 theorem enorm_graphTrace_le (hp : p ≠ ∞) (L : ℕ) :

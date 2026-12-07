@@ -43,9 +43,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 /-! ### Synthesis sums of families in `L_p` -/
 
 /-- **Convergent synthesis sums of `L_p` families**: let `1 ≤ p < ∞`, `σ` real, `g_j ∈ L_p(V)`
-with `‖ x ↦ ‖(2^{jσ} |g_j(x)|)_j‖_{ℓ_2} ‖_p < ∞`, and `K_j` Schwartz kernels with
-`‖∑_{j ∈ t} K_j ⋆ g_j‖_p ≤ C ‖ x ↦ ‖(1_t(j) 2^{jσ} |g_j(x)|)_j‖_{ℓ_2} ‖_p` for every finite `t` and
-some finite `C`. Then the partial sums `∑_{j < J} K_j ⋆ g_j` converge in `L_p(V)` to some `h`
+with `‖ x ↦ ‖(2^{jσ} |g_j(x)|)_j‖_{ℓ_2} ‖_p < ∞`, and `κ_j` Schwartz kernels with
+`‖∑_{j ∈ t} κ_j ⋆ g_j‖_p ≤ C ‖ x ↦ ‖(1_t(j) 2^{jσ} |g_j(x)|)_j‖_{ℓ_2} ‖_p` for every finite `t` and
+some finite `C`. Then the partial sums `∑_{j < J} κ_j ⋆ g_j` converge in `L_p(V)` to some `h`
 with `‖h‖_p ≤ C ‖ x ↦ ‖(2^{jσ} |g_j(x)|)_j‖_{ℓ_2} ‖_p`. Their differences are bounded by the
 tails of the weighted family, which tend to zero
 (`MeasureTheory.cauchySeq_of_edist_le_lqNorm_ite`). This is the general form of

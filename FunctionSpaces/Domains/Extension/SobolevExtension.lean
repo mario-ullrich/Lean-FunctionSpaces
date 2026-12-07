@@ -25,14 +25,14 @@ with a bound by `‖f‖_{L_p(T)} + ∑_i ‖∂_{e_i} f‖_{L_p(T)}`. The exten
 extension theorem itself (`Rd.BoundedLipschitzDomain.exists_extendsSobolev`) are built from it.
 
 * **Local means by the gradient**: for a bump with moment kernel `m` of order two, the local
-  means kernels are divergences, `k_{j+1} = 2^(-j) ∑_i ∂_{e_i} (K_i)_{2^j}` with the divergence
-  kernels `K_i` of `m` (`Rd.LocalMeansBump.divKernel`,
+  means kernels are divergences, `k_{j+1} = 2^(-j) ∑_i ∂_{e_i} (θ_i)_{2^j}` with the divergence
+  kernels `θ_i` of `m` (`Rd.LocalMeansBump.divKernel`,
   `Rd.LocalMeansBump.meansKernel_two_succ_apply`). If `g_i = ∂_{e_i} f` weakly on an open set `T`
   and the kernels at `x` only see `T`, then
-  `(k_{j+1} ⋆ 1_T f)(x) = 2^(-j) ∑_i ((K_i)_{2^j} ⋆ 1_T g_i)(x)`
+  `(k_{j+1} ⋆ 1_T f)(x) = 2^(-j) ∑_i ((θ_i)_{2^j} ⋆ 1_T g_i)(x)`
   (`Rd.LocalMeansBump.conv_meansKernel_two_succ_eq`, by the general identity for kernels that are
   sums of derivatives, `Rd.conv_indicator_eq_mul_sum_of_eq_sum_iteratedLineDerivOp`), and the strong
-  type of the Calderón–Zygmund families `((K_i)_{2^j})_j` bounds the local means quasi-norm of
+  type of the Calderón–Zygmund families `((θ_i)_{2^j})_j` bounds the local means quasi-norm of
   Triebel–Lizorkin type on a set (`Rd.LocalMeansBump.tlLocalNormOn`) by
   `‖f‖_{L_p(T)} + ∑_i ‖g_i‖_{L_p(T)}` (`Rd.LocalMeansBump.tlLocalNormOn_le_patchConst`). The step
   from a pointwise bound of the local means by convolutions with Schwartz kernels to the quasi-norm
@@ -71,9 +71,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 /-! ### Convolutions with sums of derivatives -/
 
 /-- **A convolution with a sum of derivatives of dilated kernels**: let `g_i = ∂^{u_i} f` weakly
-on an open set `T` with `f ∈ L_p(T)`, let `K_i` be Schwartz functions with compact support, `t ≠ 0`,
-and let `κ = c ∑_i ∂^{u_i} (K_i)_t`. If `x - y ∈ T` for every `i` and every `y` in the support of
-`(K_i)_t`, then `(κ ⋆ 1_T f)(x) = c ∑_i ((K_i)_t ⋆ 1_T g_i)(x)`: each derivative moves from the
+on an open set `T` with `f ∈ L_p(T)`, let `θ_i` be Schwartz functions with compact support, `t ≠ 0`,
+and let `κ = c ∑_i ∂^{u_i} (θ_i)_t`. If `x - y ∈ T` for every `i` and every `y` in the support of
+`(θ_i)_t`, then `(κ ⋆ 1_T f)(x) = c ∑_i ((θ_i)_t ⋆ 1_T g_i)(x)`: each derivative moves from the
 kernel to `1_T f` (`Rd.conv_eq_conv_iteratedLineDerivOp_of_hasWeakLineDeriv`). -/
 theorem conv_indicator_eq_mul_sum_of_eq_sum_iteratedLineDerivOp {p : ℝ≥0∞} [Fact (1 ≤ p)]
     {ι : Type*} [Fintype ι] {k : ℕ} {T : Opens V} {f : V → ℂ} {g : ι → V → ℂ}
@@ -122,9 +122,9 @@ theorem momentKernel_two_eq_zero {z : V} (hz : 2 * b.radius < ‖z‖) :
     momentKernel b.toFun 2 z = 0 :=
   b.momentKernel_eq_zero 2 (by exact_mod_cast hz)
 
-/-- The **divergence kernels** `K_i` of a bump: the divergence kernels (`Rd.divergenceSchwartz`) of
+/-- The **divergence kernels** `θ_i` of a bump: the divergence kernels (`Rd.divergenceSchwartz`) of
 its moment kernel `m` of order two in the directions of the orthonormal basis `e_i = Rd.gridBasis`,
-so that `∑_i ∂_{e_i} K_i = m_2 - m` (`Rd.sum_lineDerivOp_divergenceSchwartz`); at the dyadic scales
+so that `∑_i ∂_{e_i} θ_i = m_2 - m` (`Rd.sum_lineDerivOp_divergenceSchwartz`); at the dyadic scales
 this writes the local means kernels as divergences
 (`Rd.LocalMeansBump.meansKernel_two_succ_apply`). -/
 noncomputable def divKernel (i : Fin (finrank ℝ V)) : 𝓢(V, ℂ) :=
@@ -149,7 +149,7 @@ theorem meansKernel_two_succ (j : ℕ) :
       dilate (2 ^ j) (fun y => dilate 2 (momentKernel b.toFun 2) y - momentKernel b.toFun 2 y) :=
   b.meansKernel_succ_eq_dilate 2 j
 
-/-- **The local means kernels are divergences**: `k_{j+1} = 2^(-j) ∑_i ∂_{e_i} (K_i)_{2^j}`
+/-- **The local means kernels are divergences**: `k_{j+1} = 2^(-j) ∑_i ∂_{e_i} (θ_i)_{2^j}`
 (`Rd.sum_lineDerivOp_schwartzDilate_divergenceSchwartz`). -/
 theorem meansKernel_two_succ_apply (j : ℕ) (y : V) :
     b.meansKernel 2 (j + 1) y = ((((2 : ℝ) ^ j)⁻¹ : ℝ) : ℂ) * ∑ i, (∂_{gridBasis V i}
@@ -168,8 +168,8 @@ theorem integral_inner_mul_momentKernel (w : V) :
     (((Complex.continuous_ofReal.comp (continuous_const.inner continuous_id)).mul
       b.contDiff.continuous).integrable_of_hasCompactSupport b.hasCompactSupport.mul_left)
 
-/-- **The divergence kernels form Calderón–Zygmund families**: the dilates `(K_i)_{2^j}` have the
-Fourier overlap `Rd.meanZeroOverlap (K_i)` and the Hörmander constant `4 H_{K_i}`
+/-- **The divergence kernels form Calderón–Zygmund families**: the dilates `(θ_i)_{2^j}` have the
+Fourier overlap `Rd.meanZeroOverlap (θ_i)` and the Hörmander constant `4 H_{θ_i}`
 (`Rd.isCZFamily_divergenceSchwartz`). -/
 theorem isCZFamily_divKernel (i : Fin (finrank ℝ V)) :
     IsCZFamily (fun j => dilate (2 ^ j) (b.divKernel i : V → ℂ)) (meanZeroOverlap (b.divKernel i))
@@ -183,8 +183,8 @@ variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 /-- **Local means of order two by the gradient, at one point**: let `g_i = ∂_{e_i} f` weakly on an
 open set `T`, `f ∈ L_p(T)`, and let `x - y ∈ T` for every `y` in the support of every
-`(K_i)_{2^j}`. Then `(k_{j+1} ⋆ 1_T f)(x) = 2^(-j) ∑_i ((K_i)_{2^j} ⋆ 1_T g_i)(x)`: the kernel is
-`2^(-j) ∑_i ∂_{e_i} (K_i)_{2^j}` (`Rd.LocalMeansBump.meansKernel_two_succ_apply`), and each
+`(θ_i)_{2^j}`. Then `(k_{j+1} ⋆ 1_T f)(x) = 2^(-j) ∑_i ((θ_i)_{2^j} ⋆ 1_T g_i)(x)`: the kernel is
+`2^(-j) ∑_i ∂_{e_i} (θ_i)_{2^j}` (`Rd.LocalMeansBump.meansKernel_two_succ_apply`), and each
 derivative moves to `f` (`Rd.conv_indicator_eq_mul_sum_of_eq_sum_iteratedLineDerivOp`). -/
 theorem conv_meansKernel_two_succ_eq {T : Opens V} {f : V → ℂ} {g : Fin (finrank ℝ V) → V → ℂ}
     (hf : MemLp f p (volume.restrict T))
@@ -196,8 +196,8 @@ theorem conv_meansKernel_two_succ_eq {T : Opens V} {f : V → ℂ} {g : Fin (fin
   conv_indicator_eq_mul_sum_of_eq_sum_iteratedLineDerivOp hf hfg b.hasCompactSupport_divKernel
     (by positivity) (b.meansKernel_two_succ_apply j) hx
 
-/-- The constant `∑_i C_{p}(K_i)` of the gradient bound of the local means, with the constants
-`C_p(K_i) = Rd.czConst V p B_i H_i` of the Calderón–Zygmund families of the divergence kernels
+/-- The constant `∑_i C_{p}(θ_i)` of the gradient bound of the local means, with the constants
+`C_p(θ_i) = Rd.czConst V p B_i H_i` of the Calderón–Zygmund families of the divergence kernels
 (`Rd.LocalMeansBump.isCZFamily_divKernel`). -/
 noncomputable def gradientConst (p : ℝ≥0∞) : ℝ≥0∞ :=
   ∑ i, czConst V p (meanZeroOverlap (b.divKernel i))
@@ -289,11 +289,11 @@ theorem triebelLizorkinNorm_localExtension_le (hp1 : 1 < p) (hp : p ≠ ∞) {W 
 /-! ### The Triebel–Lizorkin local means from a pointwise bound -/
 
 /-- **The local means from a pointwise bound, almost everywhere**: let `F = φ` almost
-everywhere, and let `2^{(j+1)s} |(k_{j+1} ⋆ φ)(x)| ≤ c ∑_i |((K_i)_{2^j} ⋆ h_i)(x)|` for the local
-means kernels `k_j` of order `L`, every `x ∈ W` and every level `j`, with Schwartz kernels `K_i`
+everywhere, and let `2^{(j+1)s} |(k_{j+1} ⋆ φ)(x)| ≤ c ∑_i |((θ_i)_{2^j} ⋆ h_i)(x)|` for the local
+means kernels `k_j` of order `L`, every `x ∈ W` and every level `j`, with Schwartz kernels `θ_i`
 and functions `h_i`. Then almost everywhere
 `‖(2^{js} |1_W (k_j ⋆ F)(x)|)_j‖_{ℓ_2} ≤ |1_W (k_0 ⋆ F)(x)| +
-c ∑_i ‖(((K_i)_{2^j} ⋆ h_i)(x))_j‖_{ℓ_2}`. -/
+c ∑_i ‖(((θ_i)_{2^j} ⋆ h_i)(x))_j‖_{ℓ_2}`. -/
 theorem ae_lqNorm_le_of_pointwise (hp : p ≠ ∞) (L : ℕ) (s : ℝ) {W : Set V}
     (hW : MeasurableSet W) {φ : V → ℂ} {ι : Type*} [Fintype ι] (K : ι → 𝓢(V, ℂ))
     (h : ι → V → ℂ) (c : ℝ≥0∞)
@@ -335,7 +335,7 @@ theorem ae_lqNorm_le_of_pointwise (hp : p ≠ ∞) (L : ℕ) (s : ℝ) {W : Set 
 /-- **The local means of Triebel–Lizorkin type from a pointwise bound**: under the hypotheses of
 `Rd.LocalMeansBump.ae_lqNorm_le_of_pointwise`, with almost everywhere strongly measurable `h_i`,
 `‖ x ↦ ‖(2^{js} |1_W (k_j ⋆ F)(x)|)_j‖_{ℓ_2} ‖_p ≤ ‖m_L‖_1 ‖F‖_p +
-c ∑_i ‖ x ↦ ‖(((K_i)_{2^j} ⋆ h_i)(x))_j‖_{ℓ_2} ‖_p`, with the moment kernel `m_L` of order `L`. -/
+c ∑_i ‖ x ↦ ‖(((θ_i)_{2^j} ⋆ h_i)(x))_j‖_{ℓ_2} ‖_p`, with the moment kernel `m_L` of order `L`. -/
 theorem tlLocalNormOn_le_of_pointwise (hp : p ≠ ∞) (L : ℕ) (s : ℝ) {W : Set V}
     (hW : MeasurableSet W) {φ : V → ℂ} {ι : Type*} [Fintype ι] (K : ι → 𝓢(V, ℂ))
     (h : ι → V → ℂ) (hh : ∀ i, AEStronglyMeasurable (h i) volume) (c : ℝ≥0∞)
@@ -376,7 +376,7 @@ theorem tlLocalNormOn_le_of_pointwise (hp : p ≠ ∞) (L : ℕ) (s : ℝ) {W : 
 
 /-- **One local mean by the gradient**: under the hypotheses of
 `Rd.LocalMeansBump.conv_meansKernel_two_succ_eq`,
-`2^(j+1) |(k_{j+1} ⋆ 1_T f)(x)| ≤ 2 ∑_i |((K_i)_{2^j} ⋆ 1_T g_i)(x)|`. -/
+`2^(j+1) |(k_{j+1} ⋆ 1_T f)(x)| ≤ 2 ∑_i |((θ_i)_{2^j} ⋆ 1_T g_i)(x)|`. -/
 theorem dyadicWeight_mul_enorm_conv_meansKernel_le {T : Opens V} {f : V → ℂ}
     {g : Fin (finrank ℝ V) → V → ℂ} (hf : MemLp f p (volume.restrict T))
     (hfg : ∀ i, HasWeakLineDeriv T (fun _ : Fin 1 => gridBasis V i) f (g i)) (j : ℕ) {x : V}
@@ -395,9 +395,9 @@ theorem dyadicWeight_mul_enorm_conv_meansKernel_le {T : Opens V} {f : V → ℂ}
   exact eNorm_sum_le _ _
 
 /-- **The local means of order two by the gradient, pointwise**: if `x - y ∈ T` for `x ∈ W`, every
-level `j` and every `y` in the support of `(K_i)_{2^j}`, and `F = 1_T f` in `L_p`, then almost
+level `j` and every `y` in the support of `(θ_i)_{2^j}`, and `F = 1_T f` in `L_p`, then almost
 everywhere `‖(2^j |1_W (k_j ⋆ F)(x)|)_j‖_{ℓ_2} ≤ |1_W (k_0 ⋆ F)(x)| +
-2 ∑_i ‖(((K_i)_{2^j} ⋆ 1_T g_i)(x))_j‖_{ℓ_2}` (`Rd.LocalMeansBump.ae_lqNorm_le_of_pointwise`). -/
+2 ∑_i ‖(((θ_i)_{2^j} ⋆ 1_T g_i)(x))_j‖_{ℓ_2}` (`Rd.LocalMeansBump.ae_lqNorm_le_of_pointwise`). -/
 theorem ae_lqNorm_le_of_hasWeakLineDeriv (hp : p ≠ ∞) {W : Set V} (hW : MeasurableSet W)
     {T : Opens V} {f : V → ℂ} {g : Fin (finrank ℝ V) → V → ℂ}
     (hf : MemLp f p (volume.restrict T))
@@ -414,7 +414,7 @@ theorem ae_lqNorm_le_of_hasWeakLineDeriv (hp : p ≠ ∞) {W : Set V} (hW : Meas
 
 omit [Fact (1 ≤ p)] in
 /-- The square functions of the divergence kernels: for `1 < p < ∞`,
-`‖ x ↦ ‖(((K_i)_{2^j} ⋆ 1_T g)(x))_j‖_{ℓ_2} ‖_p ≤ C_p(K_i) ‖g‖_{L_p(T)}`
+`‖ x ↦ ‖(((θ_i)_{2^j} ⋆ 1_T g)(x))_j‖_{ℓ_2} ‖_p ≤ C_p(θ_i) ‖g‖_{L_p(T)}`
 (`Rd.IsCZFamily.eLpNorm_lqNorm_conv_le`). -/
 theorem eLpNorm_lqNorm_conv_divKernel_le [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ ∞)
     {T : Opens V} {g : V → ℂ} (hg : MemLp g p (volume.restrict T)) (i : Fin (finrank ℝ V)) :
@@ -429,9 +429,9 @@ theorem eLpNorm_lqNorm_conv_divKernel_le [Nontrivial V] (hp1 : 1 < p) (hp : p �
 
 /-- **The local means of Triebel–Lizorkin type by the gradient**: let `g_i = ∂_{e_i} f` weakly on
 an open set `T` with `f, g_i ∈ L_p(T)`, `1 < p < ∞`, let `x - y ∈ T` for every `x ∈ W`, every level
-`j` and every `y` in the support of `(K_i)_{2^j}`, and let `F = 1_T f` in `L_p`. Then
+`j` and every `y` in the support of `(θ_i)_{2^j}`, and let `F = 1_T f` in `L_p`. Then
 `‖ x ↦ ‖(2^j |1_W (k_j ⋆ F)(x)|)_j‖_{ℓ_2} ‖_p ≤ ‖m‖_1 ‖f‖_{L_p(T)} +
-2 ∑_i C_p(K_i) ‖g_i‖_{L_p(T)}` (`Rd.LocalMeansBump.tlLocalNormOn_le_of_pointwise`). -/
+2 ∑_i C_p(θ_i) ‖g_i‖_{L_p(T)}` (`Rd.LocalMeansBump.tlLocalNormOn_le_of_pointwise`). -/
 theorem tlLocalNormOn_le_of_hasWeakLineDeriv [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ ∞)
     {W : Set V} (hW : MeasurableSet W) {T : Opens V} {f : V → ℂ}
     {g : Fin (finrank ℝ V) → V → ℂ} (hf : MemLp f p (volume.restrict T))
@@ -537,7 +537,7 @@ namespace LocalMeansBump
 
 variable (b : LocalMeansBump V)
 
-/-- The constant `‖m‖_1 + 2 ∑_i C_p(K_i)` of the local means of a bump by the gradient. -/
+/-- The constant `‖m‖_1 + 2 ∑_i C_p(θ_i)` of the local means of a bump by the gradient. -/
 noncomputable def patchConst (p : ℝ≥0∞) : ℝ≥0∞ :=
   eLpNorm (momentKernel b.toFun 2) 1 volume + 2 * b.gradientConst p
 
@@ -611,8 +611,8 @@ theorem ae_localExtension_eq_of_ae_eq_indicator [Fact (1 ≤ p)] (hp : p ≠ ∞
 
 /-- **The bound of the local extension**: if the local means quasi-norm of Triebel–Lizorkin type
 of `F` on `W` is finite and at most `C_b Y`, `C_b = Rd.LocalMeansBump.patchConst b p`, then the
-local extension `E = ∑_j η_j ⋆ 1_W (k_j ⋆ F)` and every family of weak derivatives
-`G_i = ∂_{e_i} E ∈ L_p(V)` satisfy `‖E‖_p + ∑_i ‖G_i‖_p ≤ C Y` with
+local extension `Ext F = ∑_j η_j ⋆ 1_W (k_j ⋆ F)` and every family of weak derivatives
+`G_i = ∂_{e_i} Ext F ∈ L_p(V)` satisfy `‖Ext F‖_p + ∑_i ‖G_i‖_p ≤ C Y` with
 `C = Rd.LocalMeansBump.bumpExtensionConst b p`
 (`Rd.exists_hasWeakLineDeriv_of_memTriebelLizorkin`). -/
 theorem enorm_localExtension_add_le_bumpExtensionConst [Fact (1 ≤ p)] [Nontrivial V] (hp1 : 1 < p)
@@ -735,8 +735,8 @@ theorem exists_momentKernel_ne_zero_of_divKernel_ne_zero (i : Fin (finrank ℝ V
   push Not at h
   exact hy (b.divKernel_eq_zero i h)
 
-/-- **The supports of the dilated divergence kernels**: if the divergence kernel `K_i` vanishes
-outside a closed set `S` with `c y ∈ S ⇒ y ∈ S` for `c ≥ 1`, then every dilate `(K_i)_{2^j}` is
+/-- **The supports of the dilated divergence kernels**: if the divergence kernel `θ_i` vanishes
+outside a closed set `S` with `c y ∈ S ⇒ y ∈ S` for `c ≥ 1`, then every dilate `(θ_i)_{2^j}` is
 supported in `S` (`Rd.tsupport_dilate_two_pow_subset`). -/
 theorem tsupport_dilate_divKernel_subset_of_isClosed (i : Fin (finrank ℝ V)) {S : Set V}
     (hS : IsClosed S) (hK : ∀ y, b.divKernel i y ≠ 0 → y ∈ S)
@@ -744,7 +744,7 @@ theorem tsupport_dilate_divKernel_subset_of_isClosed (i : Fin (finrank ℝ V)) {
     (j : ℕ) : tsupport (dilate (2 ^ j) (b.divKernel i : V → ℂ)) ⊆ S :=
   tsupport_dilate_two_pow_subset hS hK hscale j
 
-/-- The divergence kernels of a bump of radius `R` and their dilates `(K_i)_{2^j}` are supported
+/-- The divergence kernels of a bump of radius `R` and their dilates `(θ_i)_{2^j}` are supported
 in the closed ball of radius `2R`. -/
 theorem tsupport_dilate_divKernel_subset_closedBall (i : Fin (finrank ℝ V)) (j : ℕ) :
     tsupport (dilate (2 ^ j) (b.divKernel i : V → ℂ)) ⊆ closedBall 0 (2 * b.radius) := by
@@ -767,8 +767,8 @@ namespace LipschitzGraph
 variable (G : LipschitzGraph V)
 
 /-- **The divergence kernels of a cone-supported bump lie in the reflected closed cone**: for a bump
-of radius `R` supported in `-K`, every dilate `(K_i)_{2^j}` of its divergence kernels is supported
-in `{y : -y ∈ K̄, ‖y‖ ≤ 2R}`. -/
+of radius `R` supported in `-𝒞`, every dilate `(θ_i)_{2^j}` of its divergence kernels is supported
+in `{y : -y ∈ 𝒞̄, ‖y‖ ≤ 2R}`. -/
 theorem tsupport_dilate_divKernel_subset {b : LocalMeansBump V} (hb : G.ConeSupported b.toFun)
     (i : Fin (finrank ℝ V)) (j : ℕ) :
     tsupport (dilate (2 ^ j) (b.divKernel i : V → ℂ)) ⊆
@@ -784,7 +784,7 @@ theorem tsupport_dilate_divKernel_subset {b : LocalMeansBump V} (hb : G.ConeSupp
     rwa [smul_neg, inv_smul_smul₀ (zero_lt_one.trans_le hc).ne'] at h
 
 /-- **Boundary patches, the support condition for the divergence kernels**: for a bump supported in
-`-K` with `2R ≤ ε`, `x - y ∈ Ω ∩ B(c, ρ)` for `x ∈ Ω ∩ B(c, ρ - ε)` and `y` in the support of a
+`-𝒞` with `2R ≤ ε`, `x - y ∈ Ω ∩ B(c, ρ)` for `x ∈ Ω ∩ B(c, ρ - ε)` and `y` in the support of a
 dilated divergence kernel (`Rd.LipschitzGraph.sub_mem_patch_of_mem_closedCone`). -/
 theorem patch_support_divKernel {b : LocalMeansBump V} (hb : G.ConeSupported b.toFun)
     {ε ρ : ℝ} {c : V} (hR : 2 * b.radius ≤ ε) :

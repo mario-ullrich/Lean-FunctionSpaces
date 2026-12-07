@@ -52,18 +52,18 @@ wavelets of all levels form a Hilbert basis of `L_2(ℝ^d)`, in which `H^s` is a
   `P(ξ) = P_N(sin²(πξ))` (`Daubechies.transferOp`). If `T^n 1 ≤ C λ^n` for all `n` (the
   hypothesis `Daubechies.TransferGrowth`), then `∫ (1 + |ξ|)^(2s) |Φ(ξ)|² dξ < ∞` for every
   `s < N - log₄ λ` (`Daubechies.integrable_rpow_mul_normSq`), and for `p ≤ 2`, `0 ≤ s ≤ r` and
-  `0 < t ≤ 1`, `ω_r(φ, t)_p ≤ K t^s` (`Daubechies.smoothnessModulus_scalingFun_le_two`). For
+  `0 < t ≤ 1`, `ω_r(φ, t)_p ≤ C' t^s` (`Daubechies.smoothnessModulus_scalingFun_le_two`). For
   `N = 2`, `T 1 = 4`, and for `N = 3`, `T^n 1 ≤ 2 · 9^n` (`Daubechies.transferGrowth_two`,
   `Daubechies.transferGrowth_three`): the scaling functions lie in `H^s` for `s < 1` and for
   `s < 3 - log₂ 3 ≈ 1.415`, the Sobolev exponents of Eirola and Villemoes.
-* **Hölder regularity.** Under the same growth bound, `|φ(x) - φ(y)| ≤ K |x - y|^a` for
+* **Hölder regularity.** Under the same growth bound, `|φ(x) - φ(y)| ≤ C_H |x - y|^a` for
   `0 ≤ a ≤ 1` with `a < N - log₄ λ - 1/2` (`Daubechies.holder_scalingFun_fourier`). For D4 the
   matrix method of Daubechies and Lagarias, in a scalar form, gives every exponent
   `a ≤ 2 - log₂(1 + √3)`, and `2 - log₂(1 + √3) > 0.55` (`Daubechies.holder_d4`,
   `Daubechies.two_sub_logb_two_one_add_sqrt_three_gt`).
 * **Besov spaces by Daubechies coefficients.** Let `ψ(x) = ∑_k (-1)^k c_(1-k) φ(2x - k)`
   (`Daubechies.wavelet`) and `g_{j,k}(x) = 2^(j/2) g(2^j x - k)`. Let `N ≥ 2`, `1 ≤ p < ∞`,
-  `1 ≤ q ≤ ∞`, assume `ω_N(φ, t)_p ≤ K t^θ` for `0 < t ≤ 1` (the hypothesis
+  `1 ≤ q ≤ ∞`, assume `ω_N(φ, t)_p ≤ C' t^θ` for `0 < t ≤ 1` (the hypothesis
   `Daubechies.BernsteinBound`, proved by the regularity theorems above) and
   let `0 < s < θ`. Then `f ∈ L_p(ℝ)` satisfies the Besov condition
   `‖f‖_p + ‖(2^(ks) ω_N(f, 2^(-k))_p)_k‖_{ℓ_q} < ∞` iff it satisfies the coefficient condition
@@ -83,7 +83,7 @@ wavelets of all levels form a Hilbert basis of `L_2(ℝ^d)`, in which `H^s` is a
   (`Daubechies.besov_iff_coeff_d4_two_le`), and hence for every `1 ≤ p < ∞` and `0 < s < α`
   (`Daubechies.besov_iff_coeff_d4`).
 * **Order three.** Every mask of order `3` has `φ ∈ H^s` for `s < 3 - log₂ 3 ≈ 1.415`
-  (`Daubechies.sobolev_scalingFun_order_three`) and `|φ(x) - φ(y)| ≤ K |x - y|^(9/10)`
+  (`Daubechies.sobolev_scalingFun_order_three`) and `|φ(x) - φ(y)| ≤ C_H |x - y|^(9/10)`
   (`Daubechies.holder_scalingFun_order_three_nine_tenths`). With differences of order `3`, the
   Besov condition and the coefficient condition are equivalent for `1 ≤ p ≤ 2` and
   `0 < s < 3 - log₂ 3` (`Daubechies.besov_iff_coeff_order_three_le_two`), for `2 ≤ p < ∞` and
@@ -94,7 +94,7 @@ wavelets of all levels form a Hilbert basis of `L_2(ℝ^d)`, in which `H^s` is a
   `k, l ∈ ℤ^d`, `∫ Ψ^e(x - k) conj Ψ^{e'}(x - l) dx` is `1` if `e = e'` and `k = l`, and `0`
   otherwise (`Daubechies.integral_tensorGen_translate_mul_conj_translate`). If `φ` has a
   Bernstein bound of order `θ` in `L_p`, `1 ≤ p < ∞`, with differences of order `N`, and
-  `0 ≤ θ' ≤ θ` with `θ' < N`, then there is `K < ∞` with `‖Δ_h^N Ψ^e‖_p ≤ K ‖h‖^{θ'}` for every
+  `0 ≤ θ' ≤ θ` with `θ' < N`, then there is `C' < ∞` with `‖Δ_h^N Ψ^e‖_p ≤ C' ‖h‖^{θ'}` for every
   `e` and every `h ∈ ℝ^d` with `‖h‖ ≤ 1` in the sup norm
   (`Daubechies.eLpNorm_higherDiff_tensorGen_le`).
 * **Expansions on `ℝ^d`.** Let `G_ν`, `ν ∈ I`, be finitely many measurable functions on `ℝ^d`
@@ -143,7 +143,7 @@ wavelets of all levels form a Hilbert basis of `L_2(ℝ^d)`, in which `H^s` is a
   `V_j` (`Daubechies.approxError_tensorScheme_le`), `‖f - P_j f‖_p ≤ C ω_N(f, 2^(-j))_p`
   (`Daubechies.enorm_sub_tensorProj_le`), and `P_j f → f` (`Daubechies.tendsto_tensorProj`).
 * **Besov spaces by tensor wavelet coefficients.** Let `N ≥ 2`, `1 ≤ p < ∞`, `1 ≤ q ≤ ∞`, let
-  `ω_N(φ, t)_p ≤ K t^θ` for `0 < t ≤ 1` and `0 < s < min(θ, N)`. Then `f ∈ L_p(ℝ^d)` satisfies
+  `ω_N(φ, t)_p ≤ C' t^θ` for `0 < t ≤ 1` and `0 < s < min(θ, N)`. Then `f ∈ L_p(ℝ^d)` satisfies
   `‖f‖_p + ‖(2^(ks) ω_N(f, 2^(-k))_p)_k‖_{ℓ_q} < ∞` (sup norm on `ℝ^d`) iff
   `‖(⟨f, Φ(· - k)⟩)_k‖_{ℓ_p} + ‖(2^(j(s+d/2-d/p)) ‖(⟨f, Ψ^e_{j,k}⟩)_{e≠∅,k}‖_{ℓ_p})_j‖_{ℓ_q} < ∞`
   (`Daubechies.tensor_besov_iff_coeff`, `Daubechies.tensorCoeffNorm`); both describe the

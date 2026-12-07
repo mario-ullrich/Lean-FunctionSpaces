@@ -33,8 +33,8 @@ Let `Ω` be a bounded Lipschitz domain with boundary `Γ`: finitely many balls `
   `1 ≤ q ≤ ∞` and `L ≥ 2`, `g ∈ B^s_{p,q}(Γ)` iff `g = Tr_Γ F` almost everywhere on `Γ` for some
   `F ∈ L_p(V)` with `‖F‖_p + ‖(2^(k(s+1/p)) ω_L(F, 2^(-k))_p)_k‖_{ℓ_q} < ∞`
   (`Rd.BoundedLipschitzDomain.exists_boundaryTrace_eq_iff`). The chart pieces of `Tr_Γ F` are the
-  traces of `ψ_j F` on the graph domains; conversely `F = ∑_j ζ_j E_j G_j` with the extensions `E_j`
-  of the graph domains and cut-offs `ζ_j` with `ζ_j ≠ 0` only in `B_j` and `ζ_j = 1` where
+  traces of `ψ_j F` on the graph domains; conversely `F = ∑_j ζ_j Ext_j G_j` with the extensions
+  `Ext_j` of the graph domains and cut-offs `ζ_j` with `ζ_j ≠ 0` only in `B_j` and `ζ_j = 1` where
   `ψ_j ≠ 0` (`Rd.BoundedLipschitzDomain.boundaryTrace_extensionSum_eventuallyEq`).
 * The boundary trace is linear on such `F` (`Rd.BoundedLipschitzDomain.boundaryTrace_add`,
   `Rd.BoundedLipschitzDomain.boundaryTrace_smul`) and depends only on `F` on `Ω`
@@ -457,7 +457,7 @@ theorem memBoundaryBesov_boundaryTrace (ψ : Ω.BoundaryPartition) (hp : p ≠ �
 
 /-- **The localised extensions have a finite norm**: for `1 ≤ p < ∞`, `0 < s < 1`, `1 ≤ q ≤ ∞`,
 `L ≥ 2`, smooth `ζ_j` with derivatives bounded up to order `L` and `G_j ∈ B^s_{p,q}(H_j)`, the sum
-`F = ∑_j ζ_j E_j G_j` of the localised extensions has
+`F = ∑_j ζ_j Ext_j G_j` of the localised extensions has
 `‖F‖_p + ‖(2^(k(s+1/p)) ω_L(F, 2^(-k))_p)_k‖_{ℓ_q} < ∞`
 (`Rd.LipschitzGraph.modNorm_graphExtension_lt_top`, `Rd.modNorm_mulLp_lt_top`,
 `Rd.modNorm_finsetSum_lt_top`). -/
@@ -478,9 +478,9 @@ theorem modNorm_extensionSum_lt_top (hp : p ≠ ∞) {L : ℕ} (hL : 2 ≤ L) {s
 /-- **The boundary trace of the sum of the localised extensions**: for `1 ≤ p < ∞`, `0 < s < 1`,
 `1 ≤ q ≤ ∞`, `L ≥ 2`, smooth `ζ_j` with derivatives bounded up to order `L`, `ζ_j ≠ 0` only in
 `B_j` and `ζ_j = 1` where `ψ_j ≠ 0`, and chart pieces `G_j ∈ B^s_{p,q}(H_j)` of `g`,
-`G_j = (ψ_j g) ∘ γ_j` almost everywhere on `H_j`, the function `F = ∑_j ζ_j E_j G_j` has
+`G_j = (ψ_j g) ∘ γ_j` almost everywhere on `H_j`, the function `F = ∑_j ζ_j Ext_j G_j` has
 `Tr_Γ F = g` almost everywhere on `Γ`. In the chart of `Ω_k`,
-`Tr_k(ζ_j E_j G_j) = ζ_j ψ_j g = ψ_j g` by the change of chart
+`Tr_k(ζ_j Ext_j G_j) = ζ_j ψ_j g = ψ_j g` by the change of chart
 (`Rd.LipschitzGraph.graphTrace_mulLp_ae`, `Rd.LipschitzGraph.graphTrace_ae_eq_graphTrace_comp`,
 `Rd.LipschitzGraph.graphTrace_graphExtension`), and `∑_j ψ_j = 1` on `Γ`. -/
 theorem boundaryTrace_extensionSum_eventuallyEq (ψ : Ω.BoundaryPartition) (hp : p ≠ ∞) {L : ℕ}
@@ -539,7 +539,7 @@ theorem boundaryTrace_extensionSum_eventuallyEq (ψ : Ω.BoundaryPartition) (hp 
 `p ≥ 1`, the extension): for `1 ≤ p < ∞`, `0 < s < 1`, `1 ≤ q ≤ ∞` and `L ≥ 2`, every
 `g ∈ B^s_{p,q}(Γ)` is `Tr_Γ F` almost everywhere on `Γ` for some `F` with
 `‖F‖_p + ‖(2^(k(s+1/p)) ω_L(F, 2^(-k))_p)_k‖_{ℓ_q} < ∞`. With the chart pieces `G_j` of `g`,
-`F = ∑_j ζ_j E_j G_j` with the extensions `E_j` of the graph domains
+`F = ∑_j ζ_j Ext_j G_j` with the extensions `Ext_j` of the graph domains
 (`Rd.LipschitzGraph.graphExtension`) and the cut-offs `ζ_j`
 (`Rd.BoundedLipschitzDomain.BoundaryPartition.exists_cutoff`,
 `Rd.BoundedLipschitzDomain.boundaryTrace_extensionSum_eventuallyEq`). -/
@@ -659,7 +659,7 @@ statement about at least one extension. -/
 structure HasBoundaryTrace (ψ : Ω.BoundaryPartition) (hp : p ≠ ∞) (L : ℕ) (σ : ℝ) (q : ℝ≥0∞)
     (f : Lp ℂ p (volume : Measure V)) (g : V → ℂ) : Prop where
   /-- The intrinsic quasi-norm
-  `N_Ω(f) = ‖f‖_{L_p(Ω)} + ‖(2^(kσ) ω_L(f, 2^(-k), Ω)_p)_k‖_{ℓ_q}` of `f` on `Ω`
+  `𝓑_Ω(f) = ‖f‖_{L_p(Ω)} + ‖(2^(kσ) ω_L(f, 2^(-k), Ω)_p)_k‖_{ℓ_q}` of `f` on `Ω`
   (`Rd.modNormOn`) is finite, as in the hypotheses of the `IsBoundaryTrace` theorems above. -/
   modNormOn_lt_top : modNormOn Ω.measurableSet L σ q f < ∞
   /-- `g` is the boundary trace of every admissible extension of `f`. -/

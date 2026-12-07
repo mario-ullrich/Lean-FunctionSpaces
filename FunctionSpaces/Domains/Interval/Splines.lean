@@ -23,7 +23,7 @@ inequality uses: across a knot a spline is a polynomial plus `c (x - ξ)_+^(r-1)
 The classes of splines in `L_p[0, 1]` form subspaces `S_k` increasing in `k`
 (`Interval.splineSpace`), and the scheme `Interval.splineScheme` (an
 `ApproximationScheme.ofMonotoneSubmodules`) has them as approximants of complexity `2^k`. The
-B-splines `N_r(2^k x - n)` (`Interval.bsplinePieces`) have spline joins
+B-splines `M_r(2^k x - n)` (`Interval.bsplinePieces`) have spline joins
 (`Interval.splineJoins_bsplinePieces`), so their combinations are splines. Conversely, the pieces
 `Q_j` of a spline with `n ≤ j < n + r` have the same B-spline coefficient `c_n` in the coordinate
 `2^k x` (`Interval.bsplineCoef_comp_eq_of_splineJoins`), which makes the quasi-interpolant a
@@ -248,7 +248,7 @@ theorem splineScheme_isLinearScheme (r : ℕ) : (splineScheme p r).IsLinearSchem
 
 /-! ### B-splines on the dyadic grid -/
 
-/-- The pieces of the B-spline `N_r(2^k x - n)` on the dyadic intervals `I_{k,m}`:
+/-- The pieces of the B-spline `M_r(2^k x - n)` on the dyadic intervals `I_{k,m}`:
 `B_{m-n}(2^k x - n)` for `0 ≤ m - n ≤ r`, and `0` otherwise. -/
 noncomputable def bsplinePieces (r k : ℕ) (n : ℤ) (m : ℕ) : ℂ[X] :=
   if 0 ≤ (m : ℤ) - n ∧ (m : ℤ) - n ≤ r then
@@ -278,7 +278,7 @@ theorem X_sub_C_pow_comp_affine (r k : ℕ) (n : ℝ) (d : ℂ) :
   ring
 
 /-- **The B-splines have spline joins at every knot**: at the knot `m 2^(-k)`, `m ≥ 1`, the pieces
-of `N_r(2^k x - n)` jump by `(-1)^d C(r, d)/(r-1)! 2^(k(r-1)) (x - m 2^(-k))^(r-1)`, `d = m - n`. -/
+of `M_r(2^k x - n)` jump by `(-1)^d C(r, d)/(r-1)! 2^(k(r-1)) (x - m 2^(-k))^(r-1)`, `d = m - n`. -/
 theorem bsplinePieces_join {r : ℕ} (hr : 1 ≤ r) (k : ℕ) (n : ℤ) {m : ℕ} (hm : 0 < m) :
     ∃ c : ℂ, bsplinePieces r k n m - bsplinePieces r k n (m - 1) =
       C c * (X - C ((((m : ℝ) / 2 ^ k : ℝ)) : ℂ)) ^ (r - 1) := by
@@ -347,7 +347,7 @@ theorem bsplinePieces_join {r : ℕ} (hr : 1 ≤ r) (k : ℕ) (n : ℤ) {m : ℕ
 theorem splineJoins_bsplinePieces {r : ℕ} (hr : 1 ≤ r) (k : ℕ) (n : ℤ) :
     SplineJoins r k (bsplinePieces r k n) := fun _ hm _ => bsplinePieces_join hr k n hm
 
-/-- On `I_{k,m}` the pieces are the B-spline: `Q_m(x) = N_r(2^k x - n)`. -/
+/-- On `I_{k,m}` the pieces are the B-spline: `Q_m(x) = M_r(2^k x - n)`. -/
 theorem polyFun_bsplinePieces {r : ℕ} (hr : 1 ≤ r) (k : ℕ) (n : ℤ) {m : ℕ} {x : ℝ}
     (hx : x ∈ dyadicIco k m) : polyFun (bsplinePieces r k n m) x = bspline r (2 ^ k * x - n) := by
   rw [mem_dyadicIco] at hx

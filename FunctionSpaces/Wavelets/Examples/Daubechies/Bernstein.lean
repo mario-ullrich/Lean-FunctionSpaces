@@ -35,8 +35,8 @@ Mathlib's `fwdDiff h f` and `Δ_h^r = (fwdDiff h)^[r]` its `r`-fold iterate.
   `FunctionSpaces.Wavelets.Examples.Daubechies.Expansion` give
   `‖Δ_h^r a‖_p ≤ (2N + 2r)^(1 - 1/p) ‖Δ_{2^j h}^r φ‖_p 2^(j(1/2 - 1/p)) ‖λ‖_{ℓ_p}`
   `≤ C ‖Δ_{2^j h}^r φ‖_p ‖a‖_p`.
-* **Bernstein bounds.** A Bernstein bound of order `θ` is a bound `ω_r(φ, t)_p ≤ K t^θ` for
-  `0 < t ≤ 1` with a finite constant `K` (`Daubechies.BernsteinBound`). The regularity theorems
+* **Bernstein bounds.** A Bernstein bound of order `θ` is a bound `ω_r(φ, t)_p ≤ C' t^θ` for
+  `0 < t ≤ 1` with a finite constant `C'` (`Daubechies.BernsteinBound`). The regularity theorems
   for `φ` provide them: for `p ≤ 2` of every order `s < N - log₄ λ` under a growth bound
   `T^n 1 ≤ C λ^n` for the transfer operator (`Daubechies.bernsteinBound_of_le_two`), for `p ≥ 2`
   of the interpolated order `(2/p) s + (1 - 2/p) a` with a Hölder exponent `a` of `φ`
@@ -48,7 +48,7 @@ Mathlib's `fwdDiff h f` and `Δ_h^r = (fwdDiff h)^[r]` its `r`-fold iterate.
   approximant `a` of complexity `2^j` of the Daubechies scheme satisfies
   `ω_r(a, 2^(-k))_p ≤ C_B 2^(-(k-j)θ) ‖a‖_p` for all `k`, with `k - j` truncated at `0`
   (`Daubechies.inverse_daubechiesScheme`): for `k ≥ j` by the Bernstein inequality at `t = 2^(-k)`
-  and the bound `ω_r(φ, 2^(-(k-j)))_p ≤ K 2^(-(k-j)θ)`, for `k < j` by `ω_r(a, t)_p ≤ 2^r ‖a‖_p`.
+  and the bound `ω_r(φ, 2^(-(k-j)))_p ≤ C' 2^(-(k-j)θ)`, for `k < j` by `ω_r(a, t)_p ≤ 2^r ‖a‖_p`.
   This is the inverse inequality of `ApproximationScheme.ModulusData`.
 -/
 
@@ -226,7 +226,7 @@ end Lp
 /-! ### Bernstein bounds for the scaling function -/
 
 /-- **A Bernstein bound of order `θ`** for the scaling function `φ` in `L_p`, with differences
-of order `r`: there is a finite constant `K` with `ω_r(φ, t)_p ≤ K t^θ` for all `0 < t ≤ 1`.
+of order `r`: there is a finite constant `C'` with `ω_r(φ, t)_p ≤ C' t^θ` for all `0 < t ≤ 1`.
 It is a hypothesis on the mask; the regularity theorems for `φ` prove it
 (`Daubechies.bernsteinBound_of_le_two`, `Daubechies.bernsteinBound_interp`), for instance for
 `N = 2` and `N = 3` with `p ≤ 2` and for D4 with `p ≥ 2` (`Daubechies.bernsteinBound_order_two`,
@@ -267,7 +267,7 @@ theorem bernsteinBound_interp (hN : 2 ≤ N) {p : ℝ≥0∞} (hp2 : 2 ≤ p) {l
 /-- **Bernstein bounds for `p ≥ 2` from a Hölder estimate**: let `N ≥ 2`, `2 ≤ p ≤ ∞`, let
 `T^n 1 ≤ C λ^n` be a growth bound for the transfer operator (`Daubechies.TransferGrowth`), let
 `s ∈ ℝ` and an order `r ≥ 1` with `0 ≤ s ≤ r` and `s < N - log₄ λ`, and suppose
-`|φ(x) - φ(y)| ≤ K₀ |x - y|^a` for all `x, y ∈ ℝ`, with `a ≥ 0`. Then `φ` has a Bernstein bound
+`|φ(x) - φ(y)| ≤ C_H |x - y|^a` for all `x, y ∈ ℝ`, with `a ≥ 0`. Then `φ` has a Bernstein bound
 of order `θ = (2/p) s + (1 - 2/p) a` in `L_p` with differences of order `r`
 (`Daubechies.smoothnessModulus_scalingFun_interp_of_holder`). -/
 theorem bernsteinBound_interp_of_holder (hN : 2 ≤ N) {p : ℝ≥0∞} (hp2 : 2 ≤ p)
@@ -322,8 +322,8 @@ section Lp
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 /-- **The modulus of an element of `V_j` at the dyadic scales `2^(-k)`, `k ≥ j`**: let `N ≥ 2`,
-`1 ≤ p < ∞`, and let `ω_r(φ, t)_p ≤ K t^θ` for all `0 < t ≤ 1`. Then for all levels `j ≤ k` and
-every `a ∈ V_j` (`Daubechies.scalingSpace`), `ω_r(a, 2^(-k))_p ≤ C K 2^(-(k-j)θ) ‖a‖_p` with
+`1 ≤ p < ∞`, and let `ω_r(φ, t)_p ≤ C' t^θ` for all `0 < t ≤ 1`. Then for all levels `j ≤ k` and
+every `a ∈ V_j` (`Daubechies.scalingSpace`), `ω_r(a, 2^(-k))_p ≤ C C' 2^(-(k-j)θ) ‖a‖_p` with
 `C = Daubechies.daubechiesBernsteinConst m p r`. This is the Bernstein inequality
 `Daubechies.smoothnessModulus_mem_scalingSpace_le` at `t = 2^(-k)`, where
 `2^j t = 2^(-(k-j)) ∈ (0, 1]`. -/

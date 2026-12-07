@@ -30,8 +30,8 @@ and McLean (Chapter 3), and are Hilbert spaces as well.
   for bounded `Ω` (Rellich's theorem, `Rd.isCompactOperator_restrictL2`); `U|_Ω = u` whenever
   `U ∈ H^1(V)` agrees with `u ∈ H^1(Ω)` on `Ω` (`Rd.restrictProj_eq_of_ae_eq`).
 * **Restrictions through the `L_2` functions**: for `s ≥ 0`, `U|_Ω` is determined by the `L_2`
-  function `ι_s U` (`Rd.sobolevToL2`) on `Ω` (`Rd.restrictProj_eq_restrictProj_of_ae_eq`,
-  `Rd.restrictProj_eq_of_sobolevToL2_ae_eq`), and `ι_s(U|_Ω) = ι_s U` almost everywhere on `Ω`
+  function `𝓛_s U` (`Rd.sobolevToL2`) on `Ω` (`Rd.restrictProj_eq_restrictProj_of_ae_eq`,
+  `Rd.restrictProj_eq_of_sobolevToL2_ae_eq`), and `𝓛_s(U|_Ω) = 𝓛_s U` almost everywhere on `Ω`
   (`Rd.sobolevToL2_restrictProj_ae_eq`).
 * **Weak derivatives**: the `L_2` function of `U ∈ H^1(V)` lies in `W^1_2(V)` and in `W^1_2(Ω)`
   for every open `Ω` (`Rd.memSobolevW_toL2`, `Rd.memWeakSobolev_toL2`), every function of
@@ -54,8 +54,8 @@ and McLean (Chapter 3), and are Hilbert spaces as well.
 * **Schwartz functions are dense**: the Schwartz functions form a dense subspace of every
   `H^s(V)` (`Rd.ofSchwartz`, a continuous linear map, `Rd.denseRange_ofSchwartz`), and so do the
   compactly supported ones (`Rd.dense_ofSchwartz_hasCompactSupport`).
-* **Differences in `H^1(V)`**: `‖Δ_v ι U‖_2 ≤ 2π ‖v‖ ‖U‖` (`Rd.norm_fwdDiffL2_toL2_le`), first
-  for Schwartz functions, then by density; hence `ω_r(ι U, 2^(-k))_2 ≤ 2^(r-1) 2π 2^(-k) ‖U‖`
+* **Differences in `H^1(V)`**: `‖Δ_v 𝓛 U‖_2 ≤ 2π ‖v‖ ‖U‖` (`Rd.norm_fwdDiffL2_toL2_le`), first
+  for Schwartz functions, then by density; hence `ω_r(𝓛 U, 2^(-k))_2 ≤ 2^(r-1) 2π 2^(-k) ‖U‖`
   for `r ≥ 1` (`Rd.lpModulus_toL2_le`).
 * **`H̃^s(Ω)` and `H^s_0(Ω)`**: every test function of `Ω` lies in every `H^s(V)` (`Rd.ofTest`),
   and every Schwartz function with compact support in `Ω` lies in the span of the test functions
@@ -66,7 +66,7 @@ and McLean (Chapter 3), and are Hilbert spaces as well.
   and inside `H^1(V)` the two are the same subspace (`Rd.tildeSpace_one_le_orthogonal`,
   `Rd.coe_tildeEquivZeroBoundary_symm_apply`). For `s ≥ 0` the `L_2` functions of the elements
   of `H̃^s(Ω)` vanish outside `Ω` (`Rd.sobolevToL2_ae_eq_zero_of_mem_tildeSpace`, and
-  `Rd.toL2_ae_eq_zero_of_mem_tildeSpace` for `s = 1`), so `ι_s U = 1_Ω ι_s(U + W)` for
+  `Rd.toL2_ae_eq_zero_of_mem_tildeSpace` for `s = 1`), so `𝓛_s U = 1_Ω 𝓛_s(U + W)` for
   `U ∈ H̃^s(Ω)` and `W` vanishing on `Ω` (`Rd.sobolevToL2_eq_indicatorLp_add`). On the whole
   space, `H̃^s(V) = H^s(V)` (`Rd.tildeSpace_top`).
 -/
@@ -137,8 +137,8 @@ theorem isClosed_vanishOn (s : ℝ) (Ω : Opens V) : IsClosed (vanishOn s Ω : S
 instance completeSpace_vanishOn (s : ℝ) (Ω : Opens V) : CompleteSpace (vanishOn s Ω) :=
   (isClosed_vanishOn s Ω).completeSpace_coe
 
-/-- For `s ≥ 0`, `U ∈ H^s(V)` and a real test function `φ` of `Ω`, `U(φ) = ∫ φ · ι_s U`, the
-integral of `φ` against the `L_2` function `ι_s U` of `U`
+/-- For `s ≥ 0`, `U ∈ H^s(V)` and a real test function `φ` of `Ω`, `U(φ) = ∫ φ · 𝓛_s U`, the
+integral of `φ` against the `L_2` function `𝓛_s U` of `U`
 (`Rd.toTemperedDistribution_sobolevToL2`). -/
 theorem toDistr_testSchwartz_eq_integral_sobolevToL2 {s : ℝ} (hs : 0 ≤ s) {Ω : Opens V}
     (U : H^{s}(V)) (φ : 𝓓(Ω, ℝ)) :
@@ -154,8 +154,8 @@ theorem toDistr_testSchwartz_eq_integral {Ω : Opens V} (U : H^{1}(V)) (φ : �
   rw [toDistr_testSchwartz_eq_integral_sobolevToL2 zero_le_one, sobolevToL2_one]
 
 /-- **Vanishing on `Ω` for `s ≥ 0`**: `U ∈ H^s(V)` vanishes on the open set `Ω` iff its `L_2`
-function `ι_s U` (`Rd.sobolevToL2`) vanishes almost everywhere on `Ω`. `⇐`: the integrand
-`φ · ι_s U` vanishes almost everywhere; `⇒`: a locally integrable function on `Ω` with vanishing
+function `𝓛_s U` (`Rd.sobolevToL2`) vanishes almost everywhere on `Ω`. `⇐`: the integrand
+`φ · 𝓛_s U` vanishes almost everywhere; `⇒`: a locally integrable function on `Ω` with vanishing
 integrals against all smooth compactly supported real functions in `Ω` vanishes almost everywhere
 on `Ω` (Mathlib's `IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero`). -/
 theorem mem_vanishOn_iff_sobolevToL2 {s : ℝ} (hs : 0 ≤ s) {Ω : Opens V} (U : H^{s}(V)) :
@@ -328,7 +328,7 @@ theorem restrictL2_restrictProj (U : H^{1}(V)) :
 
 /-- **The restriction of an element that agrees with `u` on `Ω`**: if `U ∈ H^1(V)` and
 `u ∈ H^1(Ω)` agree almost everywhere on `Ω`, then `U|_Ω = u`, since both have the restriction
-`(ι U)|_Ω` in `L_2(Ω)` (`Rd.restrictL2_restrictProj`, `Rd.restrictL2_eq_iff_ae_eq`) and
+`(𝓛 U)|_Ω` in `L_2(Ω)` (`Rd.restrictL2_restrictProj`, `Rd.restrictL2_eq_iff_ae_eq`) and
 `u ↦ u|_Ω` is injective (`Rd.restrictL2_injective`). -/
 theorem restrictProj_eq_of_ae_eq {U : H^{1}(V)} {u : RestrictionSpace 1 Ω}
     (h : (toL2 U : V → ℂ) =ᵐ[volume.restrict (Ω : Set V)] toL2 (u : H^{1}(V))) :
@@ -349,7 +349,7 @@ theorem isCompactOperator_restrictL2 (hΩ : Bornology.IsBounded (Ω : Set V)) :
 /-! ### Restrictions through the `L_2` functions -/
 
 /-- **Restrictions are determined by the `L_2` functions on `Ω`**: for `s ≥ 0`, an open `Ω` and
-`U, U' ∈ H^s(V)` with `ι_s U = ι_s U'` almost everywhere on `Ω`, `U|_Ω = U'|_Ω`, since `U - U'`
+`U, U' ∈ H^s(V)` with `𝓛_s U = 𝓛_s U'` almost everywhere on `Ω`, `U|_Ω = U'|_Ω`, since `U - U'`
 vanishes on `Ω` (`Rd.mem_vanishOn_iff_sobolevToL2`), the kernel of the restriction
 (`Rd.restrictProj_eq_zero_iff`). -/
 theorem restrictProj_eq_restrictProj_of_ae_eq (hs : 0 ≤ s) {U U' : H^{s}(V)}
@@ -364,7 +364,7 @@ theorem restrictProj_eq_restrictProj_of_ae_eq (hs : 0 ≤ s) {U U' : H^{s}(V)}
   rwa [map_sub, sub_eq_zero] at h0
 
 /-- **An element of `H^s(Ω)` is the restriction of every element with the same `L_2` function on
-`Ω`**: for `s ≥ 0`, `U ∈ H^s(V)` and `u ∈ H^s(Ω)` with `ι_s U = ι_s u` almost everywhere on `Ω`,
+`Ω`**: for `s ≥ 0`, `U ∈ H^s(V)` and `u ∈ H^s(Ω)` with `𝓛_s U = 𝓛_s u` almost everywhere on `Ω`,
 `U|_Ω = u` (`Rd.restrictProj_eq_restrictProj_of_ae_eq`, `Rd.restrictProj_coe`). At `s = 1` this is
 `Rd.restrictProj_eq_of_ae_eq`. -/
 theorem restrictProj_eq_of_sobolevToL2_ae_eq (hs : 0 ≤ s) {U : H^{s}(V)}
@@ -375,7 +375,7 @@ theorem restrictProj_eq_of_sobolevToL2_ae_eq (hs : 0 ≤ s) {U : H^{s}(V)}
   (restrictProj_eq_restrictProj_of_ae_eq hs h).trans (restrictProj_coe u)
 
 /-- **A restriction has the same `L_2` function on `Ω`**: for `s ≥ 0`, an open `Ω` and
-`U ∈ H^s(V)`, `ι_s(U|_Ω) = ι_s U` almost everywhere on `Ω`, since `U - U|_Ω` vanishes on `Ω`
+`U ∈ H^s(V)`, `𝓛_s(U|_Ω) = 𝓛_s U` almost everywhere on `Ω`, since `U - U|_Ω` vanishes on `Ω`
 (`Rd.sub_restrictProj_mem`, `Rd.mem_vanishOn_iff_sobolevToL2`). -/
 theorem sobolevToL2_restrictProj_ae_eq (hs : 0 ≤ s) (U : H^{s}(V)) :
     (sobolevToL2 hs (restrictProj s Ω U : H^{s}(V)) : V → ℂ) =ᵐ[volume.restrict (Ω : Set V)]
@@ -755,7 +755,7 @@ theorem tildeSpace_top : tildeSpace s (⊤ : Opens V) = ⊤ := by
 
 /-! ### Differences in `H^1(V)` -/
 
-/-- **Differences in `H^1(V)`**: `‖Δ_v ι U‖_2 ≤ 2π ‖v‖ ‖U‖` for every `U ∈ H^1(V)`, with the
+/-- **Differences in `H^1(V)`**: `‖Δ_v 𝓛 U‖_2 ≤ 2π ‖v‖ ‖U‖` for every `U ∈ H^1(V)`, with the
 difference operator `Δ_v` on `L_2(V)` (`Rd.fwdDiffL2`). For a Schwartz function `G` this is
 `‖Δ_v G‖_2 ≤ ‖∂_v G‖_2 ≤ 2π ‖v‖ ‖G‖_{H^1}` (`Rd.enorm_fwdDiffL2_toLp_le`,
 `Rd.norm_weakDerivL2_le`); both sides are continuous in `U`, and the Schwartz functions are dense
@@ -774,7 +774,7 @@ theorem norm_fwdDiffL2_toL2_le (v : V) (U : H^{1}(V)) :
       (mul_le_mul_of_nonneg_right (norm_weakDerivL2_le v) (norm_nonneg _))
   exact h1.trans h2
 
-/-- **The first-order modulus in `H^1(V)`**: `ω_1(ι U, 2^(-k))_2 ≤ 2π 2^(-k) ‖U‖` for every
+/-- **The first-order modulus in `H^1(V)`**: `ω_1(𝓛 U, 2^(-k))_2 ≤ 2π 2^(-k) ‖U‖` for every
 `U ∈ H^1(V)` (`Rd.norm_fwdDiffL2_toL2_le`, and `ENNReal.ofReal_one_div_two_pow_pow` for the
 scale `2^(-k)`). -/
 theorem lpModulus_one_toL2_le (U : H^{1}(V)) (k : ℕ) :
@@ -790,7 +790,7 @@ theorem lpModulus_one_toL2_le (U : H^{1}(V)) (k : ℕ) :
   gcongr
 
 /-- **The modulus of an `H^1(V)` function**: for every order `r ≥ 1`,
-`ω_r(ι U, 2^(-k))_2 ≤ 2^(r-1) 2π 2^(-k) ‖U‖` for `U ∈ H^1(V)`
+`ω_r(𝓛 U, 2^(-k))_2 ≤ 2^(r-1) 2π 2^(-k) ‖U‖` for `U ∈ H^1(V)`
 (`Rd.lpModulus_one_toL2_le` and `ω_{1+l} ≤ 2^l ω_1`, `Rd.lpModulus_add_order_le`). -/
 theorem lpModulus_toL2_le {r : ℕ} (hr : 1 ≤ r) (U : H^{1}(V)) (k : ℕ) :
     lpModulus 2 r (toL2 U) k ≤
@@ -867,7 +867,7 @@ theorem exists_schwartz_of_mem_testSpan {U : H^{s}(V)} (hU : U ∈ testSpan s Ω
     exact ⟨c • w, hs.trans hw, by rw [BesselPotentialSpace.toDistr_smul, hxw, map_smul]⟩
 
 /-- **Elements of the span of the test functions vanish near the complement of `Ω`**: for
-`s ≥ 0` and `U ∈ T^s(Ω)`, the `L_2` function `ι_s U` vanishes almost everywhere on an open set
+`s ≥ 0` and `U ∈ T^s(Ω)`, the `L_2` function `𝓛_s U` vanishes almost everywhere on an open set
 containing `V \ Ω`, the complement of the closed support of the Schwartz function of `U`
 (`Rd.exists_schwartz_of_mem_testSpan`, `Rd.sobolevToL2_eq_of_toDistr_eq`). -/
 theorem exists_opens_sobolevToL2_ae_eq_zero (hs : 0 ≤ s) {U : H^{s}(V)}
@@ -885,8 +885,8 @@ theorem exists_opens_sobolevToL2_ae_eq_zero (hs : 0 ≤ s) {U : H^{s}(V)}
   exact image_eq_zero_of_notMem_tsupport hxO
 
 /-- **The elements of `H̃^s(Ω)` vanish outside `Ω`**: for `s ≥ 0`, every open `Ω` and
-`U ∈ H̃^s(Ω)`, the `L_2` function `ι_s U` vanishes almost everywhere outside `Ω`. The `U` with
-this property form the kernel of `U ↦ (ι_s U)|_{V \ Ω}`, a closed subspace containing `T^s(Ω)`
+`U ∈ H̃^s(Ω)`, the `L_2` function `𝓛_s U` vanishes almost everywhere outside `Ω`. The `U` with
+this property form the kernel of `U ↦ (𝓛_s U)|_{V \ Ω}`, a closed subspace containing `T^s(Ω)`
 (`Rd.exists_opens_sobolevToL2_ae_eq_zero`). -/
 theorem sobolevToL2_ae_eq_zero_of_mem_tildeSpace (hs : 0 ≤ s) {U : H^{s}(V)}
     (hU : U ∈ tildeSpace s Ω) : ∀ᵐ x ∂volume, x ∉ (Ω : Set V) → sobolevToL2 hs U x = 0 := by
@@ -909,8 +909,8 @@ theorem sobolevToL2_ae_eq_zero_of_mem_tildeSpace (hs : 0 ≤ s) {U : H^{s}(V)}
 
 open Set in
 /-- **Test functions as cut-offs of their extensions**: for `s ≥ 0`, an open `Ω`, `U ∈ H̃^s(Ω)`
-and `W` vanishing on `Ω`, `ι_s U = 1_Ω ι_s(U + W)`, since `ι_s U = 0` almost everywhere outside `Ω`
-(`Rd.sobolevToL2_ae_eq_zero_of_mem_tildeSpace`) and `ι_s W = 0` almost everywhere on `Ω`
+and `W` vanishing on `Ω`, `𝓛_s U = 1_Ω 𝓛_s(U + W)`, since `𝓛_s U = 0` almost everywhere outside `Ω`
+(`Rd.sobolevToL2_ae_eq_zero_of_mem_tildeSpace`) and `𝓛_s W = 0` almost everywhere on `Ω`
 (`Rd.mem_vanishOn_iff_sobolevToL2`). -/
 theorem sobolevToL2_eq_indicatorLp_add (hs : 0 ≤ s) {U W : H^{s}(V)}
     (hU : U ∈ tildeSpace s Ω) (hW : W ∈ vanishOn s Ω) :

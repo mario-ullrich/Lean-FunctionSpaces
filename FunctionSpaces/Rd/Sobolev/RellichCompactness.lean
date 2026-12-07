@@ -30,14 +30,14 @@ gradients and `‖f_n‖_2² + ∑_i ‖∂_{e_i} f_n‖_2² ≤ M²`
 * **`H^1(V)` in `L_2(V)`**: an element `F` of `H^{1,2}(V, ℂ)` is the `L_2` function
   `𝓕⁻(⟨ξ⟩⁻¹ 𝓕(J_1 F))` (`Rd.toL2`, `Rd.toTemperedDistribution_toL2`), which determines `F`
   (`Rd.toL2_injective`), and `‖F‖_2 ≤ ‖F‖_{H^1}` (`Rd.norm_toL2_le`).
-* **Fourier truncation**: cutting `𝓕F` off to the ball `|ξ| ≤ K` changes `F` by at most
-  `K⁻¹ ‖F‖_{H^1}` in `L_2(V)`, since `⟨ξ⟩⁻¹ ≤ K⁻¹` outside the ball
+* **Fourier truncation**: cutting `𝓕F` off to the ball `|ξ| ≤ R` changes `F` by at most
+  `R⁻¹ ‖F‖_{H^1}` in `L_2(V)`, since `⟨ξ⟩⁻¹ ≤ R⁻¹` outside the ball
   (`Rd.norm_toL2_sub_truncL2_le`), so the truncations converge in operator norm
   (`Rd.tendsto_truncL2`).
-* **Band-limited functions**: for `h ∈ L_2(V)` the cut-off `1_{B_K} h` to the ball
-  `B_K = {|ξ| ≤ K}` is integrable (`Rd.integrable_indicator_closedBall`), and its inverse Fourier
-  integral is bounded by `|B_K|^{1/2} ‖h‖_2` and Lipschitz with constant
-  `2π max(K, 0) |B_K|^{1/2} ‖h‖_2` on `V` (`Rd.norm_fourierInv_indicator_le`,
+* **Band-limited functions**: for `h ∈ L_2(V)` the cut-off `1_{B_R} h` to the ball
+  `B_R = {|ξ| ≤ R}` is integrable (`Rd.integrable_indicator_closedBall`), and its inverse Fourier
+  integral is bounded by `|B_R|^{1/2} ‖h‖_2` and Lipschitz with constant
+  `2π max(R, 0) |B_R|^{1/2} ‖h‖_2` on `V` (`Rd.norm_fourierInv_indicator_le`,
   `Rd.lipschitzWith_fourierInv_indicator`).
 * **Compactness of the truncations**: by the Arzelà–Ascoli theorem on the compact closure of `Ω`
   (`Rd.totallyBounded_setOf_lipschitzWith`), the truncated operators restricted to `Ω` are
@@ -93,7 +93,7 @@ theorem besselWeight_neg_one_le_one (ξ : V) : besselWeight (-1) ξ ≤ 1 :=
   Real.rpow_le_one_of_one_le_of_nonpos (le_add_of_nonneg_right (sq_nonneg _)) (by norm_num)
 
 omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-/-- `⟨ξ⟩⁻¹ ≤ K⁻¹` for `|ξ| ≥ K > 0`, since `|ξ| ≤ ⟨ξ⟩`. -/
+/-- `⟨ξ⟩⁻¹ ≤ R⁻¹` for `|ξ| ≥ R > 0`, since `|ξ| ≤ ⟨ξ⟩`. -/
 theorem besselWeight_neg_one_le_inv {K : ℝ} (hK : 0 < K) {ξ : V} (hξ : K ≤ ‖ξ‖) :
     besselWeight (-1) ξ ≤ K⁻¹ := by
   rw [besselWeight_neg_one_eq_inv]
@@ -205,22 +205,22 @@ theorem norm_toL2_le (F : H^{1, 2}(V, ℂ)) : ‖toL2 F‖ ≤ ‖F‖ := by
 
 /-! ### Truncation in frequency -/
 
-/-- **The frequency truncation**: `truncL2 K F = 𝓕⁻(1_{B_K} 𝓕(toL2 F))`, the part of `F` with
-frequencies in the closed ball `B_K = {|ξ| ≤ K}`, where `1_{B_K}` acts by the project's
+/-- **The frequency truncation**: `truncL2 R F = 𝓕⁻(1_{B_R} 𝓕(toL2 F))`, the part of `F` with
+frequencies in the closed ball `B_R = {|ξ| ≤ R}`, where `1_{B_R}` acts by the project's
 `Rd.indicatorLp`. -/
 noncomputable def truncL2 (K : ℝ) : H^{1, 2}(V, ℂ) →L[ℂ] Lp ℂ 2 (volume : Measure V) :=
   FourierTransform.fourierInvCLM ℂ (Lp ℂ 2 (volume : Measure V)) ∘L
     indicatorLp (measurableSet_closedBall (x := (0 : V)) (ε := K)) ∘L
     FourierTransform.fourierCLM ℂ (Lp ℂ 2 (volume : Measure V)) ∘L toL2
 
-/-- `truncL2 K F = 𝓕⁻(1_{B_K} 𝓕(toL2 F))`. -/
+/-- `truncL2 R F = 𝓕⁻(1_{B_R} 𝓕(toL2 F))`. -/
 theorem truncL2_apply (K : ℝ) (F : H^{1, 2}(V, ℂ)) :
     truncL2 K F = 𝓕⁻ (indicatorLp (measurableSet_closedBall (x := (0 : V)) (ε := K))
       (𝓕 (toL2 F))) := rfl
 
-/-- **The truncation error**: for `K > 0` and `F ∈ H^1(V)`,
-`‖toL2 F - truncL2 K F‖_2 ≤ K⁻¹ ‖F‖_{H^1}`. By Plancherel the left side is the `L_2` norm of
-`1_{|ξ| > K} ⟨ξ⟩⁻¹ 𝓕(J_1 F)`, and `⟨ξ⟩⁻¹ ≤ K⁻¹` for `|ξ| > K`. -/
+/-- **The truncation error**: for `R > 0` and `F ∈ H^1(V)`,
+`‖toL2 F - truncL2 R F‖_2 ≤ R⁻¹ ‖F‖_{H^1}`. By Plancherel the left side is the `L_2` norm of
+`1_{|ξ| > R} ⟨ξ⟩⁻¹ 𝓕(J_1 F)`, and `⟨ξ⟩⁻¹ ≤ R⁻¹` for `|ξ| > R`. -/
 theorem norm_toL2_sub_truncL2_apply_le {K : ℝ} (hK : 0 < K) (F : H^{1, 2}(V, ℂ)) :
     ‖toL2 F - truncL2 K F‖ ≤ K⁻¹ * ‖F‖ := by
   have hB := measurableSet_closedBall (x := (0 : V)) (ε := K)
@@ -241,13 +241,13 @@ theorem norm_toL2_sub_truncL2_apply_le {K : ℝ} (hK : 0 < K) (F : H^{1, 2}(V, �
     rw [mem_closedBall, dist_zero_right, not_le] at hξ
     exact besselWeight_neg_one_le_inv hK hξ.le
 
-/-- **The truncations approximate in operator norm**: `‖toL2 - truncL2 K‖ ≤ K⁻¹` for `K > 0`. -/
+/-- **The truncations approximate in operator norm**: `‖toL2 - truncL2 R‖ ≤ R⁻¹` for `R > 0`. -/
 theorem norm_toL2_sub_truncL2_le {K : ℝ} (hK : 0 < K) :
     ‖(toL2 : H^{1, 2}(V, ℂ) →L[ℂ] Lp ℂ 2 (volume : Measure V)) - truncL2 K‖ ≤ K⁻¹ :=
   ContinuousLinearMap.opNorm_le_bound _ (inv_nonneg.2 hK.le) fun F =>
     norm_toL2_sub_truncL2_apply_le hK F
 
-/-- **The truncations converge to `toL2`** in operator norm as `K → ∞`. -/
+/-- **The truncations converge to `toL2`** in operator norm as `R → ∞`. -/
 theorem tendsto_truncL2 :
     Tendsto (fun K : ℝ => (truncL2 K : H^{1, 2}(V, ℂ) →L[ℂ] Lp ℂ 2 (volume : Measure V))) atTop
       (𝓝 toL2) := by
@@ -260,16 +260,16 @@ theorem tendsto_truncL2 :
 /-! ### Band-limited functions are bounded and Lipschitz -/
 
 variable (V) in
-/-- The constant `|B_K|^{1/2}`, the square root of the volume of the closed ball
-`B_K = {|ξ| ≤ K}` in `V`: by Cauchy–Schwarz, `∫_{B_K} |h| ≤ |B_K|^{1/2} ‖h‖_2`. -/
+/-- The constant `|B_R|^{1/2}`, the square root of the volume of the closed ball
+`B_R = {|ξ| ≤ R}` in `V`: by Cauchy–Schwarz, `∫_{B_R} |h| ≤ |B_R|^{1/2} ‖h‖_2`. -/
 noncomputable def ballVolumeSqrt (K : ℝ) : ℝ :=
   (volume (closedBall (0 : V) K)).toReal ^ (1 / 2 : ℝ)
 
-/-- `|B_K|^{1/2} ≥ 0`. -/
+/-- `|B_R|^{1/2} ≥ 0`. -/
 theorem ballVolumeSqrt_nonneg (K : ℝ) : 0 ≤ ballVolumeSqrt V K :=
   Real.rpow_nonneg ENNReal.toReal_nonneg _
 
-/-- **Cauchy–Schwarz on a ball**: for `h ∈ L_2(V)`, `∫_{B_K} |h| ≤ |B_K|^{1/2} ‖h‖_2`, in
+/-- **Cauchy–Schwarz on a ball**: for `h ∈ L_2(V)`, `∫_{B_R} |h| ≤ |B_R|^{1/2} ‖h‖_2`, in
 `ℝ≥0∞` (Mathlib's `eLpNorm_le_eLpNorm_mul_rpow_measure_univ` on the ball). -/
 theorem eLpNorm_one_indicator_closedBall_le (h : Lp ℂ 2 (volume : Measure V)) (K : ℝ) :
     eLpNorm ((closedBall (0 : V) K).indicator h) 1 volume ≤
@@ -290,7 +290,7 @@ theorem integrable_indicator_closedBall (h : Lp ℂ 2 (volume : Measure V)) (K :
   refine (eLpNorm_one_indicator_closedBall_le h K).trans_lt (ENNReal.mul_lt_top ?_ eNorm_lt_top)
   exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) measure_closedBall_lt_top.ne
 
-/-- **Cauchy–Schwarz on a ball**, in `ℝ`: `∫ |1_{B_K} h| ≤ |B_K|^{1/2} ‖h‖_2` for `h ∈ L_2(V)`. -/
+/-- **Cauchy–Schwarz on a ball**, in `ℝ`: `∫ |1_{B_R} h| ≤ |B_R|^{1/2} ‖h‖_2` for `h ∈ L_2(V)`. -/
 theorem integral_norm_indicator_closedBall_le (h : Lp ℂ 2 (volume : Measure V)) (K : ℝ) :
     ∫ ξ, ‖(closedBall (0 : V) K).indicator h ξ‖ ≤ ballVolumeSqrt V K * ‖h‖ := by
   have hfin : volume (closedBall (0 : V) K) ^ (1 / 2 : ℝ) * ‖h‖ₑ ≠ ∞ :=
@@ -303,13 +303,13 @@ theorem integral_norm_indicator_closedBall_le (h : Lp ℂ 2 (volume : Measure V)
   rw [ENNReal.toReal_mul, ← ENNReal.toReal_rpow, toReal_eNorm, ballVolumeSqrt]
 
 /-- **Band-limited functions are bounded**: for `h ∈ L_2(V)` and every `x`,
-`|𝓕⁻(1_{B_K} h)(x)| ≤ |B_K|^{1/2} ‖h‖_2`. -/
+`|𝓕⁻(1_{B_R} h)(x)| ≤ |B_R|^{1/2} ‖h‖_2`. -/
 theorem norm_fourierInv_indicator_le (h : Lp ℂ 2 (volume : Measure V)) (K : ℝ) (x : V) :
     ‖𝓕⁻ ((closedBall (0 : V) K).indicator h) x‖ ≤ ballVolumeSqrt V K * ‖h‖ :=
   (norm_fourierInv_le_integral_norm _ x).trans (integral_norm_indicator_closedBall_le h K)
 
 /-- **Band-limited functions are Lipschitz**, with explicit constant: for `h ∈ L_2(V)`, the
-function `𝓕⁻(1_{B_K} h)` is Lipschitz on `V` with constant `2π max(K, 0) |B_K|^{1/2} ‖h‖_2`
+function `𝓕⁻(1_{B_R} h)` is Lipschitz on `V` with constant `2π max(R, 0) |B_R|^{1/2} ‖h‖_2`
 (`Rd.norm_fourierInv_sub_le` and Cauchy–Schwarz on the ball). -/
 theorem lipschitzWith_fourierInv_indicator (h : Lp ℂ 2 (volume : Measure V)) (K : ℝ) :
     LipschitzWith (2 * π * max K 0 * ballVolumeSqrt V K * ‖h‖).toNNReal
@@ -426,9 +426,9 @@ theorem lipschitzWith_closureToLp (hΩ : Bornology.IsBounded Ω) :
 
 /-! ### Rellich's theorem -/
 
-/-- **The truncation as an inverse Fourier integral**: `truncL2 K F` agrees almost everywhere with
-the pointwise inverse Fourier integral `x ↦ ∫ e^(2πi⟪ξ, x⟫) 1_{B_K}(ξ) 𝓕(toL2 F)(ξ) dξ`, since
-`1_{B_K} 𝓕(toL2 F)` is integrable (`Rd.integrable_indicator_closedBall`,
+/-- **The truncation as an inverse Fourier integral**: `truncL2 R F` agrees almost everywhere with
+the pointwise inverse Fourier integral `x ↦ ∫ e^(2πi⟪ξ, x⟫) 1_{B_R}(ξ) 𝓕(toL2 F)(ξ) dξ`, since
+`1_{B_R} 𝓕(toL2 F)` is integrable (`Rd.integrable_indicator_closedBall`,
 `Rd.fourierInv_Lp_ae_eq_of_integrable`). -/
 theorem truncL2_ae_eq_fourierInv_indicator (K : ℝ) (F : H^{1, 2}(V, ℂ)) :
     (truncL2 K F : V → ℂ) =ᵐ[volume]
@@ -439,9 +439,9 @@ theorem truncL2_ae_eq_fourierInv_indicator (K : ℝ) (F : H^{1, 2}(V, ℂ)) :
   exact Real.fourierInv_congr_ae (indicatorLp_apply_ae _ _) x
 
 /-- **The truncations restricted to `Ω` are band-limited functions**: for `‖F‖_{H^1} ≤ 1`, the
-restriction of `truncL2 K F` to a bounded set `Ω` is (the class of) a bounded continuous function
-on `closure Ω` with `|g| ≤ |B_K|^{1/2}` that is Lipschitz with constant
-`2π max(K, 0) |B_K|^{1/2}`: the function `𝓕⁻(1_{B_K} 𝓕(toL2 F))`
+restriction of `truncL2 R F` to a bounded set `Ω` is (the class of) a bounded continuous function
+on `closure Ω` with `|g| ≤ |B_R|^{1/2}` that is Lipschitz with constant
+`2π max(R, 0) |B_R|^{1/2}`: the function `𝓕⁻(1_{B_R} 𝓕(toL2 F))`
 (`Rd.truncL2_ae_eq_fourierInv_indicator`, `Rd.norm_fourierInv_indicator_le`,
 `Rd.lipschitzWith_fourierInv_indicator`), since `‖𝓕(toL2 F)‖_2 ≤ ‖F‖_{H^1} ≤ 1`. -/
 theorem restr_truncL2_mem_closureToLp_image (hΩ : Bornology.IsBounded Ω) (K : ℝ)
@@ -477,7 +477,7 @@ theorem restr_truncL2_mem_closureToLp_image (hΩ : Bornology.IsBounded Ω) (K : 
     rfl
 
 /-- **The truncated operators are compact on bounded sets**: for bounded `Ω ⊆ V` and every
-`K`, `F ↦ (truncL2 K F)|_Ω` is a compact operator from `H^1(V)` to `L_2(Ω)`. The image of the
+`R`, `F ↦ (truncL2 R F)|_Ω` is a compact operator from `H^1(V)` to `L_2(Ω)`. The image of the
 unit ball lies in the image, under the Lipschitz map `Rd.closureToLp`, of a set of uniformly
 bounded and uniformly Lipschitz functions on the compact set `closure Ω`
 (`Rd.restr_truncL2_mem_closureToLp_image`), which is totally bounded by Arzelà–Ascoli
@@ -498,8 +498,8 @@ theorem isCompactOperator_restr_truncL2 (hΩ : Bornology.IsBounded Ω) (K : ℝ)
 
 /-- **Rellich's theorem**: for every bounded set `Ω ⊆ V`, the restriction
 `F ↦ F|_Ω` from Mathlib's Sobolev space `H^1(V) = H^{1,2}(V, ℂ)` to `L_2(Ω)` is a compact
-operator. It is the operator-norm limit of the compact operators `F ↦ (truncL2 K F)|_Ω` as
-`K → ∞` (`Rd.tendsto_truncL2`, `Rd.isCompactOperator_restr_truncL2`, Mathlib's
+operator. It is the operator-norm limit of the compact operators `F ↦ (truncL2 R F)|_Ω` as
+`R → ∞` (`Rd.tendsto_truncL2`, `Rd.isCompactOperator_restr_truncL2`, Mathlib's
 `isCompactOperator_of_tendsto`). -/
 theorem isCompactOperator_restr_toL2 (hΩ : Bornology.IsBounded Ω) :
     IsCompactOperator (LpToLpRestrictCLM V ℂ ℂ volume 2 Ω ∘L

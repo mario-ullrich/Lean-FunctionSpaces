@@ -109,8 +109,8 @@ theorem sobolevGridNorm_lt_top_iff [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ ∞)
 /-! ### The grid norm between two Besov quasi-norms -/
 
 variable (V p) in
-/-- The constant `2 (1 - 2^{-m})⁻¹ (‖Φ‖_1 + 2^m ∑_α K_α)` of the bound of the Besov quasi-norm of
-`B^m_{p,max(p,2)}` by the grid norm, with `K_α = Rd.sobolevToTLConst V p α`. -/
+/-- The constant `2 (1 - 2^{-m})⁻¹ (‖Φ‖_1 + 2^m ∑_α C̃_α)` of the bound of the Besov quasi-norm of
+`B^m_{p,max(p,2)}` by the grid norm, with `C̃_α = Rd.sobolevToTLConst V p α`. -/
 noncomputable def approxSobolevGridConst (m : ℕ) : ℝ≥0∞ :=
   2 * (1 - (2 : ℝ≥0∞) ^ (-(m : ℝ)))⁻¹ *
     (eLpNorm (lpKernel (V := V)) 1 volume + 2 ^ m * ∑ i : Fin m → Fin (finrank ℝ V),

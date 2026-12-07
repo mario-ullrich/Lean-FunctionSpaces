@@ -63,9 +63,9 @@ variable {s : ℝ} {Ω : Opens V}
 
 /-- **Restriction is injective on `H̃^s(Ω)` for `s ≥ 0`**, for every open `Ω` (Hewett and Moiola,
 Lemma 2.2(iii)): if `U ∈ H̃^s(Ω)` and `U|_Ω = 0`, then `U = 0`. Indeed `U` vanishes on `Ω`
-(`Rd.restrictProj_eq_zero_iff`), so `ι_s U = 0` almost everywhere on `Ω`
+(`Rd.restrictProj_eq_zero_iff`), so `𝓛_s U = 0` almost everywhere on `Ω`
 (`Rd.mem_vanishOn_iff_sobolevToL2`), and almost everywhere outside `Ω`
-(`Rd.sobolevToL2_ae_eq_zero_of_mem_tildeSpace`); `ι_s` is injective
+(`Rd.sobolevToL2_ae_eq_zero_of_mem_tildeSpace`); `𝓛_s` is injective
 (`Rd.sobolevToL2_injective`). -/
 theorem eq_zero_of_mem_tildeSpace_of_restrictProj_eq_zero (hs : 0 ≤ s) {U : H^{s}(V)}
     (hU : U ∈ tildeSpace s Ω) (h0 : restrictProj s Ω U = 0) : U = 0 := by
@@ -198,9 +198,9 @@ theorem HasZeroExtensionBound.norm_restrictProj_eq (h : HasZeroExtensionBound s 
 
 variable (Ω) in
 /-- **The zero extension bound at `s = 0`, with `C = 1`, on every open set**: for `U ∈ T^0(Ω)`
-and `W` vanishing on `Ω`, `‖U‖ = ‖ι_0 U‖_2` (`Rd.norm_sobolevToL2_zero`), `ι_0 U` vanishes
-outside `Ω` (`Rd.exists_opens_sobolevToL2_ae_eq_zero`) and `ι_0 W` on `Ω`
-(`Rd.mem_vanishOn_iff_sobolevToL2`), so `‖ι_0 U‖_2 ≤ ‖ι_0 U + ι_0 W‖_2`
+and `W` vanishing on `Ω`, `‖U‖ = ‖𝓛_0 U‖_2` (`Rd.norm_sobolevToL2_zero`), `𝓛_0 U` vanishes
+outside `Ω` (`Rd.exists_opens_sobolevToL2_ae_eq_zero`) and `𝓛_0 W` on `Ω`
+(`Rd.mem_vanishOn_iff_sobolevToL2`), so `‖𝓛_0 U‖_2 ≤ ‖𝓛_0 U + 𝓛_0 W‖_2`
 (`Rd.norm_le_norm_add_of_ae_eq_zero`). -/
 theorem hasZeroExtensionBound_zero : HasZeroExtensionBound 0 Ω 1 := by
   intro U hU W hW

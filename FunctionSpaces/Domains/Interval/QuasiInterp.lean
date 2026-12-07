@@ -11,12 +11,12 @@ public import FunctionSpaces.Domains.Interval.LocalProjection
 /-!
 # A spline quasi-interpolant
 
-The **quasi-interpolant** of level `k` is `Q_k g = ∑_n λ_n(g) N_r(2^k x - n)`, summed over the
+The **quasi-interpolant** of level `k` is `Q_k g = ∑_n λ_n(g) M_r(2^k x - n)`, summed over the
 B-splines `-r < n < N` that meet `[0, N 2^(-k))` (`Interval.qiPieces`); on `[0, 1)` the index bound
 is `N = 2^k`, and larger `N` serve periodic extensions. Its coefficient
 `λ_n(g) = c_n(Π g(· 2^(-k)))` (`Interval.qiCoeff`) is the B-spline coefficient (Marsden's identity,
 `Interval.polyFun_eq_sum_bsplineCoef`) of the local projection `Π g` of `g` on one interval
-`J(n) = I_{k, max(n, 0)}` of the support of `N_r(2^k x - n)` in `[0, 1)`.
+`J(n) = I_{k, max(n, 0)}` of the support of `M_r(2^k x - n)` in `[0, 1)`.
 
 * `Q_k g` is a spline, with joins at every knot (`Interval.qiPieces_join`).
 * **Local reproduction**: if `g` is a polynomial `T` of degree `< r` on the intervals `J(n)`,
@@ -26,7 +26,7 @@ is `N = 2^k`, and larger `N` serve periodic extensions. Its coefficient
 * **Reproduction of splines**: `Q_k s = s` for every spline `s` of order `r` and level `k`
   (`Interval.ppFun_qiPieces_ppFun`), since the pieces of `s` in the support of a B-spline have the
   same coefficient for it (`Interval.bsplineCoef_comp_eq_of_splineJoins`). So the B-splines
-  `N_r(2^k x - n)`, `-r < n < 2^k`, span the splines on `[0, 1)`
+  `M_r(2^k x - n)`, `-r < n < 2^k`, span the splines on `[0, 1)`
   (`Interval.ppFun_eq_sum_bsplinePieces`).
 * **Local bounds**: `|λ_n(g)| ≤ C 2^(k/p) ‖g‖_{L_p(J(n))}` (`Interval.enorm_qiCoeff_le`), since the
   coordinates in the B-spline basis are bounded functionals on the polynomials
@@ -60,7 +60,7 @@ def qiIdx (r N : ℕ) : Finset ℤ := Finset.Ioo (-(r : ℤ)) N
 noncomputable def qiCoeff {r : ℕ} (hr : 1 ≤ r) (k : ℕ) (g : ℝ → ℂ) (n : ℤ) : ℂ :=
   bsplineCoef hr (locProjScaled r k g n.toNat) n
 
-/-- The pieces of the **quasi-interpolant** `Q_k g = ∑_n λ_n(g) N_r(2^k x - n)`. -/
+/-- The pieces of the **quasi-interpolant** `Q_k g = ∑_n λ_n(g) M_r(2^k x - n)`. -/
 noncomputable def qiPieces {r : ℕ} (hr : 1 ≤ r) (k N : ℕ) (g : ℝ → ℂ) : ℕ → ℂ[X] :=
   ∑ n ∈ qiIdx r N, fun m => C (qiCoeff hr k g n) * bsplinePieces r k n m
 
@@ -92,7 +92,7 @@ theorem qiPieces_join {r : ℕ} (hr : 1 ≤ r) (k N : ℕ) (g : ℝ → ℂ) {m 
 theorem splineJoins_qiPieces {r : ℕ} (hr : 1 ≤ r) (k N : ℕ) (g : ℝ → ℂ) :
     SplineJoins r k (qiPieces hr k N g) := fun _ hm _ => qiPieces_join hr k N g hm
 
-/-- The values of the quasi-interpolant on `I_{k,m}`: `Q_k g(x) = ∑_n λ_n(g) N_r(2^k x - n)`. -/
+/-- The values of the quasi-interpolant on `I_{k,m}`: `Q_k g(x) = ∑_n λ_n(g) M_r(2^k x - n)`. -/
 theorem polyFun_qiPieces {r : ℕ} (hr : 1 ≤ r) (k N : ℕ) (g : ℝ → ℂ) {m : ℕ} {x : ℝ}
     (hx : x ∈ dyadicIco k m) :
     polyFun (qiPieces hr k N g m) x =
@@ -209,7 +209,7 @@ theorem ppFun_qiPieces_ppFun {r : ℕ} (hr : 1 ≤ r) {k : ℕ} {Q : ℕ → ℂ
   · rw [ppFun_eq_zero _ hx, ppFun_eq_zero _ hx]
 
 /-- **The B-splines span the splines**: every spline of order `r` and level `k` on `[0, 1)` is
-`∑_n λ_n N_r(2^k x - n)`, summed over the B-splines `-r < n < 2^k` that meet `[0, 1)`, with the
+`∑_n λ_n M_r(2^k x - n)`, summed over the B-splines `-r < n < 2^k` that meet `[0, 1)`, with the
 quasi-interpolant coefficients `λ_n`. -/
 theorem ppFun_eq_sum_bsplinePieces {r : ℕ} (hr : 1 ≤ r) {k : ℕ} {Q : ℕ → ℂ[X]}
     (hQ : ∀ m, Q m ∈ degreeLT ℂ r) (hJ : SplineJoins r k Q) :
@@ -367,8 +367,8 @@ theorem polyFun_qiPieces_eq_sum_Ioc {r : ℕ} (hr : 1 ≤ r) {k N i : ℕ} (hi :
       simp [bspline_eq_zero_of_not_mem hx hn])).symm
 
 /-- **The quasi-interpolant is locally bounded**: on `I_{k,i}`,
-`‖Q_k g‖_{L_p(I_{k,i})} ≤ M_N C_b r M² ∑_{i - r < n ≤ i} ‖g‖_{L_p(J(n))}`, with `M_N` a bound of
-the B-spline. -/
+`‖Q_k g‖_{L_p(I_{k,i})} ≤ ‖M_r‖_∞ C_b r M² ∑_{i - r < n ≤ i} ‖g‖_{L_p(J(n))}`, where
+`‖M_r‖_∞` may be replaced by any bound of the B-spline. -/
 theorem eLpNorm_qiPieces_le {r : ℕ} (hr : 1 ≤ r) {Cb : ℝ≥0∞}
     (hCb : ∀ R ∈ degreeLT ℂ r, ∀ j : ℕ,
       ‖bcoord hr R j‖ₑ ≤ Cb * eLpNorm (polyFun R) p (volume.restrict (Icc 0 1)))

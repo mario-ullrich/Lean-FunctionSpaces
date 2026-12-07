@@ -10,7 +10,7 @@ public import FunctionSpaces.Analysis.Maximal.FeffermanStein
 /-!
 # The signed Calderón–Zygmund decomposition
 
-For a function `f : V → E` with values in a real normed space `E`, such as `ℂ`, and the maximal
+For a function `f : V → W` with values in a real normed space `W`, such as `ℂ`, and the maximal
 big cubes of a function `G : V → [0, ∞]` at height `t`, with exceptional set `Ω`, the **good
 part** `Rd.czGoodC` keeps `f` outside `Ω` and replaces it by its mean `⨍_Q f` on every maximal
 big cube `Q` (the averages `Rd.czAverageC`). The suffix `C` marks these signed versions of the
@@ -98,7 +98,7 @@ variable {G : V → ℝ≥0∞} {t : ℝ≥0∞}
 
 /-! ### Signed averages over the maximal big cubes -/
 
-/-- The **signed Calderón–Zygmund averages** of `f : V → E`: on each maximal big cube `Q` of `G`
+/-- The **signed Calderón–Zygmund averages** of `f : V → W`: on each maximal big cube `Q` of `G`
 at height `t` the mean `⨍_Q f`, and `0` outside the exceptional set `Ω`. -/
 noncomputable def czAverageC (G : V → ℝ≥0∞) (t : ℝ≥0∞) (f : V → E) (x : V) : E :=
   ∑' km : czMaximal G t,
@@ -152,7 +152,7 @@ theorem enorm_czAverageC_le (f : V → E) (x : V) :
 
 /-! ### The signed good part -/
 
-/-- The **signed good part** of `f : V → E` in the Calderón–Zygmund decomposition of `G` at
+/-- The **signed good part** of `f : V → W` in the Calderón–Zygmund decomposition of `G` at
 height `t`: `f` outside the exceptional set `Ω`, and its mean `⨍_Q f` on each maximal big cube
 `Q`. -/
 noncomputable def czGoodC (G : V → ℝ≥0∞) (t : ℝ≥0∞) (f : V → E) (x : V) : E :=
@@ -173,7 +173,7 @@ theorem enorm_czGoodC_le (f : V → E) (x : V) :
   rw [eNorm_indicator_eq_indicator_eNorm]
 
 /-- **The integral of the norm of the signed good part is at most that of `f`**:
-`∫ ‖czGoodC f‖ ≤ ∫ ‖f‖` for every `f : V → E`, since the nonnegative good part keeps the integral
+`∫ ‖czGoodC f‖ ≤ ∫ ‖f‖` for every `f : V → W`, since the nonnegative good part keeps the integral
 (`Rd.lintegral_czGood`). -/
 theorem lintegral_enorm_czGoodC_le (f : V → E) :
     ∫⁻ x, ‖czGoodC G t f x‖ₑ ≤ ∫⁻ x, ‖f x‖ₑ :=
@@ -210,11 +210,11 @@ noncomputable def czBadC (G : V → ℝ≥0∞) (t : ℝ≥0∞) (f : V → E) (
   f x - czGoodC G t f x
 
 /-- The signed good and bad parts add up to the function: `czGoodC f + czBadC f = f` for every
-`f : V → E`. -/
+`f : V → W`. -/
 theorem czGoodC_add_czBadC (f : V → E) : czGoodC G t f + czBadC G t f = f :=
   funext fun x => add_sub_cancel (czGoodC G t f x) (f x)
 
-/-- The **bad piece** of `f : V → E` on the dyadic cube `Q = Q_{k,m}`: `f - ⨍_Q f` on `Q` and `0`
+/-- The **bad piece** of `f : V → W` on the dyadic cube `Q = Q_{k,m}`: `f - ⨍_Q f` on `Q` and `0`
 outside. -/
 noncomputable def czBadPart (f : V → E) (km : ℤ × (Fin (finrank ℝ V) → ℤ)) : V → E :=
   (zcell km.1 km.2).indicator fun z => f z - ⨍ z' in zcell km.1 km.2, f z'
@@ -262,8 +262,8 @@ theorem czBadC_eq_tsum (f : V → E) (x : V) :
     czBadC G t f x = ∑' km : czMaximal G t, czBadPart f km.1 x :=
   (hasSum_czBadPart f x).tsum_eq.symm
 
-/-- **The bad pieces have mean zero**: `∫ czBadPart_Q f = 0` for every function `f : V → E` and
-every cube `Q`. For `f` not integrable on `Q`, or `E` not complete, both the mean and the
+/-- **The bad pieces have mean zero**: `∫ czBadPart_Q f = 0` for every function `f : V → W` and
+every cube `Q`. For `f` not integrable on `Q`, or `W` not complete, both the mean and the
 integral are `0` by convention. -/
 theorem integral_czBadPart (f : V → E) (km : ℤ × (Fin (finrank ℝ V) → ℤ)) :
     ∫ z, czBadPart f km z = 0 := by
@@ -273,7 +273,7 @@ theorem integral_czBadPart (f : V → E) (km : ℤ × (Fin (finrank ℝ V) → �
   · exact integral_of_not_completeSpace hE
 
 /-- **The bad part has mean zero on every maximal big cube** `Q`: `∫_Q czBadC f = 0` for every
-function `f : V → E`. -/
+function `f : V → W`. -/
 theorem setIntegral_czBadC {k : ℤ} {m : Fin (finrank ℝ V) → ℤ} (hkm : (k, m) ∈ czMaximal G t)
     (f : V → E) : ∫ z in zcell k m, czBadC G t f z = 0 := by
   rw [setIntegral_congr_fun (measurableSet_zcell k m) fun x hx => czBadC_eq_of_mem hkm f hx]
@@ -288,7 +288,7 @@ theorem integrable_czBadPart {f : V → E} {km : ℤ × (Fin (finrank ℝ V) →
     (measurableSet_zcell _ _)
 
 /-- **The mass of a bad piece**: `∫ ‖czBadPart_Q f‖ ≤ 2 ∫_Q ‖f‖` for every cube `Q` and every
-`f : V → E` (`MeasureTheory.setLIntegral_enorm_sub_setAverage_le`). -/
+`f : V → W` (`MeasureTheory.setLIntegral_enorm_sub_setAverage_le`). -/
 theorem lintegral_enorm_czBadPart_le (f : V → E) (km : ℤ × (Fin (finrank ℝ V) → ℤ)) :
     ∫⁻ z, ‖czBadPart f km z‖ₑ ≤ 2 * ∫⁻ z in zcell km.1 km.2, ‖f z‖ₑ := by
   simp only [czBadPart, eNorm_indicator_eq_indicator_eNorm]
@@ -296,7 +296,7 @@ theorem lintegral_enorm_czBadPart_le (f : V → E) (km : ℤ × (Fin (finrank �
   exact setLIntegral_enorm_sub_setAverage_le (volume_zcell_lt_top _ _).ne f
 
 /-- **The total mass of the bad pieces**: `∑_Q ∫ ‖czBadPart_Q f‖ ≤ 2 ∫ ‖f‖`, the sum over the
-maximal big cubes `Q` of `G` at height `t`, for every `f : V → E`. -/
+maximal big cubes `Q` of `G` at height `t`, for every `f : V → W`. -/
 theorem tsum_lintegral_enorm_czBadPart_le (f : V → E) :
     ∑' km : czMaximal G t, ∫⁻ z, ‖czBadPart f km.1 z‖ₑ ≤ 2 * ∫⁻ z, ‖f z‖ₑ :=
   tsum_le_mul_lintegral_of_le_setLIntegral 2 fun km => lintegral_enorm_czBadPart_le f km.1

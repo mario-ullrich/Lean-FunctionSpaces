@@ -42,11 +42,11 @@ on the dyadic intervals of level `⌊log₂ n⌋`, the `ℱ_⌊log₂ n⌋`-meas
   the Haar scheme in `L_∞[0, 1]` has the Nikolskii property of dimension `1`
   (`Haar.hasNikolskii_haarScheme`).
 * **The Besov embeddings of the steps.** For `0 < p ≤ r ≤ ∞`, `0 < q ≤ ∞` and
-  `s > 1/p - 1/r` there is `K < ∞` such that every `f ∈ L_p[0, 1]` with finite dyadic norm
+  `s > 1/p - 1/r` there is `C̄ < ∞` such that every `f ∈ L_p[0, 1]` with finite dyadic norm
   `‖f‖^dy_{s,q}` in the step couple of `L_p[0, 1]` is the inclusion of some `g ∈ L_r[0, 1]` with
-  `‖g‖^dy_{s - (1/p - 1/r), q} ≤ K ‖f‖^dy_{s,q}` in the step couple of `L_r[0, 1]`
-  (`Haar.exists_uniform_inclusion_eq_stepCouple`), and there is `K' < ∞` with
-  `‖f‖_r ≤ K' ‖f‖^dy_{s,q}` for every `f ∈ L_p[0, 1]`
+  `‖g‖^dy_{s - (1/p - 1/r), q} ≤ C̄ ‖f‖^dy_{s,q}` in the step couple of `L_r[0, 1]`
+  (`Haar.exists_uniform_inclusion_eq_stepCouple`), and there is `C̄' < ∞` with
+  `‖f‖_r ≤ C̄' ‖f‖^dy_{s,q}` for every `f ∈ L_p[0, 1]`
   (`Haar.exists_eLpNorm_le_eNormDyadic_stepCouple`). Both are the Besov embedding of a scheme of
   functions with the Nikolskii bound at `p`
   (`FunctionScheme.exists_uniform_inclusion_eq_of_nikolskii`,
@@ -182,9 +182,9 @@ theorem hasNikolskii_haarScheme : FunctionScheme.HasNikolskii (haarScheme ∞) 1
 variable {r : ℝ≥0∞} {s : ℝ} {q : ℝ≥0∞}
 
 /-- **The Besov embedding of the dyadic steps**, for `0 < p ≤ r ≤ ∞` and `0 < q ≤ ∞`: for
-`s > 1/p - 1/r` there is `K < ∞` such that every `f ∈ L_p[0, 1]` with finite dyadic norm
+`s > 1/p - 1/r` there is `C̄ < ∞` such that every `f ∈ L_p[0, 1]` with finite dyadic norm
 `‖f‖^dy_{s,q} = ‖f‖_p + ‖(2^(ks) E(2^k, f))_k‖_{ℓ_q}` in the step couple of `L_p[0, 1]` is the
-inclusion of some `g ∈ L_r[0, 1]` with `‖g‖^dy_{s - (1/p - 1/r), q} ≤ K ‖f‖^dy_{s,q}` in the step
+inclusion of some `g ∈ L_r[0, 1]` with `‖g‖^dy_{s - (1/p - 1/r), q} ≤ C̄ ‖f‖^dy_{s,q}` in the step
 couple of `L_r[0, 1]`. This is the Besov embedding of a scheme of functions with the Nikolskii
 bound at `p` (`FunctionScheme.exists_uniform_inclusion_eq_of_nikolskii`) for the Haar scheme in
 `L_∞[0, 1]` and `D = 1`, whose Nikolskii property (`Haar.hasNikolskii_haarScheme`) gives that
@@ -202,8 +202,8 @@ theorem exists_uniform_inclusion_eq_stepCouple (hp0 : p ≠ 0) (hpr : p ≤ r)
     (hasNikolskii_haarScheme.hasNikolskiiAt hp0) zero_le_one hp0 hpr (hα ▸ hs) hq0
 
 /-- **The dyadic steps embed into `L_r`**: for `0 < p ≤ r ≤ ∞`, `0 < q ≤ ∞` and
-`s > 1/p - 1/r` there is `K < ∞` with
-`‖f‖_r ≤ K (‖f‖_p + ‖(2^(ks) E(2^k, f))_k‖_{ℓ_q})` for every `f ∈ L_p[0, 1]`, with the
+`s > 1/p - 1/r` there is `C̄ < ∞` with
+`‖f‖_r ≤ C̄ (‖f‖_p + ‖(2^(ks) E(2^k, f))_k‖_{ℓ_q})` for every `f ∈ L_p[0, 1]`, with the
 `E`-functional `E` of the step couple of `L_p[0, 1]`. This is the bound of `‖f‖_r` of the
 Besov embedding of a scheme of functions with the Nikolskii bound at `p`
 (`FunctionScheme.exists_eLpNorm_le_eNormDyadic_of_nikolskii`) for the Haar scheme in

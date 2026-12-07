@@ -28,7 +28,7 @@ by the periodic lift. The operator identities, the reproducing formula `f = ∑_
 (`Torus.sum_periodicEconvLp_dualKernel_meansKernel`,
 `Torus.tendsto_sum_periodicEconvLp_dualKernel_meansKernel`) and
 `k_j ⋆ Δ_i f = (k_j ⋆ Θ_i) ⋆ Δ_i f`, hold on the torus as identities of Fourier multipliers. At a
-lifted point, `(K ⋆ h)(π x) = (K ⋆ (h ∘ π))(x)` is a convolution on `ℝ^d`, to which the pointwise
+lifted point, `(κ ⋆ h)(π x) = (κ ⋆ (h ∘ π))(x)` is a convolution on `ℝ^d`, to which the pointwise
 bounds of the cross kernels apply for every function `h`; this gives, for almost every `x` in the
 period box `P_0 = (0, 1]^d`, `|ψ_j ⋆ f(π x)| ≤ C ∑_i c_{ji} M(|k_i ⋆ f| ∘ π)(x)`
 (`Torus.enorm_periodicBlockFun_quotientProj_le_tsum_maximalFunction`) and

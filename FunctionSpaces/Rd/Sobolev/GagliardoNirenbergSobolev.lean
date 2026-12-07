@@ -56,7 +56,7 @@ theorem MeasureTheory.eLpNorm_le_of_ae_tendsto_of_tendsto {α E : Type*} [Measur
     hlim).trans ((liminf_le_liminf (Eventually.of_forall hle)).trans_eq hB.liminf_eq)
 
 /-- **The operator norm through an orthonormal basis**: for an orthonormal basis `b` of a real
-inner product space `E` and a continuous linear map `L : E → F`, `‖L‖ ≤ ∑_i ‖L b_i‖`, since
+inner product space `X` and a continuous linear map `L : X → F`, `‖L‖ ≤ ∑_i ‖L b_i‖`, since
 `x = ∑_i ⟪b_i, x⟫ b_i` (Mathlib's `OrthonormalBasis.sum_repr'`) and `|⟪b_i, x⟫| ≤ ‖x‖`. -/
 theorem ContinuousLinearMap.opNorm_le_sum_norm_apply_orthonormalBasis {ι E F : Type*}
     [Fintype ι] [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup F]
@@ -105,10 +105,10 @@ theorem eLpNorm_fderiv_le_sum {u : V → ℂ} (hu : ContDiff ℝ 1 u) {p : ℝ�
 /-! ### Functions with compact support -/
 
 /-- **The Gagliardo–Nirenberg–Sobolev inequality for a mollification**: let `n ≥ 1`, `1 ≤ p`,
-`1/p' = 1/p - 1/n`, `K` smooth with compact support, and `h` with compact support and weak
+`1/p' = 1/p - 1/n`, `κ` smooth with compact support, and `h` with compact support and weak
 derivatives `g_k` along the orthonormal basis `e` of `Rd.gridBasis`. Then
-`‖K ⋆ h‖_{p'} ≤ C_{V,p} ‖K‖_1 ∑_k ‖g_k‖_p`: Mathlib's inequality for the smooth function `K ⋆ h`
-with compact support, `D_{e_k}(K ⋆ h) = K ⋆ g_k` (`Rd.fderiv_conv_apply_eq_conv`) and Young's
+`‖κ ⋆ h‖_{p'} ≤ C_{V,p} ‖κ‖_1 ∑_k ‖g_k‖_p`: Mathlib's inequality for the smooth function `κ ⋆ h`
+with compact support, `D_{e_k}(κ ⋆ h) = κ ⋆ g_k` (`Rd.fderiv_conv_apply_eq_conv`) and Young's
 inequality (`Rd.eLpNorm_conv_le`). -/
 theorem eLpNorm_conv_le_of_hasWeakLineDeriv {p p' : ℝ≥0} (hp : 1 ≤ p) (hn : 0 < finrank ℝ V)
     (hp' : (p' : ℝ)⁻¹ = p⁻¹ - (finrank ℝ V : ℝ)⁻¹) {K : V → ℂ}

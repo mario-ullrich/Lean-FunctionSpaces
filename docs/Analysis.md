@@ -42,8 +42,8 @@ powers (`MeasureTheory.eLpNorm_rpow_eq`).
   (`MeasureTheory.eLpNorm_sub_sum_rpow_min_le_tsum_of_ae_hasSum`,
   `MeasureTheory.tendsto_eLpNorm_sub_sum_of_ae_hasSum`). Every function satisfies `|f| ≤ ‖f‖_∞`
   almost everywhere (`MeasureTheory.ae_enorm_le_eLpNorm_top`), and `‖f‖_∞ ≤ M ‖f‖_p` gives
-  `‖f‖_r ≤ M^(1 - p/r) ‖f‖_p` for `p ≤ r ≤ ∞`; an almost everywhere bound `N < ∞` of `|f|` with
-  `N ≤ M ‖f‖_{p₀}`, `p₀ < ∞`, gives `N ≤ M^(p₀/p) ‖f‖_p` for `0 < p ≤ p₀` (Ditzian–Prymak;
+  `‖f‖_r ≤ M^(1 - p/r) ‖f‖_p` for `p ≤ r ≤ ∞`; an almost everywhere bound `B < ∞` of `|f|` with
+  `B ≤ M ‖f‖_{p₀}`, `p₀ < ∞`, gives `B ≤ M^(p₀/p) ‖f‖_p` for `0 < p ≤ p₀` (Ditzian–Prymak;
   `MeasureTheory.eLpNorm_le_of_eLpNorm_top_le`,
   `MeasureTheory.le_rpow_mul_eLpNorm_of_ae_enorm_le`). Near-best sequences transfer from `L_p`
   to `L_r`: if almost everywhere strongly measurable `b_k` satisfy `‖f - b_k‖_p ≤ e_k` with `e`
@@ -73,9 +73,9 @@ powers (`MeasureTheory.eLpNorm_rpow_eq`).
   and Minkowski's integral inequality for `ℓ_u`-valued functions,
   `‖(∫ g_i dμ)_i‖_{ℓ_u} ≤ ∫ ‖(g_i(x))_i‖_{ℓ_u} dμ(x)` for `1 ≤ u ≤ ∞`
   (`MeasureTheory.lqNorm_lintegral_le`).
-* **Schur's test.** Let `μ`, `ν` be s-finite measures on `X`, `Y` and `K : X × Y → ℂ` measurable
-  with `∫ |K(x, y)| dν(y) ≤ A` for almost every `x` and `∫ |K(x, y)| dμ(x) ≤ B` for almost every
-  `y`. Then `‖∫ K(·, y) f(y) dν(y)‖_p ≤ A^(1 - 1/p) B^(1/p) ‖f‖_p` for every `1 ≤ p ≤ ∞`
+* **Schur's test.** Let `μ`, `ν` be s-finite measures on `X`, `Y` and `κ : X × Y → ℂ` measurable
+  with `∫ |κ(x, y)| dν(y) ≤ A` for almost every `x` and `∫ |κ(x, y)| dμ(x) ≤ B` for almost every
+  `y`. Then `‖∫ κ(·, y) f(y) dν(y)‖_p ≤ A^(1 - 1/p) B^(1/p) ‖f‖_p` for every `1 ≤ p ≤ ∞`
   (`MeasureTheory.eLpNorm_integral_mul_le_of_schur`, with the forms in `[0, ∞]`
   `MeasureTheory.lintegral_rpow_lintegral_mul_le_of_schur` and
   `MeasureTheory.eLpNorm_lintegral_mul_le_of_schur`), by the weighted Jensen inequality and
@@ -91,8 +91,8 @@ powers (`MeasureTheory.eLpNorm_rpow_eq`).
   `C = Rd.feffermanSteinConst V p q` (`Rd.feffermanStein`). The case `p < q` rests on a
   vector-valued weak type `(1,1)` (`Rd.volume_lqNorm_maximalFunction_gt_le`), proved with the
   Calderón–Zygmund decomposition on dyadic cubes.
-* **The signed Calderón–Zygmund decomposition.** Let `E` be a real normed space, such as `ℂ`,
-  and `f : V → E`. For the maximal big dyadic cubes `Q` of a function `G : V → [0, ∞]` at height
+* **The signed Calderón–Zygmund decomposition.** Let `W` be a real normed space, such as `ℂ`,
+  and `f : V → W`. For the maximal big dyadic cubes `Q` of a function `G : V → [0, ∞]` at height
   `t`, the good part `czGoodC f` is `f` outside the cubes and the mean `⨍_Q f` on each cube
   (`Rd.czGoodC`), and the bad part `f - czGoodC f` (`Rd.czBadC`) is the sum of the pieces
   `b_Q = 1_Q (f - ⨍_Q f)` (`Rd.czBadPart`, `Rd.hasSum_czBadPart`). Every piece has mean zero
@@ -145,9 +145,9 @@ powers (`MeasureTheory.eLpNorm_rpow_eq`).
   `PiLp.norm_compLeftL_le`, `PiLp.ker_compLeftL`, `PiLp.range_compLeftL`,
   `PiLp.norm_compLeftL_apply`, `PiLp.compLeftL_surjective`), and isomorphisms and semilinear
   isometric isomorphisms act as such (`PiLp.congrRightL`, `PiLp.congrRightSL`). For a complex
-  inner product space `E`, `(K^m)ᗮ = (Kᗮ)^m` for every subspace `K ⊆ E`
-  (`PiLp.orthogonal_piSubmodule`), and for a Hilbert space `E` the dual of `E^m` is `(E^*)^m`
-  isometrically, `ℓ ↦ (ℓ ∘ ι_i)_i` for the inclusions `ι_i` of the components
+  inner product space `𝓗`, `(M^m)ᗮ = (Mᗮ)^m` for every subspace `M ⊆ 𝓗`
+  (`PiLp.orthogonal_piSubmodule`), and for a Hilbert space `𝓗` the dual of `𝓗^m` is `(𝓗^*)^m`
+  isometrically, `ℓ ↦ (ℓ ∘ δ_i)_i` for the inclusions `δ_i` of the components
   (`PiLp.strongDualEquiv`, `PiLp.strongDualEquiv_apply`).
 
 ## What is formalised
@@ -169,7 +169,7 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | Chebyshev's inequality with a power and at half height, the level sets of a split function, the parts of a function above and below a level, two Tonelli steps on s-finite measure spaces, integrals of powers from bounds at every level, and Marcinkiewicz interpolation between weak type `(1,1)` and strong type `(2,2)` with an explicit constant, for operators on an abstract input type and in the terms of the Carleson project | ✅ | ✗ | `Analysis/Lp/Marcinkiewicz` |
 | `L_p` and `L_p(ℓ_2)` norms by duality for `1 < p < ∞` through the norming family, Hölder's inequality for `[0, ∞]`-valued functions in `L_p` norms, and families in `L_p` vanishing outside a finite set | ✅ | ✗ | `Analysis/Lp/NormingFamily` |
 | `L_p` norms on `ℝ^d` through slices in one coordinate: integrating out a coordinate, `L_p` norms as mixed norms of slices, bounds through slices | ✅ | ✗ | `Analysis/Lp/CoordinateSlices` |
-| A fractional Hardy inequality on `(0, 1]`, `∫_0^1 \|u(t)\|² t^(-2s) dt ≤ K_s ∫_0^1 ∫_0^1 \|u(t) - u(τ)\|² / \|t - τ\|^(1+2s) dτ dt` for `s > 1/2` and measurable `u` vanishing near `0`, with two Minkowski steps between sets, Hardy's inequality for telescoping sequences, the scaled dyadic intervals `(c 2^(-k-1), c 2^(-k)]` and weighted layers of a height function | ✅ | ✗ | `Analysis/Lp/HalfLineHardy` |
+| A fractional Hardy inequality on `(0, 1]`, `∫_0^1 \|u(t)\|² t^(-2s) dt ≤ C_s ∫_0^1 ∫_0^1 \|u(t) - u(τ)\|² / \|t - τ\|^(1+2s) dτ dt` for `s > 1/2` and measurable `u` vanishing near `0`, with two Minkowski steps between sets, Hardy's inequality for telescoping sequences, the scaled dyadic intervals `(c 2^(-k-1), c 2^(-k)]` and weighted layers of a height function | ✅ | ✗ | `Analysis/Lp/HalfLineHardy` |
 | Power weights on the real line: smoothness of `f(v) \|v\|^a` for a smooth `f` vanishing near `0`, `(2^k)² = 4^k`, `\|u/4^k\| = \|u\|/4^k`, `(1 + x²)^(r/2) ≤ (1 + x)^r ≤ 2^(r/2) (1 + x²)^(r/2)` for `x, r ≥ 0`, `2^(-kr) = (2^(-r))^k` and summability of `2^(-kr)` for `r > 0` | ✅ | ✗ | `Analysis/PowerWeights` |
 | Differences `higherDiff` on any additive monoid, steps of either sign, under additive maps; the modulus of smoothness on `ℝ^d`, its homogeneity, dilation of the scale | ✅ | ✗ | `Analysis/Differences/Differences` |
 | Translation algebra of an additive monoid, differences as its powers | ✅ | ✗ | `Analysis/Differences/TranslationAlgebra` |
@@ -187,7 +187,7 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | The signed Calderón–Zygmund decomposition of functions with values in a normed space and of families: good parts bounded by `2^n t` with `∫ ‖·‖² ≤ 2^n t ∫ ‖f‖`, bad pieces with mean zero on their cubes and total mass at most `2 ∫ ‖f‖` | ✅ | ✗ | `Analysis/Maximal/CalderonZygmundSigned` |
 | The Fefferman–Stein inequality | ✅ | ✗ | `Analysis/Maximal/FeffermanStein` |
 | The pivot dual `H → X*` of a bounded operator `X → H` between Hilbert spaces: the inner product of `H`, the integral form for `H = L_2(μ)`, its norm, its kernel `(range ι)^⊥`, injectivity iff dense range, dense range by orthogonal complements, smooth functions with compact support separating `L_p(μ)`, `p ≥ 1`, and dense range in `L_2(μ)` from them | ✅ | ✗ | `Analysis/Hilbert/GelfandTriple` |
-| Componentwise operators, isomorphisms and semilinear isometric isomorphisms on finite `L_2` sums `X^m` with their norms, kernels and ranges, inner products with a single component, orthogonal complements `(K^m)ᗮ = (Kᗮ)^m` and the dual of `E^m` | ✅ | ✗ | `Analysis/Hilbert/PiLpMaps` |
+| Componentwise operators, isomorphisms and semilinear isometric isomorphisms on finite `L_2` sums `X^m` with their norms, kernels and ranges, inner products with a single component, orthogonal complements `(M^m)ᗮ = (Mᗮ)^m` and the dual of `𝓗^m` | ✅ | ✗ | `Analysis/Hilbert/PiLpMaps` |
 
 Lean: ✅ proved without `sorry` · 🟡 stated, proof still `sorry` · ⬜ planned, not yet stated.
 Human-checked: ✅ mathematics and documentation both reviewed by the author · 🧮 mathematics

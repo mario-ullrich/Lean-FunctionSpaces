@@ -29,9 +29,9 @@ outside the carrier `κ_i(tsupport ψ_i)`, compact on a compact manifold
 is continuous on `range I` for continuous `g` (`Manifold.BesovAtlas.continuousOn_piece`).
 
 A smooth function on `M` read in an extended chart is smooth within the target of the chart
-(`Manifold.contDiffOn_comp_extend_symm`). Conversely, a function `F` on `E` gives the **lift from
+(`Manifold.contDiffOn_comp_extend_symm`). Conversely, a function `F` on `X` gives the **lift from
 a chart** `θ · F ∘ κ` on `M` (`Manifold.chartLift`). It is linear in `F`, depends only on the
-class of `F` (`Manifold.chartLift_ae_eq`), is bounded from `L_p(E)` to `L_p(μ)`
+class of `F` (`Manifold.chartLift_ae_eq`), is bounded from `L_p(X)` to `L_p(μ)`
 (`Manifold.exists_eLpNorm_chartLift_le`, `Manifold.memLp_chartLift`), and its pieces are the images
 of `F` under the changes of charts (`Manifold.BesovAtlas.piece_chartLift`).
 
@@ -44,7 +44,7 @@ The change of charts `T_{ij}` acts at `y = κ_i x` with `x` in the source of `κ
 (`Manifold.BesovAtlas.transition_apply_of_mem`, `Manifold.BesovAtlas.transition_apply_of_notMem`).
 The pieces of one atlas are sums of the pieces of another transported by the changes of charts
 (`Manifold.BesovAtlas.pieceLp_eq_sum`) for every real model `I` whose range is a Besov domain: the
-half-space, `E`, and the quadrant of manifolds with corners
+half-space, `X`, and the quadrant of manifolds with corners
 (`Rd.BesovDomain.range_euclideanQuadrant` in `FunctionSpaces.Domains.Lipschitz.BesovDomains`).
 -/
 
@@ -81,10 +81,10 @@ structure BesovAtlas where
   tsupport_theta_subset : ∀ i, tsupport (theta i) ⊆ (chart i).source
 
 variable {M} in
-/-- **Smooth cut-offs**: for a compact set `K` inside an open set `U` of a σ-compact Hausdorff
-manifold there is a smooth `θ : M → ℝ` with `θ = 1` on `K` and `tsupport θ ⊆ U`: Mathlib's
-smooth function with support an open `V` and equal to `1` exactly on `K`
-(`exists_contMDiff_support_eq_eq_one_iff`), for `K ⊆ V` and `closure V ⊆ U`
+/-- **Smooth cut-offs**: for a compact set `F` inside an open set `U` of a σ-compact Hausdorff
+manifold there is a smooth `θ : M → ℝ` with `θ = 1` on `F` and `tsupport θ ⊆ U`: Mathlib's
+smooth function with support an open `V` and equal to `1` exactly on `F`
+(`exists_contMDiff_support_eq_eq_one_iff`), for `F ⊆ V` and `closure V ⊆ U`
 (`exists_open_between_and_isCompact_closure`). -/
 theorem exists_contMDiff_eq_one_tsupport_subset [T2Space M] [SigmaCompactSpace M]
     [IsManifold I ∞ M] {K U : Set M} (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) :
@@ -323,7 +323,7 @@ theorem aestronglyMeasurable_piece (i : Fin A.n) {g : M → ℂ} (hg : StronglyM
 
 variable [CompactSpace M] (μ : Measure M) [IsSmoothMeasure I μ]
 
-/-- **The pieces are bounded in `L_p`**: `‖piece_i g‖_{L_p(E)} ≤ C ‖g‖_{L_p(μ)}`, since
+/-- **The pieces are bounded in `L_p`**: `‖piece_i g‖_{L_p(X)} ≤ C ‖g‖_{L_p(μ)}`, since
 `0 ≤ ψ_i ≤ 1` and the `L_p` norms on `M` and in the chart are comparable on `tsupport ψ_i`
 (`Manifold.IsSmoothMeasure.exists_eLpNorm_chart_le`). -/
 theorem exists_eLpNorm_piece_le (i : Fin A.n) {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp : p ≠ ⊤) :
@@ -343,18 +343,18 @@ theorem exists_eLpNorm_piece_le (i : Fin A.n) {p : ℝ≥0∞} (hp0 : p ≠ 0) (
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ⊤)
 
 include hp in
-/-- The pieces of `f ∈ L_p(μ)` are in `L_p(E)`. -/
+/-- The pieces of `f ∈ L_p(μ)` are in `L_p(X)`. -/
 theorem memLp_piece (i : Fin A.n) (f : Lp ℂ p μ) : MemLp (A.piece i f) p volume := by
   have hp0 : p ≠ 0 := (zero_lt_one.trans_le (Fact.out : 1 ≤ p)).ne'
   obtain ⟨C, hC, hle⟩ := A.exists_eLpNorm_piece_le μ i hp0 hp
   exact memLp_iff.2 ((hle f (Lp.stronglyMeasurable f)).trans_lt
     (ENNReal.mul_lt_top hC.lt_top (Lp.eLpNorm_lt_top f)))
 
-/-- The **chart piece** of `f ∈ L_p(μ)` as an element of `L_p(E)`. -/
+/-- The **chart piece** of `f ∈ L_p(μ)` as an element of `L_p(X)`. -/
 noncomputable def pieceLp (i : Fin A.n) (f : Lp ℂ p μ) : Lp ℂ p (volume : Measure E) :=
   (A.memLp_piece μ hp i f).toLp _
 
-/-- The chart piece in `L_p(E)` agrees with `(ψ_i f) ∘ κ_i⁻¹` almost everywhere. -/
+/-- The chart piece in `L_p(X)` agrees with `(ψ_i f) ∘ κ_i⁻¹` almost everywhere. -/
 theorem pieceLp_ae (i : Fin A.n) (f : Lp ℂ p μ) : A.pieceLp μ hp i f =ᵐ[volume] A.piece i f :=
   MemLp.coeFn_toLp _
 
@@ -518,7 +518,7 @@ variable [MeasurableSpace E] [BorelSpace E] [MeasurableSpace M] [BorelSpace M] (
   [IsSmoothMeasure I μ] [hB : Rd.BesovDomain (range I)] {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ⊤)
 
 /-- **The pieces of two atlases in `L_p`**: `piece_i f = ∑_j T_{ij}(piece'_j f)`, with the changes
-of charts acting on `L_p(E)`. -/
+of charts acting on `L_p(X)`. -/
 theorem pieceLp_eq_sum (i : Fin A.n) (f : Lp ℂ p μ) :
     A.pieceLp μ hp i f = ∑ j, (A.transition A' i j).applyLp hB.convex hB.interior_nonempty
       (Rd.BesovDomain.measurableSet (range I)) hp (A'.pieceLp μ hp j f) := by
@@ -545,12 +545,12 @@ section ChartLift
 
 variable (I) in
 /-- The **lift from a chart**: `θ · F ∘ κ` on the source of the chart `e`, `0` outside, for a
-cut-off `θ` on `M` and `F : E → ℂ`. -/
+cut-off `θ` on `M` and `F : X → ℂ`. -/
 noncomputable def chartLift (e : OpenPartialHomeomorph M H) (θ : M → ℝ) (F : E → ℂ) : M → ℂ :=
   e.source.indicator fun x => (θ x : ℂ) * F (e.extend I x)
 
 omit [FiniteDimensional ℝ E] [ChartedSpace H M] in
-/-- The lift from a chart is additive in the function on `E`. -/
+/-- The lift from a chart is additive in the function on `X`. -/
 theorem chartLift_add (e : OpenPartialHomeomorph M H) (θ : M → ℝ) (F G : E → ℂ) :
     chartLift I e θ (F + G) = chartLift I e θ F + chartLift I e θ G := by
   funext x
@@ -559,7 +559,7 @@ theorem chartLift_add (e : OpenPartialHomeomorph M H) (θ : M → ℝ) (F G : E 
   · simp only [chartLift, indicator_of_notMem hx, Pi.add_apply, add_zero]
 
 omit [FiniteDimensional ℝ E] [ChartedSpace H M] in
-/-- The lift from a chart is homogeneous in the function on `E`. -/
+/-- The lift from a chart is homogeneous in the function on `X`. -/
 theorem chartLift_smul (e : OpenPartialHomeomorph M H) (θ : M → ℝ) (c : ℂ) (F : E → ℂ) :
     chartLift I e θ (c • F) = c • chartLift I e θ F := by
   funext x
@@ -589,7 +589,7 @@ theorem stronglyMeasurable_chartLift (e : OpenPartialHomeomorph M H) {θ : M →
     (hF.comp_measurable (measurable_piecewise_extend I e))).indicator
     e.open_source.measurableSet
 
-/-- **The lift from a chart sees only classes**: if `F = G` almost everywhere on `E`, then
+/-- **The lift from a chart sees only classes**: if `F = G` almost everywhere on `X`, then
 `θ · F ∘ κ = θ · G ∘ κ` `μ`-almost everywhere, for every `θ` with `tsupport θ ⊆ e.source`
 (`Manifold.IsSmoothMeasure.ae_comp_extend` on `tsupport θ`). -/
 theorem chartLift_ae_eq [CompactSpace M] {μ : Measure M} [IsSmoothMeasure I μ]
@@ -607,7 +607,7 @@ theorem chartLift_ae_eq [CompactSpace M] {μ : Measure M} [IsSmoothMeasure I μ]
 
 /-- **The lift from a chart is bounded in `L_p`**: for a chart `e` of the atlas, a continuous
 cut-off `θ` with `tsupport θ ⊆ e.source`, a smooth measure `μ` and `0 < p < ∞` there is `C < ∞`
-with `‖θ · F ∘ κ‖_{L_p(μ)} ≤ C ‖F‖_{L_p(E)}` for every strongly measurable `F`. The `L_p` norms on
+with `‖θ · F ∘ κ‖_{L_p(μ)} ≤ C ‖F‖_{L_p(X)}` for every strongly measurable `F`. The `L_p` norms on
 `M` and in the chart are comparable on `tsupport θ`
 (`Manifold.IsSmoothMeasure.exists_eLpNorm_chart_le`), and `|θ| ≤ B` on the compact `M`. -/
 theorem exists_eLpNorm_chartLift_le [CompactSpace M] (μ : Measure M) [IsSmoothMeasure I μ]
@@ -643,7 +643,7 @@ theorem exists_eLpNorm_chartLift_le [CompactSpace M] (μ : Measure M) [IsSmoothM
   · rw [indicator_of_notMem hy, norm_zero]
     exact mul_nonneg (le_max_right B 0) (norm_nonneg _)
 
-/-- **The lift from a chart is in `L_p(μ)`** for `F ∈ L_p(E)`, a continuous cut-off `θ` with
+/-- **The lift from a chart is in `L_p(μ)`** for `F ∈ L_p(X)`, a continuous cut-off `θ` with
 `tsupport θ ⊆ e.source` and a smooth measure `μ`, by the `L_p` bound
 (`Manifold.exists_eLpNorm_chartLift_le`). -/
 theorem memLp_chartLift [CompactSpace M] (μ : Measure M) [IsSmoothMeasure I μ]

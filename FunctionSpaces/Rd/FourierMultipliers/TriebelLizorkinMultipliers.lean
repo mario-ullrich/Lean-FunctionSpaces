@@ -80,9 +80,9 @@ theorem distribBlock_fourierMultiplierCLM_eq_convLp {p : ℝ≥0∞} [Fact (1 �
 /-! ### The pointwise bound -/
 
 /-- **Weighted convolutions with a symbol kernel below the maximal function**: let `(G_j)` be
-uniformly Schwartz with bounds `A`, `N > n` and `K = 2^{jσ} (G_j)_{2^j}`. Then for every real `s`,
+uniformly Schwartz with bounds `A`, `N > n` and `κ = 2^{jσ} (G_j)_{2^j}`. Then for every real `s`,
 function `g` and point `x`,
-`2^{j(s-σ)} |(K ⋆ g)(x)| ≤ C_{n,N} C_{A,0,N} M(2^{js} |g|)(x)`
+`2^{j(s-σ)} |(κ ⋆ g)(x)| ≤ C_{n,N} C_{A,0,N} M(2^{js} |g|)(x)`
 (`Rd.IsUniformSchwartz.enorm_conv_dilate_le_maximalFunction`, `Rd.enorm_two_pow_rpow`,
 `Rd.dyadicWeight_mul_maximalFunction`). -/
 theorem dyadicWeight_mul_enorm_conv_le_maximalFunction {G : ℕ → 𝓢(V, ℂ)} {A : ℕ → ℕ → ℝ}

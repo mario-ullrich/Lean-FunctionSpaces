@@ -43,10 +43,10 @@ projections `P_j f = ∑_k ⟨f, φ_{j,k}⟩ φ_{j,k}`.
 * **The kernel identity.**
   `∑_n φ_{j+1,n}(x) φ_{j+1,n}(y) = ∑_k φ_{j,k}(x) φ_{j,k}(y) + ∑_k ψ_{j,k}(x) ψ_{j,k}(y)`
   (`Daubechies.tsum_daubechiesScaled_mul_daubechiesScaled_succ`), by perfect reconstruction with
-  `a_n = φ_{j+1,n}(y)`; at level `0` it reads `2 K(2x, 2y) = K(x, y) + ∑_k ψ(x - k) ψ(y - k)` for
-  the kernel `K(x, y) = ∑_k φ(x - k) φ(y - k)` of `P_0` (`Daubechies.kernel_succ`).
-* **Norms of the blocks.** For `1 ≤ p < ∞` there are constants `K, M < ∞` with
-  `2^(j(1/2 - 1/p)) ‖(⟨f, ψ_{j,k}⟩)_k‖_{ℓ_p} ≤ K ‖P_{j+1} f - P_j f‖_p` and
+  `a_n = φ_{j+1,n}(y)`; at level `0` it reads `2 κ(2x, 2y) = κ(x, y) + ∑_k ψ(x - k) ψ(y - k)` for
+  the kernel `κ(x, y) = ∑_k φ(x - k) φ(y - k)` of `P_0` (`Daubechies.kernel_succ`).
+* **Norms of the blocks.** For `1 ≤ p < ∞` there are constants `C, M < ∞` with
+  `2^(j(1/2 - 1/p)) ‖(⟨f, ψ_{j,k}⟩)_k‖_{ℓ_p} ≤ C ‖P_{j+1} f - P_j f‖_p` and
   `‖P_{j+1} f - P_j f‖_p ≤ M 2^(j(1/2 - 1/p)) ‖(⟨f, ψ_{j,k}⟩)_k‖_{ℓ_p}` for all `f` and `j`
   (`Daubechies.enorm_block_equiv`), and the same for `‖P_j f‖_p` and the coefficients
   `⟨f, φ_{j,k}⟩` (`Daubechies.enorm_daubechiesProj_equiv`,
@@ -575,8 +575,8 @@ theorem scaledFun_one_mul_scaledFun_one (g : ℝ → ℂ) (n : ℤ) (x y : ℝ) 
     _ = 2 * (g (2 * x - n) * g (2 * y - n)) := by rw [h, pow_one]
 
 /-- **The kernel identity**: for `N ≥ 2` and all `x, y ∈ ℝ`, the kernel
-`K(x, y) = ∑_k φ(x - k) φ(y - k)` of the projection `P_0` satisfies
-`2 K(2x, 2y) = K(x, y) + ∑_k ψ(x - k) ψ(y - k)`. This is the level `j = 0` of
+`κ(x, y) = ∑_k φ(x - k) φ(y - k)` of the projection `P_0` satisfies
+`2 κ(2x, 2y) = κ(x, y) + ∑_k ψ(x - k) ψ(y - k)`. This is the level `j = 0` of
 `Daubechies.tsum_daubechiesScaled_mul_daubechiesScaled_succ`, with `φ_{0,k} = φ(· - k)`
 (`Daubechies.scaledFun_zero`) and `φ_{1,n}(x) φ_{1,n}(y) = 2 φ(2x - n) φ(2y - n)`
 (`Daubechies.scaledFun_one_mul_scaledFun_one`). -/
@@ -623,14 +623,14 @@ theorem enorm_daubechiesProj_eq (hN : 2 ≤ N) (hp : p ≠ ∞) (j : ℕ)
   rw [Lp.eNorm_def, eLpNorm_congr_ae (daubechiesProj_apply_ae m hN hp j f)]
 
 /-- **The norms of the blocks through the wavelet coefficients**: for `N ≥ 2` and `1 ≤ p < ∞`
-there are constants `K, M < ∞` such that for every `f ∈ L_p` and every level `j`
-`2^(j(1/2 - 1/p)) ‖(⟨f, ψ_{j,k}⟩)_k‖_{ℓ_p} ≤ K ‖P_{j+1} f - P_j f‖_p` and
+there are constants `C, M < ∞` such that for every `f ∈ L_p` and every level `j`
+`2^(j(1/2 - 1/p)) ‖(⟨f, ψ_{j,k}⟩)_k‖_{ℓ_p} ≤ C ‖P_{j+1} f - P_j f‖_p` and
 `‖P_{j+1} f - P_j f‖_p ≤ M 2^(j(1/2 - 1/p)) ‖(⟨f, ψ_{j,k}⟩)_k‖_{ℓ_p}`. The block is the wavelet
 expansion with the coefficients `⟨f, ψ_{j,k}⟩`
 (`Daubechies.enorm_daubechiesProj_succ_sub_daubechiesProj`), so the lower and the upper stability of
 the expansions (`Daubechies.lqNorm_le_eLpNorm_daubechiesExpand`, which uses the orthonormality of
 the translates of `ψ`, and `Daubechies.eLpNorm_daubechiesExpand_le`) give the constants
-`K = Daubechies.coeffConst` and `M = Daubechies.expandConst` for `g = ψ`. -/
+`C = Daubechies.coeffConst` and `M = Daubechies.expandConst` for `g = ψ`. -/
 theorem enorm_block_equiv (hN : 2 ≤ N) (hp : p ≠ ∞) :
     ∃ K M : ℝ≥0∞, K ≠ ∞ ∧ M ≠ ∞ ∧ ∀ (f : Lp ℂ p (volume : Measure ℝ)) (j : ℕ),
       dyadicWeight (1 / 2 - 1 / p.toReal) j *
@@ -651,8 +651,8 @@ theorem enorm_block_equiv (hN : 2 ≤ N) (hp : p ≠ ∞) :
       (fun _ hx => wavelet_eq_zero m hN hx) Fact.out hp j _
 
 /-- **The norms of the projections through the scaling coefficients**: for `N ≥ 2` and
-`1 ≤ p < ∞` there are constants `K, M < ∞` such that for every `f ∈ L_p` and every level `j`
-`2^(j(1/2 - 1/p)) ‖(⟨f, φ_{j,k}⟩)_k‖_{ℓ_p} ≤ K ‖P_j f‖_p` and
+`1 ≤ p < ∞` there are constants `C, M < ∞` such that for every `f ∈ L_p` and every level `j`
+`2^(j(1/2 - 1/p)) ‖(⟨f, φ_{j,k}⟩)_k‖_{ℓ_p} ≤ C ‖P_j f‖_p` and
 `‖P_j f‖_p ≤ M 2^(j(1/2 - 1/p)) ‖(⟨f, φ_{j,k}⟩)_k‖_{ℓ_p}`, by the stability of the expansions
 (`Daubechies.lqNorm_le_eLpNorm_daubechiesExpand`, `Daubechies.eLpNorm_daubechiesExpand_le`) for
 `g = φ`. -/
@@ -676,7 +676,7 @@ theorem enorm_daubechiesProj_equiv (hN : 2 ≤ N) (hp : p ≠ ∞) :
       (fun _ hx => scalingFun_eq_zero m hN hx) Fact.out hp j _
 
 /-- **The norm of the projection of level `0` through the scaling coefficients**: for `N ≥ 2` and
-`1 ≤ p < ∞` there are constants `K, M < ∞` with `‖(⟨f, φ_{0,k}⟩)_k‖_{ℓ_p} ≤ K ‖P_0 f‖_p` and
+`1 ≤ p < ∞` there are constants `C, M < ∞` with `‖(⟨f, φ_{0,k}⟩)_k‖_{ℓ_p} ≤ C ‖P_0 f‖_p` and
 `‖P_0 f‖_p ≤ M ‖(⟨f, φ_{0,k}⟩)_k‖_{ℓ_p}` for every `f ∈ L_p`, where `φ_{0,k} = φ(· - k)`: the level
 `j = 0` of `Daubechies.enorm_daubechiesProj_equiv`. -/
 theorem enorm_daubechiesProj_zero_equiv (hN : 2 ≤ N) (hp : p ≠ ∞) :

@@ -11,8 +11,8 @@ public import Mathlib.Analysis.InnerProductSpace.l2Space
 /-!
 # Spectral schemes and Sobolev spaces in a Hilbert space
 
-A **spectral scheme** in a complex Hilbert space `H` is a Hilbert basis `(e_i)_{i ∈ ι}` together
-with a **level** `lvl : ι → ℕ` with finite level sets (`SpectralScheme`).  The approximants of
+A **spectral scheme** in a complex Hilbert space `H` is a Hilbert basis `(e_i)_{i ∈ I}` together
+with a **level** `lvl : I → ℕ` with finite level sets (`SpectralScheme`).  The approximants of
 complexity `n` are the combinations of the basis elements of level `< n`,
 
 `A n = span {e_i : lvl i < n}`.
@@ -21,7 +21,7 @@ Examples: the Fourier basis of `L_2(𝕋^d)` with `lvl k = max_i |k_i|`; an eige
 Laplacian on a compact manifold with `lvl` the integer part of the square root of the
 eigenvalue.
 
-The **Sobolev space** of order `s ≥ 0` is the image of `ℓ²(ι)` under the diagonal operator
+The **Sobolev space** of order `s ≥ 0` is the image of `ℓ²(I)` under the diagonal operator
 
 `J_s c = ∑_i (1 + lvl i)^(-s) c_i e_i`   (`SpectralScheme.sobolevEmbed`),
 

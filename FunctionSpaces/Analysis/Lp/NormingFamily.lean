@@ -112,7 +112,7 @@ theorem lintegral_lqNorm_rpow_ne_top_of_finite {p : ℝ≥0∞} (hp1 : 1 ≤ p) 
 /-! ### The norming family -/
 
 /-- The **norming family** of a family `u = (u_j)_{j ∈ ℕ}` of functions `α → ℂ` for the real
-exponent `p`: `N_j(x) = u_j(x) ‖(u_i(x))_i‖_{ℓ_2}^{p-2}`. For `u` in `L_p(ℓ_2)` vanishing
+exponent `p`: `u^*_j(x) = u_j(x) ‖(u_i(x))_i‖_{ℓ_2}^{p-2}`. For `u` in `L_p(ℓ_2)` vanishing
 outside a finite set it lies in `L_{p'}(ℓ_2)`, `p'` the conjugate exponent, and its pairing
 with `u` is `∫ ‖(u_i)_i‖_{ℓ_2}^p`, so it realises the `L_p(ℓ_2)` norm by duality. -/
 noncomputable def normingFamily (p : ℝ) (u : ℕ → α → ℂ) (j : ℕ) (x : α) : ℂ :=
@@ -129,7 +129,7 @@ theorem aestronglyMeasurable_normingFamily {u : ℕ → α → ℂ}
 
 omit [MeasurableSpace α] in
 /-- **The size of the norming family**: for `p > 1` and every point `x` with
-`‖(u_i(x))_i‖_{ℓ_2} < ∞`, `‖(N_j(x))_j‖_{ℓ_2} = ‖(u_i(x))_i‖_{ℓ_2}^{p-1}`, since every member
+`‖(u_i(x))_i‖_{ℓ_2} < ∞`, `‖(u^*_j(x))_j‖_{ℓ_2} = ‖(u_i(x))_i‖_{ℓ_2}^{p-1}`, since every member
 is multiplied by `‖(u_i(x))_i‖_{ℓ_2}^{p-2}`. -/
 theorem lqNorm_normingFamily {p : ℝ} (hp : 1 < p) (u : ℕ → α → ℂ) {x : α}
     (hx : lqNorm 2 (fun i => ‖u i x‖ₑ) ≠ ∞) :
@@ -152,7 +152,7 @@ theorem lqNorm_normingFamily {p : ℝ} (hp : 1 < p) (u : ℕ → α → ℂ) {x 
 
 omit [MeasurableSpace α] in
 /-- **The pairing of a family with its norming family**: if `u_j(x) = 0` for every `j` outside a
-finite set `s`, then `∑_{j ∈ s} u_j(x) conj N_j(x) = ‖(u_i(x))_i‖_{ℓ_2}^p` for every `p > 0`,
+finite set `s`, then `∑_{j ∈ s} u_j(x) conj u^*_j(x) = ‖(u_i(x))_i‖_{ℓ_2}^p` for every `p > 0`,
 since `u_j conj u_j = |u_j|²` and `∑_{j ∈ s} |u_j(x)|² = ‖(u_i(x))_i‖_{ℓ_2}²`. -/
 theorem sum_mul_conj_normingFamily {p : ℝ} (hp : 0 < p) (s : Finset ℕ) (u : ℕ → α → ℂ)
     {x : α} (hus : ∀ j ∉ s, u j x = 0) :
@@ -178,7 +178,7 @@ theorem sum_mul_conj_normingFamily {p : ℝ} (hp : 0 < p) (s : Finset ℕ) (u : 
 
 /-- **The `L_q(ℓ_2)` norm of the norming family**: let `1 < p < ∞` with conjugate exponent `q`,
 and let the `u_j` be almost everywhere strongly measurable with `‖(u_j(x))_j‖_{ℓ_2} < ∞` at
-every point. Then `‖ ‖(N_j)_j‖_{ℓ_2} ‖_q = (∫ ‖(u_j)_j‖_{ℓ_2}^p)^{1/q}`, by
+every point. Then `‖ ‖(u^*_j)_j‖_{ℓ_2} ‖_q = (∫ ‖(u_j)_j‖_{ℓ_2}^p)^{1/q}`, by
 `MeasureTheory.lqNorm_normingFamily` and `(p - 1) q = p`. -/
 theorem eLpNorm_lqNorm_normingFamily {p q : ℝ≥0∞} [p.HolderConjugate q] (hp1 : 1 < p)
     (hp : p ≠ ∞) {u : ℕ → α → ℂ} (hu : ∀ j, AEStronglyMeasurable (u j) μ)
@@ -198,7 +198,7 @@ theorem eLpNorm_lqNorm_normingFamily {p q : ℝ≥0∞} [p.HolderConjugate q] (h
 
 /-- **The norming family lies in `L_q`**: let `1 < p < ∞` with conjugate exponent `q`, and let
 `u_j ∈ L_p(μ)` for every `j` with `u_j = 0` for `j` outside a finite set `s`. Then every member
-`N_j` of the norming family lies in `L_q(μ)`, since `|N_j| ≤ ‖(N_i)_i‖_{ℓ_2}`. -/
+`u^*_j` of the norming family lies in `L_q(μ)`, since `|u^*_j| ≤ ‖(u^*_i)_i‖_{ℓ_2}`. -/
 theorem memLp_normingFamily {p q : ℝ≥0∞} [p.HolderConjugate q] (hp1 : 1 < p) (hp : p ≠ ∞)
     (s : Finset ℕ) {u : ℕ → α → ℂ} (hu : ∀ j, MemLp (u j) p μ) (hus : ∀ j ∉ s, u j = 0)
     (j : ℕ) : MemLp (normingFamily p.toReal u j) q μ := by
@@ -214,7 +214,7 @@ theorem memLp_normingFamily {p q : ℝ≥0∞} [p.HolderConjugate q] (hp1 : 1 < 
 
 /-- **The pairing with the norming family**: let `1 < p < ∞` with conjugate exponent `q`, and
 let `u_j ∈ L_p(μ)` for every `j` with `u_j = 0` for `j` outside a finite set `s`. Then
-`|∑_{j ∈ s} ∫ u_j conj N_j dμ| = ∫ ‖(u_j)_j‖_{ℓ_2}^p dμ`, the integral of the pointwise
+`|∑_{j ∈ s} ∫ u_j conj u^*_j dμ| = ∫ ‖(u_j)_j‖_{ℓ_2}^p dμ`, the integral of the pointwise
 identity `MeasureTheory.sum_mul_conj_normingFamily`, a nonnegative real function. -/
 theorem enorm_sum_integral_mul_conj_normingFamily {p q : ℝ≥0∞} [p.HolderConjugate q]
     (hp1 : 1 < p) (hp : p ≠ ∞) (s : Finset ℕ) {u : ℕ → α → ℂ} (hu : ∀ j, MemLp (u j) p μ)

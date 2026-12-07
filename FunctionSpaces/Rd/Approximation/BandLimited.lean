@@ -12,7 +12,7 @@ public import ApproximationSpaces.Scheme
 # Band-limited functions
 
 For `1 ≤ p < ∞` the **band-limited class** of level `k` is
-`E_k = {g ∈ L_p(V) : Θ_k ⋆ g = g}` (`Rd.bandSpace`), with the band-limiting kernel
+`PW_k = {g ∈ L_p(V) : Θ_k ⋆ g = g}` (`Rd.bandSpace`), with the band-limiting kernel
 `Θ_k = 2^(kn) Θ(2^k ·)` of `Rd.dilatedBandKernel`, whose Fourier transform is `1` on the ball of
 radius `2^(k+1)` and vanishes outside the ball of radius `2^(k+2)`. On the Fourier side
 `Θ_k ⋆ g = g` says `𝓕g = 𝓕Θ_k · 𝓕g`: the spectrum of `g` lies in the ball of radius `2^(k+2)`, and
@@ -21,7 +21,7 @@ exponential type of Nikol'skii's theory; the definition by the kernel works in e
 distributions.
 
 The classes are closed subspaces (`Rd.isClosed_bandSpace`) and increase with `k`, since
-`Θ_{k+1} ⋆ Θ_k = Θ_k` (`Rd.bandSpace_mono`). The **band-limited scheme** `Rd.bandScheme` has `E_k`
+`Θ_{k+1} ⋆ Θ_k = Θ_k` (`Rd.bandSpace_mono`). The **band-limited scheme** `Rd.bandScheme` has `PW_k`
 at complexity `2^k`.
 -/
 
@@ -35,13 +35,13 @@ namespace Rd
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The **band-limited class** `E_k = {g ∈ L_p : Θ_k ⋆ g = g}`, a real subspace of `L_p(V)`. -/
+/-- The **band-limited class** `PW_k = {g ∈ L_p : Θ_k ⋆ g = g}`, a real subspace of `L_p(V)`. -/
 noncomputable def bandSpace (hp : p ≠ ∞) (k : ℕ) : Submodule ℝ (Lp ℂ p (volume : Measure V)) :=
   LinearMap.ker
     (((convLp hp (integrable_dilatedBandKernel (V := V) k)).restrictScalars ℝ).toLinearMap -
       LinearMap.id)
 
-/-- `g ∈ E_k` iff `Θ_k ⋆ g = g`. -/
+/-- `g ∈ PW_k` iff `Θ_k ⋆ g = g`. -/
 theorem mem_bandSpace {hp : p ≠ ∞} {k : ℕ} {g : Lp ℂ p (volume : Measure V)} :
     g ∈ bandSpace hp k ↔ convLp hp (integrable_dilatedBandKernel k) g = g := by
   rw [bandSpace, LinearMap.mem_ker, LinearMap.sub_apply, sub_eq_zero]
@@ -63,7 +63,7 @@ theorem isClosed_bandSpace (hp : p ≠ ∞) (k : ℕ) :
   rw [h]
   exact isClosed_eq (convLp hp (integrable_dilatedBandKernel k)).continuous continuous_id
 
-/-- **The band-limited classes increase**: `E_k ⊆ E_{k+1}`, since `Θ_{k+1} ⋆ Θ_k = Θ_k`. -/
+/-- **The band-limited classes increase**: `PW_k ⊆ PW_{k+1}`, since `Θ_{k+1} ⋆ Θ_k = Θ_k`. -/
 theorem bandSpace_mono (hp : p ≠ ∞) : Monotone (bandSpace (V := V) hp) := by
   refine monotone_nat_of_le_succ fun k g hg => ?_
   rw [mem_bandSpace] at hg ⊢
@@ -74,12 +74,12 @@ theorem bandSpace_mono (hp : p ≠ ∞) : Monotone (bandSpace (V := V) hp) := by
         convLp_convLp_of_eq hp _ _ _ (conv_dilatedBandKernel_succ k) g
     _ = g := hg
 
-/-- The **band-limited scheme**: `E_k` at complexity `2^k`, that is, `E_⌊log₂ n⌋` at complexity
+/-- The **band-limited scheme**: `PW_k` at complexity `2^k`, that is, `PW_⌊log₂ n⌋` at complexity
 `n ≥ 1`, and `{0}` at complexity `0` (`ApproximationScheme.ofMonotoneSubmodules`). -/
 noncomputable def bandScheme (hp : p ≠ ∞) : ApproximationScheme (Lp ℂ p (volume : Measure V)) :=
   ApproximationScheme.ofMonotoneSubmodules (bandSpace hp) (bandSpace_mono hp)
 
-/-- The level `2^k` of the band-limited scheme is `E_k`. -/
+/-- The level `2^k` of the band-limited scheme is `PW_k`. -/
 theorem mem_bandScheme_two_pow {hp : p ≠ ∞} {k : ℕ} {g : Lp ℂ p (volume : Measure V)} :
     g ∈ bandScheme hp (2 ^ k) ↔ g ∈ bandSpace hp k :=
   ApproximationScheme.mem_ofMonotoneSubmodules_two_pow

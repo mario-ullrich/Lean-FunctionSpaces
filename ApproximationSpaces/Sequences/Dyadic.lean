@@ -668,8 +668,8 @@ theorem rpow_mul_rpow_one_sub {θ : ℝ} (hθ0 : 0 ≤ θ) (hθ1 : θ ≤ 1) (Y 
 
 variable {δ θ : ℝ} {X Y : ℝ≥0∞}
 
-/-- **The low-index bound**: if `Y ≤ 2^(-Kδ) X`, then `2^(Kθδ) Y ≤ X^θ Y^(1-θ)` for
-`0 ≤ θ ≤ 1`, since `Y^θ ≤ 2^(-Kθδ) X^θ`. -/
+/-- **The low-index bound**: if `Y ≤ 2^(-Pδ) X`, then `2^(Pθδ) Y ≤ X^θ Y^(1-θ)` for
+`0 ≤ θ ≤ 1`, since `Y^θ ≤ 2^(-Pθδ) X^θ`. -/
 theorem dyadicWeight_mul_le_rpow_mul_rpow (hθ0 : 0 ≤ θ) (hθ1 : θ ≤ 1) {K : ℕ}
     (hK : Y ≤ dyadicWeight (-δ) K * X) :
     dyadicWeight (θ * δ) K * Y ≤ X ^ θ * Y ^ (1 - θ) := by
@@ -704,10 +704,10 @@ theorem dyadicWeight_neg_mul_le_rpow_mul_rpow (hθ0 : 0 ≤ θ) (hθ1 : θ ≤ 1
         ring
     _ ≤ X ^ θ * Y ^ (1 - θ) := by gcongr
 
-/-- **The low indices**: if `b_j ≤ 2^(jθδ) Y` for every `j` and `Y ≤ 2^(-Kδ) X`, then
-`∑_{j ≤ K} b_j ≤ 2^(θδ) (2^(θδ) - 1)⁻¹ X^θ Y^(1-θ)` for `θ ∈ [0, 1]` and `δ ≥ 0`. The geometric
-sum is at most `2^((K+1)θδ) (2^(θδ) - 1)⁻¹` (`ENNReal.sum_range_pow_le_pow_mul_inv`), and
-`2^(Kθδ) Y ≤ X^θ Y^(1-θ)` (`ENNReal.dyadicWeight_mul_le_rpow_mul_rpow`). -/
+/-- **The low indices**: if `b_j ≤ 2^(jθδ) Y` for every `j` and `Y ≤ 2^(-Pδ) X`, then
+`∑_{j ≤ P} b_j ≤ 2^(θδ) (2^(θδ) - 1)⁻¹ X^θ Y^(1-θ)` for `θ ∈ [0, 1]` and `δ ≥ 0`. The geometric
+sum is at most `2^((P+1)θδ) (2^(θδ) - 1)⁻¹` (`ENNReal.sum_range_pow_le_pow_mul_inv`), and
+`2^(Pθδ) Y ≤ X^θ Y^(1-θ)` (`ENNReal.dyadicWeight_mul_le_rpow_mul_rpow`). -/
 theorem sum_range_succ_le_of_le_dyadicWeight (hδ : 0 ≤ δ) (hθ0 : 0 ≤ θ) (hθ1 : θ ≤ 1)
     (hlow : ∀ j, b j ≤ dyadicWeight (θ * δ) j * Y) {K : ℕ}
     (hK : Y ≤ dyadicWeight (-δ) K * X) :

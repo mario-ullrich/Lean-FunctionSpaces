@@ -29,9 +29,9 @@ approximation spaces are `B^θ_{2,q}(M)`, `0 < θ < 1`.
 
 ## Main results
 
-* **Besov spaces on compact manifolds.** Let `M` be a compact smooth manifold modelled on `E` with
+* **Besov spaces on compact manifolds.** Let `M` be a compact smooth manifold modelled on `X` with
   corners `I` whose range is a Besov domain (the half-space, the quadrant of manifolds with
-  corners, or `E`), `μ` a smooth measure (in every chart a continuous positive density with
+  corners, or `X`), `μ` a smooth measure (in every chart a continuous positive density with
   respect to the Lebesgue measure, `Manifold.IsSmoothMeasure`) and `1 ≤ p < ∞`. A Besov atlas
   consists of finitely many charts `κ_i`, a smooth partition of unity `ψ_i` subordinate to them and
   cut-offs (`Manifold.BesovAtlas`); every compact Hausdorff manifold has one
@@ -42,8 +42,8 @@ approximation spaces are `B^θ_{2,q}(M)`, `0 < θ < 1`.
   measure (`Manifold.BesovAtlas.isSmoothMeasure_chartMeasure`), and every compact Hausdorff
   manifold, with or without boundary, carries one (`Manifold.exists_isSmoothMeasure`), for
   example the sphere (`Manifold.exists_isSmoothMeasure_sphere`). The Besov quasi-norm of a Besov
-  atlas `A` is `‖f‖_{A,r,s,q} = ∑_i N_Ω((ψ_i f) ∘ κ_i⁻¹)` with
-  `N_Ω(G) = ‖G‖_{L_p(Ω)} + ‖(2^(ks) ω_r(G, 2^(-k), Ω)_p)_k‖_{ℓ_q}`, `Ω = range I`
+  atlas `A` is `‖f‖_{A,r,s,q} = ∑_i 𝓑_Ω((ψ_i f) ∘ κ_i⁻¹)` with
+  `𝓑_Ω(G) = ‖G‖_{L_p(Ω)} + ‖(2^(ks) ω_r(G, 2^(-k), Ω)_p)_k‖_{ℓ_q}`, `Ω = range I`
   (`Manifold.BesovAtlas.atlasBesovNorm`). For two Besov atlases, `0 < s < r` and `1 ≤ q ≤ ∞` there
   is `C < ∞` with `‖f‖_{A,r,s,q} ≤ C ‖f‖_{A',r,s,q}` for all `f ∈ L_p(μ)`
   (`Manifold.BesovAtlas.atlasBesovNorm_le_atlasBesovNorm`), so `B^s_{p,q}(M)`
@@ -113,18 +113,18 @@ approximation spaces are `B^θ_{2,q}(M)`, `0 < θ < 1`.
   Dirichlet scheme (`Rd.memKMethod_dirichlet_iff`), described by dyadic blocks of coefficients
   (`Rd.memKMethod_dirichlet_iff_blockNorm_lt_top`).
 * **The Neumann eigenbasis.** Let `Ω ⊆ V` be a bounded Lipschitz domain in dimension `n ≥ 1`
-  and `N(Ω)` the pairs `(f, g)` in `L_2(Ω) × L_2(Ω)^n` with `g_k = ∂_{b_k} f` weakly on `Ω` for
+  and `H^1_N(Ω)` the pairs `(f, g)` in `L_2(Ω) × L_2(Ω)^n` with `g_k = ∂_{b_k} f` weakly on `Ω` for
   the basis `b_k = Rd.gridBasis V k`, with the inner product `⟨f, f'⟩_2 + ∑_k ⟨g_k, g'_k⟩_2`
   (`Rd.neumannSpace`). The embedding `(f, g) ↦ f` into `L_2(Ω)` (`Rd.neumannEmbedding`) is compact
   (`Rd.BoundedLipschitzDomain.isCompactOperator_neumannEmbedding`), injective and has dense range,
   and its spectral scheme (`Rd.BoundedLipschitzDomain.neumannScheme`) is a Hilbert basis `(e_i)`
   of `L_2(Ω)` with eigenvalues `λ_i = σ_i⁻² - 1 ≥ 0` (`Rd.BoundedLipschitzDomain.neumannEigenvalue`,
   `Rd.BoundedLipschitzDomain.neumannEigenvalue_nonneg`) and levels `⌊√(1 + λ_i)⌋`
-  (`Rd.BoundedLipschitzDomain.neumannScheme_level`). The eigenfunctions `φ_i ∈ N(Ω)` with value
+  (`Rd.BoundedLipschitzDomain.neumannScheme_level`). The eigenfunctions `φ_i ∈ H^1_N(Ω)` with value
   `e_i` satisfy `∑_k ⟨∂_{b_k} φ_i, g_k⟩_{L_2(Ω)} = λ_i ⟨φ_i, f⟩_{L_2(Ω)}` for every `(f, g)` in
-  `N(Ω)` (`Rd.BoundedLipschitzDomain.neumannEigenfunction_weak`), the weak form of
+  `H^1_N(Ω)` (`Rd.BoundedLipschitzDomain.neumannEigenfunction_weak`), the weak form of
   `-Δ φ_i = λ_i φ_i`, `∂_ν φ_i = 0` on `∂Ω`; for nonempty `Ω` some `λ_i` is `0`
-  (`Rd.BoundedLipschitzDomain.exists_neumannEigenvalue_eq_zero`). Every `(f, g)` in `N(Ω)` has
+  (`Rd.BoundedLipschitzDomain.exists_neumannEigenvalue_eq_zero`). Every `(f, g)` in `H^1_N(Ω)` has
   `f = u|_Ω` for some `u ∈ H^1(Ω)` with `‖u‖ ≤ C ‖(f, g)‖`
   (`Rd.BoundedLipschitzDomain.exists_restrictionSpace_of_neumannSpace`). `f ∈ L_2(Ω)` lies in
   `W^1_2(Ω)` iff `∑_i (1 + ⌊σ_i⁻¹⌋)² |⟨e_i, f⟩|² < ∞`
@@ -145,13 +145,13 @@ approximation spaces are `B^θ_{2,q}(M)`, `0 < θ < 1`.
   (`Rd.memApprox_bandScheme_extendByZero_of_memApprox_dirichletScheme`).
   The proof bounds the modulus on `Ω` by the K-functional of `(L_2(Ω), W^1_2(Ω))`
   (`Rd.BoundedLipschitzDomain.exists_lpModulusOn_le_inclKFunctional`), with
-  `ω_r(ι U, 2^(-k))_2 ≤ 2^(r-1) 2π 2^(-k) ‖U‖` for `U ∈ H^1(V)` (`Rd.lpModulus_toL2_le`), and
+  `ω_r(𝓛 U, 2^(-k))_2 ≤ 2^(r-1) 2π 2^(-k) ‖U‖` for `U ∈ H^1(V)` (`Rd.lpModulus_toL2_le`), and
   restricts `(L_2(V), H^1(V))_{θ,q} = B^θ_{2,q}(V)` to `Ω`
   (`Rd.memKMethod_neumann_restrict_of_memKMethod`).
 * **Eigenfunction expansions on compact manifolds.** Let `M` be a compact manifold whose model
   range `Ω_I` is a Besov domain, of dimension `n ≥ 1`, with a smooth measure `μ`, a Besov atlas
   `A` with pieces `P_k` and lifts `L_k`, and `J : H^1_A(M) → L_2(μ)` the chart Sobolev embedding.
-  `J = ∑_k L_k E_k J^N_k T_k` through the Neumann embeddings `J^N_k` of the bounded convex pieces
+  `J = ∑_k L_k Ext_k J^N_k T_k` through the Neumann embeddings `J^N_k` of the bounded convex pieces
   `D_k = O_I ∩ B(0, R_k + 1)` (`Manifold.BesovAtlas.chartSobolevEmbedding_eq_sum`), so `J` is
   compact (`Manifold.BesovAtlas.isCompactOperator_chartSobolevEmbedding`); its range is dense
   (`Manifold.BesovAtlas.denseRange_chartSobolevEmbedding`), and for a Hausdorff `M` it is
@@ -198,8 +198,8 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | The Dirichlet Laplacian on bounded open sets: the polarization of a norm identity, the inner product of `H^1(ℝ^d)` by the weak gradient, the compact dense embedding `H^1_0(Ω) → L_2(Ω)`, the Dirichlet eigenbasis as a spectral scheme with eigenvalues `λ_i ≥ 0`, the weak eigenvalue equation, `H^1_0(Ω)` as the Sobolev space of order `1` of the scheme, and `(L_2(Ω), H^1_0(Ω))_{θ,q} = A^θ_q` | ✅ | ✗ | `Domains/Spectral/DirichletEigenbasis` |
 | The Neumann Laplacian on bounded Lipschitz domains: `W^1_2(Ω)` as the graph of the weak gradient in `L_2(Ω) × L_2(Ω)^n` and as jets, the dense embedding into `L_2(Ω)` through `H^1_0(Ω)`, Rellich's theorem with bounded `H^1(Ω)` representatives, the Neumann eigenbasis as a spectral scheme with eigenvalues `λ_i = σ_i⁻² - 1 ≥ 0`, among them `0`, the weak eigenvalue equation, `W^1_2(Ω)` as the Sobolev space of order `1` of the scheme, and `(L_2(Ω), W^1_2(Ω))_{θ,q} = A^θ_q` | ✅ | ✗ | `Domains/Spectral/NeumannEigenbasis` |
 | Besov spaces on domains by eigenfunction expansions: the intrinsic modulus by the K-functional of `(L_2(Ω), W^1_2(Ω))`, `B^θ_{2,q}(Ω)` for `0 < θ < 1` as the approximation space of the Neumann eigenbasis on bounded Lipschitz domains, in dyadic blocks and for `q = 2` by the eigenvalues, and the Dirichlet approximation spaces in `B^θ_{2,q}(ℝ^d)` by zero extension | ✅ | ✗ | `Domains/Spectral/SpectralBesov` |
-| The eigenbasis of the chart form on a compact manifold with or without boundary: the bounded convex piece of each chart, the jets of the pieces in its Neumann space, Rellich's theorem `J = ∑_k L_k E_k J^N_k T_k` compact, dense range by lifts of `H^1(E)` functions, the chart scheme with eigenvalues `λ_i = σ_i⁻² - 1 ≥ 0`, levels `⌊√(1 + λ_i)⌋₊` and finitely many eigenvalues below each bound, the weak eigenvalue equation `a_A(φ_i, w) = λ_i ⟨e_i, J w⟩` with the natural boundary condition, and `H^1(M) = B^1_{2,2}(M)` in the eigenbasis | ✅ | ✗ | `Domains/Spectral/ChartFormEigenbasis` |
-| Besov spaces on compact manifolds by eigenfunction expansions of the chart form: the pieces map `(L_2(μ), H^1_A(M))` into the Neumann couples of the bounded convex pieces, the lifts `H^1(E) → H^1_A(M)` by the closed graph theorem map `(L_2(E), H^1(E))` into it, `(L_2(μ), H^1_A(M))_{θ,q}` by the pieces, `B^θ_{2,q}(M)` for `0 < θ < 1` as the approximation space of the chart eigenbasis, in dyadic blocks and for `q = 2` by the eigenvalues, closures of smooth domains and the closed ball as examples with boundary, and the sphere with the chart measure of an atlas as an example without boundary | ✅ | ✗ | `Domains/Spectral/ManifoldSpectralBesov` |
+| The eigenbasis of the chart form on a compact manifold with or without boundary: the bounded convex piece of each chart, the jets of the pieces in its Neumann space, Rellich's theorem `J = ∑_k L_k Ext_k J^N_k T_k` compact, dense range by lifts of `H^1(X)` functions, the chart scheme with eigenvalues `λ_i = σ_i⁻² - 1 ≥ 0`, levels `⌊√(1 + λ_i)⌋₊` and finitely many eigenvalues below each bound, the weak eigenvalue equation `a_A(φ_i, w) = λ_i ⟨e_i, J w⟩` with the natural boundary condition, and `H^1(M) = B^1_{2,2}(M)` in the eigenbasis | ✅ | ✗ | `Domains/Spectral/ChartFormEigenbasis` |
+| Besov spaces on compact manifolds by eigenfunction expansions of the chart form: the pieces map `(L_2(μ), H^1_A(M))` into the Neumann couples of the bounded convex pieces, the lifts `H^1(X) → H^1_A(M)` by the closed graph theorem map `(L_2(X), H^1(X))` into it, `(L_2(μ), H^1_A(M))_{θ,q}` by the pieces, `B^θ_{2,q}(M)` for `0 < θ < 1` as the approximation space of the chart eigenbasis, in dyadic blocks and for `q = 2` by the eigenvalues, closures of smooth domains and the closed ball as examples with boundary, and the sphere with the chart measure of an atlas as an example without boundary | ✅ | ✗ | `Domains/Spectral/ManifoldSpectralBesov` |
 | Smooth bounded domains from the set-level definition: sets smooth near a point, the smooth cut-off of a local graph, the smooth domain from smooth charts and the converse, the ball as a smooth domain and the Besov spaces of its closure | ✅ | ✗ | `Domains/Manifolds/SmoothLocalGraphs` |
 
 Lean: ✅ proved without `sorry` · 🟡 stated, proof still `sorry` · ⬜ planned, not yet stated.

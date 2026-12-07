@@ -52,8 +52,8 @@ arbitrary measure space.
   conversely, if `∑_k ‖g_k‖_p^ρ < ∞`, an `L_p` limit of the partial sums is the almost
   everywhere sum of the series (`MeasureTheory.ae_hasSum_of_tendsto_eLpNorm`).
 * **The sup-norm bootstrap.** Every function satisfies `|f| ≤ ‖f‖_∞` almost everywhere
-  (`MeasureTheory.ae_enorm_le_eLpNorm_top`). A bound `N ≤ M ‖f‖_{p₀}`, `p₀ < ∞`, of a finite
-  almost everywhere bound `N` of `|f|` gives `N ≤ M^(p₀/p) ‖f‖_p` for every `0 < p ≤ p₀`
+  (`MeasureTheory.ae_enorm_le_eLpNorm_top`). A bound `B ≤ M ‖f‖_{p₀}`, `p₀ < ∞`, of a finite
+  almost everywhere bound `B` of `|f|` gives `B ≤ M^(p₀/p) ‖f‖_p` for every `0 < p ≤ p₀`
   (`MeasureTheory.le_rpow_mul_eLpNorm_of_ae_enorm_le`), and `‖f‖_∞ ≤ M ‖f‖_p` gives
   `‖f‖_r ≤ M^(1 - p/r) ‖f‖_p` for every `p ≤ r ≤ ∞` (`MeasureTheory.eLpNorm_le_of_eLpNorm_top_le`)
   (Z. Ditzian, A. Prymak, *On Nikol'skii inequalities for domains in `ℝ^d`*, Constr. Approx. 44
@@ -489,12 +489,12 @@ theorem ae_hasSum_of_tendsto_eLpNorm {E : Type*} [NormedAddCommGroup E] (hp0 : p
 /-! ### The sup-norm bootstrap -/
 
 /-- **A bound of the supremum by one `L_{p₀}` quasi-norm gives it by every smaller one**
-(Ditzian–Prymak 2016, Theorem 2.1, (2.2)): let `N < ∞` bound `|f|` almost everywhere, for example
+(Ditzian–Prymak 2016, Theorem 2.1, (2.2)): let `B < ∞` bound `|f|` almost everywhere, for example
 the essential supremum of `f` or the supremum norm of a bounded continuous `f`. If
-`N ≤ M ‖f‖_{p₀}` with `p₀ < ∞`, then `N ≤ M^(p₀/p) ‖f‖_p` for every `0 < p ≤ p₀`. By
-interpolation, `‖f‖_{p₀} ≤ N^(1-θ) ‖f‖_p^θ` with `θ = p/p₀`
-(`MeasureTheory.eLpNorm_le_rpow_mul_eLpNorm_rpow`); cancelling `N^(1-θ)` leaves
-`N^θ ≤ M ‖f‖_p^θ`, and the `1/θ`-th power gives the claim. A function that is not almost
+`B ≤ M ‖f‖_{p₀}` with `p₀ < ∞`, then `B ≤ M^(p₀/p) ‖f‖_p` for every `0 < p ≤ p₀`. By
+interpolation, `‖f‖_{p₀} ≤ B^(1-θ) ‖f‖_p^θ` with `θ = p/p₀`
+(`MeasureTheory.eLpNorm_le_rpow_mul_eLpNorm_rpow`); cancelling `B^(1-θ)` leaves
+`B^θ ≤ M ‖f‖_p^θ`, and the `1/θ`-th power gives the claim. A function that is not almost
 everywhere strongly measurable has `‖f‖_q = ∞` for every `q`, so the claim holds for it too. -/
 theorem le_rpow_mul_eLpNorm_of_ae_enorm_le {E : Type*} [NormedAddCommGroup E] {f : α → E}
     {N M p₀ : ℝ≥0∞} (hN : ∀ᵐ x ∂μ, ‖f x‖ₑ ≤ N) (hNtop : N ≠ ∞) (hp0 : p ≠ 0) (hpp₀ : p ≤ p₀)

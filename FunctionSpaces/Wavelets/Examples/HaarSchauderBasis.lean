@@ -13,9 +13,9 @@ public import FunctionSpaces.Wavelets.Examples.HaarQuasiBanach
 The Haar system in breadth-first order, `φ_0 = 1` and `φ_{2^k+i} = h_{k,i}` (`Haar.haarSystem`),
 has the coefficient functionals `c_n(f) = ∫_0^1 φ_n f` (`Haar.haarSystemCoeff`), defined on
 `L_1[0, 1]`, and the partial sums `S_n f = ∑_{i<n} c_i(f) φ_i` (`Haar.haarPartialSum`). The partial
-sums of length `2^k` are the conditional expectations `E[f | ℱ_k]`
+sums of length `2^k` are the conditional expectations `𝔼[f | ℱ_k]`
 (`Haar.sum_haarSystem_two_pow_ae_eq`), and for `n = 2^k + i` the remainder `f - S_n f` is
-`f - E[f | ℱ_{k+1}]` plus a part of the Haar sum of level `k`
+`f - 𝔼[f | ℱ_{k+1}]` plus a part of the Haar sum of level `k`
 (`Haar.sub_sum_haarSystem_ae_eq`), whose quasi-norm is at most the level norm `H_k(f)`.
 
 For `0 < p ≤ 1`, `s > 1/p - 1` and `0 < q < ∞` the Haar system is a **Schauder basis** of the
@@ -135,7 +135,7 @@ theorem sum_smul_haarSystemLp_mem {a : ℕ → ℂ} {N l : ℕ} (hN : N ≤ 2 ^ 
       coeFn_sum_smul_haarSystemLp a N⟩
 
 /-- **The partial sums of length `2^k` are the conditional expectations**: for integrable `f`,
-`∑_{n<2^k} c_n(f) φ_n = E[f | ℱ_k]`, by `E[f | ℱ_0] = ∫_0^1 f` and the Haar sums of the martingale
+`∑_{n<2^k} c_n(f) φ_n = 𝔼[f | ℱ_k]`, by `𝔼[f | ℱ_0] = ∫_0^1 f` and the Haar sums of the martingale
 differences (`Haar.condExp_zero_ae_eq`, `Haar.condExp_succ_sub_ae_eq`). -/
 theorem sum_haarSystem_two_pow_ae_eq {f : ℝ → ℂ} (hf : Integrable f vol) (k : ℕ) :
     (fun x => ∑ n ∈ Finset.range (2 ^ k), haarSystemCoeff f n * (haarSystem n x : ℂ)) =ᵐ[vol]
@@ -163,7 +163,7 @@ theorem sum_fin_ite_lt {M : Type*} [AddCommMonoid M] {n i : ℕ} (hi : i ≤ n) 
     Finset.sum_eq_zero fun j hj => ite_eq_right (not_lt.2 (Finset.mem_Ico.1 hj).1), add_zero]
 
 /-- **The remainder of a Haar partial sum**: for integrable `f` and `i ≤ 2^k`,
-`f - S_{2^k+i} f = (f - E[f | ℱ_{k+1}]) + ∑_{m<2^k} c'_m h_{k,m}` almost everywhere, with
+`f - S_{2^k+i} f = (f - 𝔼[f | ℱ_{k+1}]) + ∑_{m<2^k} c'_m h_{k,m}` almost everywhere, with
 `c'_m = ⟨f, h_{k,m}⟩` for `m ≥ i` and `c'_m = 0` otherwise. -/
 theorem sub_sum_haarSystem_ae_eq {f : ℝ → ℂ} (hf : Integrable f vol) {k i : ℕ} (hi : i ≤ 2 ^ k) :
     (fun x => f x - ∑ n ∈ Finset.range (2 ^ k + i), haarSystemCoeff f n * (haarSystem n x : ℂ))

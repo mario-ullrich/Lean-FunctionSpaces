@@ -50,7 +50,7 @@ variable {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 variable {ι : Y →L[ℝ] X} {A : ApproximationScheme X} {α C s : ℝ} {q : ℝ≥0∞}
 
 /-- The constant of the Nikolskii transfer theorem,
-`3 C + 3 K (1 - 2^(-(s-α)))⁻¹ + 2 K` with `K = liftConst C α`. -/
+`3 C + 3 D (1 - 2^(-(s-α)))⁻¹ + 2 D` with `D = liftConst C α`. -/
 noncomputable def nikolskiiConst (C α s : ℝ) : ℝ≥0∞ :=
   3 * ENNReal.ofReal C + 3 * liftConst C α * (1 - (2 : ℝ≥0∞) ^ (-(s - α)))⁻¹ + 2 * liftConst C α
 
@@ -66,8 +66,8 @@ theorem nikolskiiConst_ne_top (C : ℝ) (h : α < s) : nikolskiiConst C α s ≠
 
 /-- **The transfer estimate.**  Let `1 ≤ q ≤ ∞`, `α ≤ s`, `t_k = tolerance f s k` and
 `g_k = 2^(kα) (E_{2^k}(f) + t_k)`.  If an element `y` of `Y` and a scheme `B` in `Y` satisfy
-`‖y‖ ≤ c (2 ‖f‖ + ‖f‖) + K ∑_k g_k` and `E^B_{2^k}(y) ≤ K ∑_{i ≥ 0} g_{k+i}` for every `k`, then
-`‖y‖_{B^{s-α}_q} ≤ (3 c + 3 K (1 - 2^(-(s-α)))⁻¹ + 2 K) ‖f‖_{A^s_q}` in the dyadic
+`‖y‖ ≤ c (2 ‖f‖ + ‖f‖) + D ∑_k g_k` and `E^B_{2^k}(y) ≤ D ∑_{i ≥ 0} g_{k+i}` for every `k`, then
+`‖y‖_{B^{s-α}_q} ≤ (3 c + 3 D (1 - 2^(-(s-α)))⁻¹ + 2 D) ‖f‖_{A^s_q}` in the dyadic
 quasi-norms.  The constant is finite for `α < s` (`ENNReal.one_sub_two_rpow_neg_inv_ne_top`),
 the case of both transfer theorems.  Hardy's inequality for tails (`ENNReal.hardy_tail_le`)
 turns the tail bound into the bound of the `ℓ_q` part.  The Nikolskii transfer theorem and the

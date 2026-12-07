@@ -24,12 +24,12 @@ extensions and isomorphisms act componentwise through the maps of this file.
   semilinear isometric isomorphism as a semilinear isometric isomorphism (`PiLp.congrRightSL`;
   Mathlib's `LinearIsometryEquiv.piLpCongrRight` covers the linear case). The kernel and the range
   of `f` acting on `X^m` are `(ker f)^m` and `(range f)^m` (`PiLp.ker_compLeftL`,
-  `PiLp.range_compLeftL`, with `K^m = PiLp.piSubmodule m K`).
-* **Orthogonal complements and duals** (inner product spaces): `⟪ι_i a, x⟫ = ⟪a, x_i⟫` for the
-  tuple `ι_i a` with `a` at `i` and `0` elsewhere (`PiLp.inner_single_left_eq_inner`),
-  `(K^m)ᗮ = (Kᗮ)^m` for every subspace `K` (`PiLp.orthogonal_piSubmodule`), and for a Hilbert
-  space `E` the dual of `E^m` is `(E^*)^m` isometrically, the functional `ℓ` going to
-  `(ℓ ∘ ι_i)_i` (`PiLp.strongDualEquiv`).
+  `PiLp.range_compLeftL`, with `M^m = PiLp.piSubmodule m M`).
+* **Orthogonal complements and duals** (inner product spaces): `⟪δ_i a, x⟫ = ⟪a, x_i⟫` for the
+  tuple `δ_i a` with `a` at `i` and `0` elsewhere (`PiLp.inner_single_left_eq_inner`),
+  `(M^m)ᗮ = (Mᗮ)^m` for every subspace `M` (`PiLp.orthogonal_piSubmodule`), and for a Hilbert
+  space `𝓗` the dual of `𝓗^m` is `(𝓗^*)^m` isometrically, the functional `ℓ` going to
+  `(ℓ ∘ δ_i)_i` (`PiLp.strongDualEquiv`).
 
 On the plain product `Fin m → X` Mathlib has the linear maps (`LinearMap.compLeft`,
 `ContinuousLinearMap.piMap`, `ContinuousLinearEquiv.piCongrRight`), their kernels and ranges
@@ -140,14 +140,14 @@ theorem congrRightSL_apply {σ σ' : ℂ →+* ℂ} [RingHomInvPair σ σ'] [Rin
     congrRightSL m e x i = e (x i) :=
   rfl
 
-/-- **The subspace `K^m`** of the finite `L_2` sum `X^m`: the tuples whose components all lie in
-`K` (`PiLp.mem_piSubmodule`), Mathlib's `Submodule.pi` transported to `WithLp 2`. -/
+/-- **The subspace `M^m`** of the finite `L_2` sum `X^m`: the tuples whose components all lie in
+`M` (`PiLp.mem_piSubmodule`), Mathlib's `Submodule.pi` transported to `WithLp 2`. -/
 noncomputable def piSubmodule (m : ℕ) (K : Submodule ℂ X) :
     Submodule ℂ (WithLp 2 (Fin m → X)) :=
   (Submodule.pi Set.univ fun _ : Fin m => K).comap
     (WithLp.linearEquiv 2 ℂ (Fin m → X)).toLinearMap
 
-/-- `x ∈ K^m` iff every component `x_i` lies in `K`, the `WithLp 2` form of Mathlib's
+/-- `x ∈ M^m` iff every component `x_i` lies in `M`, the `WithLp 2` form of Mathlib's
 `Submodule.mem_pi`. -/
 @[simp]
 theorem mem_piSubmodule {m : ℕ} {K : Submodule ℂ X} {x : WithLp 2 (Fin m → X)} :
@@ -178,7 +178,7 @@ theorem range_compLeftL (m : ℕ) (f : X →L[ℂ] Y) :
   · choose x hx using fun i => LinearMap.mem_range.1 (h i)
     exact ⟨WithLp.toLp 2 x, PiLp.ext fun i => hx i⟩
 
-/-- **The range of the componentwise inclusion of a subspace** `K ⊆ X` is `K^m`
+/-- **The range of the componentwise inclusion of a subspace** `M ⊆ X` is `M^m`
 (`PiLp.range_compLeftL` and Mathlib's `Submodule.range_subtype`). -/
 theorem range_compLeftL_subtypeL (m : ℕ) (K : Submodule ℂ X) :
     (compLeftL m K.subtypeL).range = piSubmodule m K := by
@@ -193,8 +193,8 @@ section InnerProduct
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
-/-- **Inner products with a single component**: in the inner product space `E^m`,
-`⟪ι_i a, x⟫ = ⟪a, x_i⟫` for the tuple `ι_i a` with `a` at `i` and `0` elsewhere (Mathlib's
+/-- **Inner products with a single component**: in the inner product space `𝓗^m`,
+`⟪δ_i a, x⟫ = ⟪a, x_i⟫` for the tuple `δ_i a` with `a` at `i` and `0` elsewhere (Mathlib's
 `PiLp.inner_apply`; Mathlib has the identity for `EuclideanSpace` as
 `EuclideanSpace.inner_single_left`, for `ℓ_2` sums as `lp.inner_single_left` and for finite sums
 of Hilbert `C⋆`-modules as `WithCStarModule.inner_single_left`). -/
@@ -204,17 +204,17 @@ theorem inner_single_left_eq_inner (m : ℕ) (i : Fin m) (a : E) (x : WithLp 2 (
     (fun j _ hj => by rw [PiLp.single_eq_of_ne (p := 2) hj, inner_zero_left])
     (fun hi => absurd (Finset.mem_univ i) hi), PiLp.single_eq_same]
 
-/-- **Inner products with a single component, on the right**: `⟪x, ι_i a⟫ = ⟪x_i, a⟫`. -/
+/-- **Inner products with a single component, on the right**: `⟪x, δ_i a⟫ = ⟪x_i, a⟫`. -/
 theorem inner_single_right_eq_inner (m : ℕ) (i : Fin m) (a : E) (x : WithLp 2 (Fin m → E)) :
     ⟪x, (PiLp.single 2 i a : WithLp 2 (Fin m → E))⟫_ℂ = ⟪x i, a⟫_ℂ := by
   rw [PiLp.inner_apply, Finset.sum_eq_single i
     (fun j _ hj => by rw [PiLp.single_eq_of_ne (p := 2) hj, inner_zero_right])
     (fun hi => absurd (Finset.mem_univ i) hi), PiLp.single_eq_same]
 
-/-- **`(K^m)ᗮ = (Kᗮ)^m`** in the inner product space `E^m`, for every subspace `K ⊆ E`, closed or
-not: `x ⊥ K^m` forces `x_i ⊥ k` by testing against the tuple `ι_i k ∈ K^m`
-(`PiLp.inner_single_left_eq_inner`), and conversely `⟪y, x⟫ = ∑_i ⟪y_i, x_i⟫ = 0` for `y ∈ K^m`
-if every `x_i ⊥ K` (Mathlib's `PiLp.inner_apply`). -/
+/-- **`(M^m)ᗮ = (Mᗮ)^m`** in the inner product space `𝓗^m`, for every subspace `M ⊆ 𝓗`, closed or
+not: `x ⊥ M^m` forces `x_i ⊥ k` by testing against the tuple `δ_i k ∈ M^m`
+(`PiLp.inner_single_left_eq_inner`), and conversely `⟪y, x⟫ = ∑_i ⟪y_i, x_i⟫ = 0` for `y ∈ M^m`
+if every `x_i ⊥ M` (Mathlib's `PiLp.inner_apply`). -/
 theorem orthogonal_piSubmodule (m : ℕ) (K : Submodule ℂ E) :
     (piSubmodule m K)ᗮ = piSubmodule m Kᗮ := by
   ext x
@@ -232,19 +232,19 @@ theorem orthogonal_piSubmodule (m : ℕ) (K : Submodule ℂ E) :
       Submodule.inner_right_of_mem_orthogonal (mem_piSubmodule.1 hy i) (h i)
 
 variable (E) in
-/-- **The dual of a finite `L_2` sum**: for a Hilbert space `E`, the dual of `E^m` is isometrically
-isomorphic to `(E^*)^m`, the functional `ℓ` going to `(ℓ ∘ ι_i)_i`
-(`PiLp.strongDualEquiv_apply`). It is the inverse of Riesz's map on `E^m`
+/-- **The dual of a finite `L_2` sum**: for a Hilbert space `𝓗`, the dual of `𝓗^m` is isometrically
+isomorphic to `(𝓗^*)^m`, the functional `ℓ` going to `(ℓ ∘ δ_i)_i`
+(`PiLp.strongDualEquiv_apply`). It is the inverse of Riesz's map on `𝓗^m`
 (`(InnerProductSpace.toDual ℂ _).symm`, taking `ℓ` to its representing vector) followed by
 Riesz's map on each component (`PiLp.congrRightSL m (InnerProductSpace.toDual ℂ E)`); both are
-conjugate-linear, so the composite is linear. The space `E` is an explicit argument, as in
-`InnerProductSpace.toDual`. -/
+conjugate-linear, so the composite is linear. The space `𝓗` (the binder `E`) is an explicit
+argument, as in `InnerProductSpace.toDual`. -/
 noncomputable def strongDualEquiv [CompleteSpace E] (m : ℕ) :
     StrongDual ℂ (WithLp 2 (Fin m → E)) ≃ₗᵢ[ℂ] WithLp 2 (Fin m → StrongDual ℂ E) :=
   (InnerProductSpace.toDual ℂ (WithLp 2 (Fin m → E))).symm.trans
     (congrRightSL m (InnerProductSpace.toDual ℂ E))
 
-/-- The `i`-th component of the image of `ℓ` is `a ↦ ℓ(ι_i a)`, with Riesz's representation
+/-- The `i`-th component of the image of `ℓ` is `a ↦ ℓ(δ_i a)`, with Riesz's representation
 (Mathlib's `InnerProductSpace.toDual_symm_apply`) and `PiLp.inner_single_right_eq_inner`. -/
 theorem strongDualEquiv_apply (m : ℕ) [CompleteSpace E]
     (ℓ : StrongDual ℂ (WithLp 2 (Fin m → E))) (i : Fin m) (a : E) :

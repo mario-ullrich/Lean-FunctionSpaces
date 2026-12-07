@@ -55,8 +55,8 @@ and of `L_p` and one of them, are Besov spaces.
   For a Schwartz function `η`, `1 ≤ r < ∞` and `G ∈ L_r(V)`, `(𝓕η)(D) G = η ⋆ G`
   (`Rd.fourierMultiplierCLM_fourier_toLp_eq_conv`), so the blocks of an `L_r` function are its
   blocks `ψ_j ⋆ f`. The quasi-norm is defined once, for the blocks `Δ'_j` of an admissible
-  kernel `K` (below): for every real `s`, `1 ≤ p ≤ ∞` and `1 ≤ q ≤ ∞`,
-  `‖u‖_{F^s_{p,q}, K} = ‖ x ↦ ‖(2^{js} |g_j(x)|)_j‖_{ℓ_q} ‖_p` when every block `Δ'_j u` is an
+  kernel `κ` (below): for every real `s`, `1 ≤ p ≤ ∞` and `1 ≤ q ≤ ∞`,
+  `‖u‖_{F^s_{p,q}, κ} = ‖ x ↦ ‖(2^{js} |g_j(x)|)_j‖_{ℓ_q} ‖_p` when every block `Δ'_j u` is an
   `L_p` function `g_j`, and `∞` otherwise (`Rd.LPKernel.kernelTriebelLizorkinNormDistr`); it
   decreases in `q` and increases in `s`. The standard kernel gives `‖u‖_{F^s_{p,q}}`
   (`Rd.triebelLizorkinNormDistr`, `Rd.MemTriebelLizorkinDistr`, with the blocks `Δ_j`); for
@@ -174,9 +174,9 @@ and of `L_p` and one of them, are Besov spaces.
   and so do the synthesis kernels `ψ̃_0 = Φ_1`, `ψ̃_1 = Φ_2`, `ψ̃_j = Φ_{j+1} - Φ_{j-2}` with
   overlap `4` (`Rd.dualLpBlockKernel`, `Rd.isCZFamily_dualLpBlockKernel`), which reproduce the
   blocks: `ψ̃_j ⋆ ψ_j = ψ_j` (`Rd.conv_dualLpBlockKernel_lpBlockKernel`).
-* **The adjoint of a convolution.** For `K ∈ L_1(V)`, `f ∈ L_p(V)` and `g ∈ L_q(V)` with
-  `1/p + 1/q = 1`, `p < ∞`, and the reflection `K^∨(x) = K(-x)` (`Rd.reflectNeg`),
-  `∫ (K ⋆ f) g = ∫ f (K^∨ ⋆ g)` (`Rd.integral_conv_mul`). For Schwartz functions `η`, `u`,
+* **The adjoint of a convolution.** For `κ ∈ L_1(V)`, `f ∈ L_p(V)` and `g ∈ L_q(V)` with
+  `1/p + 1/q = 1`, `p < ∞`, and the reflection `κ^∨(x) = κ(-x)` (`Rd.reflectNeg`),
+  `∫ (κ ⋆ f) g = ∫ f (κ^∨ ⋆ g)` (`Rd.integral_conv_mul`). For Schwartz functions `η`, `u`,
   `f ∈ L_p(V)`, `1 ≤ p < ∞`, and `w ∈ V^k`, `∫ ((∂^w η) ⋆ f) u = (-1)^k ∫ (η ⋆ f) ∂^w u`
   (`Rd.integral_conv_iteratedLineDerivOp_mul`). Weak derivatives commute with convolution by a
   Schwartz function `η`: if `g ∈ L_r(V)` is the weak derivative `∂^v f` of `f ∈ L_p(V)` on `V`,
@@ -262,7 +262,7 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | Triebel–Lizorkin spaces on `ℝ^d` interpolate to Besov spaces: `(F^{s₀}_{p,q₀}, F^{s₁}_{p,q₁})_{η,q}` and `(L_p, F^{s₁}_{p,q₁})_{η,q}` | ✅ | ✗ | `Rd/Interpolation/TriebelLizorkinInterpolation` |
 | Triebel–Lizorkin spaces on the torus interpolate to Besov spaces | ✅ | ✗ | `Torus/TriebelLizorkinInterpolation` |
 | Dilation, reflection and conjugation of Schwartz functions, Fourier transforms and derivatives of dilations, uniform Schwartz families and finitely many exceptions in them, the Hörmander condition for dilation families with explicit constants, Calderón–Zygmund families, also with finitely many exceptional members, and their adjoints, the Littlewood–Paley blocks, also as Schwartz functions, and the synthesis kernels as such families | ✅ | ✗ | `Rd/SingularIntegrals/DilationFamilies` |
-| The adjoint identity `∫ (K ⋆ f) g = ∫ f (K^∨ ⋆ g)` for `f ∈ L_p`, `g ∈ L_q`, and its form `∫ (K ⋆ f) conj g = ∫ f conj(K^* ⋆ g)` with the adjoint kernel, derivatives of Schwartz kernels moved to the other Schwartz factor, translates and reflections of Schwartz functions, and weak derivatives commuting with convolution by Schwartz functions, on `ℝ^d`, in `L_p` and on open sets | ✅ | ✗ | `Rd/SingularIntegrals/ConvolutionAdjoint` |
+| The adjoint identity `∫ (κ ⋆ f) g = ∫ f (κ^∨ ⋆ g)` for `f ∈ L_p`, `g ∈ L_q`, and its form `∫ (κ ⋆ f) conj g = ∫ f conj(κ^* ⋆ g)` with the adjoint kernel, derivatives of Schwartz kernels moved to the other Schwartz factor, translates and reflections of Schwartz functions, and weak derivatives commuting with convolution by Schwartz functions, on `ℝ^d`, in `L_p` and on open sets | ✅ | ✗ | `Rd/SingularIntegrals/ConvolutionAdjoint` |
 | The Cauchy–Schwarz inequality for finite sums, the `L_2` bounds of the analysis operator and of the synthesis operators on finite index sets for a kernel family with Fourier overlap `B`, and for every Calderón–Zygmund family | ✅ | ✗ | `Rd/SingularIntegrals/PlancherelBounds` |
 | The Hörmander condition around a cube, convolutions of pieces with mean zero, and the weak type `(1,1)` of the analysis and synthesis operators of a Calderón–Zygmund family with an explicit constant | ✅ | ✗ | `Rd/SingularIntegrals/VectorValuedWeakType` |
 | The strong type `(p,p)`, `1 < p < ∞`, of the analysis and synthesis operators of a Calderón–Zygmund family with explicit constants: Plancherel for `p = 2`, Marcinkiewicz interpolation for `p < 2`, duality with the adjoint family for `p > 2` | ✅ | ✗ | `Rd/SingularIntegrals/VectorValuedSingularIntegrals` |

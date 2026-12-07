@@ -12,15 +12,15 @@ public import FunctionSpaces.Analysis.Lp.Young
 /-!
 # The adjoint of a convolution and the transfer of derivatives
 
-On a finite-dimensional real inner product space `V` with Lebesgue measure, `K ⋆ f` is the
-convolution `(K ⋆ f)(x) = ∫ K(y) f(x - y) dy` (`Rd.conv`) and `K^∨(x) = K(-x)` the reflection
+On a finite-dimensional real inner product space `V` with Lebesgue measure, `κ ⋆ f` is the
+convolution `(κ ⋆ f)(x) = ∫ κ(y) f(x - y) dy` (`Rd.conv`) and `κ^∨(x) = κ(-x)` the reflection
 (`Rd.reflectNeg`).
 
-* **The adjoint identity** (`Rd.integral_conv_mul`): for integrable `K`, `f ∈ L_p`, `g ∈ L_q`
-  with `1/p + 1/q = 1`, `p < ∞`, `∫ (K ⋆ f) g = ∫ f (K^∨ ⋆ g)`, by Fubini's theorem; the double
+* **The adjoint identity** (`Rd.integral_conv_mul`): for integrable `κ`, `f ∈ L_p`, `g ∈ L_q`
+  with `1/p + 1/q = 1`, `p < ∞`, `∫ (κ ⋆ f) g = ∫ f (κ^∨ ⋆ g)`, by Fubini's theorem; the double
   integral converges absolutely by Young's and Hölder's inequalities
   (`Rd.integrable_kernel_mul_mul`). With conjugation it reads
-  `∫ (K ⋆ f) conj g = ∫ f conj(K^* ⋆ g)` for the adjoint kernel `K^*(x) = conj K(-x)`
+  `∫ (κ ⋆ f) conj g = ∫ f conj(κ^* ⋆ g)` for the adjoint kernel `κ^*(x) = conj κ(-x)`
   (`Rd.integral_conv_mul_conj`).
 * **Derivatives move to the Schwartz factor** (`Rd.integral_conv_iteratedLineDerivOp_mul`): for
   Schwartz functions `η`, `u` and `f ∈ L_p`, `1 ≤ p < ∞`,
@@ -77,11 +77,11 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 /-! ### Reflection -/
 
-/-- The **reflection** `K^∨(x) = K(-x)` of a function `K : V → ℂ`. -/
+/-- The **reflection** `κ^∨(x) = κ(-x)` of a function `κ : V → ℂ`. -/
 def reflectNeg (K : V → ℂ) (x : V) : ℂ := K (-x)
 
 omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-/-- The values of the reflection: `K^∨(x) = K(-x)`. -/
+/-- The values of the reflection: `κ^∨(x) = κ(-x)`. -/
 @[simp]
 theorem reflectNeg_apply (K : V → ℂ) (x : V) : reflectNeg K x = K (-x) :=
   rfl
@@ -103,7 +103,7 @@ omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V] [Bo
 theorem continuous_reflectNeg {K : V → ℂ} (hK : Continuous K) : Continuous (reflectNeg K) :=
   hK.comp continuous_neg
 
-/-- **Fourier transform of the reflection**: `𝓕(K^∨)(ξ) = 𝓕K(-ξ)` for every function `K`, from
+/-- **Fourier transform of the reflection**: `𝓕(κ^∨)(ξ) = 𝓕κ(-ξ)` for every function `κ`, from
 Mathlib's `Real.fourierInv_eq_fourier_comp_neg` and `Real.fourierInv_eq_fourier_neg`. -/
 theorem fourier_reflectNeg (K : V → ℂ) (ξ : V) : 𝓕 (reflectNeg K) ξ = 𝓕 K (-ξ) := by
   rw [show reflectNeg K = fun x => K (-x) from rfl, ← Real.fourierInv_eq_fourier_comp_neg,
@@ -111,25 +111,25 @@ theorem fourier_reflectNeg (K : V → ℂ) (ξ : V) : 𝓕 (reflectNeg K) ξ = �
 
 /-! ### Convolution as an integral against translates -/
 
-/-- **Convolution with the variable in the kernel**: `(K ⋆ f)(x) = ∫ K(x - y) f(y) dy`, the
+/-- **Convolution with the variable in the kernel**: `(κ ⋆ f)(x) = ∫ κ(x - y) f(y) dy`, the
 symmetric form of the convolution integral (Mathlib's `MeasureTheory.convolution_mul_swap`). -/
 theorem conv_apply_eq_integral_sub (K f : V → ℂ) (x : V) :
     conv K f volume x = ∫ y, K (x - y) * f y := by
   rw [conv]
   exact convolution_mul_swap
 
-/-- **Convolution with a reflected kernel**: `(K^∨ ⋆ u)(y) = ∫ K(z - y) u(z) dz`. -/
+/-- **Convolution with a reflected kernel**: `(κ^∨ ⋆ u)(y) = ∫ κ(z - y) u(z) dz`. -/
 theorem conv_reflectNeg_apply (K u : V → ℂ) (y : V) :
     conv (reflectNeg K) u volume y = ∫ z, K (z - y) * u z := by
   simp [conv_apply_eq_integral_sub, reflectNeg_apply, neg_sub]
 
 /-! ### The adjoint identity -/
 
-/-- **The double integrand of the adjoint identity is integrable**: for integrable `K`,
+/-- **The double integrand of the adjoint identity is integrable**: for integrable `κ`,
 `f ∈ L_p` and `g ∈ L_q` with `1/p + 1/q = 1`, `p < ∞`, the function
-`(x, y) ↦ K(x - y) f(y) g(x)` is integrable on `V × V`. For almost every `x` the inner integral
+`(x, y) ↦ κ(x - y) f(y) g(x)` is integrable on `V × V`. For almost every `x` the inner integral
 converges (Young's inequality, `MeasureTheory.ae_convolutionExistsAt`), and
-`x ↦ ∫ |K(x - y)| |f(y)| dy |g(x)|` is the product of the convolution `|K| ⋆ |f| ∈ L_p` with
+`x ↦ ∫ |κ(x - y)| |f(y)| dy |g(x)|` is the product of the convolution `|κ| ⋆ |f| ∈ L_p` with
 `|g| ∈ L_q`, integrable by Hölder's inequality (Mathlib's `MemLp.integrable_mul`). -/
 theorem integrable_kernel_mul_mul {p q : ℝ≥0∞} [p.HolderConjugate q] (hp : p ≠ ∞)
     {K f g : V → ℂ} (hK : Integrable K) (hf : MemLp f p) (hg : MemLp g q) :
@@ -158,10 +158,10 @@ theorem integrable_kernel_mul_mul {p q : ℝ≥0∞} [p.HolderConjugate q] (hp :
     simp only [Pi.mul_apply, Function.uncurry_apply_pair, norm_mul, hHx, Complex.norm_real,
       Real.norm_of_nonneg hnn, integral_mul_const]
 
-/-- **The adjoint identity for convolutions**: for integrable `K`, `f ∈ L_p` and `g ∈ L_q` with
-`1/p + 1/q = 1`, `p < ∞`, and the reflection `K^∨(x) = K(-x)`,
-`∫ (K ⋆ f)(x) g(x) dx = ∫ f(y) (K^∨ ⋆ g)(y) dy`. Both sides are the integral of
-`K(x - y) f(y) g(x)` over `V × V` (`Rd.integrable_kernel_mul_mul`, Fubini's theorem in the form
+/-- **The adjoint identity for convolutions**: for integrable `κ`, `f ∈ L_p` and `g ∈ L_q` with
+`1/p + 1/q = 1`, `p < ∞`, and the reflection `κ^∨(x) = κ(-x)`,
+`∫ (κ ⋆ f)(x) g(x) dx = ∫ f(y) (κ^∨ ⋆ g)(y) dy`. Both sides are the integral of
+`κ(x - y) f(y) g(x)` over `V × V` (`Rd.integrable_kernel_mul_mul`, Fubini's theorem in the form
 of Mathlib's `integral_integral_swap`). -/
 theorem integral_conv_mul {p q : ℝ≥0∞} [p.HolderConjugate q] (hp : p ≠ ∞) {K f g : V → ℂ}
     (hK : Integrable K) (hf : MemLp f p) (hg : MemLp g q) :
@@ -180,9 +180,9 @@ theorem integral_conv_mul {p q : ℝ≥0∞} [p.HolderConjugate q] (hp : p ≠ �
         funext x
         ring
 
-/-- **Reflection and conjugation**: `(K^∨ ⋆ conj u)(x) = conj((K^* ⋆ u)(x))` at every point, for
-the adjoint kernel `K^*(z) = conj K(-z)` and the reflection `K^∨(z) = K(-z)`; both sides are
-`∫ K(y - x) conj u(y) dy`. -/
+/-- **Reflection and conjugation**: `(κ^∨ ⋆ conj u)(x) = conj((κ^* ⋆ u)(x))` at every point, for
+the adjoint kernel `κ^*(z) = conj κ(-z)` and the reflection `κ^∨(z) = κ(-z)`; both sides are
+`∫ κ(y - x) conj u(y) dy`. -/
 theorem conv_reflectNeg_conj (K u : V → ℂ) (x : V) :
     conv (reflectNeg K) (fun y => conj (u y)) volume x =
       conj (conv (fun z => conj (K (-z))) u volume x) := by
@@ -191,9 +191,9 @@ theorem conv_reflectNeg_conj (K u : V → ℂ) (x : V) :
   funext y
   rw [map_mul, Complex.conj_conj, reflectNeg_apply]
 
-/-- **The adjoint identity with conjugation**: for integrable `K`, `f ∈ L_p` and `g ∈ L_q` with
-`1/p + 1/q = 1`, `p < ∞`, `∫ (K ⋆ f) conj g = ∫ f conj(K^* ⋆ g)` with the adjoint kernel
-`K^*(z) = conj K(-z)` (`Rd.integral_conv_mul` for `conj g` and `Rd.conv_reflectNeg_conj`). -/
+/-- **The adjoint identity with conjugation**: for integrable `κ`, `f ∈ L_p` and `g ∈ L_q` with
+`1/p + 1/q = 1`, `p < ∞`, `∫ (κ ⋆ f) conj g = ∫ f conj(κ^* ⋆ g)` with the adjoint kernel
+`κ^*(z) = conj κ(-z)` (`Rd.integral_conv_mul` for `conj g` and `Rd.conv_reflectNeg_conj`). -/
 theorem integral_conv_mul_conj {p q : ℝ≥0∞} [p.HolderConjugate q] (hp : p ≠ ∞) {K f g : V → ℂ}
     (hK : Integrable K) (hf : MemLp f p) (hg : MemLp g q) :
     ∫ x, conv K f volume x * conj (g x) =
@@ -368,8 +368,8 @@ theorem hasWeakLineDeriv_toLp_conv {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ 
   exacts [(MemLp.coeFn_toLp _).symm, (MemLp.coeFn_toLp _).symm]
 
 /-- **Weak derivatives commute with convolution by Schwartz functions, in `L_p`**: if `g = ∂^v f`
-weakly on `V` for `f ∈ L_p(V)`, `g ∈ L_r(V)`, `1 ≤ p, r < ∞`, `v ∈ V^k`, and the kernel `K` is
-a Schwartz function `η`, then `K ⋆ g = ∂^v (K ⋆ f)` weakly on `V`, for the operators `Rd.convLp`.
+weakly on `V` for `f ∈ L_p(V)`, `g ∈ L_r(V)`, `1 ≤ p, r < ∞`, `v ∈ V^k`, and the kernel `κ` is
+a Schwartz function `η`, then `κ ⋆ g = ∂^v (κ ⋆ f)` weakly on `V`, for the operators `Rd.convLp`.
 The weak derivative of `η ⋆ f` is `(∂^v η) ⋆ f` (`Rd.hasWeakLineDeriv_conv`), which equals
 `η ⋆ g` at every point (`Rd.conv_eq_conv_iteratedLineDerivOp`). -/
 theorem hasWeakLineDeriv_convLp {p r : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ r)] (hp : p ≠ ∞)

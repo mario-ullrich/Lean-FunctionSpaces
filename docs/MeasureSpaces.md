@@ -80,9 +80,9 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
   (`FunctionScheme.HasNikolskiiAt.exists_eLpNorm_le_mul`); the theorems below take this bound as
   their hypothesis. Let `0 < p ≤ r ≤ ∞`, `0 < q ≤ ∞` and `α = D (1/p - 1/r) < s`, and write
   `‖f‖^(p)_{s,q} = ‖f‖_p + ‖(2^(ks) E_{2^k}(f)_p)_k‖_{ℓ_q}` for the dyadic norm of the couple of
-  `S` in `L_p`. There is `K < ∞` such that every `f ∈ L_p` with `‖f‖^(p)_{s,q} < ∞` is the
+  `S` in `L_p`. There is `M < ∞` such that every `f ∈ L_p` with `‖f‖^(p)_{s,q} < ∞` is the
   inclusion of some `g ∈ L_r` with
-  `‖g‖^(r)_{s-α,q} ≤ K ‖f‖^(p)_{s,q}` (the method of DeVore–Popov, and Kerkyacharian–Petrushev
+  `‖g‖^(r)_{s-α,q} ≤ M ‖f‖^(p)_{s,q}` (the method of DeVore–Popov, and Kerkyacharian–Petrushev
   for Dirichlet spaces; `FunctionScheme.exists_uniform_inclusion_eq_of_nikolskii`). Hence every
   `f ∈ B^s_{p,q}` belongs to `L_r` and to `B^{s-α}_{r,q}`
   (`FunctionScheme.MemBesov.exists_inclusion_eq_of_nikolskii`), and for `s > D/p` to `L_∞` and
@@ -181,14 +181,14 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
   `f ∈ L_p` has the coefficients `⟨ẽ_i, f⟩ = ∫ conj(ẽ_i) f dμ`
   (`ContinuousSpectralBasis.spectralCoeff`), and for a compactly supported real `h` and `k ∈ ℕ`
   the multiplier `T_{h,k} f = ∑_i h(ν_i²/4^k) ⟨ẽ_i, f⟩ ẽ_i` (`ContinuousSpectralBasis.multiplier`)
-  is the integral operator of the kernel `K_{h,k}(x, y) = ∑_i h(ν_i²/4^k) ẽ_i(x) conj(ẽ_i(y))`,
-  with `|K(x, y)| = |K(y, x)|` (`ContinuousSpectralBasis.multiplierBCF_apply`,
+  is the integral operator of the kernel `κ_{h,k}(x, y) = ∑_i h(ν_i²/4^k) ẽ_i(x) conj(ẽ_i(y))`,
+  with `|κ(x, y)| = |κ(y, x)|` (`ContinuousSpectralBasis.multiplierBCF_apply`,
   `ContinuousSpectralBasis.norm_multiplierKernel_symm`); it multiplies the coefficients by
   `h(ν_i²/4^k)`, its values are diffusion polynomials, and the multipliers at different exponents
   agree (`ContinuousSpectralBasis.spectralCoeff_multiplier`,
   `ContinuousSpectralBasis.multiplier_mem_basisScheme`,
   `ContinuousSpectralBasis.multiplier_inclusion`). Assume the kernel bound: for every smooth
-  compactly supported real `h` there is `C_h < ∞` with `∫ |K_{h,k}(x, y)| dμ(y) ≤ C_h` for all `k`
+  compactly supported real `h` there is `C_h < ∞` with `∫ |κ_{h,k}(x, y)| dμ(y) ≤ C_h` for all `k`
   and `x` (the hypothesis `ContinuousSpectralBasis.KernelBound`, under geometric hypotheses a
   theorem of Coulhon–Kerkyacharian–Petrushev 2012, Theorem 3.4 with the estimate (2.10), and of
   Maggioni–Mhaskar 2008, stated in Mhaskar, arXiv:1612.02368, Theorem 6 and Proposition 4(b);
@@ -205,8 +205,8 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
   (`ContinuousSpectralBasis.KernelBound.spectralCoeff_injective`), for `2 ≤ p ≤ ∞` without the
   kernel bound (`ContinuousSpectralBasis.spectralCoeff_injective_of_two_le`).
 * **The Bessel potential of a continuous spectral basis on `L_p`.** With the cut-off `η` and the
-  dyadic bump `φ(v) = η(v) - η(4v)`, `η(u) + ∑_{k=1}^K φ(u/4^k) = η(u/4^K)`, which is `1` for
-  `|u| ≤ 4^K` (`ContinuousSpectralBasis.dyadicBump`,
+  dyadic bump `φ(v) = η(v) - η(4v)`, `η(u) + ∑_{k=1}^N φ(u/4^k) = η(u/4^N)`, which is `1` for
+  `|u| ≤ 4^N` (`ContinuousSpectralBasis.dyadicBump`,
   `ContinuousSpectralBasis.spectralCutoff_add_sum_dyadicBump`). The weight
   `w_r(u) = η(u) + (1 - η(u)) |u|^(-r/2)` (`ContinuousSpectralBasis.potentialWeight`) is smooth and
   positive, with `(1 + u)^(-r/2) ≤ w_r(u) ≤ 5^(r/2) (1 + u)^(-r/2)` for `u ≥ 0`, `r ≥ 0`, and with
@@ -233,9 +233,9 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
   level `< n` is `J_r y` with `‖y‖_p ≤ C n^r ‖a‖_p`
   (`ContinuousSpectralBasis.KernelBound.exists_jacksonBound_spectralBesselPotential`,
   `ContinuousSpectralBasis.KernelBound.exists_liftBound_spectralBesselPotential`). Jackson's
-  inequality rests on `J_r - T_{η,K} J_r = ∑_{k ≥ K + 1} 2^(-kr) T_{h_r,k}` for `K ≥ 1`, Bernstein's
-  on the partial inverse `P_K = T_{g_0,0} + ∑_{k=2}^{K+1} 2^(kr) T_{g_r,k}`, which inverts `J_r` on
-  the elements without coefficients at frequencies above `2^(K+1)`
+  inequality rests on `J_r - T_{η,N} J_r = ∑_{k ≥ N + 1} 2^(-kr) T_{h_r,k}` for `N ≥ 1`, Bernstein's
+  on the partial inverse `P_N = T_{g_0,0} + ∑_{k=2}^{N+1} 2^(kr) T_{g_r,k}`, which inverts `J_r` on
+  the elements without coefficients at frequencies above `2^(N+1)`
   (`ContinuousSpectralBasis.KernelBound.hasSum_sub_multiplier_comp_spectralBesselPotential`,
   `ContinuousSpectralBasis.spectralBesselPartialInv`). So `J_r(L_p)` is a Sobolev space of order
   `r` for the scheme of the basis in `L_p` (`ContinuousSpectralBasis.KernelBound.lpSobolevSpace`),
@@ -256,9 +256,9 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
 * **The Nikolskii inequality of diffusion polynomials for every `p`.** Under the local Weyl bound
   of dimension `D ≥ 0`, frequencies comparable to the levels and the kernel bound, the kernel of
   the cut-off multiplier is bounded by the local Weyl bound,
-  `|K_{η,k}(x, y)| ≤ C (6 c²)^D n^D` for `2^k ≤ 2 c n`
+  `|κ_{η,k}(x, y)| ≤ C (6 c²)^D n^D` for `2^k ≤ 2 c n`
   (`ContinuousSpectralBasis.norm_multiplierKernel_spectralCutoff_le`), and every `a` in the span of
-  level `< n` reproduces itself, `a(x) = ∫ K_{η,k}(x, y) a(y) dμ(y)` at every point for
+  level `< n` reproduces itself, `a(x) = ∫ κ_{η,k}(x, y) a(y) dμ(y)` at every point for
   `c n ≤ 2^k` (`ContinuousSpectralBasis.apply_eq_integral_multiplierKernel`). Schur's test at one
   point gives `|a(x)| ≤ C' n^(D/p) ‖a‖_p` for `1 ≤ p ≤ ∞` and `n ≥ 1`
   (`ContinuousSpectralBasis.enorm_apply_le_of_lintegral_multiplierKernel_le`; the argument of
@@ -288,7 +288,7 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
   let `A_n ⊆ L_p` be the `ℱ_⌊log₂ n⌋`-measurable functions (for the dyadic filtration of
   `[0, 1)`, the step functions of the Haar system). If these are dense in `L_p`, then for
   `s > 0`, `f ∈ A^s_q` iff
-  `‖E[f | ℱ_0]‖_p + ‖(2^(ks) ‖E[f | ℱ_{k+1}] - E[f | ℱ_k]‖_p)_k‖_{ℓ_q} < ∞`
+  `‖𝔼[f | ℱ_0]‖_p + ‖(2^(ks) ‖𝔼[f | ℱ_{k+1}] - 𝔼[f | ℱ_k]‖_p)_k‖_{ℓ_q} < ∞`
   (`MeasureTheory.Filtration.memApprox_iff_martingale`), using the conditional expectation
   as a contraction of `L_p` (`MeasureTheory.Lp.condExpLp`).
 

@@ -14,7 +14,7 @@ public import FunctionSpaces.Domains.Manifolds.SmoothMeasureExistence
 # Besov spaces on compact manifolds by eigenfunction expansions
 
 Let `M` be a compact manifold with model `I` whose range `Ω_I = range I` is a Besov domain, of
-dimension `n = dim E ≥ 1`, with a smooth measure `μ` and a Besov atlas `A`; `P_k` are the pieces,
+dimension `n = dim X ≥ 1`, with a smooth measure `μ` and a Besov atlas `A`; `P_k` are the pieces,
 `L_k` the lifts, `J : H^1_A(M) → L_2(μ)` the chart Sobolev embedding and `(e_i)` the eigenbasis of
 the chart form (`Manifold.BesovAtlas.chartScheme`). Let `0 < θ < 1` and `1 ≤ q ≤ ∞`.
 
@@ -23,13 +23,13 @@ the chart form (`Manifold.BesovAtlas.chartScheme`). Let `0 < θ < 1` and `1 ≤ 
   (`Manifold.BesovAtlas.memKMethod_neumann_pieceLp_of_memKMethod`), so every piece of
   `f ∈ (L_2(μ), H^1_A(M))_{θ,q}` has a finite intrinsic `B^θ_{2,q}(Ω_I)` quasi-norm
   (`Manifold.BesovAtlas.modNormOn_pieceLp_lt_top_of_memKMethod`).
-* **Lifts map couples**: `U ↦ J⁻¹ (L_k ι U)` is a bounded linear operator `H^1(E) → H^1_A(M)`
+* **Lifts map couples**: `U ↦ J⁻¹ (L_k 𝓛 U)` is a bounded linear operator `H^1(X) → H^1_A(M)`
   by the closed graph theorem (`Manifold.BesovAtlas.chartLiftSobolev`), so `L_k` maps
-  `(L_2(E), H^1(E))_{θ,q}` into `(L_2(μ), H^1_A(M))_{θ,q}`
+  `(L_2(X), H^1(X))_{θ,q}` into `(L_2(μ), H^1_A(M))_{θ,q}`
   (`Manifold.BesovAtlas.memKMethod_chartLiftLp`).
 * **The couple by the pieces**: `f ∈ (L_2(μ), H^1_A(M))_{θ,q}` iff every piece has a finite
   intrinsic quasi-norm (`Manifold.BesovAtlas.memKMethod_chartSobolev_iff`); the converse extends
-  the pieces to `E`, lifts them and sums with `∑_k L_k P_k = id`.
+  the pieces to `X`, lifts them and sums with `∑_k L_k P_k = id`.
 * **The main theorem** (`Manifold.BesovAtlas.memApprox_chartScheme_iff`): `f ∈ B^θ_{2,q}(M)` iff
   `f` lies in the approximation space `A^θ_q` of the eigenbasis of the chart form; equivalently
   `‖P_1 f‖_2 + ‖(2^(kθ) ‖Δ_k f‖_2)_k‖_{ℓ_q} < ∞` for the dyadic blocks `Δ_k f` of its
@@ -86,10 +86,10 @@ theorem memKMethod_neumann_pieceLp_of_memKMethod {f : Lp ℂ 2 μ}
 omit [IsManifold I ∞ M] in
 /-- **The pieces of interpolation functions are Besov on `Ω_I`**: for `0 < θ < 1`, `1 ≤ q ≤ ∞`,
 every order `r ≥ 1` and every `f ∈ (L_2(μ), H^1_A(M))_{θ,q}`, every piece `P_k f` has a finite
-intrinsic quasi-norm `N_{Ω_I}(P_k f)` with moduli of order `r`. The restriction of `P_k f` to
+intrinsic quasi-norm `𝓑_{Ω_I}(P_k f)` with moduli of order `r`. The restriction of `P_k f` to
 `D_k` lies in the Neumann approximation space
 (`Manifold.BesovAtlas.memKMethod_neumann_pieceLp_of_memKMethod`,
-`Rd.BoundedLipschitzDomain.memKMethod_neumann_iff`), so `N_{D_k}(P_k f) < ∞`
+`Rd.BoundedLipschitzDomain.memKMethod_neumann_iff`), so `𝓑_{D_k}(P_k f) < ∞`
 (`Rd.BoundedLipschitzDomain.memApprox_neumannScheme_iff`), and `P_k f` vanishes outside
 `B(0, R_k)` (`Rd.BesovDomain.modNormOn_lt_top_iff_ballDomain`). -/
 theorem modNormOn_pieceLp_lt_top_of_memKMethod (hθ : 0 < θ) (hθ' : θ < 1) (hq : 1 ≤ q)
@@ -108,8 +108,8 @@ theorem modNormOn_pieceLp_lt_top_of_memKMethod (hθ : 0 < θ) (hθ' : θ < 1) (h
 /-! ### Lifts map couples -/
 
 variable (μ) in
-/-- **The lift on `H^1(E)` as a linear map into the chart Sobolev space**: `U ↦ J⁻¹ (L_k ι U)`,
-well defined since `L_k ι U` lies in the range of the injective `J`
+/-- **The lift on `H^1(X)` as a linear map into the chart Sobolev space**: `U ↦ J⁻¹ (L_k 𝓛 U)`,
+well defined since `L_k 𝓛 U` lies in the range of the injective `J`
 (`Manifold.BesovAtlas.chartLiftLp_toL2_mem_range`, Mathlib's `LinearEquiv.ofInjective`). -/
 noncomputable def chartLiftSobolevLinear (k : Fin A.n) : H^{1}(E) →ₗ[ℂ] A.chartSobolev μ :=
   (LinearEquiv.ofInjective (A.chartSobolevEmbedding μ : A.chartSobolev μ →ₗ[ℂ] Lp ℂ 2 μ)
@@ -119,7 +119,7 @@ noncomputable def chartLiftSobolevLinear (k : Fin A.n) : H^{1}(E) →ₗ[ℂ] A.
       fun U => LinearMap.mem_range.2 (A.chartLiftLp_toL2_mem_range k U)
 
 omit [Nontrivial E] in
-/-- `J (chartLiftSobolevLinear k U) = L_k ι U`. -/
+/-- `J (chartLiftSobolevLinear k U) = L_k 𝓛 U`. -/
 theorem chartSobolevEmbedding_chartLiftSobolevLinear (k : Fin A.n) (U : H^{1}(E)) :
     A.chartSobolevEmbedding μ (A.chartLiftSobolevLinear μ k U) =
       A.chartLiftLp μ Rd.two_ne_top k (Rd.toL2 U) := by
@@ -131,8 +131,8 @@ theorem chartSobolevEmbedding_chartLiftSobolevLinear (k : Fin A.n) (U : H^{1}(E)
   exact h.symm
 
 omit [Nontrivial E] in
-/-- **The graph of the lift is closed**: `u = J⁻¹ (L_k ι U)` iff `J u = L_k ι U`, a closed
-condition in `(U, u)` since `J`, `L_k` and `ι` are continuous. -/
+/-- **The graph of the lift is closed**: `u = J⁻¹ (L_k 𝓛 U)` iff `J u = L_k 𝓛 U`, a closed
+condition in `(U, u)` since `J`, `L_k` and `𝓛` are continuous. -/
 theorem isClosed_graph_chartLiftSobolevLinear (k : Fin A.n) :
     IsClosed ((A.chartLiftSobolevLinear μ k).graph : Set (H^{1}(E) × A.chartSobolev μ)) := by
   have hset : ((A.chartLiftSobolevLinear μ k).graph : Set (H^{1}(E) × A.chartSobolev μ)) =
@@ -146,15 +146,15 @@ theorem isClosed_graph_chartLiftSobolevLinear (k : Fin A.n) :
     ((A.chartLiftCLM μ Rd.two_ne_top k ∘L Rd.toL2).continuous.comp continuous_fst)
 
 variable (μ) in
-/-- **The lift `H^1(E) → H^1_A(M)`**: `U ↦ J⁻¹ (L_k ι U)` is a bounded linear operator, by the
+/-- **The lift `H^1(X) → H^1_A(M)`**: `U ↦ J⁻¹ (L_k 𝓛 U)` is a bounded linear operator, by the
 closed graph theorem (Mathlib's `ContinuousLinearMap.ofIsClosedGraph`,
 `Manifold.BesovAtlas.isClosed_graph_chartLiftSobolevLinear`). -/
 noncomputable def chartLiftSobolev (k : Fin A.n) : H^{1}(E) →L[ℂ] A.chartSobolev μ :=
   ContinuousLinearMap.ofIsClosedGraph (A.isClosed_graph_chartLiftSobolevLinear k)
 
 omit [Nontrivial E] in
-/-- **`J ∘ S_k = L_k ∘ ι`**: the chart Sobolev embedding of the lift of `U ∈ H^1(E)` is the lift
-`L_k ι U` of its `L_2` function. -/
+/-- **`J ∘ S_k = L_k ∘ 𝓛`**: the chart Sobolev embedding of the lift of `U ∈ H^1(X)` is the lift
+`L_k 𝓛 U` of its `L_2` function. -/
 theorem chartSobolevEmbedding_chartLiftSobolev (k : Fin A.n) (U : H^{1}(E)) :
     A.chartSobolevEmbedding μ (A.chartLiftSobolev μ k U) =
       A.chartLiftLp μ Rd.two_ne_top k (Rd.toL2 U) :=
@@ -162,8 +162,8 @@ theorem chartSobolevEmbedding_chartLiftSobolev (k : Fin A.n) (U : H^{1}(E)) :
 
 omit [Nontrivial E] in
 /-- **Lifts map the whole-space couple into the chart couple**: for every chart index `k` and every
-`F ∈ (L_2(E), H^1(E))_{θ,q}`, the lift `L_k F` lies in `(L_2(μ), H^1_A(M))_{θ,q}`. The bounded
-operators `L_k` and `S_k` (`Manifold.BesovAtlas.chartLiftSobolev`) satisfy `L_k ι = J S_k`, so the
+`F ∈ (L_2(X), H^1(X))_{θ,q}`, the lift `L_k F` lies in `(L_2(μ), H^1_A(M))_{θ,q}`. The bounded
+operators `L_k` and `S_k` (`Manifold.BesovAtlas.chartLiftSobolev`) satisfy `L_k 𝓛 = J S_k`, so the
 interpolation property applies (`ApproximationScheme.MemInclKMethod.map`). -/
 theorem memKMethod_chartLiftLp {F : Lp ℂ 2 (volume : Measure E)}
     (hF : (InterpCouple.ofMap
@@ -181,8 +181,8 @@ theorem memKMethod_chartLiftLp {F : Lp ℂ 2 (volume : Measure E)}
 
 /-- **Lifts of extended pieces**: if every piece `P_k f` has a finite intrinsic quasi-norm on
 `Ω_I` with moduli of an order `r > θ`, then `L_k P_k f ∈ (L_2(μ), H^1_A(M))_{θ,q}`. The extension
-property of `Ω_I` (`Rd.BesovDomain.hasBesovExtension`) gives `F ∈ L_2(E)` with `F = P_k f` on
-`Ω_I` and finite whole-space quasi-norm, so `F ∈ (L_2(E), H^1(E))_{θ,q}`
+property of `Ω_I` (`Rd.BesovDomain.hasBesovExtension`) gives `F ∈ L_2(X)` with `F = P_k f` on
+`Ω_I` and finite whole-space quasi-norm, so `F ∈ (L_2(X), H^1(X))_{θ,q}`
 (`Rd.memKMethod_ofMap_toL2_iff`); `L_k F = L_k P_k f`
 (`Manifold.BesovAtlas.chartLiftLp_eq_of_ae_eq_on`), and `Manifold.BesovAtlas.memKMethod_chartLiftLp`
 applies. -/
@@ -205,7 +205,7 @@ theorem memKMethod_chartLiftLp_pieceLp (hθ : 0 < θ) (hθ' : θ < 1) (hq : 1 �
 
 /-- **The chart couple by the pieces**: for `0 < θ < 1`, `1 ≤ q ≤ ∞`, every order `r ≥ 1` and
 every `f ∈ L_2(μ)`, `f ∈ (L_2(μ), H^1_A(M))_{θ,q}` iff every piece `P_k f` has a finite intrinsic
-quasi-norm `N_{Ω_I}(P_k f)` with moduli of order `r`.
+quasi-norm `𝓑_{Ω_I}(P_k f)` with moduli of order `r`.
 `⇒` is `Manifold.BesovAtlas.modNormOn_pieceLp_lt_top_of_memKMethod`; for `⇐`,
 `f = ∑_k L_k P_k f` (`Manifold.BesovAtlas.sum_chartLiftLp_pieceLp`), each term lies in the
 interpolation space (`Manifold.BesovAtlas.memKMethod_chartLiftLp_pieceLp`), which is a linear

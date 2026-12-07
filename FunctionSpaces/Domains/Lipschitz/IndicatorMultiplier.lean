@@ -27,7 +27,7 @@ with a multiplier are non-smooth atoms.
 
 * **Indicators of smooth atoms.** If `a` is a smooth atom of order `1` (`Rd.IsSmoothAtom`) with
   radius factor `d ≥ 1` and constant `A`, then `1_Ω a` is a regular atom (`Rd.IsRegularAtom`) of
-  exponent `1/p` and order `1` with the constant `K A d^n`
+  exponent `1/p` and order `1` with the constant `C̄ A d^n`
   (`Rd.BoundedLipschitzDomain.exists_isRegularAtom_indicator`). Pointwise,
   `|Δ_h(1_U a)(x)| ≤ |Δ_h a(x)| + 1_{S_h(U)}(x) |a(x)|` (`Rd.enorm_indicator_add_sub_le`); the
   first term is at most `2A min(1, 2^j ‖h‖)` near the support of `a`
@@ -85,7 +85,7 @@ theorem eLpNorm_le_of_enorm_le_indicator_add {α E : Type*} [MeasurableSpace α]
         rw [eNorm_eq_self]
 
 /-- **Differences of a cut-off function**: for a set `X` with an addition, `U ⊆ X` and
-`a : X → E` with values in a normed group,
+`a : X → Y` with values in a normed group,
 `|1_U a(x + h) - 1_U a(x)| ≤ |a(x + h) - a(x)| + 1_{S_h(U)}(x) |a(x)|`. Off the switch set both
 points lie on the same side of `U`; on it the difference is `-a(x)` or
 `a(x + h) = (a(x + h) - a(x)) + a(x)`. -/
@@ -261,10 +261,10 @@ namespace BoundedLipschitzDomain
 variable (Ω : BoundedLipschitzDomain V)
 
 /-- **Indicators of smooth atoms are regular atoms** (the mechanism of Schneider–Vybíral,
-Theorem 5.4(i)): for `1 ≤ p` (`p = ∞` included, with exponent `1/∞ = 0`) there is `K < ∞` such
+Theorem 5.4(i)): for `1 ≤ p` (`p = ∞` included, with exponent `1/∞ = 0`) there is `C̄ < ∞` such
 that for every smooth atom `a` on `V` of order `1`, level `j`, centre `c`, radius factor `d ≥ 1`
 and constant `A`, the function `1_Ω a` is a regular atom of exponent `1/p` and order `1` with the
-constant `K A d^n` (`Rd.IsSmoothAtom.eLpNorm_indicator_le_dyadicWeight`,
+constant `C̄ A d^n` (`Rd.IsSmoothAtom.eLpNorm_indicator_le_dyadicWeight`,
 `Rd.IsSmoothAtom.eLpNorm_fwdDiff_indicator_le_of_volume_le`, with the boundary layer
 `Rd.BoundedLipschitzDomain.exists_volume_switchSet_inter_closedBall_div_two_pow_le`). The
 exponent `1/p` is the volume of the layer, `≈ ‖h‖ ρ^(n-1)`, raised to `1/p`. -/

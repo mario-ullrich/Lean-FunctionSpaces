@@ -33,11 +33,11 @@ uses:
 * **Isotropic differences of tensor products.** The isotropic difference `Δ_h^r` on `ℝ^d` is a sum
   of `d^r` translated mixed coordinate differences (`Cube.higherDiff_eq_sum`), and a mixed
   coordinate difference of a tensor product is the tensor product of the one-dimensional
-  differences (`Cube.cubeMixedDiff_tensorKernel`). With `‖⊗K‖_p = ∏_i ‖K_i‖_p`
-  (`Rd.eLpNorm_tensorKernel`), bounds `‖Δ_t^n K_i‖_p ≤ A |t|^{θ_n}` for all orders `n ≤ r` give
-  `‖Δ_h^r (⊗K)‖_p ≤ d^r A^d ‖h‖^Θ` whenever `Θ ≤ ∑_i θ_{n_i}` for all `n` with `∑_i n_i = r`
+  differences (`Cube.cubeMixedDiff_tensorKernel`). With `‖⊗κ‖_p = ∏_i ‖κ_i‖_p`
+  (`Rd.eLpNorm_tensorKernel`), bounds `‖Δ_t^n κ_i‖_p ≤ A |t|^{θ_n}` for all orders `n ≤ r` give
+  `‖Δ_h^r (⊗κ)‖_p ≤ d^r A^d ‖h‖^Θ` whenever `Θ ≤ ∑_i θ_{n_i}` for all `n` with `∑_i n_i = r`
   (`Rd.eLpNorm_higherDiff_tensorKernel_le`).
-* **Lower orders.** A modulus bound `ω_r(g, t)_p ≤ K t^θ` for `0 < t ≤ 1`
+* **Lower orders.** A modulus bound `ω_r(g, t)_p ≤ C' t^θ` for `0 < t ≤ 1`
   (`Daubechies.ModulusBound`; a Bernstein bound is the case `g = φ`) gives one of every order
   `r'` and every exponent `0 ≤ θ' ≤ θ` with `θ' < r'` (`Daubechies.ModulusBound.of_order`), since
   for `q = ∞` and smoothness `θ' < r'` the Besov norm by differences of order `r'` is bounded by
@@ -45,8 +45,8 @@ uses:
   level one, so the Bernstein inequality transfers a Bernstein bound of `φ` to `ψ`
   (`Daubechies.modulusBound_wavelet`).
 * **The moduli of the generators.** If `φ` has a Bernstein bound of order `θ` with differences of
-  order `N`, then for `0 ≤ θ' ≤ θ`, `θ' < N` there is a constant `K < ∞` with
-  `‖Δ_h^N Ψ^e‖_p ≤ K ‖h‖^{θ'}` for all `e` and `‖h‖ ≤ 1`
+  order `N`, then for `0 ≤ θ' ≤ θ`, `θ' < N` there is a constant `C' < ∞` with
+  `‖Δ_h^N Ψ^e‖_p ≤ C' ‖h‖^{θ'}` for all `e` and `‖h‖ ≤ 1`
   (`Daubechies.eLpNorm_higherDiff_tensorGen_le`): the exponents `θ' n / N` of the orders `n ≤ N`
   add up to `θ'` over every word of the expansion of `Δ_h^N`.
 
@@ -66,8 +66,8 @@ namespace Cube
 variable {d : ℕ}
 
 /-- **Mixed coordinate differences of tensor products** act on the factors: along a list `l` of
-distinct coordinates, the mixed difference `M_m (⊗K)` with orders `m_i` and steps `h_i` is the
-tensor product `⊗K'` with `K'_i = Δ^{m_i}_{h_i} K_i` for `i ∈ l` and `K'_i = K_i` otherwise
+distinct coordinates, the mixed difference `M_m (⊗κ)` with orders `m_i` and steps `h_i` is the
+tensor product `⊗κ'` with `κ'_i = Δ^{m_i}_{h_i} κ_i` for `i ∈ l` and `κ'_i = κ_i` otherwise
 (`Rd.higherDiff_single_tensorKernel`, one coordinate at a time). -/
 theorem cubeMixedDiff_tensorKernel (m : Fin d → ℕ) (h : Fin d → ℝ) {l : List (Fin d)}
     (hl : l.Nodup) (K : Fin d → ℝ → ℂ) :
@@ -95,8 +95,8 @@ open TranslationAlgebra (letterCount shiftVec sum_letterCount)
 variable {d : ℕ}
 
 /-- **Products of one-dimensional differences**: let `‖h‖ ≤ 1`, `θ_n ≥ 0`, and let
-`‖Δ_t^n K_i‖_p ≤ A |t|^{θ_n}` for every coordinate `i`, every order `n ≤ r` and every `|t| ≤ 1`.
-Then for all orders `n_i ≤ r`, `∏_i ‖Δ^{n_i}_{h_i} K_i‖_p ≤ A^d ‖h‖^{∑_i θ_{n_i}}`, since
+`‖Δ_t^n κ_i‖_p ≤ A |t|^{θ_n}` for every coordinate `i`, every order `n ≤ r` and every `|t| ≤ 1`.
+Then for all orders `n_i ≤ r`, `∏_i ‖Δ^{n_i}_{h_i} κ_i‖_p ≤ A^d ‖h‖^{∑_i θ_{n_i}}`, since
 `|h_i| ≤ ‖h‖ ≤ 1`. -/
 theorem prod_eLpNorm_higherDiff_le {p : ℝ≥0∞} {r : ℕ} {K : Fin d → ℝ → ℂ} {A : ℝ≥0∞}
     {θ : ℕ → ℝ} (hθ : ∀ n, 0 ≤ θ n)
@@ -120,13 +120,13 @@ theorem prod_eLpNorm_higherDiff_le {p : ℝ≥0∞} {r : ℕ} {K : Fin d → ℝ
           Cube.prod_rpow_eq_rpow_sum _ _ fun i _ => hθ _]
 
 /-- **Isotropic differences of tensor products**: let `1 ≤ p < ∞`, let the one-dimensional
-kernels `K_i` be almost everywhere strongly measurable, let `θ_n ≥ 0` and `0 ≤ Θ ≤ ∑_i θ_{n_i}`
-for every `n ∈ ℕ^d` with `∑_i n_i = r`, and let `‖Δ_t^n K_i‖_p ≤ A |t|^{θ_n}` for every
+kernels `κ_i` be almost everywhere strongly measurable, let `θ_n ≥ 0` and `0 ≤ Θ ≤ ∑_i θ_{n_i}`
+for every `n ∈ ℕ^d` with `∑_i n_i = r`, and let `‖Δ_t^n κ_i‖_p ≤ A |t|^{θ_n}` for every
 coordinate `i`, every order `n ≤ r` and every `|t| ≤ 1`. Then for every `h ∈ ℝ^d` with
-`‖h‖ ≤ 1`, `‖Δ_h^r (⊗K)‖_p ≤ d^r A^d ‖h‖^Θ`. The isotropic difference is the sum of the `d^r`
+`‖h‖ ≤ 1`, `‖Δ_h^r (⊗κ)‖_p ≤ d^r A^d ‖h‖^Θ`. The isotropic difference is the sum of the `d^r`
 translated mixed coordinate differences of its words (`Cube.higherDiff_eq_sum`), each the tensor
 product of one-dimensional differences (`Cube.cubeMixedDiff_tensorKernel`) with the norm
-`∏_i ‖Δ^{n_i}_{h_i} K_i‖_p` (`Rd.eLpNorm_tensorKernel`, translation invariance) for the
+`∏_i ‖Δ^{n_i}_{h_i} κ_i‖_p` (`Rd.eLpNorm_tensorKernel`, translation invariance) for the
 multiplicities `n_i ≤ r` of the word, and each word contributes at most `A^d ‖h‖^Θ`
 (`Rd.prod_eLpNorm_higherDiff_le`). -/
 theorem eLpNorm_higherDiff_tensorKernel_le {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) (r : ℕ)
@@ -279,7 +279,7 @@ theorem integral_tensorGen_translate_mul_conj_translate (hN : 2 ≤ N) (e e' : F
 /-! ### Modulus bounds of lower orders -/
 
 /-- **A modulus bound of order `θ` in `L_p`** with differences of order `r` for a function
-`g : ℝ → ℂ`: there is a finite constant `K` with `ω_r(g, t)_p ≤ K t^θ` for all `0 < t ≤ 1`. For
+`g : ℝ → ℂ`: there is a finite constant `C'` with `ω_r(g, t)_p ≤ C' t^θ` for all `0 < t ≤ 1`. For
 the scaling function this is a Bernstein bound (`Daubechies.bernsteinBound_iff_modulusBound`). -/
 def ModulusBound (g : ℝ → ℂ) (p : ℝ≥0∞) (θ : ℝ) (r : ℕ) : Prop :=
   ∃ K : ℝ≥0∞, K ≠ ∞ ∧ ∀ t ∈ Set.Ioc (0 : ℝ) 1,
@@ -361,7 +361,7 @@ theorem ModulusBound.of_order {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞)
     _ = C * (‖F‖ₑ + K) * dyadicWeight (-θ') k := mul_comm _ _
 
 /-- **Steps from a modulus bound**: if `g` has a modulus bound of order `θ` with differences of
-order `r ≥ 1`, there is a constant `K < ∞` with `‖Δ_t^r g‖_p ≤ K |t|^θ` for every `|t| ≤ 1`:
+order `r ≥ 1`, there is a constant `C' < ∞` with `‖Δ_t^r g‖_p ≤ C' |t|^θ` for every `|t| ≤ 1`:
 for `t ≠ 0` the step `t` is admissible for the modulus at `|t| ∈ (0, 1]`
 (`Rd.eLpNorm_higherDiff_le_smoothnessModulus`), and `Δ_0^r g = 0`. -/
 theorem ModulusBound.exists_eLpNorm_le {g : ℝ → ℂ} {p : ℝ≥0∞} {θ : ℝ} {r : ℕ}
@@ -431,7 +431,7 @@ Bernstein bound of order `θ` with differences of order `r` (`Daubechies.Bernste
 the wavelet `ψ` has a modulus bound of order `θ` with differences of order `r`. Since `ψ ∈ V_1`
 (`Daubechies.toLp_wavelet_mem_scalingSpace`), Bernstein's inequality
 (`Daubechies.smoothnessModulus_mem_scalingSpace_le` with `j = 1`) gives
-`ω_r(ψ, t)_p ≤ C ω_r(φ, 2t)_p ‖ψ‖_p ≤ C K (2t)^θ ‖ψ‖_p` for `t ≤ 1/2`, and
+`ω_r(ψ, t)_p ≤ C ω_r(φ, 2t)_p ‖ψ‖_p ≤ C C' (2t)^θ ‖ψ‖_p` for `t ≤ 1/2`, and
 `ω_r(ψ, t)_p ≤ 2^r ‖ψ‖_p ≤ 2^r (2t)^θ ‖ψ‖_p` for `1/2 < t ≤ 1` (`Rd.smoothnessModulus_le`). -/
 theorem modulusBound_wavelet (hN : 2 ≤ N) {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) {θ : ℝ}
     {r : ℕ} (hθ : 0 ≤ θ) (hB : BernsteinBound m p θ r) : ModulusBound (wavelet m) p θ r := by
@@ -476,12 +476,12 @@ theorem modulusBound_wavelet (hN : 2 ≤ N) {p : ℝ≥0∞} [Fact (1 ≤ p)] (h
 
 /-- **The moduli of smoothness of the tensor generators**: let `N ≥ 2`, `1 ≤ p < ∞`, let `φ` have
 a Bernstein bound of order `θ` in `L_p` with differences of order `N`, and let `0 ≤ θ' ≤ θ` with
-`θ' < N`. Then there is a constant `K < ∞` with `‖Δ_h^N Ψ^e‖_p ≤ K ‖h‖^{θ'}` for every set `e`
+`θ' < N`. Then there is a constant `C' < ∞` with `‖Δ_h^N Ψ^e‖_p ≤ C' ‖h‖^{θ'}` for every set `e`
 of coordinates and every `h ∈ ℝ^d` with `‖h‖ ≤ 1`. Both `φ` and `ψ`
 (`Daubechies.modulusBound_wavelet`) satisfy `‖Δ_t^n γ‖_p ≤ A |t|^(θ' n / N)` for all orders
 `n ≤ N` (`Daubechies.ModulusBound.exists_eLpNorm_le_orders`), the exponents add up to
 `θ' ∑_i n_i / N = θ'` over every word, and `Rd.eLpNorm_higherDiff_tensorKernel_le` applies with
-`K = d^N (A_φ + A_ψ)^d`. -/
+`C' = d^N (A_φ + A_ψ)^d`. -/
 theorem eLpNorm_higherDiff_tensorGen_le (hN : 2 ≤ N) {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞)
     {θ θ' : ℝ} (hB : BernsteinBound m p θ N) (hθ'0 : 0 ≤ θ') (hθ' : θ' ≤ θ) (hθ'N : θ' < N) :
     ∃ K : ℝ≥0∞, K ≠ ∞ ∧ ∀ (e : Finset (Fin d)) (h : Fin d → ℝ), ‖h‖ ≤ 1 →

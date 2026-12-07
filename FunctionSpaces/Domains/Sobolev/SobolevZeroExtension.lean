@@ -13,7 +13,7 @@ public import FunctionSpaces.Domains.Sobolev.ZeroExtensionBound
 # Zero extensions in `H^s`, `0 ≤ s < 1/2`
 
 Let `V` be a finite-dimensional real inner product space, such as `ℝ^d`, with Lebesgue measure,
-`Ω ⊆ V` a bounded Lipschitz domain and `0 ≤ s < 1/2`. Write `ι_s U` for the `L_2` function of
+`Ω ⊆ V` a bounded Lipschitz domain and `0 ≤ s < 1/2`. Write `𝓛_s U` for the `L_2` function of
 `U ∈ H^s(V)` (`Rd.sobolevToL2`). Multiplication by `1_Ω` keeps `H^s(V)`: `1_Ω` is a multiplier
 of `B^s_{2,2}` (`Rd.BoundedLipschitzDomain.exists_modNorm_indicatorLp_le`), and
 `H^s(V) = B^s_{2,2}(V)` with constants (`Rd.modNorm_sobolevToL2_le`,
@@ -21,11 +21,11 @@ of `B^s_{2,2}` (`Rd.BoundedLipschitzDomain.exists_modNorm_indicatorLp_le`), and
 
 * **The zero extension bound** holds at every `0 ≤ s < 1/2`
   (`Rd.BoundedLipschitzDomain.exists_hasZeroExtensionBound_of_lt_half`): for `U ∈ T^s(Ω)` and `W`
-  vanishing on `Ω`, `ι_s U = 1_Ω ι_s(U + W)` (`Rd.sobolevToL2_eq_indicatorLp_add`), so
+  vanishing on `Ω`, `𝓛_s U = 1_Ω 𝓛_s(U + W)` (`Rd.sobolevToL2_eq_indicatorLp_add`), so
   `‖U‖ ≤ C ‖U + W‖`. Restriction is an isomorphism of `H̃^s(Ω)` onto `H^s_0(Ω)`.
-* **Zero extensions**: for every `U ∈ H^s(V)` there is `U' ∈ H^s(V)` with `ι_s U' = 1_Ω ι_s U`
+* **Zero extensions**: for every `U ∈ H^s(V)` there is `U' ∈ H^s(V)` with `𝓛_s U' = 1_Ω 𝓛_s U`
   (`Rd.BoundedLipschitzDomain.exists_sobolevToL2_eq_indicatorLp`). For every `s ≥ 0`, such a `U'`
-  lies in `H̃^s(Ω)`, since `ι_s U'` vanishes outside `Ω`
+  lies in `H̃^s(Ω)`, since `𝓛_s U'` vanishes outside `Ω`
   (`Rd.BoundedLipschitzDomain.mem_tildeSpace_of_sobolevToL2_eq_indicatorLp`, from
   `Rd.BoundedLipschitzDomain.mem_tildeSpace_iff_of_nonneg`), and has the same restriction to `Ω`
   as `U`, since restrictions are determined by the `L_2` functions on `Ω`
@@ -63,8 +63,8 @@ variable (Ω : BoundedLipschitzDomain V)
 /-- **The zero extension bound for `0 ≤ s < 1/2`**: a bounded Lipschitz domain has the zero
 extension bound at `s` with some constant `C`. At `s = 0` this is
 `Rd.hasZeroExtensionBound_zero` (`C = 1`). For `0 < s < 1/2`, `U ∈ T^s(Ω)` and `W` vanishing on
-`Ω`, `ι_s U = 1_Ω ι_s(U + W)` (`Rd.sobolevToL2_eq_indicatorLp_add`), so
-`‖U‖ ≤ c_I N(1_Ω ι_s(U + W)) ≤ c_I C_Ω N(ι_s(U + W)) ≤ c_I C_Ω c_B ‖U + W‖`, where `N` is the
+`Ω`, `𝓛_s U = 1_Ω 𝓛_s(U + W)` (`Rd.sobolevToL2_eq_indicatorLp_add`), so
+`‖U‖ ≤ c_I 𝓑(1_Ω 𝓛_s(U + W)) ≤ c_I C_Ω 𝓑(𝓛_s(U + W)) ≤ c_I C_Ω c_B ‖U + W‖`, where `𝓑` is the
 `B^s_{2,2}` quantity of first differences: `Rd.enorm_le_modNorm_sobolevToL2`, the multiplier
 theorem `Rd.BoundedLipschitzDomain.exists_modNorm_indicatorLp_le` at `p = q = 2`, `s < 1/2`, and
 `Rd.modNorm_sobolevToL2_le`. -/
@@ -100,10 +100,10 @@ theorem exists_hasZeroExtensionBound_of_lt_half (hs0 : 0 ≤ s) (hs : s < 1 / 2)
 /-! ### Zero extensions and `H̃^s(Ω) = H^s_0(Ω) = H^s(Ω)` -/
 
 /-- **Zero extensions in `H^s(V)` for `0 ≤ s < 1/2`**: for every `U ∈ H^s(V)` there is
-`U' ∈ H^s(V)` with `ι_s U' = 1_Ω ι_s U`. At `s = 0` every `L_2` function is `ι_0 U'`
+`U' ∈ H^s(V)` with `𝓛_s U' = 1_Ω 𝓛_s U`. At `s = 0` every `L_2` function is `𝓛_0 U'`
 (`Rd.sobolevToL2_zero_surjective`); for `0 < s < 1/2` the multiplier theorem
 (`Rd.BoundedLipschitzDomain.exists_modNorm_indicatorLp_le`) and `Rd.modNorm_sobolevToL2_le` give
-`1_Ω ι_s U` a finite `B^s_{2,2}` quantity, so it is `ι_s U'`
+`1_Ω 𝓛_s U` a finite `B^s_{2,2}` quantity, so it is `𝓛_s U'`
 (`Rd.exists_sobolevToL2_eq_of_modNorm_lt_top`). -/
 theorem exists_sobolevToL2_eq_indicatorLp (hs0 : 0 ≤ s) (hs : s < 1 / 2) (U : H^{s}(V)) :
     ∃ U' : H^{s}(V), sobolevToL2 hs0 U' = indicatorLp Ω.measurableSet (sobolevToL2 hs0 U) := by
@@ -120,7 +120,7 @@ theorem exists_sobolevToL2_eq_indicatorLp (hs0 : 0 ≤ s) (hs : s < 1 / 2) (U : 
   exact exists_sobolevToL2_eq_of_modNorm_lt_top hpos hs1 hfin
 
 /-- **Zero extensions lie in `H̃^s(Ω)`**: for `s ≥ 0` and `U, U' ∈ H^s(V)` with
-`ι_s U' = 1_Ω ι_s U`, `ι_s U'` vanishes outside `Ω`, so `U' ∈ H̃^s(Ω)`
+`𝓛_s U' = 1_Ω 𝓛_s U`, `𝓛_s U'` vanishes outside `Ω`, so `U' ∈ H̃^s(Ω)`
 (`Rd.BoundedLipschitzDomain.mem_tildeSpace_iff_of_nonneg`). -/
 theorem mem_tildeSpace_of_sobolevToL2_eq_indicatorLp (hs0 : 0 ≤ s) {U U' : H^{s}(V)}
     (h : sobolevToL2 hs0 U' = indicatorLp Ω.measurableSet (sobolevToL2 hs0 U)) :
@@ -130,7 +130,7 @@ theorem mem_tildeSpace_of_sobolevToL2_eq_indicatorLp (hs0 : 0 ≤ s) {U U' : H^{
   rw [hx, indicator_of_notMem hxΩ]
 
 /-- **Zero extensions have the same restriction**: for `s ≥ 0` and `U, U' ∈ H^s(V)` with
-`ι_s U' = 1_Ω ι_s U`, `U'|_Ω = U|_Ω`, since `ι_s U' = ι_s U` almost everywhere on `Ω`
+`𝓛_s U' = 1_Ω 𝓛_s U`, `U'|_Ω = U|_Ω`, since `𝓛_s U' = 𝓛_s U` almost everywhere on `Ω`
 (`Rd.restrictProj_eq_restrictProj_of_ae_eq`). -/
 theorem restrictProj_eq_of_sobolevToL2_eq_indicatorLp (hs0 : 0 ≤ s) {U U' : H^{s}(V)}
     (h : sobolevToL2 hs0 U' = indicatorLp Ω.measurableSet (sobolevToL2 hs0 U)) :
@@ -143,7 +143,7 @@ theorem restrictProj_eq_of_sobolevToL2_eq_indicatorLp (hs0 : 0 ≤ s) {U U' : H^
 
 /-- **A function whose zero extension lies in `H^s(V)` lies in `H^s_0(Ω)`**: for `s ≥ 0`,
 `u ∈ H^s(Ω)` and
-`U' ∈ H^s(V)` with `ι_s U' = 1_Ω ι_s u`, `U'` lies in `H̃^s(Ω)`
+`U' ∈ H^s(V)` with `𝓛_s U' = 1_Ω 𝓛_s u`, `U'` lies in `H̃^s(Ω)`
 (`Rd.BoundedLipschitzDomain.mem_tildeSpace_of_sobolevToL2_eq_indicatorLp`) and restricts to `u`
 (`Rd.BoundedLipschitzDomain.restrictProj_eq_of_sobolevToL2_eq_indicatorLp`), and restrictions of
 `H̃^s(Ω)` lie in `H^s_0(Ω)` (`Rd.range_tildeToRestrictionL_le`). -/

@@ -30,8 +30,8 @@ iff `‖f‖_2 + ‖(2^(js) ω(f, 2^(-j))_2)_{j ≥ 0}‖_{ℓ_q} < ∞`, with t
 The restriction `s < 1` is that of differences of first order.
 
 The modulus is also controlled by the dyadic Fourier blocks: a translation by `h` multiplies the
-block `Δ_K f` by at most `min(2, 2πd 2^(K+1) ‖h‖)` (`Torus.enorm_periodicTranslate_sub_sq_le`), so
-`ω(f, t)_2 ≤ ∑_K min(2, 2πd 2^(K+1) t) ‖Δ_K f‖_2` (`Torus.periodicModulus_le_tsum_block`).
+block `Δ_L f` by at most `min(2, 2πd 2^(L+1) ‖h‖)` (`Torus.enorm_periodicTranslate_sub_sq_le`), so
+`ω(f, t)_2 ≤ ∑_L min(2, 2πd 2^(L+1) t) ‖Δ_L f‖_2` (`Torus.periodicModulus_le_tsum_block`).
 -/
 
 @[expose] public section
@@ -168,12 +168,12 @@ theorem memBesov_iff_modulusNorm_lt_top (hs : 0 < s) (hs1 : s < 1) (hq : 1 ≤ q
 
 /-! ### The modulus and the dyadic Fourier blocks -/
 
-/-- The multiplier bound of a translation by `‖h‖ ≤ t` on the dyadic block `K`:
-`min(2, 2πd 2^(K+1) t)`. -/
+/-- The multiplier bound of a translation by `‖h‖ ≤ t` on the dyadic block `L`:
+`min(2, 2πd 2^(L+1) t)`. -/
 noncomputable def blockMult (d : Type*) [Fintype d] (K : ℕ) (t : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (min 2 (2 * π * Fintype.card d * 2 ^ (K + 1) * t))
 
-/-- On the block `K`, `|e_k(h) - 1| ≤ min(2, 2πd 2^(K+1) ‖h‖)`. -/
+/-- On the block `L`, `|e_k(h) - 1| ≤ min(2, 2πd 2^(L+1) ‖h‖)`. -/
 theorem enorm_mFourier_sub_one_le_blockMult {k : d → ℤ} {K : ℕ} (hk : trigDeg k < 2 ^ (K + 1))
     {h : UnitAddTorus d} {t : ℝ} (hh : ‖h‖ ≤ t) :
     ‖mFourier k h - 1‖ₑ ≤ blockMult d K t := by
@@ -189,7 +189,7 @@ theorem enorm_mFourier_sub_one_le_blockMult {k : d → ℤ} {K : ℕ} (hk : trig
           exact_mod_cast hk.le
 
 /-- **A translation acts on the dyadic blocks with bounded multipliers**: for `‖h‖ ≤ t`,
-`‖f(· + h) - f‖² ≤ ∑_K min(2, 2πd 2^(K+1) t)² ‖Δ_K f‖²`. -/
+`‖f(· + h) - f‖² ≤ ∑_L min(2, 2πd 2^(L+1) t)² ‖Δ_L f‖²`. -/
 theorem enorm_periodicTranslate_sub_sq_le {h : UnitAddTorus d} {t : ℝ} (hh : ‖h‖ ≤ t)
     (f : Lp ℂ 2 (volume : Measure (UnitAddTorus d))) :
     ‖periodicTranslate h f - f‖ₑ ^ 2 ≤ ∑' K, blockMult d K t ^ 2 * ‖fourierBlock K f‖ₑ ^ 2 := by
@@ -216,8 +216,8 @@ theorem enorm_periodicTranslate_sub_sq_le {h : UnitAddTorus d} {t : ℝ} (hh : �
           trigDeg k < 2 ^ (K + 1) then ‖mFourierCoeff f k‖ₑ ^ 2 else 0)) K0
 
 /-- **The modulus is controlled by the dyadic blocks**:
-`ω(f, t) ≤ ∑_K min(2, 2πd 2^(K+1) t) ‖Δ_K f‖`. The square-sum bound
-`enorm_periodicTranslate_sub_sq_le` passes to the sum through `∑ b_K² ≤ (∑ b_K)²`. -/
+`ω(f, t) ≤ ∑_L min(2, 2πd 2^(L+1) t) ‖Δ_L f‖`. The square-sum bound
+`enorm_periodicTranslate_sub_sq_le` passes to the sum through `∑ b_L² ≤ (∑ b_L)²`. -/
 theorem periodicModulus_le_tsum_block (f : Lp ℂ 2 (volume : Measure (UnitAddTorus d))) (t : ℝ) :
     periodicModulus f t ≤ ∑' K, blockMult d K t * ‖fourierBlock K f‖ₑ := by
   rw [periodicModulus_eq_iSup]
@@ -229,8 +229,8 @@ theorem periodicModulus_le_tsum_block (f : Lp ℂ 2 (volume : Measure (UnitAddTo
         exact tsum_le_tsum fun K => by
           gcongr; exact le_tsum (f := fun K => blockMult d K t * ‖fourierBlock K f‖ₑ) K
 
-/-- At `t = 2^(-j)` the block multipliers are `≤ 2` for `K ≥ j` and `≤ 4πd 2^(K-j)` for
-`K ≤ j`. -/
+/-- At `t = 2^(-j)` the block multipliers are `≤ 2` for `L ≥ j` and `≤ 4πd 2^(L-j)` for
+`L ≤ j`. -/
 theorem blockMult_le (K j : ℕ) :
     blockMult d K (1 / 2 ^ j) ≤ (if j ≤ K then 2 else 0) +
       (if K ≤ j then ENNReal.ofReal (4 * π * Fintype.card d) *

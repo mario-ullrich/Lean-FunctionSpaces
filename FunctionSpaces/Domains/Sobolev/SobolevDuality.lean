@@ -40,14 +40,14 @@ Chandler-Wilde, Hewett and Moiola (Theorem 3.3), for every open set and every re
   through the pairing, conjugate-linear and isometric; the pairing may use every extension of the
   representing element (`Rd.tildeDualEquiv_apply_of_restrictProj_eq`,
   `Rd.dualRestrictionEquiv_apply_restrictProj`).
-* **Gelfand triples**, `s ≥ 0`: `ι_s : H^s(V) → L_2(V)` and its restriction
+* **Gelfand triples**, `s ≥ 0`: `𝓛_s : H^s(V) → L_2(V)` and its restriction
   `H̃^s(Ω) → L_2(Ω)` (`Rd.tildeToL2`) are injective with dense range (`Rd.denseRange_sobolevToL2`,
   `Rd.tildeToL2_injective`, `Rd.denseRange_tildeToL2`), so their pivot duals are injective
   (`ContinuousLinearMap.pivotDual_injective_iff`) and `L_2` is the pivot space of
-  `H^s(V) ⊂ L_2(V) ⊂ H^{-s}(V)` and of `H̃^s(Ω) ⊂ L_2(Ω) ⊂ H^{-s}(Ω)`. The pivot dual of `ι_s`
+  `H^s(V) ⊂ L_2(V) ⊂ H^{-s}(V)` and of `H̃^s(Ω) ⊂ L_2(Ω) ⊂ H^{-s}(Ω)`. The pivot dual of `𝓛_s`
   is the pairing with the element of `H^{-s}(V)` of an `L_2` function
   (`Rd.pivotDual_sobolevToL2_apply_apply`); the pivot dual of `H̃^s(Ω) → L_2(Ω)` sends
-  `g ∈ L_2(Ω)` to `U ↦ ∫_Ω conj (g) ι_s U`, the pairing with an element of `H^{-s}(Ω)`
+  `g ∈ L_2(Ω)` to `U ↦ ∫_Ω conj (g) 𝓛_s U`, the pairing with an element of `H^{-s}(Ω)`
   (`Rd.pivotDual_tildeToL2_apply_apply`, `Rd.sobolevPairing_tildeDualEquiv_pivotDual_tildeToL2`).
 -/
 
@@ -593,7 +593,7 @@ theorem toDistr_sobolevInclusion_ofLp (hs : 0 ≤ s) (g : Lp ℂ 2 (volume : Mea
   rw [toDistr_sobolevInclusion, BesselPotentialSpace.toDistr_ofLp, neg_zero,
     TemperedDistribution.besselPotential_zero, ContinuousLinearMap.id_apply]
 
-/-- **`H^s(V)` is dense in `L_2(V)`**, `s ≥ 0`: the range of `ι_s` contains the Schwartz functions
+/-- **`H^s(V)` is dense in `L_2(V)`**, `s ≥ 0`: the range of `𝓛_s` contains the Schwartz functions
 (`Rd.sobolevToL2_ofSchwartz`), which are dense in `L_2(V)` (Mathlib's
 `SchwartzMap.denseRange_toLpCLM`). -/
 theorem denseRange_sobolevToL2 (hs : 0 ≤ s) : DenseRange (sobolevToL2 (V := V) hs) :=
@@ -602,12 +602,12 @@ theorem denseRange_sobolevToL2 (hs : 0 ≤ s) : DenseRange (sobolevToL2 (V := V)
     exact ⟨ofSchwartz s w, sobolevToL2_ofSchwartz hs w⟩)
 
 /-- **The Gelfand triple `H^s(V) ⊂ L_2(V) ⊂ H^{-s}(V)` is the Bessel duality**, `s ≥ 0`: the pivot
-dual of `ι_s : H^s(V) → L_2(V)` (`ContinuousLinearMap.pivotDual`) sends `g ∈ L_2(V)` to the
+dual of `𝓛_s : H^s(V) → L_2(V)` (`ContinuousLinearMap.pivotDual`) sends `g ∈ L_2(V)` to the
 pairing with the element `W ∈ H^{-s}(V)` whose distribution is `g`:
-`⟪g, ι_s U⟫_{L_2} = [W, U]` for every `U ∈ H^s(V)` (`Rd.sobolevPairing`). Such `W` exists
+`⟪g, 𝓛_s U⟫_{L_2} = [W, U]` for every `U ∈ H^s(V)` (`Rd.sobolevPairing`). Such `W` exists
 (`Rd.toDistr_sobolevInclusion_ofLp`). By Plancherel both sides are
 `∫ conj (𝓕 g) ⟨ξ⟩^{-s} 𝓕(J_s U) dξ` (Mathlib's `MeasureTheory.Lp.inner_fourier_eq`,
-`Rd.fourier_toLp_sobolevInclusion_ae`). Since `ι_s` has dense range (`Rd.denseRange_sobolevToL2`),
+`Rd.fourier_toLp_sobolevInclusion_ae`). Since `𝓛_s` has dense range (`Rd.denseRange_sobolevToL2`),
 the pivot dual is injective (`ContinuousLinearMap.pivotDual_injective_iff`), and `L_2(V)` is the
 pivot space of the triple. -/
 theorem pivotDual_sobolevToL2_apply_apply (hs : 0 ≤ s) (g : Lp ℂ 2 (volume : Measure V))
@@ -629,7 +629,7 @@ theorem pivotDual_sobolevToL2_apply_apply (hs : 0 ≤ s) (g : Lp ℂ 2 (volume :
 /-! ### Gelfand triples on open sets -/
 
 variable (Ω) in
-/-- **The embedding `H̃^s(Ω) → L_2(Ω)`**, `s ≥ 0`: `U ↦ (ι_s U)|_Ω`, the `L_2` function of
+/-- **The embedding `H̃^s(Ω) → L_2(Ω)`**, `s ≥ 0`: `U ↦ (𝓛_s U)|_Ω`, the `L_2` function of
 `U ∈ H̃^s(Ω) ⊆ H^s(V)` (`Rd.sobolevToL2`) restricted to `Ω` (Mathlib's `LpToLpRestrictCLM`). It
 is injective, since the elements of `H̃^s(Ω)` vanish outside `Ω`, and it has dense range
 (`Rd.tildeToL2_injective`, `Rd.denseRange_tildeToL2`), so its pivot dual
@@ -640,13 +640,13 @@ noncomputable def tildeToL2 (hs : 0 ≤ s) :
     tildeSpace s Ω →L[ℂ] Lp ℂ 2 (volume.restrict (Ω : Set V)) :=
   LpToLpRestrictCLM V ℂ ℂ volume 2 (Ω : Set V) ∘L sobolevToL2 hs ∘L (tildeSpace s Ω).subtypeL
 
-/-- `tildeToL2 Ω hs U` is `ι_s U` almost everywhere on `Ω`. -/
+/-- `tildeToL2 Ω hs U` is `𝓛_s U` almost everywhere on `Ω`. -/
 theorem tildeToL2_apply_ae (hs : 0 ≤ s) (U : tildeSpace s Ω) :
     (tildeToL2 Ω hs U : V → ℂ) =ᵐ[volume.restrict (Ω : Set V)] sobolevToL2 hs (U : H^{s}(V)) :=
   LpToLpRestrictCLM_coeFn ℂ _ _
 
-/-- **`H̃^s(Ω) → L_2(Ω)` is injective**, `s ≥ 0`: if `ι_s U = 0` on `Ω`, then `ι_s U = 0` on `V`,
-since `ι_s U` vanishes outside `Ω` (`Rd.sobolevToL2_ae_eq_zero_of_mem_tildeSpace`), and `ι_s` is
+/-- **`H̃^s(Ω) → L_2(Ω)` is injective**, `s ≥ 0`: if `𝓛_s U = 0` on `Ω`, then `𝓛_s U = 0` on `V`,
+since `𝓛_s U` vanishes outside `Ω` (`Rd.sobolevToL2_ae_eq_zero_of_mem_tildeSpace`), and `𝓛_s` is
 injective (`Rd.sobolevToL2_injective`). -/
 theorem tildeToL2_injective (hs : 0 ≤ s) : Function.Injective (tildeToL2 Ω hs) := by
   refine (injective_iff_map_eq_zero _).2 fun U hU => ?_
@@ -664,7 +664,7 @@ theorem tildeToL2_injective (hs : 0 ≤ s) : Function.Injective (tildeToL2 Ω hs
 
 open scoped ContDiff in
 /-- **`H̃^s(Ω)` is dense in `L_2(Ω)`**, `s ≥ 0`: a smooth real function `ψ` with compact support in
-`Ω` is a test function `φ` of `Ω`, `ofTest s φ ∈ H̃^s(Ω)` has `ι_s φ = φ`
+`Ω` is a test function `φ` of `Ω`, `ofTest s φ ∈ H̃^s(Ω)` has `𝓛_s φ = φ`
 (`Rd.ofTest_eq_ofSchwartz`, `Rd.sobolevToL2_ofSchwartz`), and these functions are dense in
 `L_2(Ω)` (`MeasureTheory.L2.denseRange_of_forall_contDiff`). -/
 theorem denseRange_tildeToL2 (hs : 0 ≤ s) : DenseRange (tildeToL2 Ω hs) := by
@@ -682,7 +682,7 @@ theorem denseRange_tildeToL2 (hs : 0 ≤ s) : DenseRange (tildeToL2 Ω hs) := by
   rfl
 
 /-- **The pivot dual of `H̃^s(Ω) → L_2(Ω)`**, `s ≥ 0`: it sends `g ∈ L_2(Ω)` to the functional
-`U ↦ ∫_Ω conj (g) ι_s U` on `H̃^s(Ω)` (`MeasureTheory.L2.pivotDual_apply_apply_eq_integral`,
+`U ↦ ∫_Ω conj (g) 𝓛_s U` on `H̃^s(Ω)` (`MeasureTheory.L2.pivotDual_apply_apply_eq_integral`,
 `Rd.tildeToL2_apply_ae`). -/
 theorem pivotDual_tildeToL2_apply_apply (hs : 0 ≤ s) (g : Lp ℂ 2 (volume.restrict (Ω : Set V)))
     (U : tildeSpace s Ω) :
@@ -695,7 +695,7 @@ theorem pivotDual_tildeToL2_apply_apply (hs : 0 ≤ s) (g : Lp ℂ 2 (volume.res
 
 /-- **The Gelfand triple `H̃^s(Ω) ⊂ L_2(Ω) ⊂ H^{-s}(Ω)`**, `s ≥ 0`: for `g ∈ L_2(Ω)`, the element
 `W_g = tildeDualEquiv s Ω (J g)` of `H^{-s}(Ω)` that represents the pivot dual `J g`
-(`Rd.tildeDualEquiv`) has `[W_g, U] = ∫_Ω conj (g) ι_s U` for every `U ∈ H̃^s(Ω)`
+(`Rd.tildeDualEquiv`) has `[W_g, U] = ∫_Ω conj (g) 𝓛_s U` for every `U ∈ H̃^s(Ω)`
 (`Rd.tildeDualEquiv_apply`, `Rd.pivotDual_tildeToL2_apply_apply`): the pairing of `H^{-s}(Ω)` with
 `H̃^s(Ω)` extends the inner product of `L_2(Ω)`. The map `g ↦ W_g` is injective, since `J` is
 (`Rd.denseRange_tildeToL2`, `ContinuousLinearMap.pivotDual_injective_iff`) and `Rd.tildeDualEquiv`

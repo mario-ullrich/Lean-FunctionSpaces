@@ -648,7 +648,7 @@ theorem sumMultiwavelet_injective : Function.Injective (sumMultiwavelet r p) := 
 
 variable (r) in
 /-- **Stability of the multiwavelet combinations** in `L_p[0, 1]`, `1 ≤ p ≤ ∞`: there are
-`K, M < ∞` with `‖β‖_{ℓ_p} ≤ K ‖∑_i β_i ψ_i‖_p` and `‖∑_i β_i ψ_i‖_p ≤ M ‖β‖_{ℓ_p}` for all
+`C, M < ∞` with `‖β‖_{ℓ_p} ≤ C ‖∑_i β_i ψ_i‖_p` and `‖∑_i β_i ψ_i‖_p ≤ M ‖β‖_{ℓ_p}` for all
 coefficients `β`; the first by the equivalence of norms on the `r`-dimensional space of
 coefficients (`LinearMap.injective_iff_antilipschitz`, applied to `β` and `0`), the second by the
 triangle inequality. -/
@@ -725,8 +725,8 @@ theorem eLpNorm_alpertDetailFun_dyadicIco (hp : p ≠ ∞) {g : ℝ → ℂ} (hg
   rw [← hL, show (unitVol : Measure ℝ) = volume.restrict (Icc 0 1) from rfl, h, hR, hw]
 
 /-- **The norm of a detail through its multiwavelet coefficients**: for `1 ≤ p < ∞` there are
-`K, M < ∞` with
-`2^(k(1/2-1/p)) ‖(⟨g, ψ_{k,m,i}⟩)_{m,i}‖_{ℓ_p} ≤ K ‖Δ_k g‖_p` and
+`C, M < ∞` with
+`2^(k(1/2-1/p)) ‖(⟨g, ψ_{k,m,i}⟩)_{m,i}‖_{ℓ_p} ≤ C ‖Δ_k g‖_p` and
 `‖Δ_k g‖_p ≤ M 2^(k(1/2-1/p)) ‖(⟨g, ψ_{k,m,i}⟩)_{m,i}‖_{ℓ_p}`
 for every `g` integrable on `[0, 1]` and every `k`: on each of the `2^k` intervals the detail is
 a moved multiwavelet combination (`Alpert.eLpNorm_alpertDetailFun_dyadicIco`), whose norm is that of

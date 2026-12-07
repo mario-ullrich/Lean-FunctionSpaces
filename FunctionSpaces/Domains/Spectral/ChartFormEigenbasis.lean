@@ -12,7 +12,7 @@ public import FunctionSpaces.Domains.Spectral.NeumannEigenbasis
 # The eigenbasis of the chart form on a compact manifold
 
 Let `M` be a compact manifold with model `I` whose range `Ω_I = range I` is a Besov domain, of
-dimension `n = dim E ≥ 1`, with a smooth measure `μ` and a Besov atlas `A`; `O_I = interior Ω_I`
+dimension `n = dim X ≥ 1`, with a smooth measure `μ` and a Besov atlas `A`; `O_I = interior Ω_I`
 is the open model set, `P_k` the pieces, `L_k` the lifts and `J : H^1_A(M) → L_2(μ)` the chart
 Sobolev embedding (`Manifold.BesovAtlas.chartSobolevEmbedding`). Inner products are
 conjugate-linear in the first argument, as in Mathlib.
@@ -23,10 +23,10 @@ conjugate-linear in the first argument, as in Mathlib.
   restriction to `D_k` (`Manifold.BesovAtlas.indicatorExtendLp_neumannEmbedding_toNeumann`).
   Restricting the jets of `u ∈ H^1_A(M)` to `D_k` (`Rd.restrictSubsetLp`) maps `H^1_A(M)` into
   the Neumann space of `D_k` (`Manifold.BesovAtlas.toNeumann`).
-* **Rellich's theorem**: `J = ∑_k L_k E_k J^N_k T_k` with the Neumann embeddings `J^N_k` of the
-  `D_k` and the zero extensions `E_k` (`Manifold.BesovAtlas.chartSobolevEmbedding_eq_sum`), so `J`
+* **Rellich's theorem**: `J = ∑_k L_k Ext_k J^N_k T_k` with the Neumann embeddings `J^N_k` of the
+  `D_k` and the zero extensions `Ext_k` (`Manifold.BesovAtlas.chartSobolevEmbedding_eq_sum`), so `J`
   is compact (`Manifold.BesovAtlas.isCompactOperator_chartSobolevEmbedding`).
-* **Density**: lifts of `H^1(E)` functions lie in the range of `J`
+* **Density**: lifts of `H^1(X)` functions lie in the range of `J`
   (`Manifold.BesovAtlas.chartLiftLp_toL2_mem_range`), and with `∑_k L_k P_k = id` the range of `J`
   is dense (`Manifold.BesovAtlas.denseRange_chartSobolevEmbedding`).
 * **The eigenbasis**: `J` is a compact dense embedding
@@ -127,8 +127,9 @@ theorem neumannEmbedding_toNeumann (k : Fin A.n) (u : A.chartSobolev μ) :
         (A.pieceLp μ Rd.two_ne_top k (A.chartSobolevEmbedding μ u)) :=
   rfl
 
-/-- **The piece is the zero extension of its restriction to `D_k`**: `E_k J^N_k T_k u = P_k (J u)`,
-since `P_k (J u)` vanishes outside `D_k` (`Manifold.BesovAtlas.pieceLp_eq_zero_off_pieceDomain`,
+/-- **The piece is the zero extension of its restriction to `D_k`**:
+`Ext_k J^N_k T_k u = P_k (J u)`, since `P_k (J u)` vanishes outside `D_k`
+(`Manifold.BesovAtlas.pieceLp_eq_zero_off_pieceDomain`,
 `Rd.indicatorExtendLp_restrict_of_ae_eq_zero`). -/
 theorem indicatorExtendLp_neumannEmbedding_toNeumann (k : Fin A.n) (u : A.chartSobolev μ) :
     Rd.indicatorExtendLp (A.pieceDomain k).toOpens.isOpen.measurableSet subset_rfl
@@ -141,8 +142,8 @@ theorem indicatorExtendLp_neumannEmbedding_toNeumann (k : Fin A.n) (u : A.chartS
 /-! ### Rellich's theorem -/
 
 /-- **The chart Sobolev embedding through the Neumann spaces of the pieces**:
-`J = ∑_k L_k ∘ E_k ∘ J^N_k ∘ T_k`, with `T_k` the restriction of the jets to `D_k`
-(`Manifold.BesovAtlas.toNeumann`), `J^N_k` the Neumann embedding of `D_k` and `E_k` the zero
+`J = ∑_k L_k ∘ Ext_k ∘ J^N_k ∘ T_k`, with `T_k` the restriction of the jets to `D_k`
+(`Manifold.BesovAtlas.toNeumann`), `J^N_k` the Neumann embedding of `D_k` and `Ext_k` the zero
 extension; by the retract identity `∑_k L_k P_k = id`
 (`Manifold.BesovAtlas.sum_chartLiftLp_pieceLp`) and
 `Manifold.BesovAtlas.indicatorExtendLp_neumannEmbedding_toNeumann`. -/
@@ -160,7 +161,7 @@ theorem chartSobolevEmbedding_eq_sum :
 
 /-- **Rellich's theorem for the chart Sobolev space**: for a compact manifold whose model range is
 a Besov domain in dimension `n ≥ 1`, the embedding `J : H^1_A(M) → L_2(μ)` is compact. Each
-summand of `J = ∑_k L_k E_k J^N_k T_k` (`Manifold.BesovAtlas.chartSobolevEmbedding_eq_sum`)
+summand of `J = ∑_k L_k Ext_k J^N_k T_k` (`Manifold.BesovAtlas.chartSobolevEmbedding_eq_sum`)
 contains the Neumann embedding `J^N_k` of the bounded convex Lipschitz domain `D_k`, which is
 compact (`Rd.BoundedLipschitzDomain.isCompactOperator_neumannEmbedding`); compact operators form a
 subspace (Mathlib's `compactOperator`, `IsCompactOperator.comp_clm`, `IsCompactOperator.clm_comp`).
@@ -177,9 +178,9 @@ theorem isCompactOperator_chartSobolevEmbedding [Nontrivial E] :
 
 /-! ### Density -/
 
-/-- **Lifts of `H^1(E)` functions are values of the chart Sobolev embedding**: for every
-`U ∈ H^1(E)` and every chart index `k`, `L_k (ι U) = J u` for some `u ∈ H^1_A(M)`. The function
-`ι U` has finite `B^1_{2,2}(E)` quasi-norm (`Rd.memSobolevW_toL2`,
+/-- **Lifts of `H^1(X)` functions are values of the chart Sobolev embedding**: for every
+`U ∈ H^1(X)` and every chart index `k`, `L_k (𝓛 U) = J u` for some `u ∈ H^1_A(M)`. The function
+`𝓛 U` has finite `B^1_{2,2}(X)` quasi-norm (`Rd.memSobolevW_toL2`,
 `Rd.memSobolevW_one_iff_modulus`), so its lift lies in `B^1_{2,2}(M)`
 (`Manifold.BesovAtlas.memAtlasBesov_chartLiftLp`), which is the range of `J`
 (`Manifold.BesovAtlas.mem_range_chartSobolevEmbedding_iff_memAtlasBesov`). -/
@@ -190,8 +191,8 @@ theorem chartLiftLp_toL2_mem_range [IsManifold I ∞ M] (k : Fin A.n) (U : H^{1}
     one_le_two ((Rd.memSobolevW_one_iff_modulus le_rfl _).1 (Rd.memSobolevW_toL2 U))
 
 /-- **The chart Sobolev embedding has dense range**: every `f ∈ L_2(μ)` is `∑_k L_k P_k f`
-(`Manifold.BesovAtlas.sum_chartLiftLp_pieceLp`); the Schwartz functions are dense in `L_2(E)`
-(Mathlib's `SchwartzMap.denseRange_toLpCLM`), they lie in `H^1(E)` (`Rd.toL2_ofSchwartz`), and
+(`Manifold.BesovAtlas.sum_chartLiftLp_pieceLp`); the Schwartz functions are dense in `L_2(X)`
+(Mathlib's `SchwartzMap.denseRange_toLpCLM`), they lie in `H^1(X)` (`Rd.toL2_ofSchwartz`), and
 their lifts are values of `J` (`Manifold.BesovAtlas.chartLiftLp_toL2_mem_range`). So each
 `L_k P_k f` lies in the closure of the range of `J`, and so does their sum. -/
 theorem denseRange_chartSobolevEmbedding [IsManifold I ∞ M] :

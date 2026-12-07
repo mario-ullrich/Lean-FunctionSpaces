@@ -71,7 +71,7 @@ extension from the boundary, one operator for every smoothness, so that the corr
   unit vector `e` and a Lipschitz function `φ` that is constant along `e`
   (`Rd.LipschitzGraph`), and let `k_j`, `η_j` be the local means kernels of
   [Besov spaces on `ℝ^d`](Rd.md) for a bump `g` that vanishes
-  outside `-K ∩ B(0, 1/2)`, where `K` is a cone with `Ω + K ⊆ Ω`
+  outside `-𝒞 ∩ B(0, 1/2)`, where `𝒞` is a cone with `Ω + 𝒞 ⊆ Ω`
   (`Rd.LipschitzGraph.coneBump`). For `0 < s < L`, `1 ≤ q ≤ ∞` and `f ∈ L_p(V)`, `f` agrees on
   `Ω` with some `F ∈ L_p(V)` with `‖F‖_p + ‖(2^(ks) ω_L(F, 2^(-k))_p)_k‖_{ℓ_q} < ∞` iff
   `‖(2^(js) ‖k_j ⋆ f‖_{L_p(Ω)})_j‖_{ℓ_q} < ∞` (`Rd.LipschitzGraph.exists_besov_extension_iff`).
@@ -88,7 +88,7 @@ extension from the boundary, one operator for every smoothness, so that the corr
   `Ext f` is such an `F` (`Rd.LipschitzGraph.exists_besov_extension_iff_modulusOn`,
   `Rd.LipschitzGraph.modNormOn_le_modNorm`,
   `Rd.LipschitzGraph.modNorm_rychkovExtension_le_modNormOn`). The same condition describes the
-  restrictions to `Ω` of the band-limited approximation spaces `A^s_q(L_p(V), (E_k))`
+  restrictions to `Ω` of the band-limited approximation spaces `A^s_q(L_p(V), (PW_k))`
   (`Rd.LipschitzGraph.exists_memApprox_extension_iff`).
 * **Besov spaces on bounded Lipschitz domains by intrinsic differences.** Let `Ω ⊆ V` be a bounded
   Lipschitz domain: a bounded open set whose boundary is covered by finitely many open balls `B_j`,
@@ -118,8 +118,8 @@ extension from the boundary, one operator for every smoothness, so that the corr
   `γ(x') = x' + φ(x') e`, `x' ∈ H` (`Rd.LipschitzGraph.graphMap`). For `f ∈ L_p(V)` the trace
   `Tr f = ∑_j (η_j ⋆ 1_Ω (k_j ⋆ f)) ∘ γ`, with the kernels of the cone bump, is a function in
   `L_p(H)` (`Rd.LipschitzGraph.graphTrace`). For `1 ≤ p < ∞`, `0 < s < 1` and `1 ≤ q ≤ ∞` there is
-  `K < ∞` with
-  `‖Tr f‖_{L_p(H)} + ‖(2^(ks) ω_1(Tr f, 2^(-k))_p)_k‖_{ℓ_q} ≤ K (‖f‖_{L_p(Ω)} +
+  `C < ∞` with
+  `‖Tr f‖_{L_p(H)} + ‖(2^(ks) ω_1(Tr f, 2^(-k))_p)_k‖_{ℓ_q} ≤ C (‖f‖_{L_p(Ω)} +
   ‖(2^(k(s+1/p)) ω_L(f, 2^(-k), Ω)_p)_k‖_{ℓ_q})` (`Rd.LipschitzGraph.modNorm_graphTrace_le`), and
   `Tr f = G ∘ γ` almost everywhere if `f` has a continuous representative `G`
   (`Rd.LipschitzGraph.graphTrace_ae_eq_comp_graphMap`). The cell atoms of the terms restrict to
@@ -129,8 +129,8 @@ extension from the boundary, one operator for every smoothness, so that the corr
   `L ≥ 2`, `g ∈ L_p(H)` is the trace of some `f ∈ L_p(V)` with
   `‖f‖_{L_p(Ω)} + ‖(2^(k(s+1/p)) ω_L(f, 2^(-k), Ω)_p)_k‖_{ℓ_q} < ∞` iff
   `‖g‖_p + ‖(2^(ks) ω_1(g, 2^(-k))_p)_k‖_{ℓ_q} < ∞` (`Rd.LipschitzGraph.exists_graphTrace_eq_iff`).
-  The extension `E g` of moment order `1` (`Rd.LipschitzGraph.graphExtension`) extends the atoms of
-  `g` by
+  The extension `Ext_H g` of moment order `1` (`Rd.LipschitzGraph.graphExtension`) extends the atoms
+  of `g` by
   `A(x) = a(Px) χ(2^j (⟪x, e⟫ - φ_j(Px)))` with a graph `φ_j` mollified at scale `2^(-j)`; it has a
   finite `B^{s+1/p}_{p,q}`-norm on `V` (`Rd.LipschitzGraph.modNorm_graphExtension_le`) and the trace
   `g` (`Rd.LipschitzGraph.graphTrace_graphExtension`).
@@ -141,7 +141,7 @@ extension from the boundary, one operator for every smoothness, so that the corr
   `‖g‖_p + ‖(2^(ks) ω_r(g, 2^(-k))_p)_k‖_{ℓ_q} < ∞`
   (`Rd.LipschitzGraph.exists_graphTrace_eq_iff_halfSpaceGraph`). The trace is bounded for every
   `s > 0` (`Rd.LipschitzGraph.modNorm_graphTrace_le_halfSpaceGraph`), since the cell atoms restrict
-  to smooth atoms on `H`; the extension `E g = ∑_j (η_j ⋆ k_j ⋆ g)(Px) χ(2^j ⟪x, e⟫)` with local
+  to smooth atoms on `H`; the extension `Ext_H g = ∑_j (η_j ⋆ k_j ⋆ g)(Px) χ(2^j ⟪x, e⟫)` with local
   means of moment order `r` on `H` (`Rd.LipschitzGraph.graphExtension` of the flat graph, whose
   extended atoms are smooth of every order) is bounded
   (`Rd.LipschitzGraph.modNorm_flatExtension_le`) and has the trace `g`
@@ -157,8 +157,8 @@ extension from the boundary, one operator for every smoothness, so that the corr
 * **The extension property of Lipschitz graph domains and bounded Lipschitz domains; the quadrant
   and closures of convex sets as Besov domains.** A measurable set `Ω` has the extension property
   (`Rd.HasBesovExtension`) if for `1 ≤ p < ∞`, `0 < s < r` and `1 ≤ q ≤ ∞` there is `C < ∞`
-  such that every `f` with `N_Ω(f) = ‖f‖_{L_p(Ω)} + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q} < ∞`
-  agrees on `Ω` with some `F` with `‖F‖_p + ‖(2^(ks) ω_r(F, 2^(-k))_p)_k‖_{ℓ_q} ≤ C N_Ω(f)`; a
+  such that every `f` with `𝓑_Ω(f) = ‖f‖_{L_p(Ω)} + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q} < ∞`
+  agrees on `Ω` with some `F` with `‖F‖_p + ‖(2^(ks) ω_r(F, 2^(-k))_p)_k‖_{ℓ_q} ≤ C 𝓑_Ω(f)`; a
   closed convex set with nonempty interior has it iff it is a Besov domain. The property passes to
   sets that agree up to a null set (`Rd.HasBesovExtension.congr_set`), and with it every order
   `r > s` gives the same space (`Rd.HasBesovExtension.modNormOn_order_le_of_hasBesovExtension`).
@@ -181,7 +181,7 @@ extension from the boundary, one operator for every smoothness, so that the corr
 * **Functions vanishing outside a ball on a Besov domain.** Let `Ω` be a Besov domain with interior
   `O`, which agrees with `Ω` up to a null set (`Rd.BesovDomain.interior_ae_eq`), and let `g` vanish
   almost everywhere outside `B(0, R)`. For `1 ≤ p < ∞`, `0 < s < r`, `1 ≤ q ≤ ∞` and `R < R'`,
-  `N_Ω(g) < ∞` iff `N_D(g) < ∞` on the bounded convex Lipschitz domain `D = O ∩ B(0, R')`
+  `𝓑_Ω(g) < ∞` iff `𝓑_D(g) < ∞` on the bounded convex Lipschitz domain `D = O ∩ B(0, R')`
   (`Rd.BesovDomain.ballDomain`, `Rd.BesovDomain.modNormOn_lt_top_iff_ballDomain`), through the
   extension from `D` and a smooth cutoff, a Besov multiplier (`Rd.exists_mul_modNorm_le`). Hence
   `g ∈ L_2(V)` has weak derivatives `∂_{e_j} g ∈ L_2(O)` on `O` iff
@@ -262,8 +262,8 @@ extension from the boundary, one operator for every smoothness, so that the corr
 * **Besov spaces on `Γ` and the trace operator.** With `Ω` and `Γ` as above and the surface
   measure `σ` of `Γ`, let `1 ≤ p ≤ ∞` and `1 ≤ q ≤ ∞`. `B^s_{p,q}(Ω)` is the space of the
   `f ∈ L_p(V)` vanishing outside `Ω` with
-  `N_Ω(f) = ‖f‖_{L_p(Ω)} + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q} < ∞` for differences of a
-  fixed order `r`, normed by `N_Ω`
+  `𝓑_Ω(f) = ‖f‖_{L_p(Ω)} + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q} < ∞` for differences of a
+  fixed order `r`, normed by `𝓑_Ω`
   (`Rd.BoundedLipschitzDomain.DomainBesov`), and `B^t_{p,q}(Γ)` is the space of the
   `g ∈ L_p(Γ)` with a finite quasi-norm by chart pieces for a fixed resolution of unity, normed by
   it (`Rd.BoundedLipschitzDomain.BoundaryBesov`); both are Banach spaces
@@ -277,10 +277,10 @@ extension from the boundary, one operator for every smoothness, so that the corr
   every extension `F` of `f` with a finite norm on `V` (`Rd.BoundedLipschitzDomain.besovTrace`,
   `Rd.BoundedLipschitzDomain.besovTrace_ae`; Schneider–Vybíral, Theorem 4.11; Mayboroda,
   Theorem 1.1.3(i)), and it is onto (`Rd.BoundedLipschitzDomain.besovTrace_surjective`). For
-  `0 < t < 1`, `g ↦ 1_Ω ∑_j ζ_j E_j G_j`, with the chart pieces `G_j` of `g`, the extensions
-  `E_j` of the graph domains and cut-offs `ζ_j`, is a bounded linear right inverse
+  `0 < t < 1`, `g ↦ 1_Ω ∑_j ζ_j Ext_j G_j`, with the chart pieces `G_j` of `g`, the extensions
+  `Ext_j` of the graph domains and cut-offs `ζ_j`, is a bounded linear right inverse
   `B^t_{p,q}(Γ) → B^{t+1/p}_{p,q}(Ω)` (`Rd.BoundedLipschitzDomain.besovExtend`,
-  `Rd.BoundedLipschitzDomain.toLp_besovTrace_besovExtend`); it is linear because the `E_j` are
+  `Rd.BoundedLipschitzDomain.toLp_besovTrace_besovExtend`); it is linear because the `Ext_j` are
   (`Rd.LipschitzGraph.graphExtension_add`).
 * **`H^1` on bounded Lipschitz domains.** Let `Ω` be a bounded Lipschitz domain with boundary `Γ`.
   `f ∈ L_2(V)` lies in `H^1(Ω)` if `f = F` almost everywhere on `Ω` for some `F ∈ W^1_2(V)`
@@ -349,46 +349,46 @@ extension from the boundary, one operator for every smoothness, so that the corr
 * **Gelfand triples on `ℝ^d` and on open sets.** Each triple follows from the general theorem
   on the pivot dual (`ContinuousLinearMap.pivotDual_injective_iff`): the space contributes its
   embedding into `L_2`, the dense range of the embedding and the identification of the pivot
-  dual. Let `s ≥ 0`. `ι_s : H^s(V) → L_2(V)` is injective with dense range
+  dual. Let `s ≥ 0`. `𝓛_s : H^s(V) → L_2(V)` is injective with dense range
   (`Rd.sobolevToL2_injective`, `Rd.denseRange_sobolevToL2`), and its pivot dual
   `L_2(V) → (H^s(V))^*`,
-  `g ↦ ⟪g, ι_s ·⟫_{L_2}` (`ContinuousLinearMap.pivotDual`), is the pairing `[W, ·]` with the
+  `g ↦ ⟪g, 𝓛_s ·⟫_{L_2}` (`ContinuousLinearMap.pivotDual`), is the pairing `[W, ·]` with the
   element `W ∈ H^{-s}(V)` whose distribution is `g` (`Rd.toDistr_sobolevInclusion_ofLp`,
   `Rd.pivotDual_sobolevToL2_apply_apply`): `L_2(V)` is the pivot space of
-  `H^s(V) ⊂ L_2(V) ⊂ H^{-s}(V)`. For open `Ω`, `U ↦ (ι_s U)|_Ω` is injective with dense range
+  `H^s(V) ⊂ L_2(V) ⊂ H^{-s}(V)`. For open `Ω`, `U ↦ (𝓛_s U)|_Ω` is injective with dense range
   from `H̃^s(Ω)` into `L_2(Ω)` (`Rd.tildeToL2`, `Rd.tildeToL2_injective`,
   `Rd.denseRange_tildeToL2`), and its pivot dual followed by the duality
   `(H̃^s(Ω))^* ≅ H^{-s}(Ω)` (`Rd.tildeDualEquiv`) sends `g ∈ L_2(Ω)` to the `W_g ∈ H^{-s}(Ω)` with
-  `[W_g, U] = ∫_Ω conj (g) ι_s U` for every `U ∈ H̃^s(Ω)`
+  `[W_g, U] = ∫_Ω conj (g) 𝓛_s U` for every `U ∈ H̃^s(Ω)`
   (`Rd.pivotDual_tildeToL2_apply_apply`, `Rd.sobolevPairing_tildeDualEquiv_pivotDual_tildeToL2`):
   the triple `H̃^s(Ω) ⊂ L_2(Ω) ⊂ H^{-s}(Ω)`, for `s = 1` the triple `H^1_0(Ω) ⊂ L_2(Ω) ⊂ H^{-1}(Ω)`.
 * **The trace spaces of a bounded Lipschitz domain.** For every `U ∈ H^1(V)` with `L_2` function
-  `ι U` (`Rd.toL2`), `‖ι U‖_2 + ‖(2^k ω_2(ι U, 2^(-k))_2)_k‖_{ℓ_2} ≤ C ‖U‖` with an explicit
+  `𝓛 U` (`Rd.toL2`), `‖𝓛 U‖_2 + ‖(2^k ω_2(𝓛 U, 2^(-k))_2)_k‖_{ℓ_2} ≤ C ‖U‖` with an explicit
   constant (`Rd.modNorm_two_le_norm`, `Rd.sobolevOneBesovConst`). Conversely
-  `‖U‖ ≤ C' (‖ι U‖_2 + ‖(2^k ω_2(ι U, 2^(-k))_2)_k‖_{ℓ_2})` with an explicit constant
+  `‖U‖ ≤ C' (‖𝓛 U‖_2 + ‖(2^k ω_2(𝓛 U, 2^(-k))_2)_k‖_{ℓ_2})` with an explicit constant
   (`Rd.enorm_le_modNorm_two`, `Rd.sobolevOneInvConst`). The `B^{1/2}_{2,1}` quantity
   is at most `√2` times this `B^1_{2,2}` quantity (`Rd.modNorm_half_one_le`), so
-  `‖ι U‖_2 + ∑_k 2^(k/2) ω_2(ι U, 2^(-k))_2 ≤ √2 C ‖U‖` (`Rd.modNorm_half_one_le_norm`); for
-  `1/2 < s < 2` and `U ∈ H^s(V)` with `L_2` function `ι_s U` (`Rd.sobolevToL2`) the same
-  quantity of `ι_s U` is at most `c_s C_{s,2} ‖U‖` with explicit constants
+  `‖𝓛 U‖_2 + ∑_k 2^(k/2) ω_2(𝓛 U, 2^(-k))_2 ≤ √2 C ‖U‖` (`Rd.modNorm_half_one_le_norm`); for
+  `1/2 < s < 2` and `U ∈ H^s(V)` with `L_2` function `𝓛_s U` (`Rd.sobolevToL2`) the same
+  quantity of `𝓛_s U` is at most `c_s C_{s,2} ‖U‖` with explicit constants
   (`Rd.modNorm_half_one_le_norm_of_lt`), so the trace of `H^s(V)` on a Lipschitz graph is
   bounded (`Rd.LipschitzGraph.exists_enorm_graphTrace_sobolevToL2_le`). Let `Ω` be a bounded
   Lipschitz domain with boundary `Γ`, `1/2 < s < 3/2`, and `H^s(Ω)` the Hilbert space of the
   restriction space. The chart traces
-  `u ↦ Tr_j(ψ_j ι_s u)` are bounded operators from `H^s(Ω)` to `L_2` of the hyperplanes of the
+  `u ↦ Tr_j(ψ_j 𝓛_s u)` are bounded operators from `H^s(Ω)` to `L_2` of the hyperplanes of the
   charts (`Rd.BoundedLipschitzDomain.chartTrace`), and their common kernel, the trace kernel
   `ker γ_s` (`Rd.BoundedLipschitzDomain.traceKer`), consists of the `u` whose boundary trace
   vanishes almost everywhere on `Γ`, for every resolution of unity
   (`Rd.BoundedLipschitzDomain.mem_traceKer_iff`). The trace space of `H^s(Ω)` is defined as its
   orthogonal complement (`Rd.BoundedLipschitzDomain.TraceSpace`), with the trace `γ_s`, the
-  orthogonal projection, and the extension `E_s`, the inclusion
+  orthogonal projection, and the extension `Ext_s`, the inclusion
   (`Rd.BoundedLipschitzDomain.domainTrace`, `Rd.BoundedLipschitzDomain.domainExtend`). By this
-  definition `γ_s E_s = id`, `‖γ_s u‖ ≤ ‖u‖`, `‖E_s w‖ = ‖w‖`, the kernel of `γ_s` is the trace
+  definition `γ_s Ext_s = id`, `‖γ_s u‖ ≤ ‖u‖`, `‖Ext_s w‖ = ‖w‖`, the kernel of `γ_s` is the trace
   kernel, and `H^s(Ω) ⧸ ker γ_s` is isometrically isomorphic to the trace space
   (`Rd.BoundedLipschitzDomain.domainTrace_domainExtend`,
   `Rd.BoundedLipschitzDomain.ker_domainTrace`, `Rd.BoundedLipschitzDomain.quotientEquivTraceSpace`).
   Two elements of `H^s(Ω)` have the same trace iff their boundary traces agree almost everywhere on
-  `Γ` (`Rd.BoundedLipschitzDomain.domainTrace_eq_iff`), and `w ↦ Tr_Γ(E_s w)` maps the trace space
+  `Γ` (`Rd.BoundedLipschitzDomain.domainTrace_eq_iff`), and `w ↦ Tr_Γ(Ext_s w)` maps the trace space
   onto `B^{s-1/2}_{2,2}(Γ)` modulo null sets of `Γ`
   (`Rd.BoundedLipschitzDomain.memBoundaryBesov_domainExtend`,
   `Rd.BoundedLipschitzDomain.exists_traceSpace_of_memBoundaryBesov`,
@@ -454,12 +454,12 @@ extension from the boundary, one operator for every smoothness, so that the corr
   Theorem 3.38, shows to be equivalent to his chart norm, and there is `C < ∞` with
   `‖w‖ ≤ C ‖τ_s w‖_{B^{s-1/2}_{2,2}(Γ)}` and `‖τ_s w‖_{B^{s-1/2}_{2,2}(Γ)} ≤ C ‖w‖`
   (`Rd.BoundedLipschitzDomain.exists_traceL2_norm_equiv`). Every `g ∈ B^{s-1/2}_{2,2}(Γ)` is the
-  boundary trace of some `E_s w` with `‖w‖ ≤ C ‖g‖_{B^{s-1/2}_{2,2}(Γ)}`
+  boundary trace of some `Ext_s w` with `‖w‖ ≤ C ‖g‖_{B^{s-1/2}_{2,2}(Γ)}`
   (`Rd.BoundedLipschitzDomain.exists_traceSpace_of_memBoundaryBesov_le`), and the range of `τ_s`
   is `B^{s-1/2}_{2,2}(Γ)` (`Rd.BoundedLipschitzDomain.mem_range_traceL2_iff`). `τ_s` is an
   isomorphism of the trace space of `H^s(Ω)` onto the Banach space `B^{s-1/2}_{2,2}(Γ)`
   (`Rd.BoundedLipschitzDomain.traceSpaceEquivBoundaryBesov`), and the trace has the bounded
-  linear right inverse `E_s τ_s⁻¹ : B^{s-1/2}_{2,2}(Γ) → H^s(Ω)`, as in McLean, Theorem 3.38
+  linear right inverse `Ext_s τ_s⁻¹ : B^{s-1/2}_{2,2}(Γ) → H^s(Ω)`, as in McLean, Theorem 3.38
   (`Rd.BoundedLipschitzDomain.traceRightInverse`,
   `Rd.BoundedLipschitzDomain.boundaryTraceL2_traceRightInverse`).
 * **The Sobolev–Slobodeckij norm on the boundary.** Let `Ω` be a bounded Lipschitz domain in `V`,
@@ -504,7 +504,7 @@ extension from the boundary, one operator for every smoothness, so that the corr
   `H^{1/2}(Γ)`, `Rd.BoundedLipschitzDomain.traceSpaceOneEquivBoundarySobolevHalf`); the trace
   `H^s(Ω) → H^{s-1/2}(Γ)` (`Rd.BoundedLipschitzDomain.sobolevTrace`) has kernel `ker γ_s` and the
   bounded linear right inverse `Rd.BoundedLipschitzDomain.sobolevExtend`, and it is the Besov
-  trace of `1_Ω ι_s u ∈ B^s_{2,2}(Ω)` (`Rd.BoundedLipschitzDomain.toLp_sobolevTrace_eq_besovTrace`).
+  trace of `1_Ω 𝓛_s u ∈ B^s_{2,2}(Ω)` (`Rd.BoundedLipschitzDomain.toLp_sobolevTrace_eq_besovTrace`).
 * **The extension theorem.** Let `Ω` be a bounded Lipschitz domain in `V` of dimension `n ≥ 1`,
   `(e_i)` the orthonormal basis `Rd.gridBasis V`, and `1 < p < ∞`. There is a finite `C` such that
   every `f ∈ L_p(Ω)` with weak derivatives `g_i = ∂_{e_i} f ∈ L_p(Ω)` on `Ω` agrees almost
@@ -527,11 +527,11 @@ extension from the boundary, one operator for every smoothness, so that the corr
   every `1 ≤ p ≤ ∞` by the theorem by reflection below; the bound with
   the constant `C`, and with it Rellich's theorem and the quotient norm, is Rychkov's local
   extension with the local means of the gradient: for a bump with the moment kernel `m` of order
-  two, `k_{j+1} = 2^{-j} ∑_i ∂_{e_i} (K_i)_{2^j}`
+  two, `k_{j+1} = 2^{-j} ∑_i ∂_{e_i} (θ_i)_{2^j}`
   (`Rd.LocalMeansBump.meansKernel_two_succ_apply`), so on a patch
-  `k_{j+1} ⋆ 1_T f = 2^{-j} ∑_i (K_i)_{2^j} ⋆ 1_T g_i`
+  `k_{j+1} ⋆ 1_T f = 2^{-j} ∑_i (θ_i)_{2^j} ⋆ 1_T g_i`
   (`Rd.LocalMeansBump.conv_meansKernel_two_succ_eq`),
-  the strong type of the Calderón–Zygmund families `((K_i)_{2^j})_j` bounds the local means of
+  the strong type of the Calderón–Zygmund families `((θ_i)_{2^j})_j` bounds the local means of
   Triebel–Lizorkin type of `f` on the patch (`Rd.LocalMeansBump.tlLocalNormOn_le_patchConst`), the
   local extension lies in `F^1_{p,2} = W^1_p` and is linear in `f`
   (`Rd.LocalMeansBump.sobolevExtensionOp`, `Rd.LocalMeansBump.extendsSobolev`), and a smooth
@@ -553,14 +553,14 @@ extension from the boundary, one operator for every smoothness, so that the corr
   `Rd.LipschitzGraph.measurePreserving_unflatten`), and the even reflection of `f ∘ F⁻¹` across
   `e^⊥`, composed with `F` (`Rd.LipschitzGraph.reflectionExtension`), is `f` on `Ω`, is weakly
   differentiable on `V` (`Rd.LipschitzGraph.hasWeakLineDeriv_reflectionExtension`) and satisfies
-  `‖E f‖_p ≤ 2 ‖f‖_{L_p(Ω)}` and `‖∂_v E f‖_p ≤ 2 (1 + M)² ‖v‖ ∑_i ‖g_i‖_{L_p(Ω)}`
+  `‖Ext f‖_p ≤ 2 ‖f‖_{L_p(Ω)}` and `‖∂_v Ext f‖_p ≤ 2 (1 + M)² ‖v‖ ∑_i ‖g_i‖_{L_p(Ω)}`
   (`Rd.LipschitzGraph.eLpNorm_reflectionExtension_le`,
   `Rd.LipschitzGraph.eLpNorm_reflectionDeriv_le`). On the half-space the even reflection is
   weakly differentiable by integration by parts with cutoffs near the hyperplane
   (`Rd.hasWeakLineDeriv_evenReflection`). The boundary patches of `Ω` extend by a cutoff and the
   reflection, the inner patch by a cutoff, and `Rd.sobolevExtensionOp_of_cover` pastes them. The
-  extension is a bounded linear operator `E : W^1_p(Ω) → W^1_p(V)` on value–derivative jets with
-  `E u = u` on `Ω` (`Rd.BoundedLipschitzDomain.sobolevExtensionL`,
+  extension is a bounded linear operator `Ext : W^1_p(Ω) → W^1_p(V)` on value–derivative jets with
+  `Ext u = u` on `Ω` (`Rd.BoundedLipschitzDomain.sobolevExtensionL`,
   `Rd.BoundedLipschitzDomain.exists_extensionL`), since every patch extension is linear and sees
   only the values on `Ω` (`Rd.IsSobolevExtensionMap`); it is the chosen extension operator for
   every `1 ≤ p ≤ ∞`.
@@ -573,10 +573,10 @@ extension from the boundary, one operator for every smoothness, so that the corr
   on `Ω` with some `F ∈ W^m_p(V)`, in every dimension
   (`Rd.BoundedLipschitzDomain.memWeakSobolev_iff_exists_memSobolevW_order`). For the smoothed bump
   `b'` of a bump `b` and `m ≤ L`, the local means kernels of order `L` are
-  `k_{j+1} = 2^{-jm} ∑_i ∂^{e_i} (K_i)_{2^j}` with the higher divergence kernels `K_i` of `b`, so
-  on a patch `k_{j+1} ⋆ 1_T f = 2^{-jm} ∑_i (K_i)_{2^j} ⋆ 1_T ∂^{e_i} f`
+  `k_{j+1} = 2^{-jm} ∑_i ∂^{e_i} (θ_i)_{2^j}` with the higher divergence kernels `θ_i` of `b`, so
+  on a patch `k_{j+1} ⋆ 1_T f = 2^{-jm} ∑_i (θ_i)_{2^j} ⋆ 1_T ∂^{e_i} f`
   (`Rd.LocalMeansBump.conv_meansKernel_succ_eq_sum_higherKernel`); for `L = m + 1` the strong type
-  of the Calderón–Zygmund families `((K_i)_{2^j})_j` bounds the local means of Triebel–Lizorkin type
+  of the Calderón–Zygmund families `((θ_i)_{2^j})_j` bounds the local means of Triebel–Lizorkin type
   with smoothness `m` (`Rd.LocalMeansBump.tlLocalNormOn_le_higherPatchConst`), the local extension
   lies in `F^m_{p,2} ⊆ W^m_p` (`Rd.LocalMeansBump.extendsSobolevOrder`), and a smooth resolution of
   unity pastes the local extensions by the Leibniz rule (`Rd.extendsSobolevOrder_of_cover`). The
@@ -658,21 +658,21 @@ extension from the boundary, one operator for every smoothness, so that the corr
   on `Γ`, `H^s_0(Ω) ⊆ ker γ_s` (`Rd.BoundedLipschitzDomain.zeroBoundarySpace_le_traceKer`), and
   for `1/2 < s ≤ 1`, `ker γ_s = H^s_0(Ω)`
   (`Rd.BoundedLipschitzDomain.traceKer_eq_zeroBoundarySpace_of_le_one`; McLean, Theorem 3.40,
-  applied in this range by Hewett–Moiola, Remark 2.6). Quantitatively, there is `K < ∞` such that
+  applied in this range by Hewett–Moiola, Remark 2.6). Quantitatively, there is `M < ∞` such that
   for every `u ∈ ker γ_s` and every `W' ∈ H^1(V)` some `y ∈ H^s_0(Ω)` has
-  `‖y - u‖ ≤ K ‖W' - u‖_{H^s(V)}`, with `W'` and `u` read in `H^s(V)`
+  `‖y - u‖ ≤ M ‖W' - u‖_{H^s(V)}`, with `W'` and `u` read in `H^s(V)`
   (`Rd.BoundedLipschitzDomain.exists_mem_zeroBoundarySpace_enorm_sub_le`). The trace
   `T^s_Γ : H^s(V) → L_2(Γ)` commutes with the inclusions `H^s(V) ⊆ H^t(V)`, and the inclusions
   `H^s(Ω) ⊆ H^t(Ω)` map `ker γ_s` into `ker γ_t`, for `1/2 < t ≤ s`
   (`Rd.BoundedLipschitzDomain.ambientTraceL2_sobolevInclusion`,
-  `Rd.BoundedLipschitzDomain.restrictionInclusion_mem_traceKer`); the extension `E_Γ` from the
+  `Rd.BoundedLipschitzDomain.restrictionInclusion_mem_traceKer`); the extension `Ext_Γ` from the
   boundary maps `B^{s-1/2}_{2,2}(Γ)` into `H^s(V)` with a bound
   (`Rd.BoundedLipschitzDomain.exists_sobolevToL2_eq_besovExtendLp`,
   `Rd.BoundedLipschitzDomain.exists_enorm_le_of_sobolevToL2_eq_besovExtendLp`), and for
-  `ι_s W = E_Γ T^s_Γ U` the difference `(U - W)|_Ω` lies in `ker γ_s`
+  `𝓛_s W = Ext_Γ T^s_Γ U` the difference `(U - W)|_Ω` lies in `ker γ_s`
   (`Rd.BoundedLipschitzDomain.restrictProj_sub_mem_traceKer`). The proof corrects `W'` by
-  `E_Γ T^1_Γ W'` inside `H^1(Ω)`, where `ker γ_1 = H^1_0(Ω) ⊆ H^s_0(Ω)`, and bounds the
-  correction in `H^s(V)` through the same function `E_Γ T^1_Γ W'`. For `1 ≤ s < 3/2` the zero
+  `Ext_Γ T^1_Γ W'` inside `H^1(Ω)`, where `ker γ_1 = H^1_0(Ω) ⊆ H^s_0(Ω)`, and bounds the
+  correction in `H^s(V)` through the same function `Ext_Γ T^1_Γ W'`. For `1 ≤ s < 3/2` the zero
   extension gives `ker γ_s = H^s_0(Ω)` as well
   ([Fractional Sobolev spaces on Lipschitz domains](FractionalSobolev.md)).
 
@@ -698,8 +698,8 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | Besov quasi-norms on the boundary: chart pieces, bounded trace and extension for `1 ≤ p < ∞`, independence of the resolution of unity, chart pieces as bounded operators `L_p(Γ) → L_p(H_j)`, the bound of the `L_p(Γ)` norm, the Banach space `B^t_{p,q}(Γ)`, the trace operator from `B^s_{p,q}(Ω)` onto `B^{s-1/p}_{p,q}(Γ)` and its bounded linear right inverse | ✅ | ✗ | `Domains/Traces/BoundaryBesovNorm` |
 | Flattening of graph domains, the Lipschitz bounds of the flattening and its inverse, the graph in the image of the hyperplane, product and graph coordinates, preservation of the Lebesgue measure for every Lipschitz graph | ✅ | ✗ | `Domains/Lipschitz/GraphStraightening` |
 | `H^1` on bounded Lipschitz domains defined as restrictions of `H^1(ℝ^d)`, by intrinsic differences, the identification with the restriction space, the weak gradient, and the boundary traces, which form `B^{1/2}_{2,2}(Γ)` | ✅ | ✗ | `Domains/Sobolev/LipschitzDomainH1` |
-| The Hilbert spaces `H^s(Ω)`, `H̃^s(Ω)` and `H^s_0(Ω)` on open sets inside Mathlib's `H^s(ℝ^d)`, `H^s(Ω)` as a quotient, Rellich's theorem for `H^1(Ω)`, the restriction of an element agreeing with `u ∈ H^1(Ω)` on `Ω`, restrictions determined by the `L_2` functions on `Ω` for `s ≥ 0` and with the same `L_2` function on `Ω`, the bound of the `H^1` norm by the `W^1_2` norm, the weak derivatives as bounded operators on `H^1(ℝ^d)` and as derivatives of tempered distributions, with `∂_v U ∈ H^{s-1}(ℝ^d)` for `U ∈ H^s(ℝ^d)`, `s ≥ 1`; the locality of the weak derivatives and the weak derivatives of restrictions on `Ω`; differences and moduli of `H^1(ℝ^d)` functions by the gradient, the density of compactly supported Schwartz functions in `H^s(ℝ^d)`, Schwartz functions with compact support in `Ω` in the span of the test functions, vanishing on `Ω` by the `L_2` function for every `s ≥ 0`, `H̃^s(ℝ^d) = H^s(ℝ^d)`, the isometry `H̃^1(Ω) ≅ H^1_0(Ω)`, the vanishing of `H̃^s(Ω)` outside `Ω` for `s ≥ 0`, and `ι_s U = 1_Ω ι_s(U + W)` for `U ∈ H̃^s(Ω)` and `W` vanishing on `Ω` | ✅ | ✗ | `Domains/Sobolev/SobolevRestrictionSpaces` |
-| The Bessel potential of real Schwartz functions as a real function, the isometry `J_{2s} : H^s(ℝ^d) → H^{-s}(ℝ^d)`, the pairing of `H^{-s}` and `H^s`, and the duality `(H̃^s(Ω))^* ≅ H^{-s}(Ω)`, `(H^s(Ω))^* ≅ H̃^{-s}(Ω)`, `(H^1_0(Ω))^* ≅ H^{-1}(Ω)` on open sets; the Gelfand triples `H^s(ℝ^d) ⊂ L_2(ℝ^d) ⊂ H^{-s}(ℝ^d)` and `H̃^s(Ω) ⊂ L_2(Ω) ⊂ H^{-s}(Ω)`, `s ≥ 0`, with dense range of `ι_s` and of its restriction to `Ω` | ✅ | ✗ | `Domains/Sobolev/SobolevDuality` |
+| The Hilbert spaces `H^s(Ω)`, `H̃^s(Ω)` and `H^s_0(Ω)` on open sets inside Mathlib's `H^s(ℝ^d)`, `H^s(Ω)` as a quotient, Rellich's theorem for `H^1(Ω)`, the restriction of an element agreeing with `u ∈ H^1(Ω)` on `Ω`, restrictions determined by the `L_2` functions on `Ω` for `s ≥ 0` and with the same `L_2` function on `Ω`, the bound of the `H^1` norm by the `W^1_2` norm, the weak derivatives as bounded operators on `H^1(ℝ^d)` and as derivatives of tempered distributions, with `∂_v U ∈ H^{s-1}(ℝ^d)` for `U ∈ H^s(ℝ^d)`, `s ≥ 1`; the locality of the weak derivatives and the weak derivatives of restrictions on `Ω`; differences and moduli of `H^1(ℝ^d)` functions by the gradient, the density of compactly supported Schwartz functions in `H^s(ℝ^d)`, Schwartz functions with compact support in `Ω` in the span of the test functions, vanishing on `Ω` by the `L_2` function for every `s ≥ 0`, `H̃^s(ℝ^d) = H^s(ℝ^d)`, the isometry `H̃^1(Ω) ≅ H^1_0(Ω)`, the vanishing of `H̃^s(Ω)` outside `Ω` for `s ≥ 0`, and `𝓛_s U = 1_Ω 𝓛_s(U + W)` for `U ∈ H̃^s(Ω)` and `W` vanishing on `Ω` | ✅ | ✗ | `Domains/Sobolev/SobolevRestrictionSpaces` |
+| The Bessel potential of real Schwartz functions as a real function, the isometry `J_{2s} : H^s(ℝ^d) → H^{-s}(ℝ^d)`, the pairing of `H^{-s}` and `H^s`, and the duality `(H̃^s(Ω))^* ≅ H^{-s}(Ω)`, `(H^s(Ω))^* ≅ H̃^{-s}(Ω)`, `(H^1_0(Ω))^* ≅ H^{-1}(Ω)` on open sets; the Gelfand triples `H^s(ℝ^d) ⊂ L_2(ℝ^d) ⊂ H^{-s}(ℝ^d)` and `H̃^s(Ω) ⊂ L_2(Ω) ⊂ H^{-s}(Ω)`, `s ≥ 0`, with dense range of `𝓛_s` and of its restriction to `Ω` | ✅ | ✗ | `Domains/Sobolev/SobolevDuality` |
 | `H^1(ℝ^d) ⊆ B^{1/2}_{2,1}(ℝ^d)` and its converse `B^1_{2,2}(ℝ^d) ⊆ H^1(ℝ^d)` with explicit constants, the traces of `H^1(ℝ^d)` and `H^s(ℝ^d)`, `1/2 < s < 2`, on a Lipschitz graph, and for `1/2 < s < 3/2` the chart traces of `H^s(Ω)` on a bounded Lipschitz domain as bounded operators, the trace kernel, the restriction keeping the boundary trace, the trace space of `H^s(Ω)` defined as the orthogonal complement of the trace kernel, with trace and extension operators, `H^s(Ω) ⧸ ker γ_s` isometric to it, its boundary traces in `B^{s-1/2}_{2,2}(Γ)`, and its dual | ✅ | ✗ | `Domains/Traces/BoundaryTraceSpace` |
 | The area formula for Lipschitz graphs: Lipschitz maps and Mathlib's Euclidean Hausdorff measure, the linear case by Mathlib's norm determinant, stretches and tilts, the gradient and the Gram density, good pieces, `μHE[n-1](γ(A)) = ∫_A √(1 + ‖∇φ‖²)` with `n = dim V` in set, measure and integral form; the outward unit normal | ✅ | ✗ | `Domains/Lipschitz/LipschitzGraphArea` |
 | The surface measure of a bounded Lipschitz domain as `μHE[n-1]` on the boundary, its chart form, finiteness and null sets, the boundary `Γ` as a Lebesgue null set, the boundary trace in `L_p(Γ)`, `L_2(Γ)` with the traces of `H^s(Ω)` and of its trace space for `1/2 < s < 3/2`, the traces of `H^s(ℝ^d)` in `B^{s-1/2}_{2,2}(Γ)`, their vanishing on the trace kernel, and the outward unit normal field | ✅ | ✗ | `Domains/Lipschitz/SurfaceMeasure` |
@@ -710,8 +710,8 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | Rychkov's extension operator for `W^1_p`, `1 < p < ∞`, on value–derivative jets with a finite constant, and from it the extension from one patch and the extension theorem for `1 < p < ∞` with a bound | ✅ | ✗ | `Domains/Extension/SobolevExtensionOperator` |
 | The half-space and the reflection across a hyperplane, cutoffs near the hyperplane, integration by parts on the half-space, the linearity, weak derivatives and `L_p` bounds of the even reflection | ✅ | ✗ | `Domains/Extension/HalfSpaceReflection` |
 | The flattening of a Lipschitz graph domain onto the half-space, the extension by reflection across the graph with its linearity, weak derivatives and `L_p` bounds, cutoffs from a bounded Lipschitz domain to its graph domains with the bounds of the patches | ✅ | ✗ | `Domains/Extension/ReflectionExtension` |
-| Linear extensions of functions as extension operators on jets, the patches by reflection as linear extensions, the chosen extension operator for `W^1_p`, `1 ≤ p ≤ ∞`, built by reflection on value–derivative jets, `E u = u` on `Ω`, and from it the extension theorem for `W^1_p` on bounded Lipschitz domains for `1 ≤ p ≤ ∞` with a bound | ✅ | ✗ | `Domains/Extension/ReflectionExtensionOperator` |
-| Weighted dilation averages `∫_a^b w(s) G_{e^s} ds`, their writing as sums of derivatives of order `m` of the higher divergence kernels when the weight has vanishing moments, the smoothed bump with its moment and kernel weights, and the local means kernels of order `L` as sums of derivatives of order `m ≤ L` of the higher divergence kernels, which have mean zero for `m < L` and lie in the reflected cone for bumps supported in `-K` | ✅ | ✗ | `Domains/Extension/HigherDivergenceKernels` |
+| Linear extensions of functions as extension operators on jets, the patches by reflection as linear extensions, the chosen extension operator for `W^1_p`, `1 ≤ p ≤ ∞`, built by reflection on value–derivative jets, `Ext u = u` on `Ω`, and from it the extension theorem for `W^1_p` on bounded Lipschitz domains for `1 ≤ p ≤ ∞` with a bound | ✅ | ✗ | `Domains/Extension/ReflectionExtensionOperator` |
+| Weighted dilation averages `∫_a^b w(s) G_{e^s} ds`, their writing as sums of derivatives of order `m` of the higher divergence kernels when the weight has vanishing moments, the smoothed bump with its moment and kernel weights, and the local means kernels of order `L` as sums of derivatives of order `m ≤ L` of the higher divergence kernels, which have mean zero for `m < L` and lie in the reflected cone for bumps supported in `-𝒞` | ✅ | ✗ | `Domains/Extension/HigherDivergenceKernels` |
 | The local means of order `m + 1` of the smoothed bump by the derivatives of order `m`, local means of Triebel–Lizorkin type with smoothness `m` on a set, bounded extensions of order `m` from one patch and by a cutoff, pasting in `W^m_p(ℝ^d)` by the Leibniz rule, and the extension theorem (`W^m_p(Ω)` is the space of restrictions of `W^m_p(ℝ^d)`) on bounded Lipschitz domains for `1 < p < ∞` and every `m`, with a bound | ✅ | ✗ | `Domains/Extension/HigherSobolevExtension` |
 | `W^1_p(Ω)` as the space of restrictions of `W^1_p(ℝ^d)` for `1 ≤ p ≤ ∞` (the extension theorem), and for `p = 2` `H^1(Ω) = W^1_2(Ω)`, Rellich's theorem in `W^1_2(Ω)`, the quotient norm of `H^1(Ω)` and the boundary traces of `W^1_2(Ω)` | ✅ | ✗ | `Domains/Sobolev/LipschitzDomainW1p` |
 | Gauss–Green on Lipschitz graph domains: Fubini in product coordinates, ray integrals, the normal weight, `∫_Ω ∂_v g = ∫_Γ g ⟪v, ν⟫ dσ` for compactly supported `C^1` functions in chart and surface form, the product rule for line derivatives, and Green's formula `∫_Ω (∂_v f) g + f ∂_v g = ∫_Γ Tr f · Tr g ⟪v, ν⟫ dσ` for `f, g ∈ W^1_2(ℝ^d)` | ✅ | ✗ | `Domains/Sobolev/LipschitzGraphGreen` |

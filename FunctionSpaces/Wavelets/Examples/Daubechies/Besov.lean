@@ -23,7 +23,7 @@ Besov spaces `B^s_{p,q}(ℝ)` by the coefficients `⟨f, φ(· - k)⟩` and `⟨
 `‖f‖_coef = ‖(⟨f, φ(· - k)⟩)_k‖_{ℓ_p} + ‖(2^(j(s + 1/2 - 1/p)) ‖(⟨f, ψ_{j,k}⟩)_k‖_{ℓ_p})_j‖_{ℓ_q}`
 
 (`Daubechies.daubechiesCoeffNorm`), the main theorem (`Daubechies.besov_iff_coeff`) reads: if `φ`
-has a Bernstein bound `ω_N(φ, t)_p ≤ K t^θ` for `0 < t ≤ 1` (`Daubechies.BernsteinBound`), then for
+has a Bernstein bound `ω_N(φ, t)_p ≤ C' t^θ` for `0 < t ≤ 1` (`Daubechies.BernsteinBound`), then for
 `0 < s < θ` and every `f ∈ L_p(ℝ)`
 
 `‖f‖_p + ‖(2^(ks) ω_N(f, 2^(-k))_p)_k‖_{ℓ_q} < ∞  ⟺  ‖f‖_coef < ∞`.
@@ -126,7 +126,7 @@ variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 variable (p) in
 /-- **The modulus of smoothness is compatible with the Daubechies scheme**: for `N ≥ 2`,
-`1 ≤ p < ∞` and a Bernstein bound `ω_N(φ, t)_p ≤ K t^θ` for `0 < t ≤ 1`
+`1 ≤ p < ∞` and a Bernstein bound `ω_N(φ, t)_p ≤ C' t^θ` for `0 < t ≤ 1`
 (`Daubechies.BernsteinBound` with differences of order `N`), the modulus
 `ω_N(f, 2^(-k))_p` (`Rd.lpModulus p N`) is compatible with the Daubechies scheme with inverse
 order `θ` (`ApproximationScheme.ModulusData`). Jackson's inequality
@@ -214,7 +214,7 @@ theorem memApprox_daubechiesScheme_iff_coeff (hN : 2 ≤ N) (hp : p ≠ ∞) {s 
 /-! ### Besov spaces by Daubechies coefficients -/
 
 /-- **Besov spaces by Daubechies coefficients**: let `N ≥ 2`, `1 ≤ p < ∞`, `1 ≤ q ≤ ∞`, and let
-`φ` have a Bernstein bound `ω_N(φ, t)_p ≤ K t^θ` for `0 < t ≤ 1` (`Daubechies.BernsteinBound`).
+`φ` have a Bernstein bound `ω_N(φ, t)_p ≤ C' t^θ` for `0 < t ≤ 1` (`Daubechies.BernsteinBound`).
 Then for `0 < s < θ` and every `f ∈ L_p(ℝ)`,
 `‖f‖_p + ‖(2^(ks) ω_N(f, 2^(-k))_p)_k‖_{ℓ_q} < ∞` iff
 `‖(⟨f, φ(· - k)⟩)_k‖_{ℓ_p} + ‖(2^(j(s + 1/2 - 1/p)) ‖(⟨f, ψ_{j,k}⟩)_k‖_{ℓ_p})_j‖_{ℓ_q} < ∞`
@@ -350,7 +350,7 @@ theorem littlewoodPaleyNorm_lt_top_iff_coeff_of_two_le (hN : 2 ≤ N) (hp : p �
 /-- **Besov spaces by Daubechies coefficients, `p ≥ 2`, from a Hölder estimate**: let `N ≥ 2`,
 `2 ≤ p < ∞`, `1 ≤ q ≤ ∞`, let `T^n 1 ≤ C λ^n` be a growth bound for the transfer operator
 (`Daubechies.TransferGrowth`), let `0 ≤ s' < N - log₄ λ`, and let
-`|φ(x) - φ(y)| ≤ K₀ |x - y|^a` for all `x, y ∈ ℝ`, with `a ≥ 0`. Then for
+`|φ(x) - φ(y)| ≤ C_H |x - y|^a` for all `x, y ∈ ℝ`, with `a ≥ 0`. Then for
 `0 < s < (2/p) s' + (1 - 2/p) a` and every `f ∈ L_p(ℝ)`,
 `‖f‖_p + ‖(2^(ks) ω_N(f, 2^(-k))_p)_k‖_{ℓ_q} < ∞` iff
 `‖(⟨f, φ(· - k)⟩)_k‖_{ℓ_p} + ‖(2^(j(s + 1/2 - 1/p)) ‖(⟨f, ψ_{j,k}⟩)_k‖_{ℓ_p})_j‖_{ℓ_q} < ∞`

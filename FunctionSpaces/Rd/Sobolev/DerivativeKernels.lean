@@ -46,7 +46,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   [MeasurableSpace V] [BorelSpace V]
 
 /-- **The Fourier transform of an iterated derivative**: for every Schwartz function `G` on `V`
-with values in a complex normed space `E` and directions `w ∈ V^k`, with
+with values in a complex normed space `X` and directions `w ∈ V^k`, with
 `∂^w = ∂_{w_0} ⋯ ∂_{w_{k-1}}`, `𝓕(∂^w G)(ξ) = (∏_l 2πi ⟪ξ, w_l⟫) 𝓕G(ξ)`, by induction from
 Mathlib's `SchwartzMap.fourier_lineDerivOp_eq`. -/
 theorem fourier_iteratedLineDerivOp_apply {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]

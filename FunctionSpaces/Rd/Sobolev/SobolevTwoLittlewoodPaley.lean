@@ -23,8 +23,8 @@ Mathlib's Sobolev space `H^s(V)` consists of the tempered distributions `u` whos
 Triebel–Lizorkin space `F^s_{2,2}(V)`, and for `s > 0` with the Besov space `B^s_{2,2}(V)`, with
 explicit constants, and proves `W^1_2(V) = H^1(V) = B^1_{2,2}(V)`.
 
-* **Plancherel for the blocks**: `𝓕(K ⋆ f) = 𝓕K · 𝓕f` for an integrable `K` and `f ∈ L_2(V)`
-  (`Rd.fourier_convLp`), so `‖K ⋆ f‖_2² = ∫ |𝓕K|² |𝓕f|²` (`Rd.enorm_convLp_sq`), in particular
+* **Plancherel for the blocks**: `𝓕(κ ⋆ f) = 𝓕κ · 𝓕f` for an integrable `κ` and `f ∈ L_2(V)`
+  (`Rd.fourier_convLp`), so `‖κ ⋆ f‖_2² = ∫ |𝓕κ|² |𝓕f|²` (`Rd.enorm_convLp_sq`), in particular
   `‖ψ_j ⋆ f‖_2² = ∫ |𝓕ψ_j|² |𝓕f|²` (`Rd.enorm_lpBlock_sq`).
 * **The Bessel potential on Schwartz functions**: `J_t u = 𝓕⁻(⟨ξ⟩^t 𝓕u)` (`Rd.besselSchwartz`)
   is Mathlib's `J_t` on the tempered distribution of `u` (`Rd.besselPotential_schwartz`), with
@@ -115,10 +115,10 @@ theorem toTemperedDistribution_eq_of_ae_eq {p r : ℝ≥0∞} [Fact (1 ≤ p)] [
   filter_upwards [h] with x hx
   rw [hx]
 
-/-- **`𝓕(K ⋆ φ) = 𝓕K · 𝓕φ` for Schwartz functions `φ`**, as an identity in `L_2(V)`: the `L_2`
-Fourier transform of `K ⋆ φ` is the product of the bounded function `𝓕K` with the `L_2` Fourier
-transform of `φ`, for every integrable `K`. Both sides are tested against Schwartz functions
-(`Rd.eq_of_toTemperedDistribution_eq`): `K ⋆ φ` is integrable, so the duality
+/-- **`𝓕(κ ⋆ φ) = 𝓕κ · 𝓕φ` for Schwartz functions `φ`**, as an identity in `L_2(V)`: the `L_2`
+Fourier transform of `κ ⋆ φ` is the product of the bounded function `𝓕κ` with the `L_2` Fourier
+transform of `φ`, for every integrable `κ`. Both sides are tested against Schwartz functions
+(`Rd.eq_of_toTemperedDistribution_eq`): `κ ⋆ φ` is integrable, so the duality
 for `𝓕` (the multiplication formula) and the pointwise convolution theorem `Rd.fourier_conv`
 apply. -/
 theorem fourier_convLp_toLp {K : V → ℂ} (hK : Integrable K) (φ : 𝓢(V, ℂ)) :
@@ -151,9 +151,9 @@ theorem fourier_convLp_toLp {K : V → ℂ} (hK : Integrable K) (φ : 𝓢(V, �
           (memLp_top_fourier hK).coeFn_toLp, hF] with x h1 h2 h3
         rw [h1, ContinuousLinearMap.mul_apply', h2, h3]
 
-/-- **The convolution theorem on `L_2`**: for every integrable `K` and every `f ∈ L_2(V)`,
-`𝓕(K ⋆ f) = 𝓕K · 𝓕f` almost everywhere, where `𝓕` on `L_2` is Plancherel's Fourier transform.
-Both sides are continuous in `f` (Young's inequality, and multiplication by the bounded `𝓕K`), and
+/-- **The convolution theorem on `L_2`**: for every integrable `κ` and every `f ∈ L_2(V)`,
+`𝓕(κ ⋆ f) = 𝓕κ · 𝓕f` almost everywhere, where `𝓕` on `L_2` is Plancherel's Fourier transform.
+Both sides are continuous in `f` (Young's inequality, and multiplication by the bounded `𝓕κ`), and
 they agree on the dense set of Schwartz functions (`Rd.fourier_convLp_toLp`). The Fourier
 transform on `L_2(V)` is continuous by Mathlib's `FourierTransform.continuous_fourier`. -/
 theorem fourier_convLp {K : V → ℂ} (hK : Integrable K) (f : Lp ℂ 2 (volume : Measure V)) :
@@ -204,8 +204,8 @@ theorem lintegral_enorm_sq_eq_enorm_toLp {α : Type*} [MeasurableSpace α] {μ :
   rw [enorm_sq_eq_lintegral]
   exact lintegral_congr_ae (hf.coeFn_toLp.mono fun x hx => by dsimp only; rw [hx])
 
-/-- **Plancherel for a convolution**: for integrable `K` and `f ∈ L_2(V)`,
-`‖K ⋆ f‖_2² = ∫ |𝓕K(ξ)|² |𝓕f(ξ)|² dξ`, where `𝓕f` is the `L_2` Fourier transform
+/-- **Plancherel for a convolution**: for integrable `κ` and `f ∈ L_2(V)`,
+`‖κ ⋆ f‖_2² = ∫ |𝓕κ(ξ)|² |𝓕f(ξ)|² dξ`, where `𝓕f` is the `L_2` Fourier transform
 (`Rd.fourier_convLp` and Plancherel's theorem `Rd.enorm_fourier_Lp_two`). -/
 theorem enorm_convLp_sq {K : V → ℂ} (hK : Integrable K) (f : Lp ℂ 2 (volume : Measure V)) :
     ‖convLp two_ne_top hK f‖ₑ ^ 2 =
@@ -216,7 +216,7 @@ theorem enorm_convLp_sq {K : V → ℂ} (hK : Integrable K) (f : Lp ℂ 2 (volum
   rw [hξ, eNorm_mul, mul_pow]
 
 /-- **Plancherel for a block**: for `f ∈ L_2(V)`,
-`‖Δ_j f‖_2² = ∫ |𝓕ψ_j(ξ)|² |𝓕f(ξ)|² dξ`, the case `K = ψ_j` of `Rd.enorm_convLp_sq`. -/
+`‖Δ_j f‖_2² = ∫ |𝓕ψ_j(ξ)|² |𝓕f(ξ)|² dξ`, the case `κ = ψ_j` of `Rd.enorm_convLp_sq`. -/
 theorem enorm_lpBlock_sq (f : Lp ℂ 2 (volume : Measure V)) (j : ℕ) :
     ‖lpBlock two_ne_top j f‖ₑ ^ 2 =
       ∫⁻ ξ, ‖𝓕 (lpBlockKernel (V := V) j) ξ‖ₑ ^ 2 * ‖(𝓕 f : Lp ℂ 2 (volume : Measure V)) ξ‖ₑ ^ 2 :=

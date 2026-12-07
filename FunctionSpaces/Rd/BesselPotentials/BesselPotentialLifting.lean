@@ -276,8 +276,8 @@ theorem besselPotential_eq_of_tendsto (hp : p ≠ ∞) (t : ℝ) {η : ℕ → �
 /-! ### The Bessel kernels of the Littlewood–Paley kernels -/
 
 /-- The **Bessel kernels of a family** `(ω_j)` of Schwartz functions:
-`K^σ_j = 𝓕⁻¹[(2^{-2j} + ‖ζ‖²)^{σ/2} 𝓕ω_j]`, the Bessel kernels of `𝓕ω_j` at the scale `j`
-(`Rd.besselKernelFamily`), so that `J_σ (ω_j)_{2^j} = 2^{jσ} (K^σ_j)_{2^j}`
+`κ^σ_j = 𝓕⁻¹[(2^{-2j} + ‖ζ‖²)^{σ/2} 𝓕ω_j]`, the Bessel kernels of `𝓕ω_j` at the scale `j`
+(`Rd.besselKernelFamily`), so that `J_σ (ω_j)_{2^j} = 2^{jσ} (κ^σ_j)_{2^j}`
 (`Rd.besselSchwartz_schwartzDilate`). -/
 noncomputable def besselBase (σ : ℝ) (ω : ℕ → 𝓢(V, ℂ)) (j : ℕ) : 𝓢(V, ℂ) :=
   besselKernelFamily (𝓕 (ω j)) σ j
@@ -285,7 +285,7 @@ noncomputable def besselBase (σ : ℝ) (ω : ℕ → 𝓢(V, ℂ)) (j : ℕ) : 
 /-- **The dilated Bessel kernels of a family form a Calderón–Zygmund family** when the family
 is constant from `M` on, `ω_j = ω_M` for `j ≥ M`, and `𝓕ω_M` vanishes outside the annulus
 `{a ≤ ‖ζ‖ ≤ 2^N a}`, `a > 0`: for every real `σ` there are finite `B`, `H` such that
-`((K^σ_j)_{2^j})_j` is a Calderón–Zygmund family with overlap `B` and Hörmander constant `H`.
+`((κ^σ_j)_{2^j})_j` is a Calderón–Zygmund family with overlap `B` and Hörmander constant `H`.
 From `M` on, the kernels are the Bessel kernels of `𝓕ω_M`
 (`Rd.exists_isUniformSchwartz_besselKernelFamily`,
 `Rd.tsum_fourier_dilate_besselKernelFamily_sq_le`); the first `M` kernels are exceptional
@@ -335,7 +335,7 @@ theorem exists_isCZFamily_besselBase_lpBlockKernelBase (σ : ℝ) :
 
 omit [Fact (1 ≤ p)] in
 /-- **Convolution with the Bessel potential of a dilate**: for a family `(ω_j)` of Schwartz
-functions, `(J_σ (ω_j)_{2^j}) ⋆ F = (K^σ_j)_{2^j} ⋆ ((2^j)^σ F)` at every point
+functions, `(J_σ (ω_j)_{2^j}) ⋆ F = (κ^σ_j)_{2^j} ⋆ ((2^j)^σ F)` at every point
 (`Rd.besselSchwartz_schwartzDilate`). -/
 theorem conv_besselSchwartz_schwartzDilate (σ : ℝ) (ω : ℕ → 𝓢(V, ℂ)) (j : ℕ) (F : V → ℂ)
     (x : V) :
@@ -349,7 +349,7 @@ theorem conv_besselSchwartz_schwartzDilate (σ : ℝ) (ω : ℕ → 𝓢(V, ℂ)
 omit [Fact (1 ≤ p)] in
 /-- **The synthesis bound for Bessel potentials of dilates**: in dimension `n ≥ 1`, for
 `1 < p < ∞`, real `σ`, a family `(ω_j)` of Schwartz functions whose dilated Bessel kernels
-`((K^σ_j)_{2^j})_j` form a Calderón–Zygmund family with overlap `B` and Hörmander constant `H`,
+`((κ^σ_j)_{2^j})_j` form a Calderón–Zygmund family with overlap `B` and Hörmander constant `H`,
 every finite set `t ⊆ ℕ` and functions `g_j ∈ L_p(V)`,
 `‖∑_{j ∈ t} (J_σ (ω_j)_{2^j}) ⋆ g_j‖_p ≤ S ‖ x ↦ ‖(1_t(j) 2^{jσ} |g_j(x)|)_j‖_{ℓ_2} ‖_p`
 with `S = Rd.czConst V p B H` (`Rd.conv_besselSchwartz_schwartzDilate`,
@@ -414,7 +414,7 @@ theorem memSobolev_bessel_of_memTriebelLizorkin [Nontrivial V] (hp1 : 1 < p) (hp
 
 /-- **The blocks of a Bessel potential**: if `g ∈ L_q(V)` and `h ∈ L_r(V)` satisfy
 `g = J_{-s} h` as tempered distributions, then for every `j` and `x`,
-`2^{js} |(ψ_j ⋆ g)(x)| = |((K^{-s}_j)_{2^j} ⋆ h)(x)|` with the Bessel kernels `K^{-s}_j` of
+`2^{js} |(ψ_j ⋆ g)(x)| = |((κ^{-s}_j)_{2^j} ⋆ h)(x)|` with the Bessel kernels `κ^{-s}_j` of
 `lpBlockKernelBase` (`Rd.conv_eq_conv_besselSchwartz`, `Rd.conv_besselSchwartz_schwartzDilate`). -/
 theorem dyadicWeight_mul_enorm_blockFun_eq {q r : ℝ≥0∞} [Fact (1 ≤ q)] [Fact (1 ≤ r)] {s : ℝ}
     {g : Lp ℂ q (volume : Measure V)} {h : Lp ℂ r (volume : Measure V)}

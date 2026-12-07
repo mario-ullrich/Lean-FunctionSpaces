@@ -15,7 +15,7 @@ The slices of a piecewise polynomial of level `j` on the cube are piecewise poly
 `j` on `[0, 1]` (`Cube.IsCubePP.exists_slice_eq_ppFun`). So the local inverse estimate in one
 variable (`Interval.eLpNorm_higherDiff_ppFun_le`), applied to every slice and integrated over the
 point, bounds the differences in each coordinate:
-`‖Δ^r_{h e_i} g‖_{L_p({x_i ≤ 1 - rh})} ≤ 2^r K (r (r + 1) 2^j h)^(1/p) ‖g‖_{L_p(Q)}` for
+`‖Δ^r_{h e_i} g‖_{L_p({x_i ≤ 1 - rh})} ≤ 2^r C̃ (r (r + 1) 2^j h)^(1/p) ‖g‖_{L_p(Q)}` for
 `0 ≤ h ≤ 2^(-j)` (`Cube.eLpNorm_cubeDiff_le_of_isCubePP`). Summed over the coordinates this is the
 **inverse inequality of order `1/p`** (`Cube.exists_inverse_cubePPScheme`).
 
@@ -41,8 +41,8 @@ variable {d : ℕ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 /-- **The local inverse estimate on the cube**: for a piecewise polynomial `g` of level `j` on
 the cube and `0 ≤ h ≤ 2^(-j)`,
-`‖Δ^r_{h e_i} g‖_{L_p({x_i ≤ 1 - rh})} ≤ 2^r K (r (r + 1) 2^j h)^(1/p) ‖g‖_{L_p(Q)}`, with the
-Nikolskii constant `K` of the polynomials of degree `< r`. Each slice satisfies the estimate in
+`‖Δ^r_{h e_i} g‖_{L_p({x_i ≤ 1 - rh})} ≤ 2^r C̃ (r (r + 1) 2^j h)^(1/p) ‖g‖_{L_p(Q)}`, with the
+Nikolskii constant `C̃` of the polynomials of degree `< r`. Each slice satisfies the estimate in
 one variable (`Interval.eLpNorm_higherDiff_ppFun_le`). -/
 theorem eLpNorm_cubeDiff_le_of_isCubePP {r j : ℕ} {g : (Fin d → ℝ) → ℂ} (hg : IsCubePP r j g)
     {K : ℝ≥0∞} (hKb : NikolskiiBound p r K) (hp : p ≠ ∞) (i : Fin d) {h : ℝ}

@@ -14,7 +14,7 @@ Let `V` be a finite-dimensional real inner product space with Lebesgue measure, 
 `(θ_j)_{j ∈ ℕ}` be integrable kernels with **Fourier overlap** `B`:
 `∑_j |𝓕θ_j(ξ)|² ≤ B` for almost every `ξ`. This file proves the `L_2` bounds of the analysis
 operator `f ↦ (θ_j ⋆ f)_j` and of the synthesis operators `(g_j)_j ↦ ∑_{j ∈ s} θ_j ⋆ g_j` for
-finite sets `s`, by Plancherel's theorem for one convolution, `‖K ⋆ f‖_2² = ∫ |𝓕K|² |𝓕f|²`
+finite sets `s`, by Plancherel's theorem for one convolution, `‖κ ⋆ f‖_2² = ∫ |𝓕κ|² |𝓕f|²`
 (`Rd.enorm_convLp_sq`), and the convolution theorem on `L_2` (`Rd.fourier_convLp`).
 
 * **The analysis bound** (`Rd.tsum_enorm_convLp_sq_le_of_fourier_bound`,
@@ -57,8 +57,8 @@ open ENNReal (lqNorm)
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V]
 
-/-- **The `L_2` norm of a convolution through its class**: for integrable `K` and `f ∈ L_2(V)`,
-`∫ |K ⋆ f|² = ‖K ⋆ f‖_2²` with the convolution operator `Rd.convLp` on `L_2(V)`. -/
+/-- **The `L_2` norm of a convolution through its class**: for integrable `κ` and `f ∈ L_2(V)`,
+`∫ |κ ⋆ f|² = ‖κ ⋆ f‖_2²` with the convolution operator `Rd.convLp` on `L_2(V)`. -/
 theorem lintegral_enorm_conv_sq_eq {K f : V → ℂ} (hK : Integrable K) (hf : MemLp f 2) :
     ∫⁻ x, ‖conv K f volume x‖ₑ ^ 2 = ‖convLp two_ne_top hK (hf.toLp f)‖ₑ ^ 2 := by
   rw [enorm_sq_eq_lintegral]

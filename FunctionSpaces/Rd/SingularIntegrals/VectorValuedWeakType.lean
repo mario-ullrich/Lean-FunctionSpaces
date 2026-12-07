@@ -114,8 +114,8 @@ theorem IsCZFamily.setLIntegral_compl_closedBall_setLIntegral_le (h : IsCZFamily
 
 /-- **A piece with mean zero against a bounded continuous kernel**: for `b` integrable,
 vanishing outside a set `Q`, with `∫ b = 0`, and any points `c, x`,
-`|(K ⋆ b)(x)| ≤ ∫_Q |K(x - y) - K(x - c)| |b(y)| dy`, since
-`(K ⋆ b)(x) = ∫ (K(x - y) - K(x - c)) b(y) dy`. -/
+`|(κ ⋆ b)(x)| ≤ ∫_Q |κ(x - y) - κ(x - c)| |b(y)| dy`, since
+`(κ ⋆ b)(x) = ∫ (κ(x - y) - κ(x - c)) b(y) dy`. -/
 theorem enorm_conv_le_setLIntegral_sub {K : V → ℂ} (hK : Continuous K)
     (hKb : BddAbove (Set.range fun z => ‖K z‖)) {Q : Set V} {b : V → ℂ} (hb : Integrable b)
     (hbQ : ∀ y ∉ Q, b y = 0) (hb0 : ∫ y, b y = 0) (c x : V) :
@@ -185,10 +185,10 @@ theorem IsCZFamily.enorm_sum_conv_le_setLIntegral (h : IsCZFamily θ B H) (s : F
 
 /-! ### The bad part -/
 
-/-- **Convolution of the bad part, piece by piece**: for a continuous bounded kernel `K`, an
+/-- **Convolution of the bad part, piece by piece**: for a continuous bounded kernel `κ`, an
 integrable `f` and the maximal big cubes of any `G` at any height `t`,
-`(K ⋆ czBadC f)(x) = ∑_Q (K ⋆ czBadPart_Q f)(x)` at every point `x`. The proof bounds
-`∑_Q ∫ |K(x - y)| |czBadPart_Q f(y)| dy` by `sup |K| · 2 ∫ |f|`
+`(κ ⋆ czBadC f)(x) = ∑_Q (κ ⋆ czBadPart_Q f)(x)` at every point `x`. The proof bounds
+`∑_Q ∫ |κ(x - y)| |czBadPart_Q f(y)| dy` by `sup |κ| · 2 ∫ |f|`
 (`Rd.tsum_lintegral_enorm_czBadPart_le`), so sum and integral can be exchanged (Mathlib's
 `hasSum_integral_of_summable_integral_norm`). -/
 theorem hasSum_conv_czBadPart {K : V → ℂ} (hK : Continuous K)

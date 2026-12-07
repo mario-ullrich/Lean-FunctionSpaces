@@ -71,8 +71,8 @@ noncomputable def traceConst (C : ℝ≥0∞) (β : ℝ) : ℝ≥0∞ := 2 * C *
 theorem traceConst_ne_top {C : ℝ≥0∞} (hC : C ≠ ∞) (β : ℝ) : traceConst C β ≠ ∞ :=
   ENNReal.mul_ne_top (ENNReal.mul_ne_top (by norm_num) hC) (ENNReal.dyadicWeight_ne_top β 2)
 
-/-- The constant of the trace transfer theorem, `3 C + 3 K (1 - 2^(-(s-β)))⁻¹ + 2 K` with
-`K = traceConst C β`. -/
+/-- The constant of the trace transfer theorem, `3 C + 3 D (1 - 2^(-(s-β)))⁻¹ + 2 D` with
+`D = traceConst C β`. -/
 noncomputable def traceTransferConst (C : ℝ≥0∞) (β s : ℝ) : ℝ≥0∞ :=
   3 * C + 3 * traceConst C β * (1 - (2 : ℝ≥0∞) ^ (-(s - β)))⁻¹ + 2 * traceConst C β
 
@@ -423,7 +423,7 @@ def RightInverseBound (γ : ℕ) (C' : ℝ≥0∞) : Prop :=
 /-- **The trace of a lifted series**: if `a_j ∈ A_{2^(j+γ)}` lift `b_j = T a_j` with
 `‖a_j‖ ≤ C' 2^(-jβ) ‖b_j‖`, `∑ ‖b_j‖ < ∞` and `∑ b_j = g`, and `f = ∑ a_j` lies in `A^β_1`, then
 the trace of `f` is `g`. The partial sums of the moved series approximate `f` with
-`2^(Kβ) ‖f - ∑_{i < K+γ} G_i‖ ≤ C' ∑_m ‖b_{m+K}‖ → 0`, and `TraceBound.tendsto_limitTrace`
+`2^(Lβ) ‖f - ∑_{i < L+γ} G_i‖ ≤ C' ∑_m ‖b_{m+L}‖ → 0`, and `TraceBound.tendsto_limitTrace`
 applies. -/
 theorem limitTrace_eq_of_hasSum_lift [CompleteSpace Y] (hβ : 0 ≤ β) {γ : ℕ} {C' : ℝ≥0∞}
     (hC' : C' ≠ ∞) {a : ℕ → X} {b : ℕ → Y} (ha : ∀ j, a j ∈ A (2 ^ (j + γ)))

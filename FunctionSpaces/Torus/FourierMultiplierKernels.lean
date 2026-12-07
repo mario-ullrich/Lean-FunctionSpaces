@@ -29,8 +29,8 @@ in `k`.
 * **Frequencies** (`Torus.frequencyBound_fourierEigenbasis`): `deg m ≤ |m| ≤ d deg m`, so the
   norms `|m|` are frequencies comparable to the levels with the constant `max(1, d)`.
 * **The kernel is a convolution kernel** (`Torus.multiplierKernel_fourierEigenbasis`):
-  `K_{h,k}(x, y) = κ_{h,k}(x - y)` with the trigonometric polynomial
-  `κ_{h,k} = ∑_m h(|m|²/4^k) e_m` (`Torus.periodicRadialKernel`), since
+  `κ_{h,k}(x, y) = ψ_{h,k}(x - y)` with the trigonometric polynomial
+  `ψ_{h,k} = ∑_m h(|m|²/4^k) e_m` (`Torus.periodicRadialKernel`), since
   `e_m(x) conj(e_m(y)) = e_m(x - y)` (`Torus.mFourier_sub_apply`).
 * **The Euclidean kernel** (`FunctionSpaces.Analysis.Fourier.RadialSymbolKernels`): the inverse
   Fourier transform `Φ = 𝓕⁻¹[h(|·|²)]` (`Rd.radialKernel`) is integrable, and its dilation
@@ -39,13 +39,13 @@ in `k`.
 * **The multipliers are convolutions** (`Torus.multiplier_fourierEigenbasis_eq_periodicEconvLp`,
   `Torus.multiplierBCF_fourierEigenbasis_toLp`): `T_{h,k} f = Φ_{2^k} ⋆ f`, since both operators
   multiply `e_m` by `h(|m|²/4^k)` (`Torus.periodicEconvLp_mFourierLp`). Hence
-  `∫ K_{h,k}(x, y) φ(y) dy = (Φ_{2^k} ⋆ φ)(x)` for continuous `φ`
+  `∫ κ_{h,k}(x, y) φ(y) dy = (Φ_{2^k} ⋆ φ)(x)` for continuous `φ`
   (`Torus.integral_multiplierKernel_fourierEigenbasis_mul_eq_periodicEconv`), which is at most
   `‖Φ‖_1 ‖φ‖_∞` in modulus (`Torus.norm_integral_multiplierKernel_fourierEigenbasis_mul_le`).
 * **The kernel bound** (`Torus.kernelBound_fourierEigenbasis`): by duality with bounded continuous
   functions (`BoundedContinuousFunction.integral_norm_le_of_norm_integral_mul_le`, applied to the
   kernel as a bounded continuous function, `ContinuousSpectralBasis.multiplierKernelBCF`),
-  `∫ |K_{h,k}(x, y)| dy ≤ ‖Φ‖_1` for every `k` and `x`
+  `∫ |κ_{h,k}(x, y)| dy ≤ ‖Φ‖_1` for every `k` and `x`
   (`Torus.integral_norm_multiplierKernel_fourierEigenbasis_le`,
   `Torus.lintegral_enorm_multiplierKernel_fourierEigenbasis_le`).
 * **Consequences** (`Torus.norm_multiplier_fourierEigenbasis_le`,
@@ -69,7 +69,7 @@ in `k`.
   so for `p = 2` the couple is `(L_2, H^r)` of `Torus.periodic_memBesov_iff_memKMethod_sobolev`
   with an equivalent norm on `H^r`. New are the exponents `p ≠ 2`, including `p = ∞`.
 
-Poisson summation would give `κ_{h,k}(z) = ∑_{m ∈ ℤ^d} Φ_{2^k}(z + m)` and the kernel bound at
+Poisson summation would give `ψ_{h,k}(z) = ∑_{m ∈ ℤ^d} Φ_{2^k}(z + m)` and the kernel bound at
 once, but Mathlib has it only on `ℝ`; the duality argument avoids it.
 -/
 
@@ -103,14 +103,14 @@ theorem frequencyBound_fourierEigenbasis :
       _ ≤ max 1 (Fintype.card d : ℝ) * (trigDeg m + 1) :=
           mul_le_mul (le_max_right _ _) (by linarith) (by positivity) (by positivity)
 
-/-- The **periodic kernel of the radial multiplier** `κ_{h,k} = ∑_m h(|m|²/4^k) e_m`, a sum over
+/-- The **periodic kernel of the radial multiplier** `ψ_{h,k} = ∑_m h(|m|²/4^k) e_m`, a sum over
 the finitely many `m ∈ ℤ^d` with `h(|m|²/4^k) ≠ 0` (as a `finsum`; it is `0` if there are
 infinitely many). -/
 noncomputable def periodicRadialKernel (h : ℝ → ℝ) (k : ℕ) (z : UnitAddTorus d) : ℂ :=
   ∑ᶠ m : d → ℤ, ((h (‖latticeVec m‖ ^ 2 / 4 ^ k) : ℝ) : ℂ) * mFourier m z
 
 /-- **The kernel of the Fourier basis is a convolution kernel**: with the frequencies `|m|`,
-`K_{h,k}(x, y) = κ_{h,k}(x - y)` for every real `h`, `k ∈ ℕ` and all points `x`, `y`
+`κ_{h,k}(x, y) = ψ_{h,k}(x - y)` for every real `h`, `k ∈ ℕ` and all points `x`, `y`
 (`Torus.mFourier_sub_apply`). -/
 theorem multiplierKernel_fourierEigenbasis (h : ℝ → ℝ) (k : ℕ) (x y : UnitAddTorus d) :
     (fourierEigenbasis d).multiplierKernel (fun m => ‖latticeVec m‖) h k x y =
@@ -160,7 +160,7 @@ theorem multiplierBCF_fourierEigenbasis_toLp {h : ℝ → ℝ}
 
 /-- **Integration against the kernel is convolution**: for smooth compactly supported real `h`,
 every bounded continuous `φ` on `𝕋^d` and every point `x`,
-`∫ K_{h,k}(x, y) φ(y) dy = (Φ_{2^k} ⋆ φ)(x)`
+`∫ κ_{h,k}(x, y) φ(y) dy = (Φ_{2^k} ⋆ φ)(x)`
 (`ContinuousSpectralBasis.multiplierBCF_apply`, `Torus.multiplierBCF_fourierEigenbasis_toLp`). -/
 theorem integral_multiplierKernel_fourierEigenbasis_mul_eq_periodicEconv {h : ℝ → ℝ}
     (hs : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) h) (hh : HasCompactSupport h) (k : ℕ)
@@ -176,7 +176,7 @@ theorem integral_multiplierKernel_fourierEigenbasis_mul_eq_periodicEconv {h : �
   rw [hy]
 
 /-- **Integration against the kernel is bounded in the sup norm**: for smooth compactly supported
-real `h`, `|∫ K_{h,k}(x, y) φ(y) dy| ≤ ‖Φ‖_1 ‖φ‖_∞` for every bounded continuous `φ`, every `k` and
+real `h`, `|∫ κ_{h,k}(x, y) φ(y) dy| ≤ ‖Φ‖_1 ‖φ‖_∞` for every bounded continuous `φ`, every `k` and
 every point `x`, since `‖Φ_{2^k} ⋆ φ‖_∞ ≤ ‖Φ_{2^k}‖_1 ‖φ‖_∞` (`Torus.norm_periodicEconv_le`) and
 `‖Φ_{2^k}‖_1 = ‖Φ‖_1` (`Rd.integral_norm_dilate`). -/
 theorem norm_integral_multiplierKernel_fourierEigenbasis_mul_le {h : ℝ → ℝ}
@@ -192,7 +192,7 @@ theorem norm_integral_multiplierKernel_fourierEigenbasis_mul_le {h : ℝ → ℝ
 /-! ### The kernel bound -/
 
 /-- **The row integrals of the kernel are bounded by `‖Φ‖_1`**: for smooth compactly supported
-real `h`, `∫ |K_{h,k}(x, y)| dy ≤ ‖Φ‖_1` for every `k` and every point `x`, by duality
+real `h`, `∫ |κ_{h,k}(x, y)| dy ≤ ‖Φ‖_1` for every `k` and every point `x`, by duality
 (`BoundedContinuousFunction.integral_norm_le_of_norm_integral_mul_le`) with the bound of
 `Torus.norm_integral_multiplierKernel_fourierEigenbasis_mul_le`; the kernel is bounded and
 continuous in `y` (`ContinuousSpectralBasis.multiplierKernelBCF_apply`). -/
@@ -207,7 +207,7 @@ theorem integral_norm_multiplierKernel_fourierEigenbasis_le {h : ℝ → ℝ}
     fun φ => by
       simpa only [hK] using norm_integral_multiplierKernel_fourierEigenbasis_mul_le hs hh k φ x
 
-/-- The row integrals of the kernel in `[0, ∞]`: `∫ |K_{h,k}(x, y)| dy ≤ ‖Φ‖_1`
+/-- The row integrals of the kernel in `[0, ∞]`: `∫ |κ_{h,k}(x, y)| dy ≤ ‖Φ‖_1`
 (`Torus.integral_norm_multiplierKernel_fourierEigenbasis_le`; the kernel is integrable in `y`,
 being bounded and continuous). -/
 theorem lintegral_enorm_multiplierKernel_fourierEigenbasis_le {h : ℝ → ℝ}
@@ -227,7 +227,7 @@ theorem lintegral_enorm_multiplierKernel_fourierEigenbasis_le {h : ℝ → ℝ}
   exact ENNReal.ofReal_le_ofReal (integral_norm_multiplierKernel_fourierEigenbasis_le hs hh k x)
 
 /-- **The kernel bound of the Fourier basis**: with the frequencies `|m|`, for every smooth
-compactly supported real `h` the row integrals `∫ |K_{h,k}(x, y)| dy` are bounded by
+compactly supported real `h` the row integrals `∫ |κ_{h,k}(x, y)| dy` are bounded by
 `‖𝓕⁻¹[h(|·|²)]‖_{L_1(ℝ^d)} < ∞`, uniformly in `k` and `x`
 (`Torus.lintegral_enorm_multiplierKernel_fourierEigenbasis_le`). -/
 theorem kernelBound_fourierEigenbasis :

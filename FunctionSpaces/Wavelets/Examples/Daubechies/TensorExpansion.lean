@@ -110,9 +110,9 @@ theorem tensorScaled_zero (g : (Fin d → ℝ) → ℂ) (k : Fin d → ℤ) (x :
     tensorScaled g 0 k x = g (x - fun i => (k i : ℝ)) := by
   simp [tensorScaled]
 
-/-- **Dilated and translated tensor products**: for `K_1, …, K_d : ℝ → ℂ`,
-`(⊗K)_{j,k} = ⊗_i (K_i)_{j,k_i}` with the one-dimensional
-`(K_i)_{j,k_i}(t) = 2^(j/2) K_i(2^j t - k_i)` (`Daubechies.scaledFun`): the factor `(2^(j/2))^d`
+/-- **Dilated and translated tensor products**: for `κ_1, …, κ_d : ℝ → ℂ`,
+`(⊗κ)_{j,k} = ⊗_i (κ_i)_{j,k_i}` with the one-dimensional
+`(κ_i)_{j,k_i}(t) = 2^(j/2) κ_i(2^j t - k_i)` (`Daubechies.scaledFun`): the factor `(2^(j/2))^d`
 splits into one factor `2^(j/2)` per coordinate. -/
 theorem tensorScaled_tensorKernel (K : Fin d → ℝ → ℂ) (j : ℕ) (k : Fin d → ℤ) :
     tensorScaled (Rd.tensorKernel K) j k = Rd.tensorKernel fun i => scaledFun (K i) j (k i) := by

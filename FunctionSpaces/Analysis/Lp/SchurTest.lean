@@ -10,22 +10,22 @@ public import FunctionSpaces.Analysis.Lp.Young
 /-!
 # Schur's test for integral operators on `L_p`
 
-Let `μ` and `ν` be s-finite measures on `X` and `Y`, and `K : X → Y → ℂ` a jointly measurable
-kernel with the **row bound** `∫ |K(x, y)| dν(y) ≤ A` for almost every `x` and the **column
-bound** `∫ |K(x, y)| dμ(x) ≤ B` for almost every `y`. **Schur's test** says that the integral
-operator `(T f)(x) = ∫ K(x, y) f(y) dν(y)` satisfies
+Let `μ` and `ν` be s-finite measures on `X` and `Y`, and `κ : X → Y → ℂ` a jointly measurable
+kernel with the **row bound** `∫ |κ(x, y)| dν(y) ≤ A` for almost every `x` and the **column
+bound** `∫ |κ(x, y)| dμ(x) ≤ B` for almost every `y`. **Schur's test** says that the integral
+operator `(T f)(x) = ∫ κ(x, y) f(y) dν(y)` satisfies
 
 `‖T f‖_p ≤ A^(1 - 1/p) B^(1/p) ‖f‖_p`   for every `1 ≤ p ≤ ∞`
 
 (`MeasureTheory.eLpNorm_integral_mul_le_of_schur`). For `1 ≤ p < ∞` this is the weighted Jensen
-inequality `(∫ K(x, ·) f)^p ≤ (∫ K(x, ·))^(p-1) ∫ K(x, ·) f^p`
+inequality `(∫ κ(x, ·) f)^p ≤ (∫ κ(x, ·))^(p-1) ∫ κ(x, ·) f^p`
 (`MeasureTheory.lintegral_mul_rpow_le`) with the row bound, followed by Tonelli's theorem and the
 column bound
 (`MeasureTheory.lintegral_rpow_lintegral_mul_le_of_schur`, in `[0, ∞]`); for `p = ∞` only the row
 bound enters (`MeasureTheory.eLpNorm_top_lintegral_mul_le_of_schur`). The form in `[0, ∞]` for
 every `1 ≤ p ≤ ∞` is `MeasureTheory.eLpNorm_lintegral_mul_le_of_schur`.
 
-**Schur's test at one point** bounds the integral against a single row `g = K(x, ·)` with
+**Schur's test at one point** bounds the integral against a single row `g = κ(x, ·)` with
 `∫ |g| dν ≤ A` and `|g| ≤ M` almost everywhere: `|∫ g f dν| ≤ A^(1 - 1/p) M^(1/p) ‖f‖_p` for
 every `1 ≤ p ≤ ∞` (`MeasureTheory.enorm_integral_mul_le_of_schur_row`, in `[0, ∞]`
 `MeasureTheory.lintegral_mul_le_of_schur_row`), again by the weighted Jensen inequality. With
@@ -50,11 +50,11 @@ variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {μ : Measure X} 
   [SFinite μ] [SFinite ν]
 
 /-- **Schur's test in `[0, ∞]`**, the power form: for `1 ≤ p < ∞`, a jointly almost everywhere
-measurable kernel `K : X → Y → [0, ∞]` with `∫ K(x, y) dν(y) ≤ A` for almost every `x` and
-`∫ K(x, y) dμ(x) ≤ B` for almost every `y`, and an almost everywhere measurable `f ≥ 0`,
-`∫ (∫ K(x, y) f(y) dν(y))^p dμ(x) ≤ A^(p-1) B ∫ f^p dν`. The weighted Jensen inequality
-(`MeasureTheory.lintegral_mul_rpow_le`) with the weight `K(x, ·)` bounds the inner power by
-`A^(p-1) ∫ K(x, y) f(y)^p dν(y)`; Tonelli's theorem and the column bound do the rest. -/
+measurable kernel `κ : X → Y → [0, ∞]` with `∫ κ(x, y) dν(y) ≤ A` for almost every `x` and
+`∫ κ(x, y) dμ(x) ≤ B` for almost every `y`, and an almost everywhere measurable `f ≥ 0`,
+`∫ (∫ κ(x, y) f(y) dν(y))^p dμ(x) ≤ A^(p-1) B ∫ f^p dν`. The weighted Jensen inequality
+(`MeasureTheory.lintegral_mul_rpow_le`) with the weight `κ(x, ·)` bounds the inner power by
+`A^(p-1) ∫ κ(x, y) f(y)^p dν(y)`; Tonelli's theorem and the column bound do the rest. -/
 theorem lintegral_rpow_lintegral_mul_le_of_schur {p : ℝ} (hp : 1 ≤ p) {K : X → Y → ℝ≥0∞}
     (hK : AEMeasurable (Function.uncurry K) (μ.prod ν)) {f : Y → ℝ≥0∞} (hf : AEMeasurable f ν)
     {A B : ℝ≥0∞} (hA : ∀ᵐ x ∂μ, ∫⁻ y, K x y ∂ν ≤ A) (hB : ∀ᵐ y ∂ν, ∫⁻ x, K x y ∂μ ≤ B) :
@@ -85,7 +85,7 @@ theorem lintegral_rpow_lintegral_mul_le_of_schur {p : ℝ} (hp : 1 ≤ p) {K : X
         rw [lintegral_const_mul'' _ (hf.pow_const p), mul_assoc]
 
 omit [SFinite μ] in
-/-- The integral `x ↦ ∫ K(x, y) f(y) dν(y)` of a jointly almost everywhere measurable kernel
+/-- The integral `x ↦ ∫ κ(x, y) f(y) dν(y)` of a jointly almost everywhere measurable kernel
 against an almost everywhere measurable `f ≥ 0` is almost everywhere strongly measurable
 (Tonelli's theorem, `AEMeasurable.lintegral_prod_right'`). -/
 theorem aestronglyMeasurable_lintegral_mul {K : X → Y → ℝ≥0∞}
@@ -94,8 +94,8 @@ theorem aestronglyMeasurable_lintegral_mul {K : X → Y → ℝ≥0∞}
   (hK.mul hf.comp_snd).lintegral_prod_right'.aestronglyMeasurable
 
 omit [SFinite μ] in
-/-- **Schur's test in `[0, ∞]` for `p = ∞`**: if `∫ K(x, y) dν(y) ≤ A` for almost every `x`, then
-`‖∫ K(·, y) f(y) dν(y)‖_∞ ≤ A ‖f‖_∞`, since `f ≤ ‖f‖_∞` almost everywhere. -/
+/-- **Schur's test in `[0, ∞]` for `p = ∞`**: if `∫ κ(x, y) dν(y) ≤ A` for almost every `x`, then
+`‖∫ κ(·, y) f(y) dν(y)‖_∞ ≤ A ‖f‖_∞`, since `f ≤ ‖f‖_∞` almost everywhere. -/
 theorem eLpNorm_top_lintegral_mul_le_of_schur {K : X → Y → ℝ≥0∞}
     (hK : AEMeasurable (Function.uncurry K) (μ.prod ν)) {f : Y → ℝ≥0∞} (hf : AEMeasurable f ν)
     {A : ℝ≥0∞} (hA : ∀ᵐ x ∂μ, ∫⁻ y, K x y ∂ν ≤ A) :
@@ -116,7 +116,7 @@ theorem eLpNorm_top_lintegral_mul_le_of_schur {K : X → Y → ℝ≥0∞}
     _ ≤ A * eLpNorm f ∞ ν := by gcongr
 
 /-- **Schur's test in `[0, ∞]`** for every `1 ≤ p ≤ ∞`: under the row bound `A` and the column
-bound `B`, both almost everywhere, `‖∫ K(·, y) f(y) dν(y)‖_p ≤ A^(1 - 1/p) B^(1/p) ‖f‖_p`, with
+bound `B`, both almost everywhere, `‖∫ κ(·, y) f(y) dν(y)‖_p ≤ A^(1 - 1/p) B^(1/p) ‖f‖_p`, with
 `1/∞ = 0`. For `p < ∞` this is the `p`-th root of
 `MeasureTheory.lintegral_rpow_lintegral_mul_le_of_schur`; for `p = ∞` it is
 `MeasureTheory.eLpNorm_top_lintegral_mul_le_of_schur`. -/
@@ -144,10 +144,10 @@ theorem eLpNorm_lintegral_mul_le_of_schur {p : ℝ≥0∞} (hp : 1 ≤ p) {K : X
         field_simp
 
 /-- **Schur's test** for integral operators on `L_p`, `1 ≤ p ≤ ∞`: for s-finite measures `μ` on
-`X` and `ν` on `Y`, a jointly almost everywhere strongly measurable kernel `K : X → Y → ℂ` with
-the row bound `∫ |K(x, y)| dν(y) ≤ A` for almost every `x` and the column bound
-`∫ |K(x, y)| dμ(x) ≤ B` for almost every `y`, and an almost everywhere strongly measurable `f`,
-`‖∫ K(·, y) f(y) dν(y)‖_p ≤ A^(1 - 1/p) B^(1/p) ‖f‖_p`. The bound `|∫ K f| ≤ ∫ |K| |f|` reduces it
+`X` and `ν` on `Y`, a jointly almost everywhere strongly measurable kernel `κ : X → Y → ℂ` with
+the row bound `∫ |κ(x, y)| dν(y) ≤ A` for almost every `x` and the column bound
+`∫ |κ(x, y)| dμ(x) ≤ B` for almost every `y`, and an almost everywhere strongly measurable `f`,
+`‖∫ κ(·, y) f(y) dν(y)‖_p ≤ A^(1 - 1/p) B^(1/p) ‖f‖_p`. The bound `|∫ κ f| ≤ ∫ |κ| |f|` reduces it
 to `MeasureTheory.eLpNorm_lintegral_mul_le_of_schur`. The statement has the shape of Tau Ceti's
 `TauCeti.eLpNorm_lintegral_mul_le`. -/
 theorem eLpNorm_integral_mul_le_of_schur {p : ℝ≥0∞} (hp : 1 ≤ p) {K : X → Y → ℂ}
@@ -219,7 +219,7 @@ omit [SFinite ν] in
 /-- **Schur's test at one point**: for `1 ≤ p ≤ ∞`, an almost everywhere strongly measurable
 `g : Y → ℂ` with `∫ |g| dν ≤ A` and `|g| ≤ M` almost everywhere, and an almost everywhere strongly
 measurable `f : Y → ℂ`, `|∫ g f dν| ≤ A^(1 - 1/p) M^(1/p) ‖f‖_p`, with `1/∞ = 0`. For a row
-`g = K(x, ·)` of a kernel this bounds the integral operator at the point `x`. The bound
+`g = κ(x, ·)` of a kernel this bounds the integral operator at the point `x`. The bound
 `|∫ g f| ≤ ∫ |g| |f|` reduces it to `MeasureTheory.lintegral_mul_le_of_schur_row`. -/
 theorem enorm_integral_mul_le_of_schur_row {p : ℝ≥0∞} (hp : 1 ≤ p) {g f : Y → ℂ}
     (hg : AEStronglyMeasurable g ν) (hf : AEStronglyMeasurable f ν) {A M : ℝ≥0∞}

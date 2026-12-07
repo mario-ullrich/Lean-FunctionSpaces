@@ -12,8 +12,8 @@ public import FunctionSpaces.Domains.Extension.SobolevExtensionOperator
 # The extension operator for `W^1_p` on bounded Lipschitz domains, by reflection
 
 Let `Ω` be a bounded Lipschitz domain in a finite-dimensional real inner product space `V` of
-dimension `n ≥ 1`, and `1 ≤ p ≤ ∞`. There is a bounded linear operator `E` (built by reflection)
-from the jets of `W^1_p(Ω)` to the jets of `W^1_p(V)` with `E u = u` on `Ω`
+dimension `n ≥ 1`, and `1 ≤ p ≤ ∞`. There is a bounded linear operator `Ext` (built by reflection)
+from the jets of `W^1_p(Ω)` to the jets of `W^1_p(V)` with `Ext u = u` on `Ω`
 (`Rd.BoundedLipschitzDomain.sobolevExtensionL`,
 `Rd.BoundedLipschitzDomain.restrictL_comp_sobolevExtensionL`), in the shape of TauCeti's
 `W1p.exists_extensionL_of_isLipschitzDomainWith` (`Rd.BoundedLipschitzDomain.exists_extensionL`,
@@ -56,15 +56,15 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 variable (p) in
 /-- A **linear extension of Sobolev functions from `U` with constant `C`**: a complex linear map
-`E` on functions `V → ℂ` such that `E f` depends only on the values of `f` on `O` up to null sets,
-and every `f ∈ L_p(O)` with weak derivatives `g_i = ∂_{e_i} f ∈ L_p(O)` on `O` has an extension
-`E f` with weak derivatives `G_i = ∂_{e_i} (E f)` on `V`, `E f = f` almost everywhere on `U`, and
-`‖E f‖_p + ∑_i ‖G_i‖_p ≤ C (‖f‖_{L_p(O)} + ∑_i ‖g_i‖_{L_p(O)})`. -/
+`Ext` on functions `V → ℂ` such that `Ext f` depends only on the values of `f` on `O` up to null
+sets, and every `f ∈ L_p(O)` with weak derivatives `g_i = ∂_{e_i} f ∈ L_p(O)` on `O` has an
+extension `Ext f` with weak derivatives `G_i = ∂_{e_i} (Ext f)` on `V`, `Ext f = f` almost
+everywhere on `U`, and `‖Ext f‖_p + ∑_i ‖G_i‖_p ≤ C (‖f‖_{L_p(O)} + ∑_i ‖g_i‖_{L_p(O)})`. -/
 structure IsSobolevExtensionMap (O : Opens V) (U : Set V) (C : ℝ≥0∞)
     (E : (V → ℂ) →ₗ[ℂ] V → ℂ) : Prop where
-  /-- `E f` depends only on the values of `f` on `O`, up to null sets. -/
+  /-- `Ext f` depends only on the values of `f` on `O`, up to null sets. -/
   ae_eq_of_ae_eq : ∀ f f' : V → ℂ, f =ᵐ[volume.restrict (O : Set V)] f' → E f =ᵐ[volume] E f'
-  /-- `E` extends Sobolev functions on `O` from `U` with the constant `C`. -/
+  /-- `Ext` extends Sobolev functions on `O` from `U` with the constant `C`. -/
   exists_hasWeakLineDeriv : ∀ (f : V → ℂ) (g : Fin (finrank ℝ V) → V → ℂ),
     MemLp f p (volume.restrict (O : Set V)) → (∀ i, MemLp (g i) p (volume.restrict (O : Set V))) →
     (∀ i, HasWeakLineDeriv O (fun _ : Fin 1 => gridBasis V i) f (g i)) →
@@ -79,9 +79,9 @@ namespace IsSobolevExtensionMap
 
 variable [Fact (1 ≤ p)] {O : Opens V} {U : Set V} {C : ℝ≥0∞} {E : (V → ℂ) →ₗ[ℂ] V → ℂ}
 
-/-- **A linear extension of a jet**: for a jet `u = (f, (g_i)_i)` of `W^1_p(O)`, `E f` has weak
+/-- **A linear extension of a jet**: for a jet `u = (f, (g_i)_i)` of `W^1_p(O)`, `Ext f` has weak
 derivatives `G_i` on `V`, agrees with `f` on `U`, and
-`‖E f‖_p + ∑_i ‖G_i‖_p ≤ C (‖f‖_{L_p(O)} + ∑_i ‖g_i‖_{L_p(O)})`. -/
+`‖Ext f‖_p + ∑_i ‖G_i‖_p ≤ C (‖f‖_{L_p(O)} + ∑_i ‖g_i‖_{L_p(O)})`. -/
 theorem exists_hasWeakLineDeriv_jet (hE : IsSobolevExtensionMap p O U C E)
     (u : weakSobolevJet p O) :
     ∃ G : Fin (finrank ℝ V) → V → ℂ,
@@ -101,8 +101,8 @@ theorem memLp_apply (hE : IsSobolevExtensionMap p O U C E) (hC : C ≠ ∞)
   exact (memLp_of_eLpNorm_add_sum_le hC (ENNReal.add_ne_top.2 ⟨eNorm_ne_top,
     ENNReal.sum_ne_top.2 fun _ _ => eNorm_ne_top⟩) hb).1
 
-/-- **The values of the extension of jets**: `u = (f, (g_i)_i) ↦ E f`, a linear map from the jets
-of `W^1_p(O)` into `L_p(V)`; it is additive and homogeneous since `E` is linear and sees only the
+/-- **The values of the extension of jets**: `u = (f, (g_i)_i) ↦ Ext f`, a linear map from the jets
+of `W^1_p(O)` into `L_p(V)`; it is additive and homogeneous since `Ext` is linear and sees only the
 classes of the values on `O`. -/
 noncomputable def valueMap (hE : IsSobolevExtensionMap p O U C E) (hC : C ≠ ∞) :
     weakSobolevJet p O →ₗ[ℂ] Lp ℂ p (volume : Measure V) where
@@ -120,7 +120,7 @@ noncomputable def valueMap (hE : IsSobolevExtensionMap p O U C E) (hC : C ≠ �
     rw [map_smul] at h
     exact h
 
-/-- The value map of a linear extension is the class of `E f`. -/
+/-- The value map of a linear extension is the class of `Ext f`. -/
 theorem valueMap_apply (hE : IsSobolevExtensionMap p O U C E) (hC : C ≠ ∞)
     (u : weakSobolevJet p O) : hE.valueMap hC u = (hE.memLp_apply hC u).toLp _ :=
   rfl
@@ -208,9 +208,10 @@ variable (Ω : BoundedLipschitzDomain V)
 
 /-- **The boundary patches by reflection are linear**: for `1 ≤ p ≤ ∞`, `ε ≥ 0` and a smooth `χ`
 with values in `[0, 1]`, closed support in `B(c_j, ρ_j)`, `|∂_{e_i} χ| ≤ d_i` and `χ = 1` near
-`B̄(c_j, ρ_j - 2ε)`, the map `f ↦ E_j(χ f)` (the extension by reflection in the graph domain `Ω_j`)
-is a linear extension of Sobolev functions on `Ω` from `Ω ∩ B(c_j, ρ_j - 2ε)` with the constant
-`Rd.reflectionConst` (`Rd.BoundedLipschitzDomain.exists_hasWeakLineDeriv_reflectionExtension_mul`,
+`B̄(c_j, ρ_j - 2ε)`, the map `f ↦ Ext_j(χ f)` (the extension by reflection in the graph domain
+`Ω_j`) is a linear extension of Sobolev functions on `Ω` from `Ω ∩ B(c_j, ρ_j - 2ε)` with the
+constant `Rd.reflectionConst`
+(`Rd.BoundedLipschitzDomain.exists_hasWeakLineDeriv_reflectionExtension_mul`,
 `Rd.BoundedLipschitzDomain.reflectionExtension_mul_eq_of_mem`). -/
 theorem isSobolevExtensionMap_boundary_reflection [Fact (1 ≤ p)] (j : Fin Ω.N) {ε : ℝ}
     (hε : 0 ≤ ε) {χ : V → ℝ} (hχ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) χ)
@@ -353,8 +354,8 @@ theorem memWeakSobolev_iff_exists_memSobolevW (hp : 1 ≤ p) (f : V → ℂ) :
 variable (p) in
 /-- **The extension operator for `W^1_p`, `1 ≤ p ≤ ∞`** (Evans–Gariepy, Section 4.4, by
 reflection): for a bounded Lipschitz domain `Ω` in dimension `n ≥ 1`, a bounded linear operator
-`E` from the jets of `W^1_p(Ω)` to the jets of `W^1_p(V)` with `E u = u` on `Ω`, chosen among the
-extension operators of `Rd.BoundedLipschitzDomain.exists_sobolevExtensionOp_reflection`. -/
+`Ext` from the jets of `W^1_p(Ω)` to the jets of `W^1_p(V)` with `Ext u = u` on `Ω`, chosen among
+the extension operators of `Rd.BoundedLipschitzDomain.exists_sobolevExtensionOp_reflection`. -/
 noncomputable def sobolevExtensionL [Fact (1 ≤ p)] [Nontrivial V] :
     weakSobolevJet p Ω.toOpens →L[ℂ] sobolevJet (V := V) p :=
   SobolevExtensionOp.toContinuousLinearMap
@@ -366,7 +367,7 @@ theorem memSobolevW_sobolevExtensionL [Fact (1 ≤ p)] [Nontrivial V]
     (u : weakSobolevJet p Ω.toOpens) : MemSobolevW 1 (Ω.sobolevExtensionL p u).1.1 :=
   (Classical.choice (Ω.exists_sobolevExtensionOp_reflection (p := p)).choose_spec.2).memSobolevW u
 
-/-- **The extension operator extends**: the value of `E u` agrees with the value of `u` almost
+/-- **The extension operator extends**: the value of `Ext u` agrees with the value of `u` almost
 everywhere on `Ω`. -/
 theorem sobolevExtensionL_fst_ae_eq [Fact (1 ≤ p)] [Nontrivial V]
     (u : weakSobolevJet p Ω.toOpens) :
@@ -375,7 +376,7 @@ theorem sobolevExtensionL_fst_ae_eq [Fact (1 ≤ p)] [Nontrivial V]
     ((Classical.choice (Ω.exists_sobolevExtensionOp_reflection (p := p)).choose_spec.2).ae_eq u)
 
 /-- **The value of every jet of `W^1_p(Ω)` lies in `W^1_p(Ω)`** for `1 ≤ p ≤ ∞`: it agrees on `Ω`
-with the value of `E u ∈ W^1_p(V)` (`Rd.BoundedLipschitzDomain.memSobolevW_sobolevExtensionL`,
+with the value of `Ext u ∈ W^1_p(V)` (`Rd.BoundedLipschitzDomain.memSobolevW_sobolevExtensionL`,
 `Rd.BoundedLipschitzDomain.sobolevExtensionL_fst_ae_eq`). With
 `Rd.exists_mem_weakSobolevJet_of_memWeakSobolev`, the values of the jets of `W^1_p(Ω)` are exactly
 the functions of `W^1_p(Ω)`. On every open set the same follows from the weak derivatives along
@@ -385,7 +386,7 @@ theorem memWeakSobolev_of_mem_weakSobolevJet [Fact (1 ≤ p)] [Nontrivial V]
   ((Ω.memSobolevW_sobolevExtensionL u).mono_set le_top).congr_ae (Ω.sobolevExtensionL_fst_ae_eq u)
 
 /-- **The bound of the extension operator** in the norm `‖f‖_p + ∑_i ‖g_i‖_p`: there is a finite
-`C` with `‖F‖_p + ∑_i ‖G_i‖_p ≤ C (‖f‖_{L_p(Ω)} + ∑_i ‖g_i‖_{L_p(Ω)})` for `E (f, g) = (F, G)`. -/
+`C` with `‖F‖_p + ∑_i ‖G_i‖_p ≤ C (‖f‖_{L_p(Ω)} + ∑_i ‖g_i‖_{L_p(Ω)})` for `Ext (f, g) = (F, G)`. -/
 theorem exists_enorm_sobolevExtensionL_le [Fact (1 ≤ p)] [Nontrivial V] :
     ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ u : weakSobolevJet p Ω.toOpens,
       ‖(Ω.sobolevExtensionL p u).1.1‖ₑ + ∑ i, ‖(Ω.sobolevExtensionL p u).1.2 i‖ₑ ≤
@@ -393,7 +394,7 @@ theorem exists_enorm_sobolevExtensionL_le [Fact (1 ≤ p)] [Nontrivial V] :
   ⟨_, (Ω.exists_sobolevExtensionOp_reflection (p := p)).choose_spec.1,
     (Classical.choice (Ω.exists_sobolevExtensionOp_reflection (p := p)).choose_spec.2).bound⟩
 
-/-- **Restriction after extension is the identity**: `(E u)|_Ω = u` for every jet `u` of
+/-- **Restriction after extension is the identity**: `(Ext u)|_Ω = u` for every jet `u` of
 `W^1_p(Ω)` (`Rd.SobolevExtensionOp.restrictL_comp_toContinuousLinearMap`). -/
 theorem restrictL_comp_sobolevExtensionL [Fact (1 ≤ p)] [Nontrivial V] :
     (sobolevJet.restrictL Ω.toOpens).comp (Ω.sobolevExtensionL p) =
@@ -402,7 +403,7 @@ theorem restrictL_comp_sobolevExtensionL [Fact (1 ≤ p)] [Nontrivial V] :
 
 /-- **The extension theorem in operator form** (TauCeti's
 `W1p.exists_extensionL_of_isLipschitzDomainWith`): for a bounded Lipschitz domain `Ω` in dimension
-`n ≥ 1` and `1 ≤ p ≤ ∞` there is a bounded linear operator `E` from the jets of `W^1_p(Ω)` to the
+`n ≥ 1` and `1 ≤ p ≤ ∞` there is a bounded linear operator `Ext` from the jets of `W^1_p(Ω)` to the
 jets of `W^1_p(V)` that is a right inverse of the restriction and has values in `W^1_p(V)`. -/
 theorem exists_extensionL [Fact (1 ≤ p)] [Nontrivial V] :
     ∃ E : weakSobolevJet p Ω.toOpens →L[ℂ] sobolevJet (V := V) p,

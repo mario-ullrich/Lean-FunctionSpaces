@@ -14,7 +14,7 @@ public import Mathlib.MeasureTheory.Function.L2Space
 
 Let `M` be a topological space with a finite Borel measure `μ`. A **continuous spectral basis**
 of `L_2(μ)` (`ContinuousSpectralBasis`) is a spectral scheme in `L_2(μ)`, a Hilbert basis `(e_i)`
-with a level `λ : ι → ℕ` and finitely many basis elements of each level, whose elements are the
+with a level `λ : I → ℕ` and finitely many basis elements of each level, whose elements are the
 `L_2` classes of bounded continuous functions `ẽ_i` (`ContinuousSpectralBasis.basisFun`). The
 model is the eigenbasis of the Laplace–Beltrami operator of a compact Riemannian manifold,
 continuous by elliptic regularity, with `λ(i) = ⌊√λ_i⌋`. The Dirichlet eigenbasis of a bounded
@@ -61,7 +61,7 @@ open scoped ENNReal BoundedContinuousFunction lp
 variable {M : Type*} [TopologicalSpace M] [MeasurableSpace M] [BorelSpace M]
 
 /-- A **continuous spectral basis** of `L_2(μ)`: a Hilbert basis `(e_i)` of `L_2(μ)` with a level
-`λ : ι → ℕ` that takes each value finitely often (a spectral scheme), together with bounded
+`λ : I → ℕ` that takes each value finitely often (a spectral scheme), together with bounded
 continuous functions `ẽ_i` whose `L_2` classes are the `e_i`. The eigenfunctions of the
 Laplace–Beltrami operator of a compact Riemannian manifold, with the level `⌊√λ⌋` of the
 eigenvalue `λ`, are the model; their continuity is elliptic regularity. On a bounded open set of
@@ -157,7 +157,7 @@ theorem memBesov_two_iff_blockNorm_lt_top (hs : 0 < s) (hq : 1 ≤ q) (f : Lp �
   exact B.memApprox_iff_blockNorm_lt_top hs hq
 
 /-- The **Sobolev space `H^s`** of a continuous spectral basis, `s > 0`, as a Sobolev space for
-the scheme of the basis functions in `L_2`: the image of `ℓ²(ι)` under
+the scheme of the basis functions in `L_2`: the image of `ℓ²(I)` under
 `c ↦ ∑_i (1 + λ(i))^(-s) c_i e_i`, with Jackson's and Bernstein's inequalities of order `s` and
 constant `1`. -/
 noncomputable def sobolevSpace (s : ℝ) (hs : 0 < s) : B.basisScheme.SobolevSpace 2 ℓ²(ι, ℂ) :=

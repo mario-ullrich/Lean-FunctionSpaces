@@ -23,8 +23,8 @@ The proof uses two one-sided smoothings with `L = t` (`Interval.exists_left_smoo
 and `T₂` with `‖F - T₁‖ ≤ A ω` on `[0, 1 - t]` and `‖F - T₂‖ ≤ A ω` on `[t, 1]`,
 `A = 1 + t^(-r) 2^r r^(2r)` (`Interval.eLpNorm_sub_polyFun_le_of_smoothing`). Both parts contain
 `[1/3, 2/3]`, where `T₁` and `T₂` differ by at most `2A ω`; since all norms on the polynomials of
-degree `< r` are equivalent, they differ by at most `2K A ω` on `[0, 1]`
-(`Interval.exists_eLpNorm_le_middle`). Splitting `[0, 1]` at `1/2` gives `W = (1 + K) 2A`. The
+degree `< r` are equivalent, they differ by at most `2C A ω` on `[0, 1]`
+(`Interval.exists_eLpNorm_le_middle`). Splitting `[0, 1]` at `1/2` gives `W = (1 + C) 2A`. The
 gluing step is stated for any function and any two polynomials
 (`Interval.exists_eLpNorm_sub_polyFun_le_glue`), so that the slices of functions on the cube use
 it too.
@@ -42,8 +42,8 @@ namespace Interval
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Polynomials are controlled by their middle third**: there is `K'` with
-`‖P‖_{L_p[0, 1]} ≤ K' ‖P‖_{L_p[1/3, 2/3]}` for every polynomial `P` of degree `< r`, by the
+/-- **Polynomials are controlled by their middle third**: there is `C'` with
+`‖P‖_{L_p[0, 1]} ≤ C' ‖P‖_{L_p[1/3, 2/3]}` for every polynomial `P` of degree `< r`, by the
 equivalence of norms on the polynomials of degree `< r`. -/
 theorem exists_eLpNorm_le_middle (r : ℕ) :
     ∃ K : ℝ≥0∞, K ≠ ∞ ∧ ∀ P ∈ degreeLT ℂ r,
@@ -87,9 +87,9 @@ theorem eLpNorm_sub_polyFun_le_of_smoothing {F g D : ℝ → ℂ} {r : ℕ} {a b
     eLpNorm (fun x => F x - polyFun T x) p (volume.restrict (Icc a b)) ≤ (1 + c) * ω :=
   (eLpNorm_sub_polyFun_le_add hab h3).trans ((add_le_add h1 h2).trans_eq (by ring))
 
-/-- **Gluing two polynomial approximations**: there is `K < ∞` such that for measurable `u` and
+/-- **Gluing two polynomial approximations**: there is `C < ∞` such that for measurable `u` and
 polynomials `T₁`, `T₂` of degree `< r`,
-`‖u - T₁‖_{L_p[0, 1]} ≤ (1 + K) (‖u - T₁‖_{L_p[0, 2/3]} + ‖u - T₂‖_{L_p[1/3, 1]})`. On the
+`‖u - T₁‖_{L_p[0, 1]} ≤ (1 + C) (‖u - T₁‖_{L_p[0, 2/3]} + ‖u - T₂‖_{L_p[1/3, 1]})`. On the
 middle third `T₁` and `T₂` are close, hence on all of `[0, 1]`
 (`Interval.exists_eLpNorm_le_middle`). -/
 theorem exists_eLpNorm_sub_polyFun_le_glue (r : ℕ) (hp : p ≠ ∞) :

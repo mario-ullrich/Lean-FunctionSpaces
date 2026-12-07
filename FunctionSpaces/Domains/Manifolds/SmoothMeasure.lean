@@ -14,7 +14,7 @@ public import Mathlib.MeasureTheory.Integral.IntegrableOn
 /-!
 # Smooth measures on manifolds
 
-A measure `μ` on a manifold `M` modelled on `E` with corners `I` is **smooth**
+A measure `μ` on a manifold `M` modelled on `X` with corners `I` is **smooth**
 (`Manifold.IsSmoothMeasure`) if in every chart `e` of the atlas the image of `μ` on the source of
 `e` under the extended chart `κ = e.extend I` has a continuous density `ρ_e` with `0 < ρ_e < ∞`
 with respect to the Lebesgue measure on the target `κ(e.source) ⊆ range I`:
@@ -34,15 +34,15 @@ The Lebesgue measure of a smooth bounded domain is a smooth measure on its closu
 
 **Integrals in a chart** (`Manifold.IsSmoothMeasure.lintegral_source_eq`):
 `∫_{e.source} F dμ = ∫_{κ(e.source)} ρ_e(y) F(κ⁻¹ y) dy`. For functions that vanish outside a
-compact subset `K` of the source, the density is bounded above and below on `κ(K)`, so the
+compact subset `D` of the source, the density is bounded above and below on `κ(D)`, so the
 integrals over `M` and over the chart are comparable
 (`Manifold.IsSmoothMeasure.exists_lintegral_chart_le`): the `L_p` norms on `M` and in the chart
 are equivalent for such functions (`Manifold.IsSmoothMeasure.exists_eLpNorm_chart_le`).
 
-**Null sets in charts**: on a closed subset `K` of the source, the extended chart (set to `0` off
-the source, `Manifold.measurable_piecewise_extend`) is quasi-measure-preserving from `μ|_K` to the
+**Null sets in charts**: on a closed subset `D` of the source, the extended chart (set to `0` off
+the source, `Manifold.measurable_piecewise_extend`) is quasi-measure-preserving from `μ|_D` to the
 Lebesgue measure (`Manifold.IsSmoothMeasure.quasiMeasurePreserving_piecewise_extend`), so a
-property of almost every point of `E` holds at `κ x` for `μ`-almost every `x ∈ K`
+property of almost every point of `X` holds at `κ x` for `μ`-almost every `x ∈ D`
 (`Manifold.IsSmoothMeasure.ae_comp_extend`).
 -/
 
@@ -99,7 +99,7 @@ theorem aemeasurable_extend_restrict (e : OpenPartialHomeomorph M H) (μ : Measu
 
 omit [FiniteDimensional ℝ E] [ChartedSpace H M] in
 /-- **Preimages under the extended chart within its source are measurable**: for a measurable
-`B ⊆ E`, the set `e.source ∩ κ⁻¹(B)`, `κ = e.extend I`, is measurable. It is the part inside the
+`B ⊆ X`, the set `e.source ∩ κ⁻¹(B)`, `κ = e.extend I`, is measurable. It is the part inside the
 source of the preimage of `B` under the measurable map `Manifold.measurable_piecewise_extend`
 (Mathlib's `Set.piecewise_preimage`). -/
 theorem measurableSet_source_inter_extend_preimage (e : OpenPartialHomeomorph M H) {B : Set E}
@@ -143,7 +143,7 @@ theorem lintegral_source_eq {e : OpenPartialHomeomorph M H} {ρ : E → ℝ≥0�
         lintegral_withDensity_eq_lintegral_mul₀ (hρc.aemeasurable hT) hFs
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- **The density is bounded above and below on compact sets**: on a compact `K'` inside the
+/-- **The density is bounded above and below on compact sets**: on a compact `D'` inside the
 target, `c ≤ ρ ≤ C` with `0 < c` and `C < ∞`, since `ρ` is continuous with values in `(0, ∞)`. -/
 theorem exists_density_bounds {T : Set E} {ρ : E → ℝ≥0∞} (hρc : ContinuousOn ρ T)
     (hρ : ∀ y ∈ T, 0 < ρ y ∧ ρ y < ∞) {K' : Set E} (hK' : IsCompact K') (hK'T : K' ⊆ T) :
@@ -157,7 +157,7 @@ theorem exists_density_bounds {T : Set E} {ρ : E → ℝ≥0∞} (hρc : Contin
 
 variable (μ) in
 /-- **Integrals on `M` and in a chart are comparable** for functions that vanish outside a compact
-subset `K` of the source of a chart `e` of the atlas: there are `c > 0` and `C < ∞` with
+subset `D` of the source of a chart `e` of the atlas: there are `c > 0` and `C < ∞` with
 `∫_{κ(e.source)} F ∘ κ⁻¹ ≤ c⁻¹ ∫_M F dμ` and `∫_M F dμ ≤ C ∫_{κ(e.source)} F ∘ κ⁻¹`. -/
 theorem exists_lintegral_chart_le {e : OpenPartialHomeomorph M H} (he : e ∈ atlas H M)
     {K : Set M} (hK : IsCompact K) (hKs : K ⊆ e.source) :
@@ -215,7 +215,7 @@ theorem exists_lintegral_chart_le {e : OpenPartialHomeomorph M H} (he : e ∈ at
 
 variable (μ) in
 /-- **`L_p` norms on `M` and in a chart are comparable** for strongly measurable functions that
-vanish outside a compact subset `K` of the source of a chart `e` of the atlas: for `0 < p < ∞`
+vanish outside a compact subset `D` of the source of a chart `e` of the atlas: for `0 < p < ∞`
 there are `c, C < ∞` with `‖1_{κ(e.source)} (G ∘ κ⁻¹)‖_p ≤ c ‖G‖_{L_p(μ)}` and
 `‖G‖_{L_p(μ)} ≤ C ‖1_{κ(e.source)} (G ∘ κ⁻¹)‖_p`
 (`Manifold.IsSmoothMeasure.exists_lintegral_chart_le` for `‖G‖^p`, with Mathlib's
@@ -249,8 +249,8 @@ theorem exists_eLpNorm_chart_le {e : OpenPartialHomeomorph M H} (he : e ∈ atla
   exact ⟨ENNReal.rpow_le_rpow h1 (by positivity), ENNReal.rpow_le_rpow h2 (by positivity)⟩
 
 omit [ChartedSpace H M] [MeasurableSpace M] [BorelSpace M] in
-/-- **A chart integral of the indicator of a pulled-back set**: for `K ⊆ e.source` and a set `N`
-of `E`, the integral over the target of `1_S ∘ κ⁻¹`, `S = K ∩ κ⁻¹(N)`, is at most `|N|`, where
+/-- **A chart integral of the indicator of a pulled-back set**: for `D ⊆ e.source` and a set `A`
+of `X`, the integral over the target of `1_S ∘ κ⁻¹`, `S = D ∩ κ⁻¹(A)`, is at most `|A|`, where
 `κ = e.extend I` is set to `0` off the source. -/
 theorem setLIntegral_indicator_preimage_le {e : OpenPartialHomeomorph M H} {K : Set M}
     (hKs : K ⊆ e.source) [∀ x, Decidable (x ∈ e.source)] (N : Set E) :
@@ -276,9 +276,9 @@ theorem setLIntegral_indicator_preimage_le {e : OpenPartialHomeomorph M H} {K : 
 
 variable (μ) in
 /-- **Charts pull null sets back to null sets**: for a chart `e` of the atlas and a closed
-`K ⊆ e.source`, the extended chart `κ = e.extend I`, set to `0` off the source, is
-quasi-measure-preserving from `μ|_K` to the Lebesgue measure. For a null set `N`,
-`μ(K ∩ κ⁻¹(N)) ≤ C ∫_{κ(e.source)} 1_{K ∩ κ⁻¹(N)} ∘ κ⁻¹ ≤ C |N| = 0`
+`D ⊆ e.source`, the extended chart `κ = e.extend I`, set to `0` off the source, is
+quasi-measure-preserving from `μ|_D` to the Lebesgue measure. For a null set `A`,
+`μ(D ∩ κ⁻¹(A)) ≤ C ∫_{κ(e.source)} 1_{D ∩ κ⁻¹(A)} ∘ κ⁻¹ ≤ C |A| = 0`
 (`Manifold.IsSmoothMeasure.exists_lintegral_chart_le`). -/
 theorem quasiMeasurePreserving_piecewise_extend [CompactSpace M] {e : OpenPartialHomeomorph M H}
     (he : e ∈ atlas H M) {K : Set M} (hK : IsClosed K) (hKs : K ⊆ e.source)
@@ -298,8 +298,8 @@ theorem quasiMeasurePreserving_piecewise_extend [CompactSpace M] {e : OpenPartia
     (by rw [hN0, mul_zero]))) zero_le
 
 /-- **Null sets in a chart are null on `M`**: for a chart `e` of the atlas, a closed set
-`K ⊆ e.source` and a property `P` of almost every point of `E`, `P (κ x)` holds for `μ`-almost every
-`x ∈ K`, `κ = e.extend I` (`Manifold.IsSmoothMeasure.quasiMeasurePreserving_piecewise_extend` and
+`D ⊆ e.source` and a property `P` of almost every point of `X`, `P (κ x)` holds for `μ`-almost every
+`x ∈ D`, `κ = e.extend I` (`Manifold.IsSmoothMeasure.quasiMeasurePreserving_piecewise_extend` and
 Mathlib's `MeasureTheory.QuasiMeasurePreserving.ae`). -/
 theorem ae_comp_extend [CompactSpace M] {e : OpenPartialHomeomorph M H} (he : e ∈ atlas H M)
     {K : Set M} (hK : IsClosed K) (hKs : K ⊆ e.source) {P : E → Prop}

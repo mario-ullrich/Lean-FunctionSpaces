@@ -16,14 +16,14 @@ Let `V` have dimension `n ≥ 1`, `1 ≤ p₀ < p₁ < ∞`, `θ = p₀/p₁` an
 following Johnsen–Sickel (2007, Proposition 1):
 
 * **the Nikolskii inequality in supremum form** (`Rd.iSup_dyadicWeight_enorm_blockFun_le`):
-  `sup_j 2^(j(s - n/p₀)) |(ψ_j ⋆ f)(x)| ≤ N_{p₀} ‖(2^(js) ‖ψ_j ⋆ f‖_{p₀})_j‖_{ℓ_∞}` at every `x`;
+  `sup_j 2^(j(s - n/p₀)) |(ψ_j ⋆ f)(x)| ≤ Λ_{p₀} ‖(2^(js) ‖ψ_j ⋆ f‖_{p₀})_j‖_{ℓ_∞}` at every `x`;
 * **the pointwise bound** (`Rd.tsum_dyadicWeight_enorm_blockFun_le`): for `s₀ - s₁ = α`,
   the interpolation inequality for dyadic suprema (`ENNReal.tsum_dyadicWeight_mul_le_iSup`) gives
-  `∑_j 2^(js₁) |(ψ_j ⋆ f)(x)| ≤ c G(x)^θ (N_{p₀} ‖f‖_{B^{s₀}_{p₀,∞}})^(1-θ)` with
+  `∑_j 2^(js₁) |(ψ_j ⋆ f)(x)| ≤ c G(x)^θ (Λ_{p₀} ‖f‖_{B^{s₀}_{p₀,∞}})^(1-θ)` with
   `G(x) = sup_j 2^(js₀) |(ψ_j ⋆ f)(x)|`;
 * **integration** (`Rd.eLpNorm_tsum_dyadicWeight_enorm_blockFun_le`): since `‖G^θ‖_{p₁} =
   ‖G‖_{p₀}^θ = ‖f‖_{F^{s₀}_{p₀,∞}}^θ`, the `L_{p₁}` norm of the left side is at most
-  `K ‖f‖_{F^{s₀}_{p₀,∞}}` with `K = Rd.criticalEmbeddingConst V p₀ p₁`;
+  `C̃ ‖f‖_{F^{s₀}_{p₀,∞}}` with `C̃ = Rd.criticalEmbeddingConst V p₀ p₁`;
 * **`F^α_{p₀,∞} ↪ L_{p₁}`** (`Rd.exists_memLp_ae_eq_of_triebelLizorkinNorm_lt_top`,
   `Rd.exists_memLp_ae_eq_of_memTriebelLizorkin`), for `p₀ = 1` as well, and
   `F^s_{p₀,q} ↪ L_{p₁}` for `p₀ ≤ p₁` and `s ≥ α`
@@ -51,8 +51,8 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 /-- **The Nikolskii inequality in supremum form**: for `1 ≤ p₀ < ∞`, `s ∈ ℝ`, `f ∈ L_{p₀}(V)` and
 every `x`,
-`sup_j 2^(j(s - n/p₀)) |(ψ_j ⋆ f)(x)| ≤ N_{p₀} ‖(2^(js) ‖ψ_j ⋆ f‖_{p₀})_j‖_{ℓ_∞}`. Each term is
-at most `N_{p₀} 2^(js) ‖ψ_j ⋆ f‖_{p₀}` by the Nikolskii inequality for blocks
+`sup_j 2^(j(s - n/p₀)) |(ψ_j ⋆ f)(x)| ≤ Λ_{p₀} ‖(2^(js) ‖ψ_j ⋆ f‖_{p₀})_j‖_{ℓ_∞}`. Each term is
+at most `Λ_{p₀} 2^(js) ‖ψ_j ⋆ f‖_{p₀}` by the Nikolskii inequality for blocks
 (`Rd.enorm_blockFun_le_nikolskii`). -/
 theorem iSup_dyadicWeight_enorm_blockFun_le (hp₀ : p₀ ≠ ∞) (s : ℝ)
     (f : Lp ℂ p₀ (volume : Measure V)) (x : V) :
@@ -74,7 +74,7 @@ theorem iSup_dyadicWeight_enorm_blockFun_le (hp₀ : p₀ ≠ ∞) (s : ℝ)
 /-- **The pointwise bound of the weighted blocks** (Johnsen–Sickel 2007, (8)–(9)): let `n ≥ 1`,
 `1 ≤ p₀ < p₁ < ∞`, `θ = p₀/p₁` and `s₀ - s₁ = n(1/p₀ - 1/p₁)`. For `f ∈ L_{p₀}(V)` and every `x`,
 
-`∑_j 2^(js₁) |(ψ_j ⋆ f)(x)| ≤ c(n/p₀, θ) G(x)^θ (N_{p₀} ‖(2^(js₀) ‖ψ_j ⋆ f‖_{p₀})_j‖_{ℓ_∞})^(1-θ)`
+`∑_j 2^(js₁) |(ψ_j ⋆ f)(x)| ≤ c(n/p₀, θ) G(x)^θ (Λ_{p₀} ‖(2^(js₀) ‖ψ_j ⋆ f‖_{p₀})_j‖_{ℓ_∞})^(1-θ)`
 
 with `G(x) = sup_j 2^(js₀) |(ψ_j ⋆ f)(x)|`: the interpolation inequality for dyadic suprema
 (`ENNReal.tsum_dyadicWeight_mul_le_iSup`) with `σ₀ = s₀`, `σ₁ = s₀ - n/p₀`, and the Nikolskii
@@ -103,7 +103,7 @@ theorem tsum_dyadicWeight_enorm_blockFun_le [Nontrivial V] (hp₀ : p₀ ≠ ∞
 
 variable (V) in
 /-- The **constant of the critical embedding**,
-`K_{V,p₀,p₁} = c(n/p₀, θ) N_{p₀}^(1-θ)` with `θ = p₀/p₁`, the constant
+`C̃_{V,p₀,p₁} = c(n/p₀, θ) Λ_{p₀}^(1-θ)` with `θ = p₀/p₁`, the constant
 `ENNReal.dyadicInterpConst` of the interpolation inequality for dyadic suprema and the Nikolskii
 constant `Rd.nikolskiiBlockConst` of the blocks. -/
 noncomputable def criticalEmbeddingConst (p₀ p₁ : ℝ≥0∞) : ℝ≥0∞ :=
@@ -137,11 +137,11 @@ theorem eLpNorm_rpow_lqNorm_blockFun_eq (hp₀0 : p₀ ≠ 0) (hp₀ : p₀ ≠ 
 /-- **The integrated bound** (Johnsen–Sickel 2007, (10)): let `n ≥ 1`, `1 ≤ p₀ < p₁ < ∞` and
 `s₀ - s₁ = n(1/p₀ - 1/p₁)`. For every `f ∈ L_{p₀}(V)`,
 
-`‖x ↦ ∑_j 2^(js₁) |(ψ_j ⋆ f)(x)|‖_{p₁} ≤ K_{V,p₀,p₁} ‖f‖_{F^{s₀}_{p₀,∞}}`.
+`‖x ↦ ∑_j 2^(js₁) |(ψ_j ⋆ f)(x)|‖_{p₁} ≤ C̃_{V,p₀,p₁} ‖f‖_{F^{s₀}_{p₀,∞}}`.
 
 The pointwise bound (`Rd.tsum_dyadicWeight_enorm_blockFun_le`) is
-`c G(x)^θ (N_{p₀} A)^(1-θ)` with `A = ‖(2^(js₀) ‖ψ_j ⋆ f‖_{p₀})_j‖_{ℓ_∞}`; its `L_{p₁}` norm is
-`c N_{p₀}^(1-θ) A^(1-θ) ‖f‖_{F^{s₀}_{p₀,∞}}^θ` (`Rd.eLpNorm_rpow_lqNorm_blockFun_eq`), and
+`c G(x)^θ (Λ_{p₀} A)^(1-θ)` with `A = ‖(2^(js₀) ‖ψ_j ⋆ f‖_{p₀})_j‖_{ℓ_∞}`; its `L_{p₁}` norm is
+`c Λ_{p₀}^(1-θ) A^(1-θ) ‖f‖_{F^{s₀}_{p₀,∞}}^θ` (`Rd.eLpNorm_rpow_lqNorm_blockFun_eq`), and
 `A ≤ ‖f‖_{F^{s₀}_{p₀,∞}}` (`Rd.littlewoodPaleyNorm_max_le_triebelLizorkinNorm`). -/
 theorem eLpNorm_tsum_dyadicWeight_enorm_blockFun_le [Nontrivial V] (hp₀₁ : p₀ < p₁)
     (hp₁ : p₁ ≠ ∞) {s₀ s₁ : ℝ} (hs : s₀ - s₁ = nikolskiiExponent (finrank ℝ V) p₀ p₁)
@@ -185,7 +185,7 @@ theorem eLpNorm_tsum_dyadicWeight_enorm_blockFun_le [Nontrivial V] (hp₀₁ : p
 /-- **`F^α_{p₀,∞} ↪ L_{p₁}` with a named constant** (Jawerth 1977; the proof is Johnsen–Sickel's):
 let `n ≥ 1`, `1 ≤ p₀ < p₁ < ∞` and `s = α = n(1/p₀ - 1/p₁)`. Every `f ∈ L_{p₀}(V)` with a finite
 quasi-norm in `F^s_{p₀,∞}` has a representative `g ∈ L_{p₁}(V)` with
-`‖g‖_{p₁} ≤ K_{V,p₀,p₁} ‖f‖_{F^s_{p₀,∞}}`. Since `s > 0`, the series of the blocks converges
+`‖g‖_{p₁} ≤ C̃_{V,p₀,p₁} ‖f‖_{F^s_{p₀,∞}}`. Since `s > 0`, the series of the blocks converges
 almost everywhere to `f` (`Rd.ae_hasSum_blockFun`), so `|f| ≤ ∑_j |ψ_j ⋆ f|` almost everywhere,
 and the integrated bound with `s₁ = 0` (`Rd.eLpNorm_tsum_dyadicWeight_enorm_blockFun_le`)
 applies. This covers `p₀ = 1`. -/
@@ -215,7 +215,7 @@ theorem exists_memLp_ae_eq_of_triebelLizorkinNorm_lt_top [Nontrivial V] (hp₀�
 
 /-- **`F^α_{p₀,q} ↪ L_{p₁}` for every `q`**: under the hypotheses of
 `Rd.exists_memLp_ae_eq_of_triebelLizorkinNorm_lt_top`, every `f ∈ F^α_{p₀,q}`, `1 ≤ q ≤ ∞`, has a
-representative `g ∈ L_{p₁}(V)` with `‖g‖_{p₁} ≤ K_{V,p₀,p₁} ‖f‖_{F^α_{p₀,q}}`, since
+representative `g ∈ L_{p₁}(V)` with `‖g‖_{p₁} ≤ C̃_{V,p₀,p₁} ‖f‖_{F^α_{p₀,q}}`, since
 `‖f‖_{F^α_{p₀,∞}} ≤ ‖f‖_{F^α_{p₀,q}}` (`Rd.triebelLizorkinNorm_mono_exponent`). -/
 theorem exists_memLp_ae_eq_of_memTriebelLizorkin [Nontrivial V] (hp₀₁ : p₀ < p₁)
     (hp₁ : p₁ ≠ ∞) {s : ℝ} (hs : nikolskiiExponent (finrank ℝ V) p₀ p₁ = s) {q : ℝ≥0∞}
@@ -247,7 +247,7 @@ theorem exists_memLp_ae_eq_of_memTriebelLizorkin_of_le [Nontrivial V] (hp₀₁ 
 Vybíral 2008, Theorem 0.1 (ii); the proof is Johnsen–Sickel's, 2007, Proposition 1): let `n ≥ 1`,
 `1 ≤ p₀ < p₁ < ∞`, `s₁ ≥ 0` and `s₀ - s₁ = n(1/p₀ - 1/p₁)`. Every `f ∈ L_{p₀}(V)` with a finite
 quasi-norm in `F^{s₀}_{p₀,∞}` has a representative `g ∈ L_{p₁}(V)` with
-`‖g‖_{F^{s₁}_{p₁,q}} ≤ K_{V,p₀,p₁} ‖f‖_{F^{s₀}_{p₀,∞}}` for every `1 ≤ q ≤ ∞`. The representative
+`‖g‖_{F^{s₁}_{p₁,q}} ≤ C̃_{V,p₀,p₁} ‖f‖_{F^{s₀}_{p₀,∞}}` for every `1 ≤ q ≤ ∞`. The representative
 comes from `F^{s₀}_{p₀,∞} ⊆ F^{s₀-s₁}_{p₀,∞} ↪ L_{p₁}`
 (`Rd.exists_memLp_ae_eq_of_triebelLizorkinNorm_lt_top`), its blocks are those of `f`
 (`Rd.blockFun_eq_of_ae_eq`), and `‖·‖_{ℓ_q} ≤ ‖·‖_{ℓ_1}` reduces the bound to the integrated
@@ -286,7 +286,7 @@ theorem exists_lp_zero_ae_eq (f : Lp ℂ p (volume : Measure V)) :
 `m ≥ 1` and `m = n(1/p - 1/r)`, that is `1/r = 1/p - m/n`, and let `f ∈ L_p(V)` have weak
 derivatives `g_α ∈ L_p(V)` of order `m` along the basis `e` of `Rd.gridBasis` for every
 multi-index `α`. Then there is `u ∈ L_r(V)` with `u = f` almost everywhere and
-`‖u‖_r ≤ K_{V,p,r} (‖Φ‖_1 ‖f‖_p + 2^m ∑_α K_α ‖g_α‖_p)` with `K_α = Rd.sobolevToTLConst V p α`.
+`‖u‖_r ≤ C̃_{V,p,r} (‖Φ‖_1 ‖f‖_p + 2^m ∑_α C̃_α ‖g_α‖_p)` with `C̃_α = Rd.sobolevToTLConst V p α`.
 Here `p < r`, and `‖f‖_{F^m_{p,∞}} ≤ ‖f‖_{F^m_{p,2}}` is bounded by the weak derivatives
 (`Rd.triebelLizorkinNorm_le_of_hasWeakLineDeriv`), so `F^m_{p,∞} ↪ L_r`
 (`Rd.exists_memLp_ae_eq_of_triebelLizorkinNorm_lt_top`) applies. -/

@@ -12,7 +12,7 @@ public import ApproximationSpaces.Sequences.Lq
 /-!
 # The inverse inequality for band-limited functions
 
-For a band-limited `a ∈ E_j`, `a = Θ_j ⋆ a`, so every difference of `a` is the convolution of `a`
+For a band-limited `a ∈ PW_j`, `a = Θ_j ⋆ a`, so every difference of `a` is the convolution of `a`
 with a difference of the kernel: `Δ_h^r a = (Δ_h^r Θ_j) ⋆ a` (`Rd.higherDiff_conv_ae`). By Young's
 inequality and the dilation `Δ_h^r Θ_j = (Δ_{2^j h}^r Θ)_{2^j}` (`Rd.higherDiff_dilate`),
 
@@ -33,7 +33,7 @@ and Tonelli's theorem with the translation invariance of Lebesgue measure
 `|∂_v^r G(x)| ≤ ‖v‖^r ‖D^r G(x)‖`. Mathlib's Schwartz space provides the translations, the line
 derivatives `∂_v` and the integrability of all derivatives.
 
-**The inverse inequality** (`Rd.lpModulus_le_of_mem_bandSpace`): for `a ∈ E_j`,
+**The inverse inequality** (`Rd.lpModulus_le_of_mem_bandSpace`): for `a ∈ PW_j`,
 `ω_r(a, 2^(-k))_p ≤ C 2^(-(k-j) r) ‖a‖_p` with `C = 2^r + ‖D^r Θ‖_1` (for `k < j` the bound
 `ω_r ≤ 2^r ‖a‖_p` is used).
 -/
@@ -302,7 +302,7 @@ theorem eLpNorm_higherDiff_dilatedBandKernel_le (r j : ℕ) (h : V) :
 
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The inverse inequality for band-limited functions**: for `a ∈ E_j`,
+/-- **The inverse inequality for band-limited functions**: for `a ∈ PW_j`,
 `ω_r(a, 2^(-k))_p ≤ C 2^(-(k-j) r) ‖a‖_p` with `C = 2^r + ‖D^r Θ‖_1` (and `k - j` truncated at
 `0`). For `k ≥ j` and `‖h‖ ≤ 2^(-k)`, `Δ_h^r a = (Δ_h^r Θ_j) ⋆ a` and Young's inequality give
 `‖Δ_h^r a‖_p ≤ (2^j ‖h‖)^r ‖D^r Θ‖_1 ‖a‖_p`. -/

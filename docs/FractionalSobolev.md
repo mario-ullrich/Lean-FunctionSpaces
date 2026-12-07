@@ -37,46 +37,46 @@ the zero extensions of the derivatives, and these lie in `H^{s-1}(ℝ^d)`, since
 `1_Ω` keeps `H^{s-1}(ℝ^d)`. So the kernel of the trace of `H^s(Ω)` is `H^s_0(Ω)` for every
 `1/2 < s < 3/2`, and `H^s(Ω) ⧸ H^s_0(Ω) ≅ H^{s-1/2}(Γ)`. For `ℂ^m`-valued functions the spaces are
 the Hilbert direct sums `X^m` of `m` copies, as in McLean's treatment of systems, and the traces,
-the isomorphisms and the duals act componentwise; the orthogonal complement of `K^m` is `(Kᗮ)^m`, so
+the isomorphisms and the duals act componentwise; the orthogonal complement of `M^m` is `(Mᗮ)^m`, so
 the orthogonal complement of the kernel of the vector trace in `H^s(Ω)^m` is the sum of `m` copies
 of the trace space of `H^s(Ω)`.
 
 ## Main results
 
 Let `V` be a finite-dimensional real inner product space, such as `ℝ^d`, with Lebesgue measure,
-`Ω ⊆ V` open, `N^s(Ω)` the elements of `H^s(V)` vanishing on `Ω` (`Rd.vanishOn`), `T^s(Ω)` the
+`Ω ⊆ V` open, `Z^s(Ω)` the elements of `H^s(V)` vanishing on `Ω` (`Rd.vanishOn`), `T^s(Ω)` the
 span of the test functions of `Ω` in `H^s(V)` (`Rd.testSpan`), and `U ↦ U|_Ω` the restriction
 (`Rd.restrictProj`).
 
 * **Inclusions of restriction spaces.** For `t ≤ s`, the inclusion `ι_{t,s} : H^s(V) → H^t(V)`
   maps Schwartz and test functions to themselves (`Rd.sobolevInclusion_ofSchwartz`,
   `Rd.sobolevInclusion_ofTest`), has dense range (`Rd.denseRange_sobolevInclusion`), satisfies
-  `ι_{t,s} W ∈ N^t(Ω)` iff `W ∈ N^s(Ω)` (`Rd.sobolevInclusion_mem_vanishOn_iff`), and maps
+  `ι_{t,s} W ∈ Z^t(Ω)` iff `W ∈ Z^s(Ω)` (`Rd.sobolevInclusion_mem_vanishOn_iff`), and maps
   `T^s(Ω)` into `T^t(Ω)` (`Rd.sobolevInclusion_mem_testSpan`). The inclusion
   `ι^Ω_{t,s} : H^s(Ω) → H^t(Ω)`, `u ↦ (ι_{t,s} u)|_Ω` (`Rd.restrictionInclusion`), is injective,
   has norm at most `1`, satisfies `ι^Ω_{t,s}(U|_Ω) = (ι_{t,s} U)|_Ω` for `U ∈ H^s(V)`, has dense
   range, and maps `H^s_0(Ω)` into `H^t_0(Ω)` (`Rd.restrictionInclusion_injective`,
   `Rd.norm_restrictionInclusion_apply_le`, `Rd.restrictionInclusion_restrictProj`,
   `Rd.denseRange_restrictionInclusion`, `Rd.restrictionInclusion_mem_zeroBoundarySpace`).
-* **Derivatives preserve test functions, `T^s(Ω)` and `N^s(Ω)`.** For every real `s` and
+* **Derivatives preserve test functions, `T^s(Ω)` and `Z^s(Ω)`.** For every real `s` and
   `v ∈ V`, the derivative `∂_v : H^{s+1}(V) → H^s(V)` maps a test function `φ` of `Ω` to the
-  test function `∂_v φ`, `T^{s+1}(Ω)` into `T^s(Ω)` and `N^{s+1}(Ω)` into `N^s(Ω)`
+  test function `∂_v φ`, `T^{s+1}(Ω)` into `T^s(Ω)` and `Z^{s+1}(Ω)` into `Z^s(Ω)`
   (`Rd.sobolevLineDeriv_ofTest`, `Rd.sobolevLineDeriv_mem_testSpan`,
   `Rd.sobolevLineDeriv_mem_vanishOn`).
 * **Injectivity for `s ≥ 0`.** For `s ≥ 0` and every `U ∈ H̃^s(Ω)`, the `L_2` function of `U`
   vanishes almost everywhere outside `Ω` (`Rd.sobolevToL2_ae_eq_zero_of_mem_tildeSpace`), and
   `U|_Ω = 0` implies `U = 0` (`Rd.eq_zero_of_mem_tildeSpace_of_restrictProj_eq_zero`,
   `Rd.tildeToRestrictionL_injective_of_nonneg`; Hewett–Moiola, Lemma 2.2(iii)).
-* **`H̃^s(Ω)` by supports.** Let `s ≥ 0` and `ι_s U` be the `L_2` function of `U ∈ H^s(V)`. For
-  a smooth `η` with compact support, `∫ η = 1` and dilates `η_c(x) = c^d η(c x)`: if `ι_s U`
+* **`H̃^s(Ω)` by supports.** Let `s ≥ 0` and `𝓛_s U` be the `L_2` function of `U ∈ H^s(V)`. For
+  a smooth `η` with compact support, `∫ η = 1` and dilates `η_c(x) = c^d η(c x)`: if `𝓛_s U`
   vanishes almost everywhere outside a compact set `S` and `supp η_{2^n} + S ⊆ Ω` for large `n`,
   then `U ∈ H̃^s(Ω)`
   (`Rd.mem_tildeSpace_of_dilate_of_nonneg`). If `Ω` is a bounded Lipschitz domain, `U ∈ H̃^s(Ω)`
-  iff `ι_s U = 0` almost everywhere outside `Ω`
+  iff `𝓛_s U = 0` almost everywhere outside `Ω`
   (`Rd.BoundedLipschitzDomain.mem_tildeSpace_iff_of_nonneg`; McLean, Theorem 3.29;
   Chandler-Wilde–Hewett–Moiola, Lemma 3.15).
 * **The zero extension bound.** `Ω` has the zero extension bound with constant `C` at `s` if
-  `‖U‖ ≤ C ‖U + W‖` for every `U ∈ T^s(Ω)` and every `W ∈ N^s(Ω)`
+  `‖U‖ ≤ C ‖U + W‖` for every `U ∈ T^s(Ω)` and every `W ∈ Z^s(Ω)`
   (`Rd.HasZeroExtensionBound`; Hewett–Moiola, condition (iv) after Lemma 2.9). Then
   `‖U‖ ≤ C ‖U|_Ω‖` for every `U ∈ H̃^s(Ω)`, and restriction is an isomorphism of `H̃^s(Ω)` onto
   `H^s_0(Ω)` with `‖U|_Ω‖ ≤ ‖U‖ ≤ C ‖U|_Ω‖`
@@ -108,7 +108,7 @@ span of the test functions of `Ω` in `H^s(V)` (`Rd.testSpan`), and `U ↦ U|_Ω
 * **`H̃^s(Ω) ≅ H^s_0(Ω) = H^s(Ω)` for `0 ≤ s < 1/2`.** On a bounded Lipschitz domain the zero
   extension bound holds at every `0 ≤ s < 1/2`
   (`Rd.BoundedLipschitzDomain.exists_hasZeroExtensionBound_of_lt_half`), every `U ∈ H^s(V)` has a
-  zero extension `U' ∈ H̃^s(Ω)` with `ι_s U' = 1_Ω ι_s U` and `U'|_Ω = U|_Ω`
+  zero extension `U' ∈ H̃^s(Ω)` with `𝓛_s U' = 1_Ω 𝓛_s U` and `U'|_Ω = U|_Ω`
   (`Rd.BoundedLipschitzDomain.exists_sobolevToL2_eq_indicatorLp`,
   `Rd.BoundedLipschitzDomain.mem_tildeSpace_of_sobolevToL2_eq_indicatorLp`,
   `Rd.BoundedLipschitzDomain.restrictProj_eq_of_sobolevToL2_eq_indicatorLp`),
@@ -118,17 +118,17 @@ span of the test functions of `Ω` in `H^s(V)` (`Rd.testSpan`), and `U ↦ U|_Ω
   Lemma 2.1; Chandler-Wilde–Hewett–Moiola, Corollary 3.29(ix)).
 * **A Hardy inequality and the zero extension bound for `1/2 < s < 1`.** For `s > 1/2` and a
   measurable `u : ℝ → ℂ` that vanishes almost everywhere on some `(0, ε)`,
-  `∫_0^1 |u(t)|² t^(-2s) dt ≤ K_s ∫_0^1 ∫_0^1 |u(t) - u(τ)|² / |t - τ|^(1+2s) dτ dt` with
-  `K_s = 2^(2s+2) (1 - 2^(-(s-1/2)))^(-2)` (`Rd.lintegral_div_rpow_le_halfLineForm`). Let `Ω'` be
+  `∫_0^1 |u(t)|² t^(-2s) dt ≤ C_s ∫_0^1 ∫_0^1 |u(t) - u(τ)|² / |t - τ|^(1+2s) dτ dt` with
+  `C_s = 2^(2s+2) (1 - 2^(-(s-1/2)))^(-2)` (`Rd.lintegral_div_rpow_le_halfLineForm`). Let `Ω'` be
   a Lipschitz graph domain with height `η` above its graph and
-  `N_{s,Ω'}(G) = ‖G‖_{L_2(Ω')} + ‖(2^(ks) ω_1(G, 2^(-k), Ω')_2)_k‖_{ℓ_2}`. Every `G ∈ L_2(V)`
+  `𝓑_{s,Ω'}(G) = ‖G‖_{L_2(Ω')} + ‖(2^(ks) ω_1(G, 2^(-k), Ω')_2)_k‖_{ℓ_2}`. Every `G ∈ L_2(V)`
   that vanishes almost everywhere on `{x ∈ Ω' : η(x) < ε}` for some `ε > 0` satisfies
-  `∫_{Ω'} |G|² / min(η, 1)^(2s) ≤ (1 + K_s 2^(2s+2)) N_{s,Ω'}(G)²`
+  `∫_{Ω'} |G|² / min(η, 1)^(2s) ≤ (1 + C_s 2^(2s+2)) 𝓑_{s,Ω'}(G)²`
   (`Rd.LipschitzGraph.lintegral_div_min_graphHeight_le_modNormOn`, with a finite constant by
   `Rd.LipschitzGraph.exists_lintegral_div_graphHeight_le`; for `1/2 < s < 1` a weaker
   form of Dyda 2004, Theorem 1.1, with moduli of smoothness, the height and an additional `L_2`
   term), and there is `C < ∞`, independent of `ε`, with
-  `‖1_{Ω'} G‖_2 + ‖(2^(ks) ω_1(1_{Ω'} G, 2^(-k))_2)_k‖_{ℓ_2} ≤ C N_{s,Ω'}(G)`
+  `‖1_{Ω'} G‖_2 + ‖(2^(ks) ω_1(1_{Ω'} G, 2^(-k))_2)_k‖_{ℓ_2} ≤ C 𝓑_{s,Ω'}(G)`
   (`Rd.LipschitzGraph.exists_modNorm_indicatorLp_le_of_vanish`). On a bounded Lipschitz domain
   the zero extension bound holds at every `1/2 < s < 1`
   (`Rd.BoundedLipschitzDomain.exists_hasZeroExtensionBound_of_half_lt`; McLean, Theorem 3.33;
@@ -146,17 +146,17 @@ span of the test functions of `Ω` in `H^s(V)` (`Rd.testSpan`), and `U ↦ U|_Ω
   `Γ` form `H^s_0(Ω)`, the kernel of the trace `H^s(Ω) → H^{s-1/2}(Γ)`
   (`Rd.BoundedLipschitzDomain.traceKer_eq_zeroBoundarySpace`,
   `Rd.BoundedLipschitzDomain.ker_sobolevTrace_eq_zeroBoundarySpace`; McLean, Theorem 3.40), and
-  `u ∈ H^s(Ω)` has vanishing trace iff `1_Ω ι_s u = ι_s U'` for some `U' ∈ H^s(V)`
+  `u ∈ H^s(Ω)` has vanishing trace iff `1_Ω 𝓛_s u = 𝓛_s U'` for some `U' ∈ H^s(V)`
   (`Rd.BoundedLipschitzDomain.mem_traceKer_iff_exists_sobolevToL2_eq_indicatorLp`).
   `H^s(Ω) ⧸ H^s_0(Ω)` is isometrically isomorphic to the trace space of `H^s(Ω)`, the class of
   `u` going to its trace, and isomorphic to `H^{s-1/2}(Γ)`
   (`Rd.BoundedLipschitzDomain.quotientZeroBoundaryEquivTraceSpace`,
   `Rd.BoundedLipschitzDomain.quotientZeroBoundaryEquivBoundarySobolev`). For `1 ≤ s < 3/2` and
-  `u` with vanishing trace, `∂_v(1_Ω ι_s u) = 1_Ω ∂_v u` as tempered distributions and
-  `1_Ω ι_s u = ι_s U'` for some `U' ∈ H^s(V)`
+  `u` with vanishing trace, `∂_v(1_Ω 𝓛_s u) = 1_Ω ∂_v u` as tempered distributions and
+  `1_Ω 𝓛_s u = 𝓛_s U'` for some `U' ∈ H^s(V)`
   (`Rd.BoundedLipschitzDomain.lineDerivOp_indicatorLp_of_mem_traceKer`,
   `Rd.BoundedLipschitzDomain.exists_sobolevToL2_eq_indicatorLp_of_mem_traceKer`). The tools: for
-  `s ≥ 0`, `f ∈ L_2(V)` lies in Mathlib's `H^s(V)` iff `f = ι_s U` for some `U ∈ H^s(V)`
+  `s ≥ 0`, `f ∈ L_2(V)` lies in Mathlib's `H^s(V)` iff `f = 𝓛_s U` for some `U ∈ H^s(V)`
   (`Rd.memSobolev_bessel_iff_exists_sobolevToL2_eq`), and the weak derivatives of `H^1(V)` are
   derivatives of tempered distributions (`Rd.toTemperedDistribution_weakDerivL2`).
 * **Vector-valued spaces.** For a normed space `X` and `m ∈ ℕ` let `X^m = WithLp 2 (Fin m → X)`
@@ -191,13 +191,13 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 
 | Result | Lean | Human-checked | Files |
 |---|---|---|---|
-| The inclusions `H^s(ℝ^d) ⊆ H^t(ℝ^d)` on Schwartz and test functions, their dense range, the `L_2` functions of Schwartz functions, vanishing on `Ω` and the span of the test functions under the inclusions, the injective inclusion `H^s(Ω) ⊆ H^t(Ω)` with norm at most `1`, dense range and `H^s_0(Ω) ⊆ H^t_0(Ω)`, and derivatives that preserve the test functions, `T^s(Ω)` and `N^s(Ω)` | ✅ | ✗ | `Domains/Sobolev/SobolevRestrictionInclusions` |
+| The inclusions `H^s(ℝ^d) ⊆ H^t(ℝ^d)` on Schwartz and test functions, their dense range, the `L_2` functions of Schwartz functions, vanishing on `Ω` and the span of the test functions under the inclusions, the injective inclusion `H^s(Ω) ⊆ H^t(Ω)` with norm at most `1`, dense range and `H^s_0(Ω) ⊆ H^t_0(Ω)`, and derivatives that preserve the test functions, `T^s(Ω)` and `Z^s(Ω)` | ✅ | ✗ | `Domains/Sobolev/SobolevRestrictionInclusions` |
 | The injectivity of restriction on `H̃^s(Ω)` for `s ≥ 0`, the zero extension bound, the isomorphism `H̃^s(Ω) ≅ H^s_0(Ω)` under it, its lift from `s` to `s + 1` and to `s + m` for `m ∈ ℕ`, and the isometry `H̃^m(Ω) ≅ H^m_0(Ω)` for every open set and `m ∈ ℕ` | ✅ | ✗ | `Domains/Sobolev/ZeroExtensionBound` |
 | Smoothing with compact support, cone mollifiers, mollified functions and functions with compact support in `Ω` as elements of `H̃^s(Ω)`, localised functions, the chart pieces, and `H̃^s(Ω)`, `s ≥ 0`, on a bounded Lipschitz domain as the functions of `H^s(ℝ^d)` that vanish outside `Ω` | ✅ | ✗ | `Domains/Sobolev/TildeSpaceSupport` |
 | Switch sets of a step and crossing points on the boundary, the height above a Lipschitz graph and its continuity, slabs along a graph, and the boundary layer `\|S_h(Ω) ∩ B̄(c, ρ)\| ≤ C ‖h‖ ρ^(d-1)` of a bounded Lipschitz domain, also at the scales of atoms | ✅ | ✗ | `Domains/Lipschitz/BoundaryLayers` |
 | Differences of cut-off functions, indicators of smooth atoms as regular atoms of exponent `1/p`, and the indicator of a bounded Lipschitz domain as a pointwise multiplier of `B^s_{p,q}(ℝ^d)` for `0 < s < 1/p`, `1 ≤ p < ∞`, `1 ≤ q ≤ ∞` | ✅ | ✗ | `Domains/Lipschitz/IndicatorMultiplier` |
 | The zero extension bound for `0 ≤ s < 1/2`, zero extensions in `H^s(ℝ^d)`, functions of `H^s(Ω)`, `s ≥ 0`, whose zero extension lies in `H^s(ℝ^d)` as elements of `H^s_0(Ω)`, `H^s_0(Ω) = H^s(Ω)` and the isomorphism `H̃^s(Ω) ≅ H^s(Ω)` for `0 ≤ s < 1/2` | ✅ | ✗ | `Domains/Sobolev/SobolevZeroExtension` |
-| Integrals in graph coordinates, vertical forms and vertical difference quotients, the Hardy inequality `∫_{Ω'} \|G\|² / min(η, 1)^(2s) ≤ (1 + K_s 2^(2s+2)) N_{s,Ω'}(G)²` on a Lipschitz graph domain for `s > 1/2` and `G` vanishing near the graph, differences of the extension by zero, and the extension by zero from a graph domain | ✅ | ✗ | `Domains/Lipschitz/GraphHardy` |
+| Integrals in graph coordinates, vertical forms and vertical difference quotients, the Hardy inequality `∫_{Ω'} \|G\|² / min(η, 1)^(2s) ≤ (1 + C_s 2^(2s+2)) 𝓑_{s,Ω'}(G)²` on a Lipschitz graph domain for `s > 1/2` and `G` vanishing near the graph, differences of the extension by zero, and the extension by zero from a graph domain | ✅ | ✗ | `Domains/Lipschitz/GraphHardy` |
 | The cut-off by the charts, extensions of test functions that vanish on `Ω` outside a compact set, localised functions that vanish near the graphs, the zero extension bound for `1/2 < s < 1` on a bounded Lipschitz domain, the bound for every `s ≥ 0` with `s - 1/2 ∉ ℕ`, and the isomorphism `H̃^s(Ω) ≅ H^s_0(Ω)` for these `s` | ✅ | ✗ | `Domains/Sobolev/TildeZeroBoundaryEquiv` |
 | Zero extensions of the trace kernel of `H^s(Ω)` for `1 ≤ s < 3/2`, `ker γ_s = H^s_0(Ω)` for `1/2 < s < 3/2`, vanishing trace as a zero extension in `H^s(ℝ^d)`, and `H^s(Ω) ⧸ H^s_0(Ω)` isometric to the trace space of `H^s(Ω)` and isomorphic to `H^{s-1/2}(Γ)` | ✅ | ✗ | `Domains/Traces/TraceKernelGeneral` |
 | The spaces `H^s(Ω)^m`, `H̃^s(Ω)^m`, `H^s_0(Ω)^m`, the trace space of `H^s(Ω)^m` and `H^t(Γ)^m`, the vector traces into the trace space, onto `H^{s-1/2}(Γ)^m` and onto `B^{s-1/p}_{p,q}(Γ)^m` with their right inverses, the kernels of the traces of `H^s(Ω)^m`, `H̃^s(Ω)^m ≅ H^s_0(Ω)^m`, and the duals of `H̃^s(Ω)^m` and `H^t(Γ)^m` | ✅ | ✗ | `Domains/Sobolev/VectorSobolevSpaces` |

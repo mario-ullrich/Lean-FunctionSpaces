@@ -44,15 +44,15 @@ measure-preserving map between measure spaces.
   bounded derivatives (`Rd.exists_norm_fderiv_gridBasis_le`).
 * **Mollification on open sets** (`Rd.fderiv_conv_apply_eq_conv`,
   `Rd.exists_tendsto_contDiff_of_hasWeakLineDeriv`): mollification commutes with weak
-  derivatives, and for every compact `K ⊆ O` smooth compactly supported `u_k` converge to `f`
-  in `L_1(K)` with `∂_{w_i} u_k → ∂_{w_i} f` in `L_1(K)`, through a smooth cutoff equal to `1`
-  near `K`.
+  derivatives, and for every compact `S ⊆ O` smooth compactly supported `u_k` converge to `f`
+  in `L_1(S)` with `∂_{w_i} u_k → ∂_{w_i} f` in `L_1(S)`, through a smooth cutoff equal to `1`
+  near `S`.
 * **The chain rule** (`Rd.HasWeakLineDeriv.comp_lipschitzWith`; local to global:
   `Rd.hasWeakLineDeriv_of_forall_isCompact`): for a Lipschitz map `Φ` that preserves Lebesgue
   measure and maps `U` into `O`, the derivatives `g_i = ∂_{e_i} f` on `O` give
   `∂_v (f ∘ Φ)(x) = ∑_i ⟪DΦ(x) v, e_i⟫ g_i(Φ x)` on `U`, with the `L_p` bounds
   `‖h ∘ Φ‖_{L_p(U)} ≤ ‖h‖_{L_p(O)}` (`Rd.eLpNorm_comp_le_of_mapsTo`) and, for `1 ≤ p`,
-  `‖∑_i ⟪DΦ v, e_i⟫ h_i ∘ Φ‖_{L_p(U)} ≤ K ‖v‖ ∑_i ‖h_i‖_{L_p(O)}`
+  `‖∑_i ⟪DΦ v, e_i⟫ h_i ∘ Φ‖_{L_p(U)} ≤ M ‖v‖ ∑_i ‖h_i‖_{L_p(O)}`
   (`Rd.eLpNorm_sum_inner_fderiv_mul_comp_le`).
 -/
 
@@ -439,8 +439,8 @@ theorem eLpNorm_mul_le_of_tsupport_subset {p : ℝ≥0∞} {f : V → ℂ} {χ :
     (fun x => by rw [Complex.norm_real]; exact hC x) p
 
 omit [MeasurableSpace V] [BorelSpace V] in
-/-- **Smooth cutoffs**: for a compact `K` inside an open set `U` there is a smooth
-`χ : V → [0, 1]` with compact closed support in `U` and `χ = 1` on a neighbourhood of `K`
+/-- **Smooth cutoffs**: for a compact `S` inside an open set `U` there is a smooth
+`χ : V → [0, 1]` with compact closed support in `U` and `χ = 1` on a neighbourhood of `S`
 (Mathlib's `exists_compact_between`, `exists_open_between_and_isCompact_closure` and
 `exists_contDiff_support_eq_eq_one_iff`). -/
 theorem exists_contDiff_eventuallyEq_one {K U : Set V} (hK : IsCompact K) (hU : IsOpen U)
@@ -516,8 +516,8 @@ end Cutoff
 section Mollification
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-/-- The directional derivative of a smooth compactly supported `K`, as a Schwartz function
-(Mathlib's `HasCompactSupport.toSchwartzMap`), is `y ↦ DK(y) v`. -/
+/-- The directional derivative of a smooth compactly supported `κ`, as a Schwartz function
+(Mathlib's `HasCompactSupport.toSchwartzMap`), is `y ↦ Dκ(y) v`. -/
 theorem coe_lineDerivOp_toSchwartzMap {K : V → ℂ} (hK : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) K)
     (hKs : HasCompactSupport K) (v : V) :
     ((∂^{fun _ : Fin 1 => v} (hKs.toSchwartzMap hK) : 𝓢(V, ℂ)) : V → ℂ) =
@@ -526,10 +526,10 @@ theorem coe_lineDerivOp_toSchwartzMap {K : V → ℂ} (hK : ContDiff ℝ ((⊤ :
   rw [LineDeriv.iteratedLineDerivOp_one, SchwartzMap.lineDerivOp_apply_eq_fderiv]
   rfl
 
-/-- **The derivative of a mollification is the mollified weak derivative**: for a smooth `K`
-with compact support and `g = ∂_v h` weakly on `V`, `D(K ⋆ h)(x) v = (K ⋆ g)(x)` for every `x`.
+/-- **The derivative of a mollification is the mollified weak derivative**: for a smooth `κ`
+with compact support and `g = ∂_v h` weakly on `V`, `D(κ ⋆ h)(x) v = (κ ⋆ g)(x)` for every `x`.
 The derivative falls on the kernel (`Rd.fderiv_conv_apply`), and the weak derivative tested with
-the reflected translate `y ↦ K(x - y)` moves it back to `h`
+the reflected translate `y ↦ κ(x - y)` moves it back to `h`
 (`Rd.conv_eq_conv_iteratedLineDerivOp_of_hasWeakLineDeriv`). -/
 theorem fderiv_conv_apply_eq_conv {K : V → ℂ} (hK : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) K)
     (hKs : HasCompactSupport K) {v : V} {h g : V → ℂ}
@@ -542,8 +542,8 @@ theorem fderiv_conv_apply_eq_conv {K : V → ℂ} (hK : ContDiff ℝ ((⊤ : ℕ
   exact hc.symm
 
 /-- **Mollifiers converge in `L_1` of a set**: for an integrable `h` that agrees with `h'` almost
-everywhere on `K`, the mollifications `η_{k+1} ⋆ h` with the standard bump
-`η = Rd.LocalMeansBump.std` converge to `h'` in `L_1(K)` (`Rd.tendsto_eLpNorm_conv_dilate_sub`
+everywhere on `S`, the mollifications `η_{k+1} ⋆ h` with the standard bump
+`η = Rd.LocalMeansBump.std` converge to `h'` in `L_1(S)` (`Rd.tendsto_eLpNorm_conv_dilate_sub`
 with `p = 1`). -/
 theorem tendsto_eLpNorm_mollify_sub_restrict {h h' : V → ℂ} (hh : Integrable h volume) {K : Set V}
     (hK : h =ᵐ[volume.restrict K] h') :
@@ -585,9 +585,9 @@ theorem HasWeakLineDeriv.cutoff_top {O : Opens V} {w : V} {f g : V → ℂ}
     h.locallyIntegrable_deriv.integrable_of_hasCompactSupport (hc.mul_right.add hc'.mul_right)⟩
 
 /-- **Interior mollification in `L_1`**: let `g_i = ∂_{w_i} f` weakly on the open set `O`
-(`i ∈ ι`), `f` locally integrable on `O`, and `K ⊆ O` compact. Then there are smooth compactly
-supported `u_k` with `u_k → f` and `D u_k(·) w_i → g_i` in `L_1(K)` for every `i`: with a cutoff
-`χ = 1` near `K` (`Rd.exists_contDiff_eventuallyEq_one`), `u_k = η_{k+1} ⋆ (χ f)`, whose
+(`i ∈ J`), `f` locally integrable on `O`, and `S ⊆ O` compact. Then there are smooth compactly
+supported `u_k` with `u_k → f` and `D u_k(·) w_i → g_i` in `L_1(S)` for every `i`: with a cutoff
+`χ = 1` near `S` (`Rd.exists_contDiff_eventuallyEq_one`), `u_k = η_{k+1} ⋆ (χ f)`, whose
 derivatives are `η_{k+1} ⋆ (χ g_i + (∂_{w_i} χ) f)` (`Rd.fderiv_conv_apply_eq_conv`). -/
 theorem exists_tendsto_contDiff_of_hasWeakLineDeriv {O : Opens V} {K : Set V} (hK : IsCompact K)
     (hKO : K ⊆ O) {ι : Type*} {w : ι → V} {f : V → ℂ} {g : ι → V → ℂ}
@@ -701,10 +701,10 @@ theorem hasWeakLineDeriv_comp_of_contDiff {u : V → ℂ}
   filter_upwards [hΦ.ae_differentiableAt (μ := volume)] with x hx
   exact lineDeriv_comp_eq_sum ((hu.differentiable (by simp)).differentiableAt) hx v
 
-/-- **The `L_p` bound of the chain-rule derivative**: for a `K`-Lipschitz `Φ` that preserves
+/-- **The `L_p` bound of the chain-rule derivative**: for a `M`-Lipschitz `Φ` that preserves
 Lebesgue measure and maps the set `U` into the measurable set `O`, every `v` and all `h_i`,
-`‖∑_i ⟪DΦ v, e_i⟫ h_i ∘ Φ‖_{L_p(U)} ≤ K ‖v‖ ∑_i ‖h_i‖_{L_p(O)}` for `1 ≤ p`, since
-`|⟪DΦ(x) v, e_i⟫| ≤ ‖DΦ(x)‖ ‖v‖ ≤ K ‖v‖` (Mathlib's `norm_fderiv_le_of_lipschitz`),
+`‖∑_i ⟪DΦ v, e_i⟫ h_i ∘ Φ‖_{L_p(U)} ≤ M ‖v‖ ∑_i ‖h_i‖_{L_p(O)}` for `1 ≤ p`, since
+`|⟪DΦ(x) v, e_i⟫| ≤ ‖DΦ(x)‖ ‖v‖ ≤ M ‖v‖` (Mathlib's `norm_fderiv_le_of_lipschitz`),
 `MeasureTheory.eLpNorm_mul_le_of_forall_norm_le` and `Rd.eLpNorm_comp_le_of_mapsTo`. -/
 theorem eLpNorm_sum_inner_fderiv_mul_comp_le {p : ℝ≥0∞} (hp : 1 ≤ p) {K : ℝ≥0} {Φ : V → V}
     (hΦ : LipschitzWith K Φ) (hmp : MeasurePreserving Φ volume volume) {U O : Set V}
@@ -735,7 +735,7 @@ theorem eLpNorm_sum_inner_fderiv_mul_comp_le {p : ℝ≥0∞} (hp : 1 ≤ p) {K 
         exact eLpNorm_comp_le_of_mapsTo hmp hO hUO p
     _ = _ := by rw [ENNReal.coe_mul, eNorm_eq_nnNorm]
 
-/-- **Local-to-global for weak derivatives**: if every compact `K ⊆ U` lies in an open `U'` on
+/-- **Local-to-global for weak derivatives**: if every compact `S ⊆ U` lies in an open `U'` on
 which `G = ∂^v F` weakly, then `G = ∂^v F` weakly on `U`. A test function on `U` is a test
 function on such a `U'` containing its closed support; local integrability is checked near the
 points of `U`. -/
@@ -760,7 +760,7 @@ theorem hasWeakLineDeriv_of_forall_isCompact {U : Opens V} {k : ℕ} {v : Fin k 
   rwa [coe_iteratedLineDerivOp_eq hψ, hψ] at h'
 
 /-- **The chain rule on a piece**: let `g_i = ∂_{e_i} f` weakly on `O`, `f` locally integrable on
-`O`, `L ⊆ O` compact, `Φ` a `K`-Lipschitz map preserving Lebesgue measure, and `U` open with
+`O`, `L ⊆ O` compact, `Φ` a `M`-Lipschitz map preserving Lebesgue measure, and `U` open with
 `Φ(U) ⊆ L`. Then `∑_i ⟪DΦ(·) v, e_i⟫ g_i ∘ Φ = ∂_v (f ∘ Φ)` weakly on `U`: the smooth `u_k` of
 `Rd.exists_tendsto_contDiff_of_hasWeakLineDeriv` give the chain rule for `u_k ∘ Φ`
 (`Rd.hasWeakLineDeriv_comp_of_contDiff`), and both sides converge in `L_1(U)` by
@@ -806,11 +806,11 @@ theorem HasWeakLineDeriv.comp_lipschitzWith_of_mapsTo_isCompact {O U : Opens V} 
       fun i => (fun y => fderiv ℝ (u k) y (gridBasis V i)) - g i
 
 /-- **The chain rule for weak derivatives under Lipschitz maps**: let `g_i = ∂_{e_i} f` weakly on
-the open set `O` for the basis vectors `e_i` of `Rd.gridBasis`, let `Φ : V → V` be `K`-Lipschitz
+the open set `O` for the basis vectors `e_i` of `Rd.gridBasis`, let `Φ : V → V` be `M`-Lipschitz
 and preserve Lebesgue measure, and let `Φ` map the open set `U` into `O`. Then for every `v ∈ V`,
 `x ↦ ∑_i ⟪DΦ(x) v, e_i⟫ g_i(Φ x)` is the weak derivative `∂_v (f ∘ Φ)` on `U`; here `DΦ(x)` is
 Mathlib's `fderiv`, which exists almost everywhere by Rademacher's theorem. Every compact
-`K' ⊆ U` lies in the open set `Φ⁻¹(int L)` for a compact `L ⊆ O` with `Φ(K') ⊆ int L`, where
+`S' ⊆ U` lies in the open set `Φ⁻¹(int L)` for a compact `L ⊆ O` with `Φ(S') ⊆ int L`, where
 `Rd.HasWeakLineDeriv.comp_lipschitzWith_of_mapsTo_isCompact` applies
 (`Rd.hasWeakLineDeriv_of_forall_isCompact`). -/
 theorem HasWeakLineDeriv.comp_lipschitzWith {O U : Opens V} {f : V → ℂ}

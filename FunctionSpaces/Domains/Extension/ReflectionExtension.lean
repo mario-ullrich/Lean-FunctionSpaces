@@ -30,8 +30,8 @@ flattening `F(x) = x - φ(x) e` and its inverse `F⁻¹(y) = y + φ(y) e`.
   integrable on the bounded parts of `Ω`, it is weakly differentiable on `V`
   (`Rd.LipschitzGraph.hasWeakLineDeriv_reflectionExtension_of_integrableOn`, by the chain rule
   `Rd.HasWeakLineDeriv.comp_lipschitzWith` for `F⁻¹` and for `F`); for `1 ≤ p ≤ ∞` and
-  `f ∈ W^1_p(Ω)`, with `‖E f‖_{L_p(V)} ≤ 2 ‖f‖_{L_p(Ω)}` and
-  `‖∂_v E f‖_{L_p(V)} ≤ 2 (1 + M)² ‖v‖ ∑_i ‖∂_{e_i} f‖_{L_p(Ω)}`.
+  `f ∈ W^1_p(Ω)`, with `‖Ext f‖_{L_p(V)} ≤ 2 ‖f‖_{L_p(Ω)}` and
+  `‖∂_v Ext f‖_{L_p(V)} ≤ 2 (1 + M)² ‖v‖ ∑_i ‖∂_{e_i} f‖_{L_p(Ω)}`.
 * **Bounded Lipschitz domains**: a boundary patch extends by a cutoff
   (`Rd.BoundedLipschitzDomain.hasWeakLineDeriv_mul_graph`) and the reflection in its graph domain
   with the constant `Rd.reflectionConst`
@@ -290,7 +290,7 @@ theorem sum_inner_mul_indicator_flatDeriv (a y : V) :
   rw [h1, h2]
 
 /-- **The pointwise bound of the reflection derivative**: with `S(y) = ∑_i |g_i(F⁻¹ y)|`,
-`|∂_v E(x)| ≤ (1 + M)² ‖v‖ (1_{H₊}(S)(F x) + 1_{H₊}(S)(σ F x))`, since `‖DF(x) v‖ ≤ (1 + M) ‖v‖`,
+`|∂_v Ext(x)| ≤ (1 + M)² ‖v‖ (1_{H₊}(S)(F x) + 1_{H₊}(S)(σ F x))`, since `‖DF(x) v‖ ≤ (1 + M) ‖v‖`,
 `σ` preserves norms and `Rd.LipschitzGraph.norm_flatDeriv_le`. -/
 theorem norm_reflectionDeriv_le (v x : V) :
     ‖Ω.reflectionDeriv g v x‖ ≤ (1 + Ω.M) ^ 2 * ‖v‖ *
@@ -419,7 +419,7 @@ theorem hasWeakLineDeriv_reflectionExtension {p : ℝ≥0∞} (hp : 1 ≤ p) {f 
   Ω.hasWeakLineDeriv_reflectionExtension_of_integrableOn (integrableOn_inter_ball_of_memLp hp hf)
     (fun i => integrableOn_inter_ball_of_memLp hp (hg i)) hfg v
 
-/-- **The `L_p` norm of the extension by reflection**: `‖E f‖_{L_p(V)} ≤ 2 ‖f‖_{L_p(Ω)}` for
+/-- **The `L_p` norm of the extension by reflection**: `‖Ext f‖_{L_p(V)} ≤ 2 ‖f‖_{L_p(Ω)}` for
 `1 ≤ p` (`Rd.eLpNorm_evenReflection_le`; the flattening and its inverse preserve Lebesgue
 measure). -/
 theorem eLpNorm_reflectionExtension_le {p : ℝ≥0∞} (hp : 1 ≤ p) (f : V → ℂ) :
@@ -501,8 +501,8 @@ section BoundedDomains
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] {p : ℝ≥0∞}
 
-/-- **The arithmetic of the reflection bound**: if `a ≤ 2X` and `b_k ≤ K (Y + dX)` for all `k`,
-then `a + ∑_k b_k ≤ (2 + N K (1 + d)) (X + Y)` with `N` the number of indices. -/
+/-- **The arithmetic of the reflection bound**: if `a ≤ 2X` and `b_k ≤ A (Y + dX)` for all `k`,
+then `a + ∑_k b_k ≤ (2 + N A (1 + d)) (X + Y)` with `N` the number of indices. -/
 theorem add_sum_le_of_le_two_mul {ι : Type*} [Fintype ι] {a X Y K d : ℝ≥0∞} {b : ι → ℝ≥0∞}
     (ha : a ≤ 2 * X) (hb : ∀ k, b k ≤ K * (Y + d * X)) :
     a + ∑ k, b k ≤ (2 + Fintype.card ι * K * (1 + d)) * (X + Y) := by

@@ -176,7 +176,7 @@ theorem memLp_two_of_lintegral_enorm_sq_ne_top {E : Type*} [NormedAddCommGroup E
 
 /-- **The level sets of a split function**: let `u ≤ a + b` almost everywhere, with almost
 everywhere measurable `a, b : α → [0, ∞]`, let `S` be measurable and `0 < t < ∞`. If
-`∫ a² ≤ A t I`, `μ(S) ≤ D t⁻¹ I` and `∫_{Sᶜ} b ≤ K I`, then `μ {u > t} ≤ (4A + D + 2K) t⁻¹ I`.
+`∫ a² ≤ A t I`, `μ(S) ≤ D t⁻¹ I` and `∫_{Sᶜ} b ≤ B I`, then `μ {u > t} ≤ (4A + D + 2B) t⁻¹ I`.
 This is the bookkeeping of the Calderón–Zygmund argument: `a` is the good part, controlled in
 `L_2`, and `b` the bad part, controlled in `L_1` off the exceptional set `S`. -/
 theorem measure_lt_le_of_ae_le_add {u a b : α → ℝ≥0∞} (ha : AEMeasurable a μ)
@@ -353,10 +353,10 @@ theorem lintegral_Ioi_lintegral_indicator_compl_mul_rpow_le [SFinite μ] {F : α
 /-! ### The layer cake argument -/
 
 /-- **Integrals of powers from bounds at every level**: let `μ` be s-finite, `F : α' → [0, ∞]`
-almost everywhere measurable, `G : α → [0, ∞]` measurable, `1 < p < r` and `K₁, K₂ ∈ [0, ∞]`. If
+almost everywhere measurable, `G : α → [0, ∞]` measurable, `1 < p < r` and `B₁, B₂ ∈ [0, ∞]`. If
 for every `τ > 0`
-`ν{F > τ} τ^(p-1) ≤ K₁ τ^(p-2) ∫_{G > τ} G dμ + K₂ τ^(p-1-r) ∫_{G ≤ τ} G^r dμ`, then
-`∫ F^p dν ≤ p (K₁/(p - 1) + K₂/(r - p)) ∫ G^p dμ`: the layer cake formula and the two Tonelli
+`ν{F > τ} τ^(p-1) ≤ B₁ τ^(p-2) ∫_{G > τ} G dμ + B₂ τ^(p-1-r) ∫_{G ≤ τ} G^r dμ`, then
+`∫ F^p dν ≤ p (B₁/(p - 1) + B₂/(r - p)) ∫ G^p dμ`: the layer cake formula and the two Tonelli
 steps. -/
 theorem lintegral_rpow_le_of_measure_lt_mul_rpow_le [SFinite μ] {F : α' → ℝ≥0∞}
     {G : α → ℝ≥0∞} (hF : AEMeasurable F ν) (hG : Measurable G) {p r : ℝ} (hp1 : 1 < p)

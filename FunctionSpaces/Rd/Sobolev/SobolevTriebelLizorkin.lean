@@ -22,7 +22,7 @@ kernels that are proved finite.
 * **`W^m_p ⊆ F^m_{p,2}`** (`Rd.triebelLizorkinNorm_le_of_hasWeakLineDeriv`,
   `Rd.memTriebelLizorkin_of_hasWeakLineDeriv`): with the weak
   derivatives `g_α = ∂_{e_{α_0}} ⋯ ∂_{e_{α_{m-1}}} f` along the orthonormal basis `e` of
-  `Rd.gridBasis`, `‖f‖_{F^m_{p,2}} ≤ ‖Φ‖_1 ‖f‖_p + 2^m ∑_α K_α ‖g_α‖_p`
+  `Rd.gridBasis`, `‖f‖_{F^m_{p,2}} ≤ ‖Φ‖_1 ‖f‖_p + 2^m ∑_α C̃_α ‖g_α‖_p`
   (`Rd.sobolevToTLConst`). Young's inequality bounds `ψ_0 ⋆ f`; the dilated derivative kernels
   give `2^{jm} ψ_{j+1} ⋆ f = ∑_α (η_α)_{2^j} ⋆ g_α` (`Rd.two_pow_mul_blockFun_succ_ae`), and the
   analysis bound of the Calderón–Zygmund families `((η_α)_{2^j})_j` bounds each sum.
@@ -34,8 +34,8 @@ kernels that are proved finite.
   reproducing sums `∑_{j < J} ψ̃_j ⋆ (ψ_j ⋆ f) → f`, so their limit `g` is the weak derivative
   `∂^w f`, with `‖g‖_p ≤ C_w ‖f‖_{F^k_{p,2}}` (`Rd.tlToSobolevConst`). For `k ≤ m`,
   `F^m_{p,2} ⊆ F^k_{p,2}`.
-* **Synthesis sums**: for Schwartz kernels `K_j` with the synthesis bound
-  `‖∑_{j ∈ t} K_j ⋆ (ψ_j ⋆ f)‖_p ≤ C ‖ x ↦ ‖(1_t(j) 2^{jσ} (ψ_j ⋆ f)(x))_j‖_{ℓ_2} ‖_p`, the
+* **Synthesis sums**: for Schwartz kernels `κ_j` with the synthesis bound
+  `‖∑_{j ∈ t} κ_j ⋆ (ψ_j ⋆ f)‖_p ≤ C ‖ x ↦ ‖(1_t(j) 2^{jσ} (ψ_j ⋆ f)(x))_j‖_{ℓ_2} ‖_p`, the
   partial sums converge in `L_p` for `f ∈ F^σ_{p,2}` (`Rd.cauchySeq_toLp_sum_conv_blockFun`,
   `Rd.exists_tendsto_sum_conv_blockFun`); a Calderón–Zygmund family with the coefficients
   `|c_j| = 2^{jσ}` has this bound (`Rd.IsCZFamily.eLpNorm_sum_conv_smul_le` for every family
@@ -66,7 +66,7 @@ variable {p : ℝ≥0∞} [Fact (1 ≤ p)]
 /-! ### `W^m_p ⊆ F^m_{p,2}` -/
 
 variable (V) in
-/-- The constant `K_α = S_{V,p}(2, 4 H_{A^α})` of the bound `W^m_p ⊆ F^m_{p,2}` for the
+/-- The constant `C̃_α = S_{V,p}(2, 4 H_{A^α})` of the bound `W^m_p ⊆ F^m_{p,2}` for the
 multi-index `α`: the strong type constant `Rd.czConst` of the Calderón–Zygmund family of the
 dilated derivative kernels `(η_α)_{2^j}`, with overlap `2` and Hörmander constant `4 H_{A^α}`
 (`Rd.isCZFamily_derivKernelFamily`). -/
@@ -127,8 +127,8 @@ theorem lqNorm_blockFun_succ_le_sum_ae (hp : p ≠ ∞) {m : ℕ} {f : Lp ℂ p 
 
 /-- **The higher blocks in `L_p(ℓ_2)`**: in dimension `n ≥ 1`, for `1 < p < ∞`, under the
 hypotheses of `Rd.two_pow_mul_blockFun_succ_ae`,
-`‖ x ↦ ‖(2^{(j+1)m} (ψ_{j+1} ⋆ f)(x))_j‖_{ℓ_2} ‖_p ≤ 2^m ∑_α K_α ‖g_α‖_p` with
-`K_α = Rd.sobolevToTLConst V p α`: the pointwise bound `Rd.lqNorm_blockFun_succ_le_sum_ae`,
+`‖ x ↦ ‖(2^{(j+1)m} (ψ_{j+1} ⋆ f)(x))_j‖_{ℓ_2} ‖_p ≤ 2^m ∑_α C̃_α ‖g_α‖_p` with
+`C̃_α = Rd.sobolevToTLConst V p α`: the pointwise bound `Rd.lqNorm_blockFun_succ_le_sum_ae`,
 Minkowski's inequality in `L_p` (`MeasureTheory.eLpNorm_le_const_mul_sum_of_ae_le`), and the
 analysis bound of the families `((η_α)_{2^j})_j` (`Rd.IsCZFamily.eLpNorm_lqNorm_conv_le`). -/
 theorem eLpNorm_lqNorm_blockFun_succ_le [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ ∞) {m : ℕ}
@@ -154,7 +154,7 @@ theorem eLpNorm_lqNorm_blockFun_succ_le [Nontrivial V] (hp1 : 1 < p) (hp : p ≠
 /-- **`W^m_p ⊆ F^m_{p,2}` with named constants**: in dimension `n ≥ 1`, for `1 < p < ∞` and
 `f ∈ L_p(V)` whose weak derivatives `g_α = ∂_{e_{α_0}} ⋯ ∂_{e_{α_{m-1}}} f` along the orthonormal
 basis `e` of `Rd.gridBasis` lie in `L_p(V)` for every multi-index `α`,
-`‖f‖_{F^m_{p,2}} ≤ ‖Φ‖_1 ‖f‖_p + 2^m ∑_α K_α ‖g_α‖_p` with `K_α = Rd.sobolevToTLConst V p α`.
+`‖f‖_{F^m_{p,2}} ≤ ‖Φ‖_1 ‖f‖_p + 2^m ∑_α C̃_α ‖g_α‖_p` with `C̃_α = Rd.sobolevToTLConst V p α`.
 The block `j = 0` is split off from the `ℓ_2` norm
 (`MeasureTheory.eLpNorm_lqNorm_dyadicWeight_le_zero_add_succ`) and bounded by Young's inequality
 (`Rd.eLpNorm_blockFun_zero_le`); the other blocks by `Rd.eLpNorm_lqNorm_blockFun_succ_le`. -/
@@ -285,7 +285,7 @@ theorem eLpNorm_sum_conv_derivDual_le [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ �
     (c := fun j => (2 : ℂ) ^ (j * k))
     (fun j => by rw [ENNReal.dyadicWeight_natCast]; exact enorm_two_pow_complex _) s f
 
-/-- The **synthesis sums** `∑_{j ∈ t} K_j ⋆ (ψ_j ⋆ f)` of Schwartz kernels `K_j` and the blocks of
+/-- The **synthesis sums** `∑_{j ∈ t} κ_j ⋆ (ψ_j ⋆ f)` of Schwartz kernels `κ_j` and the blocks of
 `f ∈ L_p(V)` lie in `L_p(V)` for `1 ≤ p < ∞`, by Young's inequality. -/
 theorem memLp_sum_conv_blockFun (hp : p ≠ ∞) (K : ℕ → 𝓢(V, ℂ))
     (f : Lp ℂ p (volume : Measure V)) (t : Finset ℕ) :
@@ -293,9 +293,9 @@ theorem memLp_sum_conv_blockFun (hp : p ≠ ∞) (K : ℕ → 𝓢(V, ℂ))
   memLp_finsetSum _ fun j _ => memLp_conv Fact.out hp (K j).integrable (memLp_blockFun hp j f)
 
 omit [Fact (1 ≤ p)] in
-/-- **Differences of synthesis sums**: let `σ` be real and `K_j` Schwartz kernels with
-`‖∑_{j ∈ t} K_j ⋆ (ψ_j ⋆ f)‖_p ≤ C ‖ x ↦ ‖(1_t(j) 2^{jσ} (ψ_j ⋆ f)(x))_j‖_{ℓ_2} ‖_p` for every
-finite `t`. For `N ≤ N'` the difference of the partial sums `∑_{j < J} K_j ⋆ (ψ_j ⋆ f)` at `N'`
+/-- **Differences of synthesis sums**: let `σ` be real and `κ_j` Schwartz kernels with
+`‖∑_{j ∈ t} κ_j ⋆ (ψ_j ⋆ f)‖_p ≤ C ‖ x ↦ ‖(1_t(j) 2^{jσ} (ψ_j ⋆ f)(x))_j‖_{ℓ_2} ‖_p` for every
+finite `t`. For `N ≤ N'` the difference of the partial sums `∑_{j < J} κ_j ⋆ (ψ_j ⋆ f)` at `N'`
 and at `N` is the sum over `{N, …, N' - 1}`, so its `L_p` norm is at most
 `C ‖ x ↦ ‖(2^{jσ} (ψ_j ⋆ f)(x))_{j ≥ N}‖_{ℓ_2} ‖_p` (`MeasureTheory.eLpNorm_lqNorm_ite_mono`). -/
 theorem eLpNorm_sum_conv_blockFun_sub_le {σ : ℝ} {K : ℕ → 𝓢(V, ℂ)} {C : ℝ≥0∞}
@@ -320,11 +320,11 @@ theorem eLpNorm_sum_conv_blockFun_sub_le {σ : ℝ} {K : ℕ → 𝓢(V, ℂ)} {
     (fun j => (aestronglyMeasurable_blockFun j f).eNorm.const_mul _)
     fun j hj => (Finset.mem_Ico.1 hj).1
 
-/-- **Cauchy synthesis sums**: let `1 ≤ p < ∞`, `σ` real, `f ∈ F^σ_{p,2}(V)` and `K_j` Schwartz
+/-- **Cauchy synthesis sums**: let `1 ≤ p < ∞`, `σ` real, `f ∈ F^σ_{p,2}(V)` and `κ_j` Schwartz
 kernels with
-`‖∑_{j ∈ t} K_j ⋆ (ψ_j ⋆ f)‖_p ≤ C ‖ x ↦ ‖(1_t(j) 2^{jσ} (ψ_j ⋆ f)(x))_j‖_{ℓ_2} ‖_p` for every
+`‖∑_{j ∈ t} κ_j ⋆ (ψ_j ⋆ f)‖_p ≤ C ‖ x ↦ ‖(1_t(j) 2^{jσ} (ψ_j ⋆ f)(x))_j‖_{ℓ_2} ‖_p` for every
 finite `t` and some finite `C`. Then the classes of the partial sums
-`∑_{j < J} K_j ⋆ (ψ_j ⋆ f)` form a Cauchy sequence in `L_p(V)`: their differences are bounded by
+`∑_{j < J} κ_j ⋆ (ψ_j ⋆ f)` form a Cauchy sequence in `L_p(V)`: their differences are bounded by
 the tails of the weighted blocks (`Rd.eLpNorm_sum_conv_blockFun_sub_le`), which tend to zero
 (`MeasureTheory.cauchySeq_of_edist_le_lqNorm_ite`). -/
 theorem cauchySeq_toLp_sum_conv_blockFun (hp : p ≠ ∞) {σ : ℝ} {K : ℕ → 𝓢(V, ℂ)} {C : ℝ≥0∞}
@@ -341,7 +341,7 @@ theorem cauchySeq_toLp_sum_conv_blockFun (hp : p ≠ ∞) {σ : ℝ} {K : ℕ �
       exact eLpNorm_sum_conv_blockFun_sub_le hK hNN'
 
 /-- **Convergent synthesis sums**: under the hypotheses of
-`Rd.cauchySeq_toLp_sum_conv_blockFun`, the partial sums `∑_{j < J} K_j ⋆ (ψ_j ⋆ f)` converge in
+`Rd.cauchySeq_toLp_sum_conv_blockFun`, the partial sums `∑_{j < J} κ_j ⋆ (ψ_j ⋆ f)` converge in
 `L_p(V)` to some `g` with `‖g‖_p ≤ C ‖f‖_{F^σ_{p,2}}`. -/
 theorem exists_tendsto_sum_conv_blockFun (hp : p ≠ ∞) {σ : ℝ} {K : ℕ → 𝓢(V, ℂ)} {C : ℝ≥0∞}
     (hC : C ≠ ∞) {f : Lp ℂ p (volume : Measure V)} (hf : MemTriebelLizorkin σ 2 f)
@@ -500,7 +500,7 @@ theorem memSobolevW_two_iff_memApprox [Nontrivial V] {m : ℕ} (hm : 1 ≤ m)
 /-- **`W^m_p ⊆ B^m_{p,max(p,2)}` with named constants**: under the hypotheses of
 `Rd.triebelLizorkinNorm_le_of_hasWeakLineDeriv` and `m ≥ 1`, the approximation norm of `f` in
 `A^m_{max(p,2)}` of the band-limited scheme is at most
-`2 (1 - 2^{-m})⁻¹ (‖Φ‖_1 ‖f‖_p + 2^m ∑_α K_α ‖g_α‖_p)`
+`2 (1 - 2^{-m})⁻¹ (‖Φ‖_1 ‖f‖_p + 2^m ∑_α C̃_α ‖g_α‖_p)`
 (`Rd.approxNormDyadic_le_triebelLizorkinNorm`). -/
 theorem approxNormDyadic_le_of_hasWeakLineDeriv [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ ∞)
     {m : ℕ} (hm : 1 ≤ m) {f : Lp ℂ p (volume : Measure V)}

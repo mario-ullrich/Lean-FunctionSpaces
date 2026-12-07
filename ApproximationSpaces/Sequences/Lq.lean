@@ -412,8 +412,8 @@ theorem lqNorm_eq_sum [Fintype ι] (hq0 : q ≠ 0) (hq : q ≠ ∞) (a : ι → 
     lqNorm q a = (∑ i, a i ^ q.toReal) ^ (1 / q.toReal) := by
   rw [lqNorm_eq_tsum hq0 hq, tsum_fintype]
 
-/-- For a finite index set, a family bounded by `B` has `‖a‖_{ℓ_q} ≤ (#ι)^(1/q) B` (Mathlib's
-`eLpNorm_le_of_ae_eNorm_bound`, with `#ι` the counting measure of `ι`). -/
+/-- For a finite index set, a family bounded by `B` has `‖a‖_{ℓ_q} ≤ (#I)^(1/q) B` (Mathlib's
+`eLpNorm_le_of_ae_eNorm_bound`, with `#I` the counting measure of `I`). -/
 theorem lqNorm_le_card_rpow_mul [Fintype ι] {B : ℝ≥0∞} (h : ∀ i, a i ≤ B) :
     lqNorm q a ≤ (Fintype.card ι : ℝ≥0∞) ^ (1 / q.toReal) * B := by
   refine (eLpNorm_le_of_ae_eNorm_bound (aestronglyMeasurable_count a)
@@ -421,7 +421,7 @@ theorem lqNorm_le_card_rpow_mul [Fintype ι] {B : ℝ≥0∞} (h : ∀ i, a i �
   rw [Measure.count_univ, ENat.card_eq_coe_fintype_card, ENat.toENNReal_coe, smul_eq_mul,
     mul_comm, one_div]
 
-/-- **The `ℓ_q` norm on a finite product**: `‖a‖_{ℓ_q(M × N)}^q = ∑_m ‖a_{m,·}‖_{ℓ_q(N)}^q` for
+/-- **The `ℓ_q` norm on a finite product**: `‖a‖_{ℓ_q(M × J)}^q = ∑_m ‖a_{m,·}‖_{ℓ_q(J)}^q` for
 `0 < q < ∞`. -/
 theorem lqNorm_prod_rpow {M N : Type*} [Fintype M] [Fintype N] [MeasurableSpace M]
     [MeasurableSpace N] [MeasurableSingletonClass M] [MeasurableSingletonClass N] (hq0 : q ≠ 0)
@@ -431,8 +431,8 @@ theorem lqNorm_prod_rpow {M N : Type*} [Fintype M] [Fintype N] [MeasurableSpace 
   refine Finset.sum_congr rfl fun m _ => ?_
   rw [lqNorm_rpow hq0 hq, tsum_fintype]
 
-/-- **Iterated `ℓ_q` norms**: for `0 < q < ∞` and families `a_k` on countable index sets `N_k`,
-`‖(‖a_k‖_{ℓ_q(N_k)})_k‖_{ℓ_q}^q = ∑_k ∑_{n ∈ N_k} a_{k,n}^q`, the `q`-th power of the `ℓ_q` norm
+/-- **Iterated `ℓ_q` norms**: for `0 < q < ∞` and families `a_k` on countable index sets `J_k`,
+`‖(‖a_k‖_{ℓ_q(J_k)})_k‖_{ℓ_q}^q = ∑_k ∑_{n ∈ J_k} a_{k,n}^q`, the `q`-th power of the `ℓ_q` norm
 of the whole family. -/
 theorem lqNorm_lqNorm_rpow {N : ι → Type*} [∀ k, MeasurableSpace (N k)] [∀ k, Countable (N k)]
     [∀ k, MeasurableSingletonClass (N k)] (hq0 : q ≠ 0) (hq : q ≠ ∞) (a : ∀ k, N k → ℝ≥0∞) :
@@ -1136,7 +1136,7 @@ theorem tsum_rpow_ne_top_of_lqNorm_dyadicWeight_ne_top {q : ℝ≥0∞} (hq0 : q
     (rpow_ne_top_of_nonneg hρ.le hL)) (tsum_rpow_le_lqNorm_dyadicWeight hq0 s hρ.le a)
 
 /-- **A series with weighted bounds**: if the partial sums of `∑ u_j` converge to `F` and
-`‖u_j‖ ≤ K b_j`, then `‖F‖ ≤ K (1 - 2^(-s))⁻¹ ‖(2^(js) b_j)_j‖_{ℓ_q}`
+`‖u_j‖ ≤ M b_j`, then `‖F‖ ≤ M (1 - 2^(-s))⁻¹ ‖(2^(js) b_j)_j‖_{ℓ_q}`
 (`ENNReal.tsum_le_lqNorm_dyadicWeight`). -/
 theorem enorm_le_of_tendsto_sum {E : Type*} [NormedAddCommGroup E] {u : ℕ → E} {F : E}
     (hu : Tendsto (fun J => ∑ j ∈ Finset.range (J + 1), u j) atTop (nhds F)) {K : ℝ≥0∞}

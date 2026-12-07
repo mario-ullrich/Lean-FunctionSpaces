@@ -117,8 +117,8 @@ theorem tsum_prod_le_prod_tsum (f : Fin d → ℕ → ℝ≥0∞) :
     _ = ∏ i, ∑ j ∈ Finset.range (N + 1), f i j := (Finset.prod_univ_sum _ _).symm
     _ ≤ ∏ i, ∑' j, f i j := Finset.prod_le_prod fun i _ => sum_le_tsum _
 
-/-- **Sums of products of finitely supported factors**: let `F_i : κ → R`, `i ∈ ι` finite, vanish
-outside finite sets `T_i`. Then `∑_{k : ι → κ} ∏_i F_i(k_i) = ∏_i ∑_n F_i(n)`; both sides are
+/-- **Sums of products of finitely supported factors**: let `F_i : J → R`, `i ∈ I` finite, vanish
+outside finite sets `T_i`. Then `∑_{k : I → J} ∏_i F_i(k_i) = ∏_i ∑_n F_i(n)`; both sides are
 finite sums, over `∏_i T_i` and over the `T_i` (Mathlib's `Finset.prod_univ_sum`). -/
 theorem tsum_prod_eq_prod_tsum {ι κ R : Type*} [Fintype ι] [CommSemiring R] [TopologicalSpace R]
     {F : ι → κ → R} {T : ι → Finset κ} (hF : ∀ i n, n ∉ T i → F i n = 0) :

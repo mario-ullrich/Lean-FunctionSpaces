@@ -163,7 +163,7 @@ theorem integral_momentKernel {g : V → ℂ} (hg : Integrable g μ) (h1 : ∫ x
   rw [integral_const_mul, integral_dilate g (by positivity), h1, mul_one]
 
 /-- **Convolution is linear in the kernel** almost everywhere:
-`(∑_i a_i K_i) ⋆ f = ∑_i a_i (K_i ⋆ f)` for integrable `K_i` and `f ∈ L_p`. -/
+`(∑_i a_i κ_i) ⋆ f = ∑_i a_i (κ_i ⋆ f)` for integrable `κ_i` and `f ∈ L_p`. -/
 theorem conv_finsetSum_kernel_ae {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) {ι : Type*}
     (s : Finset ι) (a : ι → ℂ) {K : ι → V → ℂ} (hK : ∀ i ∈ s, Integrable (K i) μ) {f : V → ℂ}
     (hf : MemLp f p μ) :

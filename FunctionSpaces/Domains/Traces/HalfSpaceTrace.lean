@@ -19,7 +19,7 @@ regular atoms of every order and exponent (`Rd.LipschitzGraph.exists_trace_atoms
 and the trace theorem holds for every `s > 0`:
 
 `‖Tr f‖_{L_p(H)} + ‖(2^(ks) ω_r(Tr f, 2^(-k))_p)_k‖_{ℓ_q}
-  ≤ K (‖f‖_{L_p(Ω)} + ‖(2^(k(s+1/p)) ω_L(f, 2^(-k), Ω)_p)_k‖_{ℓ_q})`   (`r > s`)
+  ≤ C (‖f‖_{L_p(Ω)} + ‖(2^(k(s+1/p)) ω_L(f, 2^(-k), Ω)_p)_k‖_{ℓ_q})`   (`r > s`)
 
 (`Rd.LipschitzGraph.modNorm_graphTrace_le_halfSpaceGraph`), where the Lipschitz case allows only
 `s < 1`.
@@ -31,13 +31,13 @@ cut-off is `χ(2^j ⟪x, e⟫)`, `Rd.LipschitzGraph.vertCutoff_halfSpaceGraph`).
 The extended atoms therefore form packages of extended atoms of every order
 (`Rd.LipschitzGraph.exists_halfSpaceGraph_extension_atoms`). With the terms `g_j = η_j ⋆ (k_j ⋆ g)`
 of the reproducing formula on `H` of moment order `Lh`, the extension of the graph domain
-(`Rd.LipschitzGraph.graphExtension`) is `E g = ∑_j g_j(Px) χ(2^j ⟪x, e⟫)` and satisfies, for
+(`Rd.LipschitzGraph.graphExtension`) is `Ext_H g = ∑_j g_j(Px) χ(2^j ⟪x, e⟫)` and satisfies, for
 `s > 0` and `s + 1/p < r`,
 
-`‖E g‖_p + ‖(2^(k(s+1/p)) ω_r(E g, 2^(-k))_p)_k‖_{ℓ_q}
-  ≤ K (‖g‖_{L_p(H)} + ‖(2^(ks) ω_{Lh}(g, 2^(-k))_p)_k‖_{ℓ_q})`
+`‖Ext_H g‖_p + ‖(2^(k(s+1/p)) ω_r(Ext_H g, 2^(-k))_p)_k‖_{ℓ_q}
+  ≤ C̄ (‖g‖_{L_p(H)} + ‖(2^(ks) ω_{Lh}(g, 2^(-k))_p)_k‖_{ℓ_q})`
 
-(`Rd.LipschitzGraph.modNorm_flatExtension_le`), and `Tr (E g) = g`
+(`Rd.LipschitzGraph.modNorm_flatExtension_le`), and `Tr (Ext_H g) = g`
 (`Rd.LipschitzGraph.graphTrace_flatExtension`). Hence `B^s_{p,q}(H)` is the trace space of
 `B^{s+1/p}_{p,q}` of the half-space for every `s > 0`
 (`Rd.LipschitzGraph.exists_graphTrace_eq_iff_halfSpaceGraph`). The extension of the Lipschitz case
@@ -83,7 +83,7 @@ theorem halfSpaceGraph_graphMap (x' : (halfSpaceGraph e he).hyperplane) :
   simp [graphMap, halfSpaceGraph]
 
 /-- **Restrictions of smooth atoms to the hyperplane**: for the flat graph, a smooth atom on `V`
-of order `K` with centre `c` restricts to a smooth atom on `H` of order `K` with centre `P c`,
+of order `J` with centre `c` restricts to a smooth atom on `H` of order `J` with centre `P c`,
 the same radius factor and the same constant. -/
 theorem isSmoothAtom_comp_graphMap_halfSpaceGraph {K : ℕ} {d A : ℝ} {j : ℕ} {c : V}
     {a : V → ℂ} (ha : IsSmoothAtom Set.univ K d A j c a) :
@@ -155,8 +155,8 @@ theorem exists_trace_atoms_halfSpaceGraph (b : LocalMeansBump V) {p : ℝ≥0∞
       (fun y hy => b.dualKernel_eq_zero_of_lt L j hy) hex hdist
 
 /-- **The trace of a series, of every order**: on the flat graph, for `0 < s < r` there is
-`K < ∞` with `‖Tr‖_{L_p(H)} + ‖(2^(ks) ω_r(Tr, 2^(-k))_p)_k‖_{ℓ_q} ≤
-K ‖(2^(j(s+1/p)) ‖h_j‖_p)_j‖_{ℓ_q}` for the trace `Tr = ∑_j (η_j ⋆ h_j) ∘ γ`, from the trace
+`C < ∞` with `‖Tr‖_{L_p(H)} + ‖(2^(ks) ω_r(Tr, 2^(-k))_p)_k‖_{ℓ_q} ≤
+C ‖(2^(j(s+1/p)) ‖h_j‖_p)_j‖_{ℓ_q}` for the trace `Tr = ∑_j (η_j ⋆ h_j) ∘ γ`, from the trace
 atoms of order `r` (`Rd.LipschitzGraph.exists_trace_atoms_halfSpaceGraph`,
 `Rd.LipschitzGraph.modNorm_traceSeries_le_of_atoms`). -/
 theorem modNorm_traceSeries_le_halfSpaceGraph (b : LocalMeansBump V) {p : ℝ≥0∞} [Fact (1 ≤ p)]
@@ -172,9 +172,9 @@ theorem modNorm_traceSeries_le_halfSpaceGraph (b : LocalMeansBump V) {p : ℝ≥
   exact (halfSpaceGraph e he).modNorm_traceSeries_le_of_atoms b hp L hs hsr hq hC hatoms
 
 /-- **The trace theorem of every order on the half-space**: for `1 ≤ p < ∞`, `0 < s < r` and
-`1 ≤ q ≤ ∞` there is `K < ∞` with
+`1 ≤ q ≤ ∞` there is `C < ∞` with
 `‖Tr f‖_{L_p(H)} + ‖(2^(ks) ω_r(Tr f, 2^(-k))_p)_k‖_{ℓ_q} ≤
-K (‖f‖_{L_p(Ω)} + ‖(2^(k(s+1/p)) ω_L(f, 2^(-k), Ω)_p)_k‖_{ℓ_q})`. -/
+C (‖f‖_{L_p(Ω)} + ‖(2^(k(s+1/p)) ω_L(f, 2^(-k), Ω)_p)_k‖_{ℓ_q})`. -/
 theorem modNorm_graphTrace_le_halfSpaceGraph {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) (L : ℕ) {r : ℕ}
     (hr : 1 ≤ r) {s : ℝ} (hs : 0 < s) (hsr : s < r) {q : ℝ≥0∞} (hq : 1 ≤ q) :
     ∃ K : ℝ≥0∞, K ≠ ∞ ∧ ∀ f : Lp ℂ p (volume : Measure V),
@@ -206,10 +206,10 @@ theorem vertCutoff_halfSpaceGraph (j : ℕ) (x : V) :
   rw [vertCutoff, vertCoord, smoothGraph_halfSpaceGraph, sub_zero]
   rfl
 
-/-- **Extended atoms of every order**: for the flat graph and every order `K` there is `B ≥ 0`
-such that the extension `A(x) = a(Px) χ(2^j ⟪x, e⟫)` of a smooth atom `a` on `H` of order `K`,
-level `j`, radius factor `d` and constant `A` is a smooth atom on `V` of order `K` with radius
-factor `extendRadius d`, constant `2^K B A` and centre `c'`, by Leibniz's rule. -/
+/-- **Extended atoms of every order**: for the flat graph and every order `J` there is `B ≥ 0`
+such that the extension `A(x) = a(Px) χ(2^j ⟪x, e⟫)` of a smooth atom `a` on `H` of order `J`,
+level `j`, radius factor `d` and constant `A` is a smooth atom on `V` of order `J` with radius
+factor `extendRadius d`, constant `2^J B A` and centre `c'`, by Leibniz's rule. -/
 theorem exists_isSmoothAtom_extendAtom_halfSpaceGraph (K : ℕ) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ {d A : ℝ} {j : ℕ} {c' : (halfSpaceGraph e he).hyperplane}
       {a : (halfSpaceGraph e he).hyperplane → ℂ}, 0 ≤ A → IsSmoothAtom Set.univ K d A j c' a →
@@ -321,10 +321,10 @@ theorem exists_halfSpaceGraph_extension_atoms (Lh : ℕ) {r : ℕ} (hr : 1 ≤ r
       _ ≤ (d + r) / 2 ^ j := (hS m hm).2
 
 /-- **The extension of every order is bounded by the local means**: for the flat graph, `s > 0`
-and `s + 1/p < r` there is `K < ∞` with
-`‖E g‖_p + ‖(2^(k(s+1/p)) ω_r(E g, 2^(-k))_p)_k‖_{ℓ_q} ≤ K ‖(2^(js) ‖k_j ⋆ g‖_p)_j‖_{ℓ_q}` for the
-extension `E g` of moment order `Lh` (`Rd.LipschitzGraph.graphExtension`), from the extended atoms
-of order `r` (`Rd.LipschitzGraph.modNorm_graphExtension_le_localMeansNorm`). -/
+and `s + 1/p < r` there is `C̄ < ∞` with
+`‖Ext_H g‖_p + ‖(2^(k(s+1/p)) ω_r(Ext_H g, 2^(-k))_p)_k‖_{ℓ_q} ≤ C̄ ‖(2^(js) ‖k_j ⋆ g‖_p)_j‖_{ℓ_q}`
+for the extension `Ext_H g` of moment order `Lh` (`Rd.LipschitzGraph.graphExtension`), from the
+extended atoms of order `r` (`Rd.LipschitzGraph.modNorm_graphExtension_le_localMeansNorm`). -/
 theorem modNorm_flatExtension_le_localMeansNorm (hp : p ≠ ∞) (Lh : ℕ) {r : ℕ} {s : ℝ}
     (hs : 0 < s) (hsr : s + 1 / p.toReal < r) {q : ℝ≥0∞} (hq : 1 ≤ q) :
     ∃ K : ℝ≥0∞, K ≠ ∞ ∧ ∀ g : Lp ℂ p (volume : Measure (halfSpaceGraph e he).hyperplane),
@@ -339,9 +339,9 @@ theorem modNorm_flatExtension_le_localMeansNorm (hp : p ≠ ∞) (Lh : ℕ) {r :
     (halfSpaceGraph e he).modNorm_graphExtension_le_localMeansNorm hp Lh hat hs hsr hq hX⟩
 
 /-- **The extension of every order, bounded by the moduli of `g`**: for the flat graph, `s > 0`
-and `s + 1/p < r` there is `K < ∞` with
-`‖E g‖_p + ‖(2^(k(s+1/p)) ω_r(E g, 2^(-k))_p)_k‖_{ℓ_q} ≤
-K (‖g‖_{L_p(H)} + ‖(2^(ks) ω_{Lh}(g, 2^(-k))_p)_k‖_{ℓ_q})` for the extension of moment order `Lh`
+and `s + 1/p < r` there is `C̄ < ∞` with
+`‖Ext_H g‖_p + ‖(2^(k(s+1/p)) ω_r(Ext_H g, 2^(-k))_p)_k‖_{ℓ_q} ≤
+C̄ (‖g‖_{L_p(H)} + ‖(2^(ks) ω_{Lh}(g, 2^(-k))_p)_k‖_{ℓ_q})` for the extension of moment order `Lh`
 (`Rd.LipschitzGraph.modNorm_graphExtension_le_of_atoms`). -/
 theorem modNorm_flatExtension_le (hp : p ≠ ∞) (Lh : ℕ) {r : ℕ} {s : ℝ} (hs : 0 < s)
     (hsr : s + 1 / p.toReal < r) {q : ℝ≥0∞} (hq : 1 ≤ q) :
@@ -359,8 +359,8 @@ theorem modNorm_flatExtension_le (hp : p ≠ ∞) (Lh : ℕ) {r : ℕ} {s : ℝ}
 
 /-- **The trace of the extension of every order**: for the flat graph, `L ≥ 2`, `Lh ≥ 1`, `s > 0`
 with `s + 1/p < L` and `g ∈ L_p(H)` with a finite local means quasi-norm
-`‖(2^(js) ‖k_j ⋆ g‖_p)_j‖_{ℓ_q}`, the extension of moment order `Lh` has `Tr (E g) = g`, from the
-extended atoms of order `L` (`Rd.LipschitzGraph.graphTrace_graphExtension_of_atoms`). -/
+`‖(2^(js) ‖k_j ⋆ g‖_p)_j‖_{ℓ_q}`, the extension of moment order `Lh` has `Tr (Ext_H g) = g`, from
+the extended atoms of order `L` (`Rd.LipschitzGraph.graphTrace_graphExtension_of_atoms`). -/
 theorem graphTrace_flatExtension (hp : p ≠ ∞) {L : ℕ} (hL : 2 ≤ L) {Lh : ℕ} (hLh : 1 ≤ Lh) {s : ℝ}
     (hs : 0 < s) (hsL : s + 1 / p.toReal < L) {q : ℝ≥0∞} (hq : 1 ≤ q)
     {g : Lp ℂ p (volume : Measure (halfSpaceGraph e he).hyperplane)}

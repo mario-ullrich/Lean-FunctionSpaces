@@ -25,14 +25,14 @@ those of the reproducing formula `∑_{j ≤ J} η_j ⋆ k_j ⋆ f → f`. The t
 (`Rd.LocalMeansBump.localExtTerm_add`, `Rd.LocalMeansBump.localExtTerm_smul`).
 
 **Rychkov's extension** (`Rd.LipschitzGraph.rychkovExtension`) for a Lipschitz graph domain `Ω` with
-cone `K` and `L ≥ 1` is the local extension of the cone bump for `W = Ω`,
+cone `𝒞` and `L ≥ 1` is the local extension of the cone bump for `W = Ω`,
 
 `Ext f = ∑_j η_j ⋆ (1_Ω (k_j ⋆ f))`.
 
 Its quasi-norm on `Ω` is the **intrinsic local means quasi-norm**
 `‖(2^(js) ‖1_Ω (k_j ⋆ f)‖_p)_j‖_{ℓ_q}` (`Rd.LipschitzGraph.intrinsicNorm`), which depends only on
 `f` on `Ω` (`Rd.LipschitzGraph.intrinsicNorm_congr`). The kernels of the cone bump are supported in
-`-K`, so `x - y ∈ x + K ⊆ Ω` for `x ∈ Ω` and `η_j(y) ≠ 0`, and `Ext f = f` on `Ω`
+`-𝒞`, so `x - y ∈ x + 𝒞 ⊆ Ω` for `x ∈ Ω` and `η_j(y) ≠ 0`, and `Ext f = f` on `Ω`
 (`Rd.LipschitzGraph.graphCutoff_rychkovExtension`); for `0 < s < L`,
 `‖Ext f‖_p + ‖(2^(is) ω_L(Ext f, 2^(-i))_p)_i‖_{ℓ_q} ≤ C ‖(2^(js) ‖1_Ω (k_j ⋆ f)‖_p)_j‖_{ℓ_q}`
 (`Rd.LipschitzGraph.modNorm_rychkovExtension_le`).
@@ -228,7 +228,7 @@ theorem intrinsicNorm_def (hp : p ≠ ∞) (L : ℕ) (s : ℝ) (q : ℝ≥0∞)
   rfl
 
 /-- **The intrinsic quasi-norm depends only on `f` on `Ω`**: the kernels `k_j` are supported in
-`-K` (the support principle). -/
+`-𝒞` (the support principle). -/
 theorem intrinsicNorm_congr (hp : p ≠ ∞) (L : ℕ) (s : ℝ) (q : ℝ≥0∞)
     {F f : Lp ℂ p (volume : Measure V)} (hFf : Ω.graphCutoff F = Ω.graphCutoff f) :
     Ω.intrinsicNorm hp L s q F = Ω.intrinsicNorm hp L s q f := by
@@ -266,7 +266,7 @@ theorem tendsto_sum_extTerm (hp : p ≠ ∞) (L : ℕ) {s : ℝ} (hs : 0 < s) {q
   Ω.coneBump.tendsto_sum_localExtTerm hp Ω.measurableSet_domain L hs hq hf
 
 /-- **The extension agrees with `f` on `Ω`**: `1_Ω Ext f = 1_Ω f`. The dual kernels at points of
-`Ω` only see `Ω`, since they are supported in `-K` (`Rd.LocalMeansBump.indicatorLp_localExtension`
+`Ω` only see `Ω`, since they are supported in `-𝒞` (`Rd.LocalMeansBump.indicatorLp_localExtension`
 for `U = W = Ω`). -/
 theorem graphCutoff_rychkovExtension (hp : p ≠ ∞) {L : ℕ} (hL : 1 ≤ L) {s : ℝ} (hs : 0 < s)
     {q : ℝ≥0∞} (hq : 1 ≤ q) {f : Lp ℂ p (volume : Measure V)}

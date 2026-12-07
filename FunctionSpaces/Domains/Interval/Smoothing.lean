@@ -31,7 +31,7 @@ The derivative bound holds for any measure and any family `D_h` with `‖D_h‖_
 
 The average over the cube `[0, δ]^r` is built as the `r`-fold average in the step,
 `Interval.avgStepIter`, and the `L_p` bound for averages is Minkowski's inequality in the form
-`‖δ^(-1) ∫_0^δ K(t, ·) dt‖_p ≤ sup_t ‖K(t, ·)‖_p` (`Interval.eLpNorm_avg_le`), the weighted
+`‖δ^(-1) ∫_0^δ κ(t, ·) dt‖_p ≤ sup_t ‖κ(t, ·)‖_p` (`Interval.eLpNorm_avg_le`), the weighted
 average with the weight `δ^(-1) 1_{(0, δ]}` (`MeasureTheory.eLpNorm_integral_kernel_le_of_bound`).
 Here `1 ≤ p < ∞`.
 
@@ -96,9 +96,9 @@ theorem continuous_avgStepIter [TopologicalSpace α] {G : ℝ → α → ℂ}
   | zero => exact hG
   | succ m ih => rw [avgStepIter_succ]; exact continuous_avgStep ih δ
 
-/-- **Minkowski's inequality for averages**: for jointly continuous `K`, `δ > 0`,
+/-- **Minkowski's inequality for averages**: for jointly continuous `κ`, `δ > 0`,
 `1 ≤ p < ∞` and an s-finite measure `μ` on the point space,
-`‖δ^(-1) ∫_0^δ K(t, ·) dt‖_{L_p(μ)} ≤ sup_{0 ≤ t ≤ δ} ‖K(t, ·)‖_{L_p(μ)}`: the weighted average
+`‖δ^(-1) ∫_0^δ κ(t, ·) dt‖_{L_p(μ)} ≤ sup_{0 ≤ t ≤ δ} ‖κ(t, ·)‖_{L_p(μ)}`: the weighted average
 with the weight `Φ = δ^(-1) 1_{(0, δ]}` of total mass `1`
 (`MeasureTheory.eLpNorm_integral_kernel_le_of_bound`). -/
 theorem eLpNorm_avg_le [TopologicalSpace α] [MeasurableSpace α] [OpensMeasurableSpace α]

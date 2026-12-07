@@ -19,7 +19,7 @@ the orthonormal basis `(e_i)` of `Rd.gridBasis` and the dilations `G_c(x) = c^n 
 * **Weighted dilation averages** (`Rd.weightedDilation`): `A_w G(x) = ∫_a^b w(s) G_{e^s}(x) ds`.
   They are smooth for smooth `w` and `G` (`Rd.contDiff_weightedDilation`), vanish outside the ball
   of radius `R e^{-a}` if `G` vanishes outside the ball of radius `R`, satisfy
-  `∫ A_w G = (∫_a^b w) ∫ G` (`Rd.integral_weightedDilation`), and are supported in `-K` if `G` is
+  `∫ A_w G = (∫_a^b w) ∫ G` (`Rd.integral_weightedDilation`), and are supported in `-𝒞` if `G` is
   (`Rd.LipschitzGraph.coneSupported_weightedDilation`).
 * **One step** (`Rd.weightedDilation_eq_sum_fderiv`): if `∫_a^b w = 0`, then
   `A_w G = ∑_i ∂_{e_i} A_W(⟪e_i, ·⟫ G)` with the anti-weight `W(s) = -e^{-s} ∫_a^s w`
@@ -28,9 +28,9 @@ the orthonormal basis `(e_i)` of `Rd.gridBasis` and the dilations `G_c(x) = c^n 
   `∫_a^b W(s) e^{-rs} ds = -(r + 1)⁻¹ ∫_a^b w(s) e^{-(r+1)s} ds`
   (`Rd.integral_antiWeight_mul_exp`).
 * **Iteration** (`Rd.weightedDilation_eq_sum_iteratedLineDeriv`): if the moments
-  `∫_a^b w(s) e^{-rs} ds` vanish for `r < m`, then `A_w G = ∑_i ∂^{e_i} K_i` over the words of
-  length `m`, with the higher divergence kernels `K_i = A_{w_m}(x^i G)` (`Rd.higherDivKernel`,
-  `Rd.higherDivSchwartz`) and the iterated anti-weights `w_m` (`Rd.iterWeight`). The `K_i` have
+  `∫_a^b w(s) e^{-rs} ds` vanish for `r < m`, then `A_w G = ∑_i ∂^{e_i} θ_i` over the words of
+  length `m`, with the higher divergence kernels `θ_i = A_{w_m}(x^i G)` (`Rd.higherDivKernel`,
+  `Rd.higherDivSchwartz`) and the iterated anti-weights `w_m` (`Rd.iterWeight`). The `θ_i` have
   mean zero if also the moment of order `m` vanishes (`Rd.integral_higherDivKernel_eq_zero`).
 * **The smoothed bump** (`Rd.LocalMeansBump.dilationSmoothed`): for a bump `b`,
   `b' = ∫_0^{log 2} ρ(s) b_{e^s} ds` with a smooth weight `ρ` (`Rd.dilationWeight`) is a bump of the
@@ -41,12 +41,12 @@ the orthonormal basis `(e_i)` of `Rd.gridBasis` and the dilations `G_c(x) = c^n 
   `Rd.LocalMeansBump.meansKernel_succ_dilationSmoothed`). The moments of `v` of the orders `r < L`
   vanish (`Rd.integral_kernelWeight_mul_exp`), since `∑_{l<L} a_l (l + 1)^r = 0` for
   `1 ≤ r < L` (`Rd.sum_jacksonCoeff_mul_pow`).
-* **The bump statement**: for `m ≤ L`, `k_{j+1} = 2^{-jm} ∑_i ∂^{e_i} (K_i)_{2^j}` with the higher
+* **The bump statement**: for `m ≤ L`, `k_{j+1} = 2^{-jm} ∑_i ∂^{e_i} (θ_i)_{2^j}` with the higher
   divergence kernels of the bump (`Rd.LocalMeansBump.higherKernel`,
   `Rd.LocalMeansBump.meansKernel_succ_eq_sum_higherKernel`). For `m < L` their dyadic dilates form
   Calderón–Zygmund families (`Rd.LocalMeansBump.isCZFamily_higherKernel`); they have compact
   support (`Rd.LocalMeansBump.hasCompactSupport_higherKernel`), for `L ≥ 1` in `B̄(0, L R)`, and
-  in the reflected closed cone for bumps supported in `-K`
+  in the reflected closed cone for bumps supported in `-𝒞`
   (`Rd.LipschitzGraph.tsupport_dilate_higherKernel_subset`).
 -/
 
@@ -451,8 +451,8 @@ theorem higherDivSchwartz_antiWeight {a b : ℝ} (hab : a ≤ b) {w : ℝ → �
 omit [MeasurableSpace V] [BorelSpace V] in
 /-- **A weighted dilation average as a sum of derivatives of order `m`**: if `w` is smooth with
 vanishing moments `∫_a^b w(s) e^{-rs} ds = 0` for `r < m` and `G` is smooth and vanishes outside a
-ball, then `A_w G = ∑_i ∂_{e_{i_0}} ⋯ ∂_{e_{i_{m-1}}} K_i` over the words `i` of length `m`, with
-the higher divergence kernels `K_i` (`Rd.higherDivSchwartz`). By induction on `m`: one step is
+ball, then `A_w G = ∑_i ∂_{e_{i_0}} ⋯ ∂_{e_{i_{m-1}}} θ_i` over the words `i` of length `m`, with
+the higher divergence kernels `θ_i` (`Rd.higherDivSchwartz`). By induction on `m`: one step is
 `Rd.weightedDilation_eq_sum_fderiv`, and the anti-weight keeps the vanishing moments
 (`Rd.integral_antiWeight_mul_exp`). -/
 theorem weightedDilation_eq_sum_iteratedLineDeriv {a b : ℝ} (hab : a ≤ b) {w : ℝ → ℂ}
@@ -491,7 +491,7 @@ theorem weightedDilation_eq_sum_iteratedLineDeriv {a b : ℝ} (hab : a ≤ b) {w
     rfl
 
 /-- **The higher divergence kernels have mean zero**: if the moments `∫_a^b w(s) e^{-rs} ds` of a
-continuous `w` vanish for `r ≤ m`, then `∫ K_i = (∫_a^b w_m) ∫ x^i G = 0` for every word `i` of
+continuous `w` vanish for `r ≤ m`, then `∫ θ_i = (∫_a^b w_m) ∫ x^i G = 0` for every word `i` of
 length `m` (`Rd.integral_weightedDilation`, `Rd.integral_iterWeight_mul_exp_eq_zero`). -/
 theorem integral_higherDivKernel_eq_zero {a b : ℝ} (hab : a ≤ b) {w : ℝ → ℂ} (hw : Continuous w)
     {G : V → ℂ} (hG : Continuous G) {R : ℝ} (hR : ∀ z, R < ‖z‖ → G z = 0) {m : ℕ}
@@ -511,14 +511,14 @@ namespace LipschitzGraph
 variable (Ω : LipschitzGraph V)
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-/-- Products `c(x) G(x)` of a kernel supported in `-K` are supported in `-K`. -/
+/-- Products `c(x) G(x)` of a kernel supported in `-𝒞` are supported in `-𝒞`. -/
 theorem ConeSupported.mul_left {G : V → ℂ} (hG : Ω.ConeSupported G) (c : V → ℂ) :
     Ω.ConeSupported fun y => c y * G y := fun y hy => hG y (right_ne_zero_of_mul hy)
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-/-- **Weighted dilation averages of cone kernels are cone kernels**: if `G` is supported in `-K`,
+/-- **Weighted dilation averages of cone kernels are cone kernels**: if `G` is supported in `-𝒞`,
 so is every weighted dilation average of `G`, since `A_w G(y) ≠ 0` needs `G(e^s y) ≠ 0` for some
-`s`, and `-e^s y ∈ K` gives `-y ∈ K` (`Rd.LipschitzGraph.smul_mem_graphCone`). -/
+`s`, and `-e^s y ∈ 𝒞` gives `-y ∈ 𝒞` (`Rd.LipschitzGraph.smul_mem_graphCone`). -/
 theorem coneSupported_weightedDilation {G : V → ℂ} (hG : Ω.ConeSupported G) (a b : ℝ)
     (w : ℝ → ℂ) : Ω.ConeSupported (weightedDilation a b w G) := fun y hy => by
   by_contra hny
@@ -529,7 +529,7 @@ theorem coneSupported_weightedDilation {G : V → ℂ} (hG : Ω.ConeSupported G)
   exact hny h
 
 omit [MeasurableSpace V] [BorelSpace V] in
-/-- The higher divergence kernels of a kernel supported in `-K` are supported in `-K`. -/
+/-- The higher divergence kernels of a kernel supported in `-𝒞` are supported in `-𝒞`. -/
 theorem coneSupported_higherDivKernel {G : V → ℂ} (hG : Ω.ConeSupported G) (a b : ℝ)
     (w : ℝ → ℂ) {m : ℕ} (i : Fin m → Fin (finrank ℝ V)) :
     Ω.ConeSupported (higherDivKernel a b w G i) :=
@@ -666,7 +666,7 @@ theorem LocalMeansBump.dilationSmoothed_radius (b : LocalMeansBump V) :
     b.dilationSmoothed.radius = b.radius :=
   rfl
 
-/-- The smoothed bump of a bump supported in `-K` is supported in `-K`
+/-- The smoothed bump of a bump supported in `-𝒞` is supported in `-𝒞`
 (`Rd.LipschitzGraph.coneSupported_weightedDilation`). -/
 theorem LipschitzGraph.coneSupported_dilationSmoothed (Ω : LipschitzGraph V)
     {b : LocalMeansBump V} (hb : Ω.ConeSupported b.toFun) :
@@ -903,8 +903,8 @@ theorem higherKernel_apply (L m : ℕ) (i : Fin m → Fin (finrank ℝ V)) (x : 
 
 /-- **The local means kernels of the smoothed bump at dyadic scales as derivatives of order `m`**:
 for `m ≤ L`,
-`k_{j+1} = 2^{-jm} ∑_i ∂_{e_{i_0}} ⋯ ∂_{e_{i_{m-1}}} (K_i)_{2^j}` with the higher divergence kernels
-`K_i` (`Rd.LocalMeansBump.meansKernel_succ_dilationSmoothed`,
+`k_{j+1} = 2^{-jm} ∑_i ∂_{e_{i_0}} ⋯ ∂_{e_{i_{m-1}}} (θ_i)_{2^j}` with the higher divergence kernels
+`θ_i` (`Rd.LocalMeansBump.meansKernel_succ_dilationSmoothed`,
 `Rd.weightedDilation_eq_sum_iteratedLineDeriv` with the moments
 `Rd.integral_kernelWeight_mul_exp`, and the chain rule for dilations
 `Rd.iteratedLineDerivOp_schwartzDilate`). -/
@@ -935,8 +935,8 @@ theorem integral_higherKernel {L m : ℕ} (hmL : m < L) (i : Fin m → Fin (finr
     (fun r hr => integral_kernelWeight_mul_exp (by omega)) i
 
 /-- **The higher divergence kernels form Calderón–Zygmund families**: for `m < L`, the dilates
-`(K_i)_{2^j}` have the Fourier overlap `Rd.meanZeroOverlap (K_i)` and the Hörmander constant
-`4 H_{K_i}` (`Rd.isCZFamily_dilate_of_integral_eq_zero`). -/
+`(θ_i)_{2^j}` have the Fourier overlap `Rd.meanZeroOverlap (θ_i)` and the Hörmander constant
+`4 H_{θ_i}` (`Rd.isCZFamily_dilate_of_integral_eq_zero`). -/
 theorem isCZFamily_higherKernel {L m : ℕ} (hmL : m < L) (i : Fin m → Fin (finrank ℝ V)) :
     IsCZFamily (fun j => dilate (2 ^ j) (b.higherKernel L m i : V → ℂ))
       (meanZeroOverlap (b.higherKernel L m i))
@@ -958,7 +958,7 @@ theorem hasCompactSupport_higherKernel (L m : ℕ) (i : Fin m → Fin (finrank �
   hasCompactSupport_weightedDilation (neg_log_le_two_mul_log_two L) _
     (mul_eq_zero_of_lt_norm b.eq_zero _)
 
-/-- The higher divergence kernels of a bump of radius `R` and their dilates `(K_i)_{2^j}` are
+/-- The higher divergence kernels of a bump of radius `R` and their dilates `(θ_i)_{2^j}` are
 supported in the closed ball of radius `L R`, for `L ≥ 1`. -/
 theorem tsupport_dilate_higherKernel_subset_closedBall {L m : ℕ} (hL : 1 ≤ L)
     (i : Fin m → Fin (finrank ℝ V)) (j : ℕ) :
@@ -979,8 +979,8 @@ namespace LipschitzGraph
 variable (Ω : LipschitzGraph V)
 
 /-- **The higher divergence kernels of a cone-supported bump lie in the reflected closed cone**:
-for a bump of radius `R` supported in `-K` and `L ≥ 1`, every dilate `(K_i)_{2^j}` of its higher
-divergence kernels is supported in `{y : -y ∈ K̄, ‖y‖ ≤ L R}`
+for a bump of radius `R` supported in `-𝒞` and `L ≥ 1`, every dilate `(θ_i)_{2^j}` of its higher
+divergence kernels is supported in `{y : -y ∈ 𝒞̄, ‖y‖ ≤ L R}`
 (`Rd.LipschitzGraph.coneSupported_higherDivKernel`). -/
 theorem tsupport_dilate_higherKernel_subset {b : LocalMeansBump V} (hb : Ω.ConeSupported b.toFun)
     {L m : ℕ} (hL : 1 ≤ L) (i : Fin m → Fin (finrank ℝ V)) (j : ℕ) :

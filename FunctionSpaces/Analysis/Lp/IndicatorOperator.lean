@@ -200,8 +200,8 @@ theorem enorm_indicatorExtendLp_le {T O : Set α} (hT : MeasurableSet T) (hTO : 
   exact eLpNorm_indicator_restrict_le hT hTO g
 
 /-- **The zero extension of a restriction agrees with the function on the set**: for a
-measurable `s` and `f ∈ L_p(μ)`, `1_s E(f|_s) = 1_s f` in `L_p(μ)`, where `E` is the extension by
-zero from `L_p(μ|_s)` (`Rd.indicatorLp_eq_iff_ae_eq_restrict`). -/
+measurable `s` and `f ∈ L_p(μ)`, `1_s Ext(f|_s) = 1_s f` in `L_p(μ)`, where `Ext` is the extension
+by zero from `L_p(μ|_s)` (`Rd.indicatorLp_eq_iff_ae_eq_restrict`). -/
 theorem indicatorLp_indicatorExtendLp_restrict {s : Set α} (hs : MeasurableSet s)
     (f : Lp ℂ p μ) :
     indicatorLp hs (indicatorExtendLp hs subset_rfl (LpToLpRestrictCLM α ℂ ℂ μ p s f)) =

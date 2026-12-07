@@ -136,8 +136,8 @@ theorem exists_iteratedFDeriv_bound {G : V → E} (hG : ContDiff ℝ ((⊤ : ℕ
     (Finset.mem_range.2 (Nat.lt_succ_of_le hl))
 
 /-- **Bounded derivatives on a compact set**: if `f` is smooth on a set `s` of unique
-differentiability and `K ⊆ s` is compact, then the derivatives of `f` within `s` of the orders
-`i ≤ r` are bounded on `K` by one constant (their norms are continuous on `K`). -/
+differentiability and `L ⊆ s` is compact, then the derivatives of `f` within `s` of the orders
+`i ≤ r` are bounded on `L` by one constant (their norms are continuous on `L`). -/
 theorem _root_.ContDiffOn.exists_norm_iteratedFDerivWithin_le {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     {f : E → F} {s K : Set E} (hf : ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f s)
@@ -415,7 +415,7 @@ theorem multiplierConst_ne_top (hp : p ≠ ∞) {r : ℕ} {s : ℝ} (hsr : s < r
     exact ENNReal.mul_ne_top (ENNReal.pow_ne_top ENNReal.ofNat_ne_top)
       (ENNReal.one_sub_two_rpow_neg_inv_ne_top (by linarith))
 
-/-- **The terms of order `l`**: `‖(2^(k(s-l)) ω_(r-l)(F, 2^(-k))_p)_k‖_{ℓ_q} ≤ K_l ‖F‖_{s,r}` for
+/-- **The terms of order `l`**: `‖(2^(k(s-l)) ω_(r-l)(F, 2^(-k))_p)_k‖_{ℓ_q} ≤ M_l ‖F‖_{s,r}` for
 `l ≤ r`. -/
 theorem lqNorm_lpModulus_le_multiplierConst (hp : p ≠ ∞) {r l : ℕ} (hlr : l ≤ r) {s : ℝ}
     (hsr : s < r) {q : ℝ≥0∞} (hq : 1 ≤ q) (F : Lp ℂ p (volume : Measure V)) :
@@ -443,16 +443,16 @@ theorem lqNorm_lpModulus_le_multiplierConst (hp : p ≠ ∞) {r l : ℕ} (hlr : 
           rw [mul_right_comm]
           exact mul_le_mul' le_rfl le_self_add
 
-/-- The **constant of the multiplier bound** `K = C + ∑_{l ≤ r} C(r, l) C K_l` for a bound `C` of
-the derivatives up to order `r`, with the constants `K_l` of `Rd.multiplierConst`. -/
+/-- The **constant of the multiplier bound** `M = C + ∑_{l ≤ r} C(r, l) C M_l` for a bound `C` of
+the derivatives up to order `r`, with the constants `M_l` of `Rd.multiplierConst`. -/
 noncomputable def multiplierTotal (hp : p ≠ ∞) (r : ℕ) (s : ℝ) (C : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal C + ∑ l ∈ Finset.range (r + 1),
     (r.choose l : ℝ≥0∞) * ENNReal.ofReal C * multiplierConst (V := V) hp r s l
 
 /-- **Pointwise multipliers**: for a smooth `ψ` with `‖D^l ψ‖ ≤ C` for `l ≤ r`, `1 ≤ p < ∞`,
 `s < r` and `1 ≤ q ≤ ∞`,
-`‖ψ F‖_p + ‖(2^(ks) ω_r(ψ F, 2^(-k))_p)_k‖_{ℓ_q} ≤ K (‖F‖_p + ‖(2^(ks) ω_r(F, 2^(-k))_p)_k‖_{ℓ_q})`
-with `K = C + ∑_{l ≤ r} C(r, l) C K_l` (`Rd.multiplierTotal`, `Rd.multiplierConst`). -/
+`‖ψ F‖_p + ‖(2^(ks) ω_r(ψ F, 2^(-k))_p)_k‖_{ℓ_q} ≤ M (‖F‖_p + ‖(2^(ks) ω_r(F, 2^(-k))_p)_k‖_{ℓ_q})`
+with `M = C + ∑_{l ≤ r} C(r, l) C M_l` (`Rd.multiplierTotal`, `Rd.multiplierConst`). -/
 theorem modNorm_mulLp_le (hp : p ≠ ∞) {ψ : V → ℂ} (hψ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ψ)
     {r : ℕ} {C : ℝ} (hC : ∀ l ≤ r, ∀ x, ‖iteratedFDeriv ℝ l ψ x‖ ≤ C) {s : ℝ} (hsr : s < r)
     {q : ℝ≥0∞} (hq : 1 ≤ q) (F : Lp ℂ p (volume : Measure V)) :

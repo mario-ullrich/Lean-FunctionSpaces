@@ -12,14 +12,14 @@ public import Mathlib.LinearAlgebra.Eigenspace.ContinuousLinearMap
 /-!
 # Hilbert bases of eigenvectors of compact self-adjoint operators
 
-Mathlib's spectral theorem for a compact self-adjoint operator `T` on a Hilbert space `E` says
+Mathlib's spectral theorem for a compact self-adjoint operator `T` on a Hilbert space `H` says
 that the orthogonal complement of the sum of all eigenspaces of `T` is `{0}`
 (`ContinuousLinearMap.orthogonalComplement_iSup_eigenspaces_eq_bot`).  This file turns it into
 a **Hilbert basis of eigenvectors**.
 
 Each eigenspace is closed, hence a Hilbert space.  For every choice of Hilbert bases of the
 eigenspaces, the family indexed by the pairs `⟨μ, j⟩` of a scalar `μ` and an index `j` of the
-basis of the eigenspace of `μ` is a Hilbert basis of `E`
+basis of the eigenspace of `μ` is a Hilbert basis of `H`
 (`ContinuousLinearMap.hilbertBasisOfEigenspaces`), so the eigenvalue of `⟨μ, j⟩` is `μ` itself:
 the eigenspaces are mutually orthogonal, so the union of their bases is orthonormal, and a vector
 orthogonal to all of it is orthogonal to every eigenspace, hence zero.  No separability is
@@ -81,7 +81,7 @@ the Hilbert basis of the eigenspace of `μ`. -/
 abbrev eigenIndex : Type _ := Σ μ : 𝕜, T.eigenspaceIndex μ
 
 /-- The eigenvector with index `⟨μ, j⟩`: the `j`-th vector of the basis of the eigenspace of
-`μ`, as a vector of `E`. -/
+`μ`, as a vector of `H`. -/
 noncomputable def eigenvector (i : T.eigenIndex) : E := (T.eigenspaceBasis i.1 i.2 : E)
 
 /-- The eigenvector with index `⟨μ, j⟩` lies in the eigenspace of `μ`. -/
@@ -221,7 +221,7 @@ theorem coe_eigenHilbertBasis (hT : (T : E →ₗ[𝕜] E).IsSymmetric)
   coe_hilbertBasisOfEigenspaces hT T.eigenspaceBasis hspan
 
 /-- **An injective compact self-adjoint operator has an orthonormal basis of eigenvectors with
-nonzero eigenvalues**, indexed by a set of vectors of `E`.  Statement and name of TauCeti
+nonzero eigenvalues**, indexed by a set of vectors of `H`.  Statement and name of TauCeti
 (`TauCeti/Analysis/InnerProductSpace/Spectrum.lean`, commit `463ab293`, Apache-2.0); here a
 corollary of `ContinuousLinearMap.eigenHilbertBasis`. -/
 theorem exists_hilbertBasis_forall_hasEigenvector_ne_zero (hT : IsCompactOperator T)

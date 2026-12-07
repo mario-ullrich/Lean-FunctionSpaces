@@ -327,7 +327,7 @@ under the Nikolskii property of dimension `D`, for every `0 < p ≤ ∞` there i
 (`FunctionScheme.HasNikolskii.exists_eLpNorm_top_le_of_one_le`). For `p < 1` the property at
 `p₀ = 1` gives `‖a‖_∞ ≤ C₁ n^D ‖a‖_1`, and the bootstrap
 `MeasureTheory.le_rpow_mul_eLpNorm_of_ae_enorm_le` with the almost everywhere bound
-`N = ‖a‖_∞ < ∞` of `|a|` turns it into `‖a‖_∞ ≤ (C₁ n^D)^(1/p) ‖a‖_p = C₁^(1/p) n^(D/p) ‖a‖_p`.
+`B = ‖a‖_∞ < ∞` of `|a|` turns it into `‖a‖_∞ ≤ (C₁ n^D)^(1/p) ‖a‖_p = C₁^(1/p) n^(D/p) ‖a‖_p`.
 The conclusion is the Nikolskii bound at `p` (`FunctionScheme.HasNikolskiiAt`) written out;
 `FunctionScheme.HasNikolskii.hasNikolskiiAt` states it in that form. -/
 theorem HasNikolskii.exists_eLpNorm_top_le (h : S.HasNikolskii D) {p : ℝ≥0∞} (hp0 : p ≠ 0) :

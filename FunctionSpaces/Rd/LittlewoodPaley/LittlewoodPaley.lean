@@ -19,17 +19,17 @@ identity). The **Littlewood–Paley quasi-norm** is `‖(2^(js) ‖Δ_j f‖_p)_
 (`Rd.littlewoodPaleyNorm`).
 
 **Band-limited approximation and Littlewood–Paley blocks** (`Rd.memApprox_bandScheme_iff`): for
-`s > 0` and `1 ≤ q ≤ ∞`, `f ∈ A^s_q(L_p, (E_k))` iff its Littlewood–Paley quasi-norm is finite,
+`s > 0` and `1 ≤ q ≤ ∞`, `f ∈ A^s_q(L_p, (PW_k))` iff its Littlewood–Paley quasi-norm is finite,
 and the two quasi-norms are equivalent (`Rd.approxNormDyadic_bandScheme_le`,
 `Rd.littlewoodPaleyNorm_le_approxNormDyadic`). Both directions come from the kernel identities:
 
-* the blocks are band-limited, `Δ_j f ∈ E_j`, since `Θ_j ⋆ ψ_j = ψ_j`
+* the blocks are band-limited, `Δ_j f ∈ PW_j`, since `Θ_j ⋆ ψ_j = ψ_j`
   (`Rd.lpBlock_mem_bandSpace`); a finite quasi-norm makes `f = ∑ Δ_j f` absolutely convergent
   (`Rd.hasSum_lpBlock`), a block decomposition in the sense of
   `ApproximationScheme.blockDecompNorm`;
-* high blocks of band-limited functions vanish, `Δ_j g = 0` for `g ∈ E_i` and `j ≥ i + 3`, since
+* high blocks of band-limited functions vanish, `Δ_j g = 0` for `g ∈ PW_i` and `j ≥ i + 3`, since
   `ψ_j ⋆ Θ_i = 0` (`Rd.lpBlock_eq_zero_of_mem`); hence `Δ_j f = Δ_j (f - g)` and
-  `‖Δ_j f‖_p ≤ 2 ‖Φ‖_1 E(f, E_i)_p` (`Rd.enorm_lpBlock_le_approxError`).
+  `‖Δ_j f‖_p ≤ 2 ‖Φ‖_1 E(f, PW_i)_p` (`Rd.enorm_lpBlock_le_approxError`).
 -/
 
 @[expose] public section
@@ -86,13 +86,13 @@ theorem tendsto_sum_lpBlock (hp : p ≠ ∞) (f : Lp ℂ p (volume : Measure V))
 
 /-! ### Blocks and band-limited functions -/
 
-/-- **The blocks are band-limited**: `Δ_j f ∈ E_j`, since `Θ_j ⋆ ψ_j = ψ_j`. -/
+/-- **The blocks are band-limited**: `Δ_j f ∈ PW_j`, since `Θ_j ⋆ ψ_j = ψ_j`. -/
 theorem lpBlock_mem_bandSpace (hp : p ≠ ∞) (j : ℕ) (f : Lp ℂ p (volume : Measure V)) :
     lpBlock hp j f ∈ bandSpace hp j := by
   rw [mem_bandSpace, lpBlock]
   exact convLp_convLp_of_eq hp _ _ _ (conv_dilatedBandKernel_lpBlockKernel j) f
 
-/-- **High blocks of band-limited functions vanish**: `Δ_j g = 0` for `g ∈ E_i` and `j ≥ i + 3`,
+/-- **High blocks of band-limited functions vanish**: `Δ_j g = 0` for `g ∈ PW_i` and `j ≥ i + 3`,
 since `ψ_j ⋆ Θ_i = 0`. -/
 theorem lpBlock_eq_zero_of_mem (hp : p ≠ ∞) {i j : ℕ} (hij : i + 3 ≤ j)
     {g : Lp ℂ p (volume : Measure V)} (hg : g ∈ bandSpace hp i) : lpBlock hp j g = 0 := by
@@ -102,7 +102,7 @@ theorem lpBlock_eq_zero_of_mem (hp : p ≠ ∞) {i j : ℕ} (hij : i + 3 ≤ j)
   exact convLp_of_eq_zero hp _ rfl g
 
 /-- **Blocks see only the error of band-limited approximation**: for `j ≥ i + 3`,
-`‖Δ_j f‖_p ≤ 2 ‖Φ‖_1 E(f, E_i)_p`. -/
+`‖Δ_j f‖_p ≤ 2 ‖Φ‖_1 E(f, PW_i)_p`. -/
 theorem enorm_lpBlock_le_approxError (hp : p ≠ ∞) {i j : ℕ} (hij : i + 3 ≤ j)
     (f : Lp ℂ p (volume : Measure V)) :
     ‖lpBlock hp j f‖ₑ ≤
@@ -146,7 +146,7 @@ theorem approxNormDyadic_bandScheme_le (hp : p ≠ ∞) {s : ℝ} (hs : 0 < s) {
 
 /-- **The Littlewood–Paley quasi-norm is controlled by the approximation norm**: for `s ≥ 0`,
 `‖(2^(js) ‖Δ_j f‖_p)_j‖_q ≤ 8 · 2^(3s) ‖Φ‖_1 ‖f‖^dyadic`, with the band-limited scheme. The first
-three blocks are bounded by `‖f‖`, the block `Δ_{j+3} f` by `E(f, E_j)`. -/
+three blocks are bounded by `‖f‖`, the block `Δ_{j+3} f` by `E(f, PW_j)`. -/
 theorem littlewoodPaleyNorm_le_approxNormDyadic (hp : p ≠ ∞) {s : ℝ} (hs : 0 ≤ s) {q : ℝ≥0∞}
     (hq : 1 ≤ q) (f : Lp ℂ p (volume : Measure V)) :
     littlewoodPaleyNorm hp s q f ≤
@@ -164,7 +164,7 @@ theorem littlewoodPaleyNorm_le_approxNormDyadic (hp : p ≠ ∞) {s : ℝ} (hs :
     _ = _ := by ring
 
 /-- **Band-limited approximation and Littlewood–Paley blocks**: for `s > 0` and `1 ≤ q ≤ ∞`,
-`f ∈ A^s_q(L_p, (E_k))` iff `(2^(js) ‖Δ_j f‖_p)_j ∈ ℓ_q`. -/
+`f ∈ A^s_q(L_p, (PW_k))` iff `(2^(js) ‖Δ_j f‖_p)_j ∈ ℓ_q`. -/
 theorem memApprox_bandScheme_iff (hp : p ≠ ∞) {s : ℝ} (hs : 0 < s) {q : ℝ≥0∞} (hq : 1 ≤ q)
     {f : Lp ℂ p (volume : Measure V)} :
     (bandScheme hp).MemApprox s q f ↔ littlewoodPaleyNorm hp s q f < ∞ := by

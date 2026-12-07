@@ -314,9 +314,9 @@ theorem discreteKMethodNorm_map_le (T : U →+ V) (hM₀ : M₀ ≠ 0) (hM₀' :
 /-! ### Retracts -/
 
 /-- **The K-norm on a retract**: if `R : U → V` is additive with `N_i'(R a) ≤ M_i N_i(a)` and
-`0 < M_i < ∞`, then for every map `E : V → U` with `R (E v) = v`,
-`‖v‖_{K,θ,q} ≤ M₀^(1-θ) M₁^θ ‖E v‖_{K,θ,q}`; for additive `E` the reverse bound is
-`kMethodNorm_map_le` for `E`. -/
+`0 < M_i < ∞`, then for every map `Ext : V → U` with `R (Ext v) = v`,
+`‖v‖_{K,θ,q} ≤ M₀^(1-θ) M₁^θ ‖Ext v‖_{K,θ,q}`; for additive `Ext` the reverse bound is
+`kMethodNorm_map_le` for `Ext`. -/
 theorem kMethodNorm_le_of_retract (R : U →+ V) (E : V → U) (hRE : ∀ v, R (E v) = v)
     (hM₀ : M₀ ≠ 0) (hM₀' : M₀ ≠ ∞) (hM₁ : M₁ ≠ 0) (hM₁' : M₁ ≠ ∞)
     (hR₀ : ∀ a, B.norm0 (R a) ≤ M₀ * A.norm0 a) (hR₁ : ∀ a, B.norm1 (R a) ≤ M₁ * A.norm1 a)
@@ -324,9 +324,9 @@ theorem kMethodNorm_le_of_retract (R : U →+ V) (E : V → U) (hRE : ∀ v, R (
   simpa only [hRE] using kMethodNorm_map_le R hM₀ hM₀' hM₁ hM₁' hR₀ hR₁ (E v)
 
 /-- **Interpolation of retracts** (Bergh–Löfström, Theorem 6.4.2): if `R : U → V` and
-`E : V → U` are additive with `R (E v) = v`, `N_i'(R a) ≤ M_i N_i(a)` and
-`N_i(E v) ≤ L_i N_i'(v)` with finite `M_i, L_i`, then `v ∈ (X₀', X₁')_{θ,q}` if and only if
-`E v ∈ (X₀, X₁)_{θ,q}`. -/
+`Ext : V → U` are additive with `R (Ext v) = v`, `N_i'(R a) ≤ M_i N_i(a)` and
+`N_i(Ext v) ≤ L_i N_i'(v)` with finite `M_i, L_i`, then `v ∈ (X₀', X₁')_{θ,q}` if and only if
+`Ext v ∈ (X₀, X₁)_{θ,q}`. -/
 theorem memKMethod_iff_of_retract (R : U →+ V) (E : V →+ U) (hRE : ∀ v, R (E v) = v)
     {L₀ L₁ : ℝ≥0∞} (hM₀ : M₀ ≠ ∞) (hM₁ : M₁ ≠ ∞) (hL₀ : L₀ ≠ ∞) (hL₁ : L₁ ≠ ∞)
     (hR₀ : ∀ a, B.norm0 (R a) ≤ M₀ * A.norm0 a) (hR₁ : ∀ a, B.norm1 (R a) ≤ M₁ * A.norm1 a)

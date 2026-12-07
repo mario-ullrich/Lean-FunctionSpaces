@@ -22,7 +22,7 @@ the `L_p` norm on an interval (`Interval.exists_enorm_linearMap_le_eLpNorm`, in
 `FunctionSpaces.Domains.Interval.Polynomials`); for the `m`-th derivative this is a form of Markov's
 inequality. After rescaling, the polynomials satisfy a
 **difference bound** of order `m` (`Interval.DiffBound`, `Interval.exists_diffBound`):
-`|Δ_t^m P(x)| ≤ K (t/L)^m L^(-1/p) ‖P‖_{L_p[u, u + L]}` for `x, x + mt ∈ [u, u + 2L]`. For `m = 0`
+`|Δ_t^m P(x)| ≤ D (t/L)^m L^(-1/p) ‖P‖_{L_p[u, u + L]}` for `x, x + mt ∈ [u, u + 2L]`. For `m = 0`
 this is Nikolskii's bound (`Interval.NikolskiiBound`).
 -/
 
@@ -93,8 +93,8 @@ theorem norm_higherDiff_polyFun_le (m : ℕ) {σ : ℝ} (hσ : 0 ≤ σ) {M : �
 /-! ### The difference bound -/
 
 variable (p) in
-/-- The **difference bound** of order `m` with constant `K` for the polynomials of degree `< r`:
-`|Δ_t^m P(x)| ≤ K (t/L)^m L^(-1/p) ‖P‖_{L_p[u, u + L]}` for `t ≥ 0` and `u ≤ x`,
+/-- The **difference bound** of order `m` with constant `D` for the polynomials of degree `< r`:
+`|Δ_t^m P(x)| ≤ D (t/L)^m L^(-1/p) ‖P‖_{L_p[u, u + L]}` for `t ≥ 0` and `u ≤ x`,
 `x + mt ≤ u + 2L`. For `m = 0` this is Nikolskii's bound `Interval.NikolskiiBound`. -/
 def DiffBound (r m : ℕ) (K : ℝ≥0∞) : Prop :=
   ∀ P ∈ degreeLT ℂ r, ∀ (u : ℝ) {L : ℝ}, 0 < L → ∀ {t : ℝ}, 0 ≤ t → ∀ x, u ≤ x →
@@ -105,8 +105,8 @@ def DiffBound (r m : ℕ) (K : ℝ≥0∞) : Prop :=
 
 /-- **Differences of polynomials are small**: for `1 ≤ p < ∞` and every order `m` there is a
 difference bound for the polynomials of degree `< r`. On `[0, 1]` the derivative `P^(m)` is
-bounded by `K ‖P‖_{L_p[0, 1/2]}` (`Interval.exists_enorm_linearMap_le_eLpNorm`), so
-`|Δ_σ^m P(y)| ≤ σ^m K ‖P‖_{L_p[0, 1/2]}` (`Interval.norm_higherDiff_polyFun_le`); the substitution
+bounded by `D ‖P‖_{L_p[0, 1/2]}` (`Interval.exists_enorm_linearMap_le_eLpNorm`), so
+`|Δ_σ^m P(y)| ≤ σ^m D ‖P‖_{L_p[0, 1/2]}` (`Interval.norm_higherDiff_polyFun_le`); the substitution
 `x = u + 2L y` rescales. -/
 theorem exists_diffBound (r m : ℕ) (hp : p ≠ ∞) : ∃ K : ℝ≥0∞, K ≠ ∞ ∧ DiffBound p r m K := by
   obtain ⟨K, hK, hKb⟩ := exists_enorm_linearMap_le_eLpNorm (p := p) r

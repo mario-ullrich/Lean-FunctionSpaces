@@ -38,7 +38,7 @@ namespace Rd
 
 /-! ### Norms on products -/
 
-/-- The sup norm of `(x, (y_i)_i) ∈ E × F^ι` is at most `‖x‖ + ∑_i ‖y_i‖`. -/
+/-- The sup norm of `(x, (y_i)_i) ∈ E × F^I` is at most `‖x‖ + ∑_i ‖y_i‖`. -/
 theorem prod_pi_norm_le_norm_fst_add_sum {E F ι : Type*} [SeminormedAddCommGroup E]
     [SeminormedAddCommGroup F] [Fintype ι] (u : E × (ι → F)) :
     ‖u‖ ≤ ‖u.1‖ + ∑ i, ‖u.2 i‖ := by
@@ -48,8 +48,8 @@ theorem prod_pi_norm_le_norm_fst_add_sum {E F ι : Type*} [SeminormedAddCommGrou
   exact (Finset.single_le_sum (f := fun i => ‖u.2 i‖) (fun i _ => norm_nonneg _)
     (Finset.mem_univ i)).trans (le_add_of_nonneg_left (norm_nonneg _))
 
-/-- `‖x‖ + ∑_i ‖y_i‖` is at most `(#ι + 1)` times the sup norm of `(x, (y_i)_i) ∈ E × F^ι`
-(Mathlib's `Pi.sum_norm_apply_le_norm`, `∑_i ‖y_i‖ ≤ #ι ‖y‖`). -/
+/-- `‖x‖ + ∑_i ‖y_i‖` is at most `(#I + 1)` times the sup norm of `(x, (y_i)_i) ∈ E × F^I`
+(Mathlib's `Pi.sum_norm_apply_le_norm`, `∑_i ‖y_i‖ ≤ #I ‖y‖`). -/
 theorem prod_pi_norm_fst_add_sum_le {E F ι : Type*} [SeminormedAddCommGroup E]
     [SeminormedAddCommGroup F] [Fintype ι] (u : E × (ι → F)) :
     ‖u.1‖ + ∑ i, ‖u.2 i‖ ≤ (Fintype.card ι + 1) * ‖u‖ := by

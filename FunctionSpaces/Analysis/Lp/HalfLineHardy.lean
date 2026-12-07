@@ -16,9 +16,9 @@ public import Mathlib.Order.SuccPred.IntervalSucc
 For `s > 1/2`, a measurable `u : ℝ → ℂ` that vanishes almost everywhere on an interval `(0, ε)`
 satisfies (`Rd.lintegral_div_rpow_le_halfLineForm`)
 
-`∫_0^1 |u(t)|² / t^(2s) dt ≤ K_s ∫_0^1 ∫_0^1 |u(t) - u(τ)|² / |t - τ|^(1+2s) dτ dt`,
+`∫_0^1 |u(t)|² / t^(2s) dt ≤ C_s ∫_0^1 ∫_0^1 |u(t) - u(τ)|² / |t - τ|^(1+2s) dτ dt`,
 
-with `K_s = 2^(2s+2) (1 - 2^(-(s-1/2)))^(-2)` (`Rd.halfLineHardyConst`), independent of `ε`. The
+with `C_s = 2^(2s+2) (1 - 2^(-(s-1/2)))^(-2)` (`Rd.halfLineHardyConst`), independent of `ε`. The
 right side is the Gagliardo form of `u` on `(0, 1]` (`Rd.halfLineForm`). The proof is dyadic and
 follows no single source:
 
@@ -220,9 +220,9 @@ namespace ENNReal
 
 /-! ### Telescoping and Hardy's inequality -/
 
-/-- **Telescoping in `[0, ∞]`**: if `m_k ≤ m_{k+1} + b_k` for all `k` and `m_k = 0` for `k ≥ K`,
+/-- **Telescoping in `[0, ∞]`**: if `m_k ≤ m_{k+1} + b_k` for all `k` and `m_k = 0` for `k ≥ J`,
 then `m_k ≤ ∑_{i ≥ 0} b_{k+i}`, since `m_k ≤ m_{k+j} + ∑_{i < j} b_{k+i}` for every `j` by
-induction, and `m_{k+K} = 0`. -/
+induction, and `m_{k+J} = 0`. -/
 theorem le_tsum_of_le_add_of_eq_zero {m b : ℕ → ℝ≥0∞} (h : ∀ k, m k ≤ m (k + 1) + b k)
     {K : ℕ} (hK : ∀ k, K ≤ k → m k = 0) (k : ℕ) : m k ≤ ∑' i, b (k + i) := by
   have hj : ∀ j, m k ≤ m (k + j) + ∑ i ∈ Finset.range j, b (k + i) := by
@@ -299,12 +299,12 @@ theorem volume_halfLineBlock (k : ℕ) :
 noncomputable def halfLineForm (s : ℝ) (u : ℝ → ℂ) : ℝ≥0∞ :=
   ∫⁻ t in Ioc (0 : ℝ) 1, ∫⁻ τ in Ioc (0 : ℝ) 1, ‖u t - u τ‖ₑ ^ 2 / ‖t - τ‖ₑ ^ (1 + 2 * s)
 
-/-- The constant `K_s = 2^(2s+2) ((1 - 2^(-(s-1/2)))⁻¹)²` of the Hardy inequality on `(0, 1]`,
+/-- The constant `C_s = 2^(2s+2) ((1 - 2^(-(s-1/2)))⁻¹)²` of the Hardy inequality on `(0, 1]`,
 `Rd.lintegral_div_rpow_le_halfLineForm`. -/
 noncomputable def halfLineHardyConst (s : ℝ) : ℝ≥0∞ :=
   2 ^ (2 * s + 2) * ((1 - (2 : ℝ≥0∞) ^ (-(s - 1 / 2)))⁻¹) ^ 2
 
-/-- The constant `K_s` is finite for `s > 1/2`. -/
+/-- The constant `C_s` is finite for `s > 1/2`. -/
 theorem halfLineHardyConst_ne_top {s : ℝ} (hs : 1 / 2 < s) : halfLineHardyConst s ≠ ∞ :=
   ENNReal.mul_ne_top (ENNReal.two_rpow_ne_top _)
     (ENNReal.pow_ne_top (ENNReal.one_sub_two_rpow_neg_inv_ne_top (by linarith)))
@@ -401,8 +401,8 @@ theorem dyadicWeight_mul_lintegral_halfLineBlock_le_add {u : ℝ → ℂ} (hu : 
 
 /-- **A fractional Hardy inequality on `(0, 1]`**: for `s > 1/2`, a measurable `u : ℝ → ℂ` and
 `ε > 0` with `u = 0` almost everywhere on `(0, ε)`,
-`∫_0^1 |u(t)|² / t^(2s) dt ≤ K_s ∫_0^1 ∫_0^1 |u(t) - u(τ)|² / |t - τ|^(1+2s) dτ dt` with
-`K_s = 2^(2s+2) (1 - 2^(-(s-1/2)))^(-2)` (`Rd.halfLineHardyConst`), independent of `ε`. With
+`∫_0^1 |u(t)|² / t^(2s) dt ≤ C_s ∫_0^1 ∫_0^1 |u(t) - u(τ)|² / |t - τ|^(1+2s) dτ dt` with
+`C_s = 2^(2s+2) (1 - 2^(-(s-1/2)))^(-2)` (`Rd.halfLineHardyConst`), independent of `ε`. With
 `m_k = 2^((k+1)/2) ‖u‖_{L_2(I_k)}` and `b_k` the normalised double integrals over `I_k × I_{k+1}`,
 `m_k ≤ m_{k+1} + b_k` (`Rd.dyadicWeight_mul_lintegral_halfLineBlock_le_add`) and `m_k = 0` once
 `I_k ⊆ (0, ε)`; Hardy's inequality (`ENNReal.tsum_sq_le_of_le_add_of_eq_zero`,

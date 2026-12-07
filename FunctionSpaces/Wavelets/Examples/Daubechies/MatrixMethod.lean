@@ -12,7 +12,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 The matrix method of Daubechies–Lagarias proves Hölder continuity of a refinable function from a
 recursion on the two halves of `[0, 1)`. This file contains the method in a scalar form, for
-functions `A, B : ℝ → E` with values in a seminormed group, and the passage from oscillation
+functions `A, B : ℝ → X` with values in a seminormed group, and the passage from oscillation
 bounds on dyadic intervals to a Hölder estimate. The file
 `FunctionSpaces.Wavelets.Examples.Daubechies.MatrixMethodD4` applies it to the scaling function
 of D4.
@@ -22,23 +22,23 @@ For `k < 2^(n+1)` and `d = ⌊k/2^n⌋ ∈ {0, 1}` the interval `I_{n+1,k}` lies
 `[d/2, (d+1)/2)`, and `x ↦ 2x - d` maps it onto `I_{n,r}` with `r = k mod 2^n`
 (`Daubechies.mem_Ico_half_of_mem_dyadic`, `Daubechies.two_mul_sub_mem_dyadic`).
 
-* **Halving recursion.** If `A` has oscillation at most `E_A` on `[0, 1)` and
+* **Halving recursion.** If `A` has oscillation at most `D_A` on `[0, 1)` and
   `‖A(x) - A(y)‖ ≤ ‖A(2x - d) - A(2y - d)‖/2` for `x, y` in the half `[d/2, (d+1)/2)`, then
-  `‖A(x) - A(y)‖ ≤ E_A/2^n` for `x, y` in one interval `I_{n,k}`
+  `‖A(x) - A(y)‖ ≤ D_A/2^n` for `x, y` in one interval `I_{n,k}`
   (`Daubechies.norm_sub_le_of_halving`).
-* **Triangular recursion.** If moreover `B` has oscillation at most `E_B` on `[0, 1)`,
+* **Triangular recursion.** If moreover `B` has oscillation at most `D_B` on `[0, 1)`,
   `‖B(x) - B(y)‖ ≤ β ‖A(2x - d) - A(2y - d)‖ + ρ ‖B(2x - d) - B(2y - d)‖` on the halves with
-  `β, ρ ≥ 0`, and `β E_A ≤ (ρ - 1/2) C`, then `‖B(x) - B(y)‖ ≤ ρ^n (E_B + C) - C/2^n` for `x, y`
+  `β, ρ ≥ 0`, and `β D_A ≤ (ρ - 1/2) C`, then `‖B(x) - B(y)‖ ≤ ρ^n (D_B + C) - C/2^n` for `x, y`
   in one interval `I_{n,k}` (`Daubechies.norm_sub_le_of_triangular`). The pair of differences
   follows a lower triangular recursion with diagonal `(1/2, ρ)`, and for `ρ > 1/2` its rate is
   `ρ^n`.
-* **Hölder estimate.** Let `f : ℝ → E` be continuous and bounded with
+* **Hölder estimate.** Let `f : ℝ → X` be continuous and bounded with
   `‖f(x + i) - f(y + i)‖ ≤ C ρ^n` for every integer `i` and all `x, y` in one interval `I_{n,k}`.
   By continuity the bound holds on the closed intervals `[k/2^n, (k+1)/2^n]`, `k ∈ ℤ`
   (`Daubechies.norm_sub_le_of_forall_Ico`, `Daubechies.norm_sub_le_of_unit_dyadic`); two points
   at distance at most `2^(-n)` lie in one closed interval or in two adjacent ones
   (`Daubechies.norm_sub_le_of_adjacent_dyadic`). For `0 ≤ ρ ≤ 2^(-a)` with `a ≥ 0`, the level `n`
-  with `2^(-(n+1)) < |x - y| ≤ 2^(-n)` gives `‖f(x) - f(y)‖ ≤ K |x - y|^a`
+  with `2^(-(n+1)) < |x - y| ≤ 2^(-n)` gives `‖f(x) - f(y)‖ ≤ C_H |x - y|^a`
   (`Daubechies.exists_holder_of_dyadic`, `Daubechies.exists_holder_of_unit_dyadic`).
 -/
 
@@ -97,11 +97,11 @@ theorem mem_Ico_zero_one_of_mem_dyadic {n k : ℕ} (hk : k < 2 ^ n) {x : ℝ}
 theorem div_two_pow_lt_two {n k : ℕ} (hk : k < 2 ^ (n + 1)) : k / 2 ^ n < 2 :=
   (Nat.div_lt_iff_lt_mul (by positivity)).2 (by rwa [pow_succ'] at hk)
 
-/-- **Dyadic descent for a halving recursion.** Let `A : ℝ → E` have oscillation at most `E_A`
+/-- **Dyadic descent for a halving recursion.** Let `A : ℝ → X` have oscillation at most `D_A`
 on `[0, 1)` and satisfy, on each half `[d/2, (d+1)/2)` (`d ∈ {0, 1}`),
 `‖A(x) - A(y)‖ ≤ ‖A(2x - d) - A(2y - d)‖ / 2`. Then for all `x, y` in one dyadic interval
 `[k/2^n, (k+1)/2^n)` of level `n` inside `[0, 1)` (that is, `k < 2^n`),
-`‖A(x) - A(y)‖ ≤ E_A / 2^n`. By induction on `n`: the doubling map `x ↦ 2x - d` sends a dyadic
+`‖A(x) - A(y)‖ ≤ D_A / 2^n`. By induction on `n`: the doubling map `x ↦ 2x - d` sends a dyadic
 interval of level `n + 1` onto one of level `n` (`Daubechies.two_mul_sub_mem_dyadic`). -/
 theorem norm_sub_le_of_halving {A : ℝ → E} {EA : ℝ}
     (hE : ∀ x ∈ Ico (0 : ℝ) 1, ∀ y ∈ Ico (0 : ℝ) 1, ‖A x - A y‖ ≤ EA)
@@ -121,14 +121,14 @@ theorem norm_sub_le_of_halving {A : ℝ → E} {EA : ℝ}
     calc ‖A x - A y‖ ≤ EA / 2 ^ n / 2 := h.trans (by gcongr)
       _ = EA / 2 ^ (n + 1) := by rw [pow_succ, div_div]
 
-/-- **Dyadic descent for a triangular recursion.** Let `A, B : ℝ → E`, where `A` satisfies the
-level bounds `‖A(x) - A(y)‖ ≤ E_A / 2^n` on the dyadic intervals of level `n` in `[0, 1)` (as
-provided by `Daubechies.norm_sub_le_of_halving`), `B` has oscillation at most `E_B` on `[0, 1)`,
+/-- **Dyadic descent for a triangular recursion.** Let `A, B : ℝ → X`, where `A` satisfies the
+level bounds `‖A(x) - A(y)‖ ≤ D_A / 2^n` on the dyadic intervals of level `n` in `[0, 1)` (as
+provided by `Daubechies.norm_sub_le_of_halving`), `B` has oscillation at most `D_B` on `[0, 1)`,
 and on each half `[d/2, (d+1)/2)`
 `‖B(x) - B(y)‖ ≤ β ‖A(2x - d) - A(2y - d)‖ + ρ ‖B(2x - d) - B(2y - d)‖`
-with `β, ρ ≥ 0`. If `C` satisfies `β E_A ≤ (ρ - 1/2) C`, then on the dyadic intervals of level
+with `β, ρ ≥ 0`. If `C` satisfies `β D_A ≤ (ρ - 1/2) C`, then on the dyadic intervals of level
 `n` in `[0, 1)`
-`‖B(x) - B(y)‖ ≤ ρ^n (E_B + C) - C / 2^n`.
+`‖B(x) - B(y)‖ ≤ ρ^n (D_B + C) - C / 2^n`.
 This is the statement that a lower triangular `2 × 2` recursion with diagonal `1/2, ρ` produces
 the rate `ρ^n` when `ρ > 1/2`; the term `- C / 2^n` makes the induction on `n` close. -/
 theorem norm_sub_le_of_triangular {A B : ℝ → E} {EA EB β ρ C : ℝ} (hβ : 0 ≤ β) (hρ : 0 ≤ ρ)
@@ -173,7 +173,7 @@ section Holder
 
 variable {E : Type*} [SeminormedAddCommGroup E]
 
-/-- **Oscillation bounds pass to the closed interval**: if `f : ℝ → E` is continuous, `a < b`,
+/-- **Oscillation bounds pass to the closed interval**: if `f : ℝ → X` is continuous, `a < b`,
 and `‖f(x) - f(y)‖ ≤ C` for all `x, y ∈ [a, b)`, then the same holds for all `x, y ∈ [a, b]`.
 The set of pairs `(x, y)` with `‖f(x) - f(y)‖ ≤ C` is closed and contains `[a, b) × [a, b)`,
 hence its closure `[a, b] × [a, b]` (Mathlib's `closure_prod_eq`, `closure_Ico`). -/
@@ -187,7 +187,7 @@ theorem norm_sub_le_of_forall_Ico {f : ℝ → E} (hf : Continuous f) {a b C : �
   rw [closure_prod_eq, closure_Ico hab.ne] at hsub
   exact fun x hx y hy => hsub (mk_mem_prod hx hy)
 
-/-- **From the dyadic intervals of `[0, 1)` to those of `ℝ`**: let `f : ℝ → E` be continuous,
+/-- **From the dyadic intervals of `[0, 1)` to those of `ℝ`**: let `f : ℝ → X` be continuous,
 `n ∈ ℕ`, and suppose that `‖f(x + i) - f(y + i)‖ ≤ C` for every integer `i` and all `x, y` in
 one dyadic interval `[k/2^n, (k+1)/2^n)` with `0 ≤ k < 2^n`. Then `‖f(x) - f(y)‖ ≤ C` for all
 `x, y` in one closed dyadic interval `[k/2^n, (k+1)/2^n]`, `k ∈ ℤ`. Write `k = 2^n q + r` with
@@ -286,11 +286,11 @@ theorem pow_le_two_rpow_mul_rpow {ρ a t : ℝ} {n : ℕ} (hρ0 : 0 ≤ ρ) (hρ
     _ ≤ (2 * t) ^ a := Real.rpow_le_rpow (by positivity) hle ha
     _ = 2 ^ a * t ^ a := Real.mul_rpow (by norm_num) (by linarith [ht, one_div_pos.2 h2])
 
-/-- **Hölder continuity from dyadic oscillation bounds**: let `f : ℝ → E` be bounded,
+/-- **Hölder continuity from dyadic oscillation bounds**: let `f : ℝ → X` be bounded,
 `‖f(x)‖ ≤ M`, and suppose that `‖f(x) - f(y)‖ ≤ C ρ^n` whenever `x, y` lie in one closed dyadic
 interval `[k/2^n, (k+1)/2^n]` (`n ∈ ℕ`, `k ∈ ℤ`), where `C ≥ 0`, `0 ≤ ρ ≤ 2^(-a)` and `a ≥ 0`.
-Then `f` is Hölder continuous with exponent `a`: there is `K` with
-`‖f(x) - f(y)‖ ≤ K |x - y|^a` for all `x, y ∈ ℝ`. For `0 < |x - y| ≤ 1` choose `n` with
+Then `f` is Hölder continuous with exponent `a`: there is `C_H` with
+`‖f(x) - f(y)‖ ≤ C_H |x - y|^a` for all `x, y ∈ ℝ`. For `0 < |x - y| ≤ 1` choose `n` with
 `2^(-(n+1)) < |x - y| ≤ 2^(-n)` (`Daubechies.exists_dyadic_level`); then
 `‖f(x) - f(y)‖ ≤ 2 C ρ^n ≤ 2 C 2^a |x - y|^a` (`Daubechies.norm_sub_le_of_adjacent_dyadic`,
 `Daubechies.pow_le_two_rpow_mul_rpow`). For `|x - y| > 1`,
@@ -325,11 +325,11 @@ theorem exists_holder_of_dyadic {f : ℝ → E} {M C ρ a : ℝ} (hM : ∀ x, �
           nlinarith [mul_nonneg (add_nonneg hK1 (by linarith : (0 : ℝ) ≤ 2 * M))
             (sub_nonneg.2 ht)]
 
-/-- **Hölder continuity from dyadic bounds on the unit interval**: let `f : ℝ → E` be continuous
+/-- **Hölder continuity from dyadic bounds on the unit interval**: let `f : ℝ → X` be continuous
 and bounded, `‖f(x)‖ ≤ M`, let `C ≥ 0`, `0 ≤ ρ ≤ 2^(-a)` and `a ≥ 0`, and suppose that
 `‖f(x + i) - f(y + i)‖ ≤ C ρ^n` for every `n ∈ ℕ`, every integer `i` and all `x, y` in one dyadic
-interval `[k/2^n, (k+1)/2^n)` with `0 ≤ k < 2^n`. Then there is `K` with
-`‖f(x) - f(y)‖ ≤ K |x - y|^a` for all `x, y ∈ ℝ` (`Daubechies.norm_sub_le_of_unit_dyadic`,
+interval `[k/2^n, (k+1)/2^n)` with `0 ≤ k < 2^n`. Then there is `C_H` with
+`‖f(x) - f(y)‖ ≤ C_H |x - y|^a` for all `x, y ∈ ℝ` (`Daubechies.norm_sub_le_of_unit_dyadic`,
 `Daubechies.exists_holder_of_dyadic`). -/
 theorem exists_holder_of_unit_dyadic {f : ℝ → E} (hf : Continuous f) {M C ρ a : ℝ}
     (hM : ∀ x, ‖f x‖ ≤ M) (hC : 0 ≤ C) (hρ0 : 0 ≤ ρ) (hρ : ρ ≤ 2 ^ (-a)) (ha : 0 ≤ a)

@@ -20,15 +20,15 @@ polynomials of level `< n`, the scheme of the basis in `L_p`.
 
 * **Jackson's inequality** `E_n(J_r g)_p ≤ C n^(-r) ‖g‖_p`
   (`ContinuousSpectralBasis.KernelBound.exists_jacksonBound_spectralBesselPotential`). For
-  `K ≥ 1`, `J_r - T_{η,K} J_r = ∑_{k ≥ K + 1} 2^(-kr) T_{h_r,k}` in operator norm
+  `N ≥ 1`, `J_r - T_{η,N} J_r = ∑_{k ≥ N + 1} 2^(-kr) T_{h_r,k}` in operator norm
   (`ContinuousSpectralBasis.KernelBound.hasSum_sub_multiplier_comp_spectralBesselPotential`), so
-  `‖J_r - T_{η,K} J_r‖ ≤ C 2^(-Kr)`, and `T_{η,K} J_r g` is a diffusion polynomial of level
-  `< n` for every `n > c (2^(K+1) + 1)`.
+  `‖J_r - T_{η,N} J_r‖ ≤ C 2^(-Nr)`, and `T_{η,N} J_r g` is a diffusion polynomial of level
+  `< n` for every `n > c (2^(N+1) + 1)`.
 * **Bernstein's inequality**: every `a ∈ S_n` is `J_r y` with `‖y‖_p ≤ C n^r ‖a‖_p`
   (`ContinuousSpectralBasis.KernelBound.exists_liftBound_spectralBesselPotential`). The partial
-  inverse `P_K = T_{g_0,0} + ∑_{k=2}^{K+1} 2^(kr) T_{g_r,k}`
-  (`ContinuousSpectralBasis.spectralBesselPartialInv`) has norm `≤ C 2^(Kr)` and inverts `J_r` on
-  the elements without coefficients at frequencies above `2^(K+1)`; diffusion polynomials of level
+  inverse `P_N = T_{g_0,0} + ∑_{k=2}^{N+1} 2^(kr) T_{g_r,k}`
+  (`ContinuousSpectralBasis.spectralBesselPartialInv`) has norm `≤ C 2^(Nr)` and inverts `J_r` on
+  the elements without coefficients at frequencies above `2^(N+1)`; diffusion polynomials of level
   `< n` have no coefficients of level `≥ n`
   (`ContinuousSpectralBasis.spectralCoeff_eq_zero_of_mem_basisScheme`).
 * **The Sobolev space `J_r(L_p)`**: `L_p` with the embedding `J_r` is a Sobolev space of order `r`
@@ -68,11 +68,11 @@ variable {ι : Type*} {μ : Measure M} [IsFiniteMeasure μ] {B : ContinuousSpect
 
 /-! ### Jackson's inequality -/
 
-/-- **Jackson's identity**: under the kernel bound, for `r > 0` and `K ≥ 1`,
-`J_r - T_{η,K} J_r = ∑_{k ≥ K + 1} 2^(-kr) T_{h_r,k}` in the operator norm of `L_p`. Both sides
-multiply the coefficient of index `i` by `(1 - η(ν_i²/4^K)) w_r(ν_i²)`: the dyadic bumps from the
-scale `K + 1` on sum to `1 - η(·/4^K)` (`ContinuousSpectralBasis.hasSum_dyadicBump`), and
-`w_r(u) = |u|^(-r/2)` where `η(u/4^K) ≠ 1`
+/-- **Jackson's identity**: under the kernel bound, for `r > 0` and `N ≥ 1`,
+`J_r - T_{η,N} J_r = ∑_{k ≥ N + 1} 2^(-kr) T_{h_r,k}` in the operator norm of `L_p`. Both sides
+multiply the coefficient of index `i` by `(1 - η(ν_i²/4^N)) w_r(ν_i²)`: the dyadic bumps from the
+scale `N + 1` on sum to `1 - η(·/4^N)` (`ContinuousSpectralBasis.hasSum_dyadicBump`), and
+`w_r(u) = |u|^(-r/2)` where `η(u/4^N) ≠ 1`
 (`ContinuousSpectralBasis.one_sub_spectralCutoff_mul_potentialWeight`). -/
 theorem KernelBound.hasSum_sub_multiplier_comp_spectralBesselPotential (hK : B.KernelBound ν)
     (hν : B.FrequencyBound ν c) {r : ℝ} (hr : 0 < r) {K : ℕ} (hK1 : 1 ≤ K) :
@@ -111,10 +111,10 @@ theorem KernelBound.hasSum_sub_multiplier_comp_spectralBesselPotential (hK : B.K
   ring
 
 /-- **The tail of the potential**: under the kernel bound and for `r > 0` there is `C ≥ 0` with
-`‖J_r - T_{η,K} J_r‖_{L_p → L_p} ≤ C 2^(-Kr)` for every `K ≥ 1`. By Jackson's identity
+`‖J_r - T_{η,N} J_r‖_{L_p → L_p} ≤ C 2^(-Nr)` for every `N ≥ 1`. By Jackson's identity
 (`ContinuousSpectralBasis.KernelBound.hasSum_sub_multiplier_comp_spectralBesselPotential`) and the
 uniform bound `‖T_{h_r,k}‖ ≤ C_0`, the norm is at most the geometric tail
-`∑_{k ≥ K + 1} 2^(-kr) C_0 = 2^(-Kr) 2^(-r) (1 - 2^(-r))⁻¹ C_0`. -/
+`∑_{k ≥ N + 1} 2^(-kr) C_0 = 2^(-Nr) 2^(-r) (1 - 2^(-r))⁻¹ C_0`. -/
 theorem KernelBound.exists_norm_sub_multiplier_comp_spectralBesselPotential_le
     (hK : B.KernelBound ν)
     (hν : B.FrequencyBound ν c) {r : ℝ} (hr : 0 < r) :
@@ -145,10 +145,10 @@ theorem KernelBound.exists_norm_sub_multiplier_comp_spectralBesselPotential_le
 
 /-- **Jackson's inequality for the Bessel potential**: under the kernel bound and for `r > 0`
 there is `C ≥ 0` with `E_n(J_r g)_p ≤ C n^(-r) ‖g‖_p` for every `g ∈ L_p` and `n ≥ 1`, for the
-error of best approximation by diffusion polynomials of level `< n`. For `n ≥ 8c` choose `K` with
-`2^K ≤ n/(8c) < 2^(K+1)`; then `T_{η,K+1} J_r g` has level `< n`
+error of best approximation by diffusion polynomials of level `< n`. For `n ≥ 8c` choose `N` with
+`2^N ≤ n/(8c) < 2^(N+1)`; then `T_{η,N+1} J_r g` has level `< n`
 (`ContinuousSpectralBasis.multiplier_spectralCutoff_mem_basisScheme`), and
-`‖J_r g - T_{η,K+1} J_r g‖_p ≤ C' 2^(-(K+1)r) ‖g‖_p ≤ C' (8c)^r n^(-r) ‖g‖_p`
+`‖J_r g - T_{η,N+1} J_r g‖_p ≤ C' 2^(-(N+1)r) ‖g‖_p ≤ C' (8c)^r n^(-r) ‖g‖_p`
 (`ContinuousSpectralBasis.KernelBound.exists_norm_sub_multiplier_comp_spectralBesselPotential_le`).
 For `n < 8c`,
 `E_n(J_r g)_p ≤ ‖J_r‖ ‖g‖_p` and `(8c)^r n^(-r) ≥ 1`. This is Jackson's inequality of
@@ -209,10 +209,10 @@ theorem KernelBound.exists_jacksonBound_spectralBesselPotential (hK : B.KernelBo
 /-! ### Bernstein's inequality -/
 
 variable (B ν) in
-/-- The **partial inverse of the Bessel potential** of order `r` at the scale `K`:
-`P_K = T_{g_0,0} + ∑_{k=2}^{K+1} 2^(kr) T_{g_r,k}` on `L_p`, with the fixed multipliers `g_0`
+/-- The **partial inverse of the Bessel potential** of order `r` at the scale `N`:
+`P_N = T_{g_0,0} + ∑_{k=2}^{N+1} 2^(kr) T_{g_r,k}` on `L_p`, with the fixed multipliers `g_0`
 (`ContinuousSpectralBasis.lowInvWeight`) and `g_r = ψ_{r/2}` (`ContinuousSpectralBasis.rpowBump`).
-It multiplies the coefficients of the frequencies `ν_i ≤ 2^(K+1)` by `w_r(ν_i²)⁻¹`
+It multiplies the coefficients of the frequencies `ν_i ≤ 2^(N+1)` by `w_r(ν_i²)⁻¹`
 (`ContinuousSpectralBasis.inv_potentialWeight_eq_sum`), so it inverts `J_r` on the elements whose
 coefficients vanish at the higher frequencies
 (`ContinuousSpectralBasis.KernelBound.spectralBesselPotential_spectralBesselPartialInv`). -/
@@ -221,7 +221,7 @@ noncomputable def spectralBesselPartialInv (r : ℝ) (K : ℕ) : Lp ℂ p μ →
     (((2 : ℝ) ^ (((k + 2 : ℕ) : ℝ) * r) : ℝ) : ℂ) • B.multiplier ν (rpowBump (r / 2)) (k + 2)
 
 /-- **Coefficients of the partial inverse**:
-`⟨ẽ_i, P_K a⟩ = (g_0(ν_i²) + ∑_{k=2}^{K+1} 2^(kr) g_r(ν_i²/4^k)) ⟨ẽ_i, a⟩`, since each multiplier
+`⟨ẽ_i, P_N a⟩ = (g_0(ν_i²) + ∑_{k=2}^{N+1} 2^(kr) g_r(ν_i²/4^k)) ⟨ẽ_i, a⟩`, since each multiplier
 multiplies the coefficients (`ContinuousSpectralBasis.spectralCoeff_multiplier`). -/
 theorem spectralCoeff_spectralBesselPartialInv (hν : B.FrequencyBound ν c) (r : ℝ) (K : ℕ)
     (i : ι) (a : Lp ℂ p μ) :
@@ -237,8 +237,8 @@ theorem spectralCoeff_spectralBesselPartialInv (hν : B.FrequencyBound ν c) (r 
   exact congrArg _ (Finset.sum_congr rfl fun k _ => by ring)
 
 /-- **The partial inverse inverts the potential on band-limited elements**: under the kernel bound
-and for `r > 0`, if `⟨ẽ_i, a⟩ = 0` for every `i` with `ν_i² > 4^(K+1)`, then `J_r P_K a = a`. Both
-sides have the same coefficients: for `ν_i² ≤ 4^(K+1)` the factor of `P_K` is `w_r(ν_i²)⁻¹`
+and for `r > 0`, if `⟨ẽ_i, a⟩ = 0` for every `i` with `ν_i² > 4^(N+1)`, then `J_r P_N a = a`. Both
+sides have the same coefficients: for `ν_i² ≤ 4^(N+1)` the factor of `P_N` is `w_r(ν_i²)⁻¹`
 (`ContinuousSpectralBasis.inv_potentialWeight_eq_sum`), and the other coefficients vanish. -/
 theorem KernelBound.spectralBesselPotential_spectralBesselPartialInv (hK : B.KernelBound ν)
     (hν : B.FrequencyBound ν c) {r : ℝ} (hr : 0 < r) {K : ℕ} {a : Lp ℂ p μ}
@@ -254,8 +254,8 @@ theorem KernelBound.spectralBesselPotential_spectralBesselPartialInv (hK : B.Ker
   · rw [ha i hlt, mul_zero, mul_zero]
 
 /-- **Norm of the partial inverse**: under the kernel bound and for `r > 0` there is `C ≥ 0` with
-`‖P_K‖_{L_p → L_p} ≤ C 2^(Kr)` for every `K`. With `‖T_{g_0,0}‖ ≤ C_0` and `‖T_{g_r,k}‖ ≤ C_1`,
-`‖P_K‖ ≤ C_0 + C_1 ∑_{k=2}^{K+1} 2^(kr) ≤ (C_0 + C_1 4^r (2^r - 1)⁻¹) 2^(Kr)`, a geometric sum. -/
+`‖P_N‖_{L_p → L_p} ≤ C 2^(Nr)` for every `N`. With `‖T_{g_0,0}‖ ≤ C_0` and `‖T_{g_r,k}‖ ≤ C_1`,
+`‖P_N‖ ≤ C_0 + C_1 ∑_{k=2}^{N+1} 2^(kr) ≤ (C_0 + C_1 4^r (2^r - 1)⁻¹) 2^(Nr)`, a geometric sum. -/
 theorem KernelBound.exists_norm_spectralBesselPartialInv_le (hK : B.KernelBound ν)
     (hν : B.FrequencyBound ν c) {r : ℝ} (hr : 0 < r) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ K : ℕ,
@@ -295,10 +295,10 @@ theorem KernelBound.exists_norm_spectralBesselPartialInv_le (hK : B.KernelBound 
 
 /-- **Bernstein's inequality for the Bessel potential**: under the kernel bound and for `r > 0`
 there is `C ≥ 0` such that every diffusion polynomial `a ∈ L_p` of level `< n`, `n ≥ 1`, is
-`J_r y` with `‖y‖_p ≤ C n^r ‖a‖_p`. Choose `K` with `2^K ≤ c n < 2^(K+1)` and `y = P_K a`: a level
-`< n` has frequency `ν_i ≤ c n < 2^(K+1)`, so the coefficients of `a` vanish above `4^(K+1)`
+`J_r y` with `‖y‖_p ≤ C n^r ‖a‖_p`. Choose `N` with `2^N ≤ c n < 2^(N+1)` and `y = P_N a`: a level
+`< n` has frequency `ν_i ≤ c n < 2^(N+1)`, so the coefficients of `a` vanish above `4^(N+1)`
 (`ContinuousSpectralBasis.spectralCoeff_eq_zero_of_mem_basisScheme`), `J_r y = a`, and
-`‖y‖_p ≤ C' 2^(Kr) ‖a‖_p ≤ C' c^r n^r ‖a‖_p`
+`‖y‖_p ≤ C' 2^(Nr) ‖a‖_p ≤ C' c^r n^r ‖a‖_p`
 (`ContinuousSpectralBasis.KernelBound.exists_norm_spectralBesselPartialInv_le`). -/
 theorem KernelBound.exists_liftBound_spectralBesselPotential (hK : B.KernelBound ν)
     (hν : B.FrequencyBound ν c) {r : ℝ} (hr : 0 < r) :

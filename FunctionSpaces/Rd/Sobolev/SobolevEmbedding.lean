@@ -25,20 +25,20 @@ Let `V` have dimension `n`, `1 ≤ p < ∞` and `α(n, p, r) = n (1/p - 1/r)` fo
   is continuous (`Rd.continuous_blockFun`).
 * **The Nikolskii inequality for blocks** (`Rd.enorm_blockFun_le_nikolskii`,
   `Rd.eLpNorm_blockFun_le_nikolskii`): the block is band-limited, `Θ_j ⋆ (ψ_j ⋆ f) = ψ_j ⋆ f`,
-  so `|(ψ_j ⋆ f)(x)| ≤ N_p 2^(jn/p) ‖ψ_j ⋆ f‖_p` at every point, and interpolation
+  so `|(ψ_j ⋆ f)(x)| ≤ Λ_p 2^(jn/p) ‖ψ_j ⋆ f‖_p` at every point, and interpolation
   (`MeasureTheory.eLpNorm_le_of_eLpNorm_top_le`) gives
-  `‖ψ_j ⋆ f‖_r ≤ N_p^(1-p/r) 2^(j α(n,p,r)) ‖ψ_j ⋆ f‖_p` (`Rd.nikolskiiBlockConst`).
+  `‖ψ_j ⋆ f‖_r ≤ Λ_p^(1-p/r) 2^(j α(n,p,r)) ‖ψ_j ⋆ f‖_p` (`Rd.nikolskiiBlockConst`).
 * **Besov into `L_r`** (`Rd.exists_memLp_ae_eq_of_memApprox`): for `1 ≤ q ≤ ∞` and
   `s > α(n, p, r)` every `f ∈ B^s_{p,q}` has a representative `g ∈ L_r` with
-  `‖g‖_r ≤ K ‖(2^(js) ‖ψ_j ⋆ f‖_p)_j‖_{ℓ_q}` (`Rd.besovEmbeddingConst`); the series of the blocks
+  `‖g‖_r ≤ C̃ ‖(2^(js) ‖ψ_j ⋆ f‖_p)_j‖_{ℓ_q}` (`Rd.besovEmbeddingConst`); the series of the blocks
   converges absolutely in `L_r` and almost everywhere to `f` (`Rd.ae_hasSum_blockFun`).
 * **Besov into bounded continuous functions** (`Rd.exists_boundedContinuous_ae_eq_of_memApprox`):
   for `1 ≤ q ≤ ∞` and `s > n/p` the series of the blocks converges uniformly to a bounded
-  continuous representative `a` of `f` with `sup |a| ≤ K ‖(2^(js) ‖ψ_j ⋆ f‖_p)_j‖_{ℓ_q}`.
+  continuous representative `a` of `f` with `sup |a| ≤ C̃ ‖(2^(js) ‖ψ_j ⋆ f‖_p)_j‖_{ℓ_q}`.
 * **Sobolev embeddings** (`Rd.exists_memLp_ae_eq_of_hasWeakLineDeriv`,
   `Rd.exists_boundedContinuous_ae_eq_of_hasWeakLineDeriv`, `Rd.exists_memLp_ae_eq_of_memSobolevW`,
   `Rd.exists_boundedContinuous_ae_eq_of_memSobolevW`): for `n ≥ 1` and `1 < p < ∞`, the bound
-  `‖f‖_{F^m_{p,2}} ≤ ‖Φ‖_1 ‖f‖_p + 2^m ∑_α K_α ‖∂^α f‖_p` bounds the Littlewood–Paley quasi-norm
+  `‖f‖_{F^m_{p,2}} ≤ ‖Φ‖_1 ‖f‖_p + 2^m ∑_α C̃_α ‖∂^α f‖_p` bounds the Littlewood–Paley quasi-norm
   of `B^m_{p,max(p,2)}`, which gives `W^m_p ↪ L_r` for `m > n(1/p - 1/r)` and `W^m_p ↪ C_b` for
   `m > n/p`, with named constants, formulas in norms and Schwartz seminorms of fixed kernels
   that are proved finite. The critical case `1/r = 1/p - m/n` with `r < ∞` (Sobolev's
@@ -62,9 +62,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 /-! ### Convolutions with integrable bounded kernels are continuous -/
 
 /-- **The convolution integrand of an integrable bounded kernel and an `L_p` function is
-integrable**: for `1 ≤ p ≤ ∞`, an integrable `K` with `|K| ≤ B < ∞`, `f ∈ L_p(V)` and every `x`,
-`y ↦ K(y) f(x - y)` is integrable, by Hölder's inequality (Mathlib's `MemLp.integrable_mul`) with
-`K ∈ L_{p'}`, since `K ∈ L_1 ∩ L_∞` (`MeasureTheory.MemLp.mono_exponent_of_enorm_le`). -/
+integrable**: for `1 ≤ p ≤ ∞`, an integrable `κ` with `|κ| ≤ B < ∞`, `f ∈ L_p(V)` and every `x`,
+`y ↦ κ(y) f(x - y)` is integrable, by Hölder's inequality (Mathlib's `MemLp.integrable_mul`) with
+`κ ∈ L_{p'}`, since `κ ∈ L_1 ∩ L_∞` (`MeasureTheory.MemLp.mono_exponent_of_enorm_le`). -/
 theorem integrable_mul_sub_of_enorm_le {p : ℝ≥0∞} (hp1 : 1 ≤ p) {K : V → ℂ} (hK : Integrable K)
     {B : ℝ≥0∞} (hB : ∀ y, ‖K y‖ₑ ≤ B) (hBtop : B ≠ ∞) {f : V → ℂ} (hf : MemLp f p volume)
     (x : V) : Integrable (fun y => K y * f (x - y)) volume := by
@@ -78,8 +78,8 @@ theorem integrable_mul_sub_of_enorm_le {p : ℝ≥0∞} (hp1 : 1 ≤ p) {K : V �
   exact hK'.integrable_mul hfx
 
 /-- **Convolution with an integrable bounded kernel respects differences at every point** on
-`L_p`: `(K ⋆ f)(x) - (K ⋆ g)(x) = (K ⋆ (f - g))(x)` for `1 ≤ p ≤ ∞`, an integrable `K` with
-`|K| ≤ B < ∞` and `f, g ∈ L_p(V)`. -/
+`L_p`: `(κ ⋆ f)(x) - (κ ⋆ g)(x) = (κ ⋆ (f - g))(x)` for `1 ≤ p ≤ ∞`, an integrable `κ` with
+`|κ| ≤ B < ∞` and `f, g ∈ L_p(V)`. -/
 theorem conv_sub_apply_of_enorm_le {p : ℝ≥0∞} (hp1 : 1 ≤ p) {K : V → ℂ} (hK : Integrable K)
     {B : ℝ≥0∞} (hB : ∀ y, ‖K y‖ₑ ≤ B) (hBtop : B ≠ ∞) {f g : V → ℂ}
     (hf : MemLp f p volume) (hg : MemLp g p volume) (x : V) :
@@ -92,12 +92,12 @@ theorem conv_sub_apply_of_enorm_le {p : ℝ≥0∞} (hp1 : 1 ≤ p) {K : V → �
   simp [mul_sub]
 
 /-- **Convolutions of integrable bounded kernels with `L_p` functions are continuous**, for
-`1 ≤ p < ∞`, an integrable `K` with `|K| ≤ B < ∞` and `f ∈ L_p(V)`. Continuous functions of
+`1 ≤ p < ∞`, an integrable `κ` with `|κ| ≤ B < ∞` and `f ∈ L_p(V)`. Continuous functions of
 compact support `g_k` approximate `f` in `L_p` (Mathlib's
-`MemLp.exists_hasCompactSupport_eLpNorm_sub_le`), each `K ⋆ g_k` is continuous (Mathlib's
+`MemLp.exists_hasCompactSupport_eLpNorm_sub_le`), each `κ ⋆ g_k` is continuous (Mathlib's
 `HasCompactSupport.continuous_convolution_right`), and the pointwise bound
-`|(K ⋆ (f - g_k))(x)| ≤ ‖K‖_1^(1-1/p) B^(1/p) ‖f - g_k‖_p` (`Rd.enorm_conv_le_of_enorm_le`) makes
-the convergence `K ⋆ g_k → K ⋆ f` uniform. -/
+`|(κ ⋆ (f - g_k))(x)| ≤ ‖κ‖_1^(1-1/p) B^(1/p) ‖f - g_k‖_p` (`Rd.enorm_conv_le_of_enorm_le`) makes
+the convergence `κ ⋆ g_k → κ ⋆ f` uniform. -/
 theorem continuous_conv_of_enorm_le {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) {K : V → ℂ}
     (hK : Integrable K) {B : ℝ≥0∞} (hB : ∀ y, ‖K y‖ₑ ≤ B) (hBtop : B ≠ ∞) {f : V → ℂ}
     (hf : MemLp f p volume) : Continuous (conv K f volume) := by
@@ -164,13 +164,13 @@ theorem iSup_enorm_bandKernel_lt_top : (⨆ y, ‖bandKernel (V := V) y‖ₑ) <
   iSup_enorm_lt_top_of_bddAbove bddAbove_bandKernel
 
 variable (V) in
-/-- The **Nikolskii constant** `N_p = ‖Θ‖_1^(1-1/p) (sup |Θ|)^(1/p)` of the blocks, built from the
+/-- The **Nikolskii constant** `Λ_p = ‖Θ‖_1^(1-1/p) (sup |Θ|)^(1/p)` of the blocks, built from the
 band-limiting kernel `Θ`. -/
 noncomputable def nikolskiiBlockConst (p : ℝ≥0∞) : ℝ≥0∞ :=
   eLpNorm (bandKernel (V := V)) 1 volume ^ (1 - 1 / p.toReal) *
     (⨆ y, ‖bandKernel (V := V) y‖ₑ) ^ (1 / p.toReal)
 
-/-- The Nikolskii constant `N_p` is finite for `p ≥ 1`. -/
+/-- The Nikolskii constant `Λ_p` is finite for `p ≥ 1`. -/
 theorem nikolskiiBlockConst_ne_top : nikolskiiBlockConst V p ≠ ∞ :=
   ENNReal.mul_ne_top (ENNReal.rpow_ne_top_of_nonneg (one_sub_one_div_toReal_nonneg Fact.out)
       eLpNorm_bandKernel_ne_top)
@@ -200,7 +200,7 @@ theorem conv_dilatedBandKernel_blockFun (hp : p ≠ ∞) (j : ℕ) (f : Lp ℂ p
   exact continuous_conv_schwartz Fact.out hp _ (memLp_blockFun hp j f)
 
 /-- **The Nikolskii inequality for blocks at every point**: for `1 ≤ p < ∞`, `f ∈ L_p(V)` and
-every `x`, `|(ψ_j ⋆ f)(x)| ≤ N_p 2^(jn/p) ‖ψ_j ⋆ f‖_p`. The block is `Θ_j ⋆ (ψ_j ⋆ f)`
+every `x`, `|(ψ_j ⋆ f)(x)| ≤ Λ_p 2^(jn/p) ‖ψ_j ⋆ f‖_p`. The block is `Θ_j ⋆ (ψ_j ⋆ f)`
 (`Rd.conv_dilatedBandKernel_blockFun`), and the pointwise bound of convolutions with
 `‖Θ_j‖_1 = ‖Θ‖_1` and `|Θ_j| ≤ 2^(jn) sup |Θ|` gives the factor `2^(jn/p)`
 (`ENNReal.two_pow_rpow_eq_dyadicWeight`). -/
@@ -221,7 +221,7 @@ theorem enorm_blockFun_le_nikolskii (hp : p ≠ ∞) (j : ℕ) (f : Lp ℂ p (vo
         ring
 
 /-- **The Nikolskii inequality for blocks**: for `1 ≤ p ≤ r ≤ ∞`, `p < ∞` and `f ∈ L_p(V)`,
-`‖ψ_j ⋆ f‖_r ≤ N_p^(1-p/r) 2^(j α) ‖ψ_j ⋆ f‖_p` with `α = n(1/p - 1/r)`. The pointwise bound
+`‖ψ_j ⋆ f‖_r ≤ Λ_p^(1-p/r) 2^(j α) ‖ψ_j ⋆ f‖_p` with `α = n(1/p - 1/r)`. The pointwise bound
 `Rd.enorm_blockFun_le_nikolskii` bounds `‖ψ_j ⋆ f‖_∞`, and
 `MeasureTheory.eLpNorm_le_of_eLpNorm_top_le` passes to `L_r` with the exponent
 `(n/p)(1 - p/r) = α` (`nikolskiiExponent_eq_mul_one_sub_div`). -/
@@ -270,7 +270,7 @@ theorem ae_hasSum_blockFun (hp : p ≠ ∞) {s : ℝ} (hs : 0 < s) {q : ℝ≥0�
 
 variable (V) in
 /-- The **constant of the Besov embedding** into `L_r`,
-`K_{V,p,r,s} = N_p^(1-p/r) (1 - 2^(-(s - α)))⁻¹` with `α = n(1/p - 1/r)`. -/
+`C̃_{V,p,r,s} = Λ_p^(1-p/r) (1 - 2^(-(s - α)))⁻¹` with `α = n(1/p - 1/r)`. -/
 noncomputable def besovEmbeddingConst (p r : ℝ≥0∞) (s : ℝ) : ℝ≥0∞ :=
   nikolskiiBlockConst V p ^ (1 - p.toReal / r.toReal) *
     (1 - (2 : ℝ≥0∞) ^ (-(s - nikolskiiExponent (finrank ℝ V) p r)))⁻¹
@@ -283,7 +283,7 @@ theorem besovEmbeddingConst_ne_top {r : ℝ≥0∞} (hpr : p ≤ r) {s : ℝ}
 
 /-- **The Nikolskii bounds are summable**: for `1 ≤ p < ∞`, every `r`, `s ∈ ℝ`, `1 ≤ q ≤ ∞` and
 `f ∈ L_p(V)`,
-`∑_j N_p^(1-p/r) 2^(jα) ‖ψ_j ⋆ f‖_p ≤ K_{V,p,r,s} ‖(2^(js) ‖Δ_j f‖_p)_j‖_{ℓ_q}`, since the weights
+`∑_j Λ_p^(1-p/r) 2^(jα) ‖ψ_j ⋆ f‖_p ≤ C̃_{V,p,r,s} ‖(2^(js) ‖Δ_j f‖_p)_j‖_{ℓ_q}`, since the weights
 `2^(-j(s-α))` absorb the `ℓ_q` norm (`ENNReal.tsum_le_lqNorm_dyadicWeight`). -/
 theorem tsum_nikolskii_le (hp : p ≠ ∞) {r : ℝ≥0∞} (s : ℝ) {q : ℝ≥0∞} (hq : 1 ≤ q)
     (f : Lp ℂ p (volume : Measure V)) :
@@ -311,7 +311,7 @@ theorem tsum_nikolskii_le (hp : p ≠ ∞) {r : ℝ≥0∞} (s : ℝ) {q : ℝ�
 
 /-- **The `L_r` norms of the blocks are summable**: for `1 ≤ p ≤ r ≤ ∞`, `p < ∞`, `s ∈ ℝ`,
 `1 ≤ q ≤ ∞` and `f ∈ L_p(V)`,
-`∑_j ‖ψ_j ⋆ f‖_r ≤ K_{V,p,r,s} ‖(2^(js) ‖Δ_j f‖_p)_j‖_{ℓ_q}` (the Nikolskii inequality for
+`∑_j ‖ψ_j ⋆ f‖_r ≤ C̃_{V,p,r,s} ‖(2^(js) ‖Δ_j f‖_p)_j‖_{ℓ_q}` (the Nikolskii inequality for
 blocks and `Rd.tsum_nikolskii_le`). -/
 theorem tsum_eLpNorm_blockFun_le (hp : p ≠ ∞) {r : ℝ≥0∞} (hpr : p ≤ r) (s : ℝ) {q : ℝ≥0∞}
     (hq : 1 ≤ q) (f : Lp ℂ p (volume : Measure V)) :
@@ -323,7 +323,7 @@ theorem tsum_eLpNorm_blockFun_le (hp : p ≠ ∞) {r : ℝ≥0∞} (hpr : p ≤ 
 /-- **The Besov embedding into `L_r`**: for `1 ≤ p ≤ r ≤ ∞`, `p < ∞`,
 `s > α = n(1/p - 1/r)`, `1 ≤ q ≤ ∞` and `f ∈ B^s_{p,q}` (band-limited approximation in `L_p`),
 there is `g ∈ L_r(V)` with `g = f` almost everywhere and
-`‖g‖_r ≤ K_{V,p,r,s} ‖(2^(js) ‖Δ_j f‖_p)_j‖_{ℓ_q}`. The blocks lie in `L_r`, their series
+`‖g‖_r ≤ C̃_{V,p,r,s} ‖(2^(js) ‖Δ_j f‖_p)_j‖_{ℓ_q}`. The blocks lie in `L_r`, their series
 converges absolutely in `L_r` (`Rd.tsum_eLpNorm_blockFun_le`), its sum `g` is the almost
 everywhere limit of the series (Mathlib's `MeasureTheory.Lp.hasSum_coeFn_tsum`), and so is `f`
 (`Rd.ae_hasSum_blockFun`). -/
@@ -353,7 +353,7 @@ theorem exists_memLp_ae_eq_of_memApprox (hp : p ≠ ∞) {r : ℝ≥0∞} (hpr :
 /-- **The Besov embedding into bounded continuous functions**: for `1 ≤ p < ∞`, `s > n/p`,
 `1 ≤ q ≤ ∞` and `f ∈ B^s_{p,q}` (band-limited approximation in `L_p`), there is a bounded
 continuous function `a` with `a = f` almost everywhere and
-`sup |a| ≤ K_{V,p,∞,s} ‖(2^(js) ‖Δ_j f‖_p)_j‖_{ℓ_q}`. The blocks are continuous
+`sup |a| ≤ C̃_{V,p,∞,s} ‖(2^(js) ‖Δ_j f‖_p)_j‖_{ℓ_q}`. The blocks are continuous
 (`Rd.continuous_blockFun`) and bounded at every point by the summable Nikolskii bounds
 (`Rd.enorm_blockFun_le_nikolskii`, `Rd.tsum_nikolskii_le`), so their series converges uniformly
 to a continuous function (Mathlib's `continuous_tsum`), which is `f` almost everywhere
@@ -399,7 +399,7 @@ theorem exists_boundedContinuous_ae_eq_of_memApprox (hp : p ≠ ∞) {s : ℝ}
 `p < ∞` and `m > n(1/p - 1/r)`, and let `f ∈ L_p(V)` have weak derivatives `g_α ∈ L_p(V)` of
 order `m` along the basis `e` of `Rd.gridBasis` for every multi-index `α`. Then there is
 `u ∈ L_r(V)` with `u = f` almost everywhere and
-`‖u‖_r ≤ K_{V,p,r,m} (‖Φ‖_1 ‖f‖_p + 2^m ∑_α K_α ‖g_α‖_p)` with `K_α = Rd.sobolevToTLConst V p α`.
+`‖u‖_r ≤ C̃_{V,p,r,m} (‖Φ‖_1 ‖f‖_p + 2^m ∑_α C̃_α ‖g_α‖_p)` with `C̃_α = Rd.sobolevToTLConst V p α`.
 The bound of `‖f‖_{F^m_{p,2}}` (`Rd.triebelLizorkinNorm_le_of_hasWeakLineDeriv`) bounds the
 Littlewood–Paley quasi-norm of `B^m_{p,max(p,2)}`
 (`Rd.littlewoodPaleyNorm_max_le_triebelLizorkinNorm`), and the Besov embedding
@@ -428,8 +428,8 @@ theorem exists_memLp_ae_eq_of_hasWeakLineDeriv [Nontrivial V] (hp1 : 1 < p) (hp 
 `n ≥ 1`, `1 < p < ∞` and `m > n/p`, and let `f ∈ L_p(V)` have weak derivatives `g_α ∈ L_p(V)` of
 order `m` along the basis `e` of `Rd.gridBasis` for every multi-index `α`. Then there is a
 bounded continuous function `a` with `a = f` almost everywhere and
-`sup |a| ≤ K_{V,p,∞,m} (‖Φ‖_1 ‖f‖_p + 2^m ∑_α K_α ‖g_α‖_p)` with
-`K_α = Rd.sobolevToTLConst V p α`, by the same argument as
+`sup |a| ≤ C̃_{V,p,∞,m} (‖Φ‖_1 ‖f‖_p + 2^m ∑_α C̃_α ‖g_α‖_p)` with
+`C̃_α = Rd.sobolevToTLConst V p α`, by the same argument as
 `Rd.exists_memLp_ae_eq_of_hasWeakLineDeriv` with the Besov embedding into bounded continuous
 functions (`Rd.exists_boundedContinuous_ae_eq_of_memApprox`). -/
 theorem exists_boundedContinuous_ae_eq_of_hasWeakLineDeriv [Nontrivial V] (hp1 : 1 < p)

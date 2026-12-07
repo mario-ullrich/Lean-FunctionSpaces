@@ -189,10 +189,10 @@ theorem memKMethod_lpBesselPotentialCouple_iff [Nontrivial V] (hp1 : 1 < p) (hp 
 /-! ### The couple of the embedding `H^1(V) → L_2(V)` -/
 
 /-- **The quotient norm of `H^1(V) → L_2(V)` is the Bessel potential norm**: for `f ∈ L_2(V)`,
-`inf {‖U‖ : U ∈ H^1(V), ι U = f} = ‖J_1 f‖_2`, where `ι = Rd.toL2`. If `J_1 f ∈ L_2`, then `f`
+`inf {‖U‖ : U ∈ H^1(V), 𝓛 U = f} = ‖J_1 f‖_2`, where `𝓛 = Rd.toL2`. If `J_1 f ∈ L_2`, then `f`
 is the `L_2` function of an element of `H^1(V)` with norm `‖J_1 f‖_2`
 (`Rd.besselPotentialNorm_eq_enorm_toBesselPotentialSpace`, `Rd.toL2_eq_of_toDistr_eq`); every `U`
-with `ι U = f` has norm `‖J_1 f‖_2`
+with `𝓛 U = f` has norm `‖J_1 f‖_2`
 (`Rd.besselPotentialNorm_eq_enorm`, `Rd.toTemperedDistribution_toL2`). -/
 theorem norm1_ofMap_toL2 (f : Lp ℂ 2 (volume : Measure V)) :
     (InterpCouple.ofMap ((toL2 : H^{1, 2}(V, ℂ) →L[ℂ] Lp ℂ 2 (volume : Measure V)).restrictScalars

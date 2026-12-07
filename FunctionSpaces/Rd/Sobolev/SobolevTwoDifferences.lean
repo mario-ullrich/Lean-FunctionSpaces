@@ -15,18 +15,18 @@ public import FunctionSpaces.Rd.TriebelLizorkin.TriebelLizorkin
 Let `V` be a finite-dimensional real inner product space, such as `ℝ^d`, with Lebesgue measure,
 `s > 0` and `r > s` an integer. Mathlib's Sobolev space `H^s(V)` is the Besov space
 `B^s_{2,2}(V)` (`Rd.memSobolev_two_iff_exists_memApprox`); this file gives both directions with
-explicit constants, for the `L_2` functions `ι_s U` of `U ∈ H^s(V)` (`Rd.sobolevToL2`) and the
+explicit constants, for the `L_2` functions `𝓛_s U` of `U ∈ H^s(V)` (`Rd.sobolevToL2`) and the
 moduli of smoothness of order `r`.
 
-* **`H^s(V) ⊆ B^s_{2,2}(V)`**: `‖ι_s U‖_2 + ‖(2^{ks} ω_r(ι_s U, 2^{-k})_2)_k‖_{ℓ_2} ≤ C ‖U‖`
+* **`H^s(V) ⊆ B^s_{2,2}(V)`**: `‖𝓛_s U‖_2 + ‖(2^{ks} ω_r(𝓛_s U, 2^{-k})_2)_k‖_{ℓ_2} ≤ C ‖U‖`
   with `C = Rd.sobolevBesovConst V s r` (`Rd.modNorm_sobolevToL2_le`).
-* **The converse**: `‖U‖ ≤ C' (‖ι_s U‖_2 + ‖(2^{ks} ω_r(ι_s U, 2^{-k})_2)_k‖_{ℓ_2})` with
+* **The converse**: `‖U‖ ≤ C' (‖𝓛_s U‖_2 + ‖(2^{ks} ω_r(𝓛_s U, 2^{-k})_2)_k‖_{ℓ_2})` with
   `C' = Rd.sobolevBesovInvConst V s r`, for every `s ≥ 0` and every order `r`, informative for
   `s < r` (`Rd.enorm_le_modNorm_sobolevToL2`); for `0 < s < r`, every `F ∈ L_2(V)` with finite
-  right side is `ι_s U` for some `U ∈ H^s(V)` (`Rd.exists_sobolevToL2_eq_of_modNorm_lt_top`).
+  right side is `𝓛_s U` for some `U ∈ H^s(V)` (`Rd.exists_sobolevToL2_eq_of_modNorm_lt_top`).
 * **Smooth cut-offs**: for `s ≥ 0`, a smooth real `χ` with compact support and `U ∈ H^s(V)`,
-  the product `χ ι_s U` is `ι_s W` for some `W ∈ H^s(V)` (`Rd.exists_sobolevToL2_eq_mulLp`): at
-  `s = 0` since `ι_0` maps onto `L_2(V)`, for `s > 0` by the moduli of order `⌊s⌋ + 1` and the
+  the product `χ 𝓛_s U` is `𝓛_s W` for some `W ∈ H^s(V)` (`Rd.exists_sobolevToL2_eq_mulLp`): at
+  `s = 0` since `𝓛_0` maps onto `L_2(V)`, for `s > 0` by the moduli of order `⌊s⌋ + 1` and the
   pointwise multiplier theorem.
 * **`B^s_{p,2} ⊆ B^{1/2}_{p,1}` for `s > 1/2`**: the `ℓ_1` quantity of smoothness `1/2` is at most
   `‖(2^{-k(s-1/2)})_k‖_{ℓ_2}` times the `ℓ_2` quantity of smoothness `s`
@@ -73,13 +73,13 @@ theorem sobolevBesovConst_ne_top {s : ℝ} {r : ℕ} (hs : 0 < s) (hsr : s < r) 
         (ENNReal.rpow_ne_top_of_ne_zero (by norm_num) (by norm_num))))
 
 /-- **`H^s(V) ⊆ B^s_{2,2}(V)` with an explicit constant**: for `0 < s < r` and every
-`U ∈ H^s(V)` with `L_2` function `ι_s U`,
-`‖ι_s U‖_2 + ‖(2^{ks} ω_r(ι_s U, 2^{-k})_2)_k‖_{ℓ_2} ≤ C ‖U‖` with
+`U ∈ H^s(V)` with `L_2` function `𝓛_s U`,
+`‖𝓛_s U‖_2 + ‖(2^{ks} ω_r(𝓛_s U, 2^{-k})_2)_k‖_{ℓ_2} ≤ C ‖U‖` with
 `C = Rd.sobolevBesovConst V s r`: the moduli are bounded by the band-limited approximation norm
 (`ApproximationScheme.ModulusData.modNorm_le_approxNormDyadic`), which is bounded by the norm of
 `F^s_{2,2}` (`Rd.approxNormDyadic_le_triebelLizorkinNorm`), which is at most
-`(2 · 4^s)^{1/2} ‖J_s ι_s U‖_2` (`Rd.triebelLizorkinNorm_le_of_besselPotential_eq`), and
-`J_s ι_s U` is the `L_2` function of `U` (`Rd.besselPotential_sobolevToL2`). -/
+`(2 · 4^s)^{1/2} ‖J_s 𝓛_s U‖_2` (`Rd.triebelLizorkinNorm_le_of_besselPotential_eq`), and
+`J_s 𝓛_s U` is the `L_2` function of `U` (`Rd.besselPotential_sobolevToL2`). -/
 theorem modNorm_sobolevToL2_le {s : ℝ} {r : ℕ} (hs : 0 < s) (hsr : s < r) (U : H^{s}(V)) :
     ‖sobolevToL2 hs.le U‖ₑ + lqNorm 2 (fun k => dyadicWeight s k *
       lpModulus 2 r (sobolevToL2 hs.le U) k) ≤ sobolevBesovConst V s r * ‖U‖ₑ := by
@@ -129,8 +129,8 @@ theorem sobolevBesovInvConst_ne_top (s : ℝ) (r : ℕ) : sobolevBesovInvConst V
 
 /-- **The norm of `H^s(V)` by the `B^s_{2,2}(V)` quantity, with an explicit constant**, the
 converse of `Rd.modNorm_sobolevToL2_le`: for `s ≥ 0`, every order `r` and every `U ∈ H^s(V)` with
-`L_2` function `ι_s U`, `‖U‖ ≤ C (‖ι_s U‖_2 + ‖(2^{ks} ω_r(ι_s U, 2^{-k})_2)_k‖_{ℓ_2})` with
-`C = Rd.sobolevBesovInvConst V s r`: `‖U‖ = ‖J_s ι_s U‖_2` is at most `(2 · 5^s)^{1/2}` times the
+`L_2` function `𝓛_s U`, `‖U‖ ≤ C (‖𝓛_s U‖_2 + ‖(2^{ks} ω_r(𝓛_s U, 2^{-k})_2)_k‖_{ℓ_2})` with
+`C = Rd.sobolevBesovInvConst V s r`: `‖U‖ = ‖J_s 𝓛_s U‖_2` is at most `(2 · 5^s)^{1/2}` times the
 norm of `F^s_{2,2}` (`Rd.enorm_besselPotential_le_triebelLizorkinNorm`), which is bounded by the
 band-limited approximation norm (`Rd.triebelLizorkinNorm_le_approxNormDyadic`), which is bounded by
 the moduli (`ApproximationScheme.ModulusData.approxNormDyadic_le_modNorm`). The bound is
@@ -161,7 +161,7 @@ theorem enorm_le_modNorm_sobolevToL2 {s : ℝ} (hs : 0 ≤ s) (r : ℕ) (U : H^{
 
 /-- **`L_2` functions of finite `B^s_{2,2}` quantity come from `H^s(V)`**: for `0 < s < r` and
 `F ∈ L_2(V)` with `‖F‖_2 + ‖(2^{ks} ω_r(F, 2^{-k})_2)_k‖_{ℓ_2} < ∞`, there is `U ∈ H^s(V)` with
-`ι_s U = F`: `F` lies in the band-limited approximation space `A^s_2`
+`𝓛_s U = F`: `F` lies in the band-limited approximation space `A^s_2`
 (`Rd.memApprox_bandScheme_iff_modulus`), hence in `H^s(V)`
 (`Rd.memSobolev_two_iff_exists_memApprox`, Mathlib's
 `TemperedDistribution.MemSobolev.toBesselPotentialSpace`). -/
@@ -177,11 +177,11 @@ theorem exists_sobolevToL2_eq_of_modNorm_lt_top {s : ℝ} {r : ℕ} (hs : 0 < s)
 /-! ### Smooth cut-offs -/
 
 /-- **Smooth multipliers keep `H^s(V)`, `s ≥ 0`**: for a smooth real `χ` with compact support and
-`U ∈ H^s(V)` there is `W ∈ H^s(V)` with `ι_s W = χ ι_s U`. At `s = 0` every `L_2` function is
-`ι_0 W` for some `W` (`Rd.sobolevToL2_zero_surjective`). For `s > 0` let `r = ⌊s⌋ + 1 > s`:
-`ι_s U` has a finite `B^s_{2,2}` quantity with the moduli of order `r`
-(`Rd.modNorm_sobolevToL2_le`), so has `χ ι_s U`, the derivatives of `χ` being bounded
-(`Rd.exists_iteratedFDeriv_bound`, `Rd.modNorm_mulLp_lt_top`), and such functions are `ι_s W`
+`U ∈ H^s(V)` there is `W ∈ H^s(V)` with `𝓛_s W = χ 𝓛_s U`. At `s = 0` every `L_2` function is
+`𝓛_0 W` for some `W` (`Rd.sobolevToL2_zero_surjective`). For `s > 0` let `r = ⌊s⌋ + 1 > s`:
+`𝓛_s U` has a finite `B^s_{2,2}` quantity with the moduli of order `r`
+(`Rd.modNorm_sobolevToL2_le`), so has `χ 𝓛_s U`, the derivatives of `χ` being bounded
+(`Rd.exists_iteratedFDeriv_bound`, `Rd.modNorm_mulLp_lt_top`), and such functions are `𝓛_s W`
 (`Rd.exists_sobolevToL2_eq_of_modNorm_lt_top`). At `s = 1` this is `Rd.exists_toL2_eq_mulLp`. -/
 theorem exists_sobolevToL2_eq_mulLp {s : ℝ} (hs : 0 ≤ s) {χ : V → ℝ}
     (hχ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) χ) (hcs : HasCompactSupport χ) {C : ℝ}
@@ -230,7 +230,7 @@ theorem modNorm_half_one_le_of_lt {p : ℝ≥0∞} [Fact (1 ≤ p)] {s : ℝ} (h
   exact add_le_add (le_mul_of_one_le_left bot_le (ENNReal.one_le_dyadicGeomConst _ _)) hcs
 
 /-- **The hypothesis of the trace theorems for `H^s(V)`, `1/2 < s < 2`**: for every
-`U ∈ H^s(V)`, `‖ι_s U‖_2 + ‖(2^{k((s - 1/2) + 1/2)} ω_2(ι_s U, 2^{-k})_2)_k‖_{ℓ_2} < ∞`, the
+`U ∈ H^s(V)`, `‖𝓛_s U‖_2 + ‖(2^{k((s - 1/2) + 1/2)} ω_2(𝓛_s U, 2^{-k})_2)_k‖_{ℓ_2} < ∞`, the
 finiteness that the boundary traces at smoothness `s - 1/2`, `p = q = 2` and order `L = 2` ask
 for (`Rd.modNorm_sobolevToL2_le`). The finiteness holds for `0 < s < 2`; `s > 1/2` is the range of
 the trace theorems. At `s = 1` this is `Rd.modNorm_toL2_lt_top`. -/

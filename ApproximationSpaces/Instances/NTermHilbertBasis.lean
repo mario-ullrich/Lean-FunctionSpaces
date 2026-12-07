@@ -14,7 +14,7 @@ public import Mathlib.Analysis.InnerProductSpace.l2Space
 /-!
 # Best `n`-term approximation from a Hilbert basis
 
-Let `H` be a complex Hilbert space with a Hilbert basis `(e_i)_{i ∈ ι}` and let
+Let `H` be a complex Hilbert space with a Hilbert basis `(e_i)_{i ∈ I}` and let
 `γ_i(f) = |⟨e_i, f⟩|` be the moduli of the coefficients of `f ∈ H`. The **dictionary** of the
 basis is the set of the multiples `c e_i`, `c ∈ ℂ` (`HilbertBasis.coeffDictionary`), so the
 approximants of `n`-term approximation (`ApproximationScheme.nTerm`) are the combinations

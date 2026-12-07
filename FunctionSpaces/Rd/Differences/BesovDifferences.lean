@@ -15,14 +15,14 @@ public import ApproximationSpaces.Moduli
 
 For `1 ≤ p < ∞` and `r ≥ 1`, the modulus of smoothness `ω_r(f, t)_p` of `f ∈ L_p(V)` is
 compatible with the band-limited scheme with inverse order `r` (`Rd.bandModulusData`):
-Jackson's inequality `E(f, E_k)_p ≤ C_J ω_r(f, 2^(-k))_p` (`Rd.approxError_bandScheme_le`) and the
-inverse inequality `ω_r(a, 2^(-k))_p ≤ C_B 2^(-(k-j) r) ‖a‖_p` for `a ∈ E_j`
+Jackson's inequality `E(f, PW_k)_p ≤ C_J ω_r(f, 2^(-k))_p` (`Rd.approxError_bandScheme_le`) and the
+inverse inequality `ω_r(a, 2^(-k))_p ≤ C_B 2^(-(k-j) r) ‖a‖_p` for `a ∈ PW_j`
 (`Rd.lpModulus_le_of_mem_bandSpace`). Its classical quasi-norm is
 `‖f‖_p + ‖(2^(ks) ω_r(f, 2^(-k))_p)_k‖_{ℓ_q}` (`Rd.modNorm_bandModulusData`). The
 coincidence theorem for moduli (`ApproximationScheme.ModulusData.memApprox_iff_modNorm_lt_top`)
 gives, for `0 ≤ s < r`:
 
-`f ∈ A^s_q(L_p, (E_k))  ⟺  ‖f‖_p + ‖(2^(ks) ω_r(f, 2^(-k))_p)_k‖_{ℓ_q} < ∞`
+`f ∈ A^s_q(L_p, (PW_k))  ⟺  ‖f‖_p + ‖(2^(ks) ω_r(f, 2^(-k))_p)_k‖_{ℓ_q} < ∞`
 
 (`Rd.memApprox_bandScheme_iff_modulus`). With the Littlewood–Paley characterisation
 (`Rd.memApprox_bandScheme_iff`), the three descriptions of `B^s_{p,q}(V)` coincide for `0 < s < r`:
@@ -71,7 +71,7 @@ theorem modNorm_bandModulusData (hp : p ≠ ∞) (r : ℕ) (s : ℝ) (q : ℝ≥
       ‖f‖ₑ + lqNorm q (fun k => dyadicWeight s k * lpModulus p r f k) := rfl
 
 /-- **Band-limited approximation and moduli of smoothness**: for `1 ≤ p < ∞`, `0 ≤ s < r` and
-`1 ≤ q ≤ ∞`, `f ∈ A^s_q(L_p, (E_k))` iff `‖f‖_p + ‖(2^(ks) ω_r(f, 2^(-k))_p)_k‖_{ℓ_q} < ∞`. -/
+`1 ≤ q ≤ ∞`, `f ∈ A^s_q(L_p, (PW_k))` iff `‖f‖_p + ‖(2^(ks) ω_r(f, 2^(-k))_p)_k‖_{ℓ_q} < ∞`. -/
 theorem memApprox_bandScheme_iff_modulus (hp : p ≠ ∞) {r : ℕ} {s : ℝ} (hs : 0 ≤ s)
     (hsr : s < r) {q : ℝ≥0∞} (hq : 1 ≤ q) (f : Lp ℂ p (volume : Measure V)) :
     (bandScheme hp).MemApprox s q f ↔
@@ -123,7 +123,7 @@ theorem modNorm_order_le_of_le {r L : ℕ} (hrL : r ≤ L) (σ : ℝ) (q : ℝ�
     _ = 2 ^ (L - r) * (dyadicWeight σ k * lpModulus p r G k) := by ring
 
 /-- **The norm with moduli is countably subadditive in `ℓ_1`**: for a summable series in `L_p`
-and `N(G) = ‖G‖ + ‖(2^(kσ) ω_L(G, 2^(-k)))_k‖_{ℓ_1}`, `N(∑ G_i) ≤ ∑_i N(G_i)`, by
+and `𝓑(G) = ‖G‖ + ‖(2^(kσ) ω_L(G, 2^(-k)))_k‖_{ℓ_1}`, `𝓑(∑ G_i) ≤ ∑_i 𝓑(G_i)`, by
 `ENNReal.le_tsum_of_tendsto_sum` for the modulus at each scale. -/
 theorem modNorm_one_tsum_le (L : ℕ) (σ : ℝ) {G : ℕ → Lp ℂ p (volume : Measure V)}
     (hG : Summable G) :

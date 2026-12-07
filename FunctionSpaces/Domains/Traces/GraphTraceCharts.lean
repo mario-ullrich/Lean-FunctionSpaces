@@ -52,7 +52,7 @@ namespace Rd
 /-! ### Lipschitz images of null sets -/
 
 /-- **Lipschitz maps keep null sets** between finite-dimensional inner product spaces of the same
-dimension: `μ_H^k (f '' N) ≤ K^k μ_H^k N` for the Hausdorff measure `μ_H^k`, a Haar measure in
+dimension: `μ_H^k (f '' A) ≤ L^k μ_H^k A` for the Hausdorff measure `μ_H^k`, a Haar measure in
 dimension `k` (Mathlib's `isAddHaarMeasure_hausdorffMeasure`), and Haar measures have the same null
 sets. -/
 theorem volume_image_eq_zero_of_lipschitzWith {E F : Type*} [NormedAddCommGroup E]
@@ -313,7 +313,7 @@ theorem graphTrace_ae_eq_of_ae_eq (hp : p ≠ ∞) (L : ℕ) {s : ℝ} (hs : 0 <
   exact h
 
 /-- **The trace depends only on `f` on `Ω`**: `1_Ω F = 1_Ω f` gives `Tr F = Tr f`, since the
-trace is built from the cut-offs `1_Ω (k_j ⋆ f)` and the kernels `k_j` are supported in `-K`. -/
+trace is built from the cut-offs `1_Ω (k_j ⋆ f)` and the kernels `k_j` are supported in `-𝒞`. -/
 theorem graphTrace_congr (hp : p ≠ ∞) (L : ℕ) {F f : Lp ℂ p (volume : Measure V)}
     (hFf : Ω.graphCutoff F = Ω.graphCutoff f) : Ω.graphTrace hp L F = Ω.graphTrace hp L f := by
   unfold graphTrace
@@ -512,9 +512,9 @@ theorem graphTrace_mulLp_ae (hp : p ≠ ∞) {L : ℕ} (hL : 1 ≤ L) {s : ℝ} 
   rfl
 
 /-- **The trace of a localised function is bounded**: for `1 ≤ p < ∞`, `0 < s < 1`, `1 ≤ q ≤ ∞`,
-`s + 1/p < L` and a smooth `ψ` with derivatives bounded by `M` up to order `L`, there is `K < ∞`
+`s + 1/p < L` and a smooth `ψ` with derivatives bounded by `M` up to order `L`, there is `C < ∞`
 with `‖Tr(ψ F)‖_p + ‖(2^(ks) ω_1(Tr(ψ F), 2^(-k))_p)_k‖_{ℓ_q} ≤
-K (‖F‖_p + ‖(2^(k(s+1/p)) ω_L(F, 2^(-k))_p)_k‖_{ℓ_q})` for every `F ∈ L_p(V)` with a finite right
+C (‖F‖_p + ‖(2^(k(s+1/p)) ω_L(F, 2^(-k))_p)_k‖_{ℓ_q})` for every `F ∈ L_p(V)` with a finite right
 side: the trace bound by the intrinsic norm (`Rd.LipschitzGraph.modNorm_graphTrace_le`), the
 intrinsic norm by the norm on `V` (`Rd.LipschitzGraph.modNormOn_le_modNorm`) and the multiplier
 bound (`Rd.modNorm_mulLp_le`). -/

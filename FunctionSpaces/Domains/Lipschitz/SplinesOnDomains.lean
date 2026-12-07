@@ -16,7 +16,7 @@ public import ApproximationSpaces.Decompositions.Blocks
 Let `Ω` be a measurable subset of the Euclidean space `ℝ^d`, let `a ∈ ℝ^d` and `L > 0`, and let
 `Q = a + L [0, 1]^d = {x : a_i ≤ x_i ≤ a_i + L}` (`Cube.euclideanCubeAt`) be a cube with `Ω ⊆ Q`.
 In the theorems on `Ω`, `1 ≤ p < ∞`, `1 ≤ q ≤ ∞`, `r ≥ 1`, and
-`N_Ω(f) = ‖f‖_{L_p(Ω)} + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q}` is the intrinsic quasi-norm of
+`𝓑_Ω(f) = ‖f‖_{L_p(Ω)} + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q}` is the intrinsic quasi-norm of
 `Rd.modNormOn`.
 
 * **The cube `Q` and its tensor splines.** The affine map `A x = a + L x` carries the unit cube
@@ -29,13 +29,13 @@ In the theorems on `Ω`, `1 ≤ p < ∞`, `1 ≤ q ≤ ∞`, `r ≥ 1`, and
   moved along `A` (`Cube.memApprox_cubeSplineSchemeAt_iff`).
 * **Restrictions of spline space elements.** For every measurable `Ω ⊆ Q` and
   `0 ≤ s < r - 1 + 1/p`, every `f` that agrees on `Ω` with an element of the approximation space
-  `A^s_q` of the tensor splines on `Q` has `N_Ω(f) < ∞`
+  `A^s_q` of the tensor splines on `Q` has `𝓑_Ω(f) < ∞`
   (`Rd.modNormOn_lt_top_of_memApprox_cubeSplineSchemeAt`): the cube theorem with the Euclidean
   modulus (`Cube.memApprox_cubeSplineScheme_restrictEuclidean_iff`), moved to `Q` by the affine
-  transport (`Rd.exists_modNormOn_compAffineLp_le`), and `N_Ω ≤ N_Q`.
+  transport (`Rd.exists_modNormOn_compAffineLp_le`), and `𝓑_Ω ≤ 𝓑_Q`.
 * **Functions of finite intrinsic quasi-norm are restrictions.** If `Ω` has the extension property
-  (`Rd.HasBesovExtension`) and `0 < s < r - 1 + 1/p`, every `f` with `N_Ω(f) < ∞` agrees on `Ω`
-  with some `G` in that approximation space, with `‖G‖_{A^s_q} ≤ C N_Ω(f)` for one `C < ∞`
+  (`Rd.HasBesovExtension`) and `0 < s < r - 1 + 1/p`, every `f` with `𝓑_Ω(f) < ∞` agrees on `Ω`
+  with some `G` in that approximation space, with `‖G‖_{A^s_q} ≤ C 𝓑_Ω(f)` for one `C < ∞`
   (`Rd.HasBesovExtension.exists_cubeSplineAt_le`,
   `Rd.HasBesovExtension.exists_memApprox_cubeSplineSchemeAt_iff_of_hasBesovExtension`), also with an
   intrinsic modulus of every order `r' > s`
@@ -57,7 +57,7 @@ In the theorems on `Ω`, `1 ≤ p < ∞`, `1 ≤ q ≤ ∞`, `r ≥ 1`, and
   approximation scheme in `L_p(Ω)` (`Rd.domainSplineScheme`), whose error at complexity `2^k` is
   `inf_S ‖f - S‖_{L_p(Ω)}` over the restrictions `S` of the splines of level `k`. They satisfy the
   one-sided intrinsic Jackson theorem
-  `‖f‖_{L_p(Ω)} + ‖(2^(ks) inf_S ‖f - S‖_{L_p(Ω)})_k‖_{ℓ_q} ≤ C N_Ω(f)`
+  `‖f‖_{L_p(Ω)} + ‖(2^(ks) inf_S ‖f - S‖_{L_p(Ω)})_k‖_{ℓ_q} ≤ C 𝓑_Ω(f)`
   (`Rd.HasBesovExtension.exists_approxNormDyadic_domainSplineScheme_le`,
   `Rd.HasBesovExtension.memApprox_domainSplineScheme`), the functorial half of the retract theorem
   (`ApproximationScheme.approxNormDyadic_map_le`).
@@ -258,8 +258,8 @@ theorem restrictEuclideanAt_eq_of_indicatorLp_eq (a : EuclideanSpace ℝ (Fin d)
     (preimage_affine_euclideanCubeAt a hL) h)
 
 /-- **The transport of the restriction agrees with `F` on the cube**: for
-`Q = a + L [0, 1]^d` and `F ∈ L_p(ℝ^d)`, `1_Q E(R F) = 1_Q F`, where `R` is the restriction to
-`Q` in the coordinates of `[0, 1]^d` and `E` the transport back with extension by zero. -/
+`Q = a + L [0, 1]^d` and `F ∈ L_p(ℝ^d)`, `1_Q Ext(R F) = 1_Q F`, where `R` is the restriction to
+`Q` in the coordinates of `[0, 1]^d` and `Ext` the transport back with extension by zero. -/
 theorem indicatorLp_extendEuclideanAt_restrictEuclideanAt (a : EuclideanSpace ℝ (Fin d))
     {L : ℝ} (hL : 0 < L) (F : Lp ℂ p (volume : Measure (EuclideanSpace ℝ (Fin d)))) :
     Rd.indicatorLp (measurableSet_euclideanCubeAt a L)
@@ -347,9 +347,9 @@ variable {d : ℕ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 `Q = a + L [0, 1]^d`, `Ω ⊆ Q` measurable, `1 ≤ p < ∞`, `1 ≤ q ≤ ∞`, `r ≥ 1` and
 `0 ≤ s < r - 1 + 1/p`. If `G ∈ L_p(Q)` lies in the approximation space `A^s_q` of the tensor
 splines of order `r` on `Q` and `f ∈ L_p(ℝ^d)` agrees with `G` on `Ω`, then
-`N_Ω(f) = ‖f‖_{L_p(Ω)} + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q} < ∞`: the cube theorem with the
+`𝓑_Ω(f) = ‖f‖_{L_p(Ω)} + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q} < ∞`: the cube theorem with the
 Euclidean modulus (`Cube.memApprox_cubeSplineScheme_restrictEuclidean_iff`), moved to `Q` along
-the inverse affine map (`Rd.exists_modNormOn_compAffineLp_le`), and `N_Ω ≤ N_Q`
+the inverse affine map (`Rd.exists_modNormOn_compAffineLp_le`), and `𝓑_Ω ≤ 𝓑_Q`
 (`Rd.modNormOn_mono_of_subset`). -/
 theorem modNormOn_lt_top_of_memApprox_cubeSplineSchemeAt (hp : p ≠ ∞)
     {a : EuclideanSpace ℝ (Fin d)} {L : ℝ} (hL : 0 < L) {Ω : Set (EuclideanSpace ℝ (Fin d))}
@@ -390,11 +390,11 @@ variable {Ω : Set (EuclideanSpace ℝ (Fin d))} {hΩ : MeasurableSet Ω}
 /-- **Functions of finite intrinsic quasi-norm are restrictions of the tensor spline space, with
 a bound**: let `Ω` have the extension property, `Ω ⊆ Q = a + L [0, 1]^d`, `1 ≤ p < ∞`,
 `1 ≤ q ≤ ∞`, `r ≥ 1` and `0 < s < r - 1 + 1/p`. Then there is `C < ∞` such that every `f` with
-`N_Ω(f) < ∞` agrees on `Ω` with some `G ∈ L_p(Q)` with `‖G‖^dy_{A^s_q} ≤ C N_Ω(f)` in the
+`𝓑_Ω(f) < ∞` agrees on `Ω` with some `G ∈ L_p(Q)` with `‖G‖^dy_{A^s_q} ≤ C 𝓑_Ω(f)` in the
 approximation space of the tensor splines of order `r` on `Q`. The extension `F` of `f` to
-`ℝ^d`, with `‖F‖_p + ‖(2^(ks) ω_r(F, 2^(-k))_p)_k‖_{ℓ_q} ≤ C₁ N_Ω(f)`, has `N_Q(F)` at most this
+`ℝ^d`, with `‖F‖_p + ‖(2^(ks) ω_r(F, 2^(-k))_p)_k‖_{ℓ_q} ≤ C₁ 𝓑_Ω(f)`, has `𝓑_Q(F)` at most this
 quasi-norm (`Rd.modNormOn_le_modNorm_of_indicatorLp`); its transport `F ∘ A`, `A x = a + L x`, to
-`[0, 1]^d` has Euclidean intrinsic quasi-norm at most `C₃ N_Q(F)`
+`[0, 1]^d` has Euclidean intrinsic quasi-norm at most `C₃ 𝓑_Q(F)`
 (`Rd.exists_modNormOn_compAffineLp_le`); Jackson's direction on the unit cube with constant `C₂`
 (`Cube.exists_approxNormDyadic_restrictEuclidean_le`) and the transport `T` back to `Q`
 (`ApproximationScheme.approxNormDyadic_map_le`) give `C = ‖T‖ C₂ C₃ C₁`. -/
@@ -448,7 +448,7 @@ theorem exists_cubeSplineAt_le (h : HasBesovExtension hΩ) (hp : p ≠ ∞)
 `Ω ⊆ Q = a + L [0, 1]^d`, `1 ≤ p < ∞`, `1 ≤ q ≤ ∞`, `r ≥ 1` and `0 < s < r - 1 + 1/p`. Then
 `f ∈ L_p(ℝ^d)` agrees on `Ω` with an element of the approximation space `A^s_q` of the tensor
 splines of order `r` on `Q` iff
-`N_Ω(f) = ‖f‖_{L_p(Ω)} + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q} < ∞`
+`𝓑_Ω(f) = ‖f‖_{L_p(Ω)} + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q} < ∞`
 (`Rd.modNormOn_lt_top_of_memApprox_cubeSplineSchemeAt`,
 `Rd.HasBesovExtension.exists_cubeSplineAt_le`). -/
 theorem exists_memApprox_cubeSplineSchemeAt_iff_of_hasBesovExtension (h : HasBesovExtension hΩ)
@@ -494,7 +494,7 @@ theorem exists_memApprox_cubeSplineSchemeAt_iff_of_order_of_hasBesovExtension
 
 /-- **Spline blocks on domains**: let `Ω` have the extension property, `Ω ⊆ Q = a + L [0, 1]^d`,
 `1 ≤ p < ∞`, `1 ≤ q ≤ ∞`, `r ≥ 1` and `0 < s < r - 1 + 1/p`. Then
-`N_Ω(f) = ‖f‖_{L_p(Ω)} + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q} < ∞` iff `f` agrees on `Ω` with
+`𝓑_Ω(f) = ‖f‖_{L_p(Ω)} + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q} < ∞` iff `f` agrees on `Ω` with
 the sum `G = ∑_k b_k` in `L_p(Q)` of tensor splines `b_k` of order `r` and level `k` on `Q` with
 `‖(2^(ks) ‖b_k‖_{L_p(Q)})_k‖_{ℓ_q} < ∞` (DeVore–Popov, Theorem 5.1, the norm `N_3`): the block
 decomposition of the approximation space
@@ -610,10 +610,10 @@ variable {Ω : Set (EuclideanSpace ℝ (Fin d))} {hΩ : MeasurableSet Ω}
 
 /-- **One-sided intrinsic Jackson theorem for the restricted splines**: let `Ω` have the
 extension property, `Ω ⊆ Q = a + L [0, 1]^d`, `1 ≤ p < ∞`, `1 ≤ q ≤ ∞`, `r ≥ 1` and
-`0 < s < r - 1 + 1/p`. Then there is `C < ∞` with `‖f|_Ω‖^dy_{A^s_q} ≤ C N_Ω(f)` for every `f` with
-`N_Ω(f) < ∞`, in the approximation space of the tensor splines of `Q` restricted to `Ω`
+`0 < s < r - 1 + 1/p`. Then there is `C < ∞` with `‖f|_Ω‖^dy_{A^s_q} ≤ C 𝓑_Ω(f)` for every `f` with
+`𝓑_Ω(f) < ∞`, in the approximation space of the tensor splines of `Q` restricted to `Ω`
 (`Rd.domainSplineScheme`), that is
-`‖f‖_{L_p(Ω)} + ‖(2^(ks) inf_S ‖f - S‖_{L_p(Ω)})_k‖_{ℓ_q} ≤ C N_Ω(f)` with `S` over the
+`‖f‖_{L_p(Ω)} + ‖(2^(ks) inf_S ‖f - S‖_{L_p(Ω)})_k‖_{ℓ_q} ≤ C 𝓑_Ω(f)` with `S` over the
 restrictions of the splines of level `k`. The restriction maps the spline `G` of
 `Rd.HasBesovExtension.exists_cubeSplineAt_le` to `f|_Ω`, and restriction is functorial
 (`ApproximationScheme.approxNormDyadic_map_le`). The converse would follow from a Bernstein
@@ -641,7 +641,7 @@ theorem exists_approxNormDyadic_domainSplineScheme_le (h : HasBesovExtension hΩ
 
 /-- **The restriction lies in the approximation space of the restricted splines**: under the
 hypotheses of `Rd.HasBesovExtension.exists_approxNormDyadic_domainSplineScheme_le`, every `f` with
-`N_Ω(f) < ∞` has `f|_Ω ∈ A^s_q` of the tensor splines of `Q` restricted to `Ω`. -/
+`𝓑_Ω(f) < ∞` has `f|_Ω ∈ A^s_q` of the tensor splines of `Q` restricted to `Ω`. -/
 theorem memApprox_domainSplineScheme (h : HasBesovExtension hΩ) (hp : p ≠ ∞)
     {a : EuclideanSpace ℝ (Fin d)} {L : ℝ} (hL : 0 < L) (hΩQ : Ω ⊆ euclideanCubeAt a L) {r : ℕ}
     (hr : 1 ≤ r) {s : ℝ} {q : ℝ≥0∞} (hq : 1 ≤ q) (hs : 0 < s)

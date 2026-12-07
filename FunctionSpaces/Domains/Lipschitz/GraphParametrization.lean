@@ -41,7 +41,7 @@ open ENNReal (lqNorm dyadicWeight)
 
 namespace Rd
 
-/-- `min(1, K t) ≤ K min(1, t)` for `K ≥ 1`. -/
+/-- `min(1, C t) ≤ C min(1, t)` for `C ≥ 1`. -/
 theorem min_one_mul_le {K : ℝ≥0∞} (hK : 1 ≤ K) (t : ℝ≥0∞) : min 1 (K * t) ≤ K * min 1 t := by
   rcases le_total t 1 with ht | ht
   · rw [min_eq_right ht]
@@ -180,7 +180,7 @@ theorem lipschitzWith_phiH : LipschitzWith ⟨Ω.M, Ω.M_nonneg⟩ Ω.phiH :=
 /-- `φ|_H` is continuous. -/
 theorem continuous_phiH : Continuous Ω.phiH := Ω.lipschitzWith_phiH.continuous
 
-/-- **Steps into the cone from the boundary stay in the domain**: `γ x' + K ⊆ Ω`, since
+/-- **Steps into the cone from the boundary stay in the domain**: `γ x' + 𝒞 ⊆ Ω`, since
 `φ(γ x') = ⟪γ x', e⟫` and a step `y` into the cone raises `⟪·, e⟫` faster than `φ`
 (`Rd.LipschitzGraph.phi_add_le`). -/
 theorem graphMap_add_mem (x' : Ω.hyperplane) {y : V} (hy : y ∈ Ω.graphCone) :

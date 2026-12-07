@@ -18,9 +18,9 @@ subspace of `L_p(𝕋^d)`, a bounded linear map on `L_p(𝕋^d)` is determined b
 (`Torus.ext_mFourierLp`), and every identity between these operators is an identity of Fourier
 multipliers:
 
-* `K ⋆ (L ⋆ f) = (K ⋆ L) ⋆ f` (`Torus.periodicEconvLp_comp_periodicEconvLp`, and
-  `Torus.periodicEconvLp_comp_periodicEconvLp_of_eq` for a given `M = K ⋆ L`), from
-  `𝓕(K ⋆ L) = 𝓕K · 𝓕L` (`Rd.fourier_conv`); in particular the operators commute
+* `κ ⋆ (L ⋆ f) = (κ ⋆ L) ⋆ f` (`Torus.periodicEconvLp_comp_periodicEconvLp`, and
+  `Torus.periodicEconvLp_comp_periodicEconvLp_of_eq` for a given `M = κ ⋆ L`), from
+  `𝓕(κ ⋆ L) = 𝓕κ · 𝓕L` (`Rd.fourier_conv`); in particular the operators commute
   (`Torus.periodicEconvLp_comm`);
 * the operator is additive in the kernel (`Torus.periodicEconvLp_add_kernel`,
   `Torus.periodicEconvLp_sub_kernel`), constants move from the kernel to the function
@@ -33,7 +33,7 @@ multipliers:
 bounded `L_1` norms whose Fourier transforms tend to `1` at every lattice point satisfies
 `Φ_i ⋆ f → f` in `L_p(𝕋^d)`. The convergence holds on the characters, the operators are
 uniformly bounded (`Torus.norm_periodicEconvLp_le`), so the set where it holds is a closed subspace.
-This applies to the dilations `K_c ⋆ f → f` of a kernel with `∫ K = 1`
+This applies to the dilations `κ_c ⋆ f → f` of a kernel with `∫ κ = 1`
 (`Torus.tendsto_periodicEconvLp_dilate`) and to the Littlewood–Paley kernels `Φ_J`
 (`Torus.tendsto_periodicEconvLp_dilatedLpKernel`).
 -/
@@ -61,9 +61,9 @@ theorem ext_mFourierLp (hp : p ≠ ∞) {F : Type*} [NormedAddCommGroup F] [Norm
 
 /-! ### Composition and linearity in the kernel -/
 
-/-- **Composition of convolution operators**: `K ⋆ (L ⋆ f) = (K ⋆ L) ⋆ f` on `L_p(𝕋^d)`, for
-integrable kernels `K`, `L` on `ℝ^d`; on the characters both sides multiply by
-`𝓕K(m) 𝓕L(m) = 𝓕(K ⋆ L)(m)`. -/
+/-- **Composition of convolution operators**: `κ ⋆ (L ⋆ f) = (κ ⋆ L) ⋆ f` on `L_p(𝕋^d)`, for
+integrable kernels `κ`, `L` on `ℝ^d`; on the characters both sides multiply by
+`𝓕κ(m) 𝓕L(m) = 𝓕(κ ⋆ L)(m)`. -/
 theorem periodicEconvLp_comp_periodicEconvLp (hp : p ≠ ∞) {K L : EuclideanSpace ℝ d → ℂ}
     (hK : Integrable K) (hL : Integrable L) (f : Lp ℂ p (volume : Measure (UnitAddTorus d))) :
     periodicEconvLp hp hK (periodicEconvLp hp hL f) =
@@ -76,7 +76,7 @@ theorem periodicEconvLp_comp_periodicEconvLp (hp : p ≠ ∞) {K L : EuclideanSp
         mul_comm]
   exact DFunLike.congr_fun h f
 
-/-- If `K ⋆ L = M` on `ℝ^d`, then `K ⋆ (L ⋆ f) = M ⋆ f` on `L_p(𝕋^d)`. -/
+/-- If `κ ⋆ L = M` on `ℝ^d`, then `κ ⋆ (L ⋆ f) = M ⋆ f` on `L_p(𝕋^d)`. -/
 theorem periodicEconvLp_comp_periodicEconvLp_of_eq (hp : p ≠ ∞) {K L M : EuclideanSpace ℝ d → ℂ}
     (hK : Integrable K) (hL : Integrable L) (hM : Integrable M) (h : Rd.conv K L volume = M)
     (f : Lp ℂ p (volume : Measure (UnitAddTorus d))) :
@@ -85,7 +85,7 @@ theorem periodicEconvLp_comp_periodicEconvLp_of_eq (hp : p ≠ ∞) {K L M : Euc
   subst h
   rfl
 
-/-- **Convolution operators commute**: `K ⋆ (L ⋆ f) = L ⋆ (K ⋆ f)` on `L_p(𝕋^d)`. -/
+/-- **Convolution operators commute**: `κ ⋆ (L ⋆ f) = L ⋆ (κ ⋆ f)` on `L_p(𝕋^d)`. -/
 theorem periodicEconvLp_comm (hp : p ≠ ∞) {K L : EuclideanSpace ℝ d → ℂ} (hK : Integrable K)
     (hL : Integrable L) (f : Lp ℂ p (volume : Measure (UnitAddTorus d))) :
     periodicEconvLp hp hK (periodicEconvLp hp hL f) =
@@ -98,7 +98,7 @@ theorem periodicEconvLp_comm (hp : p ≠ ∞) {K L : EuclideanSpace ℝ d → �
         map_smul, periodicEconvLp_mFourierLp hp hL, smul_smul, mul_comm]
   exact DFunLike.congr_fun h f
 
-/-- **Additivity in the kernel**: `(K + L) ⋆ f = K ⋆ f + L ⋆ f` on `L_p(𝕋^d)`. -/
+/-- **Additivity in the kernel**: `(κ + L) ⋆ f = κ ⋆ f + L ⋆ f` on `L_p(𝕋^d)`. -/
 theorem periodicEconvLp_add_kernel (hp : p ≠ ∞) {K L : EuclideanSpace ℝ d → ℂ} (hK : Integrable K)
     (hL : Integrable L) (f : Lp ℂ p (volume : Measure (UnitAddTorus d))) :
     periodicEconvLp hp (hK.add hL) f = periodicEconvLp hp hK f + periodicEconvLp hp hL f := by
@@ -108,7 +108,7 @@ theorem periodicEconvLp_add_kernel (hp : p ≠ ∞) {K L : EuclideanSpace ℝ d 
         periodicEconvLp_mFourierLp, Rd.fourier_add_apply hK hL, add_smul]
   exact DFunLike.congr_fun h f
 
-/-- **Subtractivity in the kernel**: `(K - L) ⋆ f = K ⋆ f - L ⋆ f` on `L_p(𝕋^d)`. -/
+/-- **Subtractivity in the kernel**: `(κ - L) ⋆ f = κ ⋆ f - L ⋆ f` on `L_p(𝕋^d)`. -/
 theorem periodicEconvLp_sub_kernel (hp : p ≠ ∞) {K L : EuclideanSpace ℝ d → ℂ} (hK : Integrable K)
     (hL : Integrable L) (f : Lp ℂ p (volume : Measure (UnitAddTorus d))) :
     periodicEconvLp hp (hK.sub hL) f = periodicEconvLp hp hK f - periodicEconvLp hp hL f := by
@@ -118,15 +118,15 @@ theorem periodicEconvLp_sub_kernel (hp : p ≠ ∞) {K L : EuclideanSpace ℝ d 
         periodicEconvLp_mFourierLp, Rd.fourier_sub_apply hK hL, sub_smul]
   exact DFunLike.congr_fun h f
 
-/-- **Constants move from the kernel to the function**: `(c K) ⋆ g = K ⋆ (c g)` at every point
-of the torus, for every `c ∈ ℂ`, every function `K` on `ℝ^d` and every function `g` on `𝕋^d`. -/
+/-- **Constants move from the kernel to the function**: `(c κ) ⋆ g = κ ⋆ (c g)` at every point
+of the torus, for every `c ∈ ℂ`, every function `κ` on `ℝ^d` and every function `g` on `𝕋^d`. -/
 theorem periodicEconv_smul_kernel (c : ℂ) (K : EuclideanSpace ℝ d → ℂ) (g : UnitAddTorus d → ℂ) :
     periodicEconv (c • K) g = periodicEconv K (c • g) := by
   rw [periodicEconv_smul]
   funext t
   simp only [periodicEconv, Pi.smul_apply, smul_eq_mul, mul_assoc, integral_const_mul]
 
-/-- Equal integrable kernels `K = L` on `ℝ^d` give the same convolution operator on
+/-- Equal integrable kernels `κ = L` on `ℝ^d` give the same convolution operator on
 `L_p(𝕋^d)`. -/
 theorem periodicEconvLp_congr_kernel (hp : p ≠ ∞) {K L : EuclideanSpace ℝ d → ℂ} (hK : Integrable K)
     (hL : Integrable L) (h : K = L) : periodicEconvLp hp hK = periodicEconvLp hp hL := by
@@ -202,10 +202,10 @@ theorem tendsto_periodicEconvLp_of_fourier (hp : p ≠ ∞) {ι : Type*} {l : Fi
   rw [span_mFourierLp_closure_eq_top hp] at hcl
   exact hcl Submodule.mem_top
 
-/-- **Dilations are approximate identities on the torus**: for an integrable kernel `K` on `ℝ^d`
-with `∫ K = 1` and scales `c_i > 0` with `c_i → ∞` along a filter, `K_{c_i} ⋆ f → f` in
-`L_p(𝕋^d)`. The Fourier transforms `𝓕K_{c_i}(m) = 𝓕K(m / c_i)` tend to `𝓕K(0) = ∫ K = 1`, and
-`‖K_{c_i}‖_1 = ‖K‖_1`. -/
+/-- **Dilations are approximate identities on the torus**: for an integrable kernel `κ` on `ℝ^d`
+with `∫ κ = 1` and scales `c_i > 0` with `c_i → ∞` along a filter, `κ_{c_i} ⋆ f → f` in
+`L_p(𝕋^d)`. The Fourier transforms `𝓕κ_{c_i}(m) = 𝓕κ(m / c_i)` tend to `𝓕κ(0) = ∫ κ = 1`, and
+`‖κ_{c_i}‖_1 = ‖κ‖_1`. -/
 theorem tendsto_periodicEconvLp_dilate (hp : p ≠ ∞) {K : EuclideanSpace ℝ d → ℂ} (hK : Integrable K)
     (h1 : ∫ y, K y = 1) {ι : Type*} {l : Filter ι} {c : ι → ℝ} (hc0 : ∀ i, 0 < c i)
     (hc : Tendsto c l atTop) (f : Lp ℂ p (volume : Measure (UnitAddTorus d))) :

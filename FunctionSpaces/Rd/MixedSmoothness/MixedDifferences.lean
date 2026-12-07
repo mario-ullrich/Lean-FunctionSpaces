@@ -23,7 +23,7 @@ translations (`TranslationAlgebra.diffAct`), so the order of the coordinates doe
 a coordinate applies one more difference (`Rd.mixedDiff_insert`). Mixed differences are linear, keep
 measurability and integrability, satisfy `‖Δ^{L,e}_h f‖_p ≤ 2^(L|e|) ‖f‖_p`, act on each factor of a
 tensor kernel (`Rd.mixedDiff_tensorKernel`) and move from a convolution onto its kernel,
-`Δ^{L,e}_h (K ⋆ f) = (Δ^{L,e}_h K) ⋆ f` almost everywhere (`Rd.mixedDiff_conv_ae`).
+`Δ^{L,e}_h (κ ⋆ f) = (Δ^{L,e}_h κ) ⋆ f` almost everywhere (`Rd.mixedDiff_conv_ae`).
 
 The **mixed modulus of smoothness** is `Ω^e_L(f, t)_p = sup_{|h_i| ≤ t_i, i ∈ e} ‖Δ^{L,e}_h f‖_p`
 (`Rd.mixedModulus`; T. Ullrich), and for `f ∈ L_p` and `k ∈ ℕ^d` we use it in the coordinates
@@ -133,7 +133,7 @@ theorem eLpNorm_mixedDiff_le {f : (Fin d → ℝ) → ℂ} (hf : AEStronglyMeasu
           ring_nf
 
 /-- **Mixed differences of convolutions** fall on the kernel:
-`Δ^{L,e}_h (K ⋆ f) = (Δ^{L,e}_h K) ⋆ f` almost everywhere, for integrable `K` and `f ∈ L_p`. -/
+`Δ^{L,e}_h (κ ⋆ f) = (Δ^{L,e}_h κ) ⋆ f` almost everywhere, for integrable `κ` and `f ∈ L_p`. -/
 theorem mixedDiff_conv_ae {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) {K f : (Fin d → ℝ) → ℂ}
     (hK : Integrable K) (hf : MemLp f p volume) (L : ℕ) (e : Finset (Fin d)) (h : Fin d → ℝ) :
     mixedDiff L e h (conv K f volume) =ᵐ[volume] conv (mixedDiff L e h K) f volume := by
@@ -147,7 +147,7 @@ theorem mixedDiff_conv_ae {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) {K f
 /-! ### Mixed differences of tensor kernels -/
 
 /-- **A difference in coordinate `i` of a tensor product** acts on the `i`-th factor:
-`Δ_{t e_i} (⊗K) = ⊗K'` with `K'_i = Δ_t K_i` and `K'_j = K_j` otherwise. -/
+`Δ_{t e_i} (⊗κ) = ⊗κ'` with `κ'_i = Δ_t κ_i` and `κ'_j = κ_j` otherwise. -/
 theorem fwdDiff_single_tensorKernel (K : Fin d → ℝ → ℂ) (i : Fin d) (t : ℝ) :
     fwdDiff (Pi.single i t) (tensorKernel K) =
       tensorKernel (Function.update K i (fwdDiff t (K i))) := by
@@ -180,7 +180,7 @@ theorem higherDiff_single_tensorKernel (L : ℕ) (K : Fin d → ℝ → ℂ) (i 
       Function.update_self, Function.iterate_succ_apply']
 
 /-- **Mixed differences of tensor products** act on the factors of the coordinates in `e`:
-`Δ^{L,e}_h (⊗K) = ⊗K'` with `K'_i = Δ^L_{h_i} K_i` for `i ∈ e` and `K'_i = K_i` otherwise. -/
+`Δ^{L,e}_h (⊗κ) = ⊗κ'` with `κ'_i = Δ^L_{h_i} κ_i` for `i ∈ e` and `κ'_i = κ_i` otherwise. -/
 theorem mixedDiff_tensorKernel (L : ℕ) (e : Finset (Fin d)) (h : Fin d → ℝ)
     (K : Fin d → ℝ → ℂ) :
     mixedDiff L e h (tensorKernel K) =

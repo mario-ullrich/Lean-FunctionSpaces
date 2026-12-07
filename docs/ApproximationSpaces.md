@@ -262,8 +262,8 @@ theory.
   the trace of some `f ∈ A^{s+β}_q` with `‖f‖ ≲ ‖g‖`
   (`ApproximationScheme.TraceBound.exists_limitTrace_eq`).
 * **Intrinsic norms.** Let `R` be bounded linear with `R(A_n) ⊆ B_n`, as for the restriction
-  to a domain, and let `E` be a possibly nonlinear map with `R(E g) = g`, `‖E g‖ ≤ C ‖g‖` and
-  `E^A_{2^(k+γ)}(E g) ≤ C E^B_{2^k}(g)`. Then the intrinsic quasi-norm of `B^s_q` and the
+  to a domain, and let `Ext` be a possibly nonlinear map with `R(Ext g) = g`, `‖Ext g‖ ≤ C ‖g‖` and
+  `E^A_{2^(k+γ)}(Ext g) ≤ C E^B_{2^k}(g)`. Then the intrinsic quasi-norm of `B^s_q` and the
   restriction quasi-norm `inf {‖f‖_{A^s_q} : R f = g}` are equivalent, and `B^s_q = R(A^s_q)`
   (`ApproximationScheme.approxNormDyadic_extension_le`,
   `ApproximationScheme.memApprox_iff_exists_restrict`).

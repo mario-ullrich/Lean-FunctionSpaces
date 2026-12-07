@@ -42,7 +42,7 @@ closure of their restrictions in `H^s(Ω)`, and `ker γ_s = Ω.traceKer s` the t
   (`Rd.BoundedLipschitzDomain.traceKer_eq_zeroBoundarySpace_of_le_one`; McLean, Theorem 3.40,
   applied in this range by Hewett–Moiola, Remark 2.6). The trace `T^s_Γ : H^s(V) → L_2(Γ)`
   commutes with the inclusions (`Rd.BoundedLipschitzDomain.ambientTraceL2_sobolevInclusion`).
-  The extension from the boundary `E_Γ` (`Rd.BoundedLipschitzDomain.besovExtendLp`), one
+  The extension from the boundary `Ext_Γ` (`Rd.BoundedLipschitzDomain.besovExtendLp`), one
   operator for every smoothness, maps
   `B^{s-1/2}_{2,2}(Γ)` into `H^s(V)` with a bound
   (`Rd.BoundedLipschitzDomain.exists_sobolevToL2_eq_besovExtendLp`,
@@ -50,7 +50,7 @@ closure of their restrictions in `H^s(Ω)`, and `ker γ_s = Ω.traceKer s` the t
   extension of its trace restricts to `ker γ_s`
   (`Rd.BoundedLipschitzDomain.restrictProj_sub_mem_traceKer`). For `u ∈ ker γ_s` and
   `W' ∈ H^1(V)` this correction of `W'` at the level `1` lies in `H^1_0(Ω) ⊆ H^s_0(Ω)` and within
-  `K ‖ι_{s,1} W' - u‖` of `u`
+  `M ‖ι_{s,1} W' - u‖` of `u`
   (`Rd.BoundedLipschitzDomain.exists_mem_zeroBoundarySpace_enorm_sub_le`), and `H^1(V)` is dense
   in `H^s(V)`.
 
@@ -72,7 +72,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 /-! ### Mollification in `H^1(V)` -/
 
 /-- **Convergence in `H^1(V)`** from the convergence of the `L_2` functions and of all their weak
-derivatives in `L_2(V)`: `‖W - U‖ ≤ ‖ι W - ι U‖_2 + ∑_i ‖∂_{e_i} W - ∂_{e_i} U‖_2` for an
+derivatives in `L_2(V)`: `‖W - U‖ ≤ ‖𝓛 W - 𝓛 U‖_2 + ∑_i ‖∂_{e_i} W - ∂_{e_i} U‖_2` for an
 orthonormal basis `(e_i)` (`Rd.norm_le_norm_toL2_add_sum`). -/
 theorem tendsto_of_tendsto_toL2 {ι : Type*} {l : Filter ι} {W : ι → H^{1}(V)} {U : H^{1}(V)}
     (h0 : Tendsto (fun i => toL2 (W i)) l (𝓝 (toL2 U)))
@@ -92,8 +92,8 @@ theorem tendsto_of_tendsto_toL2 {ι : Type*} {l : Filter ι} {W : ι → H^{1}(V
 
 /-- **Mollification converges in `H^1(V)`**: let `η` be a Schwartz function with `∫ η = 1`,
 `c_i ≠ 0` dilation factors with `c_i → ∞`, `η_c(x) = c^n η(c x)`, and `U ∈ H^1(V)`. If
-`W_i ∈ H^1(V)` has the `L_2` function `η_{c_i} ⋆ ι U`, then `W_i → U` in `H^1(V)`. The weak
-derivatives of `η_{c_i} ⋆ ι U` are `η_{c_i} ⋆ ∂_v U` (`Rd.hasWeakLineDeriv_convLp`), and
+`W_i ∈ H^1(V)` has the `L_2` function `η_{c_i} ⋆ 𝓛 U`, then `W_i → U` in `H^1(V)`. The weak
+derivatives of `η_{c_i} ⋆ 𝓛 U` are `η_{c_i} ⋆ ∂_v U` (`Rd.hasWeakLineDeriv_convLp`), and
 approximate identities converge in `L_2(V)` (`Rd.tendsto_convLp_dilate`). -/
 theorem tendsto_of_toL2_eq_convLp {η : 𝓢(V, ℂ)} (h1 : ∫ x, η x = 1) {ι : Type*} {l : Filter ι}
     {c : ι → ℝ} (hc : ∀ i, c i ≠ 0) (hcl : Tendsto c l atTop) (U : H^{1}(V))
@@ -117,7 +117,7 @@ theorem tendsto_of_toL2_eq_convLp {η : 𝓢(V, ℂ)} (h1 : ∫ x, η x = 1) {ι
 /-- **Mollified functions in `H̃^1(Ω)`**: let `Ω` be open, `U ∈ H^1(V)` vanishing almost everywhere
 outside a compact set `S`, and `η` a smooth function with compact support and `∫ η = 1`. If
 `supp η_{2^n} + S ⊆ Ω` for all large `n`, then `U ∈ H̃^1(Ω)`. This is the case `s = 1` of
-`Rd.mem_tildeSpace_of_dilate_of_nonneg`, with the `L_2` function `ι_1 = Rd.toL2`
+`Rd.mem_tildeSpace_of_dilate_of_nonneg`, with the `L_2` function `𝓛_1 = Rd.toL2`
 (`Rd.sobolevToL2_one`). -/
 theorem mem_tildeSpace_of_dilate {Ω : Opens V} {U : H^{1}(V)} {S : Set V} (hS : IsCompact S)
     (hUS : ∀ᵐ x ∂volume, x ∉ S → toL2 U x = 0) {η : V → ℂ}
@@ -135,7 +135,7 @@ theorem mem_tildeSpace_of_isCompact {Ω : Opens V} {U : H^{1}(V)} {S : Set V} (h
   mem_tildeSpace_of_isCompact_of_nonneg zero_le_one hS hSΩ (by rwa [sobolevToL2_one])
 
 /-- **The zero extension of the restriction**: for an open `Ω` and `U ∈ H^1(V)` vanishing almost
-everywhere outside `Ω`, the zero extension of the `L_2` function of `U|_Ω ∈ H^1(Ω)` is `ι U`, since
+everywhere outside `Ω`, the zero extension of the `L_2` function of `U|_Ω ∈ H^1(Ω)` is `𝓛 U`, since
 `U|_Ω = U` almost everywhere on `Ω` (`Rd.sub_restrictProj_mem`, `Rd.mem_vanishOn_one_iff`). -/
 theorem indicatorLp_toL2_restrictProj {Ω : Opens V} {U : H^{1}(V)}
     (hU : ∀ᵐ x ∂volume, x ∉ (Ω : Set V) → toL2 U x = 0) :
@@ -159,7 +159,7 @@ variable (Ω : BoundedLipschitzDomain V)
 
 /-- **The local lemma: chart pieces of functions vanishing outside `Ω` lie in `H̃^1(Ω)`**: let
 `U ∈ H^1(V)` vanish almost everywhere outside `Ω`, and let `ζ` be a continuous bounded real
-function with closed support in the boundary ball `B_j`. Every `W ∈ H^1(V)` with `ι W = ζ ι U`
+function with closed support in the boundary ball `B_j`. Every `W ∈ H^1(V)` with `𝓛 W = ζ 𝓛 U`
 lies in `H̃^1(Ω)`. This is the case `s = 1` of
 `Rd.BoundedLipschitzDomain.mem_tildeSpace_of_mulLp_chart_of_nonneg` (`Rd.sobolevToL2_one`). -/
 theorem mem_tildeSpace_of_mulLp_chart (j : Fin Ω.N) {U : H^{1}(V)}
@@ -171,8 +171,8 @@ theorem mem_tildeSpace_of_mulLp_chart (j : Fin Ω.N) {U : H^{1}(V)}
     (by rwa [sobolevToL2_one])
 
 /-- **The decomposition of a function vanishing outside `Ω`**: if `χ + ∑_j ψ_j = 1` on `Ω`,
-`U ∈ H^1(V)` vanishes almost everywhere outside `Ω`, the `L_2` functions of `W_j` are `ψ_j ι U`
-and that of `W_0` is `χ ι U`, then `U = ∑_j W_j + W_0` in `H^1(V)`. This is the case `s = 1` of
+`U ∈ H^1(V)` vanishes almost everywhere outside `Ω`, the `L_2` functions of `W_j` are `ψ_j 𝓛 U`
+and that of `W_0` is `χ 𝓛 U`, then `U = ∑_j W_j + W_0` in `H^1(V)`. This is the case `s = 1` of
 `Rd.BoundedLipschitzDomain.eq_sum_add_of_ae_eq_zero_of_nonneg` (`Rd.sobolevToL2_one`). -/
 theorem eq_sum_add_of_ae_eq_zero (ψ : Ω.BoundaryPartition) {χ : V → ℝ}
     (hχ1 : ∀ x ∈ Ω.carrier, χ x + ∑ j, ψ.toFun j x = 1) {C : ℝ}
@@ -203,8 +203,8 @@ theorem mem_tildeSpace_iff (U : H^{1}(V)) :
 /-! ### `H^s_0(Ω) ⊆ ker γ_s` and `ker γ = H^1_0(Ω)` -/
 
 /-- **Test functions have zero boundary trace**: on a bounded Lipschitz domain, for every
-`s ≥ 0` and every test function `φ` of `Ω`, the boundary trace of `ι_s φ` vanishes almost
-everywhere on `Γ`. For every `s ≥ 0`, `ι_s φ` is the continuous function `φ`
+`s ≥ 0` and every test function `φ` of `Ω`, the boundary trace of `𝓛_s φ` vanishes almost
+everywhere on `Γ`. For every `s ≥ 0`, `𝓛_s φ` is the continuous function `φ`
 (`Rd.ofTest_eq_ofSchwartz`, `Rd.sobolevToL2_ofSchwartz`), the same `L_2` function as at the level
 `1`, where its differences of order `2` have a finite quasi-norm with weight `1`
 (`Rd.modNorm_sobolevToL2_lt_top`). So its boundary trace is its restriction to `Γ`
@@ -245,7 +245,7 @@ theorem zeroBoundarySpace_le_traceKer (s : ℝ) (hs : 1 / 2 < s := by norm_num)
   exact (Ω.boundaryTrace_restrictProj Ω.boundaryPartition s _ hs hs').trans
     (Ω.boundaryTrace_sobolevToL2_ofTest Ω.boundaryPartition (one_half_pos.trans hs).le φ)
 
-/-- **`ker γ ⊆ H^1_0(Ω)`**: for `u` in the trace kernel, the zero extension `1_Ω ι u` is the `L_2`
+/-- **`ker γ ⊆ H^1_0(Ω)`**: for `u` in the trace kernel, the zero extension `1_Ω 𝓛 u` is the `L_2`
 function of some `U ∈ H^1(V)` (`Rd.BoundedLipschitzDomain.memSobolevW_indicatorLp_of_mem_traceKer`,
 `Rd.exists_toL2_eq_of_memSobolevW`). `U` vanishes outside `Ω`, so `U ∈ H̃^1(Ω)`
 (`Rd.BoundedLipschitzDomain.mem_tildeSpace_of_ae_eq_zero`), and `u = U|_Ω`
@@ -338,7 +338,7 @@ theorem dualTraceKerEquiv_eq_iff (ℓ : StrongDual ℂ (Ω.traceKer 1))
 /-! ### `ker γ_s = H^s_0(Ω)` for `1/2 < s ≤ 1` -/
 
 /-- **The trace of `H^s(V)` in `L_2(Γ)` commutes with the inclusions**, `1/2 < t ≤ s < 3/2`:
-`T^t_Γ(ι_{t,s} U) = T^s_Γ U` for every `U ∈ H^s(V)`, since `ι_t(ι_{t,s} U) = ι_s U`
+`T^t_Γ(ι_{t,s} U) = T^s_Γ U` for every `U ∈ H^s(V)`, since `𝓛_t(ι_{t,s} U) = 𝓛_s U`
 (`Rd.sobolevToL2_sobolevInclusion`) and both traces are the boundary trace of this `L_2` function
 (`Rd.BoundedLipschitzDomain.ambientTraceL2_apply_ae`). -/
 theorem ambientTraceL2_sobolevInclusion {s t : ℝ} (ht : 1 / 2 < t) (hts : t ≤ s)
@@ -351,7 +351,7 @@ theorem ambientTraceL2_sobolevInclusion {s t : ℝ} (ht : 1 / 2 < t) (hts : t �
 
 /-- **The inclusions keep the trace kernel**, `1/2 < t ≤ s < 3/2`: if `u ∈ ker γ_s`, then
 `ι^Ω_{t,s} u = (ι_{t,s} u)|_Ω ∈ ker γ_t`. The restriction keeps the boundary trace
-(`Rd.BoundedLipschitzDomain.boundaryTrace_restrictProj`), and `ι_t(ι_{t,s} u) = ι_s u`
+(`Rd.BoundedLipschitzDomain.boundaryTrace_restrictProj`), and `𝓛_t(ι_{t,s} u) = 𝓛_s u`
 (`Rd.sobolevToL2_sobolevInclusion`). -/
 theorem restrictionInclusion_mem_traceKer {s t : ℝ} (ht : 1 / 2 < t) (hts : t ≤ s)
     (hs' : s < 3 / 2) {u : RestrictionSpace s Ω.toOpens}
@@ -365,8 +365,8 @@ theorem restrictionInclusion_mem_traceKer {s t : ℝ} (ht : 1 / 2 < t) (hts : t 
   exact hu
 
 /-- **The extension from the boundary maps `B^{s-1/2}_{2,2}(Γ)` into `H^s(V)`**, `1/2 < s < 3/2`:
-for every `g ∈ L_2(Γ)` in `B^{s-1/2}_{2,2}(Γ)`, the extension `E_Γ g`
-(`Rd.BoundedLipschitzDomain.besovExtendLp`) is `ι_s W` for some `W ∈ H^s(V)`. Its quasi-norm with
+for every `g ∈ L_2(Γ)` in `B^{s-1/2}_{2,2}(Γ)`, the extension `Ext_Γ g`
+(`Rd.BoundedLipschitzDomain.besovExtendLp`) is `𝓛_s W` for some `W ∈ H^s(V)`. Its quasi-norm with
 differences of order `2` and weight `(s - 1/2) + 1/2 = s` is finite
 (`Rd.BoundedLipschitzDomain.modNorm_besovExtendLp_lt_top`), and such functions come from
 `H^s(V)` (`Rd.exists_sobolevToL2_eq_of_modNorm_lt_top`). -/
@@ -383,7 +383,7 @@ theorem exists_sobolevToL2_eq_besovExtendLp (s : ℝ) {g : Ω.BoundaryL2}
 
 /-- **The extension from the boundary is bounded into `H^s(V)`**, `1/2 < s < 3/2`: there is
 `C < ∞` with `‖W‖ ≤ C ‖g‖_{B^{s-1/2}_{2,2}(Γ)}` for every `g ∈ L_2(Γ)` in `B^{s-1/2}_{2,2}(Γ)`
-and every `W ∈ H^s(V)` with `ι_s W = E_Γ g`: the bound of the extension
+and every `W ∈ H^s(V)` with `𝓛_s W = Ext_Γ g`: the bound of the extension
 (`Rd.BoundedLipschitzDomain.exists_modNorm_besovExtendLp_le`) and the bound of `H^s(V)` by
 differences of order `2` (`Rd.enorm_le_modNorm_sobolevToL2`). -/
 theorem exists_enorm_le_of_sobolevToL2_eq_besovExtendLp (s : ℝ) (hs : 1 / 2 < s := by norm_num)
@@ -404,8 +404,8 @@ theorem exists_enorm_le_of_sobolevToL2_eq_besovExtendLp (s : ℝ) (hs : 1 / 2 < 
     (mul_le_mul' le_rfl h)
 
 /-- **A function minus the extension of its trace has zero trace**, `1/2 < s < 3/2`: for
-`U ∈ H^s(V)` and every `W ∈ H^s(V)` with `ι_s W = E_Γ(T^s_Γ U)`, `(U - W)|_Ω ∈ ker γ_s`. Almost
-everywhere on `Γ`, `Tr_Γ ι_s(U - W) = Tr_Γ ι_s U - Tr_Γ E_Γ(T^s_Γ U) = T^s_Γ U - T^s_Γ U = 0`
+`U ∈ H^s(V)` and every `W ∈ H^s(V)` with `𝓛_s W = Ext_Γ(T^s_Γ U)`, `(U - W)|_Ω ∈ ker γ_s`. Almost
+everywhere on `Γ`, `Tr_Γ 𝓛_s(U - W) = Tr_Γ 𝓛_s U - Tr_Γ Ext_Γ(T^s_Γ U) = T^s_Γ U - T^s_Γ U = 0`
 (`Rd.BoundedLipschitzDomain.boundaryTrace_sobolevToL2_sub`,
 `Rd.BoundedLipschitzDomain.boundaryTrace_besovExtendLp`,
 `Rd.BoundedLipschitzDomain.memBoundaryBesov_ambientTraceL2`), and the restriction keeps the
@@ -424,9 +424,9 @@ theorem restrictProj_sub_mem_traceKer (s : ℝ) (hs : 1 / 2 < s) (hs' : s < 3 / 
     Ω.boundaryTrace_sobolevToL2_sub Ω.boundaryPartition s U W hs hs', hU, hE] with y h1 h2 h3 h4
   rw [h1, h2, Pi.sub_apply, ← h3, h4, sub_self, Pi.zero_apply]
 
-/-- **Approximation of `ker γ_s` by `H^s_0(Ω)` with a bound**, `1/2 < s ≤ 1`: there is `K < ∞`
+/-- **Approximation of `ker γ_s` by `H^s_0(Ω)` with a bound**, `1/2 < s ≤ 1`: there is `M < ∞`
 such that for every `u ∈ ker γ_s` and every `W' ∈ H^1(V)` some `y ∈ H^s_0(Ω)` has
-`‖y - u‖ ≤ K ‖ι_{s,1} W' - u‖`. Let `g = T^1_Γ W'` and `W ∈ H^1(V)` with `ι_1 W = E_Γ g`
+`‖y - u‖ ≤ M ‖ι_{s,1} W' - u‖`. Let `g = T^1_Γ W'` and `W ∈ H^1(V)` with `𝓛_1 W = Ext_Γ g`
 (`Rd.BoundedLipschitzDomain.exists_sobolevToL2_eq_besovExtendLp` at `s = 1`). The correction
 `(W' - W)|_Ω` lies in `ker γ_1 = H^1_0(Ω)`
 (`Rd.BoundedLipschitzDomain.restrictProj_sub_mem_traceKer`,
@@ -436,9 +436,9 @@ lies in `H^s_0(Ω)` (`Rd.restrictionInclusion_mem_zeroBoundarySpace`), and
 (`Rd.BoundedLipschitzDomain.ambientTraceL2_sobolevInclusion`), so
 `‖g‖_{B^{s-1/2}_{2,2}(Γ)} ≤ C_tr ‖ι_{s,1} W' - u‖`
 (`Rd.BoundedLipschitzDomain.exists_boundaryBesovNorm_sobolevToL2_le`); `ι_{s,1} W` has the
-`L_2` function `E_Γ g` as well, so `‖ι_{s,1} W‖ ≤ C_E ‖g‖_{B^{s-1/2}_{2,2}(Γ)}`
+`L_2` function `Ext_Γ g` as well, so `‖ι_{s,1} W‖ ≤ C_ext ‖g‖_{B^{s-1/2}_{2,2}(Γ)}`
 (`Rd.BoundedLipschitzDomain.exists_enorm_le_of_sobolevToL2_eq_besovExtendLp`). The one function
-`E_Γ g` serves the levels `1` and `s`; `K = 1 + C_E C_tr`. -/
+`Ext_Γ g` serves the levels `1` and `s`; `M = 1 + C_ext C_tr`. -/
 theorem exists_mem_zeroBoundarySpace_enorm_sub_le (s : ℝ) (hs : 1 / 2 < s) (hs1 : s ≤ 1) :
     ∃ K : ℝ≥0∞, K ≠ ∞ ∧ ∀ u ∈ Ω.traceKer s hs (by linarith), ∀ W' : H^{1}(V),
       ∃ y ∈ zeroBoundarySpace s Ω.toOpens,
@@ -493,7 +493,7 @@ theorem exists_mem_zeroBoundarySpace_enorm_sub_le (s : ℝ) (hs : 1 / 2 < s) (hs
 /-- **`ker γ_s ⊆ H^s_0(Ω)`** for `1/2 < s ≤ 1` (McLean, Theorem 3.40): every `u ∈ ker γ_s` lies in
 the closure of `H^s_0(Ω)`, which is closed. For `ε > 0` the inclusion `H^1(V) ⊆ H^s(V)` has
 dense range (`Rd.denseRange_sobolevInclusion`), so some `W' ∈ H^1(V)` has
-`K ‖ι_{s,1} W' - u‖ < ε`, and
+`M ‖ι_{s,1} W' - u‖ < ε`, and
 `Rd.BoundedLipschitzDomain.exists_mem_zeroBoundarySpace_enorm_sub_le` gives `y ∈ H^s_0(Ω)`
 within `ε` of `u`. -/
 theorem traceKer_le_zeroBoundarySpace_of_le_one (s : ℝ) (hs : 1 / 2 < s) (hs1 : s ≤ 1) :

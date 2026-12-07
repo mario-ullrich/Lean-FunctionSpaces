@@ -28,7 +28,7 @@ the modulus on `V` (`Rd.modulusOn_le_smoothnessModulus`), and on `U = V` it is t
 for every `G ∈ L_p`, `ω_r(f, 2^(-k), Ω)_p ≤ 2^r ‖1_Ω (f - G)‖_p + ω_r(G, 2^(-k))_p`
 (`Rd.lpModulusOn_le_add_lpModulus`).
 The **intrinsic Besov quasi-norm** on a measurable set `Ω` is
-`N_Ω(G) = ‖1_Ω G‖_p + ‖(2^(ks) ω_r(G, 2^(-k), Ω)_p)_k‖_{ℓ_q}` (`Rd.modNormOn`); it depends only
+`𝓑_Ω(G) = ‖1_Ω G‖_p + ‖(2^(ks) ω_r(G, 2^(-k), Ω)_p)_k‖_{ℓ_q}` (`Rd.modNormOn`); it depends only
 on `1_Ω G` (`Rd.modNormOn_congr`), is subadditive for `q ≥ 1` and homogeneous
 (`Rd.modNormOn_add_le`, `Rd.modNormOn_finsetSum_le`, `Rd.modNormOn_const_smul`), and grows with
 the set (`Rd.modNormOn_mono_of_subset`). If
@@ -36,9 +36,9 @@ the set (`Rd.modNormOn_mono_of_subset`). If
 (`Rd.modNormOn_le_modNorm_of_indicatorLp`), and on `O = V` the two agree (`Rd.modNormOn_univ`).
 
 **Completeness.** The dyadic moduli on a set are continuous on `L_p` (`Rd.tendsto_lpModulusOn`),
-and `ℓ_q` norms admit Fatou's lemma (`ENNReal.lqNorm_le_of_tendsto`), so a bound on `N_Ω(F_m)`
+and `ℓ_q` norms admit Fatou's lemma (`ENNReal.lqNorm_le_of_tendsto`), so a bound on `𝓑_Ω(F_m)`
 passes to the `L_p` limit of the `F_m` (`Rd.modNormOn_le_of_tendsto`). Hence a sequence that is
-Cauchy for `N_Ω` and converges in `L_p` converges for `N_Ω`
+Cauchy for `𝓑_Ω` and converges in `L_p` converges for `𝓑_Ω`
 (`Rd.tendsto_modNormOn_sub_of_cauchy`); this gives the completeness of the Besov spaces on
 domains and on boundaries.
 
@@ -325,7 +325,7 @@ variable [Fact (1 ≤ p)] {Ω : Set V} (hΩ : MeasurableSet Ω)
 
 omit [BorelSpace V] [μ.IsAddHaarMeasure] in
 /-- The **intrinsic Besov quasi-norm** on a measurable set `Ω`:
-`N_Ω(G) = ‖1_Ω G‖_p + ‖(2^(ks) ω_r(G, 2^(-k), Ω)_p)_k‖_{ℓ_q}`. -/
+`𝓑_Ω(G) = ‖1_Ω G‖_p + ‖(2^(ks) ω_r(G, 2^(-k), Ω)_p)_k‖_{ℓ_q}`. -/
 noncomputable def modNormOn (r : ℕ) (s : ℝ) (q : ℝ≥0∞) (G : Lp ℂ p μ) : ℝ≥0∞ :=
   ‖indicatorLp hΩ G‖ₑ + lqNorm q (fun k => dyadicWeight s k * lpModulusOn p Ω r G k)
 
@@ -338,7 +338,7 @@ theorem modNormOn_congr {r : ℕ} {s : ℝ} {q : ℝ≥0∞} {G₁ G₂ : Lp ℂ
     rw [← h1, ← h2, h]
   simp only [modNormOn, h, lpModulusOn_congr hae]
 
-/-- `N_Ω(0) = 0`. -/
+/-- `𝓑_Ω(0) = 0`. -/
 theorem modNormOn_zero (r : ℕ) (s : ℝ) (q : ℝ≥0∞) :
     modNormOn hΩ r s q (0 : Lp ℂ p μ) = 0 := by
   have h : ∀ k, lpModulusOn p Ω r (0 : Lp ℂ p μ) k = 0 := fun k =>
@@ -364,7 +364,7 @@ theorem modNormOn_add_le (r : ℕ) (s : ℝ) {q : ℝ≥0∞} (hq : 1 ≤ q) (G 
         simp only [modNormOn]
         ring
 
-/-- **The intrinsic quasi-norm is homogeneous**: `N_Ω(c G) = |c| N_Ω(G)`. -/
+/-- **The intrinsic quasi-norm is homogeneous**: `𝓑_Ω(c G) = |c| 𝓑_Ω(G)`. -/
 theorem modNormOn_const_smul (r : ℕ) (s : ℝ) (q : ℝ≥0∞) (c : ℂ) (G : Lp ℂ p μ) :
     modNormOn hΩ r s q (c • G) = ‖c‖ₑ * modNormOn hΩ r s q G := by
   have h : (fun k => dyadicWeight s k * lpModulusOn p Ω r (c • G) k) =
@@ -387,7 +387,7 @@ theorem modNormOn_finsetSum_le (r : ℕ) (s : ℝ) {q : ℝ≥0∞} (hq : 1 ≤ 
 end ModNormOn
 
 /-- **The intrinsic quasi-norm grows with the set**: for measurable `T ⊆ U`,
-`N_T(f) ≤ N_U(f)`, where `N_U(f) = ‖1_U f‖_p + ‖(2^(ks) ω_r(f, 2^(-k), U)_p)_k‖_{ℓ_q}`
+`𝓑_T(f) ≤ 𝓑_U(f)`, where `𝓑_U(f) = ‖1_U f‖_p + ‖(2^(ks) ω_r(f, 2^(-k), U)_p)_k‖_{ℓ_q}`
 (`Rd.lpModulusOn_mono_set`). -/
 theorem modNormOn_mono_of_subset [Fact (1 ≤ p)] {T U : Set V} (hT : MeasurableSet T)
     (hU : MeasurableSet U) (hTU : T ⊆ U) (r : ℕ) (s : ℝ) (q : ℝ≥0∞) (f : Lp ℂ p μ) :
@@ -417,7 +417,7 @@ theorem modNormOn_le_modNorm_of_indicatorLp [Fact (1 ≤ p)] {O : Set V} (hO : M
 
 omit [BorelSpace V] [μ.IsAddHaarMeasure] in
 /-- On `U = V` the intrinsic quasi-norm is the quasi-norm of `V`:
-`N_V(f) = ‖f‖_p + ‖(2^(ks) ω_r(f, 2^(-k))_p)_k‖_{ℓ_q}` (`Rd.modulusOn_univ`). -/
+`𝓑_V(f) = ‖f‖_p + ‖(2^(ks) ω_r(f, 2^(-k))_p)_k‖_{ℓ_q}` (`Rd.modulusOn_univ`). -/
 theorem modNormOn_univ [Fact (1 ≤ p)] (r : ℕ) (s : ℝ) (q : ℝ≥0∞) (f : Lp ℂ p μ) :
     modNormOn MeasurableSet.univ r s q f =
       ‖f‖ₑ + lqNorm q (fun k => dyadicWeight s k * lpModulus p r f k) := by
@@ -463,7 +463,7 @@ theorem tendsto_lpModulusOn [Fact (1 ≤ p)] {U : Set V} (hU : MeasurableSet U) 
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le hl hu hlow hup
 
 /-- **The intrinsic quasi-norm is lower semicontinuous on `L_p`**: if `F_m → G` in `L_p`, `p ≥ 1`,
-and `N_U(F_m) ≤ C` for all large `m`, then `N_U(G) ≤ C`. The cut-off norms converge, the dyadic
+and `𝓑_U(F_m) ≤ C` for all large `m`, then `𝓑_U(G) ≤ C`. The cut-off norms converge, the dyadic
 moduli converge (`Rd.tendsto_lpModulusOn`), and Fatou's lemma for `ℓ_q`
 (`ENNReal.lqNorm_le_of_tendsto`) bounds the `ℓ_q` part by `C - ‖1_U G‖_p`. -/
 theorem modNormOn_le_of_tendsto [Fact (1 ≤ p)] {U : Set V} (hU : MeasurableSet U) (r : ℕ)
@@ -488,8 +488,8 @@ theorem modNormOn_le_of_tendsto [Fact (1 ≤ p)] {U : Set V} (hU : MeasurableSet
     _ = C := add_tsub_cancel_of_le hxC
 
 /-- **Cauchy sequences for the intrinsic quasi-norm converge in it**: if `f_n → g` in `L_p`,
-`p ≥ 1`, and `(f_n)` is a Cauchy sequence for `N_U`, then `N_U(g - f_n) → 0`. For `m, n ≥ N`,
-`N_U(f_m - f_n) ≤ ε`, and `f_m - f_n → g - f_n` in `L_p` as `m → ∞`
+`p ≥ 1`, and `(f_n)` is a Cauchy sequence for `𝓑_U`, then `𝓑_U(g - f_n) → 0`. For `m, n ≥ N`,
+`𝓑_U(f_m - f_n) ≤ ε`, and `f_m - f_n → g - f_n` in `L_p` as `m → ∞`
 (`Rd.modNormOn_le_of_tendsto`). The set `U` is any measurable set and `μ` any additive Haar
 measure, so this holds on `V` and on the hyperplanes of the charts of a Lipschitz boundary. -/
 theorem tendsto_modNormOn_sub_of_cauchy [Fact (1 ≤ p)] {U : Set V} (hU : MeasurableSet U)
@@ -549,7 +549,7 @@ theorem indicatorLp_congr_set {p : ℝ≥0∞} [Fact (1 ≤ p)] {U U' : Set V} (
     indicator_ae_eq_of_ae_eq_set (f := (f : V → ℂ)) hUU'] with x h1 h2 h3
   rw [h1, h2, h3]
 
-/-- **Sets that agree up to a null set have the same intrinsic quasi-norm**: `N_U(G) = N_{U'}(G)`
+/-- **Sets that agree up to a null set have the same intrinsic quasi-norm**: `𝓑_U(G) = 𝓑_{U'}(G)`
 if `U` and `U'` agree up to a null set (`Rd.indicatorLp_congr_set`, `Rd.lpModulusOn_congr_set`). -/
 theorem modNormOn_congr_set {p : ℝ≥0∞} [Fact (1 ≤ p)] {U U' : Set V} (hU : MeasurableSet U)
     (hU' : MeasurableSet U') (hUU' : U =ᵐ[volume] U') (r : ℕ) (s : ℝ) (q : ℝ≥0∞)

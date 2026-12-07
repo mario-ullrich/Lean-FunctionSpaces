@@ -67,7 +67,7 @@ are `1` for `s = 0` and the norm increases in `s`
 `MeasureTheory.eLpNorm_lqNorm_dyadicWeight_mono_smoothness`).
 
 Two facts on conjugate exponents serve the duality arguments: a power cancels in Hölder's
-inequality, `X ≤ K A^{1/u} X^{1/u'}` with `X < ∞` gives `X ≤ K^u A`
+inequality, `X ≤ D A^{1/u} X^{1/u'}` with `X < ∞` gives `X ≤ D^u A`
 (`ENNReal.le_rpow_mul_of_le_mul_rpow`), and the conjugate exponent of `p > 2` is below `2`
 (`ENNReal.HolderConjugate.lt_two_of_two_lt`).
 -/
@@ -102,7 +102,7 @@ theorem HolderConjugate.lt_two_of_two_lt {p q : ℝ≥0∞} [p.HolderConjugate q
   exact lt_irrefl _ h2
 
 /-- **Cancellation in Hölder's inequality**: for conjugate exponents `u, u'` and `X < ∞`, the
-bound `X ≤ K A^{1/u} X^{1/u'}` implies `X ≤ K^u A`, since `X = X^{1/u} X^{1/u'}`. -/
+bound `X ≤ D A^{1/u} X^{1/u'}` implies `X ≤ D^u A`, since `X = X^{1/u} X^{1/u'}`. -/
 theorem le_rpow_mul_of_le_mul_rpow {X K A : ℝ≥0∞} {u u' : ℝ} (h : u.HolderConjugate u')
     (hX : X ≠ ∞) (hle : X ≤ K * A ^ (1 / u) * X ^ (1 / u')) : X ≤ K ^ u * A := by
   rcases eq_or_ne X 0 with rfl | hX0
@@ -453,7 +453,7 @@ section Weighted
 variable {E : Type*} [NormedAddCommGroup E]
 
 /-- **Homogeneity of the pointwise norm**: `‖c ‖v(·)‖‖_p = c ‖v‖_p` for every constant
-`c ∈ [0, ∞]`, every measurable `v : α → E` with values in a normed group and every `p`. -/
+`c ∈ [0, ∞]`, every measurable `v : α → W` with values in a normed group and every `p`. -/
 theorem eLpNorm_const_mul_enorm (c : ℝ≥0∞) {v : α → E} (hv : AEStronglyMeasurable v μ)
     (p : ℝ≥0∞) : eLpNorm (fun x => c * ‖v x‖ₑ) p μ = c * eLpNorm v p μ := by
   rw [eLpNorm_const_mul_ennreal hv.eNorm.aestronglyMeasurable, eLpNorm_eNorm _ hv]
@@ -464,7 +464,7 @@ variable {ι : Type*} [Countable ι] [MeasurableSpace ι] [MeasurableSingletonCl
   {u : ι → α → E}
 
 /-- **`L_p(ℓ_p) = ℓ_p(L_p)` for weighted families**: for `0 < p < ∞`, weights `w_j ∈ [0, ∞]` and
-measurable `u_j : α → E` with values in a normed group, indexed by a countable set,
+measurable `u_j : α → W` with values in a normed group, indexed by a countable set,
 `‖ x ↦ ‖(w_j ‖u_j(x)‖)_j‖_{ℓ_p} ‖_p = ‖(w_j ‖u_j‖_p)_j‖_{ℓ_p}`. -/
 theorem eLpNorm_lqNorm_weighted_eq (w : ι → ℝ≥0∞) (hp0 : p ≠ 0) (hp : p ≠ ∞)
     (hu : ∀ j, AEStronglyMeasurable (u j) μ) :
@@ -476,7 +476,7 @@ theorem eLpNorm_lqNorm_weighted_eq (w : ι → ℝ≥0∞) (hp0 : p ≠ 0) (hp :
   exact eLpNorm_const_mul_enorm (w j) (hu j) p
 
 /-- **The upper half of the sandwich for weighted families**: for `1 ≤ p < ∞`, `1 ≤ q ≤ ∞`,
-weights `w_j ∈ [0, ∞]` and measurable `u_j : α → E` with values in a normed group, indexed by a
+weights `w_j ∈ [0, ∞]` and measurable `u_j : α → W` with values in a normed group, indexed by a
 countable set, `‖ x ↦ ‖(w_j ‖u_j(x)‖)_j‖_{ℓ_q} ‖_p ≤ ‖(w_j ‖u_j‖_p)_j‖_{ℓ_{min(p,q)}}`. -/
 theorem eLpNorm_lqNorm_weighted_le_min (w : ι → ℝ≥0∞) (hp1 : 1 ≤ p) (hp : p ≠ ∞) (hq : 1 ≤ q)
     (hu : ∀ j, AEStronglyMeasurable (u j) μ) :
@@ -488,7 +488,7 @@ theorem eLpNorm_lqNorm_weighted_le_min (w : ι → ℝ≥0∞) (hp1 : 1 ≤ p) (
   exact eLpNorm_const_mul_enorm (w j) (hu j) p
 
 /-- **The lower half of the sandwich for weighted families**: for `1 ≤ p < ∞`, `1 ≤ q ≤ ∞`,
-weights `w_j ∈ [0, ∞]` and measurable `u_j : α → E` with values in a normed group, indexed by a
+weights `w_j ∈ [0, ∞]` and measurable `u_j : α → W` with values in a normed group, indexed by a
 countable set, `‖(w_j ‖u_j‖_p)_j‖_{ℓ_{max(p,q)}} ≤ ‖ x ↦ ‖(w_j ‖u_j(x)‖)_j‖_{ℓ_q} ‖_p`. -/
 theorem lqNorm_max_weighted_le (w : ι → ℝ≥0∞) (hp1 : 1 ≤ p) (hp : p ≠ ∞) (hq : 1 ≤ q)
     (hu : ∀ j, AEStronglyMeasurable (u j) μ) :
@@ -505,7 +505,7 @@ end Countable
 variable {s : ℝ} {u : ℕ → α → E}
 
 /-- **`L_p(ℓ_p) = ℓ_p(L_p)` for dyadic weights**: for `0 < p < ∞`, `s ∈ ℝ` and measurable
-`u_j : α → E`, `‖ x ↦ ‖(2^(js) ‖u_j(x)‖)_j‖_{ℓ_p} ‖_p = ‖(2^(js) ‖u_j‖_p)_j‖_{ℓ_p}`. With `u_j` the
+`u_j : α → W`, `‖ x ↦ ‖(2^(js) ‖u_j(x)‖)_j‖_{ℓ_p} ‖_p = ‖(2^(js) ‖u_j‖_p)_j‖_{ℓ_p}`. With `u_j` the
 Littlewood–Paley blocks of `f`, this says that the Triebel–Lizorkin and the Besov quasi-norm agree
 for `q = p`. -/
 theorem eLpNorm_lqNorm_dyadicWeight_eq (hp0 : p ≠ 0) (hp : p ≠ ∞)
@@ -515,7 +515,7 @@ theorem eLpNorm_lqNorm_dyadicWeight_eq (hp0 : p ≠ 0) (hp : p ≠ ∞)
   eLpNorm_lqNorm_weighted_eq (dyadicWeight s) hp0 hp hu
 
 /-- **The upper half of the sandwich for dyadic weights**: for `1 ≤ p < ∞`, `1 ≤ q ≤ ∞`,
-`s ∈ ℝ` and measurable `u_j : α → E`,
+`s ∈ ℝ` and measurable `u_j : α → W`,
 `‖ x ↦ ‖(2^(js) ‖u_j(x)‖)_j‖_{ℓ_q} ‖_p ≤ ‖(2^(js) ‖u_j‖_p)_j‖_{ℓ_{min(p,q)}}`. -/
 theorem eLpNorm_lqNorm_dyadicWeight_le_min (hp1 : 1 ≤ p) (hp : p ≠ ∞) (hq : 1 ≤ q)
     (hu : ∀ j, AEStronglyMeasurable (u j) μ) :
@@ -524,7 +524,7 @@ theorem eLpNorm_lqNorm_dyadicWeight_le_min (hp1 : 1 ≤ p) (hp : p ≠ ∞) (hq 
   eLpNorm_lqNorm_weighted_le_min (dyadicWeight s) hp1 hp hq hu
 
 /-- **The lower half of the sandwich for dyadic weights**: for `1 ≤ p < ∞`, `1 ≤ q ≤ ∞`,
-`s ∈ ℝ` and measurable `u_j : α → E`,
+`s ∈ ℝ` and measurable `u_j : α → W`,
 `‖(2^(js) ‖u_j‖_p)_j‖_{ℓ_{max(p,q)}} ≤ ‖ x ↦ ‖(2^(js) ‖u_j(x)‖)_j‖_{ℓ_q} ‖_p`. -/
 theorem lqNorm_max_dyadicWeight_le (hp1 : 1 ≤ p) (hp : p ≠ ∞) (hq : 1 ≤ q)
     (hu : ∀ j, AEStronglyMeasurable (u j) μ) :

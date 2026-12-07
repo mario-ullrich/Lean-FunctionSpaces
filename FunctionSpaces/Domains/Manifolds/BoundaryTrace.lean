@@ -31,8 +31,8 @@ for the boundary pieces of every atlas
 * **the trace is bounded**: the boundary pieces of `Tr_A f` have Besov quasi-norms at most `C`
   times the Besov quasi-norm of `f` (`Manifold.BesovAtlas.exists_atlasBoundaryTrace_norm_le`), so
   `Tr_A f ∈ B^s_{p,q}(∂M)` (`Manifold.BesovAtlas.memAtlasBoundaryBesov_atlasBoundaryTrace`);
-* **the trace is onto**: every `g ∈ B^s_{p,q}(∂M)` is the trace of `f = ∑_k θ_k · (E G_k) ∘ κ_k`,
-  with the extensions `E G_k` of the boundary pieces of `g`
+* **the trace is onto**: every `g ∈ B^s_{p,q}(∂M)` is the trace of `f = ∑_k θ_k · (Ext G_k) ∘ κ_k`,
+  with the extensions `Ext G_k` of the boundary pieces of `g`
   (`Manifold.BesovAtlas.exists_atlasBoundaryTrace_eq`).
 
 So `B^s_{p,q}(∂M)` is the trace space of `B^{s+1/p}_{p,q}(M)` for every `s > 0`
@@ -231,9 +231,9 @@ end Commutation
 /-! ### Extensions from the boundary hyperplane -/
 
 /-- **Extensions from the boundary hyperplane**: for `G ∈ L_p(H₀)` with
-`‖G‖_p + ‖(2^(ks) ω_r(G, 2^(-k))_p)_k‖_{ℓ_q} < ∞`, `r = ⌊s⌋ + 1`, the extension `E G` of moment
+`‖G‖_p + ‖(2^(ks) ω_r(G, 2^(-k))_p)_k‖_{ℓ_q} < ∞`, `r = ⌊s⌋ + 1`, the extension `Ext G` of moment
 order `r` (`Rd.LipschitzGraph.graphExtension` of the flat graph) has a finite
-`B^{s+1/p}_{p,q}`-norm of order `L` and the trace `Tr (E G) = G`
+`B^{s+1/p}_{p,q}`-norm of order `L` and the trace `Tr (Ext G) = G`
 (`Rd.LipschitzGraph.graphTrace_flatExtension`). -/
 theorem exists_flatGraphExtension (hp : p ≠ ⊤) {L : ℕ} (hL : 2 ≤ L) {s : ℝ} (hs : 0 < s)
     (hsL : s + 1 / p.toReal < L) {q : ℝ≥0∞} (hq : 1 ≤ q)
@@ -453,8 +453,8 @@ theorem boundaryPiece_atlasBoundaryTrace_of_continuous {L : ℕ} {s : ℝ} (hs :
 /-- **The trace is onto**: for `s > 0` and `L ≥ 2` with `L > s + 1/p`, every
 `g ∈ B^s_{p,q}(∂M)` is the trace of some `f ∈ B^{s+1/p}_{p,q}(M)`, in the sense that the boundary
 pieces of `Tr_A f` and of `g` agree almost everywhere. The function is
-`f = ∑_k θ_k · (E G_k) ∘ κ_k` with the extensions `E G_k` of the boundary pieces of `g`
-(`Manifold.exists_flatGraphExtension`); its pieces are `piece_i f = ∑_k T_{ik} (E G_k)`, whose
+`f = ∑_k θ_k · (Ext G_k) ∘ κ_k` with the extensions `Ext G_k` of the boundary pieces of `g`
+(`Manifold.exists_flatGraphExtension`); its pieces are `piece_i f = ∑_k T_{ik} (Ext G_k)`, whose
 traces are `∑_k T^∂_{ik} G_k`, the `i`-th boundary piece of `g`. -/
 theorem exists_atlasBoundaryTrace_eq {L : ℕ} (hL : 2 ≤ L) {s : ℝ} (hs : 0 < s)
     (hsL : s + 1 / p.toReal < L) {q : ℝ≥0∞} (hq : 1 ≤ q) {g : M → ℂ}

@@ -585,8 +585,8 @@ theorem chartLipschitzConst_ne_top (ψ : Ω.BoundaryPartition) (j : Fin Ω.N) (h
 omit [Fact (1 ≤ p)] in
 /-- **The Lipschitz part of a chart piece**: for `0 < p < ∞` and `0 < s < 1`,
 `∫_{H_j} ∫_{H_j} 1_{B_j}(γ x') |g(γ x')|^p |ψ_j(γ y') - ψ_j(γ x')|^p / |y' - x'|^(n-1+sp) dy' dx'`
-is at most `K ∫_Γ |g|^p dσ` with `K = Rd.BoundedLipschitzDomain.chartLipschitzConst p ψ j s`: the
-inner integral is at most `K` (`Rd.lintegral_rpow_div_norm_rpow_le`, with
+is at most `C̄ ∫_Γ |g|^p dσ` with `C̄ = Rd.BoundedLipschitzDomain.chartLipschitzConst p ψ j s`: the
+inner integral is at most `C̄` (`Rd.lintegral_rpow_div_norm_rpow_le`, with
 `|ψ_j(γ y') - ψ_j(γ x')| ≤ min(D_j (1 + M_j) |y' - x'|, 2 D_j)`). -/
 theorem lintegral_lintegral_lipschitz_le (ψ : Ω.BoundaryPartition) (j : Fin Ω.N) (hp0 : p ≠ 0)
     (hp : p ≠ ∞) {s : ℝ} (hs : 0 < s) (hs1 : s < 1) (g : V → ℂ) :
@@ -703,9 +703,9 @@ theorem slobodeckijForm_chartPiece_le (ψ : Ω.BoundaryPartition) (j : Fin Ω.N)
       (ENNReal.rpow_ne_top_of_nonneg ha ENNReal.ofReal_ne_top)), add_assoc, ← two_mul]
 
 /-- **The Gagliardo form of a chart piece by the form on `Γ`**: for `1 ≤ p < ∞`, `0 < s < 1`, a
-resolution of unity `ψ` and a chart `j` there is `K < ∞` such that for every measurable `g` the
+resolution of unity `ψ` and a chart `j` there is `C̄ < ∞` such that for every measurable `g` the
 Gagliardo form on `H_j` of `G = (ψ_j g) ∘ γ_j` is at most
-`K (∫_Γ |g|^p dσ + ∫_Γ ∫_Γ |g(y) - g(x)|^p / |y - x|^(n-1+sp) dσ dσ)`. The parts of
+`C̄ (∫_Γ |g|^p dσ + ∫_Γ ∫_Γ |g(y) - g(x)|^p / |y - x|^(n-1+sp) dσ dσ)`. The parts of
 `Rd.BoundedLipschitzDomain.slobodeckijForm_chartPiece_le` are bounded by
 `Rd.BoundedLipschitzDomain.lintegral_lintegral_inside_le`,
 `Rd.BoundedLipschitzDomain.lintegral_lintegral_lipschitz_le`,

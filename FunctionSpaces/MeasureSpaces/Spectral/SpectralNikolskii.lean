@@ -21,19 +21,19 @@ bound it holds for every `0 < p ≤ ∞`.
 
 * **The kernel is bounded by the local Weyl bound**
   (`ContinuousSpectralBasis.norm_multiplierKernel_le_of_localWeyl`): if `|h| ≤ H`, `h(u) = 0` for
-  `u > R` and `c (√R 2^k + 1) < n`, then `|K_{h,k}(x, y)| ≤ H C n^D`, by the Cauchy–Schwarz
+  `u > R` and `c (√R 2^k + 1) < n`, then `|κ_{h,k}(x, y)| ≤ H C n^D`, by the Cauchy–Schwarz
   inequality over the finitely many indices of level `< n`.
 * **Diffusion polynomials reproduce themselves**
   (`ContinuousSpectralBasis.apply_eq_integral_multiplierKernel`): for `a` in the span of level
   `< n` and `c n ≤ 2^k`, the cut-off multiplier fixes `a`
   (`ContinuousSpectralBasis.multiplierBCF_spectralCutoff_toLp`), hence
-  `a(x) = ∫ K_{η,k}(x, y) a(y) dμ(y)` at every point `x`.
+  `a(x) = ∫ κ_{η,k}(x, y) a(y) dμ(y)` at every point `x`.
 * **The Nikolskii inequality for `1 ≤ p ≤ ∞`**
   (`ContinuousSpectralBasis.enorm_apply_le_of_lintegral_multiplierKernel_le`): if
-  `∫ |K_{η,k}(x, y)| dμ(y) ≤ A` for all `k` and `x`, then
+  `∫ |κ_{η,k}(x, y)| dμ(y) ≤ A` for all `k` and `x`, then
   `|a(x)| ≤ A^(1 - 1/p) (C (6c²)^D)^(1/p) n^(D/p) ‖a‖_p` for every `a` in the span of level `< n`,
-  `n ≥ 1`. For `k` with `c n ≤ 2^k ≤ 2 c n`, the kernel `K_{η,k}` is a sum over the levels
-  `< N = ⌊5 c² n⌋ + 1 ≤ 6 c² n`, so `|K_{η,k}| ≤ C (6 c² n)^D`, and Schur's test at one point
+  `n ≥ 1`. For `k` with `c n ≤ 2^k ≤ 2 c n`, the kernel `κ_{η,k}` is a sum over the levels
+  `< N = ⌊5 c² n⌋ + 1 ≤ 6 c² n`, so `|κ_{η,k}| ≤ C (6 c² n)^D`, and Schur's test at one point
   (`MeasureTheory.enorm_integral_mul_le_of_schur_row`) gives the bound. This is the
   argument of Coulhon–Kerkyacharian–Petrushev, J. Fourier Anal. Appl. 18 (2012),
   Proposition 3.12, with the local Weyl bound and the kernel bound in place of their geometric
@@ -66,7 +66,7 @@ variable {ι : Type*} {μ : Measure M} [IsFiniteMeasure μ] {B : ContinuousSpect
 
 /-- **The kernel is bounded by the local Weyl bound**: under the local Weyl bound of dimension `D`
 with constant `C`, if `|h(u)| ≤ H` for every `u`, `h(u) = 0` for `u > R` and
-`c (√R 2^k + 1) < n`, then `|K_{h,k}(x, y)| ≤ H C n^D` for all points `x`, `y`; here `n ≥ 1`
+`c (√R 2^k + 1) < n`, then `|κ_{h,k}(x, y)| ≤ H C n^D` for all points `x`, `y`; here `n ≥ 1`
 since `c ≥ 1`. The kernel is the sum over the levels `< n`
 (`ContinuousSpectralBasis.multiplierKernel_eq_sum`), and by the Cauchy–Schwarz inequality
 (Mathlib's `Real.sum_mul_le_sqrt_mul_sqrt`)
@@ -102,7 +102,7 @@ theorem norm_multiplierKernel_le_of_localWeyl {D C : ℝ} (hW : B.LocalWeylBound
 /-! ### Diffusion polynomials reproduce themselves -/
 
 /-- **The reproducing formula**: for `a` in the span of level `< n` and `c n ≤ 2^k`,
-`a(x) = ∫ K_{η,k}(x, y) a(y) dμ(y)` at every point `x`, by
+`a(x) = ∫ κ_{η,k}(x, y) a(y) dμ(y)` at every point `x`, by
 `ContinuousSpectralBasis.multiplierBCF_spectralCutoff_toLp` and the integral representation of the
 multiplier (`ContinuousSpectralBasis.multiplierBCF_apply`). -/
 theorem apply_eq_integral_multiplierKernel (hν : B.FrequencyBound ν c) {n k : ℕ}
@@ -120,11 +120,11 @@ theorem apply_eq_integral_multiplierKernel (hν : B.FrequencyBound ν c) {n k : 
 
 /-- **The cut-off kernel at the scale of the level `n`**: under the local Weyl bound of dimension
 `D ≥ 0` with constant `C`, for `n ≥ 1` and `2^k ≤ 2 c n`,
-`|K_{η,k}(x, y)| ≤ C (6 c²)^D n^D` for all points `x`, `y`. Since `η(u) = 0` for `u > 4`, the
+`|κ_{η,k}(x, y)| ≤ C (6 c²)^D n^D` for all points `x`, `y`. Since `η(u) = 0` for `u > 4`, the
 kernel is a sum over the levels `< N = ⌊5 c² n⌋ + 1`
 (`c (2 · 2^k + 1) ≤ c (4 c n + 1) ≤ 5 c² n < N`), and `N ≤ 6 c² n`; so
 `ContinuousSpectralBasis.norm_multiplierKernel_le_of_localWeyl` with `|η| ≤ 1` gives
-`|K_{η,k}| ≤ C N^D ≤ C (6 c² n)^D`. -/
+`|κ_{η,k}| ≤ C N^D ≤ C (6 c² n)^D`. -/
 theorem norm_multiplierKernel_spectralCutoff_le (hν : B.FrequencyBound ν c) {D C : ℝ}
     (hW : B.LocalWeylBound D C) (hD : 0 ≤ D) {n k : ℕ} (hn : 1 ≤ n) (hk : (2 : ℝ) ^ k ≤ 2 * (c * n))
     (x y : M) :
@@ -159,12 +159,12 @@ theorem norm_multiplierKernel_spectralCutoff_le (hν : B.FrequencyBound ν c) {D
         rw [Real.mul_rpow (by positivity) (Nat.cast_nonneg _), mul_assoc]
 
 /-- **The Nikolskii inequality for `1 ≤ p ≤ ∞`** under the local Weyl bound of dimension
-`D ≥ 0` with constant `C`: if `∫ |K_{η,k}(x, y)| dμ(y) ≤ A` for every scale `k` and every point
+`D ≥ 0` with constant `C`: if `∫ |κ_{η,k}(x, y)| dμ(y) ≤ A` for every scale `k` and every point
 `x`, then for every `a` in the span of level `< n`, `n ≥ 1`, and every point `x`,
 `|a(x)| ≤ A^(1 - 1/p) (C (6 c²)^D)^(1/p) n^(D/p) ‖a‖_p`, with `1/∞ = 0`. For `k` with
-`c n ≤ 2^k ≤ 2 c n` (Mathlib's `exists_nat_pow_near`), `a(x) = ∫ K_{η,k}(x, y) a(y) dμ(y)`
+`c n ≤ 2^k ≤ 2 c n` (Mathlib's `exists_nat_pow_near`), `a(x) = ∫ κ_{η,k}(x, y) a(y) dμ(y)`
 (`ContinuousSpectralBasis.apply_eq_integral_multiplierKernel`) and
-`|K_{η,k}| ≤ C (6 c²)^D n^D` (`ContinuousSpectralBasis.norm_multiplierKernel_spectralCutoff_le`);
+`|κ_{η,k}| ≤ C (6 c²)^D n^D` (`ContinuousSpectralBasis.norm_multiplierKernel_spectralCutoff_le`);
 Schur's test at one point (`MeasureTheory.enorm_integral_mul_le_of_schur_row`) gives the bound.
 This is the argument of Coulhon–Kerkyacharian–Petrushev, J. Fourier Anal. Appl. 18 (2012),
 Proposition 3.12, with the local Weyl bound and the kernel bound for the cut-off `η` in place of
@@ -203,7 +203,7 @@ theorem enorm_apply_le_of_lintegral_multiplierKernel_le (hν : B.FrequencyBound 
 `D ≥ 0` and the kernel bound: the scheme of the basis has the Nikolskii property of dimension `D`
 (`FunctionScheme.HasNikolskii`), that is, for every `1 ≤ p ≤ ∞` there is `C'` with
 `‖a‖_∞ ≤ C' n^(D/p) ‖a‖_p` for every approximant `a` of complexity `n ≥ 1`. The kernel bound for
-the cut-off `η` gives `A < ∞` with `∫ |K_{η,k}(x, y)| dμ(y) ≤ A` for all `k` and `x`;
+the cut-off `η` gives `A < ∞` with `∫ |κ_{η,k}(x, y)| dμ(y) ≤ A` for all `k` and `x`;
 `ContinuousSpectralBasis.enorm_apply_le_of_lintegral_multiplierKernel_le` bounds the approximant
 at every point, and
 `FunctionScheme.HasNikolskii.of_eLpNorm_top_le` turns these bounds in `[0, ∞]` into the

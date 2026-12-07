@@ -19,10 +19,10 @@ basis with the local Weyl bound for `p ≤ 2` (`ContinuousSpectralBasis.hasNikol
 Write `α = D (1/p - 1/r)`. Then, for every `0 < q ≤ ∞`:
 
 * **the Besov embedding with a norm bound** (`exists_uniform_inclusion_eq_of_nikolskii`): for
-  `s > α` there is `K < ∞` such that every `f ∈ L_p` whose dyadic norm `‖f‖^dy_{s,q}` in the
+  `s > α` there is `M < ∞` such that every `f ∈ L_p` whose dyadic norm `‖f‖^dy_{s,q}` in the
   couple of `S` in `L_p` (`FunctionScheme.lpCouple`) is finite is the inclusion of some
-  `g ∈ L_r`, with `‖g‖^dy_{s-α,q} ≤ K ‖f‖^dy_{s,q}` for the dyadic norm in the couple of `S` in
-  `L_r`, and so `‖f‖_r ≤ K' ‖f‖^dy_{s,q}` for every `f ∈ L_p`
+  `g ∈ L_r`, with `‖g‖^dy_{s-α,q} ≤ M ‖f‖^dy_{s,q}` for the dyadic norm in the couple of `S` in
+  `L_r`, and so `‖f‖_r ≤ M' ‖f‖^dy_{s,q}` for every `f ∈ L_p`
   (`exists_eLpNorm_le_eNormDyadic_of_nikolskii`);
 * **the Besov embedding** (`MemBesov.exists_inclusion_eq_of_nikolskii`): for `s > α`, every
   `f ∈ B^s_{p,q}` lies in `L_r` and belongs to `B^{s - α}_{r,q}`;
@@ -114,7 +114,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ
 `f ∈ L_p`, `b_k ∈ S_{2^k}` and a decreasing sequence `e` with `‖f - b_k‖_p ≤ e_k`,
 `‖f‖_p ≤ e_0` and `Y = ‖(2^(ks) e_k)_k‖_{ℓ_q} < ∞`. Then `f` is the inclusion of some
 `g ∈ L_r` whose dyadic norm in the couple of `S` in `L_r` satisfies
-`‖g‖^dy_{s-α,q} ≤ K₀ Y` with `K₀ = nearBestEmbeddingConst C α s p r q`. The terms `e_k` tend to
+`‖g‖^dy_{s-α,q} ≤ M₀ Y` with `M₀ = nearBestEmbeddingConst C α s p r q`. The terms `e_k` tend to
 `0` (`ENNReal.tendsto_zero_of_lqNorm_dyadicWeight_ne_top`, since `s > 0`), the blocks satisfy
 the Nikolskii inequality (`FunctionScheme.eLpNorm_sub_succ_le_of_nikolskii`), so
 `MeasureTheory.lqNorm_eLpNorm_sub_le_of_nearBest` bounds `X = ‖(2^(k(s-α)) ‖f - b_k‖_r)_k‖_{ℓ_q}`
@@ -170,9 +170,9 @@ theorem exists_inclusion_eq_eNormDyadic_le_of_nearBest {C : ℝ≥0∞} {α : �
 2015, Proposition 6.14, for Besov spaces on Dirichlet spaces): let `S` satisfy the Nikolskii
 bound `‖a‖_∞ ≤ C₀ n^(D/p) ‖a‖_p` of dimension `D ≥ 0` at the source exponent `p`
 (`FunctionScheme.HasNikolskiiAt`), for instance by having the Nikolskii property, and let
-`α = D(1/p - 1/r) < s`. There is `K < ∞` such that every
+`α = D(1/p - 1/r) < s`. There is `M < ∞` such that every
 `f ∈ L_p` whose dyadic norm `‖f‖^dy_{s,q}` in the couple of `S` in `L_p` is finite is the
-inclusion of some `g ∈ L_r` with `‖g‖^dy_{s-α,q} ≤ K ‖f‖^dy_{s,q}`, the dyadic norm of `g` in
+inclusion of some `g ∈ L_r` with `‖g‖^dy_{s-α,q} ≤ M ‖f‖^dy_{s,q}`, the dyadic norm of `g` in
 the couple of `S` in `L_r`. The Nikolskii inequality from `L_p` to `L_r` that the bound at `p`
 gives (`FunctionScheme.HasNikolskiiAt.exists_eLpNorm_le_mul`) and near-best approximants
 (`FunctionScheme.exists_nearBest_lpCouple`) with the tolerances
@@ -181,7 +181,7 @@ gives (`FunctionScheme.HasNikolskiiAt.exists_eLpNorm_le_mul`) and near-best appr
 `‖(2^(ks) e_k)_k‖_{ℓ_q} ≤ C_q (1 + γ_{1,q}) ‖f‖^dy_{s,q}`
 (`InterpCouple.lqNorm_dyadicWeight_mul_eFunctional_add_le`), give the bound along the near-best
 sequence (`FunctionScheme.exists_inclusion_eq_eNormDyadic_le_of_nearBest`), so
-`K = nearBestEmbeddingConst C α s p r q · C_q (1 + γ_{1,q})` with `C_q = LpAddConst q` and
+`M = nearBestEmbeddingConst C α s p r q · C_q (1 + γ_{1,q})` with `C_q = LpAddConst q` and
 `γ_{1,q} = dyadicGeomConst 1 q`. For the dyadic steps on `[0, 1)` (`D = 1`) this is
 `Haar.exists_uniform_inclusion_eq_stepCouple`, and the bound of `‖f‖_r` that follows
 (`FunctionScheme.exists_eLpNorm_le_eNormDyadic_of_nikolskii`) is
@@ -219,11 +219,11 @@ theorem exists_uniform_inclusion_eq_of_nikolskii (h : S.HasNikolskiiAt D p) (hD 
 
 /-- **The Besov embedding into `L_r`** in the dyadic norm, for `0 < p ≤ r ≤ ∞` and
 `0 < q ≤ ∞`: let `S` satisfy the Nikolskii bound of dimension `D ≥ 0` at the source exponent
-`p` (`FunctionScheme.HasNikolskiiAt`) and let `α = D(1/p - 1/r) < s`. There is `K < ∞` with
-`‖f‖_r ≤ K ‖f‖^dy_{s,q}` for every `f ∈ L_p`, with
+`p` (`FunctionScheme.HasNikolskiiAt`) and let `α = D(1/p - 1/r) < s`. There is `M' < ∞` with
+`‖f‖_r ≤ M' ‖f‖^dy_{s,q}` for every `f ∈ L_p`, with
 the dyadic norm `‖f‖^dy_{s,q} = ‖f‖_p + ‖(2^(ks) E(2^k, f))_k‖_{ℓ_q}` of `f` in the couple of `S`
 in `L_p`. For a finite right side this is the bound `‖g‖_r ≤ ‖g‖^dy_{s-α,q}` of the dyadic norm
-in `L_r` together with `FunctionScheme.exists_uniform_inclusion_eq_of_nikolskii`; `K` is taken at
+in `L_r` together with `FunctionScheme.exists_uniform_inclusion_eq_of_nikolskii`; `M'` is taken at
 least `1`, so that the bound also holds when the right side is infinite. -/
 theorem exists_eLpNorm_le_eNormDyadic_of_nikolskii (h : S.HasNikolskiiAt D p) (hD : 0 ≤ D)
     (hp0 : p ≠ 0) (hpr : p ≤ r) (hs : nikolskiiExponent D p r < s) (hq0 : q ≠ 0) :

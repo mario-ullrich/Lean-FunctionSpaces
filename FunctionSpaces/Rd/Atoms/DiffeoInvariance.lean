@@ -15,14 +15,14 @@ Let `Ω` be a measurable convex set with nonempty interior and `T` a smooth chan
 a cut-off on `Ω` (`Rd.CutoffDiffeo`), acting by `T f = 1_{Ω ∩ U} (χ f) ∘ Φ`.
 
 * `T` respects null sets on `Ω` (`Rd.CutoffDiffeo.apply_ae_eq`): `Ψ` is differentiable on the
-  compact `K₀`, so it maps null sets to null sets (Mathlib's
+  compact `S₀`, so it maps null sets to null sets (Mathlib's
   `addHaar_image_eq_zero_of_differentiableOn_of_addHaar_eq_zero`).
 * `T` is a bounded operator on `L_p` (`Rd.CutoffDiffeo.applyLp`), by the change of variables
-  `x = Ψ(y)` on `K₀` (Mathlib's `lintegral_image_eq_lintegral_abs_det_fderiv_mul`):
-  `∫ |T g|^p = ∫_{K₀} |det DΨ| |χ|^p |g|^p`.
+  `x = Ψ(y)` on `S₀` (Mathlib's `lintegral_image_eq_lintegral_abs_det_fderiv_mul`):
+  `∫ |T g|^p = ∫_{S₀} |det DΨ| |χ|^p |g|^p`.
 * **Transport of smooth atoms** (`Rd.CutoffDiffeo.exists_transported_atoms`): the images of smooth
   atoms on `V` centred at the cell centres are regular atoms on `Ω` whose new centres `Ψ(y)`,
-  `y ∈ K₀` near the old centre, have bounded overlap, because `Φ` is Lipschitz on `Ψ(K₀)`.
+  `y ∈ S₀` near the old centre, have bounded overlap, because `Φ` is Lipschitz on `Ψ(S₀)`.
 * **Invariance** (`Rd.CutoffDiffeo.modNormOn_applyLp_le`): for `1 ≤ p < ∞`, `0 < s < r` and
   `1 ≤ q ≤ ∞`,
 
@@ -110,7 +110,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   [MeasurableSpace V] [BorelSpace V] {Ω : Set V} (T : CutoffDiffeo Ω)
 
 /-- **`T` respects null sets on `Ω`**: if `g₁ = g₂` almost everywhere on `Ω`, then
-`T g₁ = T g₂` almost everywhere, since `Ψ` maps the null set `K₀ ∩ {g₁ ≠ g₂}` to a null set. -/
+`T g₁ = T g₂` almost everywhere, since `Ψ` maps the null set `S₀ ∩ {g₁ ≠ g₂}` to a null set. -/
 theorem apply_ae_eq {g₁ g₂ : V → ℂ} (h : ∀ᵐ y ∂volume, y ∈ Ω → g₁ y = g₂ y) :
     T.apply g₁ =ᵐ[volume] T.apply g₂ := by
   set N := {y | y ∈ Ω ∧ g₁ y ≠ g₂ y}
@@ -154,7 +154,7 @@ include hΩ hint
 
 omit hΩ hint in
 /-- **The change of variables** `x = Ψ(y)`: for `e > 0`,
-`∫ |T g|^e = ∫_{K₀} |det DΨ(y)| |χ(y)|^e |g(y)|^e dy`. -/
+`∫ |T g|^e = ∫_{S₀} |det DΨ(y)| |χ(y)|^e |g(y)|^e dy`. -/
 theorem lintegral_apply_eq (g : V → ℂ) {e : ℝ} (he : 0 < e) :
     ∫⁻ x, ‖T.apply g x‖ₑ ^ e = ∫⁻ y in T.K0,
       ENNReal.ofReal |(fderivWithin ℝ T.Psi (Ω ∩ T.U') y).det| * (‖T.chi y‖ₑ ^ e * ‖g y‖ₑ ^ e) := by
@@ -175,7 +175,7 @@ theorem lintegral_apply_eq (g : V → ℂ) {e : ℝ} (he : 0 < e) :
       rw [T.apply_eq_zero_of_notMem g hxc, eNorm_zero, ENNReal.zero_rpow_of_pos he])
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-/-- The Jacobian of `Ψ` is bounded on `K₀`. -/
+/-- The Jacobian of `Ψ` is bounded on `S₀`. -/
 theorem exists_det_bound :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ y ∈ T.K0, |(fderivWithin ℝ T.Psi (Ω ∩ T.U') y).det| ≤ B := by
   obtain ⟨B, hB⟩ := T.isCompact_K0.exists_bound_of_continuousOn
@@ -437,8 +437,8 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 /-- The **extension property** of a measurable set `Ω`: for `1 ≤ p < ∞`, `0 < s < r` and
 `1 ≤ q ≤ ∞` there is `C < ∞` such that every `f ∈ L_p(V)` with
-`N_Ω(f) = ‖1_Ω f‖_p + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q} < ∞` (`Rd.modNormOn`) agrees on `Ω`
-with some `F ∈ L_p(V)` with `‖F‖_p + ‖(2^(ks) ω_r(F, 2^(-k))_p)_k‖_{ℓ_q} ≤ C N_Ω(f)`. -/
+`𝓑_Ω(f) = ‖1_Ω f‖_p + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q} < ∞` (`Rd.modNormOn`) agrees on `Ω`
+with some `F ∈ L_p(V)` with `‖F‖_p + ‖(2^(ks) ω_r(F, 2^(-k))_p)_k‖_{ℓ_q} ≤ C 𝓑_Ω(f)`. -/
 def HasBesovExtension {Ω : Set V} (hΩ : MeasurableSet Ω) : Prop :=
   ∀ (p : ℝ≥0∞) [Fact (1 ≤ p)], p ≠ ∞ → ∀ (r : ℕ) (s : ℝ), 0 < s → s < r →
     ∀ q : ℝ≥0∞, 1 ≤ q → ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ f : Lp ℂ p (volume : Measure V),
@@ -460,8 +460,8 @@ theorem HasBesovExtension.congr_set {U U' : Set V} {hU : MeasurableSet U} (hU' :
   exact hext f hf
 
 /-- **The order of the differences does not matter on a set with the extension property**: for
-`0 < s < r` and `s < r'` there is `C < ∞` with `N_Ω(f; r') ≤ C N_Ω(f; r)` whenever
-`N_Ω(f; r) < ∞`, where `N_Ω(f; r) = ‖1_Ω f‖_p + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q}`. Extend
+`0 < s < r` and `s < r'` there is `C < ∞` with `𝓑_Ω(f; r') ≤ C 𝓑_Ω(f; r)` whenever
+`𝓑_Ω(f; r) < ∞`, where `𝓑_Ω(f; r) = ‖1_Ω f‖_p + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q}`. Extend
 `f` to `V`, change the order there (`Rd.modNorm_le_modNorm_of_lt`), and restrict. -/
 theorem HasBesovExtension.modNormOn_order_le_of_hasBesovExtension {Ω : Set V} {hΩ : MeasurableSet Ω}
     (h : HasBesovExtension hΩ) {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) {r r' : ℕ} {s : ℝ}
@@ -537,8 +537,8 @@ theorem hasBesovExtension : HasBesovExtension (measurableSet Ω) :=
 
 variable {Ω} in
 /-- **The order of the differences on a Besov domain does not matter**: for `0 < s < r` and
-`s < r'` there is `C < ∞` with `N_Ω(f; r') ≤ C N_Ω(f; r)` whenever `N_Ω(f; r) < ∞`, where
-`N_Ω(f; r) = ‖1_Ω f‖_p + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q}`
+`s < r'` there is `C < ∞` with `𝓑_Ω(f; r') ≤ C 𝓑_Ω(f; r)` whenever `𝓑_Ω(f; r) < ∞`, where
+`𝓑_Ω(f; r) = ‖1_Ω f‖_p + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q}`
 (`Rd.HasBesovExtension.modNormOn_order_le_of_hasBesovExtension`). -/
 theorem modNormOn_order_le_of_besovDomain {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞)
     {r r' : ℕ} {s : ℝ} (hs : 0 < s) (hsr : s < r) (hsr' : s < r') {q : ℝ≥0∞} (hq : 1 ≤ q) :
@@ -574,8 +574,8 @@ theorem applyLp_eq_of_indicatorLp_eq {F f : Lp ℂ p (volume : Measure V)}
 
 /-- **Invariance of the intrinsic Besov quasi-norm on a Besov domain** under a smooth change of
 variables with a cut-off: for `1 ≤ p < ∞`, `0 < s < r` and `1 ≤ q ≤ ∞` there is `C < ∞` with
-`N_Ω(T f) ≤ C N_Ω(f)` for all `f` with `N_Ω(f) < ∞`, where
-`N_Ω(f) = ‖1_Ω f‖_p + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q}`. Extend `f` to `V`
+`𝓑_Ω(T f) ≤ C 𝓑_Ω(f)` for all `f` with `𝓑_Ω(f) < ∞`, where
+`𝓑_Ω(f) = ‖1_Ω f‖_p + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q}`. Extend `f` to `V`
 (`Rd.BesovDomain.exists_extension`) and apply `Rd.CutoffDiffeo.modNormOn_applyLp_le`. -/
 theorem modNormOn_applyLp_le_modNormOn {r : ℕ} (hr : 1 ≤ r) {s : ℝ} (hs : 0 < s) (hsr : s < r)
     {q : ℝ≥0∞} (hq : 1 ≤ q) : ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ f : Lp ℂ p (volume : Measure V),

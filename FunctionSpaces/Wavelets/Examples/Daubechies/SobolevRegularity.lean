@@ -19,9 +19,9 @@ scaling function `φ = 𝓕⁻ Φ` (`Daubechies.scalingFun`), this file bounds t
 `Δ_h f(x) = f(x + h) - f(x)` is the forward difference (Mathlib's `fwdDiff h f`) and `Δ_h^r` its
 `r`-fold iterate, written `(fwdDiff h)^[r]`. Under a growth bound `T^n 1 ≤ C λ^n` for the transfer
 operator `T` (`Daubechies.TransferGrowth N λ C`), for every real `s` with `0 ≤ s < N - log₄ λ` and
-every order `r ∈ ℕ` with `r ≥ s` there is a finite constant `K` with
+every order `r ∈ ℕ` with `r ≥ s` there is a finite constant `C'` with
 
-`ω_r(φ, t)_2 ≤ K t^s` for `0 < t ≤ 1` (`Daubechies.smoothnessModulus_scalingFun_two_le`),
+`ω_r(φ, t)_2 ≤ C' t^s` for `0 < t ≤ 1` (`Daubechies.smoothnessModulus_scalingFun_two_le`),
 
 and the same holds in `L_p` for every `p ≤ 2` (`Daubechies.smoothnessModulus_scalingFun_le_two`). As
 `s` may be any number in `[0, N - log₄ λ)`, these bounds express the Sobolev regularity `φ ∈ H^s`
@@ -59,7 +59,7 @@ for every `s < N - log₄ λ` by moduli of smoothness (the bound for `s` says `�
   (`Daubechies.smoothnessModulus_scalingFun_le_smoothnessModulus_two`).
 * **Orders two and three.** The growth bounds `T^n 1 ≤ 4^n` for `N = 2` and `T^n 1 ≤ 2 · 9^n` for
   `N = 3` (`Daubechies.transferGrowth_two`, `Daubechies.transferGrowth_three`) have the exponents
-  `2 - log₄ 4 = 1` and `3 - log₄ 9 = 3 - log₂ 3 ≈ 1.415`. Hence `ω_r(φ, t)_p ≤ K t^s` for
+  `2 - log₄ 4 = 1` and `3 - log₄ 9 = 3 - log₂ 3 ≈ 1.415`. Hence `ω_r(φ, t)_p ≤ C' t^s` for
   `p ≤ 2` and `0 < t ≤ 1`, for every `0 ≤ s < 1` if `N = 2`
   (`Daubechies.smoothnessModulus_scalingFun_two_le_order_two`,
   `Daubechies.smoothnessModulus_scalingFun_le_two_order_two`) and for every `0 ≤ s < 3 - log₂ 3` if
@@ -350,7 +350,7 @@ theorem smoothnessModulus_scalingFun_two_le_mul_rpow (hN : 2 ≤ N) {lam C s : �
 /-- **The `L²` modulus of smoothness of the scaling function**: let `N ≥ 2` and let
 `T^n 1 ≤ C λ^n` be a growth bound for the transfer operator (`Daubechies.TransferGrowth`). For
 every real `s` with `0 ≤ s < N - log₄ λ` and every order `r ∈ ℕ` with `r ≥ s` there is a finite
-constant `K` with `ω_r(φ, t)_2 ≤ K t^s` for all `0 < t ≤ 1`
+constant `C'` with `ω_r(φ, t)_2 ≤ C' t^s` for all `0 < t ≤ 1`
 (`Daubechies.smoothnessModulus_scalingFun_two_le_mul_rpow`). Over all such `s`, this is the Sobolev
 regularity `φ ∈ H^s` for every `s < N - log₄ λ`, in terms of moduli of smoothness. -/
 theorem smoothnessModulus_scalingFun_two_le (hN : 2 ≤ N) {lam C s : ℝ} {r : ℕ}
@@ -443,8 +443,8 @@ theorem smoothnessModulus_scalingFun_le_smoothnessModulus_two (hN : 2 ≤ N) {p 
 /-- **The `L_p` modulus of smoothness of the scaling function, `p ≤ 2`**: let `N ≥ 2`, let
 `T^n 1 ≤ C λ^n` be a growth bound for the transfer operator (`Daubechies.TransferGrowth`), and
 let `p ≤ 2`. For every real `s` with `0 ≤ s < N - log₄ λ` and every order `r ∈ ℕ` with `r ≥ s`
-there is a finite constant `K` with `ω_r(φ, t)_p ≤ K t^s` for all `0 < t ≤ 1`, namely
-`K = (2N - 1 + 2r)^(1/p - 1/2) K₂` with the constant `K₂` of the `L²` bound
+there is a finite constant `C'` with `ω_r(φ, t)_p ≤ C' t^s` for all `0 < t ≤ 1`, namely
+`C' = (2N - 1 + 2r)^(1/p - 1/2) C₂` with the constant `C₂` of the `L²` bound
 `Daubechies.smoothnessModulus_scalingFun_two_le`
 (`Daubechies.smoothnessModulus_scalingFun_le_smoothnessModulus_two`). The exponent may be any
 `p ≤ 2`, including `p < 1`. -/
@@ -468,7 +468,7 @@ theorem smoothnessModulus_scalingFun_le_two (hN : 2 ≤ N) {p : ℝ≥0∞} (hp2
 
 /-- **The `L²` modulus of the scaling function of order two**: for every Daubechies mask of order
 `N = 2`, every real `s` with `0 ≤ s < 1` and every order `r ∈ ℕ` with `r ≥ s` there is a finite
-constant `K` with `ω_r(φ, t)_2 ≤ K t^s` for all `0 < t ≤ 1`. The growth bound `T^n 1 ≤ 4^n`
+constant `C'` with `ω_r(φ, t)_2 ≤ C' t^s` for all `0 < t ≤ 1`. The growth bound `T^n 1 ≤ 4^n`
 (`Daubechies.transferGrowth_two`) has the exponent `2 - log₄ 4 = 1`
 (`Daubechies.two_sub_logb_four_four`), so `Daubechies.smoothnessModulus_scalingFun_two_le`
 applies. -/
@@ -481,7 +481,7 @@ theorem smoothnessModulus_scalingFun_two_le_order_two (m : Mask 2) {s : ℝ} {r 
 
 /-- **The `L_p` modulus of the scaling function of order two, `p ≤ 2`**: for every Daubechies
 mask of order `N = 2`, every `p ≤ 2`, every real `s` with `0 ≤ s < 1` and every order `r ∈ ℕ`
-with `r ≥ s` there is a finite constant `K` with `ω_r(φ, t)_p ≤ K t^s` for all `0 < t ≤ 1`
+with `r ≥ s` there is a finite constant `C'` with `ω_r(φ, t)_p ≤ C' t^s` for all `0 < t ≤ 1`
 (`Daubechies.smoothnessModulus_scalingFun_le_two` with the growth bound
 `Daubechies.transferGrowth_two`). -/
 theorem smoothnessModulus_scalingFun_le_two_order_two (m : Mask 2) {p : ℝ≥0∞} (hp2 : p ≤ 2) {s : ℝ}
@@ -493,7 +493,7 @@ theorem smoothnessModulus_scalingFun_le_two_order_two (m : Mask 2) {p : ℝ≥0�
 
 /-- **The `L²` modulus of the scaling function of order three**: for every Daubechies mask of
 order `N = 3`, every real `s` with `0 ≤ s < 3 - log₂ 3 ≈ 1.415` and every order `r ∈ ℕ` with
-`r ≥ s` there is a finite constant `K` with `ω_r(φ, t)_2 ≤ K t^s` for all `0 < t ≤ 1`. The
+`r ≥ s` there is a finite constant `C'` with `ω_r(φ, t)_2 ≤ C' t^s` for all `0 < t ≤ 1`. The
 growth bound `T^n 1 ≤ 2 · 9^n` (`Daubechies.transferGrowth_three`) has the exponent
 `3 - log₄ 9 = 3 - log₂ 3` (`Daubechies.three_sub_logb_four_nine`), so
 `Daubechies.smoothnessModulus_scalingFun_two_le` applies. -/
@@ -506,7 +506,7 @@ theorem smoothnessModulus_scalingFun_two_le_order_three (m : Mask 3) {s : ℝ} {
 
 /-- **The `L_p` modulus of the scaling function of order three, `p ≤ 2`**: for every Daubechies
 mask of order `N = 3`, every `p ≤ 2`, every real `s` with `0 ≤ s < 3 - log₂ 3` and every order
-`r ∈ ℕ` with `r ≥ s` there is a finite constant `K` with `ω_r(φ, t)_p ≤ K t^s` for all
+`r ∈ ℕ` with `r ≥ s` there is a finite constant `C'` with `ω_r(φ, t)_p ≤ C' t^s` for all
 `0 < t ≤ 1` (`Daubechies.smoothnessModulus_scalingFun_le_two` with the growth bound
 `Daubechies.transferGrowth_three`). -/
 theorem smoothnessModulus_scalingFun_le_two_order_three (m : Mask 3) {p : ℝ≥0∞} (hp2 : p ≤ 2)

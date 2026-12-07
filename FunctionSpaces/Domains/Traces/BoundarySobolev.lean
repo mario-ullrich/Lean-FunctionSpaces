@@ -514,7 +514,7 @@ theorem toLp_traceSpaceOneEquivBoundarySobolevHalf (w : Ω.TraceSpace 1) :
 `γ_s` onto the trace space followed by the isomorphism with `H^{s-1/2}(Γ)`
 (`Rd.BoundedLipschitzDomain.traceSpaceEquivBoundarySobolev`). It is onto, with the bounded linear
 right inverse `Rd.BoundedLipschitzDomain.sobolevExtend`, its kernel is the trace kernel, and its
-function in `L_2(Γ)` is the Besov trace of `1_Ω ι_s u`
+function in `L_2(Γ)` is the Besov trace of `1_Ω 𝓛_s u`
 (`Rd.BoundedLipschitzDomain.toLp_sobolevTrace_eq_besovTrace`). -/
 noncomputable def sobolevTrace (s : ℝ) (hs : 1 / 2 < s := by norm_num)
     (hs' : s < 3 / 2 := by norm_num) :
@@ -523,7 +523,7 @@ noncomputable def sobolevTrace (s : ℝ) (hs : 1 / 2 < s := by norm_num)
     Ω.TraceSpace s hs hs' →L[ℂ] Ω.BoundarySobolev (s - 1 / 2)) ∘L Ω.domainTrace s hs hs'
 
 /-- **The extension `H^{s-1/2}(Γ) → H^s(Ω)`**, `1/2 < s < 3/2`: the inverse of the isomorphism
-`Rd.BoundedLipschitzDomain.traceSpaceEquivBoundarySobolev` followed by the extension `E_s`, a
+`Rd.BoundedLipschitzDomain.traceSpaceEquivBoundarySobolev` followed by the extension `Ext_s`, a
 bounded linear right inverse of the trace
 (`Rd.BoundedLipschitzDomain.sobolevTrace_sobolevExtend`). -/
 noncomputable def sobolevExtend (s : ℝ) (hs : 1 / 2 < s := by norm_num)
@@ -539,7 +539,7 @@ theorem toLp_sobolevTrace (s : ℝ) (u : RestrictionSpace s Ω.toOpens)
     (Ω.sobolevTrace s hs hs' u).toLp = Ω.boundaryTraceL2 s hs hs' u :=
   rfl
 
-/-- **The extension is a right inverse of the trace**: `γ(E g) = g` for every
+/-- **The extension is a right inverse of the trace**: `γ(Ext g) = g` for every
 `g ∈ H^{s-1/2}(Γ)` (`Rd.BoundedLipschitzDomain.domainTrace_domainExtend`). -/
 theorem sobolevTrace_sobolevExtend (s : ℝ) (g : Ω.BoundarySobolev (s - 1 / 2))
     (hs : 1 / 2 < s := by norm_num) (hs' : s < 3 / 2 := by norm_num) :
@@ -560,7 +560,7 @@ theorem ker_sobolevTrace (s : ℝ) (hs : 1 / 2 < s := by norm_num)
   exact (Ω.traceSpaceEquivBoundarySobolev s hs hs').map_eq_zero_iff
 
 /-- **Restrictions of `H^s(V)` lie in `B^s_{2,2}(Ω)`**, `0 < s < 2`: for `U ∈ H^s(V)`,
-`N_Ω(1_Ω ι_s U) ≤ ‖ι_s U‖_2 + ‖(2^(ks) ω_2(ι_s U, 2^(-k))_2)_k‖_{ℓ_2} ≤ C ‖U‖` with
+`𝓑_Ω(1_Ω 𝓛_s U) ≤ ‖𝓛_s U‖_2 + ‖(2^(ks) ω_2(𝓛_s U, 2^(-k))_2)_k‖_{ℓ_2} ≤ C ‖U‖` with
 `C = Rd.sobolevBesovConst V s 2` (`Rd.modNormOn_le_modNorm_of_indicatorLp`,
 `Rd.modNorm_sobolevToL2_le`). -/
 theorem modNormOn_indicatorLp_sobolevToL2_le {s : ℝ} (hs : 0 < s) (hs2 : s < 2)
@@ -571,7 +571,7 @@ theorem modNormOn_indicatorLp_sobolevToL2_le {s : ℝ} (hs : 0 < s) (hs2 : s < 2
     (indicatorLp_indicatorLp _ _).symm).trans
     (modNorm_sobolevToL2_le hs (r := 2) (by exact_mod_cast hs2) U)
 
-/-- **The restriction `H^s(Ω) → B^s_{2,2}(Ω)`**, `0 < s < 2`: `u ↦ 1_Ω ι_s u`, the `L_2` function
+/-- **The restriction `H^s(Ω) → B^s_{2,2}(Ω)`**, `0 < s < 2`: `u ↦ 1_Ω 𝓛_s u`, the `L_2` function
 of `u` cut off outside `Ω`, in the Banach space `B^s_{2,2}(Ω)` of
 `Rd.BoundedLipschitzDomain.DomainBesov` with differences of order `2`, bounded by
 `Rd.BoundedLipschitzDomain.modNormOn_indicatorLp_sobolevToL2_le`. -/
@@ -596,7 +596,7 @@ noncomputable def restrictionToDomainBesov (s : ℝ) (hs : 0 < s) (hs2 : s < 2) 
       rw [DomainBesov.enorm_eq]
       exact Ω.modNormOn_indicatorLp_sobolevToL2_le hs hs2 _
 
-/-- The restriction sends `u` to `1_Ω ι_s u`. -/
+/-- The restriction sends `u` to `1_Ω 𝓛_s u`. -/
 theorem toLp_restrictionToDomainBesov (s : ℝ) (hs : 0 < s) (hs2 : s < 2)
     (u : RestrictionSpace s Ω.toOpens) :
     (Ω.restrictionToDomainBesov s hs hs2 u).toLp =
@@ -605,8 +605,8 @@ theorem toLp_restrictionToDomainBesov (s : ℝ) (hs : 0 < s) (hs2 : s < 2)
 
 /-- **The trace into `H^{s-1/2}(Γ)` is the Besov trace at `p = q = 2`**, `1/2 < s < 3/2`: the
 function in `L_2(Γ)` of the trace of `u ∈ H^s(Ω)` is the Besov trace
-(`Rd.BoundedLipschitzDomain.besovTrace`) of `1_Ω ι_s u ∈ B^s_{2,2}(Ω)`; both are the boundary
-trace `Tr_Γ ι_s u` (`Rd.BoundedLipschitzDomain.besovTrace_ae` with the extension `ι_s u`,
+(`Rd.BoundedLipschitzDomain.besovTrace`) of `1_Ω 𝓛_s u ∈ B^s_{2,2}(Ω)`; both are the boundary
+trace `Tr_Γ 𝓛_s u` (`Rd.BoundedLipschitzDomain.besovTrace_ae` with the extension `𝓛_s u`,
 `Rd.BoundedLipschitzDomain.boundaryTraceL2_apply_ae`). -/
 theorem toLp_sobolevTrace_eq_besovTrace (s : ℝ) (u : RestrictionSpace s Ω.toOpens)
     (hs : 1 / 2 < s := by norm_num) (hs' : s < 3 / 2 := by norm_num) :

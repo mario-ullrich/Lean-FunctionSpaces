@@ -30,12 +30,12 @@ and `‖u‖_{H^s} = ‖J_s u‖_2`. This file builds the maps between these spa
   `Rd.sobolevInclusion_sobolevInclusion`), with `ι_{s,s}` the identity
   (`Rd.sobolevInclusion_self`). The inclusion is an explicit Fourier multiplier.
 * **`L_2` functions**: for `s ≥ 0`, every `U ∈ H^s(V)` is the `L_2` function
-  `ι_s U = Rd.sobolevToL2 hs U`, whose distribution is `U`
-  (`Rd.toTemperedDistribution_sobolevToL2`), with `‖ι_s U‖_2 ≤ ‖U‖`
+  `𝓛_s U = Rd.sobolevToL2 hs U`, whose distribution is `U`
+  (`Rd.toTemperedDistribution_sobolevToL2`), with `‖𝓛_s U‖_2 ≤ ‖U‖`
   (`Rd.norm_sobolevToL2_apply_le`); at `s = 1` this is `Rd.toL2` (`Rd.sobolevToL2_one`), and at
   `s = 0` it is an isometry onto `L_2(V)` (`Rd.norm_sobolevToL2_zero`,
   `Rd.sobolevToL2_zero_surjective`). An `L_2` function lies in Mathlib's `H^s(V)` as a tempered
-  distribution iff it is `ι_s U` for some `U ∈ H^s(V)`
+  distribution iff it is `𝓛_s U` for some `U ∈ H^s(V)`
   (`Rd.memSobolev_bessel_iff_exists_sobolevToL2_eq`).
 * **Derivatives**: `∂_v : H^{s+1}(V) → H^s(V)` as a bounded operator of norm at most `2π ‖v‖`
   (`Rd.sobolevLineDeriv`, `Rd.toDistr_sobolevLineDeriv`, `Rd.norm_sobolevLineDeriv_apply_le`),
@@ -44,10 +44,10 @@ and `‖u‖_{H^s} = ‖J_s u‖_2`. This file builds the maps between these spa
 * **The norm recursion**: for every orthonormal basis `(e_i)` of `V` and `U ∈ H^{s+1}(V)`,
   `(2π)² ‖U‖²_{H^{s+1}} = (2π)² ‖ι_{s,s+1} U‖²_{H^s} + ∑_i ‖∂_{e_i} U‖²_{H^s}`
   (`Rd.sq_norm_eq_add_sum_sobolevLineDeriv`), from `⟨ξ⟩² = 1 + ∑_i ⟪ξ, e_i⟫²` on the Fourier side.
-* **Convolution and mollification**: for an integrable `K`, convolution `U ↦ K ⋆ U` is a bounded
+* **Convolution and mollification**: for an integrable `κ`, convolution `U ↦ κ ⋆ U` is a bounded
   operator on `H^s(V)`, acting on the `L_2` function `J_s U` (`Rd.sobolevConv`,
-  `Rd.toLp_sobolevConv`), the Fourier multiplier with the symbol `𝓕K`
-  (`Rd.fourier_toLp_sobolevConv_ae`); for `s ≥ 0` it acts on `ι_s U` as well
+  `Rd.toLp_sobolevConv`), the Fourier multiplier with the symbol `𝓕κ`
+  (`Rd.fourier_toLp_sobolevConv_ae`); for `s ≥ 0` it acts on `𝓛_s U` as well
   (`Rd.sobolevToL2_sobolevConv`), and for an integrable `η` with `∫ η = 1` the dilates `η_c ⋆ U`
   converge to `U` in `H^s(V)` as `c → ∞` (`Rd.tendsto_sobolevConv_dilate`).
 -/
@@ -239,7 +239,7 @@ theorem sobolevInclusion_self (U : H^{s}(V)) : sobolevInclusion le_rfl U = U :=
 
 /-! ### `L_2` functions -/
 
-/-- **The `L_2` function `ι_s U` of an element `U` of `H^s(V)`, `s ≥ 0`**: the inclusion
+/-- **The `L_2` function `𝓛_s U` of an element `U` of `H^s(V)`, `s ≥ 0`**: the inclusion
 `ι_{0,s}` into `H^0(V)`, followed by Mathlib's isometry `H^0(V) → L_2(V)`, `U ↦ J_0 U = U`. Its
 distribution is `U` (`Rd.toTemperedDistribution_sobolevToL2`); at `s = 1` it is `Rd.toL2`
 (`Rd.sobolevToL2_one`). -/
@@ -247,14 +247,14 @@ noncomputable def sobolevToL2 {s : ℝ} (hs : 0 ≤ s) : H^{s}(V) →L[ℂ] Lp �
   (BesselPotentialSpace.toLpₗᵢ V ℂ 0 2).toLinearIsometry.toContinuousLinearMap ∘L
     sobolevInclusion hs
 
-/-- `ι_s U` is the `L_2` function `J_0 (ι_{0,s} U)` of the inclusion of `U` into `H^0(V)`. -/
+/-- `𝓛_s U` is the `L_2` function `J_0 (ι_{0,s} U)` of the inclusion of `U` into `H^0(V)`. -/
 theorem sobolevToL2_apply (hs : 0 ≤ s) (U : H^{s}(V)) :
     sobolevToL2 hs U = (sobolevInclusion hs U).toLp := by
   simp only [sobolevToL2, ContinuousLinearMap.coe_comp, Function.comp_apply,
     LinearIsometry.coe_toContinuousLinearMap, LinearIsometryEquiv.coe_toLinearIsometry,
     BesselPotentialSpace.toLpₗᵢ_apply]
 
-/-- **`ι_s U` represents `U`**: the tempered distribution of the `L_2` function `ι_s U` is `U`,
+/-- **`𝓛_s U` represents `U`**: the tempered distribution of the `L_2` function `𝓛_s U` is `U`,
 since `J_0` is the identity (Mathlib's `TemperedDistribution.besselPotential_zero`) and the
 inclusion `ι_{0,s}` keeps the distribution (`Rd.toDistr_sobolevInclusion`). -/
 theorem toTemperedDistribution_sobolevToL2 (hs : 0 ≤ s) (U : H^{s}(V)) :
@@ -264,7 +264,7 @@ theorem toTemperedDistribution_sobolevToL2 (hs : 0 ≤ s) (U : H^{s}(V)) :
     toDistr_sobolevInclusion] at h
   rw [sobolevToL2_apply, ← h]
 
-/-- `J_s (ι_s U) = J_s U`: the Bessel potential of the `L_2` function `ι_s U` is the `L_2`
+/-- `J_s (𝓛_s U) = J_s U`: the Bessel potential of the `L_2` function `𝓛_s U` is the `L_2`
 function of `U`. -/
 theorem besselPotential_sobolevToL2 (hs : 0 ≤ s) (U : H^{s}(V)) :
     besselPotential V ℂ s ((sobolevToL2 hs U : Lp ℂ 2 (volume : Measure V)) : 𝓢'(V, ℂ)) =
@@ -272,7 +272,7 @@ theorem besselPotential_sobolevToL2 (hs : 0 ≤ s) (U : H^{s}(V)) :
   rw [toTemperedDistribution_sobolevToL2]
   exact U.bessel_toDistr_eq_toLp
 
-/-- An `L_2` function `f` is `ι_s U` as soon as its tempered distribution is `U`: `L_2` functions
+/-- An `L_2` function `f` is `𝓛_s U` as soon as its tempered distribution is `U`: `L_2` functions
 are determined by their distributions (`Rd.eq_of_toTemperedDistribution_eq`). -/
 theorem sobolevToL2_eq_of_toDistr_eq (hs : 0 ≤ s) (U : H^{s}(V))
     {f : Lp ℂ 2 (volume : Measure V)} (hf : (f : 𝓢'(V, ℂ)) = U.toDistr) :
@@ -280,9 +280,9 @@ theorem sobolevToL2_eq_of_toDistr_eq (hs : 0 ≤ s) (U : H^{s}(V))
   eq_of_toTemperedDistribution_eq ((toTemperedDistribution_sobolevToL2 hs U).trans hf.symm)
 
 /-- **`L_2` functions in `H^s(V)`**: for `s ≥ 0`, the tempered distribution of `f ∈ L_2(V)` lies in
-Mathlib's `H^s(V)` iff `f = ι_s U` for some `U ∈ H^s(V)`. Mathlib's
+Mathlib's `H^s(V)` iff `f = 𝓛_s U` for some `U ∈ H^s(V)`. Mathlib's
 `TemperedDistribution.MemSobolev.toBesselPotentialSpace` bundles the distribution, whose `L_2`
-function is `f` (`Rd.sobolevToL2_eq_of_toDistr_eq`); conversely the distribution of `ι_s U` is `U`
+function is `f` (`Rd.sobolevToL2_eq_of_toDistr_eq`); conversely the distribution of `𝓛_s U` is `U`
 (`Rd.toTemperedDistribution_sobolevToL2`). -/
 theorem memSobolev_bessel_iff_exists_sobolevToL2_eq (hs : 0 ≤ s)
     (f : Lp ℂ 2 (volume : Measure V)) :
@@ -293,13 +293,13 @@ theorem memSobolev_bessel_iff_exists_sobolevToL2_eq (hs : 0 ≤ s)
   rw [toTemperedDistribution_sobolevToL2]
   exact U.memSobolev_toDistr
 
-/-- **`H^s(V)`, `s ≥ 0`, is determined by its `L_2` functions**: `U ↦ ι_s U` is injective
+/-- **`H^s(V)`, `s ≥ 0`, is determined by its `L_2` functions**: `U ↦ 𝓛_s U` is injective
 (`Rd.toTemperedDistribution_sobolevToL2`, Mathlib's `BesselPotentialSpace.ext`). -/
 theorem sobolevToL2_injective (hs : 0 ≤ s) : Function.Injective (sobolevToL2 (V := V) hs) :=
   fun U W h => BesselPotentialSpace.ext (by
     rw [← toTemperedDistribution_sobolevToL2 hs U, h, toTemperedDistribution_sobolevToL2])
 
-/-- **`‖ι_s U‖_2 ≤ ‖U‖_{H^s}`** for `s ≥ 0` (`Rd.norm_sobolevInclusion_apply_le`). -/
+/-- **`‖𝓛_s U‖_2 ≤ ‖U‖_{H^s}`** for `s ≥ 0` (`Rd.norm_sobolevInclusion_apply_le`). -/
 theorem norm_sobolevToL2_apply_le (hs : 0 ≤ s) (U : H^{s}(V)) : ‖sobolevToL2 hs U‖ ≤ ‖U‖ := by
   rw [sobolevToL2_apply, BesselPotentialSpace.norm_toLp_eq]
   exact norm_sobolevInclusion_apply_le hs U
@@ -311,21 +311,21 @@ theorem sobolevToL2_one : sobolevToL2 (V := V) zero_le_one = toL2 := by
   exact (toL2_eq_of_toDistr_eq U (toTemperedDistribution_sobolevToL2 zero_le_one U)).symm
 
 /-- **The `L_2` function does not depend on the space**: for `0 ≤ t ≤ s` and `U ∈ H^s(V)`,
-`ι_t (ι_{t,s} U) = ι_s U`. -/
+`𝓛_t (ι_{t,s} U) = 𝓛_s U`. -/
 theorem sobolevToL2_sobolevInclusion (ht : 0 ≤ t) (hts : t ≤ s) (U : H^{s}(V)) :
     sobolevToL2 ht (sobolevInclusion hts U) = sobolevToL2 (ht.trans hts) U :=
   sobolevToL2_eq_of_toDistr_eq ht _ (by
     rw [toTemperedDistribution_sobolevToL2, toDistr_sobolevInclusion])
 
-/-- **The `L_2` function of `H^0(V)` has the same norm**: `‖ι_0 U‖_2 = ‖U‖_{H^0}`, since
-`ι_0 U = J_0 (ι_{0,0} U)` (`Rd.sobolevToL2_apply`), `‖J_0 U‖_2 = ‖U‖_{H^0}` (Mathlib's
+/-- **The `L_2` function of `H^0(V)` has the same norm**: `‖𝓛_0 U‖_2 = ‖U‖_{H^0}`, since
+`𝓛_0 U = J_0 (ι_{0,0} U)` (`Rd.sobolevToL2_apply`), `‖J_0 U‖_2 = ‖U‖_{H^0}` (Mathlib's
 `BesselPotentialSpace.norm_toLp_eq`) and `ι_{0,0}` is the identity (`Rd.sobolevInclusion_self`). -/
 theorem norm_sobolevToL2_zero (U : H^{0}(V)) : ‖sobolevToL2 le_rfl U‖ = ‖U‖ := by
   rw [sobolevToL2_apply, BesselPotentialSpace.norm_toLp_eq, sobolevInclusion_self]
 
 /-- **Every `L_2` function is the `L_2` function of an element of `H^0(V)`**: for `F ∈ L_2(V)`,
 the element `U = J_0⁻¹ F` of `H^0(V)` (Mathlib's isometry `BesselPotentialSpace.toLpₗᵢ` onto
-`L_2(V)`) has `ι_0 U = J_0 (ι_{0,0} U) = J_0 U = F` (`Rd.sobolevInclusion_self`). -/
+`L_2(V)`) has `𝓛_0 U = J_0 (ι_{0,0} U) = J_0 U = F` (`Rd.sobolevInclusion_self`). -/
 theorem sobolevToL2_zero_surjective : Function.Surjective (sobolevToL2 (V := V) le_rfl) := by
   intro F
   refine ⟨(BesselPotentialSpace.toLpₗᵢ V ℂ 0 2).symm F, ?_⟩
@@ -544,18 +544,18 @@ theorem sq_norm_eq_add_sum_sobolevLineDeriv {ι : Type*} [Fintype ι]
 
 /-! ### Convolution and mollification -/
 
-/-- **Convolution in `H^s(V)`**: for an integrable `K` and every real `s`, `U ↦ K ⋆ U`, the
-element of `H^s(V)` whose `L_2` function `J_s (K ⋆ U)` is `K ⋆ J_s U`
+/-- **Convolution in `H^s(V)`**: for an integrable `κ` and every real `s`, `U ↦ κ ⋆ U`, the
+element of `H^s(V)` whose `L_2` function `J_s (κ ⋆ U)` is `κ ⋆ J_s U`
 (`Rd.toLp_sobolevConv`). It is a bounded operator, built from Mathlib's isometry
 `U ↦ J_s U` of `H^s(V)` onto `L_2(V)` (`BesselPotentialSpace.toLpₗᵢ`) and Young's inequality
-`‖K ⋆ g‖_2 ≤ ‖K‖_1 ‖g‖_2` (`Rd.convLp`). -/
+`‖κ ⋆ g‖_2 ≤ ‖κ‖_1 ‖g‖_2` (`Rd.convLp`). -/
 noncomputable def sobolevConv {K : V → ℂ} (hK : Integrable K) (s : ℝ) :
     H^{s}(V) →L[ℂ] H^{s}(V) :=
   (BesselPotentialSpace.toLpₗᵢ V ℂ s 2).symm.toLinearIsometry.toContinuousLinearMap ∘L
     convLp two_ne_top hK ∘L
     (BesselPotentialSpace.toLpₗᵢ V ℂ s 2).toLinearIsometry.toContinuousLinearMap
 
-/-- The `L_2` function `J_s (K ⋆ U)` of the convolution is `K ⋆ J_s U`. -/
+/-- The `L_2` function `J_s (κ ⋆ U)` of the convolution is `κ ⋆ J_s U`. -/
 theorem toLp_sobolevConv {K : V → ℂ} (hK : Integrable K) (U : H^{s}(V)) :
     (sobolevConv hK s U).toLp = convLp two_ne_top hK U.toLp := by
   rw [← BesselPotentialSpace.toLpₗᵢ_apply (sobolevConv hK s U), sobolevConv]
@@ -564,7 +564,7 @@ theorem toLp_sobolevConv {K : V → ℂ} (hK : Integrable K) (U : H^{s}(V)) :
     LinearIsometryEquiv.apply_symm_apply]
   rw [BesselPotentialSpace.toLpₗᵢ_apply]
 
-/-- The Fourier transform of `J_s (K ⋆ U)` is `𝓕K · 𝓕(J_s U)` almost everywhere, by the
+/-- The Fourier transform of `J_s (κ ⋆ U)` is `𝓕κ · 𝓕(J_s U)` almost everywhere, by the
 convolution theorem on `L_2` (`Rd.fourier_convLp`). -/
 theorem fourier_toLp_sobolevConv_ae {K : V → ℂ} (hK : Integrable K) (U : H^{s}(V)) :
     (𝓕 (sobolevConv hK s U).toLp : Lp ℂ 2 (volume : Measure V)) =ᵐ[volume]
@@ -572,9 +572,9 @@ theorem fourier_toLp_sobolevConv_ae {K : V → ℂ} (hK : Integrable K) (U : H^{
   rw [toLp_sobolevConv]
   exact fourier_convLp hK U.toLp
 
-/-- **Convolution acts on the `L_2` functions**: for `s ≥ 0`, an integrable `K` and
-`U ∈ H^s(V)`, `ι_s (K ⋆ U) = K ⋆ ι_s U`. Both sides have the Fourier transform
-`𝓕K ⟨ξ⟩^{-s} 𝓕(J_s U)` almost everywhere (`Rd.fourier_toLp_sobolevInclusion_ae`,
+/-- **Convolution acts on the `L_2` functions**: for `s ≥ 0`, an integrable `κ` and
+`U ∈ H^s(V)`, `𝓛_s (κ ⋆ U) = κ ⋆ 𝓛_s U`. Both sides have the Fourier transform
+`𝓕κ ⟨ξ⟩^{-s} 𝓕(J_s U)` almost everywhere (`Rd.fourier_toLp_sobolevInclusion_ae`,
 `Rd.fourier_toLp_sobolevConv_ae`, `Rd.fourier_convLp`), and the Fourier transform of `L_2(V)` is
 injective (Mathlib's `FourierTransform.fourierInv_fourier_eq`). -/
 theorem sobolevToL2_sobolevConv (hs : 0 ≤ s) {K : V → ℂ} (hK : Integrable K) (U : H^{s}(V)) :

@@ -216,7 +216,7 @@ theorem neumannEmbedding_injective : Function.Injective (neumannEmbedding O) := 
   exact Subtype.ext (WithLp.ofLp_injective 2 (Prod.ext h (WithLp.ofLp_injective 2 (funext hs))))
 
 variable (O) in
-/-- **`H^1(V)` in `L_2(O) × L_2(O)^n`**: `U ↦ (ι U|_O, ((∂_{b_k} ι U)|_O)_k)`, a bounded linear
+/-- **`H^1(V)` in `L_2(O) × L_2(O)^n`**: `U ↦ (𝓛 U|_O, ((∂_{b_k} 𝓛 U)|_O)_k)`, a bounded linear
 operator. -/
 noncomputable def toValueGradientL2 : H^{1}(V) →L[ℂ] ValueGradientL2 O :=
   (WithLp.prodContinuousLinearEquiv 2 ℂ _ _).symm.toContinuousLinearMap ∘L
@@ -225,18 +225,18 @@ noncomputable def toValueGradientL2 : H^{1}(V) →L[ℂ] ValueGradientL2 O :=
         ContinuousLinearMap.pi fun i =>
           LpToLpRestrictCLM V ℂ ℂ volume 2 (O : Set V) ∘L weakDerivL2 (gridBasis V i)))
 
-/-- The pair `(ι U|_O, ((∂_{b_k} ι U)|_O)_k)` lies in the Neumann space, since weak derivatives on
+/-- The pair `(𝓛 U|_O, ((∂_{b_k} 𝓛 U)|_O)_k)` lies in the Neumann space, since weak derivatives on
 `V` restrict to `O` (`Rd.HasWeakLineDeriv.mono`). -/
 theorem toValueGradientL2_mem (U : H^{1}(V)) : toValueGradientL2 O U ∈ neumannSpace O := fun i =>
   ((hasWeakLineDeriv_weakDerivL2 (gridBasis V i) U).mono le_top).congr_ae
     (LpToLpRestrictCLM_coeFn ℂ (O : Set V) _).symm (LpToLpRestrictCLM_coeFn ℂ (O : Set V) _).symm
 
 variable (O) in
-/-- **`H^1(V)` in the Neumann space**: `U ↦ (ι U|_O, ((∂_{b_k} ι U)|_O)_k)`. -/
+/-- **`H^1(V)` in the Neumann space**: `U ↦ (𝓛 U|_O, ((∂_{b_k} 𝓛 U)|_O)_k)`. -/
 noncomputable def restrictNeumann : H^{1}(V) →L[ℂ] neumannSpace O :=
   (toValueGradientL2 O).codRestrict (neumannSpace O) toValueGradientL2_mem
 
-/-- The value of `restrictNeumann O U` is the restriction to `O` of `ι U`. -/
+/-- The value of `restrictNeumann O U` is the restriction to `O` of `𝓛 U`. -/
 theorem neumannEmbedding_restrictNeumann (U : H^{1}(V)) :
     neumannEmbedding O (restrictNeumann O U) =
       LpToLpRestrictCLM V ℂ ℂ volume 2 (O : Set V) (toL2 U) :=

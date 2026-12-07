@@ -163,7 +163,7 @@ theorem sum_localMass_ppFun_le (hp : p ≠ ∞) (j : ℕ) (Q : ℕ → ℂ[X]) :
 /-! ### Pointwise bounds -/
 
 /-- **Differences inside a piece**: if `x, …, x + mh` lie in the dyadic interval `I_{k,n}` of `x`,
-`n = ⌊2^k x⌋`, then `|Δ_h^m u(x)| ≤ K (2^k h)^m 2^(k/p) M_n^(1/p)`, by the difference bound of
+`n = ⌊2^k x⌋`, then `|Δ_h^m u(x)| ≤ D (2^k h)^m 2^(k/p) M_n^(1/p)`, by the difference bound of
 the polynomial piece (`Interval.DiffBound`). -/
 theorem enorm_higherDiff_le_of_mem_piece {r k m : ℕ} {u : ℝ → ℂ} (hu : IsPiecewisePoly r k u)
     {K : ℝ≥0∞} (hK : DiffBound p r m K) (hp : p ≠ ∞) {h x : ℝ} (hh0 : 0 ≤ h) (hx : 0 ≤ x)
@@ -191,7 +191,7 @@ theorem enorm_higherDiff_le_of_mem_piece {r k m : ℕ} {u : ℝ → ℂ} (hu : I
 /-- **The pointwise bound for differences of piecewise polynomials**: for `m ≤ r`,
 `0 ≤ h ≤ 2^(-j)` and `x ∈ [0, 1 - mh]`, `|Δ_h^m u(x)|^p` is at most the strip bound of the
 neighbouring masses `∑_{l ≤ r} M_{n+l}` (`Interval.enorm_higherDiff_le_of_isPiecewisePoly_of_le`)
-plus `(K_m (2^j h)^m 2^(j/p))^p M_n` for the piece of `x`
+plus `(D_m (2^j h)^m 2^(j/p))^p M_n` for the piece of `x`
 (`Interval.enorm_higherDiff_le_of_mem_piece`), where `n = ⌊2^j x⌋`. -/
 theorem enorm_higherDiff_rpow_le_strip_add_piece (hp : p ≠ ∞) {r j m : ℕ} (hmr : m ≤ r)
     {u : ℝ → ℂ} (hu : IsPiecewisePoly r j u) {K Km : ℝ≥0∞} (hK : NikolskiiBound p r K)
@@ -232,7 +232,7 @@ theorem rpow_strip_mul_eq (hp0 : p ≠ 0) (hp : p ≠ ∞) (A : ℝ≥0∞) (r j
 
 omit [Fact (1 ≤ p)] in
 /-- **The gain inside the pieces**: for `σ = 2^j h ≤ 1` and `m ≥ 1`,
-`(K σ^m 2^(j/p))^p 2^(-j) ≤ K^p σ`, since `σ^(mp) ≤ σ^p ≤ σ`. -/
+`(D σ^m 2^(j/p))^p 2^(-j) ≤ D^p σ`, since `σ^(mp) ≤ σ^p ≤ σ`. -/
 theorem rpow_piece_mul_le (hp0 : p ≠ 0) (hp : p ≠ ∞) (hq1 : 1 ≤ p.toReal) (K : ℝ≥0∞) {m : ℕ}
     (hm : 1 ≤ m) (j : ℕ) {σ : ℝ≥0∞} (hσ1 : σ ≤ 1) :
     (K * σ ^ m * ENNReal.ofReal (2 ^ j) ^ (1 / p.toReal)) ^ p.toReal *
@@ -331,7 +331,7 @@ theorem exists_eLpNorm_higherDiff_ppFun_le {r m : ℕ} (hm : 1 ≤ m) (hmr : m �
 
 /-- **A jump term of a spline**: for `1 ≤ m < r`, `h ≥ 0` with `mh ≤ 2^(-j)`, `x ≥ 0` and a knot
 `l 2^(-j)` with `n₀ < l ≤ n₀ + r`, `n₀ = ⌊2^j x⌋`, the term `c_l Δ_h^m (· - l 2^(-j))_+^(r-1)(x)`
-is at most `2 · 2^m m^(r-1) K (2^j h)^m 2^(j/p) (∑_{l' ≤ r} M_{n₀+l'})^(1/p)`: the bound of every
+is at most `2 · 2^m m^(r-1) C̃ (2^j h)^m 2^(j/p) (∑_{l' ≤ r} M_{n₀+l'})^(1/p)`: the bound of every
 order (`Interval.enorm_jumpCoeff_mul_higherDiff_truncPow_le_any_order`) with
 `(2^j h)^(r-1) ≤ (2^j h)^m`, since `2^j h ≤ 1`. -/
 theorem enorm_jumpCoeff_mul_higherDiff_truncPow_le {r j N m : ℕ} (hm : 1 ≤ m) (hmr : m < r)
@@ -356,10 +356,10 @@ theorem enorm_jumpCoeff_mul_higherDiff_truncPow_le {r j N m : ℕ} (hm : 1 ≤ m
 
 /-- **Pointwise bound for differences of lower order of splines**: for `1 ≤ m < r`, `h ≥ 0` with
 `mh ≤ 2^(-j)`, `x ≥ 0` and `x + mh < N 2^(-j)`,
-`|Δ_h^m u(x)| ≤ (K_m + 2 r 2^m m^(r-1) K) (2^j h)^m 2^(j/p) (∑_{l ≤ r} M_{n₀+l})^(1/p)`. The
-piece contributes by the difference bound `K_m` of the polynomials, a jump
+`|Δ_h^m u(x)| ≤ (D_m + 2 r 2^m m^(r-1) C̃) (2^j h)^m 2^(j/p) (∑_{l ≤ r} M_{n₀+l})^(1/p)`. The
+piece contributes by the difference bound `D_m` of the polynomials, a jump
 `c_l (· - ξ_l)_+^(r-1)` by `|c_l| 2^m (mh)^(r-1)` with
-`|c_l| 2^(-j(r-1)) ≤ 2 K 2^(j/p) (…)^(1/p)`, and `(2^j h)^(r-1) ≤ (2^j h)^m`. -/
+`|c_l| 2^(-j(r-1)) ≤ 2 C̃ 2^(j/p) (…)^(1/p)`, and `(2^j h)^(r-1) ≤ (2^j h)^m`. -/
 theorem enorm_higherDiff_spline_le_of_lt {r j N m : ℕ} (hm : 1 ≤ m) (hmr : m < r)
     {P : ℕ → ℂ[X]} (hP : ∀ n, P n ∈ degreeLT ℂ r) (hJ : SplineJoinsBelow r j N P) {u : ℝ → ℂ}
     (hu : ∀ n < N, ∀ x ∈ dyadicIco j n, u x = polyFun (P n) x) {K Km : ℝ≥0∞}

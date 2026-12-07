@@ -21,7 +21,7 @@ one inclusion.
 
 * **The modulus on `Ω` by the K-functional** of `(L_2(Ω), W^1_2(Ω))`:
   `ω_r(f, 2^(-k), Ω)_2 ≤ C K(2^(-k), f|_Ω)`, since every element of `W^1_2(Ω)` extends to
-  `H^1(V)` with a bound and `ω_r(ι U, 2^(-k))_2 ≤ 2^(r-1) 2π 2^(-k) ‖U‖` for `U ∈ H^1(V)`
+  `H^1(V)` with a bound and `ω_r(𝓛 U, 2^(-k))_2 ≤ 2^(r-1) 2π 2^(-k) ‖U‖` for `U ∈ H^1(V)`
   (`Rd.lpModulus_toL2_le`, `Rd.BoundedLipschitzDomain.exists_lpModulusOn_le_inclKFunctional`); so
   the intrinsic quasi-norm is at most `C` times the interpolation norm
   (`Rd.BoundedLipschitzDomain.exists_modNormOn_le_inclInterpNorm`).
@@ -106,7 +106,7 @@ theorem exists_lpModulusOn_le_inclKFunctional {r : ℕ} (hr : 1 ≤ r) :
 /-- **The intrinsic quasi-norm by the interpolation norm of the Neumann couple**: for a bounded
 Lipschitz domain `Ω` in dimension `n ≥ 1`, every order `r ≥ 1` and all `θ`, `q`, there is a finite
 `C` such that every `f ∈ L_2(V)` satisfies
-`N_Ω(f) ≤ C (‖f|_Ω‖_2 + ‖(2^(kθ) K(2^(-k), f|_Ω))_k‖_{ℓ_q})`, where `N_Ω` is the intrinsic Besov
+`𝓑_Ω(f) ≤ C (‖f|_Ω‖_2 + ‖(2^(kθ) K(2^(-k), f|_Ω))_k‖_{ℓ_q})`, where `𝓑_Ω` is the intrinsic Besov
 quasi-norm with moduli of order `r` (`Rd.modNormOn`) and `K` the K-functional of
 `(L_2(Ω), W^1_2(Ω))` (`Rd.BoundedLipschitzDomain.exists_lpModulusOn_le_inclKFunctional`). -/
 theorem exists_modNormOn_le_inclInterpNorm {r : ℕ} (hr : 1 ≤ r) (θ : ℝ) (q : ℝ≥0∞) :
@@ -127,9 +127,9 @@ theorem exists_modNormOn_le_inclInterpNorm {r : ℕ} (hr : 1 ≤ r) (θ : ℝ) (
 /-- **The Neumann approximation spaces lie in the intrinsic Besov space**: for a bounded Lipschitz
 domain `Ω` in dimension `n ≥ 1`, `0 < θ < 1`, `1 ≤ q ≤ ∞` and every order `r ≥ 1`, if `f|_Ω`
 lies in the approximation space `A^θ_q` of the Neumann scheme, then the intrinsic quasi-norm
-`N_Ω(f)` with moduli of order `r` is finite. `A^θ_q` is `(L_2(Ω), W^1_2(Ω))_{θ,q}`
+`𝓑_Ω(f)` with moduli of order `r` is finite. `A^θ_q` is `(L_2(Ω), W^1_2(Ω))_{θ,q}`
 (`Rd.BoundedLipschitzDomain.memKMethod_neumann_iff`), whose discrete norm on the grid `2^(-k)`
-is finite (`InterpCouple.memKMethod_iff_interpNorm_lt_top`) and bounds `N_Ω(f)`
+is finite (`InterpCouple.memKMethod_iff_interpNorm_lt_top`) and bounds `𝓑_Ω(f)`
 (`Rd.BoundedLipschitzDomain.exists_modNormOn_le_inclInterpNorm`). -/
 theorem modNormOn_lt_top_of_memApprox_neumannScheme {θ : ℝ} {q : ℝ≥0∞} (hθ : 0 < θ)
     (hθ' : θ < 1) (hq : 1 ≤ q) {r : ℕ} (hr : 1 ≤ r) {f : Lp ℂ 2 (volume : Measure V)}
@@ -151,8 +151,8 @@ end BoundedLipschitzDomain
 variable (O : Opens V)
 
 /-- **`H^1(V)` in the Neumann space, with norm at most `2π`**: for `U ∈ H^1(V)` and open `O`,
-`‖(ι U|_O, ((∂_{b_k} ι U)|_O)_k)‖ ≤ 2π ‖U‖`, since
-`‖ι U|_O‖_2² + ∑_k ‖(∂_{b_k} ι U)|_O‖_2² ≤ ‖ι U‖_2² + ∑_k ‖∂_{b_k} ι U‖_2² ≤ (2π)² ‖U‖²`
+`‖(𝓛 U|_O, ((∂_{b_k} 𝓛 U)|_O)_k)‖ ≤ 2π ‖U‖`, since
+`‖𝓛 U|_O‖_2² + ∑_k ‖(∂_{b_k} 𝓛 U)|_O‖_2² ≤ ‖𝓛 U‖_2² + ∑_k ‖∂_{b_k} 𝓛 U‖_2² ≤ (2π)² ‖U‖²`
 (`Rd.ValueGradientL2.sq_norm_eq`, `Rd.sq_norm_eq_of_hasWeakLineDeriv`). -/
 theorem norm_restrictNeumann_apply_le (U : H^{1}(V)) :
     ‖restrictNeumann O U‖ ≤ 2 * π * ‖U‖ := by
@@ -180,7 +180,7 @@ theorem norm_restrictNeumann_apply_le (U : H^{1}(V)) :
 `f ∈ L_2(V)` lies in the real interpolation space `(L_2(V), H^1(V))_{θ,q}` of the `L_2` norm and
 the Bessel potential norm (`Rd.lpBesselPotentialCouple 1`), then `f|_O` lies in
 `(L_2(O), W^1_2(O))_{θ,q}`. The couple is that of the embedding `H^1(V) → L_2(V)`
-(`Rd.ofMap_toL2_eq_lpBesselPotentialCouple`), and the restriction maps `ι U` to the value of
+(`Rd.ofMap_toL2_eq_lpBesselPotentialCouple`), and the restriction maps `𝓛 U` to the value of
 `Rd.restrictNeumann O U`, so the interpolation property for compatible maps applies
 (`ApproximationScheme.MemInclKMethod.map`). -/
 theorem memKMethod_neumann_restrict_of_memKMethod {θ : ℝ} {q : ℝ≥0∞}
@@ -200,7 +200,7 @@ variable (Ω : BoundedLipschitzDomain V) [Nontrivial V]
 
 /-- **The intrinsic Besov space lies in the Neumann approximation spaces**: for a bounded
 Lipschitz domain `Ω` in dimension `n ≥ 1`, `0 < θ < 1`, `1 ≤ q ≤ ∞` and every order `r > θ`
-(for natural `r` and `θ > 0` this is `r ≥ 1`), if the intrinsic quasi-norm `N_Ω(f)` with moduli
+(for natural `r` and `θ > 0` this is `r ≥ 1`), if the intrinsic quasi-norm `𝓑_Ω(f)` with moduli
 of order `r` is finite, then `f|_Ω` lies in the approximation space `A^θ_q` of the Neumann
 scheme. The Besov extension theorem gives `F` with `F = f` on `Ω` in `B^θ_{2,q}(V)`
 (`Rd.BoundedLipschitzDomain.exists_memApprox_extension_iff_indicator`), that is in
@@ -243,7 +243,7 @@ theorem memApprox_neumannScheme_iff {θ : ℝ} {q : ℝ≥0∞} (hθ : 0 < θ) (
 
 /-- **`B^θ_{2,q}(Ω)` by dyadic blocks of Neumann coefficients**: for a bounded Lipschitz domain
 `Ω` in dimension `n ≥ 1`, `0 < θ < 1`, `1 ≤ q ≤ ∞`, every order `r ≥ 1` and every
-`f ∈ L_2(V)`, the intrinsic quasi-norm `N_Ω(f)` is finite iff
+`f ∈ L_2(V)`, the intrinsic quasi-norm `𝓑_Ω(f)` is finite iff
 `‖P_1 f‖ + ‖(2^(kθ) ‖Δ_k f‖)_k‖_{ℓ_q} < ∞` for the dyadic blocks `Δ_k f` of the expansion of
 `f|_Ω` in the Neumann eigenbasis (`Rd.BoundedLipschitzDomain.memApprox_neumannScheme_iff`,
 `SpectralScheme.memApprox_iff_blockNorm_lt_top`). -/
@@ -257,7 +257,7 @@ theorem modNormOn_lt_top_iff_blockNorm_lt_top {θ : ℝ} {q : ℝ≥0∞} (hθ :
 
 /-- **`B^θ_{2,2}(Ω)` by Neumann eigenvalues**: for a bounded Lipschitz domain `Ω` in dimension
 `n ≥ 1`, `0 < θ < 1`, every order `r ≥ 1` and every `f ∈ L_2(V)`, the intrinsic quasi-norm
-`N_Ω(f)` with `q = 2` is finite iff `∑_i (1 + λ_i)^θ |⟨e_i, f|_Ω⟩|² < ∞`, that is, the sequence
+`𝓑_Ω(f)` with `q = 2` is finite iff `∑_i (1 + λ_i)^θ |⟨e_i, f|_Ω⟩|² < ∞`, that is, the sequence
 `((1 + λ_i)^(θ/2) ⟨e_i, f|_Ω⟩)_i` lies in `ℓ_2`, with the Neumann eigenvalues `λ_i` and the
 Neumann eigenbasis `(e_i)`
 (`Rd.BoundedLipschitzDomain.memApprox_neumannScheme_iff`, `CompactDenseEmbedding.memApprox_two_iff`
@@ -302,7 +302,7 @@ theorem indicatorExtendLp_dirichletEmbedding (w : zeroBoundarySpace 1 Ω) :
 `Ω`, if `g ∈ L_2(Ω)` lies in `(L_2(Ω), H^1_0(Ω))_{θ,q}`, then its zero extension lies in the real
 interpolation space `(L_2(V), H^1(V))_{θ,q}` of the `L_2` norm and the Bessel potential norm
 (`Rd.lpBesselPotentialCouple 1`). The couple is that of the embedding `H^1(V) → L_2(V)`
-(`Rd.ofMap_toL2_eq_lpBesselPotentialCouple`), and the zero extension maps `J w` to `ι w` for
+(`Rd.ofMap_toL2_eq_lpBesselPotentialCouple`), and the zero extension maps `J w` to `𝓛 w` for
 `w ∈ H^1_0(Ω)` (`Rd.indicatorExtendLp_dirichletEmbedding`), so the interpolation property for
 compatible maps applies (`ApproximationScheme.MemInclKMethod.map`). -/
 theorem memKMethod_indicatorExtendLp_of_memKMethod_dirichlet {θ : ℝ} {q : ℝ≥0∞}
@@ -341,7 +341,7 @@ theorem memApprox_bandScheme_extendByZero_of_memApprox_dirichletScheme
 /-- **Dirichlet approximation spaces lie in the intrinsic Besov space**: for a bounded open set
 `Ω` in dimension `n ≥ 1`, `0 < θ < 1`, `1 ≤ q ≤ ∞` and every order `r > θ` (for natural `r` and
 `θ > 0` this is `r ≥ 1`), if `f|_Ω` lies in the approximation space `A^θ_q` of the Dirichlet
-scheme, then the intrinsic quasi-norm `N_Ω(f)` with moduli of order `r` is finite: the zero
+scheme, then the intrinsic quasi-norm `𝓑_Ω(f)` with moduli of order `r` is finite: the zero
 extension of `f|_Ω` lies in `B^θ_{2,q}(V)`
 (`Rd.memApprox_bandScheme_extendByZero_of_memApprox_dirichletScheme`,
 `Rd.memApprox_bandScheme_iff_modulus`) and agrees with `f` on `Ω`

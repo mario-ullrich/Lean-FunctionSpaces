@@ -105,7 +105,7 @@ theorem eLpNorm_piece_eq_localMass (hp : p ≠ ∞) {k m : ℕ} {u : ℝ → ℂ
   rw [hPu x hx']
 
 /-- **Pointwise bound** for a piecewise polynomial by its local mass (Nikolskii's inequality on
-`I_{k,m}`): `|u(y)| ≤ K 2^(k/p) (∫_{I_{k,m}} |u|^p)^(1/p)` for `y ∈ I_{k,m}`. -/
+`I_{k,m}`): `|u(y)| ≤ C̃ 2^(k/p) (∫_{I_{k,m}} |u|^p)^(1/p)` for `y ∈ I_{k,m}`. -/
 theorem enorm_le_localMass {r k : ℕ} {u : ℝ → ℂ} (hu : IsPiecewisePoly r k u) {K : ℝ≥0∞}
     (hK : NikolskiiBound p r K) (hp : p ≠ ∞) (m : ℕ) {y : ℝ} (hy : y ∈ dyadicIco k m) :
     ‖u y‖ₑ ≤ K * ENNReal.ofReal (2 ^ k) ^ (1 / p.toReal) * localMass p k u m ^ (1 / p.toReal) := by
@@ -175,7 +175,7 @@ theorem higherDiff_eq_zero_of_isPiecewisePoly {r k : ℕ} {u : ℝ → ℂ} (hu 
   exact congrFun (higherDiff_polynomial hP h) x
 
 /-- **Pointwise bound for differences of order `m ≤ r`**: for `0 ≤ h ≤ 2^(-k)` and `x ≥ 0`,
-`|Δ_h^m u(x)| ≤ 2^m K 2^(k/p) (∑_{l ≤ r} M_{n+l})^(1/p)` with `n = ⌊2^k x⌋`, since
+`|Δ_h^m u(x)| ≤ 2^m C̃ 2^(k/p) (∑_{l ≤ r} M_{n+l})^(1/p)` with `n = ⌊2^k x⌋`, since
 `x, …, x + mh` meet only the intervals `I_{k,n}, …, I_{k,n+r}`. -/
 theorem enorm_higherDiff_le_of_isPiecewisePoly_of_le {r k m : ℕ} (hmr : m ≤ r) {u : ℝ → ℂ}
     (hu : IsPiecewisePoly r k u) {K : ℝ≥0∞} (hK : NikolskiiBound p r K) (hp : p ≠ ∞) {h x : ℝ}
@@ -201,7 +201,7 @@ theorem enorm_higherDiff_le_of_isPiecewisePoly_of_le {r k m : ℕ} (hmr : m ≤ 
   exact localMass_le_sum_range k u _ hdr
 
 /-- **Pointwise bound for differences**: for `0 ≤ h ≤ 2^(-k)` and `x ≥ 0`,
-`|Δ_h^r u(x)| ≤ 2^r K 2^(k/p) (∑_{l ≤ r} ∫_{I_{k,n+l}} |u|^p)^(1/p)` with `n = ⌊2^k x⌋`, since
+`|Δ_h^r u(x)| ≤ 2^r C̃ 2^(k/p) (∑_{l ≤ r} ∫_{I_{k,n+l}} |u|^p)^(1/p)` with `n = ⌊2^k x⌋`, since
 `x, …, x + rh` meet only the intervals `I_{k,n}, …, I_{k,n+r}`. -/
 theorem enorm_higherDiff_le_of_isPiecewisePoly {r k : ℕ} {u : ℝ → ℂ} (hu : IsPiecewisePoly r k u)
     {K : ℝ≥0∞} (hK : NikolskiiBound p r K) (hp : p ≠ ∞) {h x : ℝ} (hh0 : 0 ≤ h)
@@ -335,7 +335,7 @@ theorem ofReal_two_pow_rpow_mul_eq (r j : ℕ) (h : ℝ) {θ : ℝ} (hθ : 0 ≤
 /-- **The local inverse estimate** for a piecewise polynomial `u` of level `j` on `[0, ∞)`: if
 the local masses of `r + 1` consecutive pieces, summed over the pieces in `[0, 1)`, are at most
 `(r + 1) B^p`, then for `0 ≤ h ≤ 2^(-j)`,
-`‖Δ_h^r u‖_{L_p[0, 1]} ≤ 2^r K (r (r + 1) 2^j h)^(1/p) B`.
+`‖Δ_h^r u‖_{L_p[0, 1]} ≤ 2^r C̃ (r (r + 1) 2^j h)^(1/p) B`.
 The difference vanishes except on strips of width `rh` left of the knots, and there it is
 bounded by the local masses of at most `r + 1` neighbouring pieces. -/
 theorem eLpNorm_higherDiff_le_of_isPiecewisePoly {r j : ℕ} {u : ℝ → ℂ}
@@ -354,7 +354,7 @@ theorem eLpNorm_higherDiff_le_of_isPiecewisePoly {r j : ℕ} {u : ℝ → ℂ}
 
 /-- **The local inverse estimate on `[0, 1]`** for a piecewise polynomial `u` of level `j`: for
 `0 ≤ h ≤ 2^(-j)`,
-`‖Δ_h^r u‖_{L_p[0, 1 - rh]} ≤ 2^r K (r (r + 1) 2^j h)^(1/p) ‖u‖_{L_p[0,1]}`. -/
+`‖Δ_h^r u‖_{L_p[0, 1 - rh]} ≤ 2^r C̃ (r (r + 1) 2^j h)^(1/p) ‖u‖_{L_p[0,1]}`. -/
 theorem eLpNorm_higherDiff_ppFun_le {r : ℕ} {Q : ℕ → ℂ[X]} (hQ : ∀ n, Q n ∈ degreeLT ℂ r)
     {K : ℝ≥0∞} (hK : NikolskiiBound p r K) (hp : p ≠ ∞) (j : ℕ) {h : ℝ} (hh0 : 0 ≤ h)
     (hh : h ≤ 1 / 2 ^ j) :
@@ -366,8 +366,8 @@ theorem eLpNorm_higherDiff_ppFun_le {r : ℕ} {Q : ℕ → ℂ[X]} (hQ : ∀ n, 
       (measurable_ppFun j Q) hK hp hh0 hh (sum_sum_localMass_le hp j r Q))
 
 variable (p) in
-/-- The constant of the inverse inequality, `2^r (1 + K (r (r + 1))^(1/p))`, with the Nikolskii
-constant `K`. -/
+/-- The constant of the inverse inequality, `2^r (1 + C̃ (r (r + 1))^(1/p))`, with the Nikolskii
+constant `C̃`. -/
 noncomputable def ppInverseConst (r : ℕ) (K : ℝ≥0∞) : ℝ≥0∞ :=
   2 ^ r * (1 + K * ((r * (r + 1) : ℕ) : ℝ≥0∞) ^ (1 / p.toReal))
 
@@ -385,7 +385,7 @@ theorem two_pow_le_ppInverseConst (r : ℕ) (K : ℝ≥0∞) : 2 ^ r ≤ ppInver
 
 omit [Fact (1 ≤ p)] in
 /-- The local inverse estimate in dyadic form: for `j ≤ k` and `h ≤ 2^(-k)`,
-`2^r K (r (r + 1) 2^j h)^(1/p) B ≤ C_B 2^(-(k-j)/p) B`. -/
+`2^r C̃ (r (r + 1) 2^j h)^(1/p) B ≤ C_B 2^(-(k-j)/p) B`. -/
 theorem le_ppInverseConst_mul {r j k : ℕ} (hjk : j ≤ k) (K : ℝ≥0∞) {h : ℝ} (hh : h ≤ 1 / 2 ^ k)
     (B : ℝ≥0∞) :
     2 ^ r * K * (((r * (r + 1) : ℕ) : ℝ≥0∞) * ENNReal.ofReal (2 ^ j * h)) ^ (1 / p.toReal) * B ≤

@@ -18,7 +18,7 @@ For `f ∈ L_p(V)`, `1 ≤ p < ∞`, and `r, k ∈ ℕ` the **Jackson approximan
 
 (`Rd.jacksonApprox`), with the Littlewood–Paley kernel `Φ` of `Rd.lpKernel` and its dilations
 `Φ_c = c^n Φ(c ·)`. The transform of `Φ_{2^k/l}` lives in the ball of radius `2^(k+1)/l`, where
-`𝓕Θ_k = 1`, so `Θ_k ⋆ Φ_{2^k/l} = Φ_{2^k/l}` and `J_k f ∈ E_k` (`Rd.jacksonApprox_mem_bandSpace`).
+`𝓕Θ_k = 1`, so `Θ_k ⋆ Φ_{2^k/l} = Φ_{2^k/l}` and `J_k f ∈ PW_k` (`Rd.jacksonApprox_mem_bandSpace`).
 Since `∫ Φ = 1`, the averaged differences of the moment kernels (`Rd.ae_sub_sum_conv_dilate_eq`)
 give
 
@@ -29,7 +29,7 @@ for almost every `x` (`Rd.ae_sub_jacksonApprox_eq`). The weighted Jensen inequal
 `ω_r(f, 2^(-k) |z|)_p ≤ (1 + |z|)^r ω_r(f, 2^(-k))_p` give
 **Jackson's inequality** (`Rd.enorm_sub_jacksonApprox_le`, `Rd.approxError_bandScheme_le`)
 
-`E(f, E_k)_p ≤ ‖f - J_k f‖_p ≤ C ω_r(f, 2^(-k))_p`,
+`E(f, PW_k)_p ≤ ‖f - J_k f‖_p ≤ C ω_r(f, 2^(-k))_p`,
 `C^p = ‖Φ‖_1^(p-1) ∫ |Φ(z)| (1 + |z|)^(rp) dz`,
 
 with `C` finite because `Φ` is a Schwartz function (`Rd.bandJacksonConst_ne_top`).
@@ -89,7 +89,7 @@ noncomputable def jacksonApprox (hp : p ≠ ∞) (r k : ℕ) (f : Lp ℂ p (volu
   ∑ l ∈ Finset.range r, jacksonCoeff r l •
     convLp hp (integrable_dilate integrable_lpKernel (jacksonScale_pos k l).ne') f
 
-/-- **The Jackson approximant is band-limited**: `J_k f ∈ E_k`. -/
+/-- **The Jackson approximant is band-limited**: `J_k f ∈ PW_k`. -/
 theorem jacksonApprox_mem_bandSpace (hp : p ≠ ∞) (r k : ℕ) (f : Lp ℂ p (volume : Measure V)) :
     jacksonApprox hp r k f ∈ bandSpace hp k := by
   refine Submodule.sum_mem _ fun l _ => smul_mem_bandSpace _ ?_
@@ -236,7 +236,7 @@ theorem enorm_sub_jacksonApprox_le (hp : p ≠ ∞) (r k : ℕ) (f : Lp ℂ p (v
   exact eLpNorm_integral_lpKernel_mul_le hp1 hp r hG hω hbound
 
 /-- **Jackson's inequality for the band-limited scheme**:
-`E(f, E_k)_p ≤ C ω_r(f, 2^(-k))_p`. -/
+`E(f, PW_k)_p ≤ C ω_r(f, 2^(-k))_p`. -/
 theorem approxError_bandScheme_le (hp : p ≠ ∞) (r k : ℕ) (f : Lp ℂ p (volume : Measure V)) :
     (bandScheme hp).approxError f (2 ^ k) ≤ bandJacksonConst V r p * lpModulus p r f k :=
   (ApproximationScheme.approxError_le_of_mem

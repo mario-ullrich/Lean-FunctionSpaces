@@ -152,7 +152,7 @@ theorem isSmoothDomainAt_iff [FiniteDimensional ℝ V] {Ω : Set V} {z : V} :
     isSmoothDomainAt_of_ball_inter_eq hr G hG h⟩
 
 /-- **Smooth near a point implies Lipschitz near it**: the local graph function `φ` is `C^1` at
-the origin, hence `K`-Lipschitz on a ball `B(0, ε)` (Mathlib's `ContDiffAt.exists_lipschitzOnWith`),
+the origin, hence `L`-Lipschitz on a ball `B(0, ε)` (Mathlib's `ContDiffAt.exists_lipschitzOnWith`),
 and `Rd.isLipschitzDomainAt_of_lipschitzOnWith` applies with the radius `min ε r`. -/
 theorem IsSmoothDomainAt.isLipschitzDomainAt {Ω : Set V} {z : V}
     (h : IsSmoothDomainAt Ω z) : IsLipschitzDomainAt Ω z := by

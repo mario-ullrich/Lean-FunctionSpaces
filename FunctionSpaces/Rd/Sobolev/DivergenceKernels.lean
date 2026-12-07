@@ -25,15 +25,15 @@ dilations (`Rd.dilate`).
   fundamental theorem of calculus give, with the dilation average
   `A_m(x) = ∫_0^{log 2} m_{e^s}(x) ds = ∫_1^2 t⁻¹ m_t(x) dt` (`Rd.dilationAverage`,
   `Rd.dilationAverage_eq_integral_inv_mul`) and the
-  divergence kernels `K_i(x) = ⟪e_i, x⟫ A_m(x)` (`Rd.divergenceKernel`),
-  `m_2 - m = ∑_i ∂_{e_i} K_i`, since `∑_i ∂_{e_i} (⟪e_i, ·⟫ A)(x) = n A(x) + DA(x) x`
+  divergence kernels `κ_i(x) = ⟪e_i, x⟫ A_m(x)` (`Rd.divergenceKernel`),
+  `m_2 - m = ∑_i ∂_{e_i} κ_i`, since `∑_i ∂_{e_i} (⟪e_i, ·⟫ A)(x) = n A(x) + DA(x) x`
   (`Rd.sum_fderiv_inner_mul`); at every scale for the dilates
   (`Rd.sum_lineDerivOp_schwartzDilate_divergenceSchwartz`).
-* **Support and mean**: `K_i(x) ≠ 0` only if `m(t x) ≠ 0` for some `t ∈ [1, 2]`
-  (`Rd.divergenceKernel_eq_zero`), so the `K_i` of a smooth compactly supported `m` are Schwartz
+* **Support and mean**: `κ_i(x) ≠ 0` only if `m(t x) ≠ 0` for some `t ∈ [1, 2]`
+  (`Rd.divergenceKernel_eq_zero`), so the `κ_i` of a smooth compactly supported `m` are Schwartz
   functions (`Rd.divergenceSchwartz`). A kernel that vanishes outside a closed set `S` with
   `c y ∈ S ⇒ y ∈ S` for `c ≥ 1` has its dyadic dilates supported in `S`
-  (`Rd.tsupport_dilate_two_pow_subset`), and `∫ K_i = 0` if the first moments of `m` vanish
+  (`Rd.tsupport_dilate_two_pow_subset`), and `∫ κ_i = 0` if the first moments of `m` vanish
   (`Rd.integral_divergenceKernel`, with the first moments of dilates
   `Rd.integral_inner_mul_dilate`),
   as they do for the moment kernels of order two (`Rd.integral_inner_mul_momentKernel_two`).
@@ -245,8 +245,8 @@ theorem dilationAverage_eq_integral_inv_mul {m : V → ℂ} (hm : Continuous m) 
   rw [Function.comp_apply, Complex.real_smul, ← mul_assoc, ← Complex.ofReal_mul,
     mul_inv_cancel₀ (Real.exp_pos s).ne', Complex.ofReal_one, one_mul]
 
-/-- The **divergence kernel** `K_w(x) = ⟪w, x⟫ A_m(x)` in the direction `w`. For an orthonormal
-basis `(b_i)`, `∑_i ∂_{b_i} K_{b_i} = m_2 - m` (`Rd.sum_fderiv_divergenceKernel`). -/
+/-- The **divergence kernel** `κ_w(x) = ⟪w, x⟫ A_m(x)` in the direction `w`. For an orthonormal
+basis `(b_i)`, `∑_i ∂_{b_i} κ_{b_i} = m_2 - m` (`Rd.sum_fderiv_divergenceKernel`). -/
 noncomputable def divergenceKernel (m : V → ℂ) (w : V) (x : V) : ℂ :=
   (inner ℝ w x : ℂ) * dilationAverage m x
 
@@ -299,8 +299,8 @@ theorem hasCompactSupport_divergenceKernel [ProperSpace V] {m : V → ℂ} {R : 
     divergenceKernel_eq_zero_of_lt hR w (by simpa [mem_closedBall, dist_zero_right] using hx)
 
 omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-/-- **Supports of dyadic dilates**: if `K` vanishes outside a closed set `S` with
-`c y ∈ S ⇒ y ∈ S` for `c ≥ 1`, then every dilate `K_{2^j}` is supported in `S`. -/
+/-- **Supports of dyadic dilates**: if `κ` vanishes outside a closed set `S` with
+`c y ∈ S ⇒ y ∈ S` for `c ≥ 1`, then every dilate `κ_{2^j}` is supported in `S`. -/
 theorem tsupport_dilate_two_pow_subset [NormedSpace ℝ V] {K : V → ℂ} {S : Set V}
     (hS : IsClosed S) (hK : ∀ y, K y ≠ 0 → y ∈ S)
     (hscale : ∀ c : ℝ, 1 ≤ c → ∀ y, c • y ∈ S → y ∈ S) (j : ℕ) :
@@ -384,8 +384,8 @@ theorem sum_fderiv_inner_mul {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι 
 
 omit [MeasurableSpace V] [BorelSpace V] in
 /-- **The divergence identity**: for an orthonormal basis `(b_i)` of `V` and `m ∈ C^1`,
-`∑_i ∂_{b_i} K_{b_i}(x) = m_2(x) - m(x)` with the divergence kernels
-`K_{b_i}(x) = ⟪b_i, x⟫ A_m(x)`: the left side is `n A_m(x) + D A_m(x) x`
+`∑_i ∂_{b_i} κ_{b_i}(x) = m_2(x) - m(x)` with the divergence kernels
+`κ_{b_i}(x) = ⟪b_i, x⟫ A_m(x)`: the left side is `n A_m(x) + D A_m(x) x`
 (`Rd.sum_fderiv_inner_mul`), and `Rd.dilate_two_sub_eq`. -/
 theorem sum_fderiv_divergenceKernel {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ V)
     {m : V → ℂ} (hm : ContDiff ℝ 1 m) (x : V) :
@@ -421,7 +421,7 @@ theorem integrable_inner_mul_dilate_exp {m : V → ℂ} (hm : Continuous m) {R :
   simp [dilate, hR _ h1]
 
 /-- **The divergence kernels have mean zero** if the first moments of `m` vanish:
-`∫ K_w = ∫_0^{log 2} ∫ ⟪w, x⟫ m_{e^s}(x) dx ds = ∫_0^{log 2} e^{-s} ∫ ⟪w, x⟫ m(x) dx ds = 0`
+`∫ κ_w = ∫_0^{log 2} ∫ ⟪w, x⟫ m_{e^s}(x) dx ds = ∫_0^{log 2} e^{-s} ∫ ⟪w, x⟫ m(x) dx ds = 0`
 (Fubini, Mathlib's `integral_integral_swap`, and `Rd.integral_inner_mul_dilate`). -/
 theorem integral_divergenceKernel {m : V → ℂ} (hm : Continuous m) {R : ℝ}
     (hR : ∀ z, R < ‖z‖ → m z = 0) (w : V) (h1 : ∫ x, (inner ℝ w x : ℂ) * m x = 0) :
@@ -439,7 +439,7 @@ theorem integral_divergenceKernel {m : V → ℂ} (hm : Continuous m) {R : ℝ}
 
 /-! ### The divergence kernels as Schwartz functions -/
 
-/-- The divergence kernel `K_w` of a smooth `m` that vanishes outside a ball, as a Schwartz
+/-- The divergence kernel `κ_w` of a smooth `m` that vanishes outside a ball, as a Schwartz
 function (it is smooth with compact support). -/
 noncomputable def divergenceSchwartz {m : V → ℂ} (hm : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) m)
     {R : ℝ} (hR : ∀ z, R < ‖z‖ → m z = 0) (w : V) : 𝓢(V, ℂ) :=
@@ -453,7 +453,7 @@ theorem coe_divergenceSchwartz {m : V → ℂ} (hm : ContDiff ℝ ((⊤ : ℕ∞
   rfl
 
 omit [MeasurableSpace V] [BorelSpace V] in
-/-- **The divergence identity for Schwartz kernels**: `∑_i ∂_{b_i} K_{b_i} = m_2 - m` pointwise
+/-- **The divergence identity for Schwartz kernels**: `∑_i ∂_{b_i} κ_{b_i} = m_2 - m` pointwise
 (`Rd.sum_fderiv_divergenceKernel`). -/
 theorem sum_lineDerivOp_divergenceSchwartz {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ V)
     {m : V → ℂ} (hm : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) m) {R : ℝ}
@@ -464,7 +464,7 @@ theorem sum_lineDerivOp_divergenceSchwartz {ι : Type*} [Fintype ι] (b : Orthon
 
 omit [MeasurableSpace V] [BorelSpace V] in
 /-- **The divergence identity at every scale**: for `c ≠ 0`,
-`∑_i ∂_{b_i} (K_{b_i})_c = c (m_2 - m)_c`, by the chain rule for dilations
+`∑_i ∂_{b_i} (κ_{b_i})_c = c (m_2 - m)_c`, by the chain rule for dilations
 (`Rd.lineDerivOp_schwartzDilate`). -/
 theorem sum_lineDerivOp_schwartzDilate_divergenceSchwartz {ι : Type*} [Fintype ι]
     (b : OrthonormalBasis ι ℝ V) {m : V → ℂ} (hm : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) m)
@@ -638,7 +638,7 @@ theorem isCZFamily_dilate_of_integral_eq_zero (G : 𝓢(V, ℂ)) (h0 : ∫ x, G 
     (tsum_enorm_fourier_dilate_sq_le G h0)
 
 /-- **The divergence kernels form Calderón–Zygmund families**: if `m` is smooth, vanishes outside
-a ball and has vanishing first moment in the direction `w`, the dilates `(K_w)_{2^j}` of the
+a ball and has vanishing first moment in the direction `w`, the dilates `(κ_w)_{2^j}` of the
 divergence kernel form a Calderón–Zygmund family (`Rd.integral_divergenceKernel`,
 `Rd.isCZFamily_dilate_of_integral_eq_zero`). -/
 theorem isCZFamily_divergenceSchwartz {m : V → ℂ} (hm : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) m)

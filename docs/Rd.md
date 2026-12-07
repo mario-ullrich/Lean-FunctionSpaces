@@ -5,7 +5,7 @@ chapter *Besov spaces on `ℝ^d`*.
 
 Here `V` is a finite-dimensional real inner product space, such as `ℝ^d`, with its Lebesgue
 measure, and `1 ≤ p < ∞`. The scheme consists of the band-limited classes
-`E_k = {g ∈ L_p(V) : Θ_k ⋆ g = g}`. Young's inequality (on every measurable group), approximate
+`PW_k = {g ∈ L_p(V) : Θ_k ⋆ g = g}`. Young's inequality (on every measurable group), approximate
 identities and kernel identities proved by Fourier inversion lead to the Littlewood–Paley
 characterisation; Jackson's and Bernstein's inequalities identify the approximation spaces with
 the Besov spaces defined by differences; local means, moment kernels and the reproducing formula
@@ -23,32 +23,32 @@ the approximate identities and the Littlewood–Paley kernels in [Tools from ana
   `0` outside the ball of radius `2`, and `ψ_j` the kernels with `𝓕ψ_0 = χ` and
   `𝓕ψ_j = χ(2^(-j) ·) - χ(2^(1-j) ·)`; let `Θ_k` be a kernel with `𝓕Θ_k = 1` on the ball of
   radius `2^(k+1)` and `0` outside the ball of radius `2^(k+2)`, and
-  `E_k = {g ∈ L_p(V) : Θ_k ⋆ g = g}` the band-limited classes, the approximants of complexity
-  `2^k`. For `s > 0` and `1 ≤ q ≤ ∞`, `f ∈ A^s_q(L_p(V), (E_k))` iff
+  `PW_k = {g ∈ L_p(V) : Θ_k ⋆ g = g}` the band-limited classes, the approximants of complexity
+  `2^k`. For `s > 0` and `1 ≤ q ≤ ∞`, `f ∈ A^s_q(L_p(V), (PW_k))` iff
   `‖(2^(js) ‖ψ_j ⋆ f‖_p)_j‖_{ℓ_q} < ∞`, with equivalent quasi-norms
   (`Rd.memApprox_bandScheme_iff`, `Rd.approxNormDyadic_bandScheme_le`,
   `Rd.littlewoodPaleyNorm_le_approxNormDyadic`). The ingredients are Young's inequality
-  `‖K ⋆ f‖_p ≤ ‖K‖_1 ‖f‖_p` (`Rd.eLpNorm_conv_le`), approximate identities in `L_p`
+  `‖κ ⋆ f‖_p ≤ ‖κ‖_1 ‖f‖_p` (`Rd.eLpNorm_conv_le`), approximate identities in `L_p`
   (`Rd.tendsto_convLp_dilate`), and identities between the kernels such as `ψ_j ⋆ Θ_k = 0`
   for `j ≥ k + 3`, proved by Fourier inversion (`Rd.conv_lpBlockKernel_dilatedBandKernel`).
-* **Besov spaces on `ℝ^d` by differences.** With `V`, `p`, `E_k` and `ψ_j` as above, let
+* **Besov spaces on `ℝ^d` by differences.** With `V`, `p`, `PW_k` and `ψ_j` as above, let
   `ω_r(f, t)_p = sup_{|h| ≤ t} ‖Δ_h^r f‖_p` be the modulus of smoothness of order `r ≥ 1`. For
   `0 < s < r` and `1 ≤ q ≤ ∞`, the following are equivalent for `f ∈ L_p(V)`:
-  `f ∈ A^s_q(L_p(V), (E_k))`; `‖(2^(js) ‖ψ_j ⋆ f‖_p)_j‖_{ℓ_q} < ∞`; and
+  `f ∈ A^s_q(L_p(V), (PW_k))`; `‖(2^(js) ‖ψ_j ⋆ f‖_p)_j‖_{ℓ_q} < ∞`; and
   `‖f‖_p + ‖(2^(ks) ω_r(f, 2^(-k))_p)_k‖_{ℓ_q} < ∞`
   (`Rd.memApprox_bandScheme_iff_modulus`, `Rd.littlewoodPaleyNorm_lt_top_iff_modulus`). The
-  proof combines Jackson's inequality `E(f, E_k)_p ≤ C ω_r(f, 2^(-k))_p`, through the approximant
+  proof combines Jackson's inequality `E(f, PW_k)_p ≤ C ω_r(f, 2^(-k))_p`, through the approximant
   `∑_{l=1}^r (-1)^(l+1) C(r, l) Φ_{2^k/l} ⋆ f` (`Rd.enorm_sub_jacksonApprox_le`), with the inverse
-  inequality `ω_r(a, 2^(-k))_p ≤ C 2^(-(k-j) r) ‖a‖_p` for `a ∈ E_j`
+  inequality `ω_r(a, 2^(-k))_p ≤ C 2^(-(k-j) r) ‖a‖_p` for `a ∈ PW_j`
   (`Rd.lpModulus_le_of_mem_bandSpace`), which rests on `‖Δ_v^r G‖_1 ≤ |v|^r ‖D^r G‖_1` for
   Schwartz functions `G` (`Rd.lintegral_enorm_higherDiff_schwartz_le`).
 * **Besov spaces on `ℝ^d` as interpolation spaces.** With `V`, `p`, `ψ_j` and `ω_r` as above,
-  let `N_{s,q}(f) = ‖f‖_p + ‖(2^(ks) ω_r(f, 2^(-k))_p)_k‖_{ℓ_q}`, `0 < s₀ < s₁ < r`,
+  let `𝓑_{s,q}(f) = ‖f‖_p + ‖(2^(ks) ω_r(f, 2^(-k))_p)_k‖_{ℓ_q}`, `0 < s₀ < s₁ < r`,
   `0 < η < 1`, `1 ≤ q₀, q₁, q ≤ ∞` and `s = (1-η)s₀ + ηs₁`. Then `f ∈ L_p(V)` lies in the real
-  interpolation space `(N_{s₀,q₀}, N_{s₁,q₁})_{η,q}` of the continuous K-method iff
-  `N_{s,q}(f) < ∞` iff `‖(2^(js) ‖ψ_j ⋆ f‖_p)_j‖_{ℓ_q} < ∞` (Bergh–Löfström, Theorem 6.4.5(1);
+  interpolation space `(𝓑_{s₀,q₀}, 𝓑_{s₁,q₁})_{η,q}` of the continuous K-method iff
+  `𝓑_{s,q}(f) < ∞` iff `‖(2^(js) ‖ψ_j ⋆ f‖_p)_j‖_{ℓ_q} < ∞` (Bergh–Löfström, Theorem 6.4.5(1);
   `Rd.memKMethod_bandModCouple_iff`, `Rd.memKMethod_modCouple_iff_littlewoodPaley`), and
-  `(‖·‖_p, N_{s₁,q₁})_{η,q}` consists of the `f` with `N_{ηs₁,q}(f) < ∞`
+  `(‖·‖_p, 𝓑_{s₁,q₁})_{η,q}` consists of the `f` with `𝓑_{ηs₁,q}(f) < ∞`
   (`Rd.memKMethod_bandLeftModCouple_iff`). The same holds for the band-limited approximation spaces
   themselves (`Rd.memKMethod_bandApproxCouple_iff`, `Rd.memKMethod_bandLeftApproxCouple_iff`).
 * **Sobolev–Slobodeckij spaces on `ℝ^d`.** With `V` and `p` as above, `n = dim V` and `s > 0`,
@@ -57,7 +57,7 @@ the approximate identities and the Littlewood–Paley kernels in [Tools from ana
   `‖(2^(ks) ω_1(f, 2^(-k))_p)_k‖_{ℓ_p}^p ≤ C_1 E_{s,p}(f)` and
   `E_{s,p}(f) ≤ C_2 (‖f‖_p^p + ‖(2^(ks) ω_1(f, 2^(-k))_p)_k‖_{ℓ_p}^p)` with explicit constants
   (`Rd.lqNorm_modulus_rpow_le_slobodeckijForm`, `Rd.slobodeckijForm_le`). Hence for `0 < s < 1`,
-  `E_{s,p}(f) < ∞` iff `f ∈ A^s_p(L_p(V), (E_k))`, that is, `W^{s,p}(V) = B^s_{p,p}(V)`
+  `E_{s,p}(f) < ∞` iff `f ∈ A^s_p(L_p(V), (PW_k))`, that is, `W^{s,p}(V) = B^s_{p,p}(V)`
   (`Rd.slobodeckijForm_lt_top_iff_memApprox`). The proof sorts the steps into dyadic annuli:
   `‖Δ_h f‖_p^p ≤ 2^p |B(0,t)|⁻¹ ∫_{|z| < 2t} ‖Δ_z f‖_p^p dz` for `|h| ≤ t`
   (`Rd.eLpNorm_fwdDiff_rpow_le_average`), Hardy's inequality sums the annuli, and the radial
@@ -82,7 +82,7 @@ the approximate identities and the Littlewood–Paley kernels in [Tools from ana
   `‖Δ_h^r a‖_p ≤ C 2^(-jn/p) min(1, (2^j ‖h‖)^σ)` (`Rd.IsRegularAtom`). If at every level at most
   `N` centres of atoms with nonzero coefficients lie in a ball of radius `(d + r) 2^(-j)`, and
   `F = ∑_j ∑_m λ_{j,m} a_{j,m}` in `L_p(V)`, then for `0 < s < σ` and `1 ≤ q ≤ ∞`,
-  `‖F‖_p + ‖(2^(ks) ω_r(F, 2^(-k))_p)_k‖_{ℓ_q} ≤ K ‖(2^(j(s - n/p)) ‖λ_{j,·}‖_{ℓ_p})_j‖_{ℓ_q}`
+  `‖F‖_p + ‖(2^(ks) ω_r(F, 2^(-k))_p)_k‖_{ℓ_q} ≤ M ‖(2^(j(s - n/p)) ‖λ_{j,·}‖_{ℓ_p})_j‖_{ℓ_q}`
   (`Rd.modNorm_le_coeffNorm`). Conversely, the terms `η_j ⋆ (k_j ⋆ F)` of the reproducing formula
   split along the dyadic cells `P_{j,m}` into regular atoms of every order, with the coefficients
   `λ_{j,m} = 2^(jn/p) ‖1_{P_{j,m}} (k_j ⋆ F)‖_p` (`Rd.LocalMeansBump.atomic_decomposition`). Hence
@@ -92,10 +92,10 @@ the approximate identities and the Littlewood–Paley kernels in [Tools from ana
   bound `‖a‖_{L_p(Ω)}` and the differences on the step sets `Ω_{rh}` (`Rd.IsRegularAtomOn`), and
   the synthesis bounds `‖F‖_{L_p(Ω)} + ‖(2^(ks) ω_r(F, 2^(-k), Ω)_p)_k‖_{ℓ_q}` in the same way
   (`Rd.modNormOn_le_coeffNorm`).
-* **Smooth atoms.** A smooth atom on `Ω` of order `K` vanishes outside `B(c, d 2^(-j))`, is `K`
-  times continuously differentiable within `Ω` and has `‖D^l a‖ ≤ A 2^(jl)` on `Ω` for `l ≤ K`
+* **Smooth atoms.** A smooth atom on `Ω` of order `J` vanishes outside `B(c, d 2^(-j))`, is `J`
+  times continuously differentiable within `Ω` and has `‖D^l a‖ ≤ A 2^(jl)` on `Ω` for `l ≤ J`
   (`Rd.IsSmoothAtom`). On a convex set with nonempty interior it is a regular atom on `Ω` of order
-  and exponent `r` for every `1 ≤ r ≤ K`, since `|Δ_h^r a(x)| ≤ 2^r r^(r+1) C ‖h‖^r` whenever
+  and exponent `r` for every `1 ≤ r ≤ J`, since `|Δ_h^r a(x)| ≤ 2^r r^(r+1) C ‖h‖^r` whenever
   `x, …, x + r h ∈ Ω` and `‖D^i a‖ ≤ C` on `Ω` (`Rd.isRegularAtomOn_of_isSmoothAtom`,
   `Rd.norm_higherDiff_le_of_iteratedFDerivWithin`). The cell atoms of the atomic decomposition are
   smooth atoms of every order (`Rd.LocalMeansBump.atomic_decomposition_smooth`). Smooth atoms keep
@@ -108,12 +108,12 @@ the approximate identities and the Littlewood–Paley kernels in [Tools from ana
   `‖T F‖_{L_p(Ω)} + ‖(2^(ks) ω_r(T F, 2^(-k), Ω)_p)_k‖_{ℓ_q} ≤
   C (‖F‖_p + ‖(2^(ks) ω_r(F, 2^(-k))_p)_k‖_{ℓ_q})` (`Rd.CutoffDiffeo.modNormOn_applyLp_le`). On a
   Besov domain, a closed convex set with nonempty interior whose functions of finite intrinsic
-  quasi-norm `N_Ω(f) = ‖f‖_{L_p(Ω)} + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q}` extend to `V` with
+  quasi-norm `𝓑_Ω(f) = ‖f‖_{L_p(Ω)} + ‖(2^(ks) ω_r(f, 2^(-k), Ω)_p)_k‖_{ℓ_q}` extend to `V` with
   a bound (`Rd.BesovDomain`, a hypothesis class whose instances include `V`, the closed
   half-space, the closed unit cube and the models of manifolds with boundary, with corners and
   without boundary, and which also holds for the closures of convex Lipschitz graph domains and of
   nonempty bounded open convex sets, among them closed balls of positive radius),
-  `N_Ω(T f) ≤ C N_Ω(f)`
+  `𝓑_Ω(T f) ≤ C 𝓑_Ω(f)`
   (`Rd.CutoffDiffeo.modNormOn_applyLp_le_modNormOn`), and the order `r > s` of the differences
   does not matter (`Rd.BesovDomain.modNormOn_order_le_of_besovDomain`).
 

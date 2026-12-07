@@ -589,7 +589,7 @@ theorem besov_iff_localMeans (hp : p ≠ ∞) {L : ℕ} (hL : 1 ≤ L) {s : ℝ}
       (ENNReal.mul_lt_top (b.bumpSynthConst_ne_top hs hsL).lt_top h)
 
 /-- **Local means and band-limited approximation**: for `1 ≤ p < ∞`, `0 < s < L` and
-`1 ≤ q ≤ ∞`, `f ∈ A^s_q(L_p, (E_k))` iff `‖(2^(js) ‖k_j ⋆ f‖_p)_j‖_{ℓ_q} < ∞`. -/
+`1 ≤ q ≤ ∞`, `f ∈ A^s_q(L_p, (PW_k))` iff `‖(2^(js) ‖k_j ⋆ f‖_p)_j‖_{ℓ_q} < ∞`. -/
 theorem memApprox_bandScheme_iff_localMeans (hp : p ≠ ∞) {L : ℕ} (hL : 1 ≤ L) {s : ℝ}
     (hs : 0 < s) (hsL : s < L) {q : ℝ≥0∞} (hq : 1 ≤ q) (f : Lp ℂ p (volume : Measure V)) :
     (bandScheme hp).MemApprox s q f ↔ b.localMeansNorm hp L s q f < ∞ := by

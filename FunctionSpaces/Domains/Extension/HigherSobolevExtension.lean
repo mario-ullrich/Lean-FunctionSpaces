@@ -21,13 +21,13 @@ the derivative `∂^{e_w} = ∂_{e_{w_0}} ⋯ ∂_{e_{w_{k-1}}}` along the ortho
 `e_i = Rd.gridBasis V i`, and `‖f‖_{W^m_p(O)} = ∑_{k ≤ m} ∑_w ‖∂^{e_w} f‖_{L_p(O)}`.
 
 * **Local means by the derivatives of order `m`**: for the smoothed bump `b'` of a bump `b` and
-  `m ≤ L`, the local means kernels of order `L` are `k_{j+1} = 2^{-jm} ∑_i ∂^{e_i} (K_i)_{2^j}`
-  with the higher divergence kernels `K_i` of `b`, so
-  `(k_{j+1} ⋆ 1_T f)(x) = 2^{-jm} ∑_i ((K_i)_{2^j} ⋆ 1_T ∂^{e_i} f)(x)`
+  `m ≤ L`, the local means kernels of order `L` are `k_{j+1} = 2^{-jm} ∑_i ∂^{e_i} (θ_i)_{2^j}`
+  with the higher divergence kernels `θ_i` of `b`, so
+  `(k_{j+1} ⋆ 1_T f)(x) = 2^{-jm} ∑_i ((θ_i)_{2^j} ⋆ 1_T ∂^{e_i} f)(x)`
   (`Rd.LocalMeansBump.conv_meansKernel_succ_eq_sum_higherKernel`, by the general identity for
   kernels that are sums of derivatives,
   `Rd.conv_indicator_eq_mul_sum_of_eq_sum_iteratedLineDerivOp`). For `m < L` the strong type of the
-  Calderón–Zygmund families `((K_i)_{2^j})_j` bounds the local means quasi-norm of Triebel–Lizorkin
+  Calderón–Zygmund families `((θ_i)_{2^j})_j` bounds the local means quasi-norm of Triebel–Lizorkin
   type with smoothness `m` on a set by `‖f‖_{L_p(T)} + ∑_i ‖∂^{e_i} f‖_{L_p(T)}`
   (`Rd.LocalMeansBump.tlLocalNormOn_le_higherPatchConst`).
 * **One patch** (`Rd.LocalMeansBump.extendsSobolevOrder`): for `m ≥ 1` the local extension of
@@ -63,9 +63,9 @@ variable (b : LocalMeansBump V) {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 /-- **Local means of order `L` by the derivatives of order `m ≤ L`, at one point**: let
 `g_i = ∂^{e_i} f` weakly on an open set `T` for every word `i` of length `m`, `f ∈ L_p(T)`, and let
-`x - y ∈ T` for every `y` in the support of every `(K_i)_{2^j}`, with the higher divergence kernels
-`K_i` of `b`. Then the local means kernels of the smoothed bump satisfy
-`(k_{j+1} ⋆ 1_T f)(x) = 2^{-jm} ∑_i ((K_i)_{2^j} ⋆ 1_T g_i)(x)`
+`x - y ∈ T` for every `y` in the support of every `(θ_i)_{2^j}`, with the higher divergence kernels
+`θ_i` of `b`. Then the local means kernels of the smoothed bump satisfy
+`(k_{j+1} ⋆ 1_T f)(x) = 2^{-jm} ∑_i ((θ_i)_{2^j} ⋆ 1_T g_i)(x)`
 (`Rd.LocalMeansBump.meansKernel_succ_eq_sum_higherKernel`; each derivative moves to `f` by
 `Rd.conv_indicator_eq_mul_sum_of_eq_sum_iteratedLineDerivOp`). -/
 theorem conv_meansKernel_succ_eq_sum_higherKernel {L m : ℕ} (hmL : m ≤ L) {T : Opens V}
@@ -82,7 +82,7 @@ theorem conv_meansKernel_succ_eq_sum_higherKernel {L m : ℕ} (hmL : m ≤ L) {T
 
 /-- **One local mean by the derivatives of order `m`**: under the hypotheses of
 `Rd.LocalMeansBump.conv_meansKernel_succ_eq_sum_higherKernel`,
-`2^{(j+1)m} |(k_{j+1} ⋆ 1_T f)(x)| ≤ 2^m ∑_i |((K_i)_{2^j} ⋆ 1_T g_i)(x)|`. -/
+`2^{(j+1)m} |(k_{j+1} ⋆ 1_T f)(x)| ≤ 2^m ∑_i |((θ_i)_{2^j} ⋆ 1_T g_i)(x)|`. -/
 theorem dyadicWeight_mul_enorm_conv_meansKernel_succ_le {L m : ℕ} (hmL : m ≤ L) {T : Opens V}
     {f : V → ℂ} {g : (Fin m → Fin (finrank ℝ V)) → V → ℂ} (hf : MemLp f p (volume.restrict T))
     (hfg : ∀ i, HasWeakLineDeriv T (fun l => gridBasis V (i l)) f (g i)) (j : ℕ) {x : V}
@@ -104,10 +104,10 @@ theorem dyadicWeight_mul_enorm_conv_meansKernel_succ_le {L m : ℕ} (hmL : m ≤
 /-- **The local means of order `L` by the derivatives of order `m ≤ L`, pointwise**: let `m ≤ L`,
 `f ∈ L_p(T)` on an open set `T` with weak derivatives `g_i = ∂^{e_i} f` on `T` for the words `i`
 of length `m`, let `x - y ∈ T` for `x ∈ W`, every level `j` and every `y` in the support of
-`(K_i)_{2^j}`, with the higher divergence kernels `K_i` of `b`, and let `F = 1_T f` in `L_p`.
+`(θ_i)_{2^j}`, with the higher divergence kernels `θ_i` of `b`, and let `F = 1_T f` in `L_p`.
 Then almost everywhere, for the smoothed bump,
 `‖(2^{jm} |1_W (k_j ⋆ F)(x)|)_j‖_{ℓ_2} ≤ |1_W (k_0 ⋆ F)(x)| +
-2^m ∑_i ‖(((K_i)_{2^j} ⋆ 1_T g_i)(x))_j‖_{ℓ_2}`
+2^m ∑_i ‖(((θ_i)_{2^j} ⋆ 1_T g_i)(x))_j‖_{ℓ_2}`
 (`Rd.LocalMeansBump.ae_lqNorm_le_of_pointwise`). -/
 theorem ae_lqNorm_le_of_hasWeakLineDeriv_words (hp : p ≠ ∞) {L m : ℕ} (hmL : m ≤ L) {W : Set V}
     (hW : MeasurableSet W) {T : Opens V} {f : V → ℂ} {g : (Fin m → Fin (finrank ℝ V)) → V → ℂ}
@@ -127,7 +127,7 @@ theorem ae_lqNorm_le_of_hasWeakLineDeriv_words (hp : p ≠ ∞) {L m : ℕ} (hmL
 
 omit [Fact (1 ≤ p)] in
 /-- The square functions of the higher divergence kernels: for `m < L` and `1 < p < ∞`,
-`‖ x ↦ ‖(((K_i)_{2^j} ⋆ 1_T g)(x))_j‖_{ℓ_2} ‖_p ≤ C_p(K_i) ‖g‖_{L_p(T)}`
+`‖ x ↦ ‖(((θ_i)_{2^j} ⋆ 1_T g)(x))_j‖_{ℓ_2} ‖_p ≤ C_p(θ_i) ‖g‖_{L_p(T)}`
 (`Rd.LocalMeansBump.isCZFamily_higherKernel`, `Rd.IsCZFamily.eLpNorm_lqNorm_conv_le`). -/
 theorem eLpNorm_lqNorm_conv_higherKernel_le [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ ∞) {L m : ℕ}
     (hmL : m < L) {T : Opens V} {g : V → ℂ} (hg : MemLp g p (volume.restrict T))
@@ -141,8 +141,8 @@ theorem eLpNorm_lqNorm_conv_higherKernel_le [Nontrivial V] (hp1 : 1 < p) (hp : p
   exact (b.isCZFamily_higherKernel hmL i).eLpNorm_lqNorm_conv_le hp1 hp
     ((memLp_indicator_iff_restrict T.isOpen.measurableSet.nullMeasurableSet).2 hg)
 
-/-- The constant `∑_i C_p(K_i)` of the bound of the local means by the derivatives of order `m`,
-with the constants `C_p(K_i) = Rd.czConst V p B_i H_i` of the Calderón–Zygmund families of the
+/-- The constant `∑_i C_p(θ_i)` of the bound of the local means by the derivatives of order `m`,
+with the constants `C_p(θ_i) = Rd.czConst V p B_i H_i` of the Calderón–Zygmund families of the
 higher divergence kernels (`Rd.LocalMeansBump.isCZFamily_higherKernel`). -/
 noncomputable def higherGradientConst (L m : ℕ) (p : ℝ≥0∞) : ℝ≥0∞ :=
   ∑ i : Fin m → Fin (finrank ℝ V), czConst V p (meanZeroOverlap (b.higherKernel L m i))
@@ -158,9 +158,9 @@ theorem higherGradientConst_ne_top (L m : ℕ) (hp1 : 1 < p) (hp : p ≠ ∞) :
 /-- **The local means of Triebel–Lizorkin type by the derivatives of order `m`**: let
 `g_i = ∂^{e_i} f` weakly on an open set `T` for the words `i` of length `m < L`, with
 `f, g_i ∈ L_p(T)` and `1 < p < ∞`, let `x - y ∈ T` for every `x ∈ W`, every level `j` and every `y`
-in the support of `(K_i)_{2^j}`, and let `F = 1_T f` in `L_p`. Then, for the smoothed bump `b'`,
+in the support of `(θ_i)_{2^j}`, and let `F = 1_T f` in `L_p`. Then, for the smoothed bump `b'`,
 `‖ x ↦ ‖(2^{jm} |1_W (k_j ⋆ F)(x)|)_j‖_{ℓ_2} ‖_p ≤ ‖m_L‖_1 ‖f‖_{L_p(T)} +
-2^m ∑_i C_p(K_i) ‖g_i‖_{L_p(T)}`, with the moment kernel `m_L` of `b'`
+2^m ∑_i C_p(θ_i) ‖g_i‖_{L_p(T)}`, with the moment kernel `m_L` of `b'`
 (`Rd.LocalMeansBump.tlLocalNormOn_le_of_pointwise`). -/
 theorem tlLocalNormOn_le_of_hasWeakLineDeriv_words [Nontrivial V] (hp1 : 1 < p) (hp : p ≠ ∞)
     {L m : ℕ} (hmL : m < L) {W : Set V} (hW : MeasurableSet W) {T : Opens V} {f : V → ℂ}
@@ -191,9 +191,9 @@ theorem tlLocalNormOn_le_of_hasWeakLineDeriv_words [Nontrivial V] (hp1 : 1 < p) 
   gcongr with i
   exact b.eLpNorm_lqNorm_conv_higherKernel_le hp1 hp hmL (hg i) i
 
-/-- The constant `‖m_L‖_1 + 2^m ∑_i C_p(K_i)` of the local means of the smoothed bump by the
+/-- The constant `‖m_L‖_1 + 2^m ∑_i C_p(θ_i)` of the local means of the smoothed bump by the
 derivatives of order `m`, with the moment kernel `m_L` of order `L` of the smoothed bump and
-`∑_i C_p(K_i) = Rd.LocalMeansBump.higherGradientConst b L m p`. -/
+`∑_i C_p(θ_i) = Rd.LocalMeansBump.higherGradientConst b L m p`. -/
 noncomputable def higherPatchConst (L m : ℕ) (p : ℝ≥0∞) : ℝ≥0∞ :=
   eLpNorm (momentKernel b.dilationSmoothed.toFun L) 1 volume + 2 ^ m * b.higherGradientConst L m p
 
@@ -380,7 +380,7 @@ theorem higherExtensionConst_ne_top {m : ℕ} (hm : 0 < m) (hp1 : 1 < p) (hp : p
 of the derivatives of order `m`): let `m ≥ 1`, `U ⊆ T` with `T` open, let the dual kernels of
 order `m + 1` of the smoothed bump `b'` at points of `U` only see `W`, and let `x - y ∈ T` for
 every `x ∈ W`, every level `j` and every `y` in the support of the dilated higher divergence
-kernels `(K_i)_{2^j}` of `b`. Then for `1 < p < ∞` the local extension
+kernels `(θ_i)_{2^j}` of `b`. Then for `1 < p < ∞` the local extension
 `F = ∑_j η_j ⋆ 1_W (k_j ⋆ 1_T f)` of order `m + 1` of `b'` lies in `F^m_{p,2}(V) = W^m_p(V)` and
 agrees with `f` on `U`, with the constant `Rd.LocalMeansBump.higherExtensionConst b m p`
 (`Rd.LocalMeansBump.tlLocalNormOn_le_higherPatchConst`,
@@ -517,7 +517,7 @@ namespace LipschitzGraph
 variable (G : LipschitzGraph V)
 
 /-- **Boundary patches, the support condition for the higher divergence kernels**: for a bump
-supported in `-K`, `L ≥ 1` and `L R ≤ ε`, `x - y ∈ Ω ∩ B(c, ρ)` for `x ∈ Ω ∩ B(c, ρ - ε)` and `y`
+supported in `-𝒞`, `L ≥ 1` and `L R ≤ ε`, `x - y ∈ Ω ∩ B(c, ρ)` for `x ∈ Ω ∩ B(c, ρ - ε)` and `y`
 in the support of a dilated higher divergence kernel
 (`Rd.LipschitzGraph.tsupport_dilate_higherKernel_subset`,
 `Rd.LipschitzGraph.sub_mem_patch_of_mem_closedCone`). -/

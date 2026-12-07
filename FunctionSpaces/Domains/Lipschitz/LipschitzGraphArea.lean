@@ -61,8 +61,8 @@ open scoped ENNReal NNReal
 
 /-! ### Euclidean Hausdorff measures under Lipschitz maps -/
 
-/-- **Lipschitz maps and the Euclidean Hausdorff measure**: a map that is `K`-Lipschitz on `s`
-increases `μHE[d]` by at most the factor `K^d`, `μHE[d] (f '' s) ≤ K^d μHE[d] s`. This is
+/-- **Lipschitz maps and the Euclidean Hausdorff measure**: a map that is `L`-Lipschitz on `s`
+increases `μHE[d]` by at most the factor `L^d`, `μHE[d] (f '' s) ≤ L^d μHE[d] s`. This is
 Mathlib's `LipschitzOnWith.hausdorffMeasure_image_le` for the normalised measure `μHE[d]`, a
 fixed multiple of `μH[d]`. -/
 theorem LipschitzOnWith.euclideanHausdorffMeasure_image_le_pow_mul {X Y : Type*} [EMetricSpace X]
@@ -484,7 +484,7 @@ theorem inner_normalAt_e (x' : Ω.hyperplane) :
   rw [normalAt, real_inner_smul_left, inner_sub_left, Ω.inner_coe_e, Ω.inner_e_self]
   ring
 
-/-- **The normal points away from the cone**: `⟪ν(x'), y⟫ < 0` for every `y` in the cone `K`,
+/-- **The normal points away from the cone**: `⟪ν(x'), y⟫ < 0` for every `y` in the cone `𝒞`,
 since `⟪∇φ(x'), y⟫ = ⟪∇φ(x'), Py⟫ ≤ M ‖Py‖ < ⟪y, e⟫`. -/
 theorem inner_normalAt_neg_of_mem_graphCone (x' : Ω.hyperplane) {y : V} (hy : y ∈ Ω.graphCone) :
     inner ℝ (Ω.normalAt x') y < 0 := by
@@ -648,7 +648,7 @@ theorem euclideanHausdorffMeasure_linearGraph_image (g : Ω.hyperplane) (P : Set
 
 /-! ### The graph map on null sets and on good pieces -/
 
-/-- **The graph map keeps null sets**: `μHE[m] (γ '' N) = 0` for every null set `N ⊆ H`, since
+/-- **The graph map keeps null sets**: `μHE[m] (γ '' A) = 0` for every null set `A ⊆ H`, since
 `γ` is Lipschitz and `μHE[m]` is the volume on `H`. -/
 theorem euclideanHausdorffMeasure_graphMap_image_eq_zero {N : Set Ω.hyperplane}
     (hN : volume N = 0) : μHE[finrank ℝ Ω.hyperplane] (Ω.graphMap '' N) = 0 := by

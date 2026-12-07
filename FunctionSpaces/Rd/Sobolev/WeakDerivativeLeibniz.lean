@@ -85,7 +85,7 @@ section Words
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
 /-- **Iterated derivatives are multilinear in the directions**: if
 `v_l = ∑_j c_{l,j} b_j` for `l < k`, then
-`∂^v T = ∑_{i : Fin k → ι} (∏_l c_{l, i_l}) ∂_{b_{i_0}} ⋯ ∂_{b_{i_{k-1}}} T`, for every `T` in a
+`∂^v T = ∑_{i : Fin k → J} (∏_l c_{l, i_l}) ∂_{b_{i_0}} ⋯ ∂_{b_{i_{k-1}}} T`, for every `T` in a
 space with additive and homogeneous derivatives, such as distributions. By induction on `k`,
 with Mathlib's `LineDeriv.lineDerivOp_left_sum` and the splitting of words by `Fin.consEquiv`. -/
 theorem iteratedLineDerivOp_eq_sum_prod_smul {E ι : Type*} [AddCommGroup E] [Module ℝ E]

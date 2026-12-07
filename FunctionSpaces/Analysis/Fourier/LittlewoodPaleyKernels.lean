@@ -15,22 +15,22 @@ public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 # Littlewood–Paley kernels
 
 On a finite-dimensional real inner product space `V` with Lebesgue measure, the Fourier transform
-is `𝓕 f(ξ) = ∫ e^(-2πi⟪x, ξ⟫) f(x) dx` (Mathlib's `Real.fourier_eq`). For integrable `K`, the
-transforms `𝓕K` and `𝓕⁻K` are continuous and bounded by `‖K‖_1`
+is `𝓕 f(ξ) = ∫ e^(-2πi⟪x, ξ⟫) f(x) dx` (Mathlib's `Real.fourier_eq`). For integrable `κ`, the
+transforms `𝓕κ` and `𝓕⁻κ` are continuous and bounded by `‖κ‖_1`
 (`Rd.continuous_fourier_of_integrable`, Mathlib's `Real.norm_fourier_le_integral_norm`,
 `Rd.enorm_fourier_le_lintegral`, `Rd.continuous_fourierInv_of_integrable`,
 `Rd.norm_fourierInv_le_integral_norm`),
-`𝓕K ∈ L_∞` (`Rd.memLp_top_fourier`), the transform respects sums and differences
+`𝓕κ ∈ L_∞` (`Rd.memLp_top_fourier`), the transform respects sums and differences
 (`Rd.fourier_add_apply`, `Rd.fourier_sub_apply`) and conjugation as `conj (𝓕 f) = 𝓕⁻(conj f)`,
 `conj (𝓕⁻ f) = 𝓕(conj f)` for every `f : V → ℂ` (`Rd.conj_fourier_apply`,
-`Rd.conj_fourierInv_apply`), `𝓕(K ⋆ L) = 𝓕K · 𝓕L` (`Rd.fourier_conv`),
-`𝓕K(0) = ∫ K` (`Rd.fourier_apply_zero`), and the multiplication formula
-`∫ 𝓕u · K = ∫ u · 𝓕K`, `∫ 𝓕⁻u · K = ∫ u · 𝓕⁻K` holds for integrable `u` and `K`
+`Rd.conj_fourierInv_apply`), `𝓕(κ ⋆ L) = 𝓕κ · 𝓕L` (`Rd.fourier_conv`),
+`𝓕κ(0) = ∫ κ` (`Rd.fourier_apply_zero`), and the multiplication formula
+`∫ 𝓕u · κ = ∫ u · 𝓕κ`, `∫ 𝓕⁻u · κ = ∫ u · 𝓕⁻κ` holds for integrable `u` and `κ`
 (`Rd.integral_fourier_mul`, `Rd.integral_fourierInv_mul`), in particular for Schwartz functions
 `u` (`Rd.integral_fourier_smul_eq_of_integrable`, `Rd.integral_fourierInv_smul_eq_of_integrable`).
 The character `t ↦ e^(2πit)` is `2π`-Lipschitz (`Rd.norm_fourierChar_sub_le`), so the inverse
-transform of an integrable `g` vanishing outside the ball of radius `K` is Lipschitz with
-constant `2πK ‖g‖_1` (`Rd.norm_fourierInv_sub_le`).
+transform of an integrable `g` vanishing outside the ball of radius `R` is Lipschitz with
+constant `2πR ‖g‖_1` (`Rd.norm_fourierInv_sub_le`).
 The kernels of the Littlewood–Paley decomposition are inverse transforms of smooth cut-offs:
 
 * `Rd.cutoff a b`: a smooth function equal to `1` on the closed ball of radius `a` and to `0`
@@ -54,7 +54,7 @@ On the frequency side `𝓕Φ_k` lives in the ball of radius `2^(k+1)`, `𝓕Θ_
 two blocks `a`, `a + 1` are nonzero, and their transforms add up to `1`
 (`Rd.exists_fourier_lpBlockKernel_window`); and where `𝓕ψ_j(ξ) ≠ 0`, `4^j ≤ 4(1 + |ξ|²)`
 (`Rd.four_pow_le_of_fourier_lpBlockKernel_ne_zero`). The **kernel identities** follow by comparing
-Fourier transforms (`Rd.conv_eq_of_fourier`: if `𝓕K · 𝓕L = 𝓕M`, then `K ⋆ L = M`, by
+Fourier transforms (`Rd.conv_eq_of_fourier`: if `𝓕κ · 𝓕L = 𝓕M`, then `κ ⋆ L = M`, by
 `Rd.fourier_conv` and the inversion theorem `Continuous.fourierInv_fourier_eq`):
 
 * `Θ_{k+1} ⋆ Θ_k = Θ_k` (`Rd.conv_dilatedBandKernel_succ`): the band-limited classes increase;
@@ -154,14 +154,14 @@ theorem conj_fourierInv_apply (f : V → ℂ) (x : V) :
     Circle.starRingEnd_addChar]
 
 /-- **The Fourier transform of a convolution** is the product of the transforms:
-`𝓕(K ⋆ L)(ξ) = 𝓕K(ξ) 𝓕L(ξ)` for integrable `K` and `L` (Mathlib's
+`𝓕(κ ⋆ L)(ξ) = 𝓕κ(ξ) 𝓕L(ξ)` for integrable `κ` and `L` (Mathlib's
 `Real.fourier_bilin_convolution_eq`). -/
 theorem fourier_conv {K L : V → ℂ} (hK : Integrable K) (hL : Integrable L) (ξ : V) :
     𝓕 (conv K L volume) ξ = 𝓕 K ξ * 𝓕 L ξ := by
   rw [conv, Real.fourier_bilin_convolution_eq _ hK hL]
   rfl
 
-/-- **The Fourier transform at the origin is the integral**: `𝓕K(0) = ∫ K`. -/
+/-- **The Fourier transform at the origin is the integral**: `𝓕κ(0) = ∫ κ`. -/
 theorem fourier_apply_zero (K : V → ℂ) : 𝓕 K 0 = ∫ x, K x := by
   simp [Real.fourier_eq]
 
@@ -199,14 +199,14 @@ theorem integral_fourier_smul_eq_of_integrable (u : 𝓢(V, ℂ)) {g : V → ℂ
   simpa [SchwartzMap.fourier_coe] using integral_fourier_mul u.integrable hg
 
 /-- The Fourier transform of a function is bounded by its `L_1` norm, in `ℝ≥0∞`:
-`|𝓕K(ξ)| ≤ ∫ |K|` for every `K` and `ξ` (Mathlib's `eNorm_integral_le_lintegral_eNorm`, with
+`|𝓕κ(ξ)| ≤ ∫ |κ|` for every `κ` and `ξ` (Mathlib's `eNorm_integral_le_lintegral_eNorm`, with
 `|e^(-2πi⟪x, ξ⟫)| = 1`). -/
 theorem enorm_fourier_le_lintegral (K : V → ℂ) (ξ : V) : ‖𝓕 K ξ‖ₑ ≤ ∫⁻ x, ‖K x‖ₑ := by
   rw [Real.fourier_eq]
   simpa using eNorm_integral_le_lintegral_eNorm (fun v => 𝐞 (-inner ℝ v ξ) • K v)
 
 /-- The Fourier transform of an integrable function lies in `L_∞`: it is continuous
-(`Rd.continuous_fourier_of_integrable`) and bounded by `‖K‖_1`. -/
+(`Rd.continuous_fourier_of_integrable`) and bounded by `‖κ‖_1`. -/
 theorem memLp_top_fourier {K : V → ℂ} (hK : Integrable K) : MemLp (𝓕 K) ∞ volume :=
   memLp_top_of_bound (continuous_fourier_of_integrable hK).aestronglyMeasurable _
     (ae_of_all _ (Real.norm_fourier_le_integral_norm K))
@@ -241,8 +241,8 @@ theorem norm_fourierChar_sub_le (a b : ℝ) : ‖(𝐞 a : ℂ) - 𝐞 b‖ ≤ 
   rw [Real.norm_eq_abs, abs_mul, abs_of_pos Real.two_pi_pos]
 
 /-- **Band-limited functions are Lipschitz**: if `g` is integrable and `g(ξ) = 0` for almost
-every `ξ` with `|ξ| > K`, then `|𝓕⁻g(x) - 𝓕⁻g(y)| ≤ 2πK |x - y| ∫ |g|` for all `x, y`, since
-`|e^(2πi⟪ξ, x⟫) - e^(2πi⟪ξ, y⟫)| ≤ 2π |⟪ξ, x - y⟫| ≤ 2πK |x - y|` for `|ξ| ≤ K`. -/
+every `ξ` with `|ξ| > R`, then `|𝓕⁻g(x) - 𝓕⁻g(y)| ≤ 2πR |x - y| ∫ |g|` for all `x, y`, since
+`|e^(2πi⟪ξ, x⟫) - e^(2πi⟪ξ, y⟫)| ≤ 2π |⟪ξ, x - y⟫| ≤ 2πR |x - y|` for `|ξ| ≤ R`. -/
 theorem norm_fourierInv_sub_le {g : V → ℂ} (hg : Integrable g) {K : ℝ}
     (hgK : ∀ᵐ ξ, K < ‖ξ‖ → g ξ = 0) (x y : V) :
     ‖𝓕⁻ g x - 𝓕⁻ g y‖ ≤ 2 * π * K * ‖x - y‖ * ∫ ξ, ‖g ξ‖ := by
@@ -731,9 +731,9 @@ theorem four_pow_le_of_fourier_lpBlockKernel_ne_zero {j : ℕ} {ξ : V}
 
 /-! ### Kernel identities -/
 
-/-- **Kernel identities from Fourier transforms**: if `K`, `L`, `M` are integrable, `L` is bounded
-and continuous, `M` is continuous with integrable Fourier transform, and `𝓕K · 𝓕L = 𝓕M`, then
-`K ⋆ L = M`. Both sides have the same transform (`Rd.fourier_conv`), and the inversion theorem
+/-- **Kernel identities from Fourier transforms**: if `κ`, `L`, `M` are integrable, `L` is bounded
+and continuous, `M` is continuous with integrable Fourier transform, and `𝓕κ · 𝓕L = 𝓕M`, then
+`κ ⋆ L = M`. Both sides have the same transform (`Rd.fourier_conv`), and the inversion theorem
 applies to continuous integrable functions with integrable transform
 (`Continuous.fourierInv_fourier_eq`). -/
 theorem conv_eq_of_fourier {K L M : V → ℂ} (hK : Integrable K) (hL : Integrable L)

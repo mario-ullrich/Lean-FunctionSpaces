@@ -21,7 +21,7 @@ The dyadic intervals of level `j` are `I_{j,n} = [n 2^(-j), (n + 1) 2^(-j))`, th
 `x ↦ ⌊2^j x⌋` (`Haar.haarDyadicInterval`; for `n ∈ ℕ` this is `Interval.dyadicIco j n`).  They
 generate the dyadic σ-algebras `ℱ_j`, an increasing filtration of `ℝ` (`Haar.dyadicFiltration`),
 and on `[0, 1]` with Lebesgue measure (`Haar.vol`, which is `Interval.unitVol`) the
-conditional expectation `E[f | ℱ_j]` is the average of `f` over the dyadic interval of level `j`
+conditional expectation `𝔼[f | ℱ_j]` is the average of `f` over the dyadic interval of level `j`
 (`Haar.condExp_dyadic_ae_eq`, from the general formula `MeasureTheory.condExp_comap_ae_eq` for
 countable partitions).  The filtration scheme `MeasureTheory.Filtration.filtrationScheme` is then
 the scheme of dyadic step functions (`Haar.haarScheme`).
@@ -30,7 +30,7 @@ The Haar function `h_{j,m} = 2^(j/2) (1_{I_{j+1,2m}} - 1_{I_{j+1,2m+1}})`
 (`Haar.haarFunction`) lives on `I_{j,m}`, and the martingale differences are Haar sums of one
 level (`Haar.condExpLp_succ_sub_ae_eq`):
 
-`E[f | ℱ_{k+1}] - E[f | ℱ_k] = ∑_{m < 2^k} ⟨f, h_{k,m}⟩ h_{k,m}`.
+`𝔼[f | ℱ_{k+1}] - 𝔼[f | ℱ_k] = ∑_{m < 2^k} ⟨f, h_{k,m}⟩ h_{k,m}`.
 
 The Haar functions of one level have disjoint supports, so
 `‖∑_m c_m h_{j,m}‖_p = 2^(j(1/2 - 1/p)) ‖c‖_{ℓ_p}` (`Haar.eLpNorm_sum_haar`).  With the density
@@ -170,7 +170,7 @@ functions on the dyadic intervals of level `j`. -/
 noncomputable abbrev haarScheme : ApproximationScheme (Lp ℂ p vol) :=
   dyadicFiltration.filtrationScheme p vol
 
-/-- **Conditional expectation onto `ℱ_j`**: `E[f | ℱ_j](x) = 2^j ∫_{I_{j,⌊2^j x⌋}} f`, the
+/-- **Conditional expectation onto `ℱ_j`**: `𝔼[f | ℱ_j](x) = 2^j ∫_{I_{j,⌊2^j x⌋}} f`, the
 average of `f` over the dyadic interval of level `j` containing `x`. -/
 theorem condExp_dyadic_ae_eq (j : ℕ) {f : ℝ → ℂ} (hf : Integrable f vol) :
     vol[f | dyadicFiltration j] =ᵐ[vol]
@@ -182,13 +182,13 @@ theorem condExp_dyadic_ae_eq (j : ℕ) {f : ℝ → ℂ} (hf : Integrable f vol)
     haarDyadicInterval j (dyadicIndex j x) from rfl,
     vol_real_haarDyadicInterval (dyadicIndex_nonneg hx01) (dyadicIndex_lt hx01), inv_inv]
 
-/-- `E[f | ℱ_j]` on `L_p[0, 1]` is the average over the dyadic interval of level `j`. -/
+/-- `𝔼[f | ℱ_j]` on `L_p[0, 1]` is the average over the dyadic interval of level `j`. -/
 theorem condExpLp_dyadic_ae_eq (j : ℕ) (f : Lp ℂ p vol) :
     Lp.condExpLp (dyadicFiltration j) f =ᵐ[vol]
       fun x => ((2 : ℝ) ^ j) • ∫ y in haarDyadicInterval j (dyadicIndex j x), f y ∂vol :=
   (Lp.coeFn_condExpLp f).trans (condExp_dyadic_ae_eq j ((Lp.memLp f).integrable Fact.out))
 
-/-- `E[f | ℱ_0] = ∫_0^1 f`, a constant, for integrable `f`. -/
+/-- `𝔼[f | ℱ_0] = ∫_0^1 f`, a constant, for integrable `f`. -/
 theorem condExp_zero_ae_eq {f : ℝ → ℂ} (hf : Integrable f vol) :
     vol[f | dyadicFiltration 0] =ᵐ[vol] fun _ => ∫ x, f x ∂vol := by
   filter_upwards [condExp_dyadic_ae_eq 0 hf, Interval.ae_mem_Ico_unitVol] with x h hx
@@ -201,12 +201,12 @@ theorem condExp_zero_ae_eq {f : ℝ → ℂ} (hf : Integrable f vol) :
     show haarDyadicInterval 0 0 = Ico 0 1 by rw [haarDyadicInterval_eq_Ico]; norm_num,
     Measure.restrict_eq_self_of_ae_mem Interval.ae_mem_Ico_unitVol]
 
-/-- `E[f | ℱ_0] = ∫_0^1 f` on `L_p[0, 1]`, `1 ≤ p ≤ ∞` (`Haar.condExp_zero_ae_eq`). -/
+/-- `𝔼[f | ℱ_0] = ∫_0^1 f` on `L_p[0, 1]`, `1 ≤ p ≤ ∞` (`Haar.condExp_zero_ae_eq`). -/
 theorem condExpLp_zero_ae_eq (f : Lp ℂ p vol) :
     Lp.condExpLp (dyadicFiltration 0) f =ᵐ[vol] fun _ => ∫ x, f x ∂vol :=
   (Lp.coeFn_condExpLp f).trans (condExp_zero_ae_eq ((Lp.memLp f).integrable Fact.out))
 
-/-- `‖E[f | ℱ_0]‖_p = |∫_0^1 f|`. -/
+/-- `‖𝔼[f | ℱ_0]‖_p = |∫_0^1 f|`. -/
 theorem enorm_condExpLp_zero (f : Lp ℂ p vol) :
     ‖Lp.condExpLp (dyadicFiltration 0) f‖ₑ = ‖∫ x, f x ∂vol‖ₑ := by
   have hp0 : p ≠ 0 := (lt_of_lt_of_le zero_lt_one (Fact.out : 1 ≤ p)).ne'
@@ -311,7 +311,7 @@ theorem setIntegral_haarDyadicInterval {f : ℝ → ℂ} (hf : Integrable f vol)
     (measurableSet_haarDyadicInterval _ _) hf.integrableOn hf.integrableOn
 
 /-- **Martingale differences are Haar sums**: for integrable `f`,
-`E[f | ℱ_{k+1}] - E[f | ℱ_k] = ∑_{m < 2^k} ⟨f, h_{k,m}⟩ h_{k,m}` almost everywhere on `[0, 1]`. -/
+`𝔼[f | ℱ_{k+1}] - 𝔼[f | ℱ_k] = ∑_{m < 2^k} ⟨f, h_{k,m}⟩ h_{k,m}` almost everywhere on `[0, 1]`. -/
 theorem condExp_succ_sub_ae_eq (k : ℕ) {f : ℝ → ℂ} (hf : Integrable f vol) :
     vol[f | dyadicFiltration (k + 1)] - vol[f | dyadicFiltration k] =ᵐ[vol]
       fun x => ∑ m : Fin (2 ^ k), haarCoeff f k ((m : ℕ) : ℤ) *
@@ -340,7 +340,7 @@ theorem condExp_succ_sub_ae_eq (k : ℕ) {f : ℝ → ℂ} (hf : Integrable f vo
       ∫ y in haarDyadicInterval (k + 1) (2 * dyadicIndex k x + 1), f y ∂vol) * hc
 
 /-- **Martingale differences are Haar sums** in `L_p[0, 1]`, `1 ≤ p ≤ ∞`:
-`E[f | ℱ_{k+1}] - E[f | ℱ_k] = ∑_{m < 2^k} ⟨f, h_{k,m}⟩ h_{k,m}` (`Haar.condExp_succ_sub_ae_eq`). -/
+`𝔼[f | ℱ_{k+1}] - 𝔼[f | ℱ_k] = ∑_{m < 2^k} ⟨f, h_{k,m}⟩ h_{k,m}` (`Haar.condExp_succ_sub_ae_eq`). -/
 theorem condExpLp_succ_sub_ae_eq (k : ℕ) (f : Lp ℂ p vol) :
     ⇑(Lp.condExpLp (dyadicFiltration (k + 1)) f - Lp.condExpLp (dyadicFiltration k) f) =ᵐ[vol]
       fun x => ∑ m : Fin (2 ^ k), haarCoeff f k ((m : ℕ) : ℤ) *

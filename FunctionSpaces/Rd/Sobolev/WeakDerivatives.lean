@@ -495,8 +495,8 @@ theorem memSobolevW_iff_exists_hasWeakLineDeriv {p : ℝ≥0∞} {m : ℕ}
 /-! ### Limits -/
 
 /-- **Hölder bound for the pairing with a test function**: for `1 ≤ p`, a test function `φ` on
-`Ω` with support `K` and every `h` a.e. strongly measurable on `Ω`,
-`‖φ h‖_{L_1(Ω)} ≤ ‖φ‖_∞ |K|^(1 - 1/p) ‖h‖_{L_p(Ω)}` (Hölder on the compact set `K`: Mathlib's
+`Ω` with support `Q` and every `h` a.e. strongly measurable on `Ω`,
+`‖φ h‖_{L_1(Ω)} ≤ ‖φ‖_∞ |Q|^(1 - 1/p) ‖h‖_{L_p(Ω)}` (Hölder on the compact set `Q`: Mathlib's
 `eLpNorm_le_eLpNorm_mul_rpow_measure_univ` and `eLpNorm_smul_le_eLpNorm_top_mul_eLpNorm`). -/
 theorem eLpNorm_testFunction_smul_le {p : ℝ≥0∞} (hp : 1 ≤ p) (φ : 𝓓(Ω, ℝ)) {h : V → ℂ}
     (hh : AEStronglyMeasurable h (volume.restrict Ω)) :

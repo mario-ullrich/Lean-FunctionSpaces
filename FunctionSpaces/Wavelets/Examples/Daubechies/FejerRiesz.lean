@@ -38,8 +38,8 @@ product `L₀ = ∏_t (1 - a(t) X)` (`Polynomial.fejerRieszFactor`) has its root
 the closed unit disk (`Polynomial.eval_fejerRieszFactor_ne_zero`) and coefficients fixed by
 conjugation, so it is a real polynomial (`Polynomial.exists_map_eq_of_map_conj_eq`). With
 `∏_t |1 - ā(t) z| = ∏_t |1 - a(t̄) z| = ∏_t |1 - a(t) z|` the identity above gives
-`Q(cos θ) = K |L₀(e^{iθ})|²` with `K = |c| / ∏_t 2|a(t)| > 0`
-(`Polynomial.exists_eval_cos_eq_mul_norm_sq`). Finally `L = ±√K L₀`, the sign chosen such that
+`Q(cos θ) = C |L₀(e^{iθ})|²` with `C = |c| / ∏_t 2|a(t)| > 0`
+(`Polynomial.exists_eval_cos_eq_mul_norm_sq`). Finally `L = ±√C L₀`, the sign chosen such that
 `L(1) > 0` (`Polynomial.exists_eval_one_pos_of_aeval_ne_zero`); here `L(1) ≠ 0` since `L` has no
 zeros in the disk, and `L(1)² = Q(1)` (`Polynomial.eval_one_sq_of_norm_aeval_exp_sq`).
 
@@ -341,10 +341,10 @@ theorem prod_two_mul_norm_mul_prod_norm_eq {Q : ℝ[X]}
     eval_fejerRieszFactor, Multiset.norm_prod, Multiset.map_map, sq]
   rfl
 
-/-- **Fejér–Riesz up to a constant.** If `Q > 0` on `[-1, 1]`, there are a constant `K > 0` and
+/-- **Fejér–Riesz up to a constant.** If `Q > 0` on `[-1, 1]`, there are a constant `C > 0` and
 a real polynomial `L` of degree `≤ deg Q`, without zeros in the closed unit disk, with
-`Q(cos θ) = K |L(e^{iθ})|²` for all `θ ∈ ℝ`: `L` is the Fejér–Riesz factor read as a real
-polynomial and `K = |c| / ∏_t 2|a(t)|`, with the leading coefficient `c` of `Q`
+`Q(cos θ) = C |L(e^{iθ})|²` for all `θ ∈ ℝ`: `L` is the Fejér–Riesz factor read as a real
+polynomial and `C = |c| / ∏_t 2|a(t)|`, with the leading coefficient `c` of `Q`
 (`Polynomial.eval_eq_abs_leadingCoeff_mul_prod_norm`,
 `Polynomial.prod_two_mul_norm_mul_prod_norm_eq`). -/
 theorem exists_eval_cos_eq_mul_norm_sq {Q : ℝ[X]}
@@ -398,7 +398,7 @@ theorem exists_eval_one_pos_of_aeval_ne_zero {L : ℝ[X]} (hne : ∀ z : ℂ, �
 /-- **The Fejér–Riesz theorem with an outer factor.** A real polynomial `Q` with `Q(t) > 0`
 for all `t ∈ [-1, 1]` has a real polynomial `L` with `deg L ≤ deg Q`, `L(1) > 0`, no zeros in
 the closed unit disk (an outer polynomial), and `|L(e^{iθ})|² = Q(cos θ)` for all `θ ∈ ℝ`.
-Here `L = ±√K L₀` with the Fejér–Riesz factor `L₀ = ∏_t (1 - a(t) X)` and the constant `K` of
+Here `L = ±√C L₀` with the Fejér–Riesz factor `L₀ = ∏_t (1 - a(t) X)` and the constant `C` of
 `Polynomial.exists_eval_cos_eq_mul_norm_sq`, the sign from
 `Polynomial.exists_eval_one_pos_of_aeval_ne_zero`. -/
 theorem fejer_riesz_outer {Q : ℝ[X]} (hQ : ∀ t ∈ Set.Icc (-1 : ℝ) 1, 0 < Q.eval t) :
