@@ -17,7 +17,8 @@ coordinate and a fractional Hardy inequality on `(0, 1]`; power weights on the r
 dyadic multipliers; differences on additive monoids, the
 translation algebra, moduli of smoothness on subsets and under linear and affine changes of
 variables; convolution, approximate identities, the Littlewood–Paley kernels, the kernels of
-smooth radial symbols and test functions on `ℝ^d`; dyadic cubes and cells, the
+smooth radial symbols and test functions on `ℝ^d`; the Phragmén–Lindelöf principle with Gaussian
+decay in the right half-plane; dyadic cubes and cells, the
 Hardy–Littlewood maximal function, the Calderón–Zygmund decomposition, also for functions with
 values in a normed space, and the Fefferman–Stein inequality; the pivot dual of a bounded
 operator between Hilbert spaces, which makes `L_2` the pivot space of the Gelfand triples of
@@ -84,6 +85,13 @@ powers (`MeasureTheory.eLpNorm_rpow_eq`).
   for every `1 ≤ p ≤ ∞` (`MeasureTheory.enorm_integral_mul_le_of_schur_row`, in `[0, ∞]`
   `MeasureTheory.lintegral_mul_le_of_schur_row`), the bound of an integral operator from `L_p` to
   `L_∞` row by row.
+* **Phragmén–Lindelöf with Gaussian decay.** Let `F` be holomorphic on the right half-plane
+  `Re z > 0` with `|F(z)| ≤ B` there, and `|F(t)| ≤ A e^(-γ/t)` for real `0 < t ≤ 1`, `γ ≥ 0`.
+  Then `|F(z)| ≤ B e^(-γ Re(1/z))` for every `z` with `Re z > 0`
+  (`Complex.norm_le_mul_exp_neg_re_inv`; Coulhon–Sikora, Proc. Lond. Math. Soc. 96 (2008),
+  Proposition 2.2, there with the decay assumed for all `t > 0`). The proof applies Mathlib's
+  `PhragmenLindelof.right_half_plane_of_bounded_on_real` to `e^(γζ) F(1/(ζ + ε))`. It carries
+  Davies–Gaffney estimates of a heat semigroup from real to complex times.
 * **The Fefferman–Stein inequality.** Let `V` be a finite-dimensional real inner product space,
   such as `ℝ^d`, and `M` the Hardy–Littlewood maximal operator. For `1 < p < ∞`, `1 < q ≤ ∞` and
   almost everywhere measurable `g_j : V → [0, ∞]`, `j ∈ ℕ`,
@@ -180,6 +188,7 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | Kernels of radial symbols: the symbol `h(\|ξ\|²)` of a smooth compactly supported `h` as a Schwartz function, its inverse Fourier transform, integrable with the rescaled symbol `h(\|ξ\|²/4^k)` for its dilations | ✅ | ✗ | `Analysis/Fourier/RadialSymbolKernels` |
 | The Fourier transform of integrable functions (continuity, `L_1` bounds, convolutions, multiplication formula, conjugation, Lipschitz bound for band-limited inverse transforms); Littlewood–Paley kernels: smooth cut-offs, dilation formula for `𝓕`, the kernels on the frequency side with `|𝓕ψ_j| ≤ 1`, telescoping sums and at most two blocks at every frequency, kernel identities by Fourier inversion | ✅ | ✗ | `Analysis/Fourier/LittlewoodPaleyKernels` |
 | Test functions as Schwartz functions and compactly supported complex Schwartz functions as complex test functions, commuting directional derivatives, the transpose formula for distributions and tempered distributions; cut-offs of Schwartz functions converge in the Schwartz space (smooth compactly supported functions are dense), tempered distributions determined by test functions | ✅ | ✗ | `Analysis/Fourier/SchwartzCutoff` |
+| The Phragmén–Lindelöf principle with Gaussian decay: a bounded holomorphic function on the right half-plane with `\|F(t)\| ≤ A e^(-γ/t)` for `0 < t ≤ 1` satisfies `\|F(z)\| ≤ B e^(-γ Re(1/z))`, with the shifted functions `e^(γζ) F(1/(ζ + ε))` and their bounds on the axes | ✅ | ✗ | `Analysis/Complex/PhragmenLindelofGaussian` |
 | Volume and nesting of the dyadic cubes, Lebesgue differentiation along them | ✅ | ✗ | `Analysis/Maximal/DyadicCubes` |
 | Dyadic cubes of every level and dyadic cells of `ℝ^d`: the coordinates of the grid as a measure preserving linear equivalence with `Fin n → ℝ`, partition, counting of their centres, bounded overlap | ✅ | ✗ | `Analysis/Maximal/DyadicGrid` |
 | Hardy–Littlewood maximal function: volumes of dyadic balls, measurability, convolutions with kernels under radial majorants, weighted weak type `(1,1)` and weighted strong type, the maximal theorem | ✅ | ✗ | `Analysis/Maximal/HardyLittlewoodMaximal` |

@@ -4,27 +4,30 @@
 \label{part:analysis}
 
 This part collects the tools from harmonic and real analysis on which the characterisations on
-$\R^d$ and on domains rest: convolution, doubling measures and Gaussian integrals, approximate
-identities, the Littlewood--Paley kernels and test functions (\Cref{ch:fourier-rd}); mixed
-norms, the Hardy--Littlewood maximal function, the Calder\'on--Zygmund decomposition and the
-Fefferman--Stein inequality (\Cref{ch:maximal-functions}); operators of weak and strong type,
-Marcinkiewicz interpolation and $L_p$ norms by duality (\Cref{ch:operator-interpolation}); and
-Gelfand triples of Hilbert spaces with a pivot space such as $L_2$, and finite $L_2$ sums of
-Hilbert spaces (\Cref{ch:gelfand-triples}).
+$\R^d$ and on domains rest: convolution, doubling measures and Gaussian integrals, Gaussian decay
+of holomorphic functions in a half-plane, approximate identities, the Littlewood--Paley kernels
+and test functions (\Cref{ch:fourier-rd}); mixed norms, the Hardy--Littlewood maximal function,
+the Calder\'on--Zygmund decomposition and the Fefferman--Stein inequality
+(\Cref{ch:maximal-functions}); operators of weak and strong type, Marcinkiewicz interpolation and
+$L_p$ norms by duality (\Cref{ch:operator-interpolation}); and Gelfand triples of Hilbert spaces
+with a pivot space such as $L_2$, and finite $L_2$ sums of Hilbert spaces
+(\Cref{ch:gelfand-triples}).
 
 \chapter{Convolution and the Fourier transform on \texorpdfstring{$\R^d$}{R\^{}d}}
 \label{ch:fourier-rd}
 
-Apart from \Cref{sec:doubling-measures}, which works on metric measure spaces, this chapter works
-on a finite-dimensional real inner product space $V$ of dimension $n$, such as $\R^d$, with
-Lebesgue measure, and with $L_p = L_p(V)$ for $1 \leq p < \infty$. Convolution with integrable
+Apart from \Cref{sec:doubling-measures}, which works on metric measure spaces, and
+\Cref{sec:half-plane-decay}, on holomorphic functions, this chapter works on a finite-dimensional
+real inner product space $V$ of dimension $n$, such as $\R^d$, with Lebesgue measure, and with
+$L_p = L_p(V)$ for $1 \leq p < \infty$. Convolution with integrable
 kernels takes the place of the Fourier multipliers of the classical theory: for $s > 0$ the Besov
 spaces lie in $L_p$, and every statement about frequencies becomes an identity between integrable
 kernels, proved by Fourier inversion. The Fourier transform is
 $\widehat f(\xi) = \int_V e^{-2\pi i \langle x, \xi \rangle} f(x) \, dx$. The chapter proves
 Young's inequality (\Cref{thm:young}), Schur's test for integral operators on general measure
 spaces (\Cref{thm:schur-test}), Gaussian integrals for doubling measures
-(\Cref{thm:gaussian-ball-integrals}), the convergence of approximate identities in $L_p$
+(\Cref{thm:gaussian-ball-integrals}), the Phragm\'en--Lindel\"of principle with Gaussian decay
+(\Cref{lem:half-plane-gaussian-decay}), the convergence of approximate identities in $L_p$
 (\Cref{thm:approx-identity}), the identities between the Littlewood--Paley kernels
 (\Cref{thm:kernel-identities}), and that test functions are Schwartz functions which determine
 tempered distributions (\Cref{thm:test-functions-determine}). These kernels define the
@@ -464,6 +467,50 @@ $\gamma = j + 1$, $\mu(B(x, (j + 1) r)) \leq 2^n \mu(B(x, r)) \, (j + 1)^n$.
 With $c' = c/2$ the tail carries the factor $e^{-c R^2/(2 r^2)}$. Part (1) uses no doubling, so it
 also serves power volumes: if $\mu(B(x, s)) \leq C s^q$ for every $s > 0$, the hypothesis holds
 with $W = C r^q$ and every integer $m \geq q$.
+
+\section{Gaussian decay in the right half-plane}
+\label{sec:half-plane-decay}
+
+In this section $\C_+ = \{z \in \C : \operatorname{Re} z > 0\}$ is the open right half-plane. A
+bounded holomorphic function on $\C_+$ that decays like $e^{-\gamma/t}$ on the real segment
+$(0, 1]$ decays like $e^{-\gamma \operatorname{Re}(1/z)}$ on all of $\C_+$, with the bound of the
+function as the only constant (\Cref{lem:half-plane-gaussian-decay}). For a heat semigroup
+$e^{-zL}$ and the function $z \mapsto \langle e^{-zL} f_1, f_2 \rangle$ this turns
+Davies--Gaffney estimates at real times into estimates at complex times. The lemma is a form of
+\cite[Proposition~2.2]{CoulhonSikora2008}: their hypothesis
+$|F(t)| \leq A e^{a t} e^{-\gamma/t}$ for every $t > 0$ implies the one below with the constant
+$A e^a$. The proof uses Mathlib's Phragm\'en--Lindel\"of principle in the right half-plane.
+
+\begin{lemma}[Phragm\'en--Lindel\"of principle with Gaussian decay]
+\label{lem:half-plane-gaussian-decay}
+\lean{Complex.norm_le_mul_exp_neg_re_inv, Complex.re_inv_pos, Complex.re_inv_add_ofReal_pos,
+  Complex.norm_exp_ofReal_mul_mul, Complex.diffContOnCl_exp_mul_comp_inv_add,
+  Complex.norm_exp_mul_comp_inv_add_real_le, Complex.norm_exp_mul_comp_inv_add_le}
+\leanok
+Let $F$ be holomorphic on $\C_+$, and let $A, B \in \R$ and $\gamma \geq 0$ with
+$|F(z)| \leq B$ for every $z \in \C_+$ and $|F(t)| \leq A e^{-\gamma/t}$ for every real
+$0 < t \leq 1$. Then
+\[
+  |F(z)| \leq B \, e^{-\gamma \operatorname{Re}(1/z)}
+  \qquad \text{for every } z \in \C_+ .
+\]
+\end{lemma}
+
+\begin{proof}
+\leanok
+Let $\varepsilon > 0$ and $g_\varepsilon(\zeta) = e^{\gamma \zeta} F(1/(\zeta + \varepsilon))$.
+For $\operatorname{Re} \zeta > -\varepsilon$ the point $1/(\zeta + \varepsilon)$ lies in $\C_+$, so
+$g_\varepsilon$ is holomorphic on a neighbourhood of the closed half-plane
+$\operatorname{Re} \zeta \geq 0$, with $|g_\varepsilon(\zeta)| \leq B e^{\gamma |\zeta|}$ there. On
+the imaginary axis $|g_\varepsilon(i s)| = |F(1/(i s + \varepsilon))| \leq B$. On the real axis,
+for $x \geq 1$ the time $t = 1/(x + \varepsilon)$ lies in $(0, 1]$, and
+$|g_\varepsilon(x)| \leq e^{\gamma x} |A| e^{-\gamma (x + \varepsilon)} \leq |A|$. The
+Phragm\'en--Lindel\"of principle in the right half-plane, for a function of growth at most
+$e^{c |\zeta|}$ that is bounded on the positive real axis and bounded by $B$ on the imaginary axis,
+gives $|g_\varepsilon| \leq B$ on $\operatorname{Re} \zeta \geq 0$. For $z \in \C_+$ and
+$0 < \varepsilon < \operatorname{Re}(1/z)$ put $\zeta = 1/z - \varepsilon$; then
+$|F(z)| \leq B e^{-\gamma (\operatorname{Re}(1/z) - \varepsilon)}$. Let $\varepsilon \to 0$.
+\end{proof}
 
 \section{Approximate identities}
 
