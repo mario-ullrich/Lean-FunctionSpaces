@@ -34,9 +34,8 @@ balls in `𝕋^d`. These are the facts behind the Gaussian heat-kernel bound of 
   `Torus.norm_prod_circleHeatKernel_sub_le`): for `t > 0`,
   `∑_{m ∈ ℤ^d} e^(-t |m|²) e_m(x) conj(e_m(y)) = ∏_j θ_t(x_j - y_j)`, since the summands
   factorise over the coordinates and a sum of products of absolutely summable factors is the
-  product of the sums (`Rd.tsum_prod_eq_prod_tsum_of_summable_norm`), and for `0 < t ≤ 1` this is
-  at most
-  `(5 (π/t)^(1/2))^d e^(-π² ρ(x, y)²/t)` in modulus, `ρ` the sup metric of `𝕋^d`.
+  product of the sums (`Rd.tsum_prod_eq_prod_tsum_of_summable_norm`). For `0 < t ≤ 1` its modulus
+  is at most `(5 (π/t)^(1/2))^d e^(-π² ρ(x, y)²/t)`, with `ρ` the sup metric of `𝕋^d`.
 * **Volumes of balls** (`Torus.volume_ball_eq_pow`, `Torus.measureReal_ball_le_pow`,
   `Torus.min_pow_le_measureReal_ball`, `Torus.volume_ball_two_mul_le`): for the sup metric and the
   normalised Haar measure, `μ(B(x, r)) = min(1, 2r)^d` for `r > 0` (Mathlib's

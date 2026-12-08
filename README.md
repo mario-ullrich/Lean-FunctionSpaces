@@ -322,40 +322,46 @@ gives the central statements of one area. The block documents listed under
     `f ∈ L_2(μ)` lies in `A^θ_q` iff `f ∈ B^θ_{2,q}(M)`
     (`Manifold.BesovAtlas.memApprox_chartScheme_iff`).
 * **Diffusion polynomials in `L_p`.** Let `μ` be a finite Borel measure on a topological space `M`
-  and `(e_i)` an orthonormal basis of `L_2(μ)` with bounded continuous representatives `ẽ_i`,
-  levels `λ(i)` and frequencies `ν_i ≥ 0` with `λ(i) ≤ c₀ (ν_i + 1)` and `ν_i ≤ c₀ (λ(i) + 1)`.
-  Let the kernels
+  and `(e_i)` an orthonormal basis of `L_2(μ)` with bounded continuous representatives `ẽ_i` and
+  levels `λ(i) ∈ ℕ`, with finitely many `i` of each level. Let the frequencies `ν_i ≥ 0` be
+  comparable to the levels: `λ(i) ≤ c₀ (ν_i + 1)` and `ν_i ≤ c₀ (λ(i) + 1)` with `c₀ ≥ 1`. The
+  diffusion polynomials of level `< n` form `span {ẽ_i : λ(i) < n}`, and `B^s_{p,q}` denotes the
+  Besov space of this scheme in `L_p(μ)`. The *kernel bound* says that the kernels
   `κ_{h,k}(x, y) = ∑_i h(ν_i²/4^k) ẽ_i(x) conj(ẽ_i(y))` satisfy `∫ |κ_{h,k}(x, y)| dμ(y) ≤ C_h`
-  for every smooth compactly supported real `h`, all `k ∈ ℕ` and `x ∈ M` (the kernel bound, which
-  Gaussian heat-kernel bounds imply, see below). Let
-  `1 ≤ p ≤ ∞`, `0 < s < r` and `1 ≤ q ≤ ∞`, and let `J_r` be the Bessel potential on `L_p(μ)`,
-  which multiplies the coefficients by `w_r(ν_i²) ≍ (1 + ν_i²)^(-r/2)`. Then `f ∈ L_p(μ)` lies in
-  the Besov space `B^s_{p,q}` of the diffusion polynomials `span {ẽ_i : λ(i) < n}` iff it lies in
-  the real interpolation space `(L_p(μ), J_r(L_p(μ)))_{s/r,q}`
-  (`ContinuousSpectralBasis.KernelBound.memBesov_iff_memInclKMethod_spectralBesselPotential`).
-  Let `T_{h,k}` multiply the coefficients by `h(ν_i²/4^k)`, let `η` be smooth with `η = 1` on
-  `[-1, 1]` and `η = 0` outside `(-4, 4)`, and `φ(v) = η(v) - η(4v)`. For `s > 0` and
-  `c₀ ≤ 2^k₀`, `f ∈ B^s_{p,q}` iff `‖T_{η,k₀} f‖_p + ‖(2^(ks) ‖T_{φ,k+k₀+1} f‖_p)_k‖_{ℓ_q} < ∞`
-  (`ContinuousSpectralBasis.memBesov_iff_dyadicBumpBlocks`). If moreover
-  `∑_{λ(i) < n} |ẽ_i(x)|² ≤ C n^D` for all `x ∈ M` and `n ≥ 1`, with `D ≥ 0`, then for every
-  `0 < p ≤ ∞` the diffusion polynomials `a` of level `< n` satisfy `‖a‖_∞ ≤ C_p n^(D/p) ‖a‖_p`
-  (`ContinuousSpectralBasis.hasNikolskiiAt_basisScheme_of_kernelBound`), and
-  `B^s_{p,q} ⊆ B^{s-α}_{p₁,q}` for `0 < p ≤ p₁ ≤ ∞`, `0 < q ≤ ∞` and `s > α = D(1/p - 1/p₁)`
-  (`ContinuousSpectralBasis.memBesov_exists_inclusion_eq_of_kernelBound`). The kernel bound holds
-  if the topology of `M` comes from a pseudo-metric `ρ` whose open balls satisfy
-  `μ(B(x, 2r)) ≤ A μ(B(x, r))` for all `x ∈ M` and `r > 0`, and if for `0 < t ≤ 1` and all
-  `x, y ∈ M` the series `∑_i e^(-t ν_i²) |ẽ_i(x)|²` converges and the heat kernel
-  `p_t(x, y) = ∑_i e^(-t ν_i²) ẽ_i(x) conj(ẽ_i(y))` satisfies
-  `|p_t(x, y)| (μ(B(x, √t)) μ(B(y, √t)))^(1/2) ≤ C e^(-c ρ(x, y)²/t)` with `c > 0`
-  (`ContinuousSpectralBasis.GaussianBound.kernelBound`; Coulhon–Kerkyacharian–Petrushev,
-  Theorem 3.4 with (2.10), there under further assumptions, with the complex-time step of
-  Coulhon–Sikora). The same holds in Mhaskar's power-volume form, with `μ(B(x, r)) ≤ C_V r^q` for
-  all `r > 0` in place of doubling and `|p_t(x, y)| ≤ C t^(-q/2) e^(-c ρ(x, y)²/t)` in place of
-  the Gaussian bound
-  (`ContinuousSpectralBasis.PowerGaussianBound.kernelBound_of_measureReal_ball_le`; Mhaskar,
-  Definition 1). The Fourier basis of `𝕋^d` with `ν_m = |m|` satisfies the kernel bound
-  (`Torus.kernelBound_fourierEigenbasis`) and, for the sup metric and the Haar measure, the
-  Gaussian bound (`Torus.gaussianBound_fourierEigenbasis`).
+  for every smooth compactly supported real `h`, all `k ∈ ℕ` and `x ∈ M`.
+  - Assume the kernel bound. Let `1 ≤ p ≤ ∞`, `0 < s < r` and `1 ≤ q ≤ ∞`, and let `J_r` be the
+    Bessel potential on `L_p(μ)`, which multiplies the coefficients by
+    `w_r(ν_i²) ≍ (1 + ν_i²)^(-r/2)`. Then `f ∈ L_p(μ)` lies in `B^s_{p,q}` iff it lies in the real
+    interpolation space `(L_p(μ), J_r(L_p(μ)))_{s/r,q}`
+    (`ContinuousSpectralBasis.KernelBound.memBesov_iff_memInclKMethod_spectralBesselPotential`).
+  - Assume the kernel bound. Let `1 ≤ p ≤ ∞`, `s > 0`, `1 ≤ q ≤ ∞` and `c₀ ≤ 2^k₀`, let `T_{h,k}`
+    multiply the coefficients by `h(ν_i²/4^k)`, let `η` be smooth with `η = 1` on `[-1, 1]` and
+    `η = 0` outside `(-4, 4)`, and `φ(v) = η(v) - η(4v)`. Then `f ∈ B^s_{p,q}` iff
+    `‖T_{η,k₀} f‖_p + ‖(2^(ks) ‖T_{φ,k+k₀+1} f‖_p)_k‖_{ℓ_q} < ∞`
+    (`ContinuousSpectralBasis.memBesov_iff_dyadicBumpBlocks`).
+  - Assume the kernel bound and the local Weyl bound `∑_{λ(i) < n} |ẽ_i(x)|² ≤ C n^D` for all
+    `x ∈ M` and `n ≥ 1`, with `D ≥ 0`. Then for every `0 < p ≤ ∞` the diffusion polynomials `a`
+    of level `< n` satisfy `‖a‖_∞ ≤ C_p n^(D/p) ‖a‖_p`
+    (`ContinuousSpectralBasis.hasNikolskiiAt_basisScheme_of_kernelBound`), and
+    `B^s_{p,q} ⊆ B^{s-α}_{p₁,q}` for `0 < p ≤ p₁ ≤ ∞`, `0 < q ≤ ∞` and `s > α = D(1/p - 1/p₁)`
+    (`ContinuousSpectralBasis.memBesov_exists_inclusion_eq_of_kernelBound`).
+  - Gaussian heat-kernel bounds give the kernel bound. Let the topology of `M` come from a
+    pseudo-metric `ρ`, and let `μ` be doubling: `μ(B(x, 2r)) ≤ A μ(B(x, r))` for the open balls,
+    all `x ∈ M` and `r > 0`. For `0 < t ≤ 1` and all `x, y ∈ M`, let the series
+    `∑_i e^(-t ν_i²) |ẽ_i(x)|²` converge and let the heat kernel
+    `p_t(x, y) = ∑_i e^(-t ν_i²) ẽ_i(x) conj(ẽ_i(y))` satisfy
+    `|p_t(x, y)| (μ(B(x, √t)) μ(B(y, √t)))^(1/2) ≤ C e^(-c ρ(x, y)²/t)` with `c > 0`. Then the
+    kernel bound holds (`ContinuousSpectralBasis.GaussianBound.kernelBound`).
+    Coulhon–Kerkyacharian–Petrushev prove this for Dirichlet spaces with a Markov semigroup and a
+    Hölder continuous heat kernel (Theorem 3.4 with (2.10)); the proof here follows them and
+    treats complex times by the Phragmén–Lindelöf argument of Coulhon–Sikora.
+  - The kernel bound also holds under Mhaskar's power bounds (Definition 1): replace doubling by
+    `μ(B(x, r)) ≤ C_V r^D` for all `r > 0`, with a real `D`, and the Gaussian bound by
+    `|p_t(x, y)| ≤ C t^(-D/2) e^(-c ρ(x, y)²/t)`
+    (`ContinuousSpectralBasis.PowerGaussianBound.kernelBound_of_measureReal_ball_le`).
+  - The Fourier basis of `𝕋^d` with `ν_m = |m|` satisfies the kernel bound
+    (`Torus.kernelBound_fourierEigenbasis`), and for the sup metric and the Haar measure the
+    Gaussian bound (`Torus.gaussianBound_fourierEigenbasis`).
 * **Approximation spaces are interpolation spaces.** Let `ι : Y → X` be a bounded linear map
   of real normed spaces and `(A_n)` a scheme in `X` with Jackson's inequality
   `E_n(ι y) ≤ C n^(-r) ‖y‖` and Bernstein's inequality (every `a ∈ A_n` is `ι y` with
@@ -474,8 +480,8 @@ Lean name and list the files:
 * [Approximation spaces](docs/ApproximationSpaces.md): schemes, `A^s_q`, the E-functional of
   quasi-normed couples, interpolation, decompositions.
 * [Tools from analysis](docs/Analysis.md): `L_p` tools for every `0 < p ≤ ∞`, Schur's test,
-  Gaussian decay in the right half-plane, convolution, maximal functions, Gelfand triples, finite
-  `L_2` sums.
+  the Phragmén–Lindelöf principle with Gaussian decay, convolution, maximal functions, Gelfand
+  triples, finite `L_2` sums.
 
 [MathlibCandidates.md](MathlibCandidates.md) lists what could be upstreamed.
 

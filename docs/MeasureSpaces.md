@@ -31,17 +31,16 @@ Sobolev space with Jackson's and Bernstein's inequalities, so the Besov spaces o
 real interpolation spaces between `L_p` and this range. Under the same bound and the local Weyl
 bound the diffusion polynomials satisfy the Nikolskii inequality for every `0 < p ≤ ∞`, and smooth
 dyadic blocks describe their Besov spaces for every `1 ≤ p ≤ ∞`. The frequencies of the basis
-generate a heat semigroup with a heat kernel, the objects of the Gaussian heat-kernel bounds. Two
-`L_2` estimates of the heat kernel, the Davies–Gaffney estimate and a tail bound, give the kernel
-bound, and a doubling measure with a Gaussian upper bound of the heat kernel gives these
-estimates. The trigonometric
+define a heat semigroup and its heat kernel. A Gaussian upper bound of the heat kernel on a
+doubling space, or a power Gaussian bound for power volumes, gives two `L_2` estimates, the
+Davies–Gaffney estimate and a tail bound, and these give the kernel bound. The trigonometric
 polynomials on the torus and the dyadic step functions on `[0, 1)` are the concrete instances of
 the Nikolskii theory ([The torus](Torus.md),
 [Intervals, the cube, splines and wavelets](IntervalCube.md)), and the Fourier basis of the torus is
 the concrete continuous spectral basis, with the kernel bound. The compact dense embeddings have
 the Dirichlet, Neumann and chart-form eigenbases as instances
 ([Manifolds and eigenbases](Manifolds.md)). A filtration gives a projection scheme, whose
-approximation spaces are described by martingale differences. On metric spaces, doubling
+approximation spaces are described by martingale differences. On pseudo-metric spaces, doubling
 measures bound Gaussian integrals by the volume of one ball (folder `MeasureSpaces/Metric`).
 The `L_p` tools are in [Tools from analysis](Analysis.md).
 
@@ -339,7 +338,8 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
   and the tail bound `μ(B(x, γ√t)) ‖1_{B(x, r)ᶜ} p_t(·, x)‖_2² ≤ C γ^n e^(-c r²/t)` for `γ ≥ 1`
   (`ContinuousSpectralBasis.DaviesGaffney`, `ContinuousSpectralBasis.HeatTailBound`). The
   Phragmén–Lindelöf principle carries the first one to every `Re z > 0` with the decay
-  `e^(-c r² Re(1/z))` and no constant (`ContinuousSpectralBasis.DaviesGaffney.norm_heatForm_le_exp`;
+  `e^(-c r² Re(1/z))` and the constant `1`
+  (`ContinuousSpectralBasis.DaviesGaffney.norm_heatForm_le_exp`;
   Coulhon–Sikora 2008, Proposition 2.2). On the shells of width `|w|/√σ` around `x` the two
   estimates combine, and summing over the shells gives
   `∫ |e^(-wL) p_σ(·, x)| dμ ≤ C' (|w|/σ)^n` for `Re w = σ ∈ (0, 1]`
@@ -367,10 +367,11 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
   `ContinuousSpectralBasis.GaussianBound.heatTailBound`,
   `ContinuousSpectralBasis.GaussianBound.daviesGaffney`,
   `ContinuousSpectralBasis.GaussianBound.kernelBound`; Coulhon–Kerkyacharian–Petrushev 2012,
-  Theorem 3.4 with (2.10), here without Hölder continuity or Markov property). Without doubling,
-  the power form `|p_t(x, y)| t^(q/2) ≤ C e^(-c ρ(x, y)²/t)` with `μ(B(x, r)) ≤ C_V r^q` for a real
-  `q` (Mhaskar, arXiv:1612.02368, Definition 1) gives the local Weyl bound of dimension `q` and
-  the kernel bound (`ContinuousSpectralBasis.PowerGaussianBound.localWeylBound`,
+  Theorem 3.4 with (2.10), for Dirichlet spaces with a Markov semigroup and a Hölder continuous
+  heat kernel). For power volumes `μ(B(x, r)) ≤ C_V r^q` with a real `q` in place of doubling,
+  the power form `|p_t(x, y)| t^(q/2) ≤ C e^(-c ρ(x, y)²/t)` (Mhaskar, arXiv:1612.02368,
+  Definition 1) gives the local Weyl bound of dimension `q` and the kernel bound
+  (`ContinuousSpectralBasis.PowerGaussianBound.localWeylBound`,
   `ContinuousSpectralBasis.PowerGaussianBound.kernelBound_of_measureReal_ball_le`). So the uniform
   `L_p` bounds of the multipliers, the Nikolskii property and the two descriptions of the Besov
   spaces hold under these hypotheses
@@ -403,7 +404,7 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | Coefficient characterisations of spectral schemes, `H^s = B^s_{2,2}` | ✅ | ✗ | `MeasureSpaces/Spectral/Blocks` |
 | Hilbert bases of eigenvectors of compact self-adjoint operators | ✅ | ✗ | `MeasureSpaces/Spectral/CompactEigenbasis` |
 | Compact dense embeddings: singular basis, eigenvalues of `J J†` and the singular value `1`, spectral scheme, Jackson and Bernstein, `(H, J(V))_{θ,q} = A^θ_q`, `A^s_2` by the singular values | ✅ | ✗ | `MeasureSpaces/Spectral/CompactEmbedding` |
-| Continuous spectral bases (hypothesis), none for the zero measure, `B^s_{2,2} = H^s`, local Weyl bound, Nikolskii for `0 < p ≤ 2`, Besov embeddings for `0 < p ≤ 2`, continuity of `H^s` for `s > D/2` | ✅ | ✗ | `MeasureSpaces/Spectral/ContinuousSpectralBasis`, `MeasureSpaces/Spectral/LocalWeyl` |
+| Continuous spectral bases (hypothesis), the empty index set for the zero measure, `B^s_{2,2} = H^s`, local Weyl bound, Nikolskii for `0 < p ≤ 2`, Besov embeddings for `0 < p ≤ 2`, continuity of `H^s` for `s > D/2` | ✅ | ✗ | `MeasureSpaces/Spectral/ContinuousSpectralBasis`, `MeasureSpaces/Spectral/LocalWeyl` |
 | Spectral multipliers of a continuous spectral basis on `L_p`, `1 ≤ p ≤ ∞`: coefficients, kernels, the kernel bound (hypothesis, a theorem under Gaussian heat-kernel bounds), uniform bounds by Schur's test, bounds on `L_2` by Parseval's identity, convergence of the cut-off multipliers, density of diffusion polynomials, uniqueness of coefficients | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralMultipliers` |
 | The Bessel potential of a continuous spectral basis on `L_p`, `1 ≤ p ≤ ∞`: dyadic partition of unity, the potential weight and its dyadic expansions, convergence under the kernel bound and for `p = 2`, coefficients, injectivity, range, the range `H^r` for `p = 2` without the kernel bound | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralBesselPotential` |
 | Jackson's and Bernstein's inequalities for diffusion polynomials in `L_p`, `1 ≤ p ≤ ∞`, under the kernel bound: the Sobolev space `J_r(L_p)`, Besov spaces as real interpolation spaces between `L_p` and `J_r(L_p)` for every fine index, `J_r(L_p) ⊆ B^r_{p,∞}` and `B^t_{p,q} ⊆ J_s(L_p)` for `s < t` | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralJacksonBernstein` |
@@ -412,7 +413,7 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | The heat semigroup of a continuous spectral basis: countable index sets, Parseval's identity in coefficients, diagonal operators, the heat semigroup and its semigroup law and adjoint, the heat form (bounded, holomorphic on `Re z > 0`), counting indices and sup norms under the local Weyl bound, the heat trace bound, the local Weyl bound from the heat trace on the diagonal, series of basis functions pointwise, in `C_b(M)` and in `L_2`, the heat kernel (Hermitian, measurable, real on the diagonal), its sections in `L_2` (coefficients, norm, time shift, pairing), the semigroup at real times as the integral operator of the kernel | ✅ | ✗ | `MeasureSpaces/Spectral/HeatSemigroup` |
 | Davies–Gaffney estimates and the tail bound of the heat kernel (hypotheses), Davies–Gaffney estimates at complex times, the semigroup applied to a section of the heat kernel on one shell, the `L_1` bound at complex times | ✅ | ✗ | `MeasureSpaces/Spectral/DaviesGaffney` |
 | The heat integral representation of the spectral multipliers, uniform bounds on bounded continuous functions, the kernel bound from the Davies–Gaffney estimate, the tail bound and the heat trace bound | ✅ | ✗ | `MeasureSpaces/Spectral/HeatIntegralRepresentation` |
-| Gaussian upper bounds of the heat kernel (hypothesis): the local Weyl bound from the diagonal, the one-sided bound, the tail bound and the Davies–Gaffney estimate by Schur's test, the kernel bound under doubling; Gaussian bounds for power volumes of real dimension without doubling; the theorems on diffusion polynomials under doubling and Gaussian bounds | ✅ | ✗ | `MeasureSpaces/Spectral/GaussianBound` |
+| Gaussian upper bounds of the heat kernel (hypothesis): the local Weyl bound from the diagonal, the one-sided bound, the tail bound and the Davies–Gaffney estimate by Schur's test, the kernel bound under doubling; power Gaussian bounds and the kernel bound for power volumes of real dimension; the theorems on diffusion polynomials under doubling and Gaussian bounds | ✅ | ✗ | `MeasureSpaces/Spectral/GaussianBound` |
 | Doubling measures on pseudo-metric spaces: volumes of dilated balls and of balls with other centres, positivity of balls, boundedness of the space and the volume lower bound for finite measures; integrals over shells, the Gaussian series, Gaussian integrals and their tails by the volume of one ball, from volume growth and under doubling | ✅ | ✗ | `MeasureSpaces/Metric/BallDoubling` |
 | Conditional expectations on `L_p`, filtration schemes (Haar), martingale-difference characterisation | ✅ | ✗ | `MeasureSpaces/Martingales/Filtration` |
 | The conditional expectation onto a countable partition as the average over the cells | ✅ | ✗ | `MeasureSpaces/Martingales/Partition` |

@@ -94,7 +94,8 @@ powers (`MeasureTheory.eLpNorm_rpow_eq`).
   Davies–Gaffney estimates of a heat semigroup from real to complex times.
 * **Damped Fourier inversion.** For a smooth compactly supported real `h`, `G(τ) = h(τ) e^τ` is a
   Schwartz function (`Rd.expMulSchwartz`), and `h(τ) = ∫ 𝓕G(ξ) e^(-(1 - 2πiξ) τ) dξ` with
-  Mathlib's normalisation of `𝓕` (`Rd.ofReal_eq_integral_fourier_expMul`); at `τ = 2σs`,
+  Mathlib's normalisation `𝓕G(ξ) = ∫ e^(-2πixξ) G(x) dx`
+  (`Rd.ofReal_eq_integral_fourier_expMul`); at `τ = 2σs`,
   `h(2σs) = ∫ 𝓕G(ξ) e^(-σs) e^(-w(ξ) s) dξ` with `w(ξ) = σ (1 - 4πiξ)`
   (`Rd.ofReal_two_mul_eq_integral_fourier_expMul`), and `‖𝓕G(ξ)‖ ‖1 - 4πiξ‖^n` is integrable
   for every `n` (`Rd.integrable_norm_fourier_expMul_mul_norm_pow`). This represents a spectral

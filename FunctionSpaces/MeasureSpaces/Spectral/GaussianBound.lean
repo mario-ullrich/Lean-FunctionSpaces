@@ -14,6 +14,10 @@ public import FunctionSpaces.MeasureSpaces.Metric.BallDoubling
 /-!
 # Gaussian bounds of the heat kernel give the kernel bound
 
+This file proves that a Gaussian upper bound of the heat kernel on a doubling space gives the
+kernel bound of the smooth spectral multipliers, and hence the theorems on diffusion polynomials
+in `L_p`. A second theorem replaces doubling by power volumes, as in Mhaskar's setting.
+
 Let `(e_i)` be a continuous spectral basis of `L_2(μ)` on a pseudo-metric space `M` with a finite
 Borel measure `μ`, with bounded continuous representatives `ẽ_i`, levels `λ(i)`, frequencies `ν_i`
 comparable to the levels (`ContinuousSpectralBasis.FrequencyBound`), and heat kernel
@@ -41,7 +45,7 @@ comparable to the levels (`ContinuousSpectralBasis.FrequencyBound`), and heat ke
   test (`MeasureTheory.eLpNorm_integral_mul_le_of_schur`) for the kernel
   `1_V(x) p_t(x, y) 1_U(y)` gives the Davies–Gaffney estimate
   (`ContinuousSpectralBasis.daviesGaffney_of_setLIntegral_compl_ball_le`).
-* **Power volumes without doubling** (`ContinuousSpectralBasis.PowerGaussianBound`, the
+* **Power volumes in place of doubling** (`ContinuousSpectralBasis.PowerGaussianBound`, the
   hypotheses of Mhaskar, arXiv:1612.02368, Definition 1, for a real dimension `q`):
   `|p_t(x, y)| t^(q/2) ≤ C e^(-c ρ²/t)` for `0 < t ≤ 1` gives the local Weyl bound of dimension
   `q` (`ContinuousSpectralBasis.PowerGaussianBound.localWeylBound`), and with
@@ -258,8 +262,8 @@ variable (ν) in
 
 `|p_t(x, y)| (μ(B(x, √t)) μ(B(y, √t)))^(1/2) ≤ C e^(-c ρ(x, y)²/t)`
 
-for all `x`, `y` (Coulhon–Kerkyacharian–Petrushev, (1.4), in multiplicative form). The times
-`t > 1` are not needed. The convergence on the diagonal makes the series of `p_t(x, y)` converge
+for all `x`, `y` (Coulhon–Kerkyacharian–Petrushev, (1.4), in multiplicative form). Only the times
+`0 < t ≤ 1` enter. The convergence on the diagonal makes the series of `p_t(x, y)` converge
 absolutely for all `x`, `y`, since `|ẽ_i(x) ẽ_i(y)| ≤ (|ẽ_i(x)|² + |ẽ_i(y)|²)/2`, so the bound
 concerns the sum of the series. A hypothesis on the basis and the frequencies. -/
 structure GaussianBound (C c : ℝ) : Prop where
@@ -511,7 +515,7 @@ theorem daviesGaffney (hG : B.GaussianBound ν C c) (hμ : μ.BallDoubling A) {c
 
 end GaussianBound
 
-/-! ### Power volumes without doubling -/
+/-! ### Power volumes in place of doubling -/
 
 variable (ν) in
 /-- The **Gaussian upper bound for power volumes** of dimension `q ∈ ℝ` with constants `C` and
@@ -522,8 +526,8 @@ variable (ν) in
 for all `x`, `y`, with `t^(q/2)` written as `(√t)^q`. As for
 `ContinuousSpectralBasis.GaussianBound`, the convergence on the diagonal makes the series of
 `p_t(x, y)` converge absolutely. With the
-volume bound `μ(B(x, r)) ≤ κ r^q` these are the hypotheses of Mhaskar, arXiv:1612.02368,
-Definition 1, (8) and (9), stated there for `q > 0`; no doubling is assumed. -/
+volume bound `μ(B(x, r)) ≤ κ r^q` in place of doubling, these are the hypotheses of Mhaskar,
+arXiv:1612.02368, Definition 1, (8) and (9), stated there for `q > 0`. -/
 structure PowerGaussianBound (q C c : ℝ) : Prop where
   /-- The Gaussian rate is positive. -/
   pos : 0 < c
@@ -549,7 +553,7 @@ theorem heatKernel_self_mul_sqrt_rpow_le (hP : B.PowerGaussianBound ν q C c) {t
   simpa using h
 
 /-- **The local Weyl bound of dimension `q`**: `∑_{λ(i) < n} |ẽ_i(x)|² ≤ e max(C, 0) c₀^q n^q`,
-without any volume hypothesis. At `t = (c₀ n)^(-2)` the diagonal bound gives
+from the power Gaussian bound on the diagonal alone. At `t = (c₀ n)^(-2)` the diagonal bound gives
 `∑_i e^(-t ν_i²) |ẽ_i(x)|² ≤ max(C, 0) (c₀ n)^q`
 (`ContinuousSpectralBasis.localWeylBound_of_tsum_le`, Mathlib's `Real.mul_rpow`). -/
 theorem localWeylBound (hP : B.PowerGaussianBound ν q C c) {c₀ : ℝ}
@@ -693,7 +697,7 @@ theorem daviesGaffney_of_measureReal_ball_le (hP : B.PowerGaussianBound ν q C c
 
 /-- **Power Gaussian bounds give the kernel bound**: if `μ(B(x, r)) ≤ κ r^q` for all `r > 0`,
 frequencies comparable to the levels and the power Gaussian bound of dimension `q` give the kernel
-bound, with no doubling hypothesis: the local Weyl bound of dimension `q`
+bound; the volume bound takes the place of doubling. The local Weyl bound of dimension `q`
 (`ContinuousSpectralBasis.PowerGaussianBound.localWeylBound`), the tail bound and the
 Davies–Gaffney estimate feed the core theorem
 (`ContinuousSpectralBasis.kernelBound_of_daviesGaffney_of_heatTailBound`). -/

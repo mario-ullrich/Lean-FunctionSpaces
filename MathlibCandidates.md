@@ -305,29 +305,30 @@ declarations.
   the tail over `ρ(x, y) ≥ R` (`MeasureTheory.lintegral_exp_neg_sq_dist_le_of_ball_le`,
   `MeasureTheory.setLIntegral_compl_ball_exp_neg_sq_dist_le_of_ball_le`), where
   `S(m, c) = ∑_j (j + 1)^m e^(-c j²) < ∞` (`summable_pow_mul_exp_neg_mul_sq`). Doubling of open
-  balls for all radii (`MeasureTheory.Measure.BallDoubling`), with polynomial doubling, the
-  comparison of balls with different centres, positive balls, a bounded space and the volume
-  lower bound `μ(B(x, r)) ≥ c₁ r^(log₂ A)` for a finite measure `μ ≠ 0` and `0 < r ≤ 1`
-  (`MeasureTheory.Measure.BallDoubling.measure_ball_mul_le`,
+  balls for all radii, `μ(B(x, 2r)) ≤ A μ(B(x, r))` (`MeasureTheory.Measure.BallDoubling`), gives
+  polynomial doubling, the comparison of balls with different centres, positive balls, a bounded
+  space and, for a finite measure `μ ≠ 0`, the volume lower bound `μ(B(x, r)) ≥ c₁ r^(log₂ A)` for
+  `0 < r ≤ 1` (`MeasureTheory.Measure.BallDoubling.measure_ball_mul_le`,
   `MeasureTheory.Measure.BallDoubling.measure_ball_le_of_dist`,
   `MeasureTheory.Measure.BallDoubling.isOpenPosMeasure_of_ne_zero`,
   `MeasureTheory.Measure.BallDoubling.exists_forall_dist_lt`,
   `MeasureTheory.Measure.BallDoubling.exists_mul_rpow_le_measureReal_ball`). Mathlib has
   `IsUnifLocDoublingMeasure` (closed balls of small radius) and no integrals over shells.
   `BallDoubling` has the statement and the field of the class `MeasureTheory.Measure.IsDoubling`
-  of the Carleson project, which marks it for Mathlib; an upstreaming goes through that class, an
-  instance argument in place of the explicit hypothesis, coordinated with the Carleson authors.
-  The shell integrals need no doubling and can go first, with the Gaussian series in `Real`.
+  of the Carleson project, which marks that class for Mathlib. Upstreaming goes through that
+  class, with an instance argument in place of the explicit hypothesis, coordinated with the
+  Carleson authors. The shell integrals hold for every measure and can go first, with the
+  Gaussian series in `Real`.
 * **Gaussian decay in the right half-plane**
   (`FunctionSpaces/Analysis/Complex/PhragmenLindelofGaussian.lean`): for `F` holomorphic and
   bounded by `B` on `Re z > 0` with `|F(t)| ≤ A e^(-γ/t)` for real `0 < t ≤ 1` and `γ ∈ ℝ`,
-  `|F(z)| ≤ B e^(-γ Re(1/z))` on the whole half-plane, with `B` in front and `A` gone
+  `|F(z)| ≤ B e^(-γ Re(1/z))` on the whole half-plane, a bound free of `A`
   (`Complex.norm_le_mul_exp_neg_re_inv`; Coulhon–Sikora, Proposition 2.2), and `0 < Re(1/z)` for
   `Re z > 0` (`Complex.re_inv_pos`). A corollary of Mathlib's
   `PhragmenLindelof.right_half_plane_of_bounded_on_real`, next to which it would stand in
   `Mathlib/Analysis/Complex/PhragmenLindelof.lean`; upstream it would take the decay on a segment
-  `(0, T]` and the namespace `PhragmenLindelof`. It is the tool that passes Davies–Gaffney
-  estimates of a heat semigroup from real to complex times.
+  `(0, T]` and the namespace `PhragmenLindelof`. It carries Davies–Gaffney estimates of a heat
+  semigroup from real to complex times.
 * **Products with `|v|^a`** (`FunctionSpaces/Analysis/PowerWeights.lean`): a `C^n` function
   `f : ℝ → ℝ` that vanishes on `(-δ, δ)`, `δ > 0`, times `|v|^a` is `C^n` for every real `a`
   (`contDiff_mul_abs_rpow`). Mathlib has the smoothness of `|v|^a` away from `0`
@@ -616,7 +617,7 @@ declarations.
   the finite form and the two-factor formulas `Summable.tsum_mul_tsum` and
   `tsum_mul_tsum_of_summable_norm`, but no `tsum` over function types `ι → κ`; the normed form
   would stand next to `tsum_mul_tsum_of_summable_norm` in
-  `Mathlib/Analysis/Normed/Ring/InfiniteSum.lean`, without the namespace `Rd`.
+  `Mathlib/Analysis/Normed/Ring/InfiniteSum.lean`, in the root namespace.
 * **The layer cake formula for `[0, ∞]`-valued functions**
   (`FunctionSpaces/Analysis/Lp/LayerCake.lean`): `∫ F^p dν = p ∫_0^∞ ν{F > t} t^(p-1) dt` for
   `p > 0`, every measure and every a.e. measurable `F : α → [0, ∞]`

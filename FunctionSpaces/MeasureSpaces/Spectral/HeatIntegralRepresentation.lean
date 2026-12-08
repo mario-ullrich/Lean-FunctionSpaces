@@ -11,6 +11,10 @@ public import FunctionSpaces.Analysis.Fourier.DampedFourierInversion
 /-!
 # The heat integral representation of spectral multipliers and the kernel bound
 
+This file writes a smooth spectral multiplier as an integral of the heat semigroup over complex
+times and deduces the kernel bound from the Davies–Gaffney estimate and the tail bound of the
+heat kernel.
+
 Let `(e_i)` be a continuous spectral basis of `L_2(μ)` with frequencies `ν` comparable to the
 levels, heat semigroup `e^(-zL)` and heat kernel `p_t(x, y)`
 (`FunctionSpaces.MeasureSpaces.Spectral.HeatSemigroup`). For a smooth compactly supported real
@@ -21,7 +25,7 @@ scale `k` put `σ = 4^(-k)/2` and `w(ξ) = σ (1 - 4πiξ)`, so that `Re w(ξ) =
 * **The representation** (`ContinuousSpectralBasis.multiplierBCF_toLp_apply_eq_integral`): for
   a bounded continuous `φ` and a point `x`,
 
-  `T_{h,k} φ(x) = ∫ 𝓕G(ξ) ⟨e^(-w(ξ)L) φ, p_σ(·, x)⟩ dξ`,
+  `T_{h,k} φ(x) = ∫ 𝓕G(ξ) ⟨p_σ(·, x), e^(-w(ξ)L) φ⟩ dξ`,
 
   with the heat form (`ContinuousSpectralBasis.heatForm`). The coefficients of `p_σ(·, x)` are
   `e^(-σν_i²) conj(ẽ_i(x))`, and the sum over `i` and the integral over `ξ` are exchanged by
@@ -157,7 +161,7 @@ real `h` with damped symbol `G` (`Rd.expMulSchwartz`), frequencies comparable to
 scale `k`, `σ = 4^(-k)/2` with the heat trace bound at `σ`, a bounded continuous `φ` and a point
 `x`,
 
-`T_{h,k} φ(x) = ∫ 𝓕G(ξ) ⟨e^(-σ(1 - 4πiξ) L) φ, p_σ(·, x)⟩ dξ`.
+`T_{h,k} φ(x) = ∫ 𝓕G(ξ) ⟨p_σ(·, x), e^(-σ(1 - 4πiξ) L) φ⟩ dξ`.
 
 Both sides are `∑_i h(ν_i²/4^k) ⟨ẽ_i, φ⟩ ẽ_i(x)`: term by term by
 `ContinuousSpectralBasis.integral_fourier_expMul_mul_cexp`, and the sum and the integral are
@@ -213,8 +217,8 @@ variable {ι : Type*} {μ : Measure M} [IsFiniteMeasure μ] {B : ContinuousSpect
 variable {ν : ι → ℝ} {c : ℝ} {h : ℝ → ℝ} {n : ℕ} {C₁ c₁ C₂ c₂ : ℝ}
 
 /-- **The heat form against a bounded continuous function**: if `Re z ≥ 0` and
-`∫ |e^(-conj(z) L) g| dμ ≤ A`, then `|⟨e^(-zL) φ, g⟩| ≤ ‖φ‖_∞ A`. The heat form is
-`⟨g, e^(-zL) φ⟩ = ⟨e^(-conj(z) L) g, φ⟩` (`ContinuousSpectralBasis.inner_heatSemigroup`,
+`∫ |e^(-conj(z) L) g| dμ ≤ A`, then `|⟨g, e^(-zL) φ⟩| ≤ ‖φ‖_∞ A`. The heat form
+`⟨g, e^(-zL) φ⟩` equals `⟨e^(-conj(z) L) g, φ⟩` (`ContinuousSpectralBasis.inner_heatSemigroup`,
 `ContinuousSpectralBasis.adjoint_heatSemigroup`), and
 `BoundedContinuousFunction.norm_inner_toLp_le_of_lintegral_le` applies. -/
 theorem norm_heatForm_toLp_le {z : ℂ} (hz : 0 ≤ z.re) (hz' : 0 ≤ (conj z).re) (φ : M →ᵇ ℂ)

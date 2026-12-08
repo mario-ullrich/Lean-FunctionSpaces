@@ -31,12 +31,13 @@ heat-kernel bounds give the kernel bound (`FunctionSpaces.MeasureSpaces.Spectral
 * **The Gaussian bound** (`Torus.gaussianBound_fourierEigenbasis`):
   `|p_t(x, y)| (μ(B(x, √t)) μ(B(y, √t)))^(1/2) ≤ (10√π)^d e^(-π² ρ(x, y)²/t)`, since
   `μ(B(x, √t)) ≤ 2^d t^(d/2)`.
-* **The check** (`Torus.kernelBound_fourierEigenbasis_of_gaussianBound`): the kernel bound of the
-  Fourier basis follows from the Gaussian bound and doubling
-  (`ContinuousSpectralBasis.GaussianBound.kernelBound`), and from the power Gaussian bound and
-  the volume bound without doubling (`Torus.kernelBound_fourierEigenbasis_of_powerGaussianBound`).
-  The direct proof `Torus.kernelBound_fourierEigenbasis` gives it with the explicit constant
-  `‖𝓕⁻¹[h(|·|²)]‖_{L_1(ℝ^d)}`.
+* **The kernel bound from the general theorems**
+  (`Torus.kernelBound_fourierEigenbasis_of_gaussianBound`): the kernel bound of the Fourier basis
+  follows from the Gaussian bound and doubling
+  (`ContinuousSpectralBasis.GaussianBound.kernelBound`), and from the power Gaussian bound and the
+  volume bound (`Torus.kernelBound_fourierEigenbasis_of_powerGaussianBound`). This checks the
+  general theorems against the direct proof `Torus.kernelBound_fourierEigenbasis`, which gives the
+  explicit constant `‖𝓕⁻¹[h(|·|²)]‖_{L_1(ℝ^d)}`.
 -/
 
 @[expose] public section
@@ -154,8 +155,8 @@ theorem kernelBound_fourierEigenbasis_of_gaussianBound :
 /-- **The kernel bound of the Fourier basis from the power Gaussian bound**: the power Gaussian
 bound (`Torus.powerGaussianBound_fourierEigenbasis`), the volume bound `μ(B(x, r)) ≤ 2^d r^d`
 (`Torus.measureReal_ball_le_two_pow_mul_pow`) and the frequency bound give the kernel bound by
-`ContinuousSpectralBasis.PowerGaussianBound.kernelBound_of_measureReal_ball_le`, without
-doubling. -/
+`ContinuousSpectralBasis.PowerGaussianBound.kernelBound_of_measureReal_ball_le`, the route with
+the volume bound in place of doubling. -/
 theorem kernelBound_fourierEigenbasis_of_powerGaussianBound :
     (fourierEigenbasis d).KernelBound (fun m => ‖latticeVec m‖) :=
   powerGaussianBound_fourierEigenbasis.kernelBound_of_measureReal_ball_le

@@ -13,6 +13,10 @@ public import FunctionSpaces.MeasureSpaces.Metric.BallDoubling
 /-!
 # Davies–Gaffney estimates and the tail bound of the heat kernel
 
+This file passes the Davies–Gaffney estimate of the heat semigroup to complex times and combines
+it with the tail bound of the heat kernel into an `L_1` bound of `e^(-wL) p_σ(·, x)` for
+`Re w = σ ∈ (0, 1]`.
+
 Let `(e_i)` be a continuous spectral basis of `L_2(μ)` on a pseudo-metric space `M`, with
 frequencies `ν`, heat semigroup `e^(-tL)` (`ContinuousSpectralBasis.heatSemigroup`) and heat
 kernel `p_t(x, y)` (`ContinuousSpectralBasis.heatKernel`). Two estimates in `L_2` form are the
@@ -20,10 +24,11 @@ interface between the geometric hypotheses (doubling and Gaussian upper bounds o
 and the analytic core that proves the kernel bound of the smooth spectral multipliers:
 
 * **the Davies–Gaffney estimate** (`ContinuousSpectralBasis.DaviesGaffney`): for `0 < t ≤ 1`,
-  `f_1`, `f_2 ∈ L_2` vanishing outside sets `U_1`, `U_2` at distance at least `r`,
-  `|⟨e^(-tL) f_1, f_2⟩| ≤ C e^(-c r²/t) ‖f_1‖ ‖f_2‖`;
-* **the tail bound** (`ContinuousSpectralBasis.HeatTailBound`): for `0 < t ≤ 1`, `r ≥ 0` and
-  `γ ≥ 1`, `μ(B(x, γ √t)) ∫_{ρ(x, a) ≥ r} |p_t(a, x)|² dμ(a) ≤ C γ^n e^(-c r²/t)`.
+  measurable sets `U`, `V` at distance at least `r ≥ 0` and `f`, `g ∈ L_2`,
+  `|⟨1_V g, e^(-tL) 1_U f⟩| ≤ C e^(-c r²/t) ‖f‖ ‖g‖`;
+* **the tail bound** (`ContinuousSpectralBasis.HeatTailBound`): for `0 < t ≤ 1`, every point `x`,
+  `r ≥ 0` and `γ ≥ 1`, `μ(B(x, γ √t)) ‖1_{B(x, r)ᶜ} p_t(·, x)‖_2² ≤ C γ^n e^(-c r²/t)`, where
+  `‖1_{B(x, r)ᶜ} p_t(·, x)‖_2² = ∫_{ρ(x, a) ≥ r} |p_t(a, x)|² dμ(a)` under the heat trace bound.
 
 Both follow from a Gaussian upper bound of the heat kernel on a doubling space
 (Coulhon–Kerkyacharian–Petrushev, J. Fourier Anal. Appl. 18 (2012), Section 2; Coulhon–Sikora,
@@ -31,7 +36,7 @@ Proc. Lond. Math. Soc. 96 (2008), Section 3). From them:
 
 * **Davies–Gaffney in complex time**
   (`ContinuousSpectralBasis.DaviesGaffney.norm_heatForm_le_exp`): for `Re z > 0`,
-  `|⟨e^(-zL) f_1, f_2⟩| ≤ e^(-c r² Re(1/z)) ‖f_1‖ ‖f_2‖`, with no constant in front, by the
+  `|⟨1_V g, e^(-zL) 1_U f⟩| ≤ e^(-c r² Re(1/z)) ‖f‖ ‖g‖`, with the constant `1`, by the
   Phragmén–Lindelöf principle with Gaussian decay (`Complex.norm_le_mul_exp_neg_re_inv`,
   Coulhon–Sikora, Proposition 2.2).
 * **One shell** (`ContinuousSpectralBasis.norm_indicatorLp_heatSemigroup_heatSection_le`): for
@@ -45,7 +50,8 @@ Proc. Lond. Math. Soc. 96 (2008), Section 3). From them:
   `∫ |e^(-wL) p_σ(·, x)| dμ ≤ K (|w|/σ)^n` for `0 < σ ≤ 1`, `Re w = σ` and every `x`, by the
   Cauchy–Schwarz inequality on each shell and the summation of the Gaussian factors.
 
-No doubling hypothesis enters here: the volumes of the balls sit inside the tail bound.
+The two estimates are the only hypotheses of this file; the volumes of the balls enter through
+the tail bound.
 -/
 
 @[expose] public section
@@ -86,7 +92,7 @@ variable {ι : Type*} {μ : Measure M} [IsFiniteMeasure μ] (B : ContinuousSpect
 measurable sets `U`, `V` at distance at least `r ≥ 0` (every `a ∈ U` and `b ∈ V` have
 `r ≤ ρ(a, b)`), and `f`, `g ∈ L_2(μ)`,
 
-`|⟨e^(-tL) 1_U f, 1_V g⟩| ≤ C e^(-c r²/t) ‖f‖ ‖g‖`,
+`|⟨1_V g, e^(-tL) 1_U f⟩| ≤ C e^(-c r²/t) ‖f‖ ‖g‖`,
 
 written with the heat form (`ContinuousSpectralBasis.heatForm`) and the multiplication by an
 indicator (`Rd.indicatorLp`). A hypothesis on the basis and the frequencies; it follows from a
@@ -96,7 +102,7 @@ Dirichlet form by the argument of Davies and Gaffney (Coulhon–Sikora, (3.2), w
 structure DaviesGaffney (ν : ι → ℝ) (C c : ℝ) : Prop where
   /-- The Gaussian rate is positive. -/
   pos : 0 < c
-  /-- `|⟨e^(-tL) 1_U f, 1_V g⟩| ≤ C e^(-c r²/t) ‖f‖ ‖g‖` for `0 < t ≤ 1` and sets `U`, `V` at
+  /-- `|⟨1_V g, e^(-tL) 1_U f⟩| ≤ C e^(-c r²/t) ‖f‖ ‖g‖` for `0 < t ≤ 1` and sets `U`, `V` at
   distance at least `r ≥ 0`. -/
   le : ∀ t : ℝ, 0 < t → t ≤ 1 → ∀ {U V : Set M} (hU : MeasurableSet U) (hV : MeasurableSet V)
     (r : ℝ), 0 ≤ r → (∀ a ∈ U, ∀ b ∈ V, r ≤ dist a b) → ∀ f g : Lp ℂ 2 μ,
@@ -134,9 +140,9 @@ variable {B} {ν : ι → ℝ} {n : ℕ} {C c C₁ c₁ C₂ c₂ : ℝ}
 constants `C`, `c`, for `Re z > 0`, measurable sets `U`, `V` at distance at least `r ≥ 0` and
 `f`, `g ∈ L_2`,
 
-`|⟨e^(-zL) 1_U f, 1_V g⟩| ≤ e^(-c r² Re(1/z)) ‖f‖ ‖g‖`,
+`|⟨1_V g, e^(-zL) 1_U f⟩| ≤ e^(-c r² Re(1/z)) ‖f‖ ‖g‖`,
 
-with no constant in front. The heat form is holomorphic in `Re z > 0` and bounded by `‖f‖ ‖g‖`
+with the constant `1`. The heat form is holomorphic in `Re z > 0` and bounded by `‖f‖ ‖g‖`
 (`ContinuousSpectralBasis.differentiableOn_heatForm`, `ContinuousSpectralBasis.norm_heatForm_le`),
 and decays like `C ‖f‖ ‖g‖ e^(-c r²/t)` at real times `0 < t ≤ 1`; the Phragmén–Lindelöf
 principle with Gaussian decay (`Complex.norm_le_mul_exp_neg_re_inv`, with `γ = c r²`) applies

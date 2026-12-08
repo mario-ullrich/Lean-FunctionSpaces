@@ -48,7 +48,8 @@ theorem contDiff_expMul (hs : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) h) 
     ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) fun τ : ℝ => (h τ : ℂ) * cexp τ :=
   (ofRealCLM.contDiff.comp hs).mul (Complex.contDiff_exp.comp ofRealCLM.contDiff)
 
-/-- `τ ↦ h(τ) e^τ` has compact support if `h` has: it vanishes wherever `h` does. -/
+/-- `τ ↦ h(τ) e^τ` has compact support if `h` has: it vanishes wherever `h` does (Mathlib's
+`HasCompactSupport.comp_left`, `HasCompactSupport.mul_right`). -/
 theorem hasCompactSupport_expMul (hh : HasCompactSupport h) :
     HasCompactSupport fun τ : ℝ => (h τ : ℂ) * cexp τ :=
   (hh.comp_left (g := ((↑) : ℝ → ℂ)) ofReal_zero).mul_right (f' := fun τ : ℝ => cexp τ)
@@ -131,7 +132,8 @@ theorem integrable_fourier_expMul_mul_pow (hs : ContDiff ℝ ((⊤ : ℕ∞) : W
   exact integrable_finsetSum _ fun k _ =>
     ((𝓕 (expMulSchwartz hs hh)).integrable_pow_mul volume k).const_mul _
 
-/-- `‖1 - 4πiξ‖ ≤ 4π (1 + |ξ|)` for real `ξ`, since `1 ≤ 4π`. -/
+/-- `‖1 - 4πiξ‖ ≤ 4π (1 + |ξ|)` for real `ξ`, by the triangle inequality (Mathlib's
+`norm_sub_le`) and `1 ≤ 4π` (`Real.two_le_pi`). -/
 theorem norm_one_sub_four_pi_mul_I_le (ξ : ℝ) :
     ‖(1 : ℂ) - 4 * π * ξ * I‖ ≤ 4 * π * (1 + |ξ|) := by
   calc ‖(1 : ℂ) - 4 * π * ξ * I‖ ≤ ‖(1 : ℂ)‖ + ‖(4 * π * ξ * I : ℂ)‖ := norm_sub_le _ _

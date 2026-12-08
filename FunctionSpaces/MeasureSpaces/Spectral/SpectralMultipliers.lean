@@ -55,9 +55,9 @@ For `h` with compact support and frequencies comparable to the levels the sum is
   comparable to the levels it is a theorem on a doubling space whose heat kernel satisfies a
   Gaussian upper bound for `0 < t ≤ 1` (`ContinuousSpectralBasis.GaussianBound.kernelBound`;
   Coulhon–Kerkyacharian–Petrushev, J. Fourier Anal. Appl. 18 (2012), Theorem 3.4 with the
-  estimate (2.10)), and under the power volumes and power Gaussian bounds of Mhaskar,
-  arXiv:1612.02368, Definition 1, without doubling
-  (`ContinuousSpectralBasis.PowerGaussianBound.kernelBound_of_measureReal_ball_le`). The Fourier
+  estimate (2.10)), and under Mhaskar's power volumes and power Gaussian bound, which take the
+  place of doubling and the Gaussian bound (arXiv:1612.02368, Definition 1;
+  `ContinuousSpectralBasis.PowerGaussianBound.kernelBound_of_measureReal_ball_le`). The Fourier
   basis of the torus satisfies it (`Torus.kernelBound_fourierEigenbasis`,
   `Torus.kernelBound_fourierEigenbasis_of_gaussianBound`). Mhaskar also states the localisation
   as Theorem 6, proved by Maggioni and Mhaskar, Appl. Comput. Harmon. Anal. 24 (2008), under
@@ -570,7 +570,7 @@ take it as an assumption. For frequencies comparable to the levels it is a theor
 geometric settings: on a pseudo-metric space with a doubling measure whose heat kernel satisfies
 a Gaussian upper bound for `0 < t ≤ 1` (`ContinuousSpectralBasis.GaussianBound.kernelBound`;
 Coulhon–Kerkyacharian–Petrushev, J. Fourier Anal. Appl. 18 (2012), Theorem 3.4 with the
-estimate (2.10)), and, with no doubling, for power volumes `μ(B(x, r)) ≤ C_V r^q` and
+estimate (2.10)), and for power volumes `μ(B(x, r)) ≤ C_V r^q` in place of doubling, with
 `|p_t(x, y)| t^(q/2) ≤ C e^(-c ρ(x, y)²/t)` for `0 < t ≤ 1`
 (`ContinuousSpectralBasis.PowerGaussianBound.kernelBound_of_measureReal_ball_le`; the
 hypotheses of Mhaskar, arXiv:1612.02368, Definition 1). The Fourier basis of the torus satisfies

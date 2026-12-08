@@ -13,9 +13,16 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 /-!
 # The heat semigroup and the heat kernel of a continuous spectral basis
 
+This file defines the heat semigroup and the heat kernel of a continuous spectral basis and
+proves their basic properties: the semigroup law, holomorphy in the time, summability of the
+kernel series under the local Weyl bound, and the heat semigroup at real times as the integral
+operator of the heat kernel.
+
 Let `(e_i)` be a continuous spectral basis of `L_2(μ)` (`ContinuousSpectralBasis`), with bounded
-continuous representatives `ẽ_i` and levels `λ(i)`, and let `ν : I → ℝ` be frequencies. The
-operator `L` with `L e_i = ν_i² e_i` generates the **heat semigroup**
+continuous representatives `ẽ_i` and levels `λ(i)`, and let `ν : I → ℝ` be frequencies. Inner
+products `⟨f, g⟩ = ∫ conj(f) g dμ` are conjugate-linear in the first argument, as in Mathlib, so
+`⟨e_i, f⟩` is the `i`-th coefficient of `f`. The operator `L` with `L e_i = ν_i² e_i` generates
+the **heat semigroup**
 
 `e^(-zL) f = ∑_i e^(-z ν_i²) ⟨e_i, f⟩ e_i`   for `Re z ≥ 0`,
 
@@ -23,14 +30,13 @@ a diagonal operator in the basis (`SpectralScheme.diagOp`) of norm at most `1`
 (`ContinuousSpectralBasis.heatSemigroup`). Its **heat kernel**
 is `p_t(x, y) = ∑_i e^(-t ν_i²) ẽ_i(x) conj(ẽ_i(y))` (`ContinuousSpectralBasis.heatKernel`).
 
-* **The heat form** `⟨e^(-zL) f, g⟩ = ∑_i e^(-z ν_i²) ⟨e_i, f⟩ conj(⟨e_i, g⟩)`
-  (`ContinuousSpectralBasis.heatForm`) is a total function of `z`, equal to Lean's inner product
-  `⟪g, e^(-zL) f⟫`, which is conjugate-linear in the first argument
-  (`ContinuousSpectralBasis.inner_heatSemigroup`), bounded by
-  `‖f‖ ‖g‖` for `Re z ≥ 0` (`ContinuousSpectralBasis.norm_heatForm_le`) and holomorphic on
-  `Re z > 0` (`ContinuousSpectralBasis.differentiableOn_heatForm`, from Mathlib's
-  `Complex.differentiableOn_tsum_of_summable_norm`). It is the function to which the
-  Phragmén–Lindelöf principle with Gaussian decay (`Complex.norm_le_mul_exp_neg_re_inv`) applies.
+* **The heat form** `⟨g, e^(-zL) f⟩ = ∑_i e^(-z ν_i²) ⟨e_i, f⟩ conj(⟨e_i, g⟩)`
+  (`ContinuousSpectralBasis.heatForm`, `ContinuousSpectralBasis.inner_heatSemigroup`) is defined
+  for every `z ∈ ℂ`. It is bounded by `‖f‖ ‖g‖` for `Re z ≥ 0`
+  (`ContinuousSpectralBasis.norm_heatForm_le`) and holomorphic on `Re z > 0`
+  (`ContinuousSpectralBasis.differentiableOn_heatForm`, from Mathlib's
+  `Complex.differentiableOn_tsum_of_summable_norm`), so the Phragmén–Lindelöf principle with
+  Gaussian decay (`Complex.norm_le_mul_exp_neg_re_inv`) applies to it.
 * **Counting** under the local Weyl bound `∑_{λ(i) < n} |ẽ_i(x)|² ≤ C n^D`: there are at most
   `C n^D μ(M)` indices of level `< n` (`ContinuousSpectralBasis.card_spectralLevelSet_le`), and
   `‖ẽ_i‖_∞² ≤ C (λ(i) + 1)^D` (`ContinuousSpectralBasis.norm_basisFun_sq_le`). With frequencies
@@ -56,7 +62,7 @@ is `p_t(x, y) = ∑_i e^(-t ν_i²) ẽ_i(x) conj(ẽ_i(y))` (`ContinuousSpectra
   section `p_t(·, x)` is an element of `L_2` (`ContinuousSpectralBasis.heatSection`) with
   `‖p_t(·, x)‖_2² = p_{2t}(x, x)` (`ContinuousSpectralBasis.ofReal_norm_sq_heatSection`),
   `e^(-sL) p_t(·, x) = p_{s+t}(·, x)` (`ContinuousSpectralBasis.heatSemigroup_heatSection`) and
-  `⟪p_t(·, x), f⟫ = ∫ p_t(x, y) f(y) dμ(y)`
+  `⟨p_t(·, x), f⟩ = ∫ p_t(x, y) f(y) dμ(y)`
   (`ContinuousSpectralBasis.inner_heatSection_eq_integral`). At a real time `t ≥ 0` with the heat
   trace bound the heat semigroup is the integral operator of its kernel:
   `e^(-tL) f(x) = ∫ p_t(x, y) f(y) dμ(y)` for almost every `x`
@@ -64,8 +70,8 @@ is `p_t(x, y) = ∑_i e^(-t ν_i²) ẽ_i(x) conj(ẽ_i(y))` (`ContinuousSpectra
 
 The heat semigroup and its kernel are the objects of Coulhon–Sikora (Proc. Lond. Math. Soc. 96
 (2008)) and Coulhon–Kerkyacharian–Petrushev (J. Fourier Anal. Appl. 18 (2012), Section 1.1),
-here for the diagonal operator of a continuous spectral basis, where no unbounded-operator theory
-is needed.
+here for the diagonal operator of a continuous spectral basis, defined coefficient by
+coefficient.
 -/
 
 @[expose] public section
@@ -246,17 +252,16 @@ theorem adjoint_heatSemigroup {z : ℂ} (hz : 0 ≤ z.re) (hz' : 0 ≤ (conj z).
   ring
 
 variable (ν) in
-/-- The **heat form** `∑_i e^(-z ν_i²) ⟨e_i, f⟩ conj(⟨e_i, g⟩)`, the pairing `⟨e^(-zL) f, g⟩`
-(linear in `f`, conjugate-linear in `g`; in Lean's convention it is `⟪g, e^(-zL) f⟫`,
-`ContinuousSpectralBasis.inner_heatSemigroup`). It is a total function of `z ∈ ℂ`; the series
-converges for `Re z ≥ 0`. -/
+/-- The **heat form** `∑_i e^(-z ν_i²) ⟨e_i, f⟩ conj(⟨e_i, g⟩)`, the pairing `⟨g, e^(-zL) f⟩`
+for `Re z ≥ 0` (`ContinuousSpectralBasis.inner_heatSemigroup`); it is linear in `f` and
+conjugate-linear in `g`. It is defined for every `z ∈ ℂ`; the series converges for
+`Re z ≥ 0`. -/
 noncomputable def heatForm (z : ℂ) (f g : Lp ℂ 2 μ) : ℂ :=
   ∑' i, Complex.exp (-z * (ν i : ℂ) ^ 2) * B.basis.repr f i * conj (B.basis.repr g i)
 
 variable (ν) in
-/-- **The heat form is the inner product with the semigroup**: Lean's `⟪g, e^(-zL) f⟫`,
-conjugate-linear in `g`, is the heat form of `f` and `g`, by Parseval's identity
-(`SpectralScheme.inner_eq_tsum_repr`). -/
+/-- **The heat form is the inner product with the semigroup**: `⟨g, e^(-zL) f⟩` is the heat form
+of `f` and `g` for `Re z ≥ 0`, by Parseval's identity (`SpectralScheme.inner_eq_tsum_repr`). -/
 theorem inner_heatSemigroup {z : ℂ} (hz : 0 ≤ z.re) (f g : Lp ℂ 2 μ) :
     ⟪g, B.heatSemigroup ν z hz f⟫_ℂ = B.heatForm ν z f g := by
   rw [B.inner_eq_tsum_repr, heatForm]
@@ -265,8 +270,8 @@ theorem inner_heatSemigroup {z : ℂ} (hz : 0 ≤ z.re) (f g : Lp ℂ 2 μ) :
   ring
 
 variable (ν) in
-/-- **The heat form is bounded**: `|⟨e^(-zL) f, g⟩| ≤ ‖f‖ ‖g‖` for `Re z ≥ 0`, by the
-Cauchy–Schwarz inequality and `‖e^(-zL)‖ ≤ 1`. -/
+/-- **The heat form is bounded**: `|⟨g, e^(-zL) f⟩| ≤ ‖f‖ ‖g‖` for `Re z ≥ 0`, by the
+Cauchy–Schwarz inequality (Mathlib's `norm_inner_le_norm`) and `‖e^(-zL)‖ ≤ 1`. -/
 theorem norm_heatForm_le {z : ℂ} (hz : 0 ≤ z.re) (f g : Lp ℂ 2 μ) :
     ‖B.heatForm ν z f g‖ ≤ ‖f‖ * ‖g‖ := by
   rw [← B.inner_heatSemigroup ν hz]
@@ -694,10 +699,9 @@ theorem heatSemigroup_heatSection {t s : ℝ}
   rw [B.repr_heatSemigroup ν hz, B.repr_heatSection hs x i, B.repr_heatSection hst x i,
     cexp_neg_ofReal_mul_sq, ← mul_assoc, ← Complex.ofReal_mul, hexp]
 
-/-- **Pairing with the section**: `⟪p_t(·, x), f⟫ = ∫ p_t(x, y) f(y) dμ(y)` for `f ∈ L_2`, with
-Lean's inner product, conjugate-linear in the first argument, since
-`conj(p_t(y, x)) = p_t(x, y)` (`ContinuousSpectralBasis.heatKernel_swap`, Mathlib's
-`MeasureTheory.L2.inner_def`). -/
+/-- **Pairing with the section**: `⟨p_t(·, x), f⟩ = ∫ p_t(x, y) f(y) dμ(y)` for `f ∈ L_2`, since
+the inner product conjugates its first argument and `conj(p_t(y, x)) = p_t(x, y)`
+(`ContinuousSpectralBasis.heatKernel_swap`, Mathlib's `MeasureTheory.L2.inner_def`). -/
 theorem inner_heatSection_eq_integral {t : ℝ}
     (hs : Summable fun i => Real.exp (-t * ν i ^ 2) * ‖B.basisFun i‖ ^ 2) (x : M)
     (f : Lp ℂ 2 μ) :
@@ -729,10 +733,10 @@ theorem summable_heatSemigroup_coeff {t : ℝ} (ht : 0 ≤ t)
 
 /-- **The heat semigroup is the integral operator of the heat kernel** at real times `t ≥ 0`
 under the heat trace bound at `t`: `e^(-tL) f(x) = ∫ p_t(x, y) f(y) dμ(y)` for almost every `x`.
-Both sides have the coefficients `e^(-t ν_i²) ⟨e_i, f⟩`: the left side is the class of the
-bounded continuous function `∑_i e^(-t ν_i²) ⟨e_i, f⟩ ẽ_i`
-(`ContinuousSpectralBasis.toLp_tsum_smul_basisFun`), and its value at `x` is
-`⟪p_t(·, x), f⟫` by Parseval's identity
+The left side is the class of the bounded continuous function `∑_i e^(-t ν_i²) ⟨e_i, f⟩ ẽ_i`,
+since both have the coefficients `e^(-t ν_i²) ⟨e_i, f⟩`
+(`ContinuousSpectralBasis.repr_toLp_tsum_smul_basisFun`). Its value at `x` is `⟨p_t(·, x), f⟩` by
+Parseval's identity, and this pairing is the integral
 (`ContinuousSpectralBasis.inner_heatSection_eq_integral`). -/
 theorem heatSemigroup_apply_ae {t : ℝ}
     (hs : Summable fun i => Real.exp (-t * ν i ^ 2) * ‖B.basisFun i‖ ^ 2)

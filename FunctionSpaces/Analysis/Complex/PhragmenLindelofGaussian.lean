@@ -34,7 +34,8 @@ half-plane (`PhragmenLindelof.right_half_plane_of_bounded_on_real`) gives `|g_ε
 **The length scale of a complex time.** For `Re w > 0` the radius `R = |w|/√(Re w)` turns the
 decay rate into a square: `(ρ R)² Re(1/w) = ρ²` (`Complex.mul_norm_div_sqrt_re_sq_mul_re_inv`),
 and `ρ² ≤ (ρ R)²/Re w` (`Complex.sq_le_mul_norm_div_sqrt_re_sq_div_re`), since
-`|w| ≥ Re w`. These choose the shells around a point at which the decay is used.
+`|w| ≥ Re w`. The radius `R` is the width of the shells around a point in the `L_1` bound of the
+heat semigroup at the complex time `w`.
 -/
 
 @[expose] public section

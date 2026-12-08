@@ -16,6 +16,10 @@ public import Mathlib.MeasureTheory.Measure.Real
 /-!
 # Doubling measures and Gaussian integrals over shells
 
+This file proves the volume estimates of doubling measures on a pseudo-metric space and bounds
+Gaussian integrals `∫ e^(-c ρ(x, y)²/r²) dμ(y)` by the volume of one ball. These are the
+measure-theoretic ingredients of the Gaussian heat-kernel bounds.
+
 Let `X` be a pseudo-metric space with a measure `μ` for which open balls are measurable. The
 measure is **doubling** with constant `A` (`MeasureTheory.Measure.BallDoubling μ A`) if
 
@@ -23,8 +27,8 @@ measure is **doubling** with constant `A` (`MeasureTheory.Measure.BallDoubling �
 
 with `B(x, r)` the open ball. This is the hypothesis (D) of the heat-kernel bounds; it is the
 class `MeasureTheory.Measure.IsDoubling` of the Carleson project (`fpvandoorn/carleson`), with
-the same field `measure_ball_two_le_same`. Mathlib's `IsUnifLocDoublingMeasure` only controls
-closed balls of small radius, which is not enough for the shells below.
+the same field `measure_ball_two_le_same`. Mathlib's `IsUnifLocDoublingMeasure` controls closed
+balls of small radius; the shells below need balls of every radius.
 
 ## Main results
 
@@ -65,8 +69,8 @@ closed balls of small radius, which is not enough for the shells below.
   (`MeasureTheory.Measure.BallDoubling.measure_ball_nat_succ_mul_le`), which gives
   `MeasureTheory.Measure.BallDoubling.lintegral_exp_neg_sq_dist_le` and
   `MeasureTheory.Measure.BallDoubling.setLIntegral_compl_ball_exp_neg_sq_dist_le`. The versions
-  with the volume growth hypothesis alone also serve power volumes `μ(B(x, r)) ≤ κ r^q` without
-  doubling. In multiplicative form: if `F(y) V ≤ a e^(-b ρ(x, y)²/s²)` for a volume
+  with the volume growth hypothesis alone also serve power volumes `μ(B(x, r)) ≤ κ r^q` in place
+  of doubling. In multiplicative form: if `F(y) V ≤ a e^(-b ρ(x, y)²/s²)` for a volume
   `0 < V < ∞` and `μ(B(x, (j + 1) s)) ≤ K V (j + 1)^m`, then the integral of `F` over
   `ρ(x, y) ≥ r` is at most `a e^(-b' r²/s²) S(m, b - b') K` for `0 ≤ b' < b`
   (`MeasureTheory.setLIntegral_compl_ball_le_of_mul_le_exp`), with `V` the volume of a ball or a
@@ -187,8 +191,8 @@ section Shells
 variable [OpensMeasurableSpace X]
 
 /-- **Integrals over shells.** Let `R > 0` and let `f(y) ≤ b_j` whenever
-`j R ≤ ρ(x, y) < (j + 1) R`. Then `∫ f dμ ≤ ∑_j b_j μ(B(x, (j + 1) R))`. No hypothesis on `μ` is
-needed. The proof bounds `f(y)` by the term `j = ⌊ρ(x, y)/R⌋` of
+`j R ≤ ρ(x, y) < (j + 1) R`. Then `∫ f dμ ≤ ∑_j b_j μ(B(x, (j + 1) R))`, for every measure `μ`.
+The proof bounds `f(y)` by the term `j = ⌊ρ(x, y)/R⌋` of
 `∑_j b_j 1_{B(x, (j + 1) R)}(y)` and integrates term by term (`MeasureTheory.lintegral_tsum`,
 `MeasureTheory.lintegral_indicator_const`). -/
 theorem lintegral_le_tsum_mul_measure_ball (μ : Measure X) (x : X) {R : ℝ} (hR : 0 < R)
@@ -224,8 +228,8 @@ theorem lintegral_antitone_dist_le_tsum (μ : Measure X) (x : X) {R : ℝ} (hR :
 /-- **Gaussian integral from volume growth.** Let `r > 0`, `c > 0`, and let the balls around `x`
 grow at most polynomially, `μ(B(x, (j + 1) r)) ≤ W (j + 1)^m` for all `j ∈ ℕ`. Then
 `∫ e^(-c ρ(x, y)²/r²) dμ(y) ≤ S W` with `S = ∑_j (j + 1)^m e^(-c j²)`, which depends only on
-`m` and `c` (finite by `summable_pow_mul_exp_neg_mul_sq`). No doubling is needed; the proof is
-`MeasureTheory.lintegral_le_tsum_mul_measure_ball` with `b_j = e^(-c j²)` and
+`m` and `c` (finite by `summable_pow_mul_exp_neg_mul_sq`). The volume growth replaces doubling;
+the proof is `MeasureTheory.lintegral_le_tsum_mul_measure_ball` with `b_j = e^(-c j²)` and
 `ENNReal.ofReal_tsum_of_nonneg`. -/
 theorem lintegral_exp_neg_sq_dist_le_of_ball_le (μ : Measure X) (x : X) {r c : ℝ}
     {m : ℕ} (hr : 0 < r) (hc : 0 < c) {W : ℝ≥0∞}
@@ -454,7 +458,7 @@ theorem measure_ball_nat_succ_mul_le (h : μ.BallDoubling A) {n : ℕ} (hA : A �
 /-- **Positivity of balls**: for a doubling measure `μ ≠ 0`, every ball of positive radius has
 positive measure. Otherwise `μ(B(x, 2^m r)) ≤ A^m · 0 = 0` for all `m`, and the balls
 `B(x, k)`, `k ∈ ℕ`, cover `X` (`Metric.iUnion_ball_nat`, `MeasureTheory.measure_iUnion_null`).
-No finiteness is needed. -/
+The measure may be infinite. -/
 theorem measure_ball_pos_of_ne_zero (h : μ.BallDoubling A) (hμ : μ ≠ 0) (x : X) {r : ℝ}
     (hr : 0 < r) : 0 < μ (ball x r) := by
   rw [pos_iff_ne_zero]
