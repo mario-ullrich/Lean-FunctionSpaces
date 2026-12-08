@@ -6,6 +6,7 @@ Authors: Mario Ullrich
 module
 
 public import Mathlib.MeasureTheory.Function.Holder
+public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 
 /-!
@@ -14,13 +15,22 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 For a measurable set `s` of a measure space, multiplication by the indicator `1_s` is a bounded
 linear operator on `L_p(μ)` of norm at most `1` (`Rd.indicatorLp`); it is multiplication by
 `1_s` almost everywhere (`Rd.indicatorLp_apply_ae`) and `‖1_s g‖_p ≤ ‖g‖_p`
-(`Rd.enorm_indicatorLp_le`). Two classes have the same image iff they agree almost everywhere
-on `s` (`Rd.indicatorLp_eq_iff_ae_eq_restrict`), cutting off twice is cutting off once
-(`Rd.indicatorLp_indicatorLp`), and `∫_s a b = ⟨1_s a, b⟩` for `a, b ∈ L_2`
-with Mathlib's pairing of `L_2` with `L_2` (`Rd.setIntegral_mul_eq_lpPairing`). For a measurable
-`T ⊆ O`, the extension by zero `g ↦ 1_T g` from `L_p(μ|_O)` to `L_p(μ)` is a bounded linear
-operator of norm at most `1` (`Rd.indicatorExtendLp`). The cut-off norm `‖1_s f‖_{L_p(μ)}` is the
-norm of the restriction `f|_s ∈ L_p(μ|_s)` (`Rd.enorm_indicatorLp_eq`), and the extension by zero
+(`Rd.enorm_indicatorLp_le`, `Rd.norm_indicatorLp_le`). Two classes have the same image iff they
+agree almost everywhere on `s` (`Rd.indicatorLp_eq_iff_ae_eq_restrict`), cutting off twice is
+cutting off once (`Rd.indicatorLp_indicatorLp`), the cut-offs to `s` and to its complement add up
+to the identity (`Rd.indicatorLp_add_indicatorLp_compl`), and `∫_s a b = ⟨1_s a, b⟩` for
+`a, b ∈ L_2` with Mathlib's pairing of `L_2` with `L_2` (`Rd.setIntegral_mul_eq_lpPairing`). In
+`L_2` the cut-off is an orthogonal projection, `⟨1_s g, 1_s h⟩ = ⟨1_s g, h⟩` and
+`|⟨1_s g, g⟩| = ‖1_s g‖²` (`Rd.inner_indicatorLp_indicatorLp_right`,
+`Rd.norm_inner_indicatorLp_self`), and the Cauchy–Schwarz inequality on a set of finite measure
+reads `∫_s |g| dμ ≤ μ(s)^(1/2) ‖1_s g‖_2`
+(`Rd.setLIntegral_enorm_le_sqrt_mul_norm_indicatorLp`). On a pseudo-metric space the cut-off to
+the complement of a ball of radius `0` is the identity (`Rd.indicatorLp_compl_ball_zero`).
+
+For a measurable `T ⊆ O`, the extension by zero `g ↦ 1_T g` from `L_p(μ|_O)` to `L_p(μ)` is a
+bounded linear operator of norm at most `1` (`Rd.indicatorExtendLp`). The cut-off norm
+`‖1_s f‖_{L_p(μ)}` is the norm of the restriction `f|_s ∈ L_p(μ|_s)`
+(`Rd.enorm_indicatorLp_eq`), and the extension by zero
 of `f|_s` agrees with `f` on `s` (`Rd.indicatorLp_indicatorExtendLp_restrict`); it is `f` when `f`
 vanishes almost everywhere outside `s` (`Rd.indicatorExtendLp_restrict_of_ae_eq_zero`). For a
 measurable `D ⊆ O`, the restriction `g ↦ g|_D` from `L_p(μ|_O)` to `L_p(μ|_D)` is a bounded
@@ -31,7 +41,7 @@ linear operator (`Rd.restrictSubsetLp`) that agrees with `g` almost everywhere o
 @[expose] public section
 
 open MeasureTheory Filter
-open scoped ENNReal
+open scoped ENNReal InnerProductSpace
 
 namespace Rd
 
@@ -108,6 +118,11 @@ theorem enorm_indicatorLp_le {s : Set α} (hs : MeasurableSet s) (g : Lp ℂ p �
   rw [Lp.eNorm_def, Lp.eNorm_def, eLpNorm_congr_ae (indicatorLp_apply_ae hs g)]
   exact eLpNorm_indicator_le _ hs.nullMeasurableSet
 
+/-- `‖1_s g‖_p ≤ ‖g‖_p` with real norms (`Rd.norm_toLp_indicator_le`). -/
+theorem norm_indicatorLp_le {s : Set α} (hs : MeasurableSet s) (g : Lp ℂ p μ) :
+    ‖indicatorLp hs g‖ ≤ ‖g‖ :=
+  norm_toLp_indicator_le hs g
+
 /-- **The `L_p(μ|_s)` norm as a cut-off norm**: `‖1_s f‖_{L_p(μ)} = ‖f|_s‖_{L_p(μ|_s)}` for a
 measurable `s` (Mathlib's `MeasureTheory.eLpNorm_indicator_eq_eLpNorm_restrict` and
 `MeasureTheory.LpToLpRestrictCLM_coeFn`). -/
@@ -133,6 +148,65 @@ theorem indicatorLp_indicatorLp {s : Set α} (hs : MeasurableSet s) (f : Lp ℂ 
   refine (indicatorLp_eq_iff_ae_eq_restrict hs).2 ?_
   filter_upwards [ae_restrict_of_ae (indicatorLp_apply_ae hs f), ae_restrict_mem hs] with x h1 h2
   rw [h1, Set.indicator_of_mem h2]
+
+/-- **Cutting into a set and its complement**: `1_s g + 1_{sᶜ} g = g` (Mathlib's
+`Set.indicator_self_add_compl_apply`). -/
+theorem indicatorLp_add_indicatorLp_compl {s : Set α} (hs : MeasurableSet s) (g : Lp ℂ p μ) :
+    indicatorLp hs g + indicatorLp hs.compl g = g := by
+  refine Lp.ext ?_
+  filter_upwards [Lp.coeFn_add (indicatorLp hs g) (indicatorLp hs.compl g),
+    indicatorLp_apply_ae hs g, indicatorLp_apply_ae hs.compl g] with y h1 h2 h3
+  rw [h1, Pi.add_apply, h2, h3, Set.indicator_self_add_compl_apply]
+
+/-- The cut-off to the complement of the ball of radius `0` is the identity, since that ball is
+empty (Mathlib's `Metric.ball_zero`). -/
+theorem indicatorLp_compl_ball_zero {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X]
+    [OpensMeasurableSpace X] {ν : Measure X} (x : X) (g : Lp ℂ p ν) :
+    indicatorLp (measurableSet_ball (x := x) (ε := 0)).compl g = g := by
+  refine Lp.ext ?_
+  filter_upwards [indicatorLp_apply_ae (measurableSet_ball (x := x) (ε := 0)).compl g] with y hy
+  rw [hy, Metric.ball_zero, Set.compl_empty, Set.indicator_univ]
+
+/-! ### Cut-offs in `L_2` -/
+
+/-- Cutting off the second factor of an inner product whose first factor is already cut off:
+`⟨1_V g, 1_V h⟩ = ⟨1_V g, h⟩` in `L_2(μ)` (Mathlib's `MeasureTheory.L2.inner_def`,
+`Rd.indicatorLp_apply_ae`). -/
+theorem inner_indicatorLp_indicatorLp_right {V : Set α} (hV : MeasurableSet V)
+    (g h : Lp ℂ 2 μ) :
+    ⟪indicatorLp hV g, indicatorLp hV h⟫_ℂ = ⟪indicatorLp hV g, h⟫_ℂ := by
+  rw [L2.inner_def, L2.inner_def]
+  refine integral_congr_ae ?_
+  filter_upwards [indicatorLp_apply_ae hV g, indicatorLp_apply_ae hV h] with a h1 h2
+  rw [h1, h2]
+  by_cases ha : a ∈ V
+  · rw [Set.indicator_of_mem ha, Set.indicator_of_mem ha]
+  · rw [Set.indicator_of_notMem ha, inner_zero_left, inner_zero_left]
+
+/-- **The cut-off is an orthogonal projection**: `|⟨1_s g, g⟩| = ‖1_s g‖²` in `L_2`, since
+`⟨1_s g, g⟩ = ⟨1_s g, 1_s g⟩` (`Rd.inner_indicatorLp_indicatorLp_right`, Mathlib's
+`inner_self_eq_norm_sq_to_K`). -/
+theorem norm_inner_indicatorLp_self {s : Set α} (hs : MeasurableSet s) (g : Lp ℂ 2 μ) :
+    ‖⟪indicatorLp hs g, g⟫_ℂ‖ = ‖indicatorLp hs g‖ ^ 2 := by
+  rw [← inner_indicatorLp_indicatorLp_right hs g g, inner_self_eq_norm_sq_to_K, norm_pow,
+    RCLike.norm_ofReal, abs_norm]
+
+/-- **Cauchy–Schwarz on a set**: `∫_s |g| dμ ≤ μ(s)^(1/2) ‖1_s g‖_2` for `g ∈ L_2` and a finite
+measure (Mathlib's `MeasureTheory.eLpNorm_le_eLpNorm_mul_rpow_measure_univ` for the restricted
+measure). -/
+theorem setLIntegral_enorm_le_sqrt_mul_norm_indicatorLp [IsFiniteMeasure μ] {s : Set α}
+    (hs : MeasurableSet s) (g : Lp ℂ 2 μ) :
+    ∫⁻ y in s, ‖g y‖ₑ ∂μ ≤ ENNReal.ofReal (√(μ.real s) * ‖indicatorLp hs g‖) := by
+  have h1 := eLpNorm_le_eLpNorm_mul_rpow_measure_univ (μ := μ.restrict s) (p := 1) (q := 2)
+    one_le_two (Lp.aestronglyMeasurable g).restrict
+  have he : 1 / (1 : ℝ≥0∞).toReal - 1 / (2 : ℝ≥0∞).toReal = 1 / 2 := by norm_num
+  rw [eLpNorm_one_eq_lintegral_eNorm (Lp.aestronglyMeasurable g).restrict,
+    ← eLpNorm_indicator_eq_eLpNorm_restrict hs.nullMeasurableSet,
+    ← eLpNorm_congr_ae (indicatorLp_apply_ae hs g), ← Lp.eNorm_def, Measure.restrict_apply_univ,
+    he] at h1
+  refine h1.trans (le_of_eq ?_)
+  rw [ENNReal.ofReal_mul (Real.sqrt_nonneg _), mul_comm, ofReal_norm, Real.sqrt_eq_rpow,
+    ← ENNReal.ofReal_rpow_of_nonneg measureReal_nonneg (by norm_num), ofReal_measureReal]
 
 /-! ### Extension by zero -/
 
