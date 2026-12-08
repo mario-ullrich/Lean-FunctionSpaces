@@ -53,39 +53,6 @@ in place of pointwise complex-time bounds of the heat kernel.
 open MeasureTheory Filter Metric Complex ComplexConjugate
 open scoped ENNReal InnerProductSpace FourierTransform Real BoundedContinuousFunction
 
-/-! ### Pairing with bounded continuous functions -/
-
-namespace BoundedContinuousFunction
-
-variable {M : Type*} [TopologicalSpace M] [MeasurableSpace M] [BorelSpace M] {μ : Measure M}
-  [IsFiniteMeasure μ]
-
-/-- **Pairing an `L_2` class with a bounded continuous function**: if `∫ |Ψ| dμ ≤ A`, then
-`|⟨Ψ, φ⟩| ≤ ‖φ‖_∞ A` (Mathlib's `MeasureTheory.L2.inner_def` and
-`MeasureTheory.eNorm_integral_le_lintegral_eNorm`). -/
-theorem norm_inner_toLp_le_of_lintegral_le (Ψ : Lp ℂ 2 μ) (φ : M →ᵇ ℂ) {A : ℝ} (hA : 0 ≤ A)
-    (hΨ : ∫⁻ y, ‖Ψ y‖ₑ ∂μ ≤ ENNReal.ofReal A) :
-    ‖⟪Ψ, BoundedContinuousFunction.toLp (E := ℂ) 2 μ ℂ φ⟫_ℂ‖ ≤ ‖φ‖ * A := by
-  have h1 : ‖⟪Ψ, BoundedContinuousFunction.toLp (E := ℂ) 2 μ ℂ φ⟫_ℂ‖ₑ ≤
-      ‖φ‖ₑ * ∫⁻ y, ‖Ψ y‖ₑ ∂μ := by
-    rw [L2.inner_def, ← lintegral_const_mul' _ _ eNorm_ne_top]
-    refine (eNorm_integral_le_lintegral_eNorm _).trans (lintegral_mono_ae ?_)
-    filter_upwards [BoundedContinuousFunction.coeFn_toLp (E := ℂ) 2 μ ℂ φ] with y hy
-    rw [hy, RCLike.inner_apply', ← ofReal_norm, ← ofReal_norm, ← ofReal_norm,
-      ← ENNReal.ofReal_mul (norm_nonneg _)]
-    refine ENNReal.ofReal_le_ofReal ?_
-    rw [norm_mul, Complex.norm_conj, mul_comm]
-    exact mul_le_mul_of_nonneg_right (φ.norm_coe_le_norm y) (norm_nonneg _)
-  have h2 : ‖⟪Ψ, BoundedContinuousFunction.toLp (E := ℂ) 2 μ ℂ φ⟫_ℂ‖ₑ ≤
-      ENNReal.ofReal (‖φ‖ * A) := by
-    refine h1.trans ?_
-    rw [ENNReal.ofReal_mul (norm_nonneg _), ofReal_norm]
-    gcongr
-  rw [← ofReal_norm] at h2
-  exact (ENNReal.ofReal_le_ofReal_iff (by positivity)).1 h2
-
-end BoundedContinuousFunction
-
 /-! ### The complex times `w(ξ) = σ (1 - 4πiξ)` -/
 
 namespace Complex

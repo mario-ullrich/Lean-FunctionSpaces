@@ -11,6 +11,7 @@ public import Mathlib.MeasureTheory.Measure.OpenPos
 public import Mathlib.Topology.UniformSpace.CompleteSeparated
 public import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import Mathlib.MeasureTheory.Function.L2Space
 
 /-!
 # Bounded continuous functions in `L_p`
@@ -32,10 +33,13 @@ finite measure space as an element of `L_p(μ)`.  This file adds:
   (`isClosed_range_toLp_top`);
 * the `L_1` norm by duality: if `|∫ g φ dμ| ≤ A ‖φ‖_∞` for every bounded continuous `φ`, then
   `∫ |g| dμ ≤ A`, for bounded continuous `g` and a finite measure
-  (`BoundedContinuousFunction.integral_norm_le_of_norm_integral_mul_le`).
+  (`BoundedContinuousFunction.integral_norm_le_of_norm_integral_mul_le`);
+* the pairing of an `L_2` class `Ψ` with a bounded continuous `φ`, `|⟨Ψ, φ⟩| ≤ ‖φ‖_∞ ∫ |Ψ| dμ`
+  for a finite measure (`BoundedContinuousFunction.norm_inner_toLp_le_of_lintegral_le`).
 
-The last point is what lets a limit of continuous functions in `L_∞` be continuous: it is the
-step from "`f ∈ L_∞`" to "`f` has a continuous representative" in the embeddings into `C(Ω)`.
+The `L_1` norm by duality is what lets a limit of continuous functions in `L_∞` be continuous: it
+is the step from "`f ∈ L_∞`" to "`f` has a continuous representative" in the embeddings into
+`C(Ω)`.
 -/
 
 @[expose] public section
@@ -215,5 +219,28 @@ theorem integral_norm_le_of_norm_integral_mul_le (g : M →ᵇ ℂ) {A : ℝ} (h
     _ ≤ A + ε := by linarith
 
 end Duality
+
+open scoped InnerProductSpace in
+/-- **Pairing an `L_2` class with a bounded continuous function**: for a finite measure, if
+`∫ |Ψ| dμ ≤ A`, then `|⟨Ψ, φ⟩| ≤ ‖φ‖_∞ A` (Mathlib's `MeasureTheory.L2.inner_def` and
+`MeasureTheory.eNorm_integral_le_lintegral_eNorm`). -/
+theorem norm_inner_toLp_le_of_lintegral_le (Ψ : Lp ℂ 2 μ) (φ : α →ᵇ ℂ) {A : ℝ} (hA : 0 ≤ A)
+    (hΨ : ∫⁻ y, ‖Ψ y‖ₑ ∂μ ≤ ENNReal.ofReal A) :
+    ‖⟪Ψ, toLp (E := ℂ) 2 μ ℂ φ⟫_ℂ‖ ≤ ‖φ‖ * A := by
+  have h1 : ‖⟪Ψ, toLp (E := ℂ) 2 μ ℂ φ⟫_ℂ‖ₑ ≤ ‖φ‖ₑ * ∫⁻ y, ‖Ψ y‖ₑ ∂μ := by
+    rw [L2.inner_def, ← lintegral_const_mul' _ _ eNorm_ne_top]
+    refine (eNorm_integral_le_lintegral_eNorm _).trans (lintegral_mono_ae ?_)
+    filter_upwards [coeFn_toLp (E := ℂ) 2 μ ℂ φ] with y hy
+    rw [hy, RCLike.inner_apply', ← ofReal_norm, ← ofReal_norm, ← ofReal_norm,
+      ← ENNReal.ofReal_mul (norm_nonneg _)]
+    refine ENNReal.ofReal_le_ofReal ?_
+    rw [norm_mul, Complex.norm_conj, mul_comm]
+    exact mul_le_mul_of_nonneg_right (φ.norm_coe_le_norm y) (norm_nonneg _)
+  have h2 : ‖⟪Ψ, toLp (E := ℂ) 2 μ ℂ φ⟫_ℂ‖ₑ ≤ ENNReal.ofReal (‖φ‖ * A) := by
+    refine h1.trans ?_
+    rw [ENNReal.ofReal_mul (norm_nonneg _), ofReal_norm]
+    gcongr
+  rw [← ofReal_norm] at h2
+  exact (ENNReal.ofReal_le_ofReal_iff (by positivity)).1 h2
 
 end BoundedContinuousFunction
