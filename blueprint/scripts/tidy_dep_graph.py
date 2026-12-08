@@ -56,11 +56,15 @@ from pathlib import Path
 # sections. A node goes to the first block that names its chapter or its section, so a section
 # listed in an earlier block leaves the rest of its chapter to a later one: the section on
 # n-term approximation from a Hilbert basis stands with the approximation spaces, the rest of
-# the chapter on spectral schemes with the measure spaces. The titles are those of
-# `blueprint/src/content.tex` and of the files it includes with `\input`.
+# the chapter on spectral schemes with the measure spaces, and the sections on doubling
+# measures and on Gaussian decay in the half-plane stand with the measure spaces, whose
+# Gaussian heat-kernel bounds they serve, the rest of their chapter with the Fourier transform.
+# The titles are those of `blueprint/src/content.tex` and of the files it includes with
+# `\input`.
 INTERVALS = "Polynomial approximation on intervals"
 BESOV_RD = r"Besov spaces on \texorpdfstring{$\R^d$}{R\^{}d}"
 SOB = r"Sobolev spaces on \texorpdfstring{$\R^d$}{R\^{}d}"
+CONV_RD = r"Convolution and the Fourier transform on \texorpdfstring{$\R^d$}{R\^{}d}"
 BLOCKS: list[tuple[str, list]] = [
     ("Approximation spaces: general theory", [
         "Approximation schemes", "Sequence spaces", "Approximation spaces",
@@ -73,9 +77,10 @@ BLOCKS: list[tuple[str, list]] = [
         "Moduli of smoothness and approximation"]),
     ("Besov and Sobolev spaces on measure spaces", [
         "Besov spaces and their embeddings", "Sobolev spaces and their embeddings",
-        "Spectral schemes"]),
-    ("Convolution and the Fourier transform", [
-        r"Convolution and the Fourier transform on \texorpdfstring{$\R^d$}{R\^{}d}"]),
+        "Spectral schemes",
+        (CONV_RD, ["Doubling measures and Gaussian integrals",
+                   "Gaussian decay in the right half-plane"])]),
+    ("Convolution and the Fourier transform", [CONV_RD]),
     ("Maximal functions and the Fefferman–Stein inequality", ["Maximal functions"]),
     ("Interpolation of operators", ["Interpolation of operators"]),
     ("Gelfand triples", ["Gelfand triples"]),
