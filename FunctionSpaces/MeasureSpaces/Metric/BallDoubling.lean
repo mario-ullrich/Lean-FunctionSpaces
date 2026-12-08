@@ -47,7 +47,9 @@ balls of small radius; the shells below need balls of every radius.
   (`MeasureTheory.Measure.BallDoubling.measure_ball_pos_of_ne_zero`), so `μ` charges every
   nonempty open set (`MeasureTheory.Measure.BallDoubling.isOpenPosMeasure_of_ne_zero`). If `μ` is
   moreover finite, then `A ≥ 1`
-  (`MeasureTheory.Measure.BallDoubling.one_le_of_isFiniteMeasure`), the space is bounded
+  (`MeasureTheory.Measure.BallDoubling.one_le_of_isFiniteMeasure`; one ball of positive finite
+  measure suffices, `MeasureTheory.Measure.BallDoubling.one_le_of_measure_ball_ne_zero_of_ne_top`),
+  the space is bounded
   (`MeasureTheory.Measure.BallDoubling.exists_forall_dist_lt`,
   `MeasureTheory.Measure.BallDoubling.boundedSpace_of_ne_zero`), and the balls satisfy the volume
   lower bound `μ(B(x, r)) ≥ c₁ r^D` for `0 < r ≤ 1`
@@ -482,19 +484,30 @@ theorem isOpenPosMeasure_of_ne_zero (h : μ.BallDoubling A) (hμ : μ ≠ 0) :
     obtain ⟨ε, hε, hεU⟩ := Metric.isOpen_iff.1 hU x hx
     exact ((h.measure_ball_pos_of_ne_zero hμ x hε).trans_le (measure_mono hεU)).ne'
 
+/-- **The doubling constant from one ball**: if some ball has measure in `(0, ∞)`,
+`0 < μ(B(x, r)) < ∞`, and `μ` is doubling with constant `A`, then `A ≥ 1`. The ball is nonempty,
+so `r > 0` (`MeasureTheory.nonempty_of_measure_ne_zero`, `Metric.nonempty_ball`), and
+`μ(B(x, r)) ≤ μ(B(x, 2r)) ≤ A μ(B(x, r))`; divide by `μ(B(x, r))`
+(`ENNReal.mul_le_mul_iff_left`). -/
+theorem one_le_of_measure_ball_ne_zero_of_ne_top (h : μ.BallDoubling A) {x : X} {r : ℝ}
+    (h0 : μ (ball x r) ≠ 0) (htop : μ (ball x r) ≠ ∞) : 1 ≤ A := by
+  have hr : 0 < r := nonempty_ball.1 (nonempty_of_measure_ne_zero h0)
+  have hle : 1 * μ (ball x r) ≤ A * μ (ball x r) := by
+    rw [one_mul]
+    calc μ (ball x r) ≤ μ (ball x (2 * r)) := measure_mono (ball_subset_ball (by linarith))
+      _ ≤ A * μ (ball x r) := h.measure_ball_two_le_same x r
+  exact_mod_cast (ENNReal.mul_le_mul_iff_left h0 htop).1 hle
+
 /-- **The doubling constant of a finite measure**: if `μ ≠ 0` is finite and doubling with
 constant `A`, then `A ≥ 1`. A ball `B(x, 1)` has measure in `(0, ∞)`
-(`BallDoubling.measure_ball_pos_of_ne_zero`) and `μ(B(x, 1)) ≤ μ(B(x, 2)) ≤ A μ(B(x, 1))`. -/
+(`BallDoubling.measure_ball_pos_of_ne_zero`), so
+`BallDoubling.one_le_of_measure_ball_ne_zero_of_ne_top` applies. -/
 theorem one_le_of_isFiniteMeasure (h : μ.BallDoubling A) [IsFiniteMeasure μ] (hμ : μ ≠ 0) :
     1 ≤ A := by
   have : NeZero μ := ⟨hμ⟩
   obtain ⟨x⟩ := nonempty_of_neZero μ
-  have hpos := h.measure_ball_pos_of_ne_zero hμ x one_pos
-  have hle : 1 * μ (ball x 1) ≤ A * μ (ball x 1) := by
-    rw [one_mul]
-    calc μ (ball x 1) ≤ μ (ball x (2 * 1)) := measure_mono (ball_subset_ball (by norm_num))
-      _ ≤ A * μ (ball x 1) := h.measure_ball_two_le_same x 1
-  exact_mod_cast (ENNReal.mul_le_mul_iff_left hpos.ne' (measure_ne_top μ _)).1 hle
+  exact h.one_le_of_measure_ball_ne_zero_of_ne_top
+    (h.measure_ball_pos_of_ne_zero hμ x one_pos).ne' (measure_ne_top μ _)
 
 variable [OpensMeasurableSpace X]
 
