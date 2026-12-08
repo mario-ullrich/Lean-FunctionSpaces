@@ -988,8 +988,10 @@ with the frequencies $|m|$ (\Cref{sec:gaussian-heat-kernel}) is the series
 $\sum_{m \in \Z^d} e^{-t |m|^2} e_m(x) \overline{e_m(y)}$. It is a product of heat kernels of
 the circle (\Cref{lem:torus-heat-kernel-product}), and Poisson summation gives these a Gaussian
 bound (\Cref{lem:circle-heat-kernel-bound}). With the volumes of balls
-(\Cref{lem:torus-ball-volumes}) these are the facts behind the Gaussian heat-kernel bound of the
-torus.
+(\Cref{lem:torus-ball-volumes}) they give the Gaussian heat-kernel bounds of the torus
+(\Cref{prop:torus-gaussian-bound}), and through the general theorems of
+\Cref{sec:gaussian-heat-kernel} the kernel bound of the torus
+(\Cref{thm:torus-kernel-bound-gaussian}).
 
 \begin{definition}[Heat kernel of the circle]
 \label{def:circle-heat-kernel}
@@ -1107,6 +1109,78 @@ in $\T$ has measure $\min(1, 2r)$ (Mathlib's
 \texttt{AddCircle.\allowbreak volume\_\allowbreak closedBall}; open and closed balls differ by a
 null set). The bounds follow, and $\min(1, 4r) \leq 2 \min(1, 2r)$ gives the doubling.
 \end{proof}
+
+\begin{proposition}[Gaussian heat-kernel bounds of the torus]
+\label{prop:torus-gaussian-bound}
+\lean{Torus.heatKernel_fourierEigenbasis,
+  Torus.summable_exp_neg_mul_norm_basisFun_fourierEigenbasis_sq, Torus.ballDoubling_volume,
+  Torus.measureReal_ball_le_two_pow_mul_pow, Torus.powerGaussianBound_fourierEigenbasis,
+  Torus.gaussianBound_fourierEigenbasis}
+\leanok
+\uses{prop:fourier-eigenbasis, def:heat-kernel, lem:torus-heat-kernel-product,
+  lem:torus-ball-volumes, def:ball-doubling, def:gaussian-bound, def:power-gaussian-bound}
+Let $p_t$ be the heat kernel of the Fourier basis of $L_2(\T^d)$ with the frequencies $|m|$
+(\Cref{def:heat-kernel}), let $\mu$ be the Haar measure of total mass $1$ on $\T^d$, and let
+$\rho$ be the sup metric.
+\begin{enumerate}
+  \item For every $t > 0$ and all $x, y \in \T^d$,
+    $p_t(x, y) = \prod_{j=1}^d \theta_t(x_j - y_j)$, and
+    $\sum_{m \in \Z^d} e^{-t |m|^2} |e_m(x)|^2 < \infty$.
+  \item $\mu$ is doubling with constant $2^d$ (\Cref{def:ball-doubling}), and
+    $\mu(B(x, r)) \leq 2^d r^d$ for every $x \in \T^d$ and every $r \geq 0$.
+  \item For every $0 < t \leq 1$ and all $x, y \in \T^d$,
+    \[
+      |p_t(x, y)| \, t^{d/2} \leq (5 \sqrt\pi)^d e^{-\pi^2 \rho(x, y)^2/t}
+    \]
+    and
+    \[
+      |p_t(x, y)| \, \bigl( \mu(B(x, \sqrt t)) \, \mu(B(y, \sqrt t)) \bigr)^{1/2}
+      \leq (10 \sqrt\pi)^d e^{-\pi^2 \rho(x, y)^2/t} .
+    \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\leanok
+(1) The heat kernel is the series of \Cref{lem:torus-heat-kernel-product}, and $|e_m(x)| = 1$.
+(2) is \Cref{lem:torus-ball-volumes}. (3) By (1) and \Cref{lem:torus-heat-kernel-product},
+$|p_t(x, y)| \, t^{d/2} \leq (5 (\pi/t)^{1/2} t^{1/2})^d e^{-\pi^2 \rho(x, y)^2/t}$, and
+$(\pi/t)^{1/2} t^{1/2} = \pi^{1/2}$. For the second bound,
+$\mu(B(x, \sqrt t)) \leq (2 \sqrt t)^d$ by \Cref{lem:torus-ball-volumes}, so the left side is at
+most $2^d |p_t(x, y)| \, t^{d/2}$.
+\end{proof}
+
+The second bound of (3) is the Gaussian upper bound (\Cref{def:gaussian-bound}) with the
+constants $(10 \sqrt\pi)^d$ and $\pi^2$, and the first one, with the volume bound of (2), is the
+power Gaussian bound (\Cref{def:power-gaussian-bound}) of dimension $d$ with the constants
+$(5 \sqrt\pi)^d$ and $\pi^2$. With the
+doubling constant $A = 2^d$, the dimension $\log_2 A$ of the local Weyl bound that follows from
+the Gaussian bound is $d$, the dimension of \Cref{prop:fourier-eigenbasis}.
+
+\begin{theorem}[The kernel bound of the torus from Gaussian heat-kernel bounds]
+\label{thm:torus-kernel-bound-gaussian}
+\lean{Torus.kernelBound_fourierEigenbasis_of_gaussianBound,
+  Torus.kernelBound_fourierEigenbasis_of_powerGaussianBound}
+\leanok
+\uses{prop:torus-gaussian-bound, lem:torus-frequency-bound, def:kernel-bound,
+  thm:gaussian-kernel-bound, thm:power-gaussian-kernel-bound}
+The Fourier basis of $L_2(\T^d)$ with the frequencies $|m|$ satisfies the kernel bound
+(\Cref{def:kernel-bound}): for every smooth compactly supported $h : \R \to \R$ the integrals
+$\int_{\T^d} |\kappa_{h,k}(x, y)| \, dy$ are bounded uniformly in $k \in \N$ and $x \in \T^d$.
+\end{theorem}
+
+\begin{proof}
+\leanok
+The frequencies $|m|$ are comparable to the levels (\Cref{lem:torus-frequency-bound}). By
+\Cref{prop:torus-gaussian-bound}(2) and the second bound of (3), the Haar measure is doubling and
+the heat kernel satisfies the Gaussian upper bound, so \Cref{thm:gaussian-kernel-bound} gives
+the kernel bound. The first bound of (3) with $\mu(B(x, r)) \leq 2^d r^d$ gives it a second time,
+by \Cref{thm:power-gaussian-kernel-bound}, which does not use doubling.
+\end{proof}
+
+The direct proof (\Cref{thm:torus-kernel-bound}) stays: it gives the kernel bound with the
+explicit constant $\|\mathcal{F}^{-1}[h(|\cdot|^2)]\|_{L_1(\R^d)}$. The theorem here checks the
+general theorems of \Cref{sec:gaussian-heat-kernel} on the torus.
 
 \section{\texorpdfstring{$n$}{n}-term trigonometric approximation}
 \label{sec:torus-nterm}

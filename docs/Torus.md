@@ -167,6 +167,20 @@ theorem.
   (`Torus.norm_prod_circleHeatKernel_sub_le`). Balls of the sup metric have the volume
   `μ(B(x, r)) = min(1, 2r)^d` for `r > 0` (`Torus.volume_ball_eq_pow`), so
   `μ(B(x, 2r)) ≤ 2^d μ(B(x, r))` (`Torus.volume_ball_two_mul_le`).
+* **Gaussian heat-kernel bounds of the torus.** The heat kernel of the Fourier basis with the
+  frequencies `|m|` is `p_t(x, y) = ∏_j θ_t(x_j - y_j)` (`Torus.heatKernel_fourierEigenbasis`).
+  The Haar measure is doubling with constant `2^d` (`Torus.ballDoubling_volume`), and for
+  `0 < t ≤ 1` the heat kernel satisfies the Gaussian upper bound
+  `|p_t(x, y)| (μ(B(x, √t)) μ(B(y, √t)))^(1/2) ≤ (10√π)^d e^(-π² ρ(x, y)²/t)`
+  (`Torus.gaussianBound_fourierEigenbasis`) and the power Gaussian bound
+  `|p_t(x, y)| t^(d/2) ≤ (5√π)^d e^(-π² ρ(x, y)²/t)` with `μ(B(x, r)) ≤ 2^d r^d`
+  (`Torus.powerGaussianBound_fourierEigenbasis`, `Torus.measureReal_ball_le_two_pow_mul_pow`).
+  So the general theorems of [Besov and Sobolev spaces on measure spaces](MeasureSpaces.md) give
+  the kernel bound of the torus on both routes, with and without doubling
+  (`Torus.kernelBound_fourierEigenbasis_of_gaussianBound`,
+  `Torus.kernelBound_fourierEigenbasis_of_powerGaussianBound`). The direct proof
+  `Torus.kernelBound_fourierEigenbasis` stays; it gives the explicit constant
+  `‖𝓕⁻¹[h(|·|²)]‖_{L_1(ℝ^d)}`.
 * **`n`-term trigonometric approximation.** For `0 < τ < 2` and `θ = 1/τ - 1/2`, `f ∈ L_2(𝕋^d)`
   lies in the approximation space `A^θ_τ` of `n`-term approximation from the multiples `c e_k`
   of the trigonometric monomials iff `∑_{k ∈ ℤ^d} |f̂(k)|^τ < ∞`
@@ -190,6 +204,7 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | Convolution identities, approximate identities | ✅ | ✗ | `Torus/EuclideanConvolutionIdentities` |
 | The kernel bound of the Fourier basis, smooth radial Fourier multipliers on `L_p(𝕋^d)`, Besov spaces by smooth radial blocks and as interpolation spaces of `L_p` and `J_r(L_p)`, `1 ≤ p ≤ ∞` | ✅ | ✗ | `Torus/FourierMultiplierKernels` |
 | The heat kernel of the circle: Poisson summation, nonnegativity, the Gaussian bound for `0 < t ≤ 1`; the heat-kernel series of the Fourier basis as a product of heat kernels of the circle and its Gaussian bound in the sup metric; volumes of balls `min(1, 2r)^d` and their doubling | ✅ | ✗ | `Torus/PeriodicHeatKernel` |
+| Gaussian heat-kernel bounds of the Fourier basis: the heat kernel as a product of heat kernels of the circle, the doubling of the Haar measure with constant `2^d`, the Gaussian and the power Gaussian bound, the kernel bound of the torus from the general theorems with and without doubling | ✅ | ✗ | `Torus/FourierHeatKernelBounds` |
 | Littlewood–Paley blocks, Besov spaces by them for `1 ≤ p < ∞` | ✅ | ✗ | `Torus/LittlewoodPaley` |
 | Besov spaces on the torus by moduli of smoothness for all `1 ≤ p < ∞` | ✅ | ✗ | `Torus/LpBesovModuli` |
 | Besov spaces on the torus by moduli of smoothness as interpolation spaces, `B^s_{2,q} = (L_2, H^r)_{s/r,q}` for every fine index | ✅ | ✗ | `Torus/BesovInterpolation` |
