@@ -325,8 +325,8 @@ gives the central statements of one area. The block documents listed under
   basis of `L_2(μ)` with bounded continuous representatives `ẽ_i`, levels `λ(i)` and frequencies
   `ν_i ≥ 0` with `λ(i) ≤ c (ν_i + 1)` and `ν_i ≤ c (λ(i) + 1)`. Let the kernels
   `κ_{h,k}(x, y) = ∑_i h(ν_i²/4^k) ẽ_i(x) conj(ẽ_i(y))` satisfy `∫ |κ_{h,k}(x, y)| dμ(y) ≤ C_h`
-  for every smooth compactly supported real `h`, all `k ∈ ℕ` and `x ∈ M` (a hypothesis; a theorem
-  of Coulhon–Kerkyacharian–Petrushev and of Maggioni–Mhaskar under geometric assumptions). Let
+  for every smooth compactly supported real `h`, all `k ∈ ℕ` and `x ∈ M` (the kernel bound, which
+  Gaussian heat-kernel bounds imply, see below). Let
   `1 ≤ p ≤ ∞`, `0 < s < r` and `1 ≤ q ≤ ∞`, and let `J_r` be the Bessel potential on `L_p(μ)`,
   which multiplies the coefficients by `w_r(ν_i²) ≍ (1 + ν_i²)^(-r/2)`. Then `f ∈ L_p(μ)` lies in
   the Besov space `B^s_{p,q}` of the diffusion polynomials `span {ẽ_i : λ(i) < n}` iff it lies in
@@ -340,8 +340,19 @@ gives the central statements of one area. The block documents listed under
   `0 < p ≤ ∞` the diffusion polynomials `a` of level `< n` satisfy `‖a‖_∞ ≤ C_p n^(D/p) ‖a‖_p`
   (`ContinuousSpectralBasis.hasNikolskiiAt_basisScheme_of_kernelBound`), and
   `B^s_{p,q} ⊆ B^{s-α}_{p₁,q}` for `0 < p ≤ p₁ ≤ ∞`, `0 < q ≤ ∞` and `s > α = D(1/p - 1/p₁)`
-  (`ContinuousSpectralBasis.memBesov_exists_inclusion_eq_of_kernelBound`). The Fourier basis of
-  `𝕋^d` with `ν_m = |m|` satisfies the kernel bound (`Torus.kernelBound_fourierEigenbasis`).
+  (`ContinuousSpectralBasis.memBesov_exists_inclusion_eq_of_kernelBound`). The kernel bound holds
+  if `M` carries a pseudo-metric `ρ` whose open balls satisfy `μ(B(x, 2r)) ≤ A μ(B(x, r))` for
+  all `x ∈ M` and `r > 0`, and if for `0 < t ≤ 1` and all `x, y ∈ M` the series
+  `∑_i e^(-t ν_i²) |ẽ_i(x)|²` converges and the heat kernel
+  `p_t(x, y) = ∑_i e^(-t ν_i²) ẽ_i(x) conj(ẽ_i(y))` satisfies
+  `|p_t(x, y)| (μ(B(x, √t)) μ(B(y, √t)))^(1/2) ≤ C e^(-c ρ(x, y)²/t)` with `c > 0`
+  (`ContinuousSpectralBasis.GaussianBound.kernelBound`; Coulhon–Kerkyacharian–Petrushev,
+  Theorem 3.4). The same holds in Mhaskar's power-volume form, with `μ(B(x, r)) ≤ κ r^q` for all
+  `r > 0` in place of doubling and `|p_t(x, y)| ≤ C t^(-q/2) e^(-c ρ(x, y)²/t)` in place of the
+  Gaussian bound (`ContinuousSpectralBasis.PowerGaussianBound.kernelBound_of_measureReal_ball_le`;
+  Mhaskar, Definition 1). The Fourier basis of `𝕋^d` with `ν_m = |m|` satisfies the kernel bound
+  (`Torus.kernelBound_fourierEigenbasis`) and the Gaussian bound
+  (`Torus.gaussianBound_fourierEigenbasis`).
 * **Approximation spaces are interpolation spaces.** Let `ι : Y → X` be a bounded linear map
   of real normed spaces and `(A_n)` a scheme in `X` with Jackson's inequality
   `E_n(ι y) ≤ C n^(-r) ‖y‖` and Bernstein's inequality (every `a ∈ A_n` is `ι y` with
@@ -480,10 +491,10 @@ Lean name and list the files:
 * Higher smoothness: Marchaud's inequality, sharp Daubechies exponents, and spline
   approximation on domains described intrinsically.
 * Extension operators for `W^m_p` of every order, and Stein's universal operator.
-* Eigenbases: elliptic regularity, the local Weyl law, the kernel bound for the Dirichlet,
-  Neumann and chart eigenbases, the identification of the spectral `B^s_{p,q}` with the classical
-  spaces for `p ≠ 2` or `s ≥ 1`, the two-sided description of the Dirichlet approximation spaces,
-  and the Laplace–Beltrami operator.
+* Eigenbases: elliptic regularity, the local Weyl law, Gaussian heat-kernel bounds for the
+  Dirichlet, Neumann and chart eigenbases, the identification of the spectral `B^s_{p,q}` with the
+  classical spaces for `p ≠ 2` or `s ≥ 1`, the two-sided description of the Dirichlet
+  approximation spaces, and the Laplace–Beltrami operator.
 
 ## Building
 
@@ -563,7 +574,7 @@ Lean projects whose code is mirrored here, with credit:
 * L. Becker et al., *Formalizing Carleson's theorem in Lean*, preprint, 2026,
   [arXiv:2609.31334](https://arxiv.org/abs/2609.31334), and its blueprint,
   [arXiv:2405.06423](https://arxiv.org/abs/2405.06423): weak and strong type, real
-  interpolation and the Calderón–Zygmund decomposition.
+  interpolation, the Calderón–Zygmund decomposition and doubling measures.
 * F. van Doorn, J. Portegies, M. Rothgang, L. Viana Reis, *MultilinearInterpolation*, 2026,
   [lua-vr/MultilinearInterpolation](https://github.com/lua-vr/MultilinearInterpolation): couples
   as two extended quasi-norms on one group.
