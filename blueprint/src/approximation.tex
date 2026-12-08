@@ -10543,6 +10543,7 @@ volumes stand on the left, so the bound needs no division by the volume of a bal
 \label{lem:local-weyl-heat-diagonal}
 \lean{ContinuousSpectralBasis.sum_norm_basisFun_sq_le_exp_mul_tsum,
   ContinuousSpectralBasis.localWeylBound_of_tsum_le, inv_mul_natCast_sq_mem_Ioc,
+  ContinuousSpectralBasis.localWeylBound_of_tsum_mul_sqrt_rpow_le,
   ContinuousSpectralBasis.isEmpty_of_measure_eq_zero,
   ContinuousSpectralBasis.localWeylBound_of_isEmpty}
 \leanok
@@ -10561,6 +10562,10 @@ $\lambda(i) \leq c_0 (\nu_i + 1)$ and $\nu_i \leq c_0 (\lambda(i) + 1)$ for ever
     dimension $D$ holds with constant $e C'$ (\Cref{def:local-weyl}), that is,
     $\sum_{\lambda(i) < n} |\tilde e_i(x)|^2 \leq e C' n^D$ for every $x \in M$ and every
     $n \geq 1$.
+  \item Let $C' \geq 0$ and $D \in \R$. If for every $0 < t \leq 1$ and every $x \in M$ the series
+    $\sum_i e^{-t \nu_i^2} |\tilde e_i(x)|^2$ converges and
+    $t^{D/2} \sum_i e^{-t \nu_i^2} |\tilde e_i(x)|^2 \leq C'$, then the local Weyl bound of
+    dimension $D$ holds with constant $e C' c_0^D$.
   \item If $\mu = 0$, then $I$ is empty, and the local Weyl bound holds with constant $0$ for
     every $D$.
 \end{enumerate}
@@ -10571,8 +10576,9 @@ $\lambda(i) \leq c_0 (\nu_i + 1)$ and $\nu_i \leq c_0 (\lambda(i) + 1)$ for ever
 (1) $c_0 n \geq 1$ gives $t \leq 1$. For $\lambda(i) < n$,
 $\nu_i \leq c_0 (\lambda(i) + 1) \leq c_0 n$, so $t \nu_i^2 \leq 1$ and
 $1 \leq e \cdot e^{-t \nu_i^2}$; a finite sum of nonnegative terms is at most the series.
-(2) follows from (1). (3) Each $e_i$ has norm $1$ in $L_2(\mu)$, while every element of
-$L_2(\mu)$ has norm $0$ for $\mu = 0$.
+(2) follows from (1). (3) At $t = (c_0 n)^{-2}$, $t^{D/2} = (c_0 n)^{-D}$, so the series of (1)
+has sum at most $C' c_0^D n^D$; apply (2). (4) Each $e_i$ has norm $1$ in $L_2(\mu)$, while every
+element of $L_2(\mu)$ has norm $0$ for $\mu = 0$.
 \end{proof}
 
 \begin{proposition}[Gaussian bounds give the local Weyl bound]
@@ -10606,13 +10612,12 @@ frequencies comparable to the levels with constant $c_0$ (\Cref{def:frequency-bo
 \begin{proof}
 \leanok
 (1) is the Gaussian bound at $y = x$, with $p_t(x, x) = \sum_i e^{-t \nu_i^2} |\tilde e_i(x)|^2$
-(\Cref{lem:heat-kernel}(1)). (2) At $t = (c_0 n)^{-2}$, $\sqrt t = (c_0 n)^{-1}$, and (1) with
-the volume bound gives
-$\sum_i e^{-t \nu_i^2} |\tilde e_i(x)|^2 \leq \max(C, 0) \, (c_0 n)^D/c_V$; apply
-\Cref{lem:local-weyl-heat-diagonal}(2). (3) For $\mu \neq 0$ the volume lower bound of
-\Cref{lem:doubling-bounded}(3) holds with $D = \log_2 A$, and (2) applies; for $\mu = 0$ apply
-\Cref{lem:local-weyl-heat-diagonal}(3). The heat trace bound follows by
-\Cref{lem:heat-trace-bound}(3).
+(\Cref{lem:heat-kernel}(1)). (2) For $0 < t \leq 1$, (1) with the volume bound at the radius
+$\sqrt t \leq 1$ gives $c_V t^{D/2} \sum_i e^{-t \nu_i^2} |\tilde e_i(x)|^2 \leq \max(C, 0)$;
+apply \Cref{lem:local-weyl-heat-diagonal}(3) with $C' = \max(C, 0)/c_V$. (3) For $\mu \neq 0$
+the volume lower bound of \Cref{lem:doubling-bounded}(3) holds with $D = \log_2 A$, and (2)
+applies; for $\mu = 0$ apply \Cref{lem:local-weyl-heat-diagonal}(4). The heat trace bound
+follows by \Cref{lem:heat-trace-bound}(3).
 \end{proof}
 
 \begin{lemma}[The two estimates in $L_2$ from integrals of the kernel]
@@ -10831,9 +10836,8 @@ comparable to the levels with constant $c_0$ (\Cref{def:frequency-bound}).
 \begin{proof}
 \leanok
 (1) is the bound at $y = x$, with $p_t(x, x) = \sum_i e^{-t \nu_i^2} |\tilde e_i(x)|^2$
-(\Cref{lem:heat-kernel}(1)). (2) At $t = (c_0 n)^{-2}$, (1) gives
-$\sum_i e^{-t \nu_i^2} |\tilde e_i(x)|^2 \leq \max(C, 0) \, (c_0 n)^q$; apply
-\Cref{lem:local-weyl-heat-diagonal}(2). (3) Let $V = t^{q/2} > 0$. Since
+(\Cref{lem:heat-kernel}(1)). (2) By (1), \Cref{lem:local-weyl-heat-diagonal}(3) applies with
+$C' = \max(C, 0)$. (3) Let $V = t^{q/2} > 0$. Since
 $(j + 1)^q \leq (j + 1)^m$, $\mu(B(x, (j + 1) \sqrt t)) \leq \max(C_V, 0) \, V (j + 1)^m$ for
 every $j \in \N$, and $\mu(B(x, \gamma \sqrt t)) \leq \max(C_V, 0) \, \gamma^m V$ for every
 $\gamma \geq 1$. So \Cref{thm:gaussian-ball-integrals}(3) applies with the radius $\sqrt t$, the

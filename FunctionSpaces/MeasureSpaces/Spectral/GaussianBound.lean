@@ -26,12 +26,14 @@ comparable to the levels (`ContinuousSpectralBasis.FrequencyBound`), and heat ke
 * **The Gaussian upper bound** (`ContinuousSpectralBasis.GaussianBound`): for `0 < t ≤ 1` the
   diagonal series `∑_i e^(-t ν_i²) |ẽ_i(x)|²` converges and
   `|p_t(x, y)| (μ(B(x, √t)) μ(B(y, √t)))^(1/2) ≤ C e^(-c ρ(x, y)²/t)`.
-* **The local Weyl bound** follows from the diagonal alone: if `μ(B(x, r)) ≥ c₁ r^D` for
-  `0 < r ≤ 1`, then `∑_{λ(i) < n} |ẽ_i(x)|² ≤ C_W n^D`
-  (`ContinuousSpectralBasis.GaussianBound.localWeylBound_of_le_measureReal_ball`), at the time
+* **The local Weyl bound** follows from the diagonal alone: if `p_t(x, x) t^(D/2) ≤ K` for
+  `0 < t ≤ 1`, then `∑_{λ(i) < n} |ẽ_i(x)|² ≤ e K c₀^D n^D`
+  (`ContinuousSpectralBasis.localWeylBound_of_tsum_mul_sqrt_rpow_le`), at the time
   `t = (c₀ n)^(-2)`, where `e^(-t ν_i²) ≥ e^(-1)` on the levels `< n`
-  (`ContinuousSpectralBasis.sum_norm_basisFun_sq_le_exp_mul_tsum`). On a doubling space the
-  volume lower bound holds with `D = log₂ A`
+  (`ContinuousSpectralBasis.sum_norm_basisFun_sq_le_exp_mul_tsum`). Under the Gaussian bound
+  this holds with `K = max(C, 0)/c₁` if `μ(B(x, r)) ≥ c₁ r^D` for `0 < r ≤ 1`
+  (`ContinuousSpectralBasis.GaussianBound.localWeylBound_of_le_measureReal_ball`). On a doubling
+  space the volume lower bound holds with `D = log₂ A`
   (`ContinuousSpectralBasis.GaussianBound.exists_localWeylBound`).
 * **The one-sided form** `|p_t(x, y)| μ(B(x, √t)) ≤ C₁ e^(-c ρ(x, y)²/(2t))`
   (`ContinuousSpectralBasis.GaussianBound.norm_heatKernel_mul_measureReal_ball_le`): the ratio of
@@ -254,6 +256,39 @@ theorem heatTailBound_of_setLIntegral_compl_ball_le
   rwa [ENNReal.toReal_mul, ENNReal.toReal_pow, toReal_eNorm, ← measureReal_def,
     ENNReal.toReal_ofReal (by have := zero_le_one.trans hγ; positivity)] at this
 
+/-! ### The local Weyl bound from the diagonal -/
+
+variable {B} in
+/-- **The local Weyl bound from an on-diagonal bound of the heat kernel**: if, for `0 < t ≤ 1`, the
+diagonal series converges and `p_t(x, x) t^(D/2) ≤ K`, that is
+`(∑_i e^(-t ν_i²) |ẽ_i(x)|²) (√t)^D ≤ K` for every `x`, then `B` satisfies the local Weyl bound
+of dimension `D` with constant `e K c₀^D`. At `t = (c₀ n)^(-2)`, `(√t)^D = (c₀ n)^(-D)`, so the
+heat trace is at most `K c₀^D n^D` (`ContinuousSpectralBasis.localWeylBound_of_tsum_le`, Mathlib's
+`Real.inv_rpow`, `Real.mul_rpow`). -/
+theorem localWeylBound_of_tsum_mul_sqrt_rpow_le {c₀ : ℝ} (hν : B.FrequencyBound ν c₀)
+    {D K : ℝ} (hK : 0 ≤ K)
+    (hs : ∀ t : ℝ, 0 < t → t ≤ 1 → ∀ x : M,
+      Summable fun i => Real.exp (-t * ν i ^ 2) * ‖B.basisFun i x‖ ^ 2)
+    (hle : ∀ t : ℝ, 0 < t → t ≤ 1 → ∀ x : M,
+      (∑' i, Real.exp (-t * ν i ^ 2) * ‖B.basisFun i x‖ ^ 2) * √t ^ D ≤ K) :
+    B.LocalWeylBound D (Real.exp 1 * (K * c₀ ^ D)) := by
+  have hc₀ : 0 < c₀ := zero_lt_one.trans_le hν.one_le
+  refine localWeylBound_of_tsum_le hν (by positivity)
+    (fun n hn x => hs _ (inv_mul_natCast_sq_mem_Ioc hν.one_le hn).1
+      (inv_mul_natCast_sq_mem_Ioc hν.one_le hn).2 x) fun n hn x => ?_
+  obtain ⟨ht0, ht1⟩ := inv_mul_natCast_sq_mem_Ioc hν.one_le hn
+  have hcn : 0 < c₀ * n := mul_pos hc₀ (by exact_mod_cast hn)
+  have hdiag := hle _ ht0 ht1 x
+  rw [Real.sqrt_sq (inv_nonneg.2 hcn.le)] at hdiag
+  have hkey : K * c₀ ^ D * (n : ℝ) ^ D * (c₀ * n)⁻¹ ^ D = K := by
+    rw [Real.inv_rpow hcn.le, Real.mul_rpow hc₀.le (Nat.cast_nonneg n)]
+    have : 0 < c₀ ^ D := Real.rpow_pos_of_pos hc₀ D
+    have : 0 < (n : ℝ) ^ D := Real.rpow_pos_of_pos (by exact_mod_cast hn) D
+    field_simp
+  refine le_of_mul_le_mul_right ?_ (Real.rpow_pos_of_pos (inv_pos.2 hcn) D)
+  rw [hkey]
+  exact hdiag
+
 /-! ### Gaussian upper bounds -/
 
 variable (ν) in
@@ -293,37 +328,25 @@ theorem heatKernel_self_mul_le (hG : B.GaussianBound ν C c) {t : ℝ} (ht : 0 <
   simpa using h
 
 /-- **The local Weyl bound from a volume lower bound**: if `c₁ r^D ≤ μ(B(x, r))` for all `x` and
-`0 < r ≤ 1`, then `∑_{λ(i) < n} |ẽ_i(x)|² ≤ C_W n^D` with `C_W = e max(C, 0) c₀^D / c₁`. At
-`t = (c₀ n)^(-2)`, `√t = (c₀ n)^(-1)`, the diagonal bound
-(`ContinuousSpectralBasis.GaussianBound.heatKernel_self_mul_le`) and the volume bound give
-`∑_i e^(-t ν_i²) |ẽ_i(x)|² ≤ max(C, 0) (c₀ n)^D / c₁`
-(`ContinuousSpectralBasis.localWeylBound_of_tsum_le`). -/
+`0 < r ≤ 1`, then `∑_{λ(i) < n} |ẽ_i(x)|² ≤ C_W n^D` with `C_W = e max(C, 0) c₀^D / c₁`. For
+`0 < t ≤ 1` the diagonal bound
+(`ContinuousSpectralBasis.GaussianBound.heatKernel_self_mul_le`) and the volume bound at the
+radius `√t` give `(∑_i e^(-t ν_i²) |ẽ_i(x)|²) (√t)^D ≤ max(C, 0) / c₁`
+(`ContinuousSpectralBasis.localWeylBound_of_tsum_mul_sqrt_rpow_le`). -/
 theorem localWeylBound_of_le_measureReal_ball (hG : B.GaussianBound ν C c) {c₀ : ℝ}
     (hν : B.FrequencyBound ν c₀) {D c₁ : ℝ} (hc₁ : 0 < c₁)
     (hvol : ∀ (x : M) (r : ℝ), 0 < r → r ≤ 1 → c₁ * r ^ D ≤ μ.real (ball x r)) :
     B.LocalWeylBound D (Real.exp 1 * (max C 0 * c₀ ^ D / c₁)) := by
-  have hc₀ : 0 < c₀ := zero_lt_one.trans_le hν.one_le
-  refine localWeylBound_of_tsum_le hν (by positivity)
-    (fun n hn x => hG.summable _ (inv_mul_natCast_sq_mem_Ioc hν.one_le hn).1
-      (inv_mul_natCast_sq_mem_Ioc hν.one_le hn).2 x) fun n hn x => ?_
-  obtain ⟨ht0, ht1⟩ := inv_mul_natCast_sq_mem_Ioc hν.one_le hn
-  have hcn : 0 < c₀ * n := mul_pos hc₀ (by exact_mod_cast hn)
-  have hsq : √((c₀ * n)⁻¹ ^ 2) = (c₀ * n)⁻¹ := Real.sqrt_sq (inv_nonneg.2 hcn.le)
-  have hdiag := hG.heatKernel_self_mul_le ht0 ht1 x
-  rw [hsq] at hdiag
-  have hvx := hvol x (c₀ * n)⁻¹ (inv_pos.2 hcn)
-    (inv_le_one_of_one_le₀ (one_le_mul_of_one_le_of_one_le hν.one_le (by exact_mod_cast hn)))
-  set T := ∑' i, Real.exp (-((c₀ * n)⁻¹ ^ 2) * ν i ^ 2) * ‖B.basisFun i x‖ ^ 2
+  rw [← div_mul_eq_mul_div]
+  refine localWeylBound_of_tsum_mul_sqrt_rpow_le hν (by positivity) hG.summable
+    fun t ht ht1 x => ?_
+  have hdiag := hG.heatKernel_self_mul_le ht ht1 x
+  have hvx := hvol x √t (Real.sqrt_pos.2 ht) (Real.sqrt_le_one.2 ht1)
+  set T := ∑' i, Real.exp (-t * ν i ^ 2) * ‖B.basisFun i x‖ ^ 2
   have hT : 0 ≤ T := tsum_nonneg fun i => by positivity
-  have hpos : 0 < c₁ * ((c₀ * n)⁻¹) ^ D := by positivity
-  have hkey : max C 0 * c₀ ^ D / c₁ * (n : ℝ) ^ D * (c₁ * ((c₀ * n)⁻¹) ^ D) = max C 0 := by
-    rw [Real.inv_rpow hcn.le, Real.mul_rpow hc₀.le (Nat.cast_nonneg n)]
-    have : 0 < c₀ ^ D := Real.rpow_pos_of_pos hc₀ D
-    have : 0 < (n : ℝ) ^ D := Real.rpow_pos_of_pos (by exact_mod_cast hn) D
-    field_simp
-  refine le_of_mul_le_mul_right ?_ hpos
-  rw [hkey]
-  calc T * (c₁ * ((c₀ * n)⁻¹) ^ D) ≤ T * μ.real (ball x (c₀ * n)⁻¹) := by gcongr
+  rw [le_div_iff₀ hc₁]
+  calc T * √t ^ D * c₁ = T * (c₁ * √t ^ D) := by ring
+    _ ≤ T * μ.real (ball x √t) := mul_le_mul_of_nonneg_left hvx hT
     _ ≤ C := hdiag
     _ ≤ max C 0 := le_max_left _ _
 
@@ -553,28 +576,13 @@ theorem heatKernel_self_mul_sqrt_rpow_le (hP : B.PowerGaussianBound ν q C c) {t
   simpa using h
 
 /-- **The local Weyl bound of dimension `q`**: `∑_{λ(i) < n} |ẽ_i(x)|² ≤ e max(C, 0) c₀^q n^q`,
-from the power Gaussian bound on the diagonal alone. At `t = (c₀ n)^(-2)` the diagonal bound gives
-`∑_i e^(-t ν_i²) |ẽ_i(x)|² ≤ max(C, 0) (c₀ n)^q`
-(`ContinuousSpectralBasis.localWeylBound_of_tsum_le`, Mathlib's `Real.mul_rpow`). -/
+from the power Gaussian bound on the diagonal alone: the diagonal bound
+(`ContinuousSpectralBasis.PowerGaussianBound.heatKernel_self_mul_sqrt_rpow_le`) is the hypothesis
+of `ContinuousSpectralBasis.localWeylBound_of_tsum_mul_sqrt_rpow_le` with `K = max(C, 0)`. -/
 theorem localWeylBound (hP : B.PowerGaussianBound ν q C c) {c₀ : ℝ}
-    (hν : B.FrequencyBound ν c₀) : B.LocalWeylBound q (Real.exp 1 * (max C 0 * c₀ ^ q)) := by
-  have hc₀ : 0 < c₀ := zero_lt_one.trans_le hν.one_le
-  refine localWeylBound_of_tsum_le hν (by positivity)
-    (fun n hn x => hP.summable _ (inv_mul_natCast_sq_mem_Ioc hν.one_le hn).1
-      (inv_mul_natCast_sq_mem_Ioc hν.one_le hn).2 x) fun n hn x => ?_
-  obtain ⟨ht0, ht1⟩ := inv_mul_natCast_sq_mem_Ioc hν.one_le hn
-  have hcn : 0 < c₀ * n := mul_pos hc₀ (by exact_mod_cast hn)
-  have hdiag := hP.heatKernel_self_mul_sqrt_rpow_le ht0 ht1 x
-  rw [Real.sqrt_sq (inv_nonneg.2 hcn.le)] at hdiag
-  have hpos : 0 < (c₀ * n)⁻¹ ^ q := Real.rpow_pos_of_pos (inv_pos.2 hcn) q
-  have hkey : max C 0 * c₀ ^ q * (n : ℝ) ^ q * (c₀ * n)⁻¹ ^ q = max C 0 := by
-    rw [Real.inv_rpow hcn.le, Real.mul_rpow hc₀.le (Nat.cast_nonneg n)]
-    have : 0 < c₀ ^ q := Real.rpow_pos_of_pos hc₀ q
-    have : 0 < (n : ℝ) ^ q := Real.rpow_pos_of_pos (by exact_mod_cast hn) q
-    field_simp
-  refine le_of_mul_le_mul_right ?_ hpos
-  rw [hkey]
-  exact hdiag.trans (le_max_left _ _)
+    (hν : B.FrequencyBound ν c₀) : B.LocalWeylBound q (Real.exp 1 * (max C 0 * c₀ ^ q)) :=
+  localWeylBound_of_tsum_mul_sqrt_rpow_le hν (le_max_right C 0) hP.summable
+    fun _ ht ht1 x => (hP.heatKernel_self_mul_sqrt_rpow_le ht ht1 x).trans (le_max_left C 0)
 
 /-- **Row integrals of the kernel off a ball for power volumes**: if `μ(B(x, r)) ≤ κ r^q` for all
 `r > 0`, then `∫_{ρ(x, y) ≥ r} |p_t(x, y)| dμ(y) ≤ C' e^(-c r²/(2t))` for `0 < t ≤ 1`, `r ≥ 0`,
