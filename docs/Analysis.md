@@ -86,7 +86,7 @@ powers (`MeasureTheory.eLpNorm_rpow_eq`).
   `MeasureTheory.lintegral_mul_le_of_schur_row`), the bound of an integral operator from `L_p` to
   `L_∞` row by row.
 * **Phragmén–Lindelöf with Gaussian decay.** Let `F` be holomorphic on the right half-plane
-  `Re z > 0` with `|F(z)| ≤ B` there, and `|F(t)| ≤ A e^(-γ/t)` for real `0 < t ≤ 1`, `γ ≥ 0`.
+  `Re z > 0` with `|F(z)| ≤ B` there, and `|F(t)| ≤ A e^(-γ/t)` for real `0 < t ≤ 1`, `γ ∈ ℝ`.
   Then `|F(z)| ≤ B e^(-γ Re(1/z))` for every `z` with `Re z > 0`
   (`Complex.norm_le_mul_exp_neg_re_inv`; Coulhon–Sikora, Proc. Lond. Math. Soc. 96 (2008),
   Proposition 2.2, there with the decay assumed for all `t > 0`). The proof applies Mathlib's

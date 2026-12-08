@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Complex.PhragmenLindelof
 # The Phragmén–Lindelöf principle with Gaussian decay on the real axis
 
 Let `F` be holomorphic on the open right half-plane `Re z > 0` and bounded there by `B`. If on
-the real segment `0 < t ≤ 1` the function decays like `|F(t)| ≤ A e^(-γ/t)` with `γ ≥ 0`, then
+the real segment `0 < t ≤ 1` the function decays like `|F(t)| ≤ A e^(-γ/t)` with `γ ∈ ℝ`, then
 the decay passes to the whole half-plane with the constant `B` in front:
 
 `|F(z)| ≤ B e^(-γ Re(1/z))`   for `Re z > 0`   (`Complex.norm_le_mul_exp_neg_re_inv`).
@@ -21,7 +21,8 @@ This is Proposition 2.2 of Coulhon–Sikora (Proc. Lond. Math. Soc. 96 (2008)), 
 the times `0 < t ≤ 1` are needed. It turns Davies–Gaffney estimates of a heat semigroup at real
 times into estimates at complex times.
 
-**Proof.** For `ε > 0` the function `g_ε(ζ) = e^(γζ) F((ζ + ε)⁻¹)` is holomorphic on
+**Proof.** For `γ < 0` the bound `|F(z)| ≤ B` suffices, since `Re(1/z) > 0`. Let `γ ≥ 0`.
+For `ε > 0` the function `g_ε(ζ) = e^(γζ) F((ζ + ε)⁻¹)` is holomorphic on
 `Re ζ > -ε`, a neighbourhood of the closed right half-plane, and grows at most like `B e^(γ|ζ|)`.
 On the imaginary axis `(ζ + ε)⁻¹` lies in the right half-plane, so `|g_ε| ≤ B` there. On the real
 axis, for `x ≥ 1` the point `t = (x + ε)⁻¹` lies in `(0, 1]`, so
@@ -129,19 +130,23 @@ theorem norm_exp_mul_comp_inv_add_le {F : ℂ → ℂ} {A B γ ε : ℝ} (hγ : 
 
 /-- **Phragmén–Lindelöf with Gaussian decay** (Coulhon–Sikora, Proposition 2.2, with the decay
 assumed for `0 < t ≤ 1` only): let `F` be holomorphic on the open right half-plane `Re z > 0`,
-with `|F(z)| ≤ B` there, and let `|F(t)| ≤ A e^(-γ/t)` for real `0 < t ≤ 1`, with `γ ≥ 0`. Then
+with `|F(z)| ≤ B` there, and let `|F(t)| ≤ A e^(-γ/t)` for real `0 < t ≤ 1`, with `γ ∈ ℝ`. Then
 
 `|F(z)| ≤ B e^(-γ Re(1/z))`   for every `z` with `Re z > 0`.
 
 The bound involves only `B` and the rate `γ`; the constant `A` of the decay on the real segment
-drops out. For `0 < ε < Re(z⁻¹)` the bound of `Complex.norm_exp_mul_comp_inv_add_le` at
-`ζ = z⁻¹ - ε` gives `|F(z)| ≤ B e^(-γ (Re(z⁻¹) - ε))`; let `ε → 0` (Mathlib's
-`ge_of_tendsto`). -/
-theorem norm_le_mul_exp_neg_re_inv {F : ℂ → ℂ} {A B γ : ℝ} (hγ : 0 ≤ γ)
+drops out. For `γ < 0` it follows from `|F(z)| ≤ B`, since `Re(z⁻¹) > 0`
+(`Complex.re_inv_pos`) gives `e^(-γ Re(z⁻¹)) ≥ 1` (Mathlib's `Real.one_le_exp`). For `γ ≥ 0`
+and `0 < ε < Re(z⁻¹)` the bound of `Complex.norm_exp_mul_comp_inv_add_le` at `ζ = z⁻¹ - ε` gives
+`|F(z)| ≤ B e^(-γ (Re(z⁻¹) - ε))`; let `ε → 0` (Mathlib's `ge_of_tendsto`). -/
+theorem norm_le_mul_exp_neg_re_inv {F : ℂ → ℂ} {A B γ : ℝ}
     (hF : DifferentiableOn ℂ F {z | 0 < z.re}) (hB : ∀ z, 0 < z.re → ‖F z‖ ≤ B)
     (hA : ∀ t : ℝ, 0 < t → t ≤ 1 → ‖F t‖ ≤ A * Real.exp (-γ / t)) {z : ℂ} (hz : 0 < z.re) :
     ‖F z‖ ≤ B * Real.exp (-γ * (z⁻¹).re) := by
   have hz' : 0 < (z⁻¹).re := re_inv_pos hz
+  rcases lt_or_ge γ 0 with hγ | hγ
+  · exact (hB z hz).trans (le_mul_of_one_le_right ((norm_nonneg _).trans (hB z hz))
+      (Real.one_le_exp (mul_nonneg (neg_nonneg.2 hγ.le) hz'.le)))
   have key : ∀ ε, 0 < ε → ε < (z⁻¹).re →
       ‖F z‖ ≤ B * Real.exp (-γ * ((z⁻¹).re - ε)) := by
     intro ε hε hεz

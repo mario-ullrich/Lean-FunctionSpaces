@@ -158,7 +158,7 @@ theorem DaviesGaffney.norm_heatForm_le_exp (hDG : B.DaviesGaffney ν C c) {z : �
     ring
   have h := Complex.norm_le_mul_exp_neg_re_inv
     (F := fun z => B.heatForm ν z (Rd.indicatorLp hU f) (Rd.indicatorLp hV g))
-    (mul_nonneg hDG.pos.le (sq_nonneg r)) (B.differentiableOn_heatForm ν _ _) hbd hA hz
+    (B.differentiableOn_heatForm ν _ _) hbd hA hz
   refine h.trans (le_of_eq ?_)
   rw [mul_comm, show -(c * r ^ 2) * (z⁻¹).re = -c * r ^ 2 * (z⁻¹).re by ring]
 

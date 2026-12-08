@@ -320,7 +320,7 @@ declarations.
   The shell integrals need no doubling and can go first, with the Gaussian series in `Real`.
 * **Gaussian decay in the right half-plane**
   (`FunctionSpaces/Analysis/Complex/PhragmenLindelofGaussian.lean`): for `F` holomorphic and
-  bounded by `B` on `Re z > 0` with `|F(t)| ≤ A e^(-γ/t)` for real `0 < t ≤ 1` and `γ ≥ 0`,
+  bounded by `B` on `Re z > 0` with `|F(t)| ≤ A e^(-γ/t)` for real `0 < t ≤ 1` and `γ ∈ ℝ`,
   `|F(z)| ≤ B e^(-γ Re(1/z))` on the whole half-plane, with `B` in front and `A` gone
   (`Complex.norm_le_mul_exp_neg_re_inv`; Coulhon–Sikora, Proposition 2.2), and `0 < Re(1/z)` for
   `Re z > 0` (`Complex.re_inv_pos`). A corollary of Mathlib's

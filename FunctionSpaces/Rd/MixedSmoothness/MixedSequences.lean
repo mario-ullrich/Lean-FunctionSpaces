@@ -135,22 +135,28 @@ theorem tsum_prod_eq_prod_tsum {ι κ R : Type*} [Fintype ι] [CommSemiring R] [
 
 section SummableNorm
 
-variable {ι κ R : Type*} [Fintype ι] [NormedCommRing R] [NormOneClass R]
+variable {ι κ R : Type*} [Fintype ι] [NormedCommRing R]
 
 /-- **Products of absolutely summable families are absolutely summable**: if
 `∑_n ‖F_i(n)‖ < ∞` for every `i` of the finite index set `ι`, then
-`∑_{k : ι → κ} ‖∏_i F_i(k_i)‖ < ∞`. Every finite partial sum lies in the sum over a box `T^ι`
-(`Fintype.piFinset`), which is `∏_i ∑_{n ∈ T} ‖F_i(n)‖ ≤ ∏_i ∑_n ‖F_i(n)‖` by Mathlib's
-`Finset.sum_prod_piFinset`; then `summable_of_sum_le`. -/
+`∑_{k : ι → κ} ‖∏_i F_i(k_i)‖ < ∞`. For empty `ι` the type `ι → κ` has one element
+(Mathlib's `Summable.of_finite`). Otherwise `‖∏_i a_i‖ ≤ ∏_i ‖a_i‖` (Mathlib's
+`Finset.norm_prod_le'`, which needs no `‖1‖ = 1` for a nonempty product), and every finite
+partial sum lies in the sum over a box `T^ι` (`Fintype.piFinset`), which is
+`∏_i ∑_{n ∈ T} ‖F_i(n)‖ ≤ ∏_i ∑_n ‖F_i(n)‖` by Mathlib's `Finset.sum_prod_piFinset`; then
+`summable_of_sum_le`. -/
 theorem summable_norm_prod_of_summable_norm {F : ι → κ → R}
     (hF : ∀ i, Summable fun n => ‖F i n‖) :
     Summable fun k : ι → κ => ‖∏ i, F i (k i)‖ := by
   classical
+  rcases isEmpty_or_nonempty ι with hι | hι
+  · exact Summable.of_finite
   refine summable_of_sum_le (c := ∏ i, ∑' n, ‖F i n‖) (fun _ => norm_nonneg _) fun u => ?_
   set T : Finset κ := u.biUnion fun k => Finset.univ.image k
   calc ∑ k ∈ u, ‖∏ i, F i (k i)‖
       ≤ ∑ k ∈ Fintype.piFinset fun _ => T, ∏ i, ‖F i (k i)‖ := by
-        refine (Finset.sum_le_sum fun k _ => Finset.norm_prod_le _ _).trans ?_
+        refine (Finset.sum_le_sum fun k _ =>
+          Finset.norm_prod_le' _ Finset.univ_nonempty _).trans ?_
         refine Finset.sum_le_sum_of_subset_of_nonneg (fun k hk => ?_) fun _ _ _ => by positivity
         exact Fintype.mem_piFinset.2 fun i =>
           Finset.mem_biUnion.2 ⟨k, hk, Finset.mem_image_of_mem _ (Finset.mem_univ i)⟩

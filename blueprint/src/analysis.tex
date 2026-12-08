@@ -527,7 +527,7 @@ $A e^a$. The proof uses Mathlib's Phragm\'en--Lindel\"of principle in the right 
   Complex.norm_exp_ofReal_mul_mul, Complex.diffContOnCl_exp_mul_comp_inv_add,
   Complex.norm_exp_mul_comp_inv_add_real_le, Complex.norm_exp_mul_comp_inv_add_le}
 \leanok
-Let $A, B \in \R$ and $\gamma \geq 0$, and let $F$ be holomorphic on the open right half-plane
+Let $A, B, \gamma \in \R$, and let $F$ be holomorphic on the open right half-plane
 $\C_+ = \{z \in \C : \operatorname{Re} z > 0\}$, bounded by $B$ there and with Gaussian decay on
 the real segment $(0, 1]$:
 \[
@@ -544,6 +544,9 @@ Then
 
 \begin{proof}
 \leanok
+For $\gamma < 0$ the claim follows from $|F(z)| \leq B$, since
+$\operatorname{Re}(1/z) = \operatorname{Re} z/|z|^2 > 0$ gives
+$e^{-\gamma \operatorname{Re}(1/z)} \geq 1$. Let $\gamma \geq 0$.
 Fix $\varepsilon > 0$ and let $g_\varepsilon(\zeta) = e^{\gamma \zeta} F(1/(\zeta + \varepsilon))$.
 For $\operatorname{Re} \zeta > -\varepsilon$ the point $1/(\zeta + \varepsilon)$ lies in $\C_+$, so
 $g_\varepsilon$ is holomorphic on a neighbourhood of the closed half-plane
