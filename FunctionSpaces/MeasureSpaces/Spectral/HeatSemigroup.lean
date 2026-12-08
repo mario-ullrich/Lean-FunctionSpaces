@@ -717,9 +717,10 @@ theorem ofReal_norm_sq_heatSection {t : ℝ}
 /-- **The semigroup moves the section in time**: `e^(-sL) p_t(·, x) = p_{s+t}(·, x)` for real
 `s ≥ 0`, coefficient by coefficient (`ContinuousSpectralBasis.repr_heatSection`). -/
 theorem heatSemigroup_heatSection {t s : ℝ}
-    (hs : Summable fun i => Real.exp (-t * ν i ^ 2) * ‖B.basisFun i‖ ^ 2) (hs0 : 0 ≤ s)
+    (hs : Summable fun i => Real.exp (-t * ν i ^ 2) * ‖B.basisFun i‖ ^ 2)
     (hz : 0 ≤ (s : ℂ).re) (x : M) :
     B.heatSemigroup ν s hz (B.heatSection ν t x) = B.heatSection ν (s + t) x := by
+  have hs0 : 0 ≤ s := by rwa [Complex.ofReal_re] at hz
   have hst := B.summable_exp_neg_mul_norm_basisFun_sq_of_le hs (le_add_of_nonneg_left hs0)
   refine B.basis.repr.injective (lp.ext (funext fun i => ?_))
   have hexp : Real.exp (-s * ν i ^ 2) * Real.exp (-t * ν i ^ 2) =
