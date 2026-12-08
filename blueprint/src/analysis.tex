@@ -261,25 +261,31 @@ row.
 \section{Doubling measures and Gaussian integrals}
 \label{sec:doubling-measures}
 
-In this section $(X, \rho)$ is a pseudo-metric space with a measure $\mu$ for which open balls are
-measurable, and $B(x, r) = \{y \in X : \rho(x, y) < r\}$ is the open ball around $x \in X$ of
-radius $r \in \R$, empty for $r \leq 0$. A measure is doubling if doubling the radius of a ball
-multiplies its measure by at most a fixed factor (\Cref{def:ball-doubling}). This controls the
-volume of a ball under dilation and under a change of the centre (\Cref{lem:doubling-volumes}),
-and a finite doubling measure lives on a bounded space, with a lower bound for the volume of
-small balls (\Cref{lem:doubling-bounded}). The shells $\{y : j R \leq \rho(x, y) < (j + 1) R\}$
-around a point turn the integral of a function of $\rho(x, \cdot)$ into a series of volumes of
-balls (\Cref{lem:shell-integrals}). For a Gaussian $e^{-c \rho(x, y)^2/r^2}$ and balls whose
-volume grows polynomially in the radius the series converges, so the integral of the Gaussian is
-bounded by the volume of the single ball $B(x, r)$ (\Cref{thm:gaussian-ball-integrals}).
-Integrals of this kind bound the rows of a kernel with Gaussian decay, as Schur's test
-(\Cref{thm:schur-test}) requires.
+In this section $(X, \rho)$ is a pseudo-metric space with a measure $\mu$ for which every open set
+is measurable, and $B(x, r) = \{y \in X : \rho(x, y) < r\}$ is the open ball around $x \in X$ of
+radius $r \in \R$, empty for $r \leq 0$. The letter $A$ denotes a doubling constant
+(\Cref{def:ball-doubling}), and $D = \log_2 A$. For $m \in \N$ and $c > 0$,
+$S(m, c) = \sum_{j=0}^\infty (j + 1)^m e^{-c j^2}$ is the Gaussian series, a finite number
+(\Cref{lem:gaussian-series}).
+
+A measure is doubling if doubling the radius of a ball multiplies its measure by at most a fixed
+factor (\Cref{def:ball-doubling}). This controls the volume of a ball under dilation and under a
+change of the centre (\Cref{lem:doubling-volumes}), and a finite doubling measure lives on a
+bounded space, with a lower bound for the volume of small balls (\Cref{lem:doubling-bounded}).
+The shells $\{y : j R \leq \rho(x, y) < (j + 1) R\}$ around a point turn the integral of a
+function of $\rho(x, \cdot)$ into a series of volumes of balls (\Cref{lem:shell-integrals}). For
+a Gaussian $e^{-c \rho(x, y)^2/r^2}$ and balls whose volume grows polynomially in the radius the
+series converges, so the integral of the Gaussian is bounded by the volume of the single ball
+$B(x, r)$ (\Cref{thm:gaussian-ball-integrals}). Integrals of this kind bound the rows of a kernel
+with Gaussian decay, as Schur's test (\Cref{thm:schur-test}) requires.
 
 \begin{definition}[Doubling measure]
 \label{def:ball-doubling}
 \lean{MeasureTheory.Measure.BallDoubling}
 \leanok
-Let $A \geq 0$. A measure $\mu$ on $X$ is \emph{doubling} with constant $A$ if
+Let $(X, \rho)$ be a pseudo-metric space, let $B(x, r) = \{y \in X : \rho(x, y) < r\}$ be the open
+ball around $x \in X$ of radius $r \in \R$, and let $A \geq 0$. A measure $\mu$ on $X$ is
+\emph{doubling} with constant $A$ if
 \[
   \mu(B(x, 2r)) \leq A \, \mu(B(x, r))
   \qquad \text{for every } x \in X \text{ and every } r \in \R .
@@ -303,16 +309,17 @@ measures control closed balls of small radius only. Coulhon, Kerkyacharian and P
   MeasureTheory.Measure.BallDoubling.measure_ball_mul_le_rpow}
 \leanok
 \uses{def:ball-doubling}
-Let $\mu$ be doubling with constant $A$ (\Cref{def:ball-doubling}), and let $x, y \in X$ and
-$r \in \R$.
+Let $\mu$ be doubling with constant $A$ (\Cref{def:ball-doubling}):
+$\mu(B(z, 2s)) \leq A \, \mu(B(z, s))$ for all $z \in X$ and $s \in \R$, where
+$B(z, s) = \{y \in X : \rho(z, y) < s\}$. Let $x, y \in X$ and $r \in \R$.
 \begin{enumerate}
   \item For every $m \in \N$ and every $0 \leq \gamma \leq 2^m$,
     $\mu(B(x, \gamma r)) \leq A^m \mu(B(x, r))$.
-  \item If $A \leq 2^n$ with $n \in \N$, then $\mu(B(x, \gamma r)) \leq (2 \gamma)^n \mu(B(x, r))$
-    for every $\gamma \geq 1$.
-  \item If $A \leq 2^n$ with $n \in \N$, and $r > 0$, then
+  \item If $A \leq 2^n$ for some $n \in \N$, then
+    $\mu(B(x, \gamma r)) \leq (2 \gamma)^n \mu(B(x, r))$ for every $\gamma \geq 1$.
+  \item If $A \leq 2^n$ for some $n \in \N$, and $r > 0$, then
     \[
-      \mu(B(x, r)) \leq \Bigl( 2 \Bigl( 1 + \frac{\rho(x, y)}{r} \Bigr) \Bigr)^n \mu(B(y, r)) .
+      \mu(B(x, r)) \leq 2^n \Bigl( 1 + \frac{\rho(x, y)}{r} \Bigr)^n \mu(B(y, r)) .
     \]
   \item If $A \geq 1$, then $\mu(B(x, \gamma r)) \leq A \gamma^D \mu(B(x, r))$ for every
     $\gamma \geq 1$, where $D = \log_2 A$.
@@ -327,7 +334,8 @@ $B(x, \gamma r) \subseteq B(x, 2^m r)$, and for $r < 0$ the ball $B(x, \gamma r)
 $\mu(B(x, \gamma r)) \leq A^{k+1} \mu(B(x, r))$. If $A \leq 2^n$, then
 $A^{k+1} \leq (2^{k+1})^n \leq (2 \gamma)^n$; if $A \geq 1$, then
 $A^{k+1} = A \, (2^k)^D \leq A \gamma^D$.
-(3) $B(x, r) \subseteq B(y, r + \rho(x, y))$; apply (2) with $\gamma = 1 + \rho(x, y)/r$.
+(3) $B(x, r) \subseteq B(y, \gamma r)$ for $\gamma = 1 + \rho(x, y)/r \geq 1$; apply (2) at the
+centre $y$, and use $(2 \gamma)^n = 2^n \gamma^n$.
 \end{proof}
 
 A finite doubling measure lives on a bounded space; this is one direction
@@ -345,13 +353,15 @@ volumes in (3) below is the estimate~\cite[(2.5)]{CoulhonKerkyacharianPetrushev2
   MeasureTheory.Measure.BallDoubling.exists_mul_rpow_le_measureReal_ball}
 \leanok
 \uses{lem:doubling-volumes}
-Let $\mu$ be doubling with constant $A$ (\Cref{def:ball-doubling}).
+Let $\mu$ be doubling with constant $A$ (\Cref{def:ball-doubling}):
+$\mu(B(z, 2s)) \leq A \, \mu(B(z, s))$ for all $z \in X$ and $s \in \R$, where
+$B(z, s) = \{y \in X : \rho(z, y) < s\}$.
 \begin{enumerate}
   \item For all $x, y \in X$, $(1 + A^2) \, \mu(B(x, \rho(x, y)/2)) \leq A^2 \mu(X)$.
   \item If $\mu \neq 0$, then $\mu(B(x, r)) > 0$ for every $x \in X$ and every $r > 0$, and
     $\mu(U) > 0$ for every nonempty open set $U \subseteq X$.
-  \item If $\mu \neq 0$ is finite, then $A \geq 1$, there is $R \in \R$ with $\rho(x, y) < R$
-    for all $x, y \in X$, and there is $c_1 > 0$ with
+  \item If $\mu$ is finite and $\mu \neq 0$, then $A \geq 1$, there is $R \in \R$ with
+    $\rho(x, y) < R$ for all $x, y \in X$, and there is $c_1 > 0$ with
     \[
       \mu(B(x, r)) \geq c_1 r^D
       \qquad \text{for every } x \in X \text{ and every } 0 < r \leq 1 ,
@@ -369,13 +379,14 @@ $(1 + A^2) \, \mu(B(x, s)) \leq A^2 (\mu(B(y, s)) + \mu(B(x, s))) \leq A^2 \mu(X
 (2) If $\mu(B(x, r)) = 0$, then $\mu(B(x, 2^m r)) = 0$ for every $m \in \N$ by
 \Cref{lem:doubling-volumes}(1); these balls cover $X$, so $\mu = 0$. A nonempty open set
 contains a ball of positive radius.
-(3) $\mu(B(x, 1)) \leq \mu(B(x, 2)) \leq A \, \mu(B(x, 1))$ with $0 < \mu(B(x, 1)) < \infty$
-gives $A \geq 1$. Fix $x$. Since $\mu(B(x, k)) \to \mu(X)$ as $k \to \infty$ and
-$0 < \mu(X) < \infty$, some $k \in \N$ has $A^2 \mu(X) < (1 + A^2) \, \mu(B(x, k))$. Then (1)
-gives $\rho(x, y) < 2k$ for every $y \in X$, and $R = 4k$ bounds all distances. For
-$R' = \max(R, 1)$, $X = B(x, R')$, and \Cref{lem:doubling-volumes}(4) with
-$\gamma = R'/r \geq 1$ gives $\mu(X) \leq A (R'/r)^D \mu(B(x, r))$, so
-$c_1 = \mu(X)/(A R'^D)$ works.
+(3) Fix $x_0 \in X$, which exists since $\mu \neq 0$. By (2), $0 < \mu(B(x_0, 1)) < \infty$, and
+$\mu(B(x_0, 1)) \leq \mu(B(x_0, 2)) \leq A \, \mu(B(x_0, 1))$ gives $A \geq 1$. Since
+$\mu(B(x_0, k)) \to \mu(X)$ as $k \to \infty$ and $0 < \mu(X) < \infty$, some $k \in \N$ has
+$A^2 \mu(X) < (1 + A^2) \, \mu(B(x_0, k))$. Then (1) gives $\rho(x_0, y) < 2k$ for every
+$y \in X$, and by the triangle inequality $R = 4k$ bounds all distances. For the volumes let
+$x \in X$, $0 < r \leq 1$ and $R' = \max(R, 1)$. Then $X = B(x, R')$, and
+\Cref{lem:doubling-volumes}(4) with $\gamma = R'/r \geq 1$ gives
+$\mu(X) \leq A (R'/r)^D \mu(B(x, r))$, so $c_1 = \mu(X)/(A R'^D)$ works.
 \end{proof}
 
 \begin{lemma}[Integrals over shells]
@@ -383,11 +394,12 @@ $c_1 = \mu(X)/(A R'^D)$ works.
 \lean{MeasureTheory.lintegral_le_tsum_mul_measure_ball,
   MeasureTheory.lintegral_antitone_dist_le_tsum}
 \leanok
-Let $\mu$ be a measure on $X$, $x \in X$ and $R > 0$.
+Let $\mu$ be a measure on the pseudo-metric space $(X, \rho)$, let $x \in X$ and $R > 0$, and let
+$B(x, s) = \{y \in X : \rho(x, y) < s\}$. For $j \in \N$ the $j$-th shell around $x$ is
+$\{y \in X : j R \leq \rho(x, y) < (j + 1) R\}$.
 \begin{enumerate}
-  \item Let $f \colon X \to [0, \infty]$ and $b_j \in [0, \infty]$, $j \in \N$, with
-    $f(y) \leq b_j$ for every $j \in \N$ and every $y \in X$ with
-    $j R \leq \rho(x, y) < (j + 1) R$. Then
+  \item Let $f \colon X \to [0, \infty]$ and $b_0, b_1, b_2, \ldots \in [0, \infty]$ with
+    $f \leq b_j$ on the $j$-th shell for every $j \in \N$. Then
     \[
       \int_X f \, d\mu \leq \sum_{j=0}^\infty b_j \, \mu(B(x, (j + 1) R)) .
     \]
@@ -400,9 +412,11 @@ Let $\mu$ be a measure on $X$, $x \in X$ and $R > 0$.
 
 \begin{proof}
 \leanok
-(1) Every $y \in X$ lies in the shell of $j = \lfloor \rho(x, y)/R \rfloor$, so
+(1) Every $y \in X$ lies in the $j$-th shell for $j = \lfloor \rho(x, y)/R \rfloor$, and this
+shell lies in $B(x, (j + 1) R)$, so
 $f(y) \leq b_j \mathbf 1_{B(x, (j + 1) R)}(y) \leq \sum_i b_i \mathbf 1_{B(x, (i + 1) R)}(y)$;
-integrate the series term by term. (2) is (1) with $b_j = g(j R)$.
+integrate the series term by term. (2) is (1) with $b_j = g(j R)$, since
+$g(\rho(x, y)) \leq g(j R)$ on the $j$-th shell.
 \end{proof}
 
 \begin{lemma}[The Gaussian series]
@@ -436,11 +450,12 @@ $2 (1 + u) \leq 4 (j + 1)$ and $e^{-c u^2} \leq e^{-c j^2}$, so $C = 4^m S(m, c)
   exp_neg_mul_div_sq_le_of_mul_le, exp_neg_mul_div_sq_le_mul_of_le}
 \leanok
 \uses{lem:shell-integrals, lem:gaussian-series, lem:doubling-volumes}
-Let $\mu$ be a measure on $X$, $x \in X$, $r > 0$, $c > 0$ and $m \in \N$, and let $S(m, c)$ be
-the sum of the series of \Cref{lem:gaussian-series}.
+Let $\mu$ be a measure on the pseudo-metric space $(X, \rho)$, let $x \in X$, $r > 0$ and $c > 0$,
+and let $B(z, s) = \{y \in X : \rho(z, y) < s\}$. For $m \in \N$ let
+$S(m, c) = \sum_{j=0}^\infty (j + 1)^m e^{-c j^2}$, which is finite (\Cref{lem:gaussian-series}).
 \begin{enumerate}
-  \item Let $W \in [0, \infty]$ with $\mu(B(x, (j + 1) r)) \leq W (j + 1)^m$ for every
-    $j \in \N$. Then
+  \item Let $m \in \N$ and $W \in [0, \infty]$ with $\mu(B(x, (j + 1) r)) \leq W (j + 1)^m$ for
+    every $j \in \N$. Then
     \[
       \int_X e^{-c \rho(x, y)^2/r^2} \, d\mu(y) \leq S(m, c) \, W ,
     \]
@@ -449,8 +464,17 @@ the sum of the series of \Cref{lem:gaussian-series}.
       \int_{\{y \,:\, \rho(x, y) \geq R\}} e^{-c \rho(x, y)^2/r^2} \, d\mu(y)
       \leq e^{-c' R^2/r^2} \, S(m, c - c') \, W .
     \]
-  \item If $\mu$ is doubling with constant $A \leq 2^n$, $n \in \N$ (\Cref{def:ball-doubling}),
-    then the two bounds of (1) hold with $m = n$ and $W = 2^n \mu(B(x, r))$.
+  \item Let $\mu$ be doubling with constant $A \leq 2^n$ for some $n \in \N$, that is,
+    $\mu(B(z, 2s)) \leq A \, \mu(B(z, s))$ for all $z \in X$ and $s \in \R$
+    (\Cref{def:ball-doubling}). Then
+    \[
+      \int_X e^{-c \rho(x, y)^2/r^2} \, d\mu(y) \leq 2^n S(n, c) \, \mu(B(x, r)) ,
+    \]
+    and for every $0 \leq c' < c$ and every $R \geq 0$
+    \[
+      \int_{\{y \,:\, \rho(x, y) \geq R\}} e^{-c \rho(x, y)^2/r^2} \, d\mu(y)
+      \leq 2^n e^{-c' R^2/r^2} \, S(n, c - c') \, \mu(B(x, r)) .
+    \]
 \end{enumerate}
 \end{theorem}
 
@@ -461,7 +485,8 @@ the sum of the series of \Cref{lem:gaussian-series}.
 $\sum_j e^{-c j^2} \mu(B(x, (j + 1) r)) \leq S(m, c) \, W$. For $\rho(x, y) \geq R \geq 0$,
 $e^{-c \rho(x, y)^2/r^2} \leq e^{-c' R^2/r^2} e^{-(c - c') \rho(x, y)^2/r^2}$, and the first
 bound at the rate $c - c' > 0$ applies. (2) By \Cref{lem:doubling-volumes}(2) with
-$\gamma = j + 1$, $\mu(B(x, (j + 1) r)) \leq 2^n \mu(B(x, r)) \, (j + 1)^n$.
+$\gamma = j + 1$, $\mu(B(x, (j + 1) r)) \leq 2^n \mu(B(x, r)) \, (j + 1)^n$ for every $j \in \N$,
+so (1) applies with $m = n$ and $W = 2^n \mu(B(x, r))$.
 \end{proof}
 
 With $c' = c/2$ the tail carries the factor $e^{-c R^2/(2 r^2)}$. Part (1) uses no doubling, so it
@@ -487,9 +512,15 @@ $A e^a$. The proof uses Mathlib's Phragm\'en--Lindel\"of principle in the right 
   Complex.norm_exp_ofReal_mul_mul, Complex.diffContOnCl_exp_mul_comp_inv_add,
   Complex.norm_exp_mul_comp_inv_add_real_le, Complex.norm_exp_mul_comp_inv_add_le}
 \leanok
-Let $F$ be holomorphic on $\C_+$, and let $A, B \in \R$ and $\gamma \geq 0$ with
-$|F(z)| \leq B$ for every $z \in \C_+$ and $|F(t)| \leq A e^{-\gamma/t}$ for every real
-$0 < t \leq 1$. Then
+Let $A, B \in \R$ and $\gamma \geq 0$, and let $F$ be holomorphic on the open right half-plane
+$\C_+ = \{z \in \C : \operatorname{Re} z > 0\}$, bounded by $B$ there and with Gaussian decay on
+the real segment $(0, 1]$:
+\[
+  |F(z)| \leq B \quad (z \in \C_+) ,
+  \qquad
+  |F(t)| \leq A e^{-\gamma/t} \quad (t \in \R, \ 0 < t \leq 1) .
+\]
+Then
 \[
   |F(z)| \leq B \, e^{-\gamma \operatorname{Re}(1/z)}
   \qquad \text{for every } z \in \C_+ .
@@ -498,19 +529,27 @@ $0 < t \leq 1$. Then
 
 \begin{proof}
 \leanok
-Let $\varepsilon > 0$ and $g_\varepsilon(\zeta) = e^{\gamma \zeta} F(1/(\zeta + \varepsilon))$.
+Fix $\varepsilon > 0$ and let $g_\varepsilon(\zeta) = e^{\gamma \zeta} F(1/(\zeta + \varepsilon))$.
 For $\operatorname{Re} \zeta > -\varepsilon$ the point $1/(\zeta + \varepsilon)$ lies in $\C_+$, so
 $g_\varepsilon$ is holomorphic on a neighbourhood of the closed half-plane
 $\operatorname{Re} \zeta \geq 0$, with $|g_\varepsilon(\zeta)| \leq B e^{\gamma |\zeta|}$ there. On
 the imaginary axis $|g_\varepsilon(i s)| = |F(1/(i s + \varepsilon))| \leq B$. On the real axis,
 for $x \geq 1$ the time $t = 1/(x + \varepsilon)$ lies in $(0, 1]$, and
 $|g_\varepsilon(x)| \leq e^{\gamma x} |A| e^{-\gamma (x + \varepsilon)} \leq |A|$. The
-Phragm\'en--Lindel\"of principle in the right half-plane, for a function of growth at most
-$e^{c |\zeta|}$ that is bounded on the positive real axis and bounded by $B$ on the imaginary axis,
-gives $|g_\varepsilon| \leq B$ on $\operatorname{Re} \zeta \geq 0$. For $z \in \C_+$ and
-$0 < \varepsilon < \operatorname{Re}(1/z)$ put $\zeta = 1/z - \varepsilon$; then
+Phragm\'en--Lindel\"of principle in the right half-plane, applied to a function that grows at most
+like $e^{C |\zeta|}$, is bounded on the positive real axis and is bounded by $B$ on the imaginary
+axis, gives $|g_\varepsilon| \leq B$ on $\operatorname{Re} \zeta \geq 0$.
+
+Now let $z \in \C_+$. Then $\operatorname{Re}(1/z) = \operatorname{Re} z/|z|^2 > 0$. For
+$0 < \varepsilon < \operatorname{Re}(1/z)$ the point $\zeta = 1/z - \varepsilon$ has
+$\operatorname{Re} \zeta > 0$ and
+$|g_\varepsilon(\zeta)| = e^{\gamma (\operatorname{Re}(1/z) - \varepsilon)} |F(z)|$, so
 $|F(z)| \leq B e^{-\gamma (\operatorname{Re}(1/z) - \varepsilon)}$. Let $\varepsilon \to 0$.
 \end{proof}
+
+Since $\operatorname{Re}(1/z) = \operatorname{Re} z/|z|^2$, at the real points $z = t > 0$ the
+conclusion reads $|F(t)| \leq B e^{-\gamma/t}$: the decay on $(0, 1]$ extends to every $t > 0$,
+with the constant $B$ in place of $A$.
 
 \section{Approximate identities}
 
@@ -714,10 +753,11 @@ The dilations keep the $L_1$ norm, $\|\Phi_{2^k}\|_1 = \|\Phi\|_1$ (\Cref{lem:di
 torus these kernels represent the smooth radial Fourier multipliers as convolutions
 (\Cref{prop:torus-multiplier-convolution}).
 
-A smooth compactly supported $h$ on $\R$ also has a representation by damped exponentials
-$e^{-(1 - 2\pi i \xi) \tau}$. It is the representation used for the kernel bound under Gaussian
-heat-kernel bounds (\Cref{sec:gaussian-heat-kernel}), the formula (3.6) in the proof of
-\cite[Theorem~3.1]{CoulhonKerkyacharianPetrushev2012}.
+A smooth compactly supported $h \colon \R \to \R$ is also a superposition of the damped
+exponentials $\tau \mapsto e^{-(1 - 2\pi i \xi) \tau}$, $\xi \in \R$: apply Fourier inversion to
+$G(\tau) = h(\tau) e^\tau$ and multiply by $e^{-\tau}$. This is the representation used for the
+kernel bound under Gaussian heat-kernel bounds (\Cref{sec:gaussian-heat-kernel}), the formula
+(3.6) in the proof of \cite[Theorem~3.1]{CoulhonKerkyacharianPetrushev2012}.
 
 \begin{lemma}[Damped Fourier inversion]
 \label{lem:damped-fourier-inversion}
@@ -727,8 +767,9 @@ heat-kernel bounds (\Cref{sec:gaussian-heat-kernel}), the formula (3.6) in the p
   Rd.integrable_fourier_expMul_mul_pow, Rd.norm_one_sub_four_pi_mul_I_le,
   Rd.integrable_norm_fourier_expMul_mul_norm_pow}
 \leanok
-Let $h : \R \to \R$ be smooth with compact support, and let $G(\tau) = h(\tau) e^\tau$. Then $G$
-is a Schwartz function, and:
+Let $h : \R \to \R$ be smooth with compact support, let $G(\tau) = h(\tau) e^\tau$, and let
+$\widehat G(\xi) = \int_\R e^{-2\pi i x \xi} G(x) \, dx$ be its Fourier transform. Then $G$ is a
+Schwartz function, and:
 \begin{enumerate}
   \item for every $\tau \in \R$,
     \[
@@ -738,8 +779,8 @@ is a Schwartz function, and:
     \[
       h(2 \sigma s) = \int_\R \widehat G(\xi) \, e^{-\sigma s} \, e^{-w(\xi) s} \, d\xi ;
     \]
-  \item for every $n \in \N$ the functions $\xi \mapsto |\widehat G(\xi)| \, (1 + |\xi|)^n$ and
-    $\xi \mapsto |\widehat G(\xi)| \, |1 - 4 \pi i \xi|^n$ are integrable on $\R$.
+  \item for every $m \in \N$ the functions $\xi \mapsto |\widehat G(\xi)| \, (1 + |\xi|)^m$ and
+    $\xi \mapsto |\widehat G(\xi)| \, |1 - 4 \pi i \xi|^m$ are integrable on $\R$.
 \end{enumerate}
 \end{lemma}
 
@@ -748,16 +789,21 @@ is a Schwartz function, and:
 $G$ is smooth with compact support, hence a Schwartz function, and so is $\widehat G$. Fourier
 inversion gives $G(\tau) = \int_\R \widehat G(\xi) e^{2\pi i \xi \tau} \, d\xi$; multiply by
 $e^{-\tau}$ for (1). (2) is (1) at $\tau = 2 \sigma s$, since
-$(1 - 2\pi i \xi) \, 2 \sigma s = \sigma s + w(\xi) s$. (3) Expand $(1 + |\xi|)^n$ by the binomial
-theorem; each $|\xi|^k |\widehat G(\xi)|$ is integrable since $\widehat G$ is a Schwartz function.
-The second function is at most $(4\pi)^n$ times the first, since
+$(1 - 2\pi i \xi) \, 2 \sigma s = \sigma s + w(\xi) s$. (3) Expand $(1 + |\xi|)^m$ by the binomial
+theorem; each $|\xi|^j |\widehat G(\xi)|$ is integrable since $\widehat G$ is a Schwartz function.
+The second function is at most $(4\pi)^m$ times the first, since
 $|1 - 4 \pi i \xi| \leq 4 \pi (1 + |\xi|)$.
 \end{proof}
 
-With $s = \nu_i^2$ for the frequencies of a spectral basis and $2 \sigma = 4^{-k}$, (2) writes the
-spectral multiplier $h(\nu_i^2/4^k)$ through the heat semigroup at the real time $\sigma$ and at
-the complex times $w(\xi)$, $\operatorname{Re} w(\xi) = \sigma$; (3) makes the resulting constant
-finite, since $|w(\xi)|/\sigma = |1 - 4 \pi i \xi|$.
+For the frequencies $\nu_i$ of a spectral basis, with $s = \nu_i^2$ and $2 \sigma = 4^{-k}$, (2)
+reads
+\[
+  h(\nu_i^2/4^k) = \int_\R \widehat G(\xi) \, e^{-\sigma \nu_i^2} \, e^{-w(\xi) \nu_i^2} \, d\xi .
+\]
+So the spectral multiplier $h(\nu_i^2/4^k)$ is a superposition, over $\xi \in \R$, of the heat
+semigroup at the real time $\sigma$ composed with the heat semigroup at the complex time
+$w(\xi)$, where $\operatorname{Re} w(\xi) = \sigma$. Since $|w(\xi)|/\sigma = |1 - 4 \pi i \xi|$,
+(3) makes the resulting constant finite.
 
 \begin{lemma}[Fourier transforms of convolutions]
 \label{lem:fourier-conv}
