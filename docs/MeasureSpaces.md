@@ -306,8 +306,8 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
   (`MeasureTheory.lintegral_le_tsum_mul_measure_ball`). Hence, if
   `μ(B(x, (j + 1) r)) ≤ W (j + 1)^m` for all `j`, then
   `∫ e^(-c ρ(x, y)²/r²) dμ(y) ≤ S(m, c) W` with `S(m, c) = ∑_j (j + 1)^m e^(-c j²)`, and the
-  integral over `ρ(x, y) ≥ R` is at most `e^(-c' R²/r²) S(m, c - c') W` for `0 ≤ c' < c`
-  (`MeasureTheory.lintegral_exp_neg_sq_dist_le_of_ball_le`,
+  integral over `ρ(x, y) ≥ R` is at most `e^(-c' R²/r²) S(m, c - c') W` for `0 ≤ c' < c` and
+  `R ≥ 0` (`MeasureTheory.lintegral_exp_neg_sq_dist_le_of_ball_le`,
   `MeasureTheory.setLIntegral_compl_ball_exp_neg_sq_dist_le_of_ball_le`); under doubling with
   `A ≤ 2^n` this holds with `m = n` and `W = 2^n μ(B(x, r))`, a bound by the volume of one ball
   (`MeasureTheory.Measure.BallDoubling.lintegral_exp_neg_sq_dist_le`,
@@ -317,7 +317,7 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
   diagonal operator of norm at most `1` with `e^(-(z+w)L) = e^(-zL) e^(-wL)` and adjoint
   `e^(-conj(z) L)` (`ContinuousSpectralBasis.heatSemigroup`, `SpectralScheme.diagOp`,
   `ContinuousSpectralBasis.heatSemigroup_add`, `ContinuousSpectralBasis.adjoint_heatSemigroup`).
-  The heat form `⟪g, e^(-zL) f⟫ = ∑_i e^(-z ν_i²) ⟨e_i, f⟩ conj(⟨e_i, g⟩)` is bounded by
+  The heat form `⟨g, e^(-zL) f⟩ = ∑_i e^(-z ν_i²) ⟨e_i, f⟩ conj(⟨e_i, g⟩)` is bounded by
   `‖f‖ ‖g‖` and holomorphic on `Re z > 0` (`ContinuousSpectralBasis.norm_heatForm_le`,
   `ContinuousSpectralBasis.differentiableOn_heatForm`). Under the local Weyl bound of dimension
   `D` there are at most `C n^D μ(M)` indices of level `< n`, `‖ẽ_i‖_∞² ≤ C (λ(i) + 1)^D`, and with
@@ -344,9 +344,12 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
   estimates combine, and summing over the shells gives
   `∫ |e^(-wL) p_σ(·, x)| dμ ≤ C' (|w|/σ)^n` for `Re w = σ ∈ (0, 1]`
   (`ContinuousSpectralBasis.lintegral_enorm_heatSemigroup_heatSection_le`).
-* **The heat integral representation and the kernel bound.** For smooth compactly supported `h`
-  and `G(τ) = h(τ) e^τ`, the multiplier at the scale `k` is
-  `T_{h,k} φ(x) = ∫ 𝓕G(ξ) ⟨p_σ(·, x), e^(-w(ξ)L) φ⟩ dξ` with `σ = 4^(-k)/2` and
+* **The heat integral representation and the kernel bound.** Let `h` be smooth, real and
+  compactly supported, `G(τ) = h(τ) e^τ`, let the frequencies be comparable to the levels, let
+  `k ∈ ℕ`, and let the heat trace bound `∑_i e^(-σ ν_i²) ‖ẽ_i‖_∞² < ∞` hold at
+  `σ = 4^(-k)/2`. Then for every bounded continuous `φ` and every `x`, the multiplier at the
+  scale `k` is
+  `T_{h,k} φ(x) = ∫ 𝓕G(ξ) ⟨p_σ(·, x), e^(-w(ξ)L) φ⟩ dξ` with
   `w(ξ) = σ (1 - 4πiξ)` (`ContinuousSpectralBasis.multiplierBCF_toLp_apply_eq_integral`;
   Coulhon–Kerkyacharian–Petrushev 2012, (3.6)). With the `L_1` bound this gives
   `|T_{h,k} φ(x)| ≤ C_h ‖φ‖_∞`, and by duality the kernel bound: frequencies comparable to the
@@ -365,7 +368,7 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
   `ContinuousSpectralBasis.GaussianBound.daviesGaffney`,
   `ContinuousSpectralBasis.GaussianBound.kernelBound`; Coulhon–Kerkyacharian–Petrushev 2012,
   Theorem 3.4 with (2.10), here without Hölder continuity or Markov property). Without doubling,
-  the power form `|p_t(x, y)| t^(q/2) ≤ C e^(-c ρ(x, y)²/t)` with `μ(B(x, r)) ≤ κ r^q` for a real
+  the power form `|p_t(x, y)| t^(q/2) ≤ C e^(-c ρ(x, y)²/t)` with `μ(B(x, r)) ≤ C_V r^q` for a real
   `q` (Mhaskar, arXiv:1612.02368, Definition 1) gives the local Weyl bound of dimension `q` and
   the kernel bound (`ContinuousSpectralBasis.PowerGaussianBound.localWeylBound`,
   `ContinuousSpectralBasis.PowerGaussianBound.kernelBound_of_measureReal_ball_le`). So the uniform

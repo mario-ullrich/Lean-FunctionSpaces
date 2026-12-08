@@ -24,9 +24,10 @@ heat-kernel bounds give the kernel bound (`FunctionSpaces.MeasureSpaces.Spectral
   (`Torus.volume_ball_two_mul_le`), and `μ(B(x, r)) ≤ 2^d r^d`
   (`Torus.measureReal_ball_le_two_pow_mul_pow`).
 * **The power Gaussian bound** (`Torus.powerGaussianBound_fourierEigenbasis`):
-  `|p_t(x, y)| t^(d/2) ≤ (5√π)^d e^(-π² ρ(x, y)²/t)` for `0 < t ≤ 1`, from
-  `|θ_t(u)| ≤ 5 (π/t)^(1/2) e^(-π² ‖u‖²/t)` (`Torus.norm_prod_circleHeatKernel_sub_le`), with the
-  sup metric of the torus.
+  `|p_t(x, y)| t^(d/2) ≤ (5√π)^d e^(-π² ρ(x, y)²/t)` for `0 < t ≤ 1`, with the sup metric `ρ` of
+  the torus, from the bound `|θ_t(u)| ≤ 5 (π/t)^(1/2) e^(-π² ‖u‖²/t)` of the heat kernel of the
+  circle (`Torus.norm_circleHeatKernel_le`), multiplied over the coordinates
+  (`Torus.norm_prod_circleHeatKernel_sub_le`).
 * **The Gaussian bound** (`Torus.gaussianBound_fourierEigenbasis`):
   `|p_t(x, y)| (μ(B(x, √t)) μ(B(y, √t)))^(1/2) ≤ (10√π)^d e^(-π² ρ(x, y)²/t)`, since
   `μ(B(x, √t)) ≤ 2^d t^(d/2)`.

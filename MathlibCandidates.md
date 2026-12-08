@@ -307,7 +307,7 @@ declarations.
   `S(m, c) = ∑_j (j + 1)^m e^(-c j²) < ∞` (`summable_pow_mul_exp_neg_mul_sq`). Doubling of open
   balls for all radii (`MeasureTheory.Measure.BallDoubling`), with polynomial doubling, the
   comparison of balls with different centres, positive balls, a bounded space and the volume
-  lower bound `μ(B(x, r)) ≥ c₁ r^(log₂ A)` for a finite measure
+  lower bound `μ(B(x, r)) ≥ c₁ r^(log₂ A)` for a finite measure `μ ≠ 0` and `0 < r ≤ 1`
   (`MeasureTheory.Measure.BallDoubling.measure_ball_mul_le`,
   `MeasureTheory.Measure.BallDoubling.measure_ball_le_of_dist`,
   `MeasureTheory.Measure.BallDoubling.isOpenPosMeasure_of_ne_zero`,

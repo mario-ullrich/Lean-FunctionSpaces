@@ -155,20 +155,21 @@ theorem.
   `(L_2, H^r(𝕋^d))` of `Torus.periodic_memBesov_iff_memKMethod_sobolev`, with an equivalent norm
   on `H^r(𝕋^d)`.
 * **The heat kernel of the torus.** The heat kernel of the circle
-  `θ_t(z) = ∑_{n ∈ ℤ} e^(-t n²) e^(2πinz)` (`Torus.circleHeatKernel`) satisfies
+  `θ_t(z) = ∑_{n ∈ ℤ} e^(-t n²) e^(2πinz)` (`Torus.circleHeatKernel`) satisfies, for `t > 0`,
   `θ_t(u) = (π/t)^(1/2) ∑_n e^(-π² (u + n)²/t)` by Mathlib's theta identity
   (`Torus.circleHeatKernel_coe_eq_tsum`), so `θ_t ≥ 0`, and
   `|θ_t(z)| ≤ 5 (π/t)^(1/2) e^(-π² ‖z‖²/t)` for `0 < t ≤ 1`
-  (`Torus.norm_circleHeatKernel_le`). The heat-kernel series of the Fourier basis with the
-  frequencies `|m|` is the product
+  (`Torus.norm_circleHeatKernel_le`). For `t > 0` the heat-kernel series of the Fourier basis
+  with the frequencies `|m|` is the product
   `∑_{m ∈ ℤ^d} e^(-t |m|²) e_m(x) conj(e_m(y)) = ∏_j θ_t(x_j - y_j)`
-  (`Torus.tsum_exp_mul_mFourier_mul_conj_eq_prod`), bounded by
-  `(5 (π/t)^(1/2))^d e^(-π² ρ(x, y)²/t)` for the sup metric `ρ`
+  (`Torus.tsum_exp_mul_mFourier_mul_conj_eq_prod`), and for `0 < t ≤ 1` the product is bounded
+  by `(5 (π/t)^(1/2))^d e^(-π² ρ(x, y)²/t)` for the sup metric `ρ`
   (`Torus.norm_prod_circleHeatKernel_sub_le`). Balls of the sup metric have the volume
   `μ(B(x, r)) = min(1, 2r)^d` for `r > 0` (`Torus.volume_ball_eq_pow`), so
   `μ(B(x, 2r)) ≤ 2^d μ(B(x, r))` (`Torus.volume_ball_two_mul_le`).
 * **Gaussian heat-kernel bounds of the torus.** The heat kernel of the Fourier basis with the
-  frequencies `|m|` is `p_t(x, y) = ∏_j θ_t(x_j - y_j)` (`Torus.heatKernel_fourierEigenbasis`).
+  frequencies `|m|` is `p_t(x, y) = ∏_j θ_t(x_j - y_j)` for `t > 0`
+  (`Torus.heatKernel_fourierEigenbasis`).
   The Haar measure is doubling with constant `2^d` (`Torus.ballDoubling_volume`), and for
   `0 < t ≤ 1` the heat kernel satisfies the Gaussian upper bound
   `|p_t(x, y)| (μ(B(x, √t)) μ(B(y, √t)))^(1/2) ≤ (10√π)^d e^(-π² ρ(x, y)²/t)`

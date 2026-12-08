@@ -9806,18 +9806,19 @@ functional $\langle e_j, \cdot \rangle$ to the series and use orthonormality.
 \uses{def:spectral}
 Let $(e_i, \lambda)$ be a spectral scheme in a Hilbert space $H$ (\Cref{def:spectral}), and let
 $m_i \in \C$, $i \in I$, with $|m_i| \leq C$ for every $i$, where $C \geq 0$. The
-\emph{diagonal operator} of $(m_i)$ is
+\emph{diagonal operator} $\operatorname{diag}(m)$ of $(m_i)$ is the multiplication
+$c \mapsto (m_i c_i)_i$ on $\ell_2(I)$ carried over to $H$ by the coefficient map
+$f \mapsto (\langle e_i, f \rangle)_i$, an isometry of $H$ onto $\ell_2(I)$:
 \[
   \operatorname{diag}(m) f = \sum_i m_i \langle e_i, f \rangle \, e_i \qquad (f \in H) .
 \]
-It is a bounded linear operator on $H$ with $\|\operatorname{diag}(m)\| \leq C$ and
-$\langle e_i, \operatorname{diag}(m) f \rangle = m_i \langle e_i, f \rangle$ for every $i \in I$
-and every $f \in H$.
 \end{definition}
 
-The coefficient map $f \mapsto (\langle e_i, f \rangle)_i$ is an isometry of $H$ onto
-$\ell_2(I)$, and $\operatorname{diag}(m)$ is the multiplication $c \mapsto (m_i c_i)_i$ on
-$\ell_2(I)$ carried over to $H$.
+Since $|m_i| \leq C$, the multiplication is a bounded operator on $\ell_2(I)$ of norm at most
+$C$. So $\operatorname{diag}(m)$ is a bounded linear operator on $H$ with
+$\|\operatorname{diag}(m)\| \leq C$, and
+$\langle e_i, \operatorname{diag}(m) f \rangle = m_i \langle e_i, f \rangle$ for every $i \in I$
+and every $f \in H$.
 
 \begin{definition}[Heat semigroup]
 \label{def:heat-semigroup}
@@ -9911,9 +9912,7 @@ $0 < t \leq 1$ passes to every $z$ with $\operatorname{Re} z > 0$.
   ContinuousSpectralBasis.summable_exp_neg_mul_norm_basisFun_sq_of_le,
   ContinuousSpectralBasis.FrequencyBound.exp_neg_mul_sq_le,
   summable_add_one_rpow_mul_exp_neg_mul, ContinuousSpectralBasis.summable_of_le_level,
-  ContinuousSpectralBasis.spectralLevelSet_mono,
   ContinuousSpectralBasis.exists_subset_spectralLevelSet,
-  ContinuousSpectralBasis.tendsto_spectralLevelSet_atTop,
   ContinuousSpectralBasis.integral_norm_basisFun_sq,
   ContinuousSpectralBasis.integrable_norm_basisFun_sq}
 \leanok
@@ -9992,9 +9991,10 @@ and $p_t(x, y) = 0$ where the series does not converge.
 \label{lem:heat-kernel}
 \lean{ContinuousSpectralBasis.heatKernel_swap, ContinuousSpectralBasis.norm_heatKernel_symm,
   ContinuousSpectralBasis.heatKernel_self, ContinuousSpectralBasis.summable_heatKernel,
-  ContinuousSpectralBasis.measurable_heatKernel}
+  ContinuousSpectralBasis.measurable_heatKernel, ContinuousSpectralBasis.spectralLevelSet_mono,
+  ContinuousSpectralBasis.tendsto_spectralLevelSet_atTop}
 \leanok
-\uses{def:heat-kernel, lem:heat-trace-bound}
+\uses{def:heat-kernel}
 Let $t \in \R$, and let
 $p_t(x, y) = \sum_i e^{-t \nu_i^2} \, \tilde e_i(x) \, \overline{\tilde e_i(y)}$ be the heat
 kernel, $0$ where the series does not converge (\Cref{def:heat-kernel}).
@@ -10012,7 +10012,8 @@ kernel, $0$ where the series does not converge (\Cref{def:heat-kernel}).
 (1) Conjugate the series term by term. (2) The terms are at most
 $e^{-t \nu_i^2} \|\tilde e_i\|_\infty^2$. The sums over the level sets $\{i : \lambda(i) < n\}$
 are finite sums of products of a continuous function of $x$ and a continuous function of $y$,
-hence measurable on $M \times M$, and they converge to $p_t$ at every point as $n \to \infty$.
+hence measurable on $M \times M$. The level sets increase with $n$ and exhaust $I$, so these sums
+converge to $p_t$ at every point as $n \to \infty$.
 \end{proof}
 
 \begin{definition}[Sections of the heat kernel]
@@ -10027,10 +10028,14 @@ representatives $\tilde e_i$, and let $\nu_i \in \R$, $i \in I$. For $t \in \R$ 
 \[
   p_t(\cdot, x) = \sum_i e^{-t \nu_i^2} \, \overline{\tilde e_i(x)} \, e_i
 \]
-of $L_2(\mu)$, and $0$ where the series does not converge. Under the heat trace bound
-$\sum_i e^{-t \nu_i^2} \|\tilde e_i\|_\infty^2 < \infty$, it is the class of the bounded
-continuous function $\sum_i e^{-t \nu_i^2} \, \overline{\tilde e_i(x)} \, \tilde e_i$.
+of $L_2(\mu)$, and $0$ where the series does not converge.
 \end{definition}
+
+Under the heat trace bound $\sum_i e^{-t \nu_i^2} \|\tilde e_i\|_\infty^2 < \infty$, the
+coefficients $b_i = e^{-t \nu_i^2} \, \overline{\tilde e_i(x)}$ satisfy
+$\sum_i |b_i| \, \|\tilde e_i\|_\infty < \infty$, so by \Cref{lem:basis-series} the series
+converges and $p_t(\cdot, x)$ is the class of the bounded continuous function
+$\sum_i e^{-t \nu_i^2} \, \overline{\tilde e_i(x)} \, \tilde e_i$.
 
 \begin{theorem}[The heat kernel in $L_2$]
 \label{thm:heat-section}
@@ -10147,24 +10152,25 @@ constant $A \leq 2^n$ the order is $n$.
   Rd.inner_indicatorLp_indicatorLp_right, Rd.norm_inner_indicatorLp_self,
   Rd.setLIntegral_enorm_le_sqrt_mul_norm_indicatorLp, Rd.indicatorLp_compl_ball_zero}
 \leanok
-Let $S \subseteq M$ be measurable, and for $g \in L_p(\mu)$ let $\mathbf 1_S g$ be the product of
-$g$ with the indicator of $S$.
+\uses{lem:indicator-lp}
+Let $U \subseteq M$ be measurable, and for $g \in L_p(\mu)$ let $\mathbf 1_U g$ be the product of
+$g$ with the indicator of $U$ (\Cref{lem:indicator-lp}).
 \begin{enumerate}
   \item For every $1 \leq p \leq \infty$ and every $g \in L_p(\mu)$,
-    $\|\mathbf 1_S g\|_p \leq \|g\|_p$, $\mathbf 1_S g + \mathbf 1_{M \setminus S} g = g$, and
+    $\|\mathbf 1_U g\|_p \leq \|g\|_p$, $\mathbf 1_U g + \mathbf 1_{M \setminus U} g = g$, and
     $\mathbf 1_{M \setminus B(x, 0)} g = g$ for every $x \in M$.
   \item For all $g, h \in L_2(\mu)$,
-    $\langle \mathbf 1_S g, \mathbf 1_S h \rangle = \langle \mathbf 1_S g, h \rangle$ and
-    $|\langle \mathbf 1_S g, g \rangle| = \|\mathbf 1_S g\|_2^2$.
+    $\langle \mathbf 1_U g, \mathbf 1_U h \rangle = \langle \mathbf 1_U g, h \rangle$ and
+    $|\langle \mathbf 1_U g, g \rangle| = \|\mathbf 1_U g\|_2^2$.
   \item For every $g \in L_2(\mu)$,
-    $\int_S |g| \, d\mu \leq \mu(S)^{1/2} \, \|\mathbf 1_S g\|_2$.
+    $\int_U |g| \, d\mu \leq \mu(U)^{1/2} \, \|\mathbf 1_U g\|_2$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \leanok
 (1) and (2) hold pointwise almost everywhere; the ball $B(x, 0)$ is empty. (3) is the
-Cauchy--Schwarz inequality for the measure $\mu$ restricted to $S$.
+Cauchy--Schwarz inequality for the measure $\mu$ restricted to $U$.
 \end{proof}
 
 The constant $C$ of the Davies--Gaffney estimate disappears at complex times, by the
@@ -10263,19 +10269,19 @@ here use only the two estimates in $L_2$.
 Let the Davies--Gaffney estimate hold with some constant and the rate $c_1$
 (\Cref{def:off-diagonal-decay}), and the tail bound of order $n$ with constants $C_2$ and $c_2$
 (\Cref{def:heat-tail-bound}). Let $w \in \C$ with $\sigma = \operatorname{Re} w \in (0, 1]$, let
-$R = |w|/\sqrt\sigma$, $x \in M$ and $j \in \N$, and let $S$ be a measurable subset of the
+$R = |w|/\sqrt\sigma$, $x \in M$ and $j \in \N$, and let $V$ be a measurable subset of the
 $j$-th shell $\{y \in M : jR \leq \rho(y, x) < (j + 1) R\}$ around $x$. Let
 $p_\sigma(\cdot, x) = \sum_i e^{-\sigma \nu_i^2} \, \overline{\tilde e_i(x)} \, e_i$ be the
 section of the heat kernel (\Cref{def:heat-section}) and $e^{-wL}$ the heat semigroup at the
 complex time $w$ (\Cref{def:heat-semigroup}). With $\gamma = (j + 1) |w|/\sigma$ and
 $c' = \min(c_1, c_2)/4$,
 \[
-  \mu(S) \, \bigl\| \mathbf 1_S \, e^{-wL} p_\sigma(\cdot, x) \bigr\|_2^2
+  \mu(V) \, \bigl\| \mathbf 1_V \, e^{-wL} p_\sigma(\cdot, x) \bigr\|_2^2
   \leq 4 C_2 \gamma^n e^{-c' j^2} ,
 \]
 and
 \[
-  \int_S |e^{-wL} p_\sigma(\cdot, x)| \, d\mu \leq 2 \sqrt{C_2} \, \gamma^n e^{-c' j^2/2} .
+  \int_V |e^{-wL} p_\sigma(\cdot, x)| \, d\mu \leq 2 \sqrt{C_2} \, \gamma^n e^{-c' j^2/2} .
 \]
 \end{lemma}
 
@@ -10283,16 +10289,16 @@ and
 \leanok
 Let $p = p_\sigma(\cdot, x)$ and $U = B(x, jR/2)$, and split
 $p = \mathbf 1_U p + \mathbf 1_{M \setminus U} p$ (\Cref{lem:l2-cutoffs}(1)). By the triangle
-inequality $\rho(a, b) \geq jR/2$ for all $a \in U$ and $b \in S$, so
+inequality $\rho(a, b) \geq jR/2$ for all $a \in U$ and $b \in V$, so
 \Cref{lem:off-diagonal-decay-complex}(2) gives
 \[
-  \|\mathbf 1_S e^{-wL} (\mathbf 1_U p)\|_2^2
+  \|\mathbf 1_V e^{-wL} (\mathbf 1_U p)\|_2^2
   \leq e^{-c_1 (jR/2)^2 \operatorname{Re}(1/w)} \|p\|_2^2 = e^{-c_1 j^2/4} \|p\|_2^2 .
 \]
 Since $\|e^{-wL}\| \leq 1$,
-$\|\mathbf 1_S e^{-wL} (\mathbf 1_{M \setminus U} p)\|_2
+$\|\mathbf 1_V e^{-wL} (\mathbf 1_{M \setminus U} p)\|_2
 \leq \|\mathbf 1_{M \setminus U} p\|_2$. Now $(j + 1) R = \gamma \sqrt\sigma$ and
-$\gamma \geq 1$, so $\mu(S) \leq \mu(B(x, \gamma \sqrt\sigma))$, and
+$\gamma \geq 1$, so $\mu(V) \leq \mu(B(x, \gamma \sqrt\sigma))$, and
 \Cref{lem:heat-tail-consequences}(1) and (3) bound $\mu(B(x, \gamma \sqrt\sigma))$ times the
 squares of the two parts by $C_2 \gamma^n e^{-c_1 j^2/4}$ and $C_2 \gamma^n e^{-c_2 j^2/4}$.
 With $(a + b)^2 \leq 2 (a^2 + b^2)$ this gives the first bound. The second follows by
@@ -10489,7 +10495,8 @@ positivity or continuity of the heat kernel enters, and only the times $0 < t \l
 The local Weyl bound, the tail bound and the Davies--Gaffney estimate follow from a Gaussian
 upper bound of the heat kernel on a doubling space. These are the hypotheses (1.1) and (1.4) of
 Coulhon, Kerkyacharian and Petrushev~\cite{CoulhonKerkyacharianPetrushev2012}, at the times
-$0 < t \leq 1$; their H\"older continuity and Markov property of the kernel are not used.
+$0 < t \leq 1$. Their further hypotheses, the H\"older continuity of the kernel and the Markov
+property, are not used.
 
 \begin{definition}[Gaussian upper bound]
 \label{def:gaussian-bound}
@@ -10546,7 +10553,8 @@ $\lambda(i) \leq c_0 (\nu_i + 1)$ and $\nu_i \leq c_0 (\lambda(i) + 1)$ for ever
 (1) $c_0 n \geq 1$ gives $t \leq 1$. For $\lambda(i) < n$,
 $\nu_i \leq c_0 (\lambda(i) + 1) \leq c_0 n$, so $t \nu_i^2 \leq 1$ and
 $1 \leq e \cdot e^{-t \nu_i^2}$; a finite sum of nonnegative terms is at most the series.
-(2) follows from (1). (3) $\int_M |\tilde e_i|^2 \, d\mu = 1$ is impossible for $\mu = 0$.
+(2) follows from (1). (3) Each $e_i$ has norm $1$ in $L_2(\mu)$, while every element of
+$L_2(\mu)$ has norm $0$ for $\mu = 0$.
 \end{proof}
 
 \begin{proposition}[Gaussian bounds give the local Weyl bound]
@@ -10565,10 +10573,10 @@ $p_t(x, x) = \sum_i e^{-t \nu_i^2} |\tilde e_i(x)|^2$. In (2) and (3) let $(\nu_
 frequencies comparable to the levels with constant $c_0$ (\Cref{def:frequency-bound}).
 \begin{enumerate}
   \item For every $0 < t \leq 1$ and every $x \in M$, $p_t(x, x) \, \mu(B(x, \sqrt t)) \leq C$.
-  \item Let $c_1 > 0$ and $D \in \R$ with $\mu(B(x, r)) \geq c_1 r^D$ for every $x \in M$ and
+  \item Let $c_V > 0$ and $D \in \R$ with $\mu(B(x, r)) \geq c_V r^D$ for every $x \in M$ and
     every $0 < r \leq 1$. Then the local Weyl bound of dimension $D$ holds with constant
-    $e \max(C, 0) \, c_0^D/c_1$ (\Cref{def:local-weyl}):
-    $\sum_{\lambda(i) < n} |\tilde e_i(x)|^2 \leq e \max(C, 0) \, c_0^D n^D/c_1$ for every
+    $e \max(C, 0) \, c_0^D/c_V$ (\Cref{def:local-weyl}):
+    $\sum_{\lambda(i) < n} |\tilde e_i(x)|^2 \leq e \max(C, 0) \, c_0^D n^D/c_V$ for every
     $x \in M$ and every $n \geq 1$.
   \item If $\mu$ is doubling with constant $A$, that is, $\mu(B(x, 2r)) \leq A \, \mu(B(x, r))$
     for all $x \in M$ and $r \in \R$ (\Cref{def:ball-doubling}), then the local Weyl bound of
@@ -10582,7 +10590,7 @@ frequencies comparable to the levels with constant $c_0$ (\Cref{def:frequency-bo
 (1) is the Gaussian bound at $y = x$, with $p_t(x, x) = \sum_i e^{-t \nu_i^2} |\tilde e_i(x)|^2$
 (\Cref{lem:heat-kernel}(1)). (2) At $t = (c_0 n)^{-2}$, $\sqrt t = (c_0 n)^{-1}$, and (1) with
 the volume bound gives
-$\sum_i e^{-t \nu_i^2} |\tilde e_i(x)|^2 \leq \max(C, 0) \, (c_0 n)^D/c_1$; apply
+$\sum_i e^{-t \nu_i^2} |\tilde e_i(x)|^2 \leq \max(C, 0) \, (c_0 n)^D/c_V$; apply
 \Cref{lem:local-weyl-heat-diagonal}(2). (3) For $\mu \neq 0$ the volume lower bound of
 \Cref{lem:doubling-bounded}(3) holds with $D = \log_2 A$, and (2) applies; for $\mu = 0$ apply
 \Cref{lem:local-weyl-heat-diagonal}(3). The heat trace bound follows by
@@ -10630,8 +10638,8 @@ $|p_t(x, y)| = |p_t(y, x)|$ (\Cref{lem:heat-kernel}(1)). Schur's test at $p = 2$
 (\Cref{thm:schur-test}) gives $\|\mathbf 1_V e^{-tL} (\mathbf 1_U f)\|_2 \leq E \|f\|_2$, and
 $\langle \mathbf 1_V g, e^{-tL} (\mathbf 1_U f) \rangle
 = \langle \mathbf 1_V g, \mathbf 1_V e^{-tL} (\mathbf 1_U f) \rangle$ (\Cref{lem:l2-cutoffs}(2)).
-(2) $\|\mathbf 1_S \, p_t(\cdot, x)\|_2^2 = \int_S |p_t(a, x)|^2 \, d\mu(a)$ for every measurable
-$S$, by \Cref{thm:heat-section}(1).
+(2) $\|\mathbf 1_U \, p_t(\cdot, x)\|_2^2 = \int_U |p_t(a, x)|^2 \, d\mu(a)$ for every measurable
+$U$, by \Cref{thm:heat-section}(1).
 \end{proof}
 
 Part (1) of the next proposition uses the comparison of balls with different
@@ -10643,8 +10651,7 @@ centres~\cite[(2.2)]{CoulhonKerkyacharianPetrushev2012}.
   ContinuousSpectralBasis.GaussianBound.exists_setLIntegral_compl_ball_enorm_heatKernel_le,
   ContinuousSpectralBasis.GaussianBound.exists_measure_ball_mul_setLIntegral_compl_ball_le,
   ContinuousSpectralBasis.GaussianBound.heatTailBound,
-  ContinuousSpectralBasis.GaussianBound.daviesGaffney,
-  MeasureTheory.setLIntegral_compl_ball_le_of_mul_le_exp, neg_mul_sq_div_eq_neg_mul_div_sqrt_sq}
+  ContinuousSpectralBasis.GaussianBound.daviesGaffney}
 \leanok
 \uses{def:gaussian-bound, lem:doubling-volumes, lem:doubling-bounded, lem:gaussian-series,
   thm:gaussian-ball-integrals, lem:l2-estimates-from-kernel, prop:gaussian-local-weyl}
@@ -10679,14 +10686,14 @@ and $(2 (1 + u))^n e^{-c u^2/2}$ is bounded (\Cref{lem:gaussian-series}(2)).
 
 For (2) and (3) let $V = \mu(B(x, \sqrt t))$. If $\mu = 0$, the integrals vanish; otherwise
 $V > 0$ (\Cref{lem:doubling-bounded}(2)). By \Cref{lem:doubling-volumes}(2),
-$\mu(B(x, (j + 1) \sqrt t)) \leq 2^n V (j + 1)^n$ for every $j \in \N$, so the second bound of
-\Cref{thm:gaussian-ball-integrals}(1), the one over $\{\rho(x, \cdot) \geq r\}$, applies with the
-radius $\sqrt t$, $m = n$ and $W = 2^n V$. (2) By (1),
-$V |p_t(x, y)| \leq C_1 e^{-c \rho(x, y)^2/(2t)}$; that bound with the rates $c/2$ and $c/4$,
-divided by $V$, gives (2). (3) By (1) and $|p_t(a, x)| = |p_t(x, a)|$ (\Cref{lem:heat-kernel}(1)),
-$V^2 |p_t(a, x)|^2 \leq C_1^2 e^{-c \rho(x, a)^2/t}$; that bound with the rates $c$ and $c/2$,
-divided by $V$, bounds $V \int_{\rho(x, a) \geq r} |p_t(a, x)|^2 \, d\mu(a)$ by a constant
-times $e^{-c r^2/(2t)}$, and $\mu(B(x, \gamma \sqrt t)) \leq (2 \gamma)^n V$
+$\mu(B(x, (j + 1) \sqrt t)) \leq 2^n V (j + 1)^n$ for every $j \in \N$, so
+\Cref{thm:gaussian-ball-integrals}(3) applies with the radius $\sqrt t$, the volume $V$,
+$K = 2^n$ and $m = n$. (2) For $F = |p_t(x, \cdot)|$, (1) gives
+$F V \leq C_1 e^{-c \rho(x, \cdot)^2/(2t)}$, and the rates $c/2$ and $c/4$ give (2). (3) For
+$F = |p_t(\cdot, x)|^2 V$, (1) and $|p_t(a, x)| = |p_t(x, a)|$ (\Cref{lem:heat-kernel}(1)) give
+$F V \leq C_1^2 e^{-c \rho(x, \cdot)^2/t}$, and the rates $c$ and $c/2$ bound
+$V \int_{\{a \,:\, \rho(x, a) \geq r\}} |p_t(a, x)|^2 \, d\mu(a)$ by a constant times
+$e^{-c r^2/(2t)}$; moreover $\mu(B(x, \gamma \sqrt t)) \leq (2 \gamma)^n V$
 (\Cref{lem:doubling-volumes}(2)).
 
 For the last claim, the heat trace bound holds by \Cref{prop:gaussian-local-weyl}(3), and
@@ -10740,7 +10747,7 @@ estimate, and \Cref{thm:kernel-bound-l2-estimates} the kernel bound.
 \end{proof}
 
 Mhaskar's data-defined spaces~\cite[Definition~1]{Mhaskar2017} replace doubling by an upper
-bound $\mu(B(x, r)) \leq \kappa r^q$ of power type and the volumes in the Gaussian bound by
+bound $\mu(B(x, r)) \leq C_V r^q$ of power type and the volumes in the Gaussian bound by
 $t^{q/2}$, with a real dimension $q > 0$.
 
 \begin{definition}[Gaussian upper bound for power volumes]
@@ -10773,8 +10780,8 @@ heat kernel (\Cref{def:heat-kernel}).
   rpow_le_pow_ceil, mul_natCast_add_one_mul_sqrt_rpow_le}
 \leanok
 \uses{def:power-gaussian-bound, lem:local-weyl-heat-diagonal, lem:l2-estimates-from-kernel,
-  prop:gaussian-l2-estimates, thm:gaussian-ball-integrals, lem:heat-trace-bound,
-  thm:kernel-bound-l2-estimates, def:kernel-bound}
+  thm:gaussian-ball-integrals, lem:heat-trace-bound, thm:kernel-bound-l2-estimates,
+  def:kernel-bound}
 Let the Gaussian upper bound for power volumes of dimension $q \in \R$ hold with constants $C$ and
 $c$ (\Cref{def:power-gaussian-bound}): $|p_t(x, y)| \, t^{q/2} \leq C e^{-c \rho(x, y)^2/t}$ for
 $0 < t \leq 1$ and all $x, y \in M$, with convergent diagonal series. In (1) and (3) let
@@ -10785,7 +10792,7 @@ $(\nu_i)$ be frequencies comparable to the levels with constant $c_0$
     (\Cref{def:local-weyl}):
     $\sum_{\lambda(i) < n} |\tilde e_i(x)|^2 \leq e \max(C, 0) \, c_0^q n^q$ for every $x \in M$
     and every $n \geq 1$.
-  \item Let $\kappa \in \R$ with $\mu(B(x, r)) \leq \kappa r^q$ for every $x \in M$ and every
+  \item Let $C_V \in \R$ with $\mu(B(x, r)) \leq C_V r^q$ for every $x \in M$ and every
     $r > 0$, and let $m \in \N$ be the least natural number with $m \geq q$. Then for every
     $0 < t \leq 1$, every $x \in M$, every $r \geq 0$ and every $\gamma \geq 1$
     \begin{gather*}
@@ -10795,8 +10802,8 @@ $(\nu_i)$ be frequencies comparable to the levels with constant $c_0$
       \leq C'' \gamma^m e^{-c r^2/t} .
     \end{gather*}
     Here $S(m, b) = \sum_{j=0}^\infty (j + 1)^m e^{-b j^2}$ (\Cref{lem:gaussian-series}), and the
-    constants are $C' = \max(C, 0) \max(\kappa, 0) \, S(m, c/2)$ and
-    $C'' = \max(C, 0)^2 \max(\kappa, 0)^2 \, S(m, c)$.
+    constants are $C' = \max(C, 0) \max(C_V, 0) \, S(m, c/2)$ and
+    $C'' = \max(C, 0)^2 \max(C_V, 0)^2 \, S(m, c)$.
   \item Under the volume bound of (2), the tail bound of order $m$ holds with the rate $c$
     (\Cref{def:heat-tail-bound}) and the Davies--Gaffney estimate with the rate $c/2$
     (\Cref{def:off-diagonal-decay}), each with some constant, and the kernel bound holds
@@ -10809,17 +10816,18 @@ $(\nu_i)$ be frequencies comparable to the levels with constant $c_0$
 (1) At $t = (c_0 n)^{-2}$ the bound at $y = x$ gives
 $\sum_i e^{-t \nu_i^2} |\tilde e_i(x)|^2 \leq \max(C, 0) \, (c_0 n)^q$; apply
 \Cref{lem:local-weyl-heat-diagonal}(2). (2) Let $V = t^{q/2} > 0$. Since
-$(j + 1)^q \leq (j + 1)^m$, $\mu(B(x, (j + 1) \sqrt t)) \leq \max(\kappa, 0) \, V (j + 1)^m$ for
-every $j \in \N$, and $\mu(B(x, \gamma \sqrt t)) \leq \max(\kappa, 0) \, \gamma^m V$ for every
-$\gamma \geq 1$. As in the proof of \Cref{prop:gaussian-l2-estimates}, the second bound of
-\Cref{thm:gaussian-ball-integrals}(1) applies with the radius $\sqrt t$, $W = \max(\kappa, 0) V$,
-and the exponent $m$. Applied to $V |p_t(x, y)| \leq \max(C, 0) \, e^{-c \rho(x, y)^2/t}$ with the
-rates $c$ and $c/2$ and divided by $V$, it gives the first bound. Applied to
-$V^2 |p_t(a, x)|^2 \leq \max(C, 0)^2 e^{-2c \rho(x, a)^2/t}$ with the rates $2c$ and $c$, divided
-by $V$ and multiplied by $\mu(B(x, \gamma \sqrt t)) \leq \max(\kappa, 0) \, \gamma^m V$, it gives
-the second. (3) The heat trace bound follows from (1) and \Cref{lem:heat-trace-bound}(3);
-\Cref{lem:l2-estimates-from-kernel} turns the two bounds of (2) into the Davies--Gaffney estimate
-and the tail bound, and \Cref{thm:kernel-bound-l2-estimates} gives the kernel bound.
+$(j + 1)^q \leq (j + 1)^m$, $\mu(B(x, (j + 1) \sqrt t)) \leq \max(C_V, 0) \, V (j + 1)^m$ for
+every $j \in \N$, and $\mu(B(x, \gamma \sqrt t)) \leq \max(C_V, 0) \, \gamma^m V$ for every
+$\gamma \geq 1$. So \Cref{thm:gaussian-ball-integrals}(3) applies with the radius $\sqrt t$, the
+volume $V$, $K = \max(C_V, 0)$ and the exponent $m$. For $F = |p_t(x, \cdot)|$, with
+$F V \leq \max(C, 0) \, e^{-c \rho(x, \cdot)^2/t}$ and the rates $c$ and $c/2$, it gives the
+first bound. For $F = |p_t(\cdot, x)|^2 V$, with
+$F V \leq \max(C, 0)^2 e^{-2c \rho(x, \cdot)^2/t}$ and the rates $2c$ and $c$, it bounds
+$V \int_{\{a \,:\, \rho(x, a) \geq r\}} |p_t(a, x)|^2 \, d\mu(a)$, and multiplying by
+$\mu(B(x, \gamma \sqrt t)) \leq \max(C_V, 0) \, \gamma^m V$ gives the second. (3) The heat trace
+bound follows from (1) and \Cref{lem:heat-trace-bound}(3); \Cref{lem:l2-estimates-from-kernel}
+turns the two bounds of (2) into the Davies--Gaffney estimate and the tail bound, and
+\Cref{thm:kernel-bound-l2-estimates} gives the kernel bound.
 \end{proof}
 
 Neither theorem needs a lower bound for the volumes, the Markov property or the continuity of the
