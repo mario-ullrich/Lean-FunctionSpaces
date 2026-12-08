@@ -10246,3 +10246,144 @@ The exponent $n$ comes from the volumes of the balls $B(x, (j + 1) R)$, which th
 absorbs with $\gamma = (j + 1) |w|/\sigma$. No doubling enters: the volumes sit inside the tail
 bound.
 
+\paragraph{The heat integral representation and the kernel bound.}
+Let $h : \R \to \R$ be smooth with compact support, let $G(\tau) = h(\tau) e^\tau$, and let
+$\widehat G$ be its Fourier transform (\Cref{lem:damped-fourier-inversion}). At the scale
+$k \in \N$ let $\sigma = 4^{-k}/2$ and $w(\xi) = \sigma (1 - 4 \pi i \xi)$ for $\xi \in \R$, so
+that $\operatorname{Re} w(\xi) = \sigma$ and $|w(\xi)|/\sigma = |1 - 4 \pi i \xi|$. For a bounded
+continuous $\varphi : M \to \C$, $T_{h,k} \varphi$ is the bounded continuous function of
+\Cref{def:spectral-multiplier}, applied to the class of $\varphi$ in $L_1(\mu)$. The
+representation below is the formula (3.6) in the proof
+of~\cite[Theorem~3.1]{CoulhonKerkyacharianPetrushev2012}, written with the heat semigroup.
+
+\begin{lemma}[The heat integral representation]
+\label{lem:heat-integral-representation}
+\lean{ContinuousSpectralBasis.multiplierBCF_toLp_apply_eq_integral,
+  ContinuousSpectralBasis.multiplierBCF_apply_eq_tsum,
+  ContinuousSpectralBasis.repr_toLp_eq_spectralCoeffL1_toLp,
+  ContinuousSpectralBasis.conj_repr_heatSection,
+  ContinuousSpectralBasis.norm_fourier_expMul_mul_cexp_le,
+  ContinuousSpectralBasis.integrable_fourier_expMul_mul_cexp,
+  ContinuousSpectralBasis.integral_fourier_expMul_mul_cexp,
+  Complex.re_ofReal_mul_one_sub_four_pi_mul_I, Complex.norm_ofReal_mul_one_sub_four_pi_mul_I}
+\leanok
+\uses{lem:damped-fourier-inversion, def:spectral-multiplier, lem:spectral-multiplier,
+  lem:frequency-bound-levels, lem:basis-coefficients, thm:heat-section, lem:heat-form,
+  lem:spectral-scheme-coefficients}
+Let $(\nu_i)$ be frequencies comparable to the levels (\Cref{def:frequency-bound}), let
+$h : \R \to \R$ be smooth with compact support, $G(\tau) = h(\tau) e^\tau$, $k \in \N$,
+$\sigma = 4^{-k}/2$ and $w(\xi) = \sigma (1 - 4 \pi i \xi)$, and let
+$\sum_i e^{-\sigma \nu_i^2} \, \|\tilde e_i\|_\infty^2 < \infty$. Then for every bounded continuous
+$\varphi : M \to \C$ and every $x \in M$
+\[
+  T_{h,k} \varphi(x)
+  = \int_\R \widehat G(\xi) \, \bigl\langle p_\sigma(\cdot, x), e^{-w(\xi) L} \varphi \bigr\rangle
+  \, d\xi .
+\]
+\end{lemma}
+
+\begin{proof}
+\leanok
+Both sides are $\sum_i h(\nu_i^2/4^k) \langle \tilde e_i, \varphi \rangle \, \tilde e_i(x)$. For
+the left side this is \Cref{def:spectral-multiplier}, a sum with finitely many nonzero terms
+(\Cref{lem:frequency-bound-levels}(3)). On the right, the coefficients of $p_\sigma(\cdot, x)$
+are $e^{-\sigma \nu_i^2} \, \overline{\tilde e_i(x)}$ (\Cref{thm:heat-section}(1)), so by
+\Cref{lem:heat-form}(1) the inner product is the series
+$\sum_i e^{-w(\xi) \nu_i^2} \langle e_i, \varphi \rangle \, e^{-\sigma \nu_i^2} \tilde e_i(x)$.
+Its terms times $\widehat G(\xi)$ are bounded by
+$|\widehat G(\xi)| \, |\langle e_i, \varphi \rangle| \, |\langle e_i, p_\sigma(\cdot, x) \rangle|$,
+which is integrable in $\xi$ and summable in $i$ (\Cref{lem:spectral-scheme-coefficients}(2)), so
+the sum and the integral can be exchanged. By \Cref{lem:damped-fourier-inversion}(2) with
+$s = \nu_i^2$ the term of index $i$ integrates to
+$h(2 \sigma \nu_i^2) \langle e_i, \varphi \rangle \, \tilde e_i(x)$, and $2 \sigma = 4^{-k}$;
+finally $\langle e_i, \varphi \rangle = \langle \tilde e_i, \varphi \rangle$
+(\Cref{lem:basis-coefficients}(2)).
+\end{proof}
+
+\begin{lemma}[Pairing with bounded continuous functions]
+\label{lem:pairing-bounded-continuous}
+\lean{BoundedContinuousFunction.norm_inner_toLp_le_of_lintegral_le,
+  ContinuousSpectralBasis.norm_heatForm_toLp_le}
+\leanok
+\uses{lem:heat-form, lem:heat-semigroup}
+Let $\varphi : M \to \C$ be bounded and continuous.
+\begin{enumerate}
+  \item For every $\Psi \in L_2(\mu)$,
+    $|\langle \Psi, \varphi \rangle| \leq \|\varphi\|_\infty \int_M |\Psi| \, d\mu$.
+  \item For every $z \in \C$ with $\operatorname{Re} z \geq 0$ and every $g \in L_2(\mu)$,
+    \[
+      |\langle g, e^{-zL} \varphi \rangle|
+      \leq \|\varphi\|_\infty \int_M |e^{-\bar z L} g| \, d\mu .
+    \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) $|\int_M \overline{\Psi} \varphi \, d\mu| \leq \int_M |\Psi| \, |\varphi| \, d\mu$. (2) The
+adjoint of $e^{-zL}$ is $e^{-\bar z L}$ (\Cref{lem:heat-semigroup}), so
+$\langle g, e^{-zL} \varphi \rangle = \langle e^{-\bar z L} g, \varphi \rangle$; apply (1).
+\end{proof}
+
+\begin{lemma}[Uniform bounds on bounded continuous functions]
+\label{lem:multiplier-sup-bound}
+\lean{ContinuousSpectralBasis.norm_multiplierBCF_toLp_apply_le}
+\leanok
+\uses{lem:heat-integral-representation, lem:pairing-bounded-continuous,
+  thm:heat-section-l1-bound, lem:damped-fourier-inversion}
+Let $(\nu_i)$ be frequencies comparable to the levels (\Cref{def:frequency-bound}) with
+$\sum_i e^{-t \nu_i^2} \, \|\tilde e_i\|_\infty^2 < \infty$ for every $0 < t \leq 1$, and let the
+Davies--Gaffney estimate (\Cref{def:off-diagonal-decay}) and the tail bound of order $n$
+(\Cref{def:heat-tail-bound}) hold. Then for every smooth $h : \R \to \R$ with compact support
+there is $C_h \geq 0$ with
+\[
+  |T_{h,k} \varphi(x)| \leq C_h \, \|\varphi\|_\infty
+\]
+for every $k \in \N$, every bounded continuous $\varphi : M \to \C$ and every $x \in M$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+By \Cref{lem:heat-integral-representation},
+$|T_{h,k} \varphi(x)| \leq \int_\R |\widehat G(\xi)| \,
+|\langle p_\sigma(\cdot, x), e^{-w(\xi) L} \varphi \rangle| \, d\xi$. By
+\Cref{lem:pairing-bounded-continuous}(2) and \Cref{thm:heat-section-l1-bound} at
+$\overline{w(\xi)}$, whose real part is $\sigma$ and whose modulus is $|w(\xi)|$, the inner
+product is at most $\|\varphi\|_\infty \, C' |1 - 4 \pi i \xi|^n$. So
+$C_h = C' \int_\R |\widehat G(\xi)| \, |1 - 4 \pi i \xi|^n \, d\xi$ works, finite by
+\Cref{lem:damped-fourier-inversion}(3).
+\end{proof}
+
+\begin{theorem}[The kernel bound from the Davies--Gaffney estimate and the tail bound]
+\label{thm:kernel-bound-l2-estimates}
+\lean{ContinuousSpectralBasis.kernelBound_of_daviesGaffney_of_heatTailBound,
+  ContinuousSpectralBasis.kernelBound_of_summable_of_daviesGaffney_of_heatTailBound}
+\leanok
+\uses{lem:multiplier-sup-bound, lem:l1-norm-duality, lem:multiplier-kernel, lem:heat-trace-bound,
+  def:kernel-bound}
+Let $(\nu_i)$ be frequencies comparable to the levels (\Cref{def:frequency-bound}), and let the
+Davies--Gaffney estimate (\Cref{def:off-diagonal-decay}) and the tail bound of some order $n$
+(\Cref{def:heat-tail-bound}) hold. If the local Weyl bound holds (\Cref{def:local-weyl}), or more
+generally $\sum_i e^{-t \nu_i^2} \, \|\tilde e_i\|_\infty^2 < \infty$ for every $0 < t \leq 1$,
+then the
+kernel bound holds (\Cref{def:kernel-bound}): for every smooth $h : \R \to \R$ with compact support
+there is $C_h < \infty$ with
+\[
+  \int_M |\kappa_{h,k}(x, y)| \, d\mu(y) \leq C_h
+  \qquad \text{for every } k \in \N \text{ and every } x \in M .
+\]
+\end{theorem}
+
+\begin{proof}
+\leanok
+The local Weyl bound gives the heat trace bound (\Cref{lem:heat-trace-bound}(3)). Fix $k$ and
+$x$. The function $y \mapsto \kappa_{h,k}(x, y)$ is bounded and continuous, and
+$\int_M \kappa_{h,k}(x, y) \varphi(y) \, d\mu(y) = T_{h,k} \varphi(x)$ for every bounded
+continuous $\varphi$ (\Cref{lem:multiplier-kernel}(3), (4)). By \Cref{lem:multiplier-sup-bound}
+this is at most $C_h \|\varphi\|_\infty$ in modulus, and \Cref{lem:l1-norm-duality} gives
+$\int_M |\kappa_{h,k}(x, y)| \, d\mu(y) \leq C_h$.
+\end{proof}
+
+The two estimates in $L_2$ and the heat trace bound are the only hypotheses: no Markov property,
+positivity or continuity of the heat kernel enters, and only the times $0 < t \leq 1$.
+

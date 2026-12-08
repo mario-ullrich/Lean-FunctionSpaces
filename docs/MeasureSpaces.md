@@ -31,8 +31,9 @@ Sobolev space with Jackson's and Bernstein's inequalities, so the Besov spaces o
 real interpolation spaces between `L_p` and this range. Under the same bound and the local Weyl
 bound the diffusion polynomials satisfy the Nikolskii inequality for every `0 < p ≤ ∞`, and smooth
 dyadic blocks describe their Besov spaces for every `1 ≤ p ≤ ∞`. The frequencies of the basis
-generate a heat semigroup with a heat kernel, the objects of the Gaussian heat-kernel bounds. The
-trigonometric
+generate a heat semigroup with a heat kernel, the objects of the Gaussian heat-kernel bounds. Two
+`L_2` estimates of the heat kernel, the Davies–Gaffney estimate and a tail bound, give the kernel
+bound. The trigonometric
 polynomials on the torus and the dyadic step functions on `[0, 1)` are the concrete instances of
 the Nikolskii theory ([The torus](Torus.md),
 [Intervals, the cube, splines and wavelets](IntervalCube.md)), and the Fourier basis of the torus is
@@ -342,6 +343,16 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
   estimates combine, and summing over the shells gives
   `∫ |e^(-wL) p_σ(·, x)| dμ ≤ C' (|w|/σ)^n` for `Re w = σ ∈ (0, 1]`
   (`ContinuousSpectralBasis.lintegral_enorm_heatSemigroup_heatSection_le`).
+* **The heat integral representation and the kernel bound.** For smooth compactly supported `h`
+  and `G(τ) = h(τ) e^τ`, the multiplier at the scale `k` is
+  `T_{h,k} φ(x) = ∫ 𝓕G(ξ) ⟨p_σ(·, x), e^(-w(ξ)L) φ⟩ dξ` with `σ = 4^(-k)/2` and
+  `w(ξ) = σ (1 - 4πiξ)` (`ContinuousSpectralBasis.multiplierBCF_toLp_apply_eq_integral`;
+  Coulhon–Kerkyacharian–Petrushev 2012, (3.6)). With the `L_1` bound this gives
+  `|T_{h,k} φ(x)| ≤ C_h ‖φ‖_∞`, and by duality the kernel bound: frequencies comparable to the
+  levels, the local Weyl bound (or the heat trace bound for `0 < t ≤ 1`), the Davies–Gaffney
+  estimate and the tail bound imply `ContinuousSpectralBasis.KernelBound`
+  (`ContinuousSpectralBasis.kernelBound_of_daviesGaffney_of_heatTailBound`,
+  `ContinuousSpectralBasis.kernelBound_of_summable_of_daviesGaffney_of_heatTailBound`).
 * **Martingale differences.** For a filtration `ℱ_0 ≤ ℱ_1 ≤ ⋯` on a finite measure space,
   let `A_n ⊆ L_p` be the `ℱ_⌊log₂ n⌋`-measurable functions (for the dyadic filtration of
   `[0, 1)`, the step functions of the Haar system). If these are dense in `L_p`, then for
@@ -375,6 +386,7 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | Besov spaces of diffusion polynomials by smooth dyadic blocks for every `1 ≤ p ≤ ∞` under the kernel bound: the cut-off multipliers as a delayed projection scheme, identification of their limit, one multiplier of the dyadic bump per block | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralBlocksLp` |
 | The heat semigroup of a continuous spectral basis: countable index sets, Parseval's identity in coefficients, diagonal operators, the heat semigroup and its semigroup law and adjoint, the heat form (bounded, holomorphic on `Re z > 0`), counting indices and sup norms under the local Weyl bound, the heat trace bound, series of basis functions pointwise, in `C_b(M)` and in `L_2`, the heat kernel (Hermitian, measurable, real on the diagonal), its sections in `L_2` (coefficients, norm, time shift, pairing), the semigroup at real times as the integral operator of the kernel | ✅ | ✗ | `MeasureSpaces/Spectral/HeatSemigroup` |
 | Davies–Gaffney estimates and the tail bound of the heat kernel (hypotheses), cut-offs in `L_p`, Davies–Gaffney estimates at complex times, the semigroup applied to a section of the heat kernel on one shell, the `L_1` bound at complex times | ✅ | ✗ | `MeasureSpaces/Spectral/DaviesGaffney` |
+| The heat integral representation of the spectral multipliers, pairing with bounded continuous functions, uniform bounds on bounded continuous functions, the kernel bound from the Davies–Gaffney estimate, the tail bound and the heat trace bound | ✅ | ✗ | `MeasureSpaces/Spectral/HeatIntegralRepresentation` |
 | Doubling measures on pseudo-metric spaces: volumes of dilated balls and of balls with other centres, positivity of balls, boundedness of the space and the volume lower bound for finite measures; integrals over shells, the Gaussian series, Gaussian integrals and their tails by the volume of one ball, from volume growth and under doubling | ✅ | ✗ | `MeasureSpaces/Metric/BallDoubling` |
 | Conditional expectations on `L_p`, filtration schemes (Haar), martingale-difference characterisation | ✅ | ✗ | `MeasureSpaces/Martingales/Filtration` |
 | The conditional expectation onto a countable partition as the average over the cells | ✅ | ✗ | `MeasureSpaces/Martingales/Partition` |
