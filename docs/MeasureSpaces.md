@@ -396,7 +396,7 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | Block decompositions of Besov spaces for `0 < p ≤ ∞`, with series converging almost everywhere, in `L_p` and in measure | ✅ | ✗ | `MeasureSpaces/Besov/BlockDecomposition` |
 | Sobolev spaces as a hypothesis structure, Sobolev embeddings | ✅ | ✗ | `MeasureSpaces/Sobolev/Embeddings` |
 | Besov spaces as real interpolation spaces of `L_p` and a Sobolev space, every fine index | ✅ | ✗ | `MeasureSpaces/Sobolev/Interpolation` |
-| Spectral schemes and `L_2` Sobolev spaces, Jackson and Bernstein | ✅ | ✗ | `MeasureSpaces/Spectral/Basic` |
+| Spectral schemes and `L_2` Sobolev spaces, diagonal operators on `ℓ²`, Jackson and Bernstein | ✅ | ✗ | `MeasureSpaces/Spectral/Basic` |
 | Coefficient characterisations of spectral schemes, `H^s = B^s_{2,2}` | ✅ | ✗ | `MeasureSpaces/Spectral/Blocks` |
 | Hilbert bases of eigenvectors of compact self-adjoint operators | ✅ | ✗ | `MeasureSpaces/Spectral/CompactEigenbasis` |
 | Compact dense embeddings: singular basis, eigenvalues of `J J†` and the singular value `1`, spectral scheme, Jackson and Bernstein, `(H, J(V))_{θ,q} = A^θ_q`, `A^s_2` by the singular values | ✅ | ✗ | `MeasureSpaces/Spectral/CompactEmbedding` |

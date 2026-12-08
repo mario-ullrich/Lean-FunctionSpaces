@@ -27,7 +27,8 @@ The **Sobolev space** of order `s ≥ 0` is the image of `ℓ²(I)` under the di
 
 with the norm of `ℓ²`: `f ∈ H^s` iff `∑_i (1 + lvl i)^(2s) |⟨e_i, f⟩|² < ∞`
 (`mem_range_sobolevEmbed_iff`).  This is the Bessel-potential description of `L_2` Sobolev
-spaces; it needs no new normed space, since `ℓ²` already is one.
+spaces; it needs no new normed space, since `ℓ²` already is one.  The weights act through the
+diagonal operator `c ↦ (m_i c_i)_i` of a bounded sequence `m` on `ℓ²` (`SpectralScheme.diagL2`).
 
 By Parseval's identity both approximation inequalities hold with constant `1`:
 
@@ -151,31 +152,51 @@ theorem levelWeight_le {s : ℝ} (hs : 0 ≤ s) {n : ℕ} {i : ι} (hi : S.level
     S.levelWeight s i ≤ (n : ℝ) ^ s :=
   Real.rpow_le_rpow (by positivity) (by exact_mod_cast (show 1 + S.level i ≤ n by omega)) hs
 
-/-- The diagonal operator `c ↦ ((1 + lvl i)^(-s) c_i)_i` on `ℓ²`, a contraction for `s ≥ 0`. -/
-noncomputable def diagInvLevelWeight (s : ℝ) (hs : 0 ≤ s) : ℓ²(ι, ℂ) →L[ℂ] ℓ²(ι, ℂ) :=
+/-- The **diagonal operator on `ℓ²`** of a bounded sequence `m`, `|m_i| ≤ C`:
+`c ↦ (m_i c_i)_i`. -/
+noncomputable def diagL2 (m : ι → ℂ) (C : ℝ) (hm : ∀ i, ‖m i‖ ≤ C) :
+    ℓ²(ι, ℂ) →L[ℂ] ℓ²(ι, ℂ) :=
   LinearMap.mkContinuous
-    { toFun := fun c => ⟨fun i => ((S.levelWeight s i)⁻¹ : ℂ) * c i,
-        ((lp.memℓp c).norm).mono fun i => by
-          rw [norm_mul, S.norm_ofReal_inv_levelWeight]
-          exact mul_le_of_le_one_left (norm_nonneg _)
-            (inv_le_one_of_one_le₀ (S.one_le_levelWeight hs i))⟩
+    { toFun := fun c => ⟨fun i => m i * c i, ((lp.memℓp c).norm.const_mul C).mono fun i => by
+        rw [norm_mul]; exact mul_le_mul_of_nonneg_right (hm i) (norm_nonneg _)⟩
       map_add' := fun c c' => by
         ext i
-        change ((S.levelWeight s i)⁻¹ : ℂ) * (c + c') i =
-          ((S.levelWeight s i)⁻¹ : ℂ) * c i + ((S.levelWeight s i)⁻¹ : ℂ) * c' i
+        change m i * (c + c') i = m i * c i + m i * c' i
         rw [lp.coeFn_add, Pi.add_apply, mul_add]
       map_smul' := fun a c => by
         ext i
-        change ((S.levelWeight s i)⁻¹ : ℂ) * (a • c) i = a * (((S.levelWeight s i)⁻¹ : ℂ) * c i)
+        change m i * (a • c) i = a * (m i * c i)
         rw [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul]
         ring }
-    1 fun c => by
-      rw [one_mul]
-      refine lp.norm_mono (by norm_num) fun i => ?_
-      change ‖((S.levelWeight s i)⁻¹ : ℂ) * c i‖ ≤ ‖c i‖
-      rw [norm_mul, S.norm_ofReal_inv_levelWeight]
-      exact mul_le_of_le_one_left (norm_nonneg _)
-        (inv_le_one_of_one_le₀ (S.one_le_levelWeight hs i))
+    (max C 0) fun c => by
+      calc _ ≤ ‖((max C 0 : ℝ) : ℂ) • c‖ := by
+            refine lp.norm_mono (p := 2) (by norm_num) fun i => ?_
+            change ‖m i * c i‖ ≤ ‖(((max C 0 : ℝ) : ℂ) • c) i‖
+            rw [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, norm_mul, norm_mul, Complex.norm_real,
+              Real.norm_of_nonneg (le_max_right C 0)]
+            exact mul_le_mul_of_nonneg_right ((hm i).trans (le_max_left C 0)) (norm_nonneg _)
+        _ = max C 0 * ‖c‖ := by
+            rw [norm_smul, Complex.norm_real, Real.norm_of_nonneg (le_max_right C 0)]
+
+/-- The diagonal operator on `ℓ²` multiplies the `i`-th coordinate by `m_i`. -/
+theorem diagL2_apply {m : ι → ℂ} {C : ℝ} (hm : ∀ i, ‖m i‖ ≤ C) (c : ℓ²(ι, ℂ)) (i : ι) :
+    diagL2 m C hm c i = m i * c i :=
+  rfl
+
+/-- The diagonal operator on `ℓ²` of `m` with `|m_i| ≤ C`, `C ≥ 0`, has norm at most `C`
+(Mathlib's `LinearMap.mkContinuous_norm_le`). -/
+theorem norm_diagL2_le {m : ι → ℂ} {C : ℝ} (hm : ∀ i, ‖m i‖ ≤ C) (hC : 0 ≤ C) :
+    ‖diagL2 m C hm‖ ≤ C := by
+  unfold diagL2
+  exact (LinearMap.mkContinuous_norm_le _ (le_max_right C 0) _).trans_eq (max_eq_left hC)
+
+/-- The diagonal operator `c ↦ ((1 + lvl i)^(-s) c_i)_i` on `ℓ²`, a contraction for `s ≥ 0`: the
+diagonal operator on `ℓ²` (`SpectralScheme.diagL2`) of the inverse weights, which have modulus at
+most `1`. -/
+noncomputable def diagInvLevelWeight (s : ℝ) (hs : 0 ≤ s) : ℓ²(ι, ℂ) →L[ℂ] ℓ²(ι, ℂ) :=
+  diagL2 (fun i => ((S.levelWeight s i)⁻¹ : ℂ)) 1 fun i => by
+    rw [S.norm_ofReal_inv_levelWeight]
+    exact inv_le_one_of_one_le₀ (S.one_le_levelWeight hs i)
 
 /-- The diagonal operator multiplies the `i`-th coordinate by `(1 + λ(i))^(-s)`. -/
 theorem diagInvLevelWeight_apply (s : ℝ) (hs : 0 ≤ s) (c : ℓ²(ι, ℂ)) (i : ι) :

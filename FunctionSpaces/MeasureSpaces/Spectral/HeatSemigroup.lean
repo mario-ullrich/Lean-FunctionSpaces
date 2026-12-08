@@ -167,44 +167,6 @@ theorem repr_eq_of_hasSum {b : ι → ℂ} {f : H} (h : HasSum (fun i => b i •
   rw [S.basis.repr_apply_apply]
   exact h'.unique hsingle
 
-/-- The **diagonal operator on `ℓ²`** of a bounded sequence `m`, `|m_i| ≤ C`:
-`c ↦ (m_i c_i)_i`. -/
-noncomputable def diagL2 (m : ι → ℂ) (C : ℝ) (hm : ∀ i, ‖m i‖ ≤ C) :
-    ℓ²(ι, ℂ) →L[ℂ] ℓ²(ι, ℂ) :=
-  LinearMap.mkContinuous
-    { toFun := fun c => ⟨fun i => m i * c i, ((lp.memℓp c).norm.const_mul C).mono fun i => by
-        rw [norm_mul]; exact mul_le_mul_of_nonneg_right (hm i) (norm_nonneg _)⟩
-      map_add' := fun c c' => by
-        ext i
-        change m i * (c + c') i = m i * c i + m i * c' i
-        rw [lp.coeFn_add, Pi.add_apply, mul_add]
-      map_smul' := fun a c => by
-        ext i
-        change m i * (a • c) i = a * (m i * c i)
-        rw [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul]
-        ring }
-    (max C 0) fun c => by
-      calc _ ≤ ‖((max C 0 : ℝ) : ℂ) • c‖ := by
-            refine lp.norm_mono (p := 2) (by norm_num) fun i => ?_
-            change ‖m i * c i‖ ≤ ‖(((max C 0 : ℝ) : ℂ) • c) i‖
-            rw [lp.coeFn_smul, Pi.smul_apply, smul_eq_mul, norm_mul, norm_mul, Complex.norm_real,
-              Real.norm_of_nonneg (le_max_right C 0)]
-            exact mul_le_mul_of_nonneg_right ((hm i).trans (le_max_left C 0)) (norm_nonneg _)
-        _ = max C 0 * ‖c‖ := by
-            rw [norm_smul, Complex.norm_real, Real.norm_of_nonneg (le_max_right C 0)]
-
-/-- The diagonal operator on `ℓ²` multiplies the `i`-th coordinate by `m_i`. -/
-theorem diagL2_apply {m : ι → ℂ} {C : ℝ} (hm : ∀ i, ‖m i‖ ≤ C) (c : ℓ²(ι, ℂ)) (i : ι) :
-    diagL2 m C hm c i = m i * c i :=
-  rfl
-
-/-- The diagonal operator on `ℓ²` of `m` with `|m_i| ≤ C`, `C ≥ 0`, has norm at most `C`
-(Mathlib's `LinearMap.mkContinuous_norm_le`). -/
-theorem norm_diagL2_le {m : ι → ℂ} {C : ℝ} (hm : ∀ i, ‖m i‖ ≤ C) (hC : 0 ≤ C) :
-    ‖diagL2 m C hm‖ ≤ C := by
-  unfold diagL2
-  exact (LinearMap.mkContinuous_norm_le _ (le_max_right C 0) _).trans_eq (max_eq_left hC)
-
 /-- The **diagonal operator** `f ↦ ∑_i m_i ⟨e_i, f⟩ e_i` of a bounded sequence `m`, `|m_i| ≤ C`,
 in the basis of the scheme: the diagonal operator on `ℓ²` (`SpectralScheme.diagL2`) conjugated
 by the coefficient isometry. -/
