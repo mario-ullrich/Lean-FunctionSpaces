@@ -1004,13 +1004,13 @@ torus (\Cref{thm:torus-kernel-bound-gaussian}).
   Torus.norm_circleHeatKernel_term, Torus.summable_circleHeatKernel_term}
 \leanok
 Let $\T = \R/\Z$ and $e_n(z) = e^{2\pi i n z}$ for $n \in \Z$ and $z \in \T$. For $t > 0$ and
-$z \in \T$ the \emph{heat kernel of the circle} is the series
+$z \in \T$ the \emph{heat kernel of the circle} is the absolutely convergent series
 \[
   \theta_t(z) = \sum_{n \in \Z} e^{-t n^2} e_n(z) .
 \]
 \end{definition}
 
-The series converges absolutely: $|e^{-t n^2} e_n(z)| = e^{-t n^2}$, and
+The series converges absolutely, since $|e^{-t n^2} e_n(z)| = e^{-t n^2}$ and
 $\sum_{n \in \Z} e^{-t n^2}$ converges. At a real representative $u$ of $z$, $\theta_t(u)$ is
 Jacobi's theta function
 $\vartheta(u, i t/\pi) = \sum_n e^{2\pi i n u + \pi i n^2 (i t/\pi)}$.
@@ -1180,13 +1180,13 @@ sup metric of $\T^d$ and $B(x, r)$ its open balls.
   \item $\mu$ is doubling with constant $2^d$ (\Cref{def:ball-doubling}), and
     $\mu(B(x, r)) \leq 2^d r^d$ for every $x \in \T^d$ and every $r \geq 0$.
   \item The Fourier basis with the frequencies $|m|$ satisfies the Gaussian upper bound for power
-    volumes of dimension $d$ with the constants $(5 \sqrt\pi)^d$ and $\pi^2$
-    (\Cref{def:power-gaussian-bound}): for every $0 < t \leq 1$ and all $x, y \in \T^d$,
+    volumes of dimension $d$ (\Cref{def:power-gaussian-bound}): for every $0 < t \leq 1$ and all
+    $x, y \in \T^d$,
     \[
       |p_t(x, y)| \, t^{d/2} \leq (5 \sqrt\pi)^d e^{-\pi^2 \rho(x, y)^2/t} .
     \]
-  \item It satisfies the Gaussian upper bound with the constants $(10 \sqrt\pi)^d$ and $\pi^2$
-    (\Cref{def:gaussian-bound}): for every $0 < t \leq 1$ and all $x, y \in \T^d$,
+  \item It satisfies the Gaussian upper bound (\Cref{def:gaussian-bound}): for every
+    $0 < t \leq 1$ and all $x, y \in \T^d$,
     \[
       |p_t(x, y)| \, \bigl( \mu(B(x, \sqrt t)) \, \mu(B(y, \sqrt t)) \bigr)^{1/2}
       \leq (10 \sqrt\pi)^d e^{-\pi^2 \rho(x, y)^2/t} .
@@ -1218,17 +1218,16 @@ follows from the Gaussian bound (\Cref{prop:gaussian-local-weyl}(3)) is $d$, the
 \uses{prop:torus-gaussian-bound, lem:torus-frequency-bound, def:kernel-bound,
   thm:gaussian-kernel-bound, thm:power-gaussian-kernel-bound}
 Let $e_m(x) = e^{2\pi i \sum_j m_j x_j}$, $m \in \Z^d$, be the Fourier basis of $L_2(\T^d)$, with
-the frequencies $|m|$, and let $\mu$ be the Haar measure of total mass $1$ on $\T^d$. For a
-smooth $h : \R \to \R$ with compact support and $k \in \N$ let
-$\kappa_{h,k}(x, y) = \sum_{m \in \Z^d} h(|m|^2/4^k) \, e_m(x) \, \overline{e_m(y)}$, a finite
-sum, be the kernel of the spectral multiplier $f \mapsto \sum_m h(|m|^2/4^k) \hat f(m) e_m$
-(\Cref{lem:torus-multiplier-kernel}). The Fourier basis with the frequencies $|m|$ satisfies the
-kernel bound (\Cref{def:kernel-bound}): for every smooth $h : \R \to \R$ with compact support
-there is $C_h < \infty$ with
+the frequencies $|m|$, and let $\mu$ be the Haar measure of total mass $1$ on $\T^d$. This basis
+satisfies the kernel bound (\Cref{def:kernel-bound}): for every smooth $h : \R \to \R$ with
+compact support there is $C_h < \infty$ with
 \[
   \int_{\T^d} |\kappa_{h,k}(x, y)| \, d\mu(y) \leq C_h
-  \qquad \text{for every } k \in \N \text{ and every } x \in \T^d .
+  \qquad \text{for every } k \in \N \text{ and every } x \in \T^d ,
 \]
+where $\kappa_{h,k}(x, y) = \sum_{m \in \Z^d} h(|m|^2/4^k) \, e_m(x) \, \overline{e_m(y)}$, a
+finite sum, is the kernel of the spectral multiplier $f \mapsto \sum_m h(|m|^2/4^k) \hat f(m) e_m$
+(\Cref{lem:torus-multiplier-kernel}).
 \end{theorem}
 
 \begin{proof}
@@ -1238,13 +1237,13 @@ The frequencies $|m|$ are comparable to the levels (\Cref{lem:torus-frequency-bo
 holds, so \Cref{thm:gaussian-kernel-bound} gives the kernel bound. By
 \Cref{prop:torus-gaussian-bound}(3) the Gaussian upper bound for power volumes of dimension $d$
 holds, and with the volume bound $\mu(B(x, r)) \leq 2^d r^d$ for the balls of the sup metric
-(\Cref{prop:torus-gaussian-bound}(2)), \Cref{thm:power-gaussian-kernel-bound}(2) with the
-constant $2^d$ and $q = d$ gives the kernel bound a second time, without doubling.
+(\Cref{prop:torus-gaussian-bound}(2)), \Cref{thm:power-gaussian-kernel-bound} with $C_V = 2^d$
+and $q = d$ gives the kernel bound a second time, with this volume bound in place of doubling.
 \end{proof}
 
-The direct proof (\Cref{thm:torus-kernel-bound}) stays: it gives the kernel bound with the
-explicit constant $\|\mathcal{F}^{-1}[h(|\cdot|^2)]\|_{L_1(\R^d)}$. The theorem here checks the
-general theorems of \Cref{sec:gaussian-heat-kernel} on the torus.
+The direct proof (\Cref{thm:torus-kernel-bound}) gives the kernel bound with the explicit
+constant $\|\mathcal{F}^{-1}[h(|\cdot|^2)]\|_{L_1(\R^d)}$; the theorem here checks the general
+theorems of \Cref{sec:gaussian-heat-kernel} on the torus.
 
 \section{\texorpdfstring{$n$}{n}-term trigonometric approximation}
 \label{sec:torus-nterm}

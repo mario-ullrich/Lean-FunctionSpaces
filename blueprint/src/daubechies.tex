@@ -7100,9 +7100,10 @@ Let $I$ be a finite set and $J$ a set.
   \]
   \item For every function $F$ on the subsets of $I$ with values in a commutative monoid,
   $\sum_{e \subseteq I} F(e) = F(\emptyset) + \sum_{e \neq \emptyset} F(e)$.
-  \item Let $R$ be a complete normed commutative ring, and for every $i \in I$ let
-  $F_i \colon J \to R$ with $\sum_{n \in J} \|F_i(n)\| < \infty$. Then
-  $\sum_{k \in J^I} \|\prod_{i \in I} F_i(k_i)\| < \infty$, and the identity of (1) holds.
+  \item Let $R$ be a normed commutative ring, and for every $i \in I$ let $F_i \colon J \to R$
+  with $\sum_{n \in J} \|F_i(n)\| < \infty$. Then
+  $\sum_{k \in J^I} \|\prod_{i \in I} F_i(k_i)\| < \infty$, and if $R$ is complete, the identity
+  of (1) holds.
 \end{enumerate}
 \end{lemma}
 
@@ -7115,8 +7116,8 @@ the term $e = \emptyset$. (3) For $I = \emptyset$ the set $J^I$ has one element.
 $\|\prod_i a_i\| \leq \prod_i \|a_i\|$ for $a_i \in R$, every finite set of $k \in J^I$ lies in a
 box $T^I$, $T \subseteq J$ finite, and the sum of $\|\prod_i F_i(k_i)\|$ over $T^I$ is at most
 $\prod_i \sum_{n \in T} \|F_i(n)\| \leq \prod_i \sum_n \|F_i(n)\|$. So the family is absolutely
-summable, its sum is the limit of the sums over the boxes $T^I$, and these are the products
-$\prod_i \sum_{n \in T} F_i(n)$.
+summable. If $R$ is complete, its sum is the limit of the sums over the boxes $T^I$, and these
+are the products $\prod_i \sum_{n \in T} F_i(n)$.
 \end{proof}
 
 \begin{definition}[Kernels of expansions]

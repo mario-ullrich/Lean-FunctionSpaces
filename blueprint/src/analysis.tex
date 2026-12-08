@@ -16,9 +16,9 @@ with a pivot space such as $L_2$, and finite $L_2$ sums of Hilbert spaces
 \chapter{Convolution and the Fourier transform on \texorpdfstring{$\R^d$}{R\^{}d}}
 \label{ch:fourier-rd}
 
-Apart from \Cref{sec:doubling-measures}, which works on metric measure spaces, and
-\Cref{sec:half-plane-decay}, on holomorphic functions, this chapter works on a finite-dimensional
-real inner product space $V$ of dimension $n$, such as $\R^d$, with Lebesgue measure, and with
+Apart from \Cref{sec:doubling-measures} on metric measure spaces and \Cref{sec:half-plane-decay}
+on holomorphic functions, this chapter works on a finite-dimensional real inner product space
+$V$ of dimension $n$, such as $\R^d$, with Lebesgue measure, and with
 $L_p = L_p(V)$ for $1 \leq p < \infty$. Convolution with integrable
 kernels takes the place of the Fourier multipliers of the classical theory: for $s > 0$ the Besov
 spaces lie in $L_p$, and every statement about frequencies becomes an identity between integrable
@@ -274,10 +274,10 @@ change of the centre (\Cref{lem:doubling-volumes}), and a finite doubling measur
 bounded space, with a lower bound for the volume of small balls (\Cref{lem:doubling-bounded}).
 The shells $\{y : j R \leq \rho(x, y) < (j + 1) R\}$ around a point turn the integral of a
 function of $\rho(x, \cdot)$ into a series of volumes of balls (\Cref{lem:shell-integrals}). For
-a Gaussian $e^{-c \rho(x, y)^2/r^2}$ and balls whose volume grows polynomially in the radius the
-series converges, so the integral of the Gaussian is bounded by the volume of the single ball
-$B(x, r)$ (\Cref{thm:gaussian-ball-integrals}). Integrals of this kind bound the rows of a kernel
-with Gaussian decay, as Schur's test (\Cref{thm:schur-test}) requires.
+a Gaussian $e^{-c \rho(x, y)^2/r^2}$ the series converges when the volumes of the balls
+$B(x, (j + 1) r)$ grow polynomially in $j$; under doubling the integral of the Gaussian is then at
+most a constant times $\mu(B(x, r))$ (\Cref{thm:gaussian-ball-integrals}). Integrals of this kind
+bound the rows of a kernel with Gaussian decay, as Schur's test (\Cref{thm:schur-test}) requires.
 
 \begin{definition}[Doubling measure]
 \label{def:ball-doubling}
@@ -294,8 +294,14 @@ ball around $x \in X$ of radius $r \in \R$, and let $A \geq 0$. A measure $\mu$ 
 
 The formalisation of Carleson's theorem~\cite{CarlesonLean} states the same condition, for open
 balls and all radii, as its class \texttt{IsDoubling}. Mathlib's uniformly locally doubling
-measures control closed balls of small radius only. Coulhon, Kerkyacharian and Petrushev derive
-(2) and (3) of the next lemma from doubling~\cite[(2.1), (2.2)]{CoulhonKerkyacharianPetrushev2012}.
+measures control closed balls of small radius only.
+
+Under doubling, dilating a ball by a factor $\gamma \geq 1$ multiplies its measure by at most a
+constant times a power of $\gamma$ (\Cref{lem:doubling-volumes}): in (2) with an integer exponent
+$n \geq \log_2 A$, the form that the Gaussian integrals below use, and in (4) with the exponent
+$D = \log_2 A$ itself, the form behind the lower bound of the volumes in
+\Cref{lem:doubling-bounded}. Coulhon, Kerkyacharian and Petrushev derive (2) and (3) from
+doubling~\cite[(2.1), (2.2)]{CoulhonKerkyacharianPetrushev2012}.
 
 \begin{lemma}[Volumes of balls under doubling]
 \label{lem:doubling-volumes}
@@ -340,7 +346,9 @@ centre $y$, and use $(2 \gamma)^n = 2^n \gamma^n$.
 
 A finite doubling measure lives on a bounded space; this is one direction
 of~\cite[Proposition~2.1(a)]{CoulhonKerkyacharianPetrushev2012}, and the lower bound of the
-volumes in (3) below is the estimate~\cite[(2.5)]{CoulhonKerkyacharianPetrushev2012}.
+volumes in (3) below is the estimate~\cite[(2.5)]{CoulhonKerkyacharianPetrushev2012}. Part (1)
+is the step towards boundedness: the ball of radius $\rho(x, y)/2$ around $x$ carries at most the
+fraction $A^2/(1 + A^2)$ of the total mass.
 
 \begin{lemma}[Positivity and boundedness]
 \label{lem:doubling-bounded}
@@ -452,8 +460,8 @@ $2 (1 + u) \leq 4 (j + 1)$ and $e^{-c u^2} \leq e^{-c j^2}$, so $C = 4^m S(m, c)
 \leanok
 \uses{lem:shell-integrals, lem:gaussian-series, lem:doubling-volumes}
 Let $\mu$ be a measure on the pseudo-metric space $(X, \rho)$, let $x \in X$, $r > 0$ and $c > 0$,
-and let $B(z, s) = \{y \in X : \rho(z, y) < s\}$. For $m \in \N$ let
-$S(m, c) = \sum_{j=0}^\infty (j + 1)^m e^{-c j^2}$, which is finite (\Cref{lem:gaussian-series}).
+and let $B(z, s) = \{y \in X : \rho(z, y) < s\}$. For $m \in \N$ and $b > 0$ let
+$S(m, b) = \sum_{j=0}^\infty (j + 1)^m e^{-b j^2}$, which is finite (\Cref{lem:gaussian-series}).
 \begin{enumerate}
   \item Let $m \in \N$ and $W \in [0, \infty]$ with $\mu(B(x, (j + 1) r)) \leq W (j + 1)^m$ for
     every $j \in \N$. Then
@@ -501,25 +509,31 @@ bound of (1) with $W = K V$ bounds it by $a \, e^{-c' R^2/r^2} \, S(m, c - c') \
 $0 < V < \infty$ cancels.
 \end{proof}
 
-With $c' = c/2$ the tail carries the factor $e^{-c R^2/(2 r^2)}$. Part (3) is the multiplicative
-form of the tail bound in (1): it bounds $F$ times a volume $V$, the volume of a ball on a
-doubling space or a power of the radius, and $V$ cancels. Parts (1) and (3) use no doubling, so
-they also serve power volumes: if $\mu(B(x, s)) \leq C_V s^q$ for every $s > 0$, the hypothesis
-of (3) holds with $V = r^q$, $K = \max(C_V, 0)$ and every integer $m \geq q$. For a kernel at
-the time $t > 0$ the radius is $r = \sqrt t$, and $e^{-c \rho^2/t} = e^{-c (\rho/\sqrt t)^2}$.
+With $c' = c/2$ the tail carries the factor $e^{-c R^2/(2 r^2)}$. Part (3) is the tail bound of
+(1) with $W = K V$, for a function $F$ such that $F V$ is bounded by a Gaussian; the volume $V$
+is that of a ball on a doubling space or a power of the radius, and it cancels. Parts (1) and (3)
+assume only polynomial growth of the volumes around $x$, so they also serve power volumes: if
+$\mu(B(x, s)) \leq C_V s^q$ for every $s > 0$, the hypothesis of (3) holds with $V = r^q$,
+$K = \max(C_V, 0)$ and every integer $m \geq q$. For a kernel at the time $t > 0$ the radius is
+$r = \sqrt t$, and $e^{-c \rho^2/t} = e^{-c (\rho/\sqrt t)^2}$.
 
 \section{Gaussian decay in the right half-plane}
 \label{sec:half-plane-decay}
 
 In this section $\C_+ = \{z \in \C : \operatorname{Re} z > 0\}$ is the open right half-plane. A
 bounded holomorphic function on $\C_+$ that decays like $e^{-\gamma/t}$ on the real segment
-$(0, 1]$ decays like $e^{-\gamma \operatorname{Re}(1/z)}$ on all of $\C_+$, with the bound of the
-function as the only constant (\Cref{lem:half-plane-gaussian-decay}). For a heat semigroup
-$e^{-zL}$ and the function $z \mapsto \langle e^{-zL} f_1, f_2 \rangle$ this turns
-Davies--Gaffney estimates at real times into estimates at complex times. The lemma is a form of
-\cite[Proposition~2.2]{CoulhonSikora2008}: their hypothesis
-$|F(t)| \leq A e^{a t} e^{-\gamma/t}$ for every $t > 0$ implies the one below with the constant
-$A e^a$. The proof uses Mathlib's Phragm\'en--Lindel\"of principle in the right half-plane.
+$(0, 1]$ decays like $e^{-\gamma \operatorname{Re}(1/z)}$ on all of $\C_+$
+(\Cref{lem:half-plane-gaussian-decay}). For a heat semigroup $e^{-zL}$ and the function
+$z \mapsto \langle e^{-zL} f_1, f_2 \rangle$ this turns Davies--Gaffney estimates at real times
+into estimates at complex times.
+
+The lemma is a form of \cite[Proposition~2.2]{CoulhonSikora2008}. The bound $B$ on $\C_+$ is the
+growth condition of the Phragm\'en--Lindel\"of principle, and it is the only constant of the
+conclusion: the constant $A$ of the decay drops out. Only small times enter the proof, so the
+decay is assumed on $(0, 1]$; the hypothesis $|F(t)| \leq A e^{a t} e^{-\gamma/t}$ for every
+$t > 0$ of Coulhon and Sikora implies it with the constant $A e^a$. The numbers $A$, $B$
+and $\gamma$ are arbitrary reals; for $\gamma < 0$ the conclusion follows from $|F| \leq B$. The
+proof uses Mathlib's Phragm\'en--Lindel\"of principle in the right half-plane.
 
 \begin{lemma}[Phragm\'en--Lindel\"of principle with Gaussian decay]
 \label{lem:half-plane-gaussian-decay}
@@ -527,14 +541,13 @@ $A e^a$. The proof uses Mathlib's Phragm\'en--Lindel\"of principle in the right 
   Complex.norm_exp_ofReal_mul_mul, Complex.diffContOnCl_exp_mul_comp_inv_add,
   Complex.norm_exp_mul_comp_inv_add_real_le, Complex.norm_exp_mul_comp_inv_add_le}
 \leanok
-Let $A, B, \gamma \in \R$, and let $F$ be holomorphic on the open right half-plane
-$\C_+ = \{z \in \C : \operatorname{Re} z > 0\}$, bounded by $B$ there and with Gaussian decay on
-the real segment $(0, 1]$:
-\[
-  |F(z)| \leq B \quad (z \in \C_+) ,
-  \qquad
-  |F(t)| \leq A e^{-\gamma/t} \quad (t \in \R, \ 0 < t \leq 1) .
-\]
+Let $F$ be holomorphic on the open right half-plane
+$\C_+ = \{z \in \C : \operatorname{Re} z > 0\}$, and let $A, B, \gamma \in \R$ with
+\begin{gather*}
+  |F(z)| \leq B \quad \text{for every } z \in \C_+ ,
+  \\
+  |F(t)| \leq A e^{-\gamma/t} \quad \text{for every real } 0 < t \leq 1 .
+\end{gather*}
 Then
 \[
   |F(z)| \leq B \, e^{-\gamma \operatorname{Re}(1/z)}
@@ -565,9 +578,8 @@ $|g_\varepsilon(\zeta)| = e^{\gamma (\operatorname{Re}(1/z) - \varepsilon)} |F(z
 $|F(z)| \leq B e^{-\gamma (\operatorname{Re}(1/z) - \varepsilon)}$. Let $\varepsilon \to 0$.
 \end{proof}
 
-Since $\operatorname{Re}(1/z) = \operatorname{Re} z/|z|^2$, at the real points $z = t > 0$ the
-conclusion reads $|F(t)| \leq B e^{-\gamma/t}$: the decay on $(0, 1]$ extends to every $t > 0$,
-with the constant $B$ in place of $A$.
+At the real points $z = t > 0$ the conclusion reads $|F(t)| \leq B e^{-\gamma/t}$: the decay on
+$(0, 1]$ extends to every $t > 0$, with the constant $B$ in place of $A$.
 
 \section{Approximate identities}
 
@@ -771,8 +783,8 @@ The dilations keep the $L_1$ norm, $\|\Phi_{2^k}\|_1 = \|\Phi\|_1$ (\Cref{lem:di
 torus these kernels represent the smooth radial Fourier multipliers as convolutions
 (\Cref{prop:torus-multiplier-convolution}).
 
-A smooth compactly supported $h \colon \R \to \R$ is also a superposition of the damped
-exponentials $\tau \mapsto e^{-(1 - 2\pi i \xi) \tau}$, $\xi \in \R$: apply Fourier inversion to
+Fourier inversion writes a smooth compactly supported $h \colon \R \to \R$ as a superposition of
+the damped exponentials $\tau \mapsto e^{-(1 - 2\pi i \xi) \tau}$, $\xi \in \R$: apply it to
 $G(\tau) = h(\tau) e^\tau$ and multiply by $e^{-\tau}$. This is the representation used for the
 kernel bound under Gaussian heat-kernel bounds (\Cref{sec:gaussian-heat-kernel}), the formula
 (3.6) in the proof of \cite[Theorem~3.1]{CoulhonKerkyacharianPetrushev2012}.
@@ -821,7 +833,7 @@ reads
 So the spectral multiplier $h(\nu_i^2/4^k)$ is a superposition, over $\xi \in \R$, of the heat
 semigroup at the real time $\sigma$ composed with the heat semigroup at the complex time
 $w(\xi)$, where $\operatorname{Re} w(\xi) = \sigma$. Since $|w(\xi)|/\sigma = |1 - 4 \pi i \xi|$,
-(3) makes the resulting constant finite.
+(3) makes the constant of the resulting kernel bound finite.
 
 \begin{lemma}[Fourier transforms of convolutions]
 \label{lem:fourier-conv}
