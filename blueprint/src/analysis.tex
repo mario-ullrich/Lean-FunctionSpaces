@@ -4,25 +4,27 @@
 \label{part:analysis}
 
 This part collects the tools from harmonic and real analysis on which the characterisations on
-$\R^d$ and on domains rest: convolution, approximate identities, the Littlewood--Paley kernels and
-test functions (\Cref{ch:fourier-rd}); mixed norms, the Hardy--Littlewood maximal function, the
-Calder\'on--Zygmund decomposition and the Fefferman--Stein inequality
-(\Cref{ch:maximal-functions}); operators of weak and strong type, Marcinkiewicz interpolation
-and $L_p$ norms by duality (\Cref{ch:operator-interpolation}); and Gelfand triples of Hilbert
-spaces with a pivot space such as $L_2$, and finite $L_2$ sums of Hilbert spaces
-(\Cref{ch:gelfand-triples}).
+$\R^d$ and on domains rest: convolution, doubling measures and Gaussian integrals, approximate
+identities, the Littlewood--Paley kernels and test functions (\Cref{ch:fourier-rd}); mixed
+norms, the Hardy--Littlewood maximal function, the Calder\'on--Zygmund decomposition and the
+Fefferman--Stein inequality (\Cref{ch:maximal-functions}); operators of weak and strong type,
+Marcinkiewicz interpolation and $L_p$ norms by duality (\Cref{ch:operator-interpolation}); and
+Gelfand triples of Hilbert spaces with a pivot space such as $L_2$, and finite $L_2$ sums of
+Hilbert spaces (\Cref{ch:gelfand-triples}).
 
 \chapter{Convolution and the Fourier transform on \texorpdfstring{$\R^d$}{R\^{}d}}
 \label{ch:fourier-rd}
 
-This chapter works on a finite-dimensional real inner product space $V$ of dimension $n$, such
-as $\R^d$, with Lebesgue measure, and with $L_p = L_p(V)$ for $1 \leq p < \infty$. Convolution
-with integrable kernels takes the place of the Fourier multipliers of the classical theory: for
-$s > 0$ the Besov spaces lie in $L_p$, and every statement about frequencies becomes an identity
-between integrable kernels, proved by Fourier inversion. The Fourier transform is
+Apart from \Cref{sec:doubling-measures}, which works on metric measure spaces, this chapter works
+on a finite-dimensional real inner product space $V$ of dimension $n$, such as $\R^d$, with
+Lebesgue measure, and with $L_p = L_p(V)$ for $1 \leq p < \infty$. Convolution with integrable
+kernels takes the place of the Fourier multipliers of the classical theory: for $s > 0$ the Besov
+spaces lie in $L_p$, and every statement about frequencies becomes an identity between integrable
+kernels, proved by Fourier inversion. The Fourier transform is
 $\widehat f(\xi) = \int_V e^{-2\pi i \langle x, \xi \rangle} f(x) \, dx$. The chapter proves
 Young's inequality (\Cref{thm:young}), Schur's test for integral operators on general measure
-spaces (\Cref{thm:schur-test}), the convergence of approximate identities in $L_p$
+spaces (\Cref{thm:schur-test}), Gaussian integrals for doubling measures
+(\Cref{thm:gaussian-ball-integrals}), the convergence of approximate identities in $L_p$
 (\Cref{thm:approx-identity}), the identities between the Littlewood--Paley kernels
 (\Cref{thm:kernel-identities}), and that test functions are Schwartz functions which determine
 tempered distributions (\Cref{thm:test-functions-determine}). These kernels define the
@@ -252,6 +254,216 @@ $|\int_Y g f \, d\nu| \leq \int_Y |g| \, |f| \, d\nu$.
 For a kernel $\kappa$ on $X \times Y$ and the row $g = \kappa(x, \cdot)$, the lemma bounds the
 integral operator at the point $x$, hence from $L_p$ to $L_\infty$ when the bounds hold for every
 row.
+
+\section{Doubling measures and Gaussian integrals}
+\label{sec:doubling-measures}
+
+In this section $(X, \rho)$ is a pseudo-metric space with a measure $\mu$ for which open balls are
+measurable, and $B(x, r) = \{y \in X : \rho(x, y) < r\}$ is the open ball around $x \in X$ of
+radius $r \in \R$, empty for $r \leq 0$. A measure is doubling if doubling the radius of a ball
+multiplies its measure by at most a fixed factor (\Cref{def:ball-doubling}). This controls the
+volume of a ball under dilation and under a change of the centre (\Cref{lem:doubling-volumes}),
+and a finite doubling measure lives on a bounded space, with a lower bound for the volume of
+small balls (\Cref{lem:doubling-bounded}). The shells $\{y : j R \leq \rho(x, y) < (j + 1) R\}$
+around a point turn the integral of a function of $\rho(x, \cdot)$ into a series of volumes of
+balls (\Cref{lem:shell-integrals}). For a Gaussian $e^{-c \rho(x, y)^2/r^2}$ and balls whose
+volume grows polynomially in the radius the series converges, so the integral of the Gaussian is
+bounded by the volume of the single ball $B(x, r)$ (\Cref{thm:gaussian-ball-integrals}).
+Integrals of this kind bound the rows of a kernel with Gaussian decay, as Schur's test
+(\Cref{thm:schur-test}) requires.
+
+\begin{definition}[Doubling measure]
+\label{def:ball-doubling}
+\lean{MeasureTheory.Measure.BallDoubling}
+\leanok
+Let $A \geq 0$. A measure $\mu$ on $X$ is \emph{doubling} with constant $A$ if
+\[
+  \mu(B(x, 2r)) \leq A \, \mu(B(x, r))
+  \qquad \text{for every } x \in X \text{ and every } r \in \R .
+\]
+\end{definition}
+
+The formalisation of Carleson's theorem~\cite{CarlesonLean} states the same condition, for open
+balls and all radii, as its class \texttt{IsDoubling}. Mathlib's uniformly locally doubling
+measures control closed balls of small radius only. Coulhon, Kerkyacharian and Petrushev derive
+(2) and (3) of the next lemma from doubling~\cite[(2.1), (2.2)]{CoulhonKerkyacharianPetrushev2012}.
+
+\begin{lemma}[Volumes of balls under doubling]
+\label{lem:doubling-volumes}
+\lean{MeasureTheory.Measure.BallDoubling.measure_ball_two_pow_mul_le,
+  MeasureTheory.Measure.BallDoubling.measure_ball_mul_le_of_le_two_pow,
+  MeasureTheory.Measure.BallDoubling.measure_ball_mul_le,
+  MeasureTheory.Measure.BallDoubling.measureReal_ball_mul_le,
+  MeasureTheory.Measure.BallDoubling.measure_ball_nat_succ_mul_le,
+  MeasureTheory.Measure.BallDoubling.measure_ball_le_of_dist,
+  MeasureTheory.Measure.BallDoubling.measureReal_ball_le_of_dist,
+  MeasureTheory.Measure.BallDoubling.measure_ball_mul_le_rpow}
+\leanok
+\uses{def:ball-doubling}
+Let $\mu$ be doubling with constant $A$ (\Cref{def:ball-doubling}), and let $x, y \in X$ and
+$r \in \R$.
+\begin{enumerate}
+  \item For every $m \in \N$ and every $0 \leq \gamma \leq 2^m$,
+    $\mu(B(x, \gamma r)) \leq A^m \mu(B(x, r))$.
+  \item If $A \leq 2^n$ with $n \in \N$, then $\mu(B(x, \gamma r)) \leq (2 \gamma)^n \mu(B(x, r))$
+    for every $\gamma \geq 1$.
+  \item If $A \leq 2^n$ with $n \in \N$, and $r > 0$, then
+    \[
+      \mu(B(x, r)) \leq \Bigl( 2 \Bigl( 1 + \frac{\rho(x, y)}{r} \Bigr) \Bigr)^n \mu(B(y, r)) .
+    \]
+  \item If $A \geq 1$, then $\mu(B(x, \gamma r)) \leq A \gamma^D \mu(B(x, r))$ for every
+    $\gamma \geq 1$, where $D = \log_2 A$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) Induction on $m$ gives $\mu(B(x, 2^m r)) \leq A^m \mu(B(x, r))$. For $r \geq 0$,
+$B(x, \gamma r) \subseteq B(x, 2^m r)$, and for $r < 0$ the ball $B(x, \gamma r)$ is empty.
+(2) and (4) Choose $k \in \N$ with $2^k \leq \gamma < 2^{k+1}$. By (1),
+$\mu(B(x, \gamma r)) \leq A^{k+1} \mu(B(x, r))$. If $A \leq 2^n$, then
+$A^{k+1} \leq (2^{k+1})^n \leq (2 \gamma)^n$; if $A \geq 1$, then
+$A^{k+1} = A \, (2^k)^D \leq A \gamma^D$.
+(3) $B(x, r) \subseteq B(y, r + \rho(x, y))$; apply (2) with $\gamma = 1 + \rho(x, y)/r$.
+\end{proof}
+
+A finite doubling measure lives on a bounded space; this is one direction
+of~\cite[Proposition~2.1(a)]{CoulhonKerkyacharianPetrushev2012}, and the lower bound of the
+volumes in (3) below is the estimate~\cite[(2.5)]{CoulhonKerkyacharianPetrushev2012}.
+
+\begin{lemma}[Positivity and boundedness]
+\label{lem:doubling-bounded}
+\lean{MeasureTheory.Measure.BallDoubling.one_add_sq_mul_measure_ball_le,
+  MeasureTheory.Measure.BallDoubling.measure_ball_pos_of_ne_zero,
+  MeasureTheory.Measure.BallDoubling.isOpenPosMeasure_of_ne_zero,
+  MeasureTheory.Measure.BallDoubling.one_le_of_isFiniteMeasure,
+  MeasureTheory.Measure.BallDoubling.exists_forall_dist_lt,
+  MeasureTheory.Measure.BallDoubling.boundedSpace_of_ne_zero,
+  MeasureTheory.Measure.BallDoubling.exists_mul_rpow_le_measureReal_ball}
+\leanok
+\uses{lem:doubling-volumes}
+Let $\mu$ be doubling with constant $A$ (\Cref{def:ball-doubling}).
+\begin{enumerate}
+  \item For all $x, y \in X$, $(1 + A^2) \, \mu(B(x, \rho(x, y)/2)) \leq A^2 \mu(X)$.
+  \item If $\mu \neq 0$, then $\mu(B(x, r)) > 0$ for every $x \in X$ and every $r > 0$, and
+    $\mu(U) > 0$ for every nonempty open set $U \subseteq X$.
+  \item If $\mu \neq 0$ is finite, then $A \geq 1$, there is $R \in \R$ with $\rho(x, y) < R$
+    for all $x, y \in X$, and there is $c_1 > 0$ with
+    \[
+      \mu(B(x, r)) \geq c_1 r^D
+      \qquad \text{for every } x \in X \text{ and every } 0 < r \leq 1 ,
+    \]
+    where $D = \log_2 A$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) Let $s = \rho(x, y)/2$. The balls $B(x, s)$ and $B(y, s)$ are disjoint and
+$B(x, s) \subseteq B(y, 4s)$, so $\mu(B(x, s)) \leq A^2 \mu(B(y, s))$ by
+\Cref{lem:doubling-volumes}(1), and
+$(1 + A^2) \, \mu(B(x, s)) \leq A^2 (\mu(B(y, s)) + \mu(B(x, s))) \leq A^2 \mu(X)$.
+(2) If $\mu(B(x, r)) = 0$, then $\mu(B(x, 2^m r)) = 0$ for every $m \in \N$ by
+\Cref{lem:doubling-volumes}(1); these balls cover $X$, so $\mu = 0$. A nonempty open set
+contains a ball of positive radius.
+(3) $\mu(B(x, 1)) \leq \mu(B(x, 2)) \leq A \, \mu(B(x, 1))$ with $0 < \mu(B(x, 1)) < \infty$
+gives $A \geq 1$. Fix $x$. Since $\mu(B(x, k)) \to \mu(X)$ as $k \to \infty$ and
+$0 < \mu(X) < \infty$, some $k \in \N$ has $A^2 \mu(X) < (1 + A^2) \, \mu(B(x, k))$. Then (1)
+gives $\rho(x, y) < 2k$ for every $y \in X$, and $R = 4k$ bounds all distances. For
+$R' = \max(R, 1)$, $X = B(x, R')$, and \Cref{lem:doubling-volumes}(4) with
+$\gamma = R'/r \geq 1$ gives $\mu(X) \leq A (R'/r)^D \mu(B(x, r))$, so
+$c_1 = \mu(X)/(A R'^D)$ works.
+\end{proof}
+
+\begin{lemma}[Integrals over shells]
+\label{lem:shell-integrals}
+\lean{MeasureTheory.lintegral_le_tsum_mul_measure_ball,
+  MeasureTheory.lintegral_antitone_dist_le_tsum}
+\leanok
+Let $\mu$ be a measure on $X$, $x \in X$ and $R > 0$.
+\begin{enumerate}
+  \item Let $f \colon X \to [0, \infty]$ and $b_j \in [0, \infty]$, $j \in \N$, with
+    $f(y) \leq b_j$ for every $j \in \N$ and every $y \in X$ with
+    $j R \leq \rho(x, y) < (j + 1) R$. Then
+    \[
+      \int_X f \, d\mu \leq \sum_{j=0}^\infty b_j \, \mu(B(x, (j + 1) R)) .
+    \]
+  \item For every $g \colon \R \to [0, \infty]$ that is nonincreasing on $[0, \infty)$,
+    \[
+      \int_X g(\rho(x, y)) \, d\mu(y) \leq \sum_{j=0}^\infty g(j R) \, \mu(B(x, (j + 1) R)) .
+    \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) Every $y \in X$ lies in the shell of $j = \lfloor \rho(x, y)/R \rfloor$, so
+$f(y) \leq b_j \mathbf 1_{B(x, (j + 1) R)}(y) \leq \sum_i b_i \mathbf 1_{B(x, (i + 1) R)}(y)$;
+integrate the series term by term. (2) is (1) with $b_j = g(j R)$.
+\end{proof}
+
+\begin{lemma}[The Gaussian series]
+\label{lem:gaussian-series}
+\lean{summable_pow_mul_exp_neg_mul_sq, exists_pow_mul_exp_neg_sq_le}
+\leanok
+Let $m \in \N$ and $c > 0$.
+\begin{enumerate}
+  \item The series
+    \[
+      S(m, c) = \sum_{j=0}^\infty (j + 1)^m e^{-c j^2}
+    \]
+    converges.
+  \item There is $C > 0$ with $(2 (1 + u))^m e^{-c u^2} \leq C$ for every $u \geq 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) Since $j \leq j^2$, the terms are at most $e^c (j + 1)^m e^{-c (j + 1)}$, the terms of the
+convergent series $\sum_j j^m e^{-c j}$ shifted by one. (2) With $j = \lfloor u \rfloor$,
+$2 (1 + u) \leq 4 (j + 1)$ and $e^{-c u^2} \leq e^{-c j^2}$, so $C = 4^m S(m, c)$ works.
+\end{proof}
+
+\begin{theorem}[Gaussian integrals by the volume of one ball]
+\label{thm:gaussian-ball-integrals}
+\lean{MeasureTheory.lintegral_exp_neg_sq_dist_le_of_ball_le,
+  MeasureTheory.setLIntegral_compl_ball_exp_neg_sq_dist_le_of_ball_le,
+  MeasureTheory.Measure.BallDoubling.lintegral_exp_neg_sq_dist_le,
+  MeasureTheory.Measure.BallDoubling.setLIntegral_compl_ball_exp_neg_sq_dist_le,
+  exp_neg_mul_div_sq_le_of_mul_le, exp_neg_mul_div_sq_le_mul_of_le}
+\leanok
+\uses{lem:shell-integrals, lem:gaussian-series, lem:doubling-volumes}
+Let $\mu$ be a measure on $X$, $x \in X$, $r > 0$, $c > 0$ and $m \in \N$, and let $S(m, c)$ be
+the sum of the series of \Cref{lem:gaussian-series}.
+\begin{enumerate}
+  \item Let $W \in [0, \infty]$ with $\mu(B(x, (j + 1) r)) \leq W (j + 1)^m$ for every
+    $j \in \N$. Then
+    \[
+      \int_X e^{-c \rho(x, y)^2/r^2} \, d\mu(y) \leq S(m, c) \, W ,
+    \]
+    and for every $0 \leq c' < c$ and every $R \geq 0$
+    \[
+      \int_{\{y \,:\, \rho(x, y) \geq R\}} e^{-c \rho(x, y)^2/r^2} \, d\mu(y)
+      \leq e^{-c' R^2/r^2} \, S(m, c - c') \, W .
+    \]
+  \item If $\mu$ is doubling with constant $A \leq 2^n$, $n \in \N$ (\Cref{def:ball-doubling}),
+    then the two bounds of (1) hold with $m = n$ and $W = 2^n \mu(B(x, r))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\leanok
+(1) On the shell $j r \leq \rho(x, y) < (j + 1) r$ the Gaussian is at most $e^{-c j^2}$, so
+\Cref{lem:shell-integrals}(1) bounds the integral by
+$\sum_j e^{-c j^2} \mu(B(x, (j + 1) r)) \leq S(m, c) \, W$. For $\rho(x, y) \geq R \geq 0$,
+$e^{-c \rho(x, y)^2/r^2} \leq e^{-c' R^2/r^2} e^{-(c - c') \rho(x, y)^2/r^2}$, and the first
+bound at the rate $c - c' > 0$ applies. (2) By \Cref{lem:doubling-volumes}(2) with
+$\gamma = j + 1$, $\mu(B(x, (j + 1) r)) \leq 2^n \mu(B(x, r)) \, (j + 1)^n$.
+\end{proof}
+
+With $c' = c/2$ the tail carries the factor $e^{-c R^2/(2 r^2)}$. Part (1) uses no doubling, so it
+also serves power volumes: if $\mu(B(x, s)) \leq C s^q$ for every $s > 0$, the hypothesis holds
+with $W = C r^q$ and every integer $m \geq q$.
 
 \section{Approximate identities}
 

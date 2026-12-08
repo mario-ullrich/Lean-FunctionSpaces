@@ -49,6 +49,7 @@ public import FunctionSpaces.MeasureSpaces.Besov.Interpolation
 public import FunctionSpaces.MeasureSpaces.Besov.BlockDecomposition
 public import FunctionSpaces.MeasureSpaces.Sobolev.Embeddings
 public import FunctionSpaces.MeasureSpaces.Sobolev.Interpolation
+public import FunctionSpaces.MeasureSpaces.Metric.BallDoubling
 public import FunctionSpaces.MeasureSpaces.Spectral.Basic
 public import FunctionSpaces.MeasureSpaces.Spectral.Blocks
 public import FunctionSpaces.MeasureSpaces.Spectral.CompactEigenbasis
@@ -315,7 +316,8 @@ the torus, intervals, the cube, Lipschitz domains and compact manifolds, their e
 and the theorems that their characterisations agree. The library builds on
 `ApproximationSpaces`. The top folders follow the settings:
 `MeasureSpaces` (finite measure spaces: schemes of essentially bounded functions and their Besov
-and Sobolev spaces, with spectral schemes, filtrations and martingale differences), `Rd` (`ℝ^d`,
+and Sobolev spaces, with spectral schemes, filtrations and martingale differences, and doubling
+measures on metric spaces), `Rd` (`ℝ^d`,
 in subfolders by characterisation and by space), `Domains` (Lipschitz domains, extensions,
 traces, scalar and vector-valued Sobolev spaces on domains, eigenbases of the Laplacian, compact
 manifolds, intervals and the cube), `Torus`, and `Wavelets` (the wavelet examples);

@@ -3,7 +3,8 @@
 Part of [Characterizations of Function Spaces](../README.md). Blueprint: part *Approximation
 spaces*, chapters *Besov spaces and their embeddings*, *Sobolev spaces and their embeddings* and
 *Spectral schemes*; part *Besov spaces*, the opening of chapter *Filtrations and martingale
-differences*.
+differences*; part *Tools from analysis*, the section *Doubling measures and Gaussian integrals*
+of chapter *Convolution and the Fourier transform on `ℝ^d`*.
 
 For a finite measure space `(Ω, μ)` and a scheme of functions `S`, an approximation scheme in
 `L_∞(μ)` (`FunctionScheme μ`), the Besov space `B^s_{p,q}(Ω, S)` is defined for every
@@ -36,7 +37,8 @@ the Nikolskii theory ([The torus](Torus.md),
 the concrete continuous spectral basis, with the kernel bound. The compact dense embeddings have
 the Dirichlet, Neumann and chart-form eigenbases as instances
 ([Manifolds and eigenbases](Manifolds.md)). A filtration gives a projection scheme, whose
-approximation spaces are described by martingale differences.
+approximation spaces are described by martingale differences. On metric spaces, doubling
+measures bound Gaussian integrals by the volume of one ball (folder `MeasureSpaces/Metric`).
 The `L_p` tools are in [Tools from analysis](Analysis.md).
 
 ## Main results
@@ -284,6 +286,28 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
   is one multiplier, `T_{η,k+1} - T_{η,k} = T_{φ,k+1}`
   (`ContinuousSpectralBasis.multiplier_dyadicBump`,
   `ContinuousSpectralBasis.memBesov_iff_dyadicBumpBlocks`).
+* **Doubling measures and Gaussian integrals.** On a pseudo-metric space, a measure `μ` is
+  doubling with constant `A` if `μ(B(x, 2r)) ≤ A μ(B(x, r))` for all `x` and `r`, with `B(x, r)`
+  the open ball (`MeasureTheory.Measure.BallDoubling`, the condition of the Carleson project's
+  `IsDoubling`). For `A ≤ 2^n` and `γ ≥ 1`, `μ(B(x, γr)) ≤ (2γ)^n μ(B(x, r))` and
+  `μ(B(x, r)) ≤ (2(1 + ρ(x, y)/r))^n μ(B(y, r))`
+  (`MeasureTheory.Measure.BallDoubling.measure_ball_mul_le`,
+  `MeasureTheory.Measure.BallDoubling.measure_ball_le_of_dist`; Coulhon–Kerkyacharian–Petrushev
+  2012, (2.1), (2.2)). A finite doubling measure `μ ≠ 0` has `A ≥ 1`, lives on a bounded space,
+  and satisfies `μ(B(x, r)) ≥ c₁ r^(log₂ A)` for `0 < r ≤ 1`
+  (`MeasureTheory.Measure.BallDoubling.exists_forall_dist_lt`,
+  `MeasureTheory.Measure.BallDoubling.exists_mul_rpow_le_measureReal_ball`; their
+  Proposition 2.1(a) and (2.5)). For every measure the shells `j R ≤ ρ(x, y) < (j + 1) R` give
+  `∫ f dμ ≤ ∑_j b_j μ(B(x, (j + 1) R))` when `f ≤ b_j` on the `j`-th shell
+  (`MeasureTheory.lintegral_le_tsum_mul_measure_ball`). Hence, if
+  `μ(B(x, (j + 1) r)) ≤ W (j + 1)^m` for all `j`, then
+  `∫ e^(-c ρ(x, y)²/r²) dμ(y) ≤ S(m, c) W` with `S(m, c) = ∑_j (j + 1)^m e^(-c j²)`, and the
+  integral over `ρ(x, y) ≥ R` is at most `e^(-c' R²/r²) S(m, c - c') W` for `0 ≤ c' < c`
+  (`MeasureTheory.lintegral_exp_neg_sq_dist_le_of_ball_le`,
+  `MeasureTheory.setLIntegral_compl_ball_exp_neg_sq_dist_le_of_ball_le`); under doubling with
+  `A ≤ 2^n` this holds with `m = n` and `W = 2^n μ(B(x, r))`, a bound by the volume of one ball
+  (`MeasureTheory.Measure.BallDoubling.lintegral_exp_neg_sq_dist_le`,
+  `MeasureTheory.Measure.BallDoubling.setLIntegral_compl_ball_exp_neg_sq_dist_le`).
 * **Martingale differences.** For a filtration `ℱ_0 ≤ ℱ_1 ≤ ⋯` on a finite measure space,
   let `A_n ⊆ L_p` be the `ℱ_⌊log₂ n⌋`-measurable functions (for the dyadic filtration of
   `[0, 1)`, the step functions of the Haar system). If these are dense in `L_p`, then for
@@ -315,6 +339,7 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | Jackson's and Bernstein's inequalities for diffusion polynomials in `L_p`, `1 ≤ p ≤ ∞`, under the kernel bound: the Sobolev space `J_r(L_p)`, Besov spaces as real interpolation spaces between `L_p` and `J_r(L_p)` for every fine index, `J_r(L_p) ⊆ B^r_{p,∞}` and `B^t_{p,q} ⊆ J_s(L_p)` for `s < t` | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralJacksonBernstein` |
 | Nikolskii inequality of diffusion polynomials for every `0 < p ≤ ∞` under the kernel bound: pointwise kernel bound from the local Weyl bound, reproducing formula, Nikolskii property, Besov embeddings and continuity for every `p` | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralNikolskii` |
 | Besov spaces of diffusion polynomials by smooth dyadic blocks for every `1 ≤ p ≤ ∞` under the kernel bound: the cut-off multipliers as a delayed projection scheme, identification of their limit, one multiplier of the dyadic bump per block | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralBlocksLp` |
+| Doubling measures on pseudo-metric spaces: volumes of dilated balls and of balls with other centres, positivity of balls, boundedness of the space and the volume lower bound for finite measures; integrals over shells, the Gaussian series, Gaussian integrals and their tails by the volume of one ball, from volume growth and under doubling | ✅ | ✗ | `MeasureSpaces/Metric/BallDoubling` |
 | Conditional expectations on `L_p`, filtration schemes (Haar), martingale-difference characterisation | ✅ | ✗ | `MeasureSpaces/Martingales/Filtration` |
 | The conditional expectation onto a countable partition as the average over the cells | ✅ | ✗ | `MeasureSpaces/Martingales/Partition` |
 
