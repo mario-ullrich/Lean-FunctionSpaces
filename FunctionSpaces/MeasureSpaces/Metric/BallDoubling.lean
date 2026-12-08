@@ -66,7 +66,11 @@ closed balls of small radius, which is not enough for the shells below.
   `MeasureTheory.Measure.BallDoubling.lintegral_exp_neg_sq_dist_le` and
   `MeasureTheory.Measure.BallDoubling.setLIntegral_compl_ball_exp_neg_sq_dist_le`. The versions
   with the volume growth hypothesis alone also serve power volumes `μ(B(x, r)) ≤ κ r^q` without
-  doubling.
+  doubling. In multiplicative form: if `F(y) V ≤ a e^(-b ρ(x, y)²/s²)` for a volume
+  `0 < V < ∞` and `μ(B(x, (j + 1) s)) ≤ K V (j + 1)^m`, then the integral of `F` over
+  `ρ(x, y) ≥ r` is at most `a e^(-b' r²/s²) S(m, b - b') K` for `0 ≤ b' < b`
+  (`MeasureTheory.setLIntegral_compl_ball_le_of_mul_le_exp`), with `V` the volume of a ball or a
+  power of the radius.
 
 ## Idea of the proofs
 
@@ -279,6 +283,38 @@ theorem setLIntegral_compl_ball_exp_neg_sq_dist_le_of_ball_le (μ : Measure X) (
         exact lintegral_exp_neg_sq_dist_le_of_ball_le μ x hr (sub_pos.2 hcc') hW
     _ = _ := by
         rw [← mul_assoc, ← ENNReal.ofReal_mul (Real.exp_nonneg _)]
+
+/-- **Gaussian integrals over the complement of a ball, multiplicative form.** Let `V ∈ (0, ∞)`,
+`a ≥ 0`, `s > 0`, `0 ≤ b' < b`, `r ≥ 0`, let `F(y) V ≤ a e^(-b (ρ(x, y)/s)²)` for all `y`, and
+`μ(B(x, (j + 1) s)) ≤ K V (j + 1)^m` for all `j ∈ ℕ`. Then
+`∫_{ρ(x, y) ≥ r} F dμ ≤ a e^(-b' (r/s)²) S K` with `S = ∑_j (j + 1)^m e^(-(b - b') j²)`. Multiply
+by `V`, apply `MeasureTheory.setLIntegral_compl_ball_exp_neg_sq_dist_le_of_ball_le` with
+`W = K V`, and cancel `V` (Mathlib's `ENNReal.mul_le_mul_iff_left`). The volume `V` is that of a
+ball (doubling) or a power of the radius (power volumes). -/
+theorem setLIntegral_compl_ball_le_of_mul_le_exp (μ : Measure X) (x : X) {F : X → ℝ≥0∞}
+    {V K : ℝ≥0∞} {a b b' s r : ℝ} {m : ℕ} (hV0 : V ≠ 0) (hVt : V ≠ ∞) (ha : 0 ≤ a) (hs : 0 < s)
+    (hb' : 0 ≤ b') (hbb' : b' < b) (hr : 0 ≤ r)
+    (hF : ∀ y, F y * V ≤ ENNReal.ofReal (a * Real.exp (-b * (dist x y / s) ^ 2)))
+    (hW : ∀ j : ℕ, μ (ball x ((j + 1) * s)) ≤ K * V * ((j : ℝ≥0∞) + 1) ^ m) :
+    ∫⁻ y in (ball x r)ᶜ, F y ∂μ ≤
+      ENNReal.ofReal (a * (Real.exp (-b' * (r / s) ^ 2) *
+        ∑' j : ℕ, ((j : ℝ) + 1) ^ m * Real.exp (-(b - b') * (j : ℝ) ^ 2))) * K := by
+  refine (ENNReal.mul_le_mul_iff_left hV0 hVt).1 ?_
+  calc (∫⁻ y in (ball x r)ᶜ, F y ∂μ) * V = ∫⁻ y in (ball x r)ᶜ, F y * V ∂μ :=
+        (lintegral_mul_const' V F hVt).symm
+    _ ≤ ∫⁻ y in (ball x r)ᶜ, ENNReal.ofReal a *
+          ENNReal.ofReal (Real.exp (-b * (dist x y / s) ^ 2)) ∂μ :=
+        lintegral_mono fun y => (hF y).trans_eq (ENNReal.ofReal_mul ha)
+    _ = ENNReal.ofReal a *
+          ∫⁻ y in (ball x r)ᶜ, ENNReal.ofReal (Real.exp (-b * (dist x y / s) ^ 2)) ∂μ :=
+        lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
+    _ ≤ ENNReal.ofReal a * (ENNReal.ofReal (Real.exp (-b' * (r / s) ^ 2) *
+          ∑' j : ℕ, ((j : ℝ) + 1) ^ m * Real.exp (-(b - b') * (j : ℝ) ^ 2)) * (K * V)) := by
+        gcongr
+        exact setLIntegral_compl_ball_exp_neg_sq_dist_le_of_ball_le μ x hs hb' hbb' hr hW
+    _ = _ := by
+        rw [ENNReal.ofReal_mul ha]
+        ring
 
 end Shells
 

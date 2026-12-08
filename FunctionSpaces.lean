@@ -66,6 +66,7 @@ public import FunctionSpaces.MeasureSpaces.Spectral.SpectralBlocksLp
 public import FunctionSpaces.MeasureSpaces.Spectral.HeatSemigroup
 public import FunctionSpaces.MeasureSpaces.Spectral.DaviesGaffney
 public import FunctionSpaces.MeasureSpaces.Spectral.HeatIntegralRepresentation
+public import FunctionSpaces.MeasureSpaces.Spectral.GaussianBound
 public import FunctionSpaces.MeasureSpaces.Martingales.Filtration
 public import FunctionSpaces.MeasureSpaces.Martingales.Partition
 public import FunctionSpaces.Rd.Approximation.BandLimited

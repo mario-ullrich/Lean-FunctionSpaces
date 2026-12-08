@@ -8611,10 +8611,12 @@ bound} if for every smooth $h : \R \to \R$ with compact support there is $C_h < 
 \]
 \end{definition}
 
-The kernel bound is an assumption of every theorem below that names it. The Fourier basis of the
-torus with the frequencies $|m|$ satisfies it (\Cref{thm:torus-kernel-bound}). In the literature
-it is a theorem under geometric hypotheses. On a doubling metric measure space whose heat kernel
-satisfies Gaussian bounds and is H\"older continuous, Coulhon, Kerkyacharian and Petrushev prove
+The kernel bound is an assumption of every theorem below that names it, and a theorem under
+doubling and a Gaussian upper bound of the heat kernel (\Cref{thm:gaussian-kernel-bound}). The
+Fourier basis of the torus with the frequencies $|m|$ satisfies it
+(\Cref{thm:torus-kernel-bound}). In the literature it is a theorem under geometric hypotheses.
+On a doubling metric measure space whose heat kernel satisfies Gaussian bounds and is H\"older
+continuous, Coulhon, Kerkyacharian and Petrushev prove
 that $f(\delta \sqrt{L})$, for an even smooth $f$ with compact support and $0 < \delta \leq 1$, has
 a localised kernel~\cite[Theorem~3.4]{CoulhonKerkyacharianPetrushev2012}, and the estimate
 \cite[(2.10)]{CoulhonKerkyacharianPetrushev2012} with $p = 1$ turns the localisation into the
@@ -10387,3 +10389,330 @@ $\int_M |\kappa_{h,k}(x, y)| \, d\mu(y) \leq C_h$.
 The two estimates in $L_2$ and the heat trace bound are the only hypotheses: no Markov property,
 positivity or continuity of the heat kernel enters, and only the times $0 < t \leq 1$.
 
+\paragraph{Gaussian upper bounds of the heat kernel.}
+The local Weyl bound, the tail bound and the Davies--Gaffney estimate follow from a Gaussian
+upper bound of the heat kernel on a doubling space. These are the hypotheses (1.1) and (1.4) of
+Coulhon, Kerkyacharian and Petrushev~\cite{CoulhonKerkyacharianPetrushev2012}, at the times
+$0 < t \leq 1$; their H\"older continuity and Markov property of the kernel are not used.
+
+\begin{definition}[Gaussian upper bound]
+\label{def:gaussian-bound}
+\lean{ContinuousSpectralBasis.GaussianBound}
+\leanok
+\uses{def:heat-kernel}
+Let $C \in \R$ and $c > 0$. The continuous spectral basis and the frequencies $\nu_i$ satisfy the
+\emph{Gaussian upper bound} with constants $C$ and $c$ if for every $0 < t \leq 1$ and all
+$x, y \in M$ the series $\sum_i e^{-t \nu_i^2} |\tilde e_i(x)|^2$ converges and
+\[
+  |p_t(x, y)| \, \bigl( \mu(B(x, \sqrt t)) \, \mu(B(y, \sqrt t)) \bigr)^{1/2}
+  \leq C e^{-c \rho(x, y)^2/t} ,
+\]
+where $p_t$ is the heat kernel (\Cref{def:heat-kernel}).
+\end{definition}
+
+The convergence on the diagonal makes the series of $p_t(x, y)$ converge absolutely for all $x$
+and $y$, since $|\tilde e_i(x) \tilde e_i(y)| \leq (|\tilde e_i(x)|^2 + |\tilde e_i(y)|^2)/2$. The
+volumes stand on the left, so the bound needs no division by the volume of a ball.
+
+\begin{lemma}[The local Weyl bound from the diagonal of the heat kernel]
+\label{lem:local-weyl-heat-diagonal}
+\lean{ContinuousSpectralBasis.sum_norm_basisFun_sq_le_exp_mul_tsum,
+  ContinuousSpectralBasis.localWeylBound_of_tsum_le, inv_mul_natCast_sq_mem_Ioc,
+  ContinuousSpectralBasis.isEmpty_of_measure_eq_zero,
+  ContinuousSpectralBasis.localWeylBound_of_isEmpty}
+\leanok
+\uses{def:local-weyl, def:frequency-bound}
+Let $(\nu_i)$ be frequencies comparable to the levels with constant $c_0$
+(\Cref{def:frequency-bound}).
+\begin{enumerate}
+  \item For every $n \geq 1$ the time $t = (c_0 n)^{-2}$ lies in $(0, 1]$, and for every $x \in M$
+    with $\sum_i e^{-t \nu_i^2} |\tilde e_i(x)|^2 < \infty$
+    \[
+      \sum_{\lambda(i) < n} |\tilde e_i(x)|^2 \leq e \sum_i e^{-t \nu_i^2} |\tilde e_i(x)|^2 .
+    \]
+  \item Let $C' \geq 0$ and $D \in \R$. If for every $n \geq 1$ and every $x \in M$ the series of
+    (1) at $t = (c_0 n)^{-2}$ converges with sum at most $C' n^D$, then the local Weyl bound of
+    dimension $D$ holds with constant $e C'$ (\Cref{def:local-weyl}).
+  \item If $\mu = 0$, then $I$ is empty, and the local Weyl bound holds with constant $0$ for
+    every $D$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) $c_0 n \geq 1$ gives $t \leq 1$. For $\lambda(i) < n$,
+$\nu_i \leq c_0 (\lambda(i) + 1) \leq c_0 n$, so $t \nu_i^2 \leq 1$ and
+$1 \leq e \cdot e^{-t \nu_i^2}$; a finite sum of nonnegative terms is at most the series.
+(2) follows from (1). (3) $\int_M |\tilde e_i|^2 \, d\mu = 1$ is impossible for $\mu = 0$.
+\end{proof}
+
+\begin{proposition}[Gaussian bounds give the local Weyl bound]
+\label{prop:gaussian-local-weyl}
+\lean{ContinuousSpectralBasis.GaussianBound.heatKernel_self_mul_le,
+  ContinuousSpectralBasis.GaussianBound.localWeylBound_of_le_measureReal_ball,
+  ContinuousSpectralBasis.GaussianBound.exists_localWeylBound,
+  ContinuousSpectralBasis.GaussianBound.summable_exp_neg_mul_norm_basisFun_sq_of_ballDoubling}
+\leanok
+\uses{def:gaussian-bound, lem:local-weyl-heat-diagonal, lem:doubling-bounded, lem:heat-kernel,
+  lem:heat-trace-bound}
+Let the Gaussian upper bound hold with constants $C$ and $c$ (\Cref{def:gaussian-bound}), and
+let $(\nu_i)$ be frequencies comparable to the levels with constant $c_0$
+(\Cref{def:frequency-bound}).
+\begin{enumerate}
+  \item For every $0 < t \leq 1$ and every $x \in M$, $p_t(x, x) \, \mu(B(x, \sqrt t)) \leq C$.
+  \item Let $c_1 > 0$ and $D \in \R$ with $\mu(B(x, r)) \geq c_1 r^D$ for every $x \in M$ and
+    every $0 < r \leq 1$. Then the local Weyl bound of dimension $D$ holds with constant
+    $e \max(C, 0) \, c_0^D/c_1$ (\Cref{def:local-weyl}).
+  \item If $\mu$ is doubling with constant $A$ (\Cref{def:ball-doubling}), then the local Weyl
+    bound of dimension $\log_2 A$ holds with some constant, and
+    $\sum_i e^{-t \nu_i^2} \, \|\tilde e_i\|_\infty^2 < \infty$ for every $t > 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\leanok
+(1) is the Gaussian bound at $y = x$, with $p_t(x, x) = \sum_i e^{-t \nu_i^2} |\tilde e_i(x)|^2$
+(\Cref{lem:heat-kernel}(1)). (2) At $t = (c_0 n)^{-2}$, $\sqrt t = (c_0 n)^{-1}$, and (1) with
+the volume bound gives
+$\sum_i e^{-t \nu_i^2} |\tilde e_i(x)|^2 \leq \max(C, 0) \, (c_0 n)^D/c_1$; apply
+\Cref{lem:local-weyl-heat-diagonal}(2). (3) For $\mu \neq 0$ the volume lower bound of
+\Cref{lem:doubling-bounded}(3) holds with $D = \log_2 A$, and (2) applies; for $\mu = 0$ apply
+\Cref{lem:local-weyl-heat-diagonal}(3). The heat trace bound follows by
+\Cref{lem:heat-trace-bound}(3).
+\end{proof}
+
+\begin{lemma}[The two estimates in $L_2$ from integrals of the kernel]
+\label{lem:l2-estimates-from-kernel}
+\lean{ContinuousSpectralBasis.enorm_indicatorLp_heatSection_sq,
+  ContinuousSpectralBasis.norm_indicatorLp_heatSemigroup_indicatorLp_le,
+  ContinuousSpectralBasis.daviesGaffney_of_setLIntegral_compl_ball_le,
+  ContinuousSpectralBasis.heatTailBound_of_setLIntegral_compl_ball_le}
+\leanok
+\uses{def:off-diagonal-decay, def:heat-tail-bound, thm:heat-section, lem:heat-kernel,
+  thm:schur-test, lem:l2-cutoffs}
+Let $\sum_i e^{-t \nu_i^2} \, \|\tilde e_i\|_\infty^2 < \infty$ for every $0 < t \leq 1$, and let
+$C \geq 0$, $c > 0$ and $n \in \N$.
+\begin{enumerate}
+  \item If $\int_{\{y \,:\, \rho(x, y) \geq r\}} |p_t(x, y)| \, d\mu(y) \leq C e^{-c r^2/t}$ for
+    every $0 < t \leq 1$, every $x \in M$ and every $r \geq 0$, then the Davies--Gaffney estimate
+    with constants $C$ and $c$ holds (\Cref{def:off-diagonal-decay}).
+  \item If
+    \[
+      \mu(B(x, \gamma \sqrt t)) \int_{\{a \,:\, \rho(x, a) \geq r\}} |p_t(a, x)|^2 \, d\mu(a)
+      \leq C \gamma^n e^{-c r^2/t}
+    \]
+    for every $0 < t \leq 1$, every $x \in M$, every $r \geq 0$ and every $\gamma \geq 1$, then
+    the tail bound of order $n$ with constants $C$ and $c$ holds (\Cref{def:heat-tail-bound}).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) Let $0 < t \leq 1$, let $U, V$ be measurable with $\rho(a, b) \geq r$ for all $a \in U$ and
+$b \in V$, and let $E = C e^{-c r^2/t}$. By \Cref{thm:heat-section}(5),
+$\mathbf 1_V e^{-tL} (\mathbf 1_U f)$ is the integral operator of the kernel
+$\mathbf 1_V(x) \, p_t(x, y) \, \mathbf 1_U(y)$. It vanishes unless $\rho(x, y) \geq r$, so its
+row integrals are at most $E$, and so are its column integrals, since
+$|p_t(x, y)| = |p_t(y, x)|$ (\Cref{lem:heat-kernel}(1)). Schur's test at $p = 2$
+(\Cref{thm:schur-test}) gives $\|\mathbf 1_V e^{-tL} (\mathbf 1_U f)\|_2 \leq E \|f\|_2$, and
+$\langle \mathbf 1_V g, e^{-tL} (\mathbf 1_U f) \rangle
+= \langle \mathbf 1_V g, \mathbf 1_V e^{-tL} (\mathbf 1_U f) \rangle$ (\Cref{lem:l2-cutoffs}(2)).
+(2) $\|\mathbf 1_S \, p_t(\cdot, x)\|_2^2 = \int_S |p_t(a, x)|^2 \, d\mu(a)$ for every measurable
+$S$, by \Cref{thm:heat-section}(1).
+\end{proof}
+
+Part (1) of the next proposition uses the comparison of balls with different
+centres~\cite[(2.2)]{CoulhonKerkyacharianPetrushev2012}.
+
+\begin{proposition}[Gaussian bounds give the two estimates in $L_2$]
+\label{prop:gaussian-l2-estimates}
+\lean{ContinuousSpectralBasis.GaussianBound.norm_heatKernel_mul_measureReal_ball_le,
+  ContinuousSpectralBasis.GaussianBound.exists_setLIntegral_compl_ball_enorm_heatKernel_le,
+  ContinuousSpectralBasis.GaussianBound.exists_measure_ball_mul_setLIntegral_compl_ball_le,
+  ContinuousSpectralBasis.GaussianBound.heatTailBound,
+  ContinuousSpectralBasis.GaussianBound.daviesGaffney,
+  MeasureTheory.setLIntegral_compl_ball_le_of_mul_le_exp, neg_mul_sq_div_eq_neg_mul_div_sqrt_sq}
+\leanok
+\uses{def:gaussian-bound, lem:doubling-volumes, lem:doubling-bounded, lem:gaussian-series,
+  thm:gaussian-ball-integrals, lem:l2-estimates-from-kernel, prop:gaussian-local-weyl}
+Let $\mu$ be doubling with constant $A \leq 2^n$, $n \in \N$ (\Cref{def:ball-doubling}), let the
+Gaussian upper bound hold with constants $C$ and $c$ (\Cref{def:gaussian-bound}), and let
+$(\nu_i)$ be frequencies comparable to the levels (\Cref{def:frequency-bound}).
+\begin{enumerate}
+  \item There is $C_1 \geq 0$ with
+    $|p_t(x, y)| \, \mu(B(x, \sqrt t)) \leq C_1 e^{-c \rho(x, y)^2/(2t)}$ for every
+    $0 < t \leq 1$ and all $x, y \in M$.
+  \item The tail bound of order $n$ holds with the rate $c/2$ and some constant
+    (\Cref{def:heat-tail-bound}).
+  \item The Davies--Gaffney estimate holds with the rate $c/4$ and some constant
+    (\Cref{def:off-diagonal-decay}).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\leanok
+(1) Let $u = \rho(x, y)/\sqrt t$. By \Cref{lem:doubling-volumes}(3),
+$\mu(B(x, \sqrt t)) \leq (2 (1 + u))^n \mu(B(y, \sqrt t))$, hence
+\[
+  \mu(B(x, \sqrt t))
+  \leq (2 (1 + u))^n \bigl( \mu(B(x, \sqrt t)) \, \mu(B(y, \sqrt t)) \bigr)^{1/2} ,
+\]
+and $(2 (1 + u))^n e^{-c u^2/2}$ is bounded (\Cref{lem:gaussian-series}(2)). (2) By (1),
+$|p_t(a, x)|^2 \mu(B(x, \sqrt t))^2 \leq C_1^2 e^{-c \rho(a, x)^2/t}$, and
+\Cref{thm:gaussian-ball-integrals}(2) with the radius $\sqrt t$ and the rates $c$ and $c/2$ bounds
+$\mu(B(x, \sqrt t)) \int_{\rho(x, a) \geq r} |p_t(a, x)|^2 \, d\mu(a)$ by a constant times
+$e^{-c r^2/(2t)}$; moreover $\mu(B(x, \gamma \sqrt t)) \leq (2 \gamma)^n \mu(B(x, \sqrt t))$
+(\Cref{lem:doubling-volumes}(2)). (3) By (1) and \Cref{thm:gaussian-ball-integrals}(2) with the
+rates $c/2$ and $c/4$, $\int_{\rho(x, y) \geq r} |p_t(x, y)| \, d\mu(y)$ is at most a constant
+times $e^{-c r^2/(4t)}$. In (2) and (3) the volume $\mu(B(x, \sqrt t))$ is cancelled, which is
+possible since it is positive for $\mu \neq 0$ (\Cref{lem:doubling-bounded}(2)); for $\mu = 0$ the
+integrals vanish. The heat trace bound holds by \Cref{prop:gaussian-local-weyl}(3), and
+\Cref{lem:l2-estimates-from-kernel} gives (2) and (3).
+\end{proof}
+
+The kernel bound under Gaussian bounds
+is~\cite[Theorem~3.4]{CoulhonKerkyacharianPetrushev2012} with the
+estimate~\cite[(2.10)]{CoulhonKerkyacharianPetrushev2012} for $p = 1$. There it rests on pointwise
+Gaussian bounds of the heat kernel at complex times; here the complex times enter only through
+the Davies--Gaffney estimate (\Cref{lem:off-diagonal-decay-complex}).
+
+\begin{theorem}[Gaussian heat-kernel bounds give the kernel bound]
+\label{thm:gaussian-kernel-bound}
+\lean{ContinuousSpectralBasis.GaussianBound.kernelBound}
+\leanok
+\uses{prop:gaussian-local-weyl, prop:gaussian-l2-estimates, thm:kernel-bound-l2-estimates,
+  def:kernel-bound}
+Let $M$ be a pseudo-metric space with a finite Borel measure $\mu$, let $(e_i, \lambda)$ be a
+continuous spectral basis of $L_2(\mu)$ (\Cref{def:continuous-spectral-basis}), and let
+$\nu_i \geq 0$ be frequencies comparable to the levels (\Cref{def:frequency-bound}). Assume:
+\begin{itemize}
+  \item (D) $\mu(B(x, 2r)) \leq A \, \mu(B(x, r))$ for every $x \in M$ and every $r \in \R$
+    (\Cref{def:ball-doubling});
+  \item (G) for every $0 < t \leq 1$ and all $x, y \in M$ the series
+    $\sum_i e^{-t \nu_i^2} |\tilde e_i(x)|^2$ converges and
+    $|p_t(x, y)| \, (\mu(B(x, \sqrt t)) \, \mu(B(y, \sqrt t)))^{1/2}
+    \leq C e^{-c \rho(x, y)^2/t}$, with $c > 0$ (\Cref{def:gaussian-bound}).
+\end{itemize}
+Then the kernel bound holds (\Cref{def:kernel-bound}): for every smooth $h : \R \to \R$ with
+compact support there is $C_h < \infty$ with
+\[
+  \int_M |\kappa_{h,k}(x, y)| \, d\mu(y) \leq C_h
+  \qquad \text{for every } k \in \N \text{ and every } x \in M .
+\]
+\end{theorem}
+
+\begin{proof}
+\leanok
+Choose $n \in \N$ with $A \leq 2^n$. \Cref{prop:gaussian-local-weyl}(3) gives the local Weyl
+bound, \Cref{prop:gaussian-l2-estimates} the tail bound of order $n$ and the Davies--Gaffney
+estimate, and \Cref{thm:kernel-bound-l2-estimates} the kernel bound.
+\end{proof}
+
+Mhaskar's data-defined spaces~\cite[Definition~1]{Mhaskar2017} replace doubling by an upper
+bound $\mu(B(x, r)) \leq \kappa r^q$ of power type and the volumes in the Gaussian bound by
+$t^{q/2}$, with a real dimension $q > 0$.
+
+\begin{definition}[Gaussian upper bound for power volumes]
+\label{def:power-gaussian-bound}
+\lean{ContinuousSpectralBasis.PowerGaussianBound}
+\leanok
+\uses{def:heat-kernel}
+Let $q, C \in \R$ and $c > 0$. The continuous spectral basis and the frequencies $\nu_i$ satisfy
+the \emph{Gaussian upper bound for power volumes} of dimension $q$ with constants $C$ and $c$ if
+for every $0 < t \leq 1$ and all $x, y \in M$ the series $\sum_i e^{-t \nu_i^2} |\tilde e_i(x)|^2$
+converges and
+\[
+  |p_t(x, y)| \, t^{q/2} \leq C e^{-c \rho(x, y)^2/t} .
+\]
+\end{definition}
+
+\begin{theorem}[Power Gaussian bounds give the kernel bound]
+\label{thm:power-gaussian-kernel-bound}
+\lean{ContinuousSpectralBasis.PowerGaussianBound.heatKernel_self_mul_sqrt_rpow_le,
+  ContinuousSpectralBasis.PowerGaussianBound.localWeylBound,
+  ContinuousSpectralBasis.PowerGaussianBound.setLIntegral_compl_ball_enorm_heatKernel_le,
+  ContinuousSpectralBasis.PowerGaussianBound.measure_ball_mul_setLIntegral_compl_ball_le,
+  ContinuousSpectralBasis.PowerGaussianBound.heatTailBound_of_measureReal_ball_le,
+  ContinuousSpectralBasis.PowerGaussianBound.daviesGaffney_of_measureReal_ball_le,
+  ContinuousSpectralBasis.PowerGaussianBound.kernelBound_of_measureReal_ball_le,
+  rpow_le_pow_ceil, mul_natCast_add_one_mul_sqrt_rpow_le}
+\leanok
+\uses{def:power-gaussian-bound, lem:local-weyl-heat-diagonal, lem:l2-estimates-from-kernel,
+  prop:gaussian-l2-estimates, thm:gaussian-ball-integrals, lem:heat-trace-bound,
+  thm:kernel-bound-l2-estimates, def:kernel-bound}
+Let $(\nu_i)$ be frequencies comparable to the levels with constant $c_0$
+(\Cref{def:frequency-bound}), and let the Gaussian upper bound for power volumes of dimension $q$
+hold with constants $C$ and $c$ (\Cref{def:power-gaussian-bound}).
+\begin{enumerate}
+  \item The local Weyl bound of dimension $q$ holds with constant $e \max(C, 0) \, c_0^q$
+    (\Cref{def:local-weyl}).
+  \item Let moreover $\kappa \in \R$ with $\mu(B(x, r)) \leq \kappa r^q$ for every $x \in M$ and
+    every $r > 0$. Then, each with some constant, the tail bound of order $\lceil q \rceil$ holds
+    with the rate $c$ (\Cref{def:heat-tail-bound}) and the Davies--Gaffney estimate with the rate
+    $c/2$ (\Cref{def:off-diagonal-decay}), and the kernel bound holds
+    (\Cref{def:kernel-bound}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\leanok
+(1) At $t = (c_0 n)^{-2}$ the bound at $y = x$ gives
+$\sum_i e^{-t \nu_i^2} |\tilde e_i(x)|^2 \leq \max(C, 0) \, (c_0 n)^q$; apply
+\Cref{lem:local-weyl-heat-diagonal}(2). (2) Let $V = t^{q/2}$ and $m = \lceil q \rceil$. Since
+$(j + 1)^q \leq (j + 1)^m$, $\mu(B(x, (j + 1) \sqrt t)) \leq \max(\kappa, 0) \, V (j + 1)^m$ for
+every $j \in \N$, and $\mu(B(x, \gamma \sqrt t)) \leq \max(\kappa, 0) \, \gamma^m V$ for every
+$\gamma \geq 1$. As in \Cref{prop:gaussian-l2-estimates}, \Cref{thm:gaussian-ball-integrals}(1)
+with $W = \max(\kappa, 0) \, V$ bounds $\int_{\rho(x, y) \geq r} |p_t(x, y)| \, d\mu(y)$ by a
+constant times $e^{-c r^2/(2t)}$ and, applied to
+$|p_t(a, x)|^2 t^q \leq C^2 e^{-2c \rho(a, x)^2/t}$, the left side of the tail bound by a constant
+times $\gamma^m e^{-c r^2/t}$. The heat trace bound follows from (1) and
+\Cref{lem:heat-trace-bound}(3); \Cref{lem:l2-estimates-from-kernel} gives the two estimates and
+\Cref{thm:kernel-bound-l2-estimates} the kernel bound.
+\end{proof}
+
+Neither theorem needs a lower bound for the volumes, the Markov property or the continuity of the
+heat kernel. Under (D) and (G) the theorems of \Cref{sec:diffusion-polynomials-lp} and
+\Cref{sec:smooth-dyadic-blocks} that assume the kernel bound hold, for instance the following.
+
+\begin{corollary}[Diffusion polynomials under Gaussian heat-kernel bounds]
+\label{cor:gaussian-diffusion-polynomials}
+\lean{ContinuousSpectralBasis.GaussianBound.exists_norm_multiplier_le_of_ballDoubling,
+  ContinuousSpectralBasis.GaussianBound.hasNikolskii_basisScheme_of_ballDoubling,
+  ContinuousSpectralBasis.GaussianBound.memBesov_iff_memInclKMethod_of_ballDoubling,
+  ContinuousSpectralBasis.GaussianBound.memBesov_iff_dyadicBumpBlocks_of_ballDoubling}
+\leanok
+\uses{thm:gaussian-kernel-bound, prop:gaussian-local-weyl, thm:multiplier-uniform-bound,
+  thm:kernel-bound-nikolskii, thm:diffusion-besov-interpolation, thm:diffusion-besov-blocks}
+Let $\mu$ be doubling with constant $A$ (\Cref{def:ball-doubling}), let the Gaussian upper bound
+hold (\Cref{def:gaussian-bound}), and let $(\nu_i)$ be frequencies comparable to the levels with
+constant $c_0$ (\Cref{def:frequency-bound}).
+\begin{enumerate}
+  \item For every smooth $h : \R \to \R$ with compact support there is $C' \in \R$ with
+    $\|T_{h,k}\|_{L_p \to L_p} \leq C'$ for every $1 \leq p \leq \infty$ and every $k \in \N$
+    (\Cref{def:spectral-multiplier}).
+  \item The scheme of the basis has the Nikolskii property of dimension $\log_2 A$
+    (\Cref{def:nikolskii-property}).
+  \item Let $1 \leq p \leq \infty$, $0 < s < r$ and $1 \leq q \leq \infty$, and let
+    $\mathcal{J}_r$ be the Bessel potential on $L_p(\mu)$ (\Cref{def:spectral-bessel-potential}).
+    Then $f \in L_p(\mu)$ lies in $\Besov{s}{p}{q}(M)$ if and only if it lies in
+    $(L_p(\mu), \mathcal{J}_r(L_p(\mu)))^K_{s/r, q}$ (\Cref{thm:diffusion-besov-interpolation}).
+  \item Let $1 \leq p \leq \infty$, $k_0 \in \N$ with $c_0 \leq 2^{k_0}$, $s > 0$ and
+    $1 \leq q \leq \infty$, let $\eta$ be the spectral cut-off (\Cref{def:spectral-cutoff}) and
+    $\varphi$ the dyadic bump (\Cref{def:dyadic-bump}). Then $f \in L_p(\mu)$ lies in
+    $\Besov{s}{p}{q}(M)$ if and only if
+    \[
+      \|T_{\eta,k_0} f\|_p + \bigl\| \bigl( 2^{ks} \|T_{\varphi,k+k_0+1} f\|_p \bigr)_k
+      \bigr\|_{\ell_q} < \infty .
+    \]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+\leanok
+The kernel bound holds by \Cref{thm:gaussian-kernel-bound}. Apply
+\Cref{thm:multiplier-uniform-bound} for (1), \Cref{thm:kernel-bound-nikolskii}(2) with the local
+Weyl bound of dimension $\log_2 A$ of \Cref{prop:gaussian-local-weyl}(3) for (2), where
+$\log_2 A \geq 0$ for $\mu \neq 0$ (\Cref{lem:doubling-bounded}(3)) and the property is trivial
+for $\mu = 0$, \Cref{thm:diffusion-besov-interpolation} for (3) and
+\Cref{thm:diffusion-besov-blocks}(2) for (4).
+\end{proof}
