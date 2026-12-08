@@ -51,12 +51,18 @@ For `h` with compact support and frequencies comparable to the levels the sum is
   `ContinuousSpectralBasis.multiplierKernelBCF_apply`).
 * **The kernel bound** (`ContinuousSpectralBasis.KernelBound`) is the analytic hypothesis: for every
   smooth compactly supported real `h` there is `C_h < ∞` with `∫ |κ_{h,k}(x, y)| dμ(y) ≤ C_h` for
-  all `k` and `x`. It is a theorem in the literature: Coulhon–Kerkyacharian–Petrushev, J. Fourier
-  Anal. Appl. 18 (2012), Theorem 3.4 with the estimate (2.10), for Dirichlet spaces with Gaussian
-  heat-kernel bounds; Mhaskar, arXiv:1612.02368, states the localisation as Theorem 6, proved by
-  Maggioni and Mhaskar, Appl. Comput. Harmon. Anal. 24 (2008), under finite speed of wave
-  propagation and a bound of the Christoffel function, and derives the bound as Proposition 4(b).
-  Here it is an assumption of the theorems that use it.
+  all `k` and `x`. The theorems that name it take it as an assumption. For frequencies
+  comparable to the levels it is a theorem on a doubling space whose heat kernel satisfies a
+  Gaussian upper bound for `0 < t ≤ 1` (`ContinuousSpectralBasis.GaussianBound.kernelBound`;
+  Coulhon–Kerkyacharian–Petrushev, J. Fourier Anal. Appl. 18 (2012), Theorem 3.4 with the
+  estimate (2.10)), and under the power volumes and power Gaussian bounds of Mhaskar,
+  arXiv:1612.02368, Definition 1, without doubling
+  (`ContinuousSpectralBasis.PowerGaussianBound.kernelBound_of_measureReal_ball_le`). The Fourier
+  basis of the torus satisfies it (`Torus.kernelBound_fourierEigenbasis`,
+  `Torus.kernelBound_fourierEigenbasis_of_gaussianBound`). Mhaskar also states the localisation
+  as Theorem 6, proved by Maggioni and Mhaskar, Appl. Comput. Harmon. Anal. 24 (2008), under
+  finite speed of wave propagation and a bound of the Christoffel function, and derives the bound
+  as Proposition 4(b).
 * **Uniform bounds on `L_p`**: under the kernel bound, by the symmetry of the kernel and Schur's
   test (`MeasureTheory.eLpNorm_integral_mul_le_of_schur`), one constant `C_h` bounds
   `‖T_{h,k}‖_{L_p → L_p}` for every `k` and every `1 ≤ p ≤ ∞`
@@ -559,13 +565,19 @@ theorem coeFn_multiplier (hν : B.FrequencyBound ν c) (hh : HasCompactSupport h
 variable (B ν) in
 /-- The **kernel bound**, the analytic hypothesis of the theory of diffusion polynomials in `L_p`:
 for every smooth compactly supported real `h` there is `C_h < ∞` with
-`∫ |κ_{h,k}(x, y)| dμ(y) ≤ C_h` for every scale `k` and every point `x`. It is a theorem in the
-literature under geometric assumptions: from Gaussian heat-kernel bounds
-(Coulhon–Kerkyacharian–Petrushev, J. Fourier Anal. Appl. 18 (2012), Theorem 3.4 with the
-estimate (2.10)), and from finite speed of wave propagation and a bound of the Christoffel
-function (Maggioni–Mhaskar, Appl. Comput. Harmon. Anal. 24 (2008); stated as Theorem 6 and
-Proposition 4(b) of Mhaskar, arXiv:1612.02368). Here it is an assumption of the theorems that
-use it. -/
+`∫ |κ_{h,k}(x, y)| dμ(y) ≤ C_h` for every scale `k` and every point `x`. The theorems that name it
+take it as an assumption. For frequencies comparable to the levels it is a theorem in two
+geometric settings: on a pseudo-metric space with a doubling measure whose heat kernel satisfies
+a Gaussian upper bound for `0 < t ≤ 1` (`ContinuousSpectralBasis.GaussianBound.kernelBound`;
+Coulhon–Kerkyacharian–Petrushev, J. Fourier Anal. Appl. 18 (2012), Theorem 3.4 with the
+estimate (2.10)), and, with no doubling, for power volumes `μ(B(x, r)) ≤ C_V r^q` and
+`|p_t(x, y)| t^(q/2) ≤ C e^(-c ρ(x, y)²/t)` for `0 < t ≤ 1`
+(`ContinuousSpectralBasis.PowerGaussianBound.kernelBound_of_measureReal_ball_le`; the
+hypotheses of Mhaskar, arXiv:1612.02368, Definition 1). The Fourier basis of the torus satisfies
+it (`Torus.kernelBound_fourierEigenbasis`, `Torus.kernelBound_fourierEigenbasis_of_gaussianBound`).
+In the literature it also follows from finite speed of wave propagation and a bound of the
+Christoffel function (Maggioni–Mhaskar, Appl. Comput. Harmon. Anal. 24 (2008); stated as
+Theorem 6 and Proposition 4(b) of Mhaskar, arXiv:1612.02368). -/
 structure KernelBound : Prop where
   /-- For every smooth compactly supported real `h`, the row integrals `∫ |κ_{h,k}(x, ·)|` are
   bounded uniformly in `k` and `x`. -/
