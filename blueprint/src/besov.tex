@@ -980,29 +980,36 @@ is $k = 0$.
 \section{The heat kernel of the torus}
 \label{sec:torus-heat-kernel}
 
-In this section $\T = \R/\Z$, $e_n(z) = e^{2\pi i n z}$ for $n \in \Z$, and $\|z\|$ is the
-distance of $z \in \T$ to $0$, the distance of a representative to $\Z$. The torus $\T^d$
-carries the sup metric $\rho(x, y) = \max_j \|x_j - y_j\|$ and the Haar measure of total mass
-$1$, and $e_m(x) = \prod_j e_{m_j}(x_j)$ for $m \in \Z^d$. The heat kernel of the Fourier basis
-with the frequencies $|m|$ (\Cref{sec:gaussian-heat-kernel}) is the series
-$\sum_{m \in \Z^d} e^{-t |m|^2} e_m(x) \overline{e_m(y)}$. It is a product of heat kernels of
-the circle (\Cref{lem:torus-heat-kernel-product}), and Poisson summation gives these a Gaussian
-bound (\Cref{lem:circle-heat-kernel-bound}). With the volumes of balls
-(\Cref{lem:torus-ball-volumes}) they give the Gaussian heat-kernel bounds of the torus
-(\Cref{prop:torus-gaussian-bound}), and through the general theorems of
-\Cref{sec:gaussian-heat-kernel} the kernel bound of the torus
-(\Cref{thm:torus-kernel-bound-gaussian}).
+In this section $\T = \R/\Z$, $\|z\|$ is the distance of $z \in \T$ to $0$, that is, the
+distance of a representative of $z$ to $\Z$, and $e_n(z) = e^{2\pi i n z}$ for $n \in \Z$. The
+torus $\T^d$ carries the sup metric $\rho(x, y) = \max_j \|x_j - y_j\|$, with the open balls
+$B(x, r) = \{y : \rho(x, y) < r\}$, and the Haar measure $\mu$ of total mass $1$. For
+$m \in \Z^d$, $|m|$ is the Euclidean norm and $e_m(x) = e^{2\pi i \sum_j m_j x_j}$; the $e_m$
+form the Fourier basis of $L_2(\T^d)$ (\Cref{prop:fourier-eigenbasis}). For $t > 0$ its heat
+kernel with the frequencies $|m|$ (\Cref{def:heat-kernel}) is
+\[
+  p_t(x, y) = \sum_{m \in \Z^d} e^{-t |m|^2} e_m(x) \overline{e_m(y)} .
+\]
+
+The heat kernel $p_t$ is a product of heat kernels of the circle
+(\Cref{lem:torus-heat-kernel-product}), and Poisson summation gives these a Gaussian bound
+(\Cref{lem:circle-heat-kernel-bound}). With the volumes of balls (\Cref{lem:torus-ball-volumes})
+this gives the Gaussian heat-kernel bounds of the torus (\Cref{prop:torus-gaussian-bound}), and
+the general theorems of \Cref{sec:gaussian-heat-kernel} turn them into the kernel bound of the
+torus (\Cref{thm:torus-kernel-bound-gaussian}).
 
 \begin{definition}[Heat kernel of the circle]
 \label{def:circle-heat-kernel}
 \lean{Torus.circleHeatKernel, Torus.summable_exp_neg_mul_int_sq,
   Torus.norm_circleHeatKernel_term, Torus.summable_circleHeatKernel_term}
 \leanok
-For $t > 0$ and $z \in \T$ the \emph{heat kernel of the circle} is the absolutely convergent
-series
+Let $\T = \R/\Z$ and $e_n(z) = e^{2\pi i n z}$ for $n \in \Z$ and $z \in \T$. For $t > 0$ and
+$z \in \T$ the \emph{heat kernel of the circle} is the series
 \[
   \theta_t(z) = \sum_{n \in \Z} e^{-t n^2} e_n(z) .
 \]
+It converges absolutely: $|e^{-t n^2} e_n(z)| = e^{-t n^2}$, and $\sum_{n \in \Z} e^{-t n^2}$
+converges.
 \end{definition}
 
 At a real representative $u$ of $z$, $\theta_t(u)$ is Jacobi's theta function
@@ -1013,19 +1020,30 @@ $\vartheta(u, i t/\pi) = \sum_n e^{2\pi i n u + \pi i n^2 (i t/\pi)}$.
 \lean{Torus.circleHeatKernel_coe_eq_tsum, Torus.circleHeatKernel_nonneg}
 \leanok
 \uses{def:circle-heat-kernel}
-For every $t > 0$ and every $u \in \R$,
-\[
-  \theta_t(u) = \Bigl( \frac{\pi}{t} \Bigr)^{1/2} \sum_{n \in \Z} e^{-\pi^2 (u + n)^2/t} .
-\]
-In particular $\theta_t(z)$ is a real number $\geq 0$ for every $z \in \T$.
+Let $\theta_t(z) = \sum_{n \in \Z} e^{-t n^2} e^{2\pi i n z}$ be the heat kernel of the circle
+$\T = \R/\Z$ (\Cref{def:circle-heat-kernel}), and write $\theta_t(u)$ for its value at the class
+of $u \in \R$. Let $t > 0$.
+\begin{enumerate}
+  \item For every $u \in \R$,
+  \[
+    \theta_t(u) = \sqrt{\pi/t} \, \sum_{n \in \Z} e^{-\pi^2 (u + n)^2/t} .
+  \]
+  \item For every $z \in \T$, $\theta_t(z)$ is a real number and $\theta_t(z) \geq 0$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \leanok
-This is the theta identity
-$\sum_n e^{-\pi a n^2 + 2 \pi b n} = a^{-1/2} \sum_n e^{-\pi (n + i b)^2/a}$ (Mathlib's
-\texttt{Complex.\allowbreak tsum\_\allowbreak exp\_\allowbreak neg\_\allowbreak quadratic}) with
-$a = t/\pi$ and $b = i u$, after the substitution $n \mapsto -n$ on the right.
+(1) The summands are $e^{-t n^2} e^{2\pi i n u} = e^{-\pi a n^2 + 2\pi b n}$ with $a = t/\pi$
+and $b = i u$. Mathlib's theta identity
+\texttt{Complex.\allowbreak tsum\_\allowbreak exp\_\allowbreak neg\_\allowbreak quadratic},
+\[
+  \sum_{n \in \Z} e^{-\pi a n^2 + 2\pi b n} = a^{-1/2} \sum_{n \in \Z} e^{-\pi (n + i b)^2/a} ,
+\]
+has here the factor $a^{-1/2} = \sqrt{\pi/t}$ and the exponents
+$-\pi (n + i b)^2/a = -\pi^2 (n - u)^2/t$, and the substitution $n \mapsto -n$ gives (1).
+(2) Every $z \in \T$ is the class of some $u \in \R$, and the right side of (1) is a real
+number $\geq 0$.
 \end{proof}
 
 \begin{lemma}[Gaussian bound on the circle]
@@ -1038,24 +1056,30 @@ $a = t/\pi$ and $b = i u$, after the substitution $n \mapsto -n$ on the right.
   Torus.tsum_exp_neg_sq_add_int_le}
 \leanok
 \uses{lem:circle-heat-kernel-poisson}
-For every $0 < t \leq 1$ and every $z \in \T$,
+Let $\theta_t$ be the heat kernel of the circle $\T = \R/\Z$ (\Cref{def:circle-heat-kernel}),
+$\theta_t(z) = \sum_{n \in \Z} e^{-t n^2} e^{2\pi i n z}$, and let $\|z\|$ be the distance of
+$z \in \T$ to $0$. For every $0 < t \leq 1$ and every $z \in \T$,
 \[
-  |\theta_t(z)| \leq 5 \Bigl( \frac{\pi}{t} \Bigr)^{1/2} e^{-\pi^2 \|z\|^2/t} .
+  |\theta_t(z)| \leq 5 \sqrt{\pi/t} \, e^{-\pi^2 \|z\|^2/t} .
 \]
 \end{lemma}
 
 \begin{proof}
 \leanok
-Choose a representative $u$ of $z$ with $|u| = \|z\| \leq 1/2$. Then
-$|2 u n| \leq |n|$, so $(u + n)^2 \geq u^2 + n^2 - |n|$ for every $n \in \Z$, and with
+Choose a representative $u \in \R$ of $z$ with $|u| = \|z\|$, so $|u| \leq 1/2$. By
+\Cref{lem:circle-heat-kernel-poisson},
+\[
+  |\theta_t(z)| = \sqrt{\pi/t} \, \sum_{n \in \Z} e^{-\pi^2 (u + n)^2/t} .
+\]
+Since $|2 u n| \leq |n|$, $(u + n)^2 \geq u^2 + n^2 - |n|$ for every $n \in \Z$, and with
 $c = \pi^2/t \geq 1$
 \[
   \sum_{n \in \Z} e^{-\pi^2 (u + n)^2/t} \leq e^{-\pi^2 u^2/t} \sum_{n \in \Z} e^{-c (n^2 - |n|)} .
 \]
 The term $n = 0$ of the last sum is $1$. For $|n| = k + 1$, $k \in \N$,
-$n^2 - |n| = k (k + 1) \geq k$ and $e^{-c k} \leq e^{-k} \leq 2^{-k}$, so the terms with $n > 0$
-and those with $n < 0$ sum to at most $2$ each, and the sum is at most $5$. Apply
-\Cref{lem:circle-heat-kernel-poisson}.
+$c (n^2 - |n|) = c k (k + 1) \geq k$, so $e^{-c (n^2 - |n|)} \leq e^{-k} \leq 2^{-k}$, and the
+terms with $n > 0$ and those with $n < 0$ sum to at most $2$ each. Hence the last sum is at
+most $5$, and $u^2 = \|z\|^2$ gives the bound.
 \end{proof}
 
 \begin{lemma}[The heat kernel of the torus as a product]
@@ -1066,23 +1090,41 @@ and those with $n < 0$ sum to at most $2$ each, and the sum is at most $5$. Appl
   Torus.norm_prod_circleHeatKernel_sub_le}
 \leanok
 \uses{def:circle-heat-kernel, lem:circle-heat-kernel-bound, lem:rd-tsum-prod}
-Let $t > 0$. Then $\sum_{m \in \Z^d} e^{-t |m|^2} < \infty$, and for all $x, y \in \T^d$
-\[
-  \sum_{m \in \Z^d} e^{-t |m|^2} e_m(x) \overline{e_m(y)} = \prod_{j=1}^d \theta_t(x_j - y_j) .
-\]
-If moreover $t \leq 1$, then
-\[
-  \Bigl| \prod_{j=1}^d \theta_t(x_j - y_j) \Bigr|
-  \leq \Bigl( 5 \Bigl( \frac{\pi}{t} \Bigr)^{1/2} \Bigr)^d e^{-\pi^2 \rho(x, y)^2/t} .
-\]
+Let $\theta_t(z) = \sum_{n \in \Z} e^{-t n^2} e^{2\pi i n z}$ be the heat kernel of the circle
+$\T = \R/\Z$ (\Cref{def:circle-heat-kernel}). For $m \in \Z^d$ let $|m|$ be the Euclidean norm
+and $e_m(x) = e^{2\pi i \sum_j m_j x_j}$, and let $\rho(x, y) = \max_j \|x_j - y_j\|$ be the sup
+metric of $\T^d$, where $\|z\|$ is the distance of $z \in \T$ to $0$. Let $t > 0$.
+\begin{enumerate}
+  \item $\sum_{m \in \Z^d} e^{-t |m|^2} < \infty$.
+  \item For all $x, y \in \T^d$,
+  \[
+    \sum_{m \in \Z^d} e^{-t |m|^2} e_m(x) \overline{e_m(y)} = \prod_{j=1}^d \theta_t(x_j - y_j) .
+  \]
+  \item If moreover $t \leq 1$, then for all $x, y \in \T^d$
+  \[
+    \Bigl| \prod_{j=1}^d \theta_t(x_j - y_j) \Bigr|
+    \leq \bigl( 5 \sqrt{\pi/t} \bigr)^d e^{-\pi^2 \rho(x, y)^2/t} .
+  \]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \leanok
-Since $|m|^2 = \sum_j m_j^2$ and $e_m(x) \overline{e_m(y)} = e_m(x - y)$, the summand is the
-product $\prod_j e^{-t m_j^2} e_{m_j}(x_j - y_j)$ of absolutely summable factors, so the sum is
-the product of the sums by \Cref{lem:rd-tsum-prod}(3). Multiply the bounds of
-\Cref{lem:circle-heat-kernel-bound} and use $\rho(x, y)^2 \leq \sum_j \|x_j - y_j\|^2$.
+(1) Since $|m|^2 = \sum_j m_j^2$, $e^{-t |m|^2} = \prod_j e^{-t m_j^2}$, and
+$\sum_{n \in \Z} e^{-t n^2}$ converges (\Cref{def:circle-heat-kernel}); \Cref{lem:rd-tsum-prod}(3)
+gives the convergence over $\Z^d$. (2) Since moreover $e_m(x) \overline{e_m(y)} = e_m(x - y)$,
+the summands are the products
+\[
+  e^{-t |m|^2} e_m(x) \overline{e_m(y)} = \prod_{j=1}^d e^{-t m_j^2} e^{2\pi i m_j (x_j - y_j)}
+\]
+of absolutely summable factors, and by \Cref{lem:rd-tsum-prod}(3) the sum over $\Z^d$ is the
+product of the sums over $\Z$, which are the $\theta_t(x_j - y_j)$. (3) By
+\Cref{lem:circle-heat-kernel-bound} the product has modulus at most
+\[
+  \prod_{j=1}^d 5 \sqrt{\pi/t} \, e^{-\pi^2 \|x_j - y_j\|^2/t}
+  = \bigl( 5 \sqrt{\pi/t} \bigr)^d e^{-\pi^2 \sum_j \|x_j - y_j\|^2/t} ,
+\]
+and $\rho(x, y)^2 \leq \sum_j \|x_j - y_j\|^2$.
 \end{proof}
 
 \begin{lemma}[Volumes of balls in the torus]
@@ -1091,23 +1133,27 @@ the product of the sums by \Cref{lem:rd-tsum-prod}(3). Multiply the bounds of
   Torus.measureReal_ball_le_pow, Torus.min_pow_le_measureReal_ball, Torus.volume_ball_two_mul_le}
 \leanok
 \uses{def:ball-doubling}
-Let $\mu$ be the Haar measure of total mass $1$ on $\T^d$ and $B(x, r)$ the open ball of the sup
-metric. For every $x \in \T^d$ and every $r > 0$,
-\[
-  \mu(B(x, r)) = \min(1, 2r)^d ,
-  \qquad
-  \min(1, r)^d \leq \mu(B(x, r)) \leq (2r)^d ,
-\]
-and $\mu(B(x, 2r)) \leq 2^d \mu(B(x, r))$ for every $r \in \R$: the measure $\mu$ is doubling
-with constant $2^d$ (\Cref{def:ball-doubling}).
+Let $\mu$ be the Haar measure of total mass $1$ on $\T^d$, let $\rho(x, y) = \max_j \|x_j - y_j\|$
+be the sup metric, where $\|z\|$ is the distance of $z \in \T$ to $0$, and let
+$B(x, r) = \{y : \rho(x, y) < r\}$.
+\begin{enumerate}
+  \item For every $x \in \T^d$ and every $r > 0$, $\mu(B(x, r)) = \min(1, 2r)^d$.
+  \item For every $x \in \T^d$ and every $r > 0$, $\min(1, r)^d \leq \mu(B(x, r))$, and for
+    every $x \in \T^d$ and every $r \geq 0$, $\mu(B(x, r)) \leq (2r)^d$.
+  \item $\mu$ is doubling with constant $2^d$ (\Cref{def:ball-doubling}):
+    $\mu(B(x, 2r)) \leq 2^d \mu(B(x, r))$ for every $x \in \T^d$ and every $r \in \R$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \leanok
-The ball is the product of the balls of radius $r$ in the coordinates, and a ball of radius $r$
-in $\T$ has measure $\min(1, 2r)$ (Mathlib's
+(1) Since $\rho$ is the sup metric, $B(x, r)$ is the product of the balls of radius $r$ around
+the coordinates $x_j$ in $\T$, and $\mu$ is the product of the Haar measures of $\T$. A ball of
+radius $r > 0$ in $\T$ has measure $\min(1, 2r)$ (Mathlib's
 \texttt{AddCircle.\allowbreak volume\_\allowbreak closedBall}; open and closed balls differ by a
-null set). The bounds follow, and $\min(1, 4r) \leq 2 \min(1, 2r)$ gives the doubling.
+null set). (2) For $r > 0$, $\min(1, r) \leq \min(1, 2r) \leq 2r$; for $r = 0$ the ball is
+empty. (3) For $r \leq 0$ both balls are empty, and for $r > 0$,
+$\min(1, 4r) \leq 2 \min(1, 2r)$.
 \end{proof}
 
 \begin{proposition}[Gaussian heat-kernel bounds of the torus]
@@ -1119,20 +1165,28 @@ null set). The bounds follow, and $\min(1, 4r) \leq 2 \min(1, 2r)$ gives the dou
 \leanok
 \uses{prop:fourier-eigenbasis, def:heat-kernel, lem:torus-heat-kernel-product,
   lem:torus-ball-volumes, def:ball-doubling, def:gaussian-bound, def:power-gaussian-bound}
-Let $p_t$ be the heat kernel of the Fourier basis of $L_2(\T^d)$ with the frequencies $|m|$
-(\Cref{def:heat-kernel}), let $\mu$ be the Haar measure of total mass $1$ on $\T^d$, and let
-$\rho$ be the sup metric.
+Let $e_m(x) = e^{2\pi i \sum_j m_j x_j}$, $m \in \Z^d$, be the Fourier basis of $L_2(\T^d)$
+(\Cref{prop:fourier-eigenbasis}), with the frequencies $|m|$, and for $t > 0$ let
+\[
+  p_t(x, y) = \sum_{m \in \Z^d} e^{-t |m|^2} e_m(x) \overline{e_m(y)}
+\]
+be its heat kernel (\Cref{def:heat-kernel}). Let
+$\theta_t(z) = \sum_{n \in \Z} e^{-t n^2} e^{2\pi i n z}$ be the heat kernel of the circle
+(\Cref{def:circle-heat-kernel}), $\mu$ the Haar measure of total mass $1$ on $\T^d$, $\rho$ the
+sup metric of $\T^d$ and $B(x, r)$ its open balls.
 \begin{enumerate}
-  \item For every $t > 0$ and all $x, y \in \T^d$,
-    $p_t(x, y) = \prod_{j=1}^d \theta_t(x_j - y_j)$, and
-    $\sum_{m \in \Z^d} e^{-t |m|^2} |e_m(x)|^2 < \infty$.
+  \item For every $t > 0$ and all $x, y \in \T^d$, $p_t(x, y) = \prod_{j=1}^d \theta_t(x_j - y_j)$
+    and $\sum_{m \in \Z^d} e^{-t |m|^2} |e_m(x)|^2 < \infty$.
   \item $\mu$ is doubling with constant $2^d$ (\Cref{def:ball-doubling}), and
     $\mu(B(x, r)) \leq 2^d r^d$ for every $x \in \T^d$ and every $r \geq 0$.
-  \item For every $0 < t \leq 1$ and all $x, y \in \T^d$,
+  \item The Fourier basis with the frequencies $|m|$ satisfies the Gaussian upper bound for power
+    volumes of dimension $d$ with the constants $(5 \sqrt\pi)^d$ and $\pi^2$
+    (\Cref{def:power-gaussian-bound}): for every $0 < t \leq 1$ and all $x, y \in \T^d$,
     \[
-      |p_t(x, y)| \, t^{d/2} \leq (5 \sqrt\pi)^d e^{-\pi^2 \rho(x, y)^2/t}
+      |p_t(x, y)| \, t^{d/2} \leq (5 \sqrt\pi)^d e^{-\pi^2 \rho(x, y)^2/t} .
     \]
-    and
+  \item It satisfies the Gaussian upper bound with the constants $(10 \sqrt\pi)^d$ and $\pi^2$
+    (\Cref{def:gaussian-bound}): for every $0 < t \leq 1$ and all $x, y \in \T^d$,
     \[
       |p_t(x, y)| \, \bigl( \mu(B(x, \sqrt t)) \, \mu(B(y, \sqrt t)) \bigr)^{1/2}
       \leq (10 \sqrt\pi)^d e^{-\pi^2 \rho(x, y)^2/t} .
@@ -1142,20 +1196,19 @@ $\rho$ be the sup metric.
 
 \begin{proof}
 \leanok
-(1) The heat kernel is the series of \Cref{lem:torus-heat-kernel-product}, and $|e_m(x)| = 1$.
-(2) is \Cref{lem:torus-ball-volumes}. (3) By (1) and \Cref{lem:torus-heat-kernel-product},
-$|p_t(x, y)| \, t^{d/2} \leq (5 (\pi/t)^{1/2} t^{1/2})^d e^{-\pi^2 \rho(x, y)^2/t}$, and
-$(\pi/t)^{1/2} t^{1/2} = \pi^{1/2}$. For the second bound,
-$\mu(B(x, \sqrt t)) \leq (2 \sqrt t)^d$ by \Cref{lem:torus-ball-volumes}, so the left side is at
-most $2^d |p_t(x, y)| \, t^{d/2}$.
+(1) Since $|e_m(x)| = 1$, this is \Cref{lem:torus-heat-kernel-product}(1) and (2). (2) is
+\Cref{lem:torus-ball-volumes}(2) and (3). (3) The series of the definition converge by (1). By
+(1) and \Cref{lem:torus-heat-kernel-product}(3),
+$|p_t(x, y)| \, t^{d/2} \leq (5 \sqrt{\pi/t} \, \sqrt t)^d e^{-\pi^2 \rho(x, y)^2/t}$, and
+$\sqrt{\pi/t} \, \sqrt t = \sqrt\pi$. (4) By \Cref{lem:torus-ball-volumes}(2),
+$\mu(B(x, \sqrt t)) \leq (2 \sqrt t)^d$, and likewise at $y$, so the left side of (4) is at most
+$2^d |p_t(x, y)| \, t^{d/2}$. By (3) this is at most $2^d (5 \sqrt\pi)^d = (10 \sqrt\pi)^d$
+times $e^{-\pi^2 \rho(x, y)^2/t}$.
 \end{proof}
 
-The second bound of (3) is the Gaussian upper bound (\Cref{def:gaussian-bound}) with the
-constants $(10 \sqrt\pi)^d$ and $\pi^2$, and the first one, with the volume bound of (2), is the
-power Gaussian bound (\Cref{def:power-gaussian-bound}) of dimension $d$ with the constants
-$(5 \sqrt\pi)^d$ and $\pi^2$. With the
-doubling constant $A = 2^d$, the dimension $\log_2 A$ of the local Weyl bound that follows from
-the Gaussian bound is $d$, the dimension of \Cref{prop:fourier-eigenbasis}.
+With the doubling constant $A = 2^d$, the dimension $\log_2 A$ of the local Weyl bound that
+follows from the Gaussian bound (\Cref{prop:gaussian-local-weyl}(3)) is $d$, the dimension of
+\Cref{prop:fourier-eigenbasis}.
 
 \begin{theorem}[The kernel bound of the torus from Gaussian heat-kernel bounds]
 \label{thm:torus-kernel-bound-gaussian}
@@ -1164,18 +1217,29 @@ the Gaussian bound is $d$, the dimension of \Cref{prop:fourier-eigenbasis}.
 \leanok
 \uses{prop:torus-gaussian-bound, lem:torus-frequency-bound, def:kernel-bound,
   thm:gaussian-kernel-bound, thm:power-gaussian-kernel-bound}
-The Fourier basis of $L_2(\T^d)$ with the frequencies $|m|$ satisfies the kernel bound
-(\Cref{def:kernel-bound}): for every smooth compactly supported $h : \R \to \R$ the integrals
-$\int_{\T^d} |\kappa_{h,k}(x, y)| \, dy$ are bounded uniformly in $k \in \N$ and $x \in \T^d$.
+Let $e_m(x) = e^{2\pi i \sum_j m_j x_j}$, $m \in \Z^d$, be the Fourier basis of $L_2(\T^d)$, with
+the frequencies $|m|$, and let $\mu$ be the Haar measure of total mass $1$ on $\T^d$. For a
+smooth $h : \R \to \R$ with compact support and $k \in \N$ let
+$\kappa_{h,k}(x, y) = \sum_{m \in \Z^d} h(|m|^2/4^k) \, e_m(x) \, \overline{e_m(y)}$, a finite
+sum, be the kernel of the spectral multiplier $f \mapsto \sum_m h(|m|^2/4^k) \hat f(m) e_m$
+(\Cref{lem:torus-multiplier-kernel}). The Fourier basis with the frequencies $|m|$ satisfies the
+kernel bound (\Cref{def:kernel-bound}): for every smooth $h : \R \to \R$ with compact support
+there is $C_h < \infty$ with
+\[
+  \int_{\T^d} |\kappa_{h,k}(x, y)| \, d\mu(y) \leq C_h
+  \qquad \text{for every } k \in \N \text{ and every } x \in \T^d .
+\]
 \end{theorem}
 
 \begin{proof}
 \leanok
 The frequencies $|m|$ are comparable to the levels (\Cref{lem:torus-frequency-bound}). By
-\Cref{prop:torus-gaussian-bound}(2) and the second bound of (3), the Haar measure is doubling and
-the heat kernel satisfies the Gaussian upper bound, so \Cref{thm:gaussian-kernel-bound} gives
-the kernel bound. The first bound of (3) with $\mu(B(x, r)) \leq 2^d r^d$ gives it a second time,
-by \Cref{thm:power-gaussian-kernel-bound}, which does not use doubling.
+\Cref{prop:torus-gaussian-bound}(2) and (4), $\mu$ is doubling and the Gaussian upper bound
+holds, so \Cref{thm:gaussian-kernel-bound} gives the kernel bound. By
+\Cref{prop:torus-gaussian-bound}(3) the Gaussian upper bound for power volumes of dimension $d$
+holds, and with the volume bound $\mu(B(x, r)) \leq 2^d r^d$ for the balls of the sup metric
+(\Cref{prop:torus-gaussian-bound}(2)), \Cref{thm:power-gaussian-kernel-bound}(2) with the
+constant $2^d$ and $q = d$ gives the kernel bound a second time, without doubling.
 \end{proof}
 
 The direct proof (\Cref{thm:torus-kernel-bound}) stays: it gives the kernel bound with the
