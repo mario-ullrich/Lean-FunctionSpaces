@@ -97,24 +97,6 @@ theorem cexp_neg_ofReal_mul_sq (t a : ℝ) :
   push_cast
   ring_nf
 
-/-- `∑_k (k + 1)^r e^(-a k) < ∞` for real `r` and `a > 0`: compare with Mathlib's
-`Real.summable_pow_mul_exp_neg_nat_mul` at the integer exponent `⌈r⌉`. -/
-theorem summable_add_one_rpow_mul_exp_neg_mul (r : ℝ) {a : ℝ} (ha : 0 < a) :
-    Summable fun k : ℕ => ((k : ℝ) + 1) ^ r * Real.exp (-a * k) := by
-  have hs : Summable fun k : ℕ =>
-      Real.exp a * (((k + 1 : ℕ) : ℝ) ^ ⌈r⌉₊ * Real.exp (-a * ((k + 1 : ℕ) : ℝ))) :=
-    ((summable_nat_add_iff 1).2 (Real.summable_pow_mul_exp_neg_nat_mul ⌈r⌉₊ ha)).mul_left _
-  refine hs.of_nonneg_of_le (fun k => by positivity) fun k => ?_
-  have h1 : (1 : ℝ) ≤ (k : ℝ) + 1 := by linarith [k.cast_nonneg (α := ℝ)]
-  calc ((k : ℝ) + 1) ^ r * Real.exp (-a * k)
-      ≤ ((k : ℝ) + 1) ^ (⌈r⌉₊ : ℝ) * Real.exp (-a * k) :=
-        mul_le_mul_of_nonneg_right (Real.rpow_le_rpow_of_exponent_le h1 (Nat.le_ceil r))
-          (Real.exp_pos _).le
-    _ = Real.exp a * (((k + 1 : ℕ) : ℝ) ^ ⌈r⌉₊ * Real.exp (-a * ((k + 1 : ℕ) : ℝ))) := by
-        rw [Real.rpow_natCast, mul_left_comm, ← Real.exp_add]
-        push_cast
-        ring_nf
-
 /-! ### Diagonal operators of a spectral scheme -/
 
 namespace SpectralScheme

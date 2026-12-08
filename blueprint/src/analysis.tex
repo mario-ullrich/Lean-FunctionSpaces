@@ -431,6 +431,7 @@ $g(\rho(x, y)) \leq g(j R)$ on the $j$-th shell.
 \label{lem:gaussian-series}
 \lean{summable_pow_mul_exp_neg_mul_sq, exists_pow_mul_exp_neg_sq_le}
 \leanok
+\uses{lem:power-weights}
 Let $m \in \N$ and $c > 0$.
 \begin{enumerate}
   \item The series
@@ -444,8 +445,8 @@ Let $m \in \N$ and $c > 0$.
 
 \begin{proof}
 \leanok
-(1) Since $j \leq j^2$, the terms are at most $e^c (j + 1)^m e^{-c (j + 1)}$, the terms of the
-convergent series $\sum_j j^m e^{-c j}$ shifted by one. (2) With $j = \lfloor u \rfloor$,
+(1) Since $j \leq j^2$, the terms are at most $(j + 1)^m e^{-c j}$, the terms of a convergent
+series by \Cref{lem:power-weights}(5). (2) With $j = \lfloor u \rfloor$,
 $2 (1 + u) \leq 4 (j + 1)$ and $e^{-c u^2} \leq e^{-c j^2}$, so $C = 4^m S(m, c)$ works.
 \end{proof}
 

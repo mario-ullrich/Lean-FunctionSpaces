@@ -27,6 +27,9 @@ from which the dyadic multipliers of a Bessel potential are built
   `one_add_norm_le_sqrt_two_mul_sqrt`).
 * **Dyadic geometric series** (`Real.two_rpow_neg_natCast_mul`, `Real.summable_two_rpow_neg_mul`):
   `2^(-kr) = (2^(-r))^k`, and `(2^(-kr))_{k ∈ ℕ}` is summable for `r > 0`.
+* **Powers against exponential decay** (`summable_add_one_rpow_mul_exp_neg_mul`):
+  `∑_k (k + 1)^r e^(-ak) < ∞` for real `r` and `a > 0`, the comparison series of the heat trace
+  and of the Gaussian series.
 -/
 
 @[expose] public section
@@ -95,3 +98,22 @@ theorem summable_two_rpow_neg_mul {r : ℝ} (hr : 0 < r) :
     (Real.rpow_lt_one_of_one_lt_of_neg one_lt_two (by linarith))
 
 end Real
+
+/-- `∑_k (k + 1)^r e^(-a k) < ∞` for real `r` and `a > 0`. Since `(k + 1)^r ≤ (k + 1)^⌈r⌉`, the
+terms are at most `e^a (k + 1)^⌈r⌉ e^(-a (k + 1))`, the terms of Mathlib's
+`Real.summable_pow_mul_exp_neg_nat_mul` shifted by one (`summable_nat_add_iff`). -/
+theorem summable_add_one_rpow_mul_exp_neg_mul (r : ℝ) {a : ℝ} (ha : 0 < a) :
+    Summable fun k : ℕ => ((k : ℝ) + 1) ^ r * Real.exp (-a * k) := by
+  have hs : Summable fun k : ℕ =>
+      Real.exp a * (((k + 1 : ℕ) : ℝ) ^ ⌈r⌉₊ * Real.exp (-a * ((k + 1 : ℕ) : ℝ))) :=
+    ((summable_nat_add_iff 1).2 (Real.summable_pow_mul_exp_neg_nat_mul ⌈r⌉₊ ha)).mul_left _
+  refine hs.of_nonneg_of_le (fun k => by positivity) fun k => ?_
+  have h1 : (1 : ℝ) ≤ (k : ℝ) + 1 := by linarith [k.cast_nonneg (α := ℝ)]
+  calc ((k : ℝ) + 1) ^ r * Real.exp (-a * k)
+      ≤ ((k : ℝ) + 1) ^ (⌈r⌉₊ : ℝ) * Real.exp (-a * k) :=
+        mul_le_mul_of_nonneg_right (Real.rpow_le_rpow_of_exponent_le h1 (Nat.le_ceil r))
+          (Real.exp_pos _).le
+    _ = Real.exp a * (((k + 1 : ℕ) : ℝ) ^ ⌈r⌉₊ * Real.exp (-a * ((k + 1 : ℕ) : ℝ))) := by
+        rw [Real.rpow_natCast, mul_left_comm, ← Real.exp_add]
+        push_cast
+        ring_nf

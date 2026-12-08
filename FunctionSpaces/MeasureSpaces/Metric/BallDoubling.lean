@@ -5,6 +5,7 @@ Authors: Mario Ullrich
 -/
 module
 
+public import FunctionSpaces.Analysis.PowerWeights
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -85,7 +86,7 @@ disjoint and `B(x, s) ⊆ B(y, 4s)`, so `μ(B(x, s)) ≤ A² μ(B(y, s))` and
 (`Monotone.measure_iUnion`), this bounds `s`. The shell estimate bounds `f(y)` by
 `∑_j b_j 1_{B(x, (j + 1) R)}(y)`, using only the term `j = ⌊ρ(x, y)/R⌋`, and integrates term by
 term (`MeasureTheory.lintegral_tsum`). The Gaussian series converges by comparison with
-`(j + 1)^m e^(-c j)` (`Real.summable_pow_mul_exp_neg_nat_mul`).
+`(j + 1)^m e^(-c j)` (`summable_add_one_rpow_mul_exp_neg_mul`).
 
 ## References
 
@@ -110,19 +111,16 @@ open scoped ENNReal NNReal
 /-! ### The Gaussian series -/
 
 /-- The series `∑_j (j + 1)^m e^(-c j²)` over `j ∈ ℕ` converges for `c > 0`. Since `j ≤ j²`, the
-terms are at most `e^c (j + 1)^m e^(-c (j + 1))`, a shift of the summable series of
-`Real.summable_pow_mul_exp_neg_nat_mul` (`summable_nat_add_iff`). -/
+terms are at most `(j + 1)^m e^(-c j)`, the terms of the convergent series of
+`summable_add_one_rpow_mul_exp_neg_mul`. -/
 theorem summable_pow_mul_exp_neg_mul_sq (m : ℕ) {c : ℝ} (hc : 0 < c) :
     Summable fun j : ℕ => ((j : ℝ) + 1) ^ m * Real.exp (-c * (j : ℝ) ^ 2) := by
-  have hs : Summable fun j : ℕ => ((j + 1 : ℕ) : ℝ) ^ m * Real.exp (-c * ((j + 1 : ℕ) : ℝ)) :=
-    (summable_nat_add_iff 1).2 (Real.summable_pow_mul_exp_neg_nat_mul m hc)
-  refine (hs.mul_left (Real.exp c)).of_nonneg_of_le (fun j => by positivity) fun j => ?_
+  refine (summable_add_one_rpow_mul_exp_neg_mul m hc).of_nonneg_of_le (fun j => by positivity)
+    fun j => ?_
   have hj : (j : ℝ) ≤ (j : ℝ) ^ 2 := by
     rw [sq]; exact_mod_cast Nat.le_mul_self j
-  push_cast
-  rw [mul_left_comm, ← Real.exp_add]
-  gcongr
-  nlinarith
+  rw [Real.rpow_natCast]
+  exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 (by nlinarith)) (by positivity)
 
 /-- The function `u ↦ (2(1 + u))^m e^(-c u²)` is bounded on `[0, ∞)` for `c > 0`. With
 `j = ⌊u⌋` (`Nat.floor_le`, `Nat.lt_floor_add_one`) the value is at most `4^m (j + 1)^m e^(-c j²)`,
