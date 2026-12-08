@@ -17,9 +17,9 @@ coordinate and a fractional Hardy inequality on `(0, 1]`; power weights on the r
 dyadic multipliers; differences on additive monoids, the
 translation algebra, moduli of smoothness on subsets and under linear and affine changes of
 variables; convolution, approximate identities, the Littlewood–Paley kernels, the kernels of
-smooth radial symbols and test functions on `ℝ^d`; the Phragmén–Lindelöf principle with Gaussian
-decay in the right half-plane; dyadic cubes and cells, the
-Hardy–Littlewood maximal function, the Calderón–Zygmund decomposition, also for functions with
+smooth radial symbols and test functions on `ℝ^d`, damped Fourier inversion on `ℝ`; the
+Phragmén–Lindelöf principle with Gaussian decay in the right half-plane; dyadic cubes and cells,
+the Hardy–Littlewood maximal function, the Calderón–Zygmund decomposition, also for functions with
 values in a normed space, and the Fefferman–Stein inequality; the pivot dual of a bounded
 operator between Hilbert spaces, which makes `L_2` the pivot space of the Gelfand triples of
 Sobolev spaces, and a test for dense range in `L_2(μ)`; componentwise operators on finite `L_2`
@@ -92,6 +92,14 @@ powers (`MeasureTheory.eLpNorm_rpow_eq`).
   Proposition 2.2, there with the decay assumed for all `t > 0`). The proof applies Mathlib's
   `PhragmenLindelof.right_half_plane_of_bounded_on_real` to `e^(γζ) F(1/(ζ + ε))`. It carries
   Davies–Gaffney estimates of a heat semigroup from real to complex times.
+* **Damped Fourier inversion.** For a smooth compactly supported real `h`, `G(τ) = h(τ) e^τ` is a
+  Schwartz function (`Rd.expMulSchwartz`), and `h(τ) = ∫ 𝓕G(ξ) e^(-(1 - 2πiξ) τ) dξ` with
+  Mathlib's normalisation of `𝓕` (`Rd.ofReal_eq_integral_fourier_expMul`); at `τ = 2σs`,
+  `h(2σs) = ∫ 𝓕G(ξ) e^(-σs) e^(-w(ξ) s) dξ` with `w(ξ) = σ (1 - 4πiξ)`
+  (`Rd.ofReal_two_mul_eq_integral_fourier_expMul`), and `‖𝓕G(ξ)‖ ‖1 - 4πiξ‖^n` is integrable
+  for every `n` (`Rd.integrable_norm_fourier_expMul_mul_norm_pow`). This represents a spectral
+  multiplier through the heat semigroup at complex times, as in the formula (3.6) of
+  Coulhon–Kerkyacharian–Petrushev 2012, proof of Theorem 3.1.
 * **The Fefferman–Stein inequality.** Let `V` be a finite-dimensional real inner product space,
   such as `ℝ^d`, and `M` the Hardy–Littlewood maximal operator. For `1 < p < ∞`, `1 < q ≤ ∞` and
   almost everywhere measurable `g_j : V → [0, ∞]`, `j ∈ ℕ`,
@@ -186,6 +194,7 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | Convolution with integrable kernels on `ℝ^d`: Young's inequality, pointwise bounds, associativity, operators on `L_p` | ✅ | ✗ | `Analysis/Fourier/Convolution` |
 | Changes of scale `x ↦ r x` in integrals, dilations, their supports, `L_1` norms and first moments, continuity of translation, approximate identities in `L_p(ℝ^d)` | ✅ | ✗ | `Analysis/Fourier/ApproxIdentity` |
 | Kernels of radial symbols: the symbol `h(\|ξ\|²)` of a smooth compactly supported `h` as a Schwartz function, its inverse Fourier transform, integrable with the rescaled symbol `h(\|ξ\|²/4^k)` for its dilations | ✅ | ✗ | `Analysis/Fourier/RadialSymbolKernels` |
+| Damped Fourier inversion: `h(τ) e^τ` as a Schwartz function for a smooth compactly supported `h`, `h(τ) = ∫ 𝓕G(ξ) e^(-(1 - 2πiξ) τ) dξ` and its form `h(2σs) = ∫ 𝓕G(ξ) e^(-σs) e^(-w(ξ) s) dξ`, integrability of `‖𝓕G(ξ)‖ (1 + \|ξ\|)^n` and `‖𝓕G(ξ)‖ ‖1 - 4πiξ‖^n` | ✅ | ✗ | `Analysis/Fourier/DampedFourierInversion` |
 | The Fourier transform of integrable functions (continuity, `L_1` bounds, convolutions, multiplication formula, conjugation, Lipschitz bound for band-limited inverse transforms); Littlewood–Paley kernels: smooth cut-offs, dilation formula for `𝓕`, the kernels on the frequency side with `|𝓕ψ_j| ≤ 1`, telescoping sums and at most two blocks at every frequency, kernel identities by Fourier inversion | ✅ | ✗ | `Analysis/Fourier/LittlewoodPaleyKernels` |
 | Test functions as Schwartz functions and compactly supported complex Schwartz functions as complex test functions, commuting directional derivatives, the transpose formula for distributions and tempered distributions; cut-offs of Schwartz functions converge in the Schwartz space (smooth compactly supported functions are dense), tempered distributions determined by test functions | ✅ | ✗ | `Analysis/Fourier/SchwartzCutoff` |
 | The Phragmén–Lindelöf principle with Gaussian decay: a bounded holomorphic function on the right half-plane with `\|F(t)\| ≤ A e^(-γ/t)` for `0 < t ≤ 1` satisfies `\|F(z)\| ≤ B e^(-γ Re(1/z))`, with the shifted functions `e^(γζ) F(1/(ζ + ε))` and their bounds on the axes | ✅ | ✗ | `Analysis/Complex/PhragmenLindelofGaussian` |

@@ -714,6 +714,51 @@ The dilations keep the $L_1$ norm, $\|\Phi_{2^k}\|_1 = \|\Phi\|_1$ (\Cref{lem:di
 torus these kernels represent the smooth radial Fourier multipliers as convolutions
 (\Cref{prop:torus-multiplier-convolution}).
 
+A smooth compactly supported $h$ on $\R$ also has a representation by damped exponentials
+$e^{-(1 - 2\pi i \xi) \tau}$. It is the representation used for the kernel bound under Gaussian
+heat-kernel bounds (\Cref{sec:gaussian-heat-kernel}), the formula (3.6) in the proof of
+\cite[Theorem~3.1]{CoulhonKerkyacharianPetrushev2012}.
+
+\begin{lemma}[Damped Fourier inversion]
+\label{lem:damped-fourier-inversion}
+\lean{Rd.expMulSchwartz, Rd.expMulSchwartz_apply, Rd.contDiff_expMul,
+  Rd.hasCompactSupport_expMul, Rd.expMulSchwartz_eq_integral_fourier,
+  Rd.ofReal_eq_integral_fourier_expMul, Rd.ofReal_two_mul_eq_integral_fourier_expMul,
+  Rd.integrable_fourier_expMul_mul_pow, Rd.norm_one_sub_four_pi_mul_I_le,
+  Rd.integrable_norm_fourier_expMul_mul_norm_pow}
+\leanok
+Let $h : \R \to \R$ be smooth with compact support, and let $G(\tau) = h(\tau) e^\tau$. Then $G$
+is a Schwartz function, and:
+\begin{enumerate}
+  \item for every $\tau \in \R$,
+    \[
+      h(\tau) = \int_\R \widehat G(\xi) \, e^{-(1 - 2\pi i \xi) \tau} \, d\xi ;
+    \]
+  \item for all $\sigma, s \in \R$, with $w(\xi) = \sigma (1 - 4 \pi i \xi)$,
+    \[
+      h(2 \sigma s) = \int_\R \widehat G(\xi) \, e^{-\sigma s} \, e^{-w(\xi) s} \, d\xi ;
+    \]
+  \item for every $n \in \N$ the functions $\xi \mapsto |\widehat G(\xi)| \, (1 + |\xi|)^n$ and
+    $\xi \mapsto |\widehat G(\xi)| \, |1 - 4 \pi i \xi|^n$ are integrable on $\R$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+$G$ is smooth with compact support, hence a Schwartz function, and so is $\widehat G$. Fourier
+inversion gives $G(\tau) = \int_\R \widehat G(\xi) e^{2\pi i \xi \tau} \, d\xi$; multiply by
+$e^{-\tau}$ for (1). (2) is (1) at $\tau = 2 \sigma s$, since
+$(1 - 2\pi i \xi) \, 2 \sigma s = \sigma s + w(\xi) s$. (3) Expand $(1 + |\xi|)^n$ by the binomial
+theorem; each $|\xi|^k |\widehat G(\xi)|$ is integrable since $\widehat G$ is a Schwartz function.
+The second function is at most $(4\pi)^n$ times the first, since
+$|1 - 4 \pi i \xi| \leq 4 \pi (1 + |\xi|)$.
+\end{proof}
+
+With $s = \nu_i^2$ for the frequencies of a spectral basis and $2 \sigma = 4^{-k}$, (2) writes the
+spectral multiplier $h(\nu_i^2/4^k)$ through the heat semigroup at the real time $\sigma$ and at
+the complex times $w(\xi)$, $\operatorname{Re} w(\xi) = \sigma$; (3) makes the resulting constant
+finite, since $|w(\xi)|/\sigma = |1 - 4 \pi i \xi|$.
+
 \begin{lemma}[Fourier transforms of convolutions]
 \label{lem:fourier-conv}
 \lean{Rd.fourier_conv, Rd.fourier_add_apply, Rd.fourier_sub_apply,

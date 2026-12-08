@@ -30,6 +30,7 @@ public import FunctionSpaces.Analysis.Fourier.ApproxIdentity
 public import FunctionSpaces.Analysis.Fourier.LittlewoodPaleyKernels
 public import FunctionSpaces.Analysis.Fourier.RadialSymbolKernels
 public import FunctionSpaces.Analysis.Fourier.SchwartzCutoff
+public import FunctionSpaces.Analysis.Fourier.DampedFourierInversion
 public import FunctionSpaces.Analysis.Complex.PhragmenLindelofGaussian
 public import FunctionSpaces.Analysis.Maximal.DyadicGrid
 public import FunctionSpaces.Analysis.Maximal.DyadicCubes
