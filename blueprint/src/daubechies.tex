@@ -7087,24 +7087,35 @@ kernels of $\R^d$ are products of the kernels of one variable; this carries the 
 
 \begin{lemma}[Sums of products over boxes]
 \label{lem:rd-tsum-prod}
-\lean{Rd.tsum_prod_eq_prod_tsum, Fintype.sum_finset_eq_add_sum_nonempty}
+\lean{Rd.tsum_prod_eq_prod_tsum, Fintype.sum_finset_eq_add_sum_nonempty,
+  Rd.summable_norm_prod_of_summable_norm, Rd.hasSum_prod_of_summable_norm,
+  Rd.tsum_prod_eq_prod_tsum_of_summable_norm}
 \leanok
-Let $I$ be a finite set, $J$ a set, $R$ a commutative topological semiring, and for every
-$i \in I$ let $F_i \colon J \to R$ vanish outside a finite set $T_i \subseteq J$.
+Let $I$ be a finite set and $J$ a set.
 \begin{enumerate}
-  \item $\displaystyle \sum_{k \in J^I} \prod_{i \in I} F_i(k_i)
-  = \prod_{i \in I} \sum_{n \in J} F_i(n)$.
+  \item Let $R$ be a commutative topological semiring, and for every $i \in I$ let
+  $F_i \colon J \to R$ vanish outside a finite set $T_i \subseteq J$. Then
+  \[
+    \sum_{k \in J^I} \prod_{i \in I} F_i(k_i) = \prod_{i \in I} \sum_{n \in J} F_i(n) .
+  \]
   \item For every function $F$ on the subsets of $I$ with values in a commutative monoid,
   $\sum_{e \subseteq I} F(e) = F(\emptyset) + \sum_{e \neq \emptyset} F(e)$.
+  \item Let $R$ be a complete normed commutative ring with $\|1\| = 1$, and for every $i \in I$
+  let $F_i \colon J \to R$ with $\sum_{n \in J} \|F_i(n)\| < \infty$. Then
+  $\sum_{k \in J^I} \|\prod_{i \in I} F_i(k_i)\| < \infty$, and the identity of (1) holds.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 \leanok
-A product with a factor $F_i(k_i)$, $k_i \notin T_i$, vanishes, so both sides of the first
+(1) A product with a factor $F_i(k_i)$, $k_i \notin T_i$, vanishes, so both sides of the
 identity are finite sums, the left one over $\prod_i T_i$ and the right one over the $T_i$, and
-multiplying out the product of the finite sums gives the sum over $\prod_i T_i$. The second
-identity splits off the term $e = \emptyset$.
+multiplying out the product of the finite sums gives the sum over $\prod_i T_i$. (2) splits off
+the term $e = \emptyset$. (3) Every finite set of $k \in J^I$ lies in a box $T^I$, $T \subseteq J$
+finite, and the sum of $\|\prod_i F_i(k_i)\|$ over $T^I$ is at most
+$\prod_i \sum_{n \in T} \|F_i(n)\| \leq \prod_i \sum_n \|F_i(n)\|$. So the family is absolutely
+summable, its sum is the limit of the sums over the boxes $T^I$, and these are the products
+$\prod_i \sum_{n \in T} F_i(n)$.
 \end{proof}
 
 \begin{definition}[Kernels of expansions]

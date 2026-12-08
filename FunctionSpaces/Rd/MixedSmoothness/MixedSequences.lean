@@ -23,7 +23,10 @@ weighted Jensen inequality `(∑_k w b)^q ≤ (∑_k w)^(q-1) ∑_k w b^q`
 
 **Sums of products**: `∑_k ∏_i f_i(k_i) ≤ ∏_i ∑_j f_i(j)` on `ℕ^d` (`Rd.tsum_prod_le_prod_tsum`),
 with equality for factors that vanish outside finite sets, on every finite product of index sets
-and with values in every commutative topological semiring (`Rd.tsum_prod_eq_prod_tsum`).
+and with values in every commutative topological semiring (`Rd.tsum_prod_eq_prod_tsum`), and for
+absolutely summable factors in a complete normed commutative ring, where the family of products
+is absolutely summable (`Rd.tsum_prod_eq_prod_tsum_of_summable_norm`,
+`Rd.summable_norm_prod_of_summable_norm`).
 
 **The almost diagonal lemma on `ℕ^d`** (`Rd.lqNorm_almostDiagonal_pi_le`): with the coefficients
 `c(i, j) = 2^(-(i-j)L)` for `j ≤ i` and `1` for `j > i` (`Rd.almostDiagCoeff`) and `0 < s < L`,
@@ -129,6 +132,62 @@ theorem tsum_prod_eq_prod_tsum {ι κ R : Type*} [Fintype ι] [CommSemiring R] [
     exact Finset.prod_eq_zero (Finset.mem_univ i) (hF i _ hi)
   rw [tsum_eq_sum hk, ← Finset.prod_univ_sum]
   exact Finset.prod_congr rfl fun i _ => (tsum_eq_sum fun n hn => hF i n hn).symm
+
+section SummableNorm
+
+variable {ι κ R : Type*} [Fintype ι] [NormedCommRing R] [NormOneClass R]
+
+/-- **Products of absolutely summable families are absolutely summable**: if
+`∑_n ‖F_i(n)‖ < ∞` for every `i` of the finite index set `ι`, then
+`∑_{k : ι → κ} ‖∏_i F_i(k_i)‖ < ∞`. Every finite partial sum lies in the sum over a box `T^ι`
+(`Fintype.piFinset`), which is `∏_i ∑_{n ∈ T} ‖F_i(n)‖ ≤ ∏_i ∑_n ‖F_i(n)‖` by Mathlib's
+`Finset.sum_prod_piFinset`; then `summable_of_sum_le`. -/
+theorem summable_norm_prod_of_summable_norm {F : ι → κ → R}
+    (hF : ∀ i, Summable fun n => ‖F i n‖) :
+    Summable fun k : ι → κ => ‖∏ i, F i (k i)‖ := by
+  classical
+  refine summable_of_sum_le (c := ∏ i, ∑' n, ‖F i n‖) (fun _ => norm_nonneg _) fun u => ?_
+  set T : Finset κ := u.biUnion fun k => Finset.univ.image k
+  calc ∑ k ∈ u, ‖∏ i, F i (k i)‖
+      ≤ ∑ k ∈ Fintype.piFinset fun _ => T, ∏ i, ‖F i (k i)‖ := by
+        refine (Finset.sum_le_sum fun k _ => Finset.norm_prod_le _ _).trans ?_
+        refine Finset.sum_le_sum_of_subset_of_nonneg (fun k hk => ?_) fun _ _ _ => by positivity
+        exact Fintype.mem_piFinset.2 fun i =>
+          Finset.mem_biUnion.2 ⟨k, hk, Finset.mem_image_of_mem _ (Finset.mem_univ i)⟩
+    _ = ∏ i, ∑ n ∈ T, ‖F i n‖ := Finset.sum_prod_piFinset T fun i n => ‖F i n‖
+    _ ≤ ∏ i, ∑' n, ‖F i n‖ :=
+        Finset.prod_le_prod₀ (fun i _ => Finset.sum_nonneg fun _ _ => norm_nonneg _)
+          fun i _ => (hF i).sum_le_tsum _ fun _ _ => norm_nonneg _
+
+/-- **The sum of a product family is the product of the sums**: if `∑_n ‖F_i(n)‖ < ∞` for every
+`i` of the finite index set `ι`, then `∏_i F_i(k_i)` has the sum `∏_i ∑_n F_i(n)` over
+`k : ι → κ`, in a complete normed commutative ring. The family is absolutely summable
+(`Rd.summable_norm_prod_of_summable_norm`), so its sum is the limit of the sums over the boxes
+`T^ι`, `T ⊆ κ` finite (`hasSum_of_subseq_of_summable`), and these are the products
+`∏_i ∑_{n ∈ T} F_i(n)` (`Finset.sum_prod_piFinset`, `tendsto_finsetProd`). The case of two
+factors is Mathlib's `tsum_mul_tsum_of_summable_norm`. -/
+theorem hasSum_prod_of_summable_norm [CompleteSpace R] {F : ι → κ → R}
+    (hF : ∀ i, Summable fun n => ‖F i n‖) :
+    HasSum (fun k : ι → κ => ∏ i, F i (k i)) (∏ i, ∑' n, F i n) := by
+  classical
+  refine hasSum_of_subseq_of_summable (summable_norm_prod_of_summable_norm hF)
+    (s := fun t : Finset κ => Fintype.piFinset fun _ => t) (p := atTop) ?_ ?_
+  · refine tendsto_atTop_finset_of_monotone
+      (fun s t hst => Fintype.piFinset_subset _ _ fun _ => hst) fun k => ⟨Finset.univ.image k,
+        Fintype.mem_piFinset.2 fun i => Finset.mem_image_of_mem _ (Finset.mem_univ i)⟩
+  · simp_rw [Finset.sum_prod_piFinset]
+    exact tendsto_finsetProd _ fun i _ => (hF i).of_norm.hasSum
+
+/-- **Sums of products of absolutely summable factors**: for a finite index set `ι` and
+`F_i : κ → R` with `∑_n ‖F_i(n)‖ < ∞` in a complete normed commutative ring,
+`∑_{k : ι → κ} ∏_i F_i(k_i) = ∏_i ∑_n F_i(n)` (`Rd.hasSum_prod_of_summable_norm`); the
+counterpart of `Rd.tsum_prod_eq_prod_tsum` for factors with infinite support. -/
+theorem tsum_prod_eq_prod_tsum_of_summable_norm [CompleteSpace R] {F : ι → κ → R}
+    (hF : ∀ i, Summable fun n => ‖F i n‖) :
+    ∑' k : ι → κ, ∏ i, F i (k i) = ∏ i, ∑' n, F i n :=
+  (hasSum_prod_of_summable_norm hF).tsum_eq
+
+end SummableNorm
 
 /-! ### The almost diagonal lemma -/
 

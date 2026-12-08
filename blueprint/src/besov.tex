@@ -977,6 +977,137 @@ the Besov spaces $\Besov{s}{2}{q}(\T^d)$ (\Cref{lem:besov-bridge}); the only ind
 is $k = 0$.
 \end{proof}
 
+\section{The heat kernel of the torus}
+\label{sec:torus-heat-kernel}
+
+In this section $\T = \R/\Z$, $e_n(z) = e^{2\pi i n z}$ for $n \in \Z$, and $\|z\|$ is the
+distance of $z \in \T$ to $0$, the distance of a representative to $\Z$. The torus $\T^d$
+carries the sup metric $\rho(x, y) = \max_j \|x_j - y_j\|$ and the Haar measure of total mass
+$1$, and $e_m(x) = \prod_j e_{m_j}(x_j)$ for $m \in \Z^d$. The heat kernel of the Fourier basis
+with the frequencies $|m|$ (\Cref{sec:gaussian-heat-kernel}) is the series
+$\sum_{m \in \Z^d} e^{-t |m|^2} e_m(x) \overline{e_m(y)}$. It is a product of heat kernels of
+the circle (\Cref{lem:torus-heat-kernel-product}), and Poisson summation gives these a Gaussian
+bound (\Cref{lem:circle-heat-kernel-bound}). With the volumes of balls
+(\Cref{lem:torus-ball-volumes}) these are the facts behind the Gaussian heat-kernel bound of the
+torus.
+
+\begin{definition}[Heat kernel of the circle]
+\label{def:circle-heat-kernel}
+\lean{Torus.circleHeatKernel, Torus.summable_exp_neg_mul_int_sq,
+  Torus.norm_circleHeatKernel_term, Torus.summable_circleHeatKernel_term}
+\leanok
+For $t > 0$ and $z \in \T$ the \emph{heat kernel of the circle} is the absolutely convergent
+series
+\[
+  \theta_t(z) = \sum_{n \in \Z} e^{-t n^2} e_n(z) .
+\]
+\end{definition}
+
+At a real representative $u$ of $z$, $\theta_t(u)$ is Jacobi's theta function
+$\vartheta(u, i t/\pi) = \sum_n e^{2\pi i n u + \pi i n^2 (i t/\pi)}$.
+
+\begin{lemma}[Poisson summation for the heat kernel of the circle]
+\label{lem:circle-heat-kernel-poisson}
+\lean{Torus.circleHeatKernel_coe_eq_tsum, Torus.circleHeatKernel_nonneg}
+\leanok
+\uses{def:circle-heat-kernel}
+For every $t > 0$ and every $u \in \R$,
+\[
+  \theta_t(u) = \Bigl( \frac{\pi}{t} \Bigr)^{1/2} \sum_{n \in \Z} e^{-\pi^2 (u + n)^2/t} .
+\]
+In particular $\theta_t(z)$ is a real number $\geq 0$ for every $z \in \T$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+This is the theta identity
+$\sum_n e^{-\pi a n^2 + 2 \pi b n} = a^{-1/2} \sum_n e^{-\pi (n + i b)^2/a}$ (Mathlib's
+\texttt{Complex.\allowbreak tsum\_\allowbreak exp\_\allowbreak neg\_\allowbreak quadratic}) with
+$a = t/\pi$ and $b = i u$, after the substitution $n \mapsto -n$ on the right.
+\end{proof}
+
+\begin{lemma}[Gaussian bound on the circle]
+\label{lem:circle-heat-kernel-bound}
+\lean{Torus.norm_circleHeatKernel_le, Torus.exp_neg_mul_sq_sub_abs_le_half_pow,
+  Torus.exp_neg_mul_sq_sub_abs_add_one_le, Torus.summable_exp_neg_mul_sq_sub_abs_add_one,
+  Torus.tsum_exp_neg_mul_sq_sub_abs_add_one_le, Torus.exp_neg_mul_sq_sub_abs_neg_add_one,
+  Torus.summable_exp_neg_mul_sq_sub_abs, Torus.tsum_exp_neg_mul_sq_sub_abs_le,
+  Torus.exp_neg_sq_add_int_le, Torus.summable_exp_neg_sq_add_int,
+  Torus.tsum_exp_neg_sq_add_int_le}
+\leanok
+\uses{lem:circle-heat-kernel-poisson}
+For every $0 < t \leq 1$ and every $z \in \T$,
+\[
+  |\theta_t(z)| \leq 5 \Bigl( \frac{\pi}{t} \Bigr)^{1/2} e^{-\pi^2 \|z\|^2/t} .
+\]
+\end{lemma}
+
+\begin{proof}
+\leanok
+Choose a representative $u$ of $z$ with $|u| = \|z\| \leq 1/2$. Then
+$|2 u n| \leq |n|$, so $(u + n)^2 \geq u^2 + n^2 - |n|$ for every $n \in \Z$, and with
+$c = \pi^2/t \geq 1$
+\[
+  \sum_{n \in \Z} e^{-\pi^2 (u + n)^2/t} \leq e^{-\pi^2 u^2/t} \sum_{n \in \Z} e^{-c (n^2 - |n|)} .
+\]
+The term $n = 0$ of the last sum is $1$. For $|n| = k + 1$, $k \in \N$,
+$n^2 - |n| = k (k + 1) \geq k$ and $e^{-c k} \leq e^{-k} \leq 2^{-k}$, so the terms with $n > 0$
+and those with $n < 0$ sum to at most $2$ each, and the sum is at most $5$. Apply
+\Cref{lem:circle-heat-kernel-poisson}.
+\end{proof}
+
+\begin{lemma}[The heat kernel of the torus as a product]
+\label{lem:torus-heat-kernel-product}
+\lean{Torus.norm_latticeVec_sq, Torus.exp_mul_mFourier_eq_prod,
+  Torus.summable_exp_neg_mul_norm_latticeVec_sq, Torus.tsum_exp_mul_mFourier_eq_prod,
+  Torus.tsum_exp_mul_mFourier_mul_conj_eq_prod, Torus.sq_norm_le_sum_sq_norm,
+  Torus.norm_prod_circleHeatKernel_sub_le}
+\leanok
+\uses{def:circle-heat-kernel, lem:circle-heat-kernel-bound, lem:rd-tsum-prod}
+Let $t > 0$. Then $\sum_{m \in \Z^d} e^{-t |m|^2} < \infty$, and for all $x, y \in \T^d$
+\[
+  \sum_{m \in \Z^d} e^{-t |m|^2} e_m(x) \overline{e_m(y)} = \prod_{j=1}^d \theta_t(x_j - y_j) .
+\]
+If moreover $t \leq 1$, then
+\[
+  \Bigl| \prod_{j=1}^d \theta_t(x_j - y_j) \Bigr|
+  \leq \Bigl( 5 \Bigl( \frac{\pi}{t} \Bigr)^{1/2} \Bigr)^d e^{-\pi^2 \rho(x, y)^2/t} .
+\]
+\end{lemma}
+
+\begin{proof}
+\leanok
+Since $|m|^2 = \sum_j m_j^2$ and $e_m(x) \overline{e_m(y)} = e_m(x - y)$, the summand is the
+product $\prod_j e^{-t m_j^2} e_{m_j}(x_j - y_j)$ of absolutely summable factors, so the sum is
+the product of the sums by \Cref{lem:rd-tsum-prod}(3). Multiply the bounds of
+\Cref{lem:circle-heat-kernel-bound} and use $\rho(x, y)^2 \leq \sum_j \|x_j - y_j\|^2$.
+\end{proof}
+
+\begin{lemma}[Volumes of balls in the torus]
+\label{lem:torus-ball-volumes}
+\lean{Torus.volume_ball_unitAddCircle, Torus.volume_ball_eq_pow, Torus.measureReal_ball_eq_pow,
+  Torus.measureReal_ball_le_pow, Torus.min_pow_le_measureReal_ball, Torus.volume_ball_two_mul_le}
+\leanok
+\uses{def:ball-doubling}
+Let $\mu$ be the Haar measure of total mass $1$ on $\T^d$ and $B(x, r)$ the open ball of the sup
+metric. For every $x \in \T^d$ and every $r > 0$,
+\[
+  \mu(B(x, r)) = \min(1, 2r)^d ,
+  \qquad
+  \min(1, r)^d \leq \mu(B(x, r)) \leq (2r)^d ,
+\]
+and $\mu(B(x, 2r)) \leq 2^d \mu(B(x, r))$ for every $r \in \R$: the measure $\mu$ is doubling
+with constant $2^d$ (\Cref{def:ball-doubling}).
+\end{lemma}
+
+\begin{proof}
+\leanok
+The ball is the product of the balls of radius $r$ in the coordinates, and a ball of radius $r$
+in $\T$ has measure $\min(1, 2r)$ (Mathlib's
+\texttt{AddCircle.\allowbreak volume\_\allowbreak closedBall}; open and closed balls differ by a
+null set). The bounds follow, and $\min(1, 4r) \leq 2 \min(1, 2r)$ gives the doubling.
+\end{proof}
+
 \section{\texorpdfstring{$n$}{n}-term trigonometric approximation}
 \label{sec:torus-nterm}
 

@@ -154,6 +154,19 @@ theorem.
   (`Torus.range_spectralBesselPotential_fourierEigenbasis_two`), so for `p = 2` the couple is
   `(L_2, H^r(𝕋^d))` of `Torus.periodic_memBesov_iff_memKMethod_sobolev`, with an equivalent norm
   on `H^r(𝕋^d)`.
+* **The heat kernel of the torus.** The heat kernel of the circle
+  `θ_t(z) = ∑_{n ∈ ℤ} e^(-t n²) e^(2πinz)` (`Torus.circleHeatKernel`) satisfies
+  `θ_t(u) = (π/t)^(1/2) ∑_n e^(-π² (u + n)²/t)` by Mathlib's theta identity
+  (`Torus.circleHeatKernel_coe_eq_tsum`), so `θ_t ≥ 0`, and
+  `|θ_t(z)| ≤ 5 (π/t)^(1/2) e^(-π² ‖z‖²/t)` for `0 < t ≤ 1`
+  (`Torus.norm_circleHeatKernel_le`). The heat-kernel series of the Fourier basis with the
+  frequencies `|m|` is the product
+  `∑_{m ∈ ℤ^d} e^(-t |m|²) e_m(x) conj(e_m(y)) = ∏_j θ_t(x_j - y_j)`
+  (`Torus.tsum_exp_mul_mFourier_mul_conj_eq_prod`), bounded by
+  `(5 (π/t)^(1/2))^d e^(-π² ρ(x, y)²/t)` for the sup metric `ρ`
+  (`Torus.norm_prod_circleHeatKernel_sub_le`). Balls of the sup metric have the volume
+  `μ(B(x, r)) = min(1, 2r)^d` for `r > 0` (`Torus.volume_ball_eq_pow`), so
+  `μ(B(x, 2r)) ≤ 2^d μ(B(x, r))` (`Torus.volume_ball_two_mul_le`).
 * **`n`-term trigonometric approximation.** For `0 < τ < 2` and `θ = 1/τ - 1/2`, `f ∈ L_2(𝕋^d)`
   lies in the approximation space `A^θ_τ` of `n`-term approximation from the multiples `c e_k`
   of the trigonometric monomials iff `∑_{k ∈ ℤ^d} |f̂(k)|^τ < ∞`
@@ -176,6 +189,7 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | Jackson's and Bernstein's inequalities in `L_p(𝕋^d)`, moduli of every order | ✅ | ✗ | `Torus/LpJackson` |
 | Convolution identities, approximate identities | ✅ | ✗ | `Torus/EuclideanConvolutionIdentities` |
 | The kernel bound of the Fourier basis, smooth radial Fourier multipliers on `L_p(𝕋^d)`, Besov spaces by smooth radial blocks and as interpolation spaces of `L_p` and `J_r(L_p)`, `1 ≤ p ≤ ∞` | ✅ | ✗ | `Torus/FourierMultiplierKernels` |
+| The heat kernel of the circle: Poisson summation, nonnegativity, the Gaussian bound for `0 < t ≤ 1`; the heat-kernel series of the Fourier basis as a product of heat kernels of the circle and its Gaussian bound in the sup metric; volumes of balls `min(1, 2r)^d` and their doubling | ✅ | ✗ | `Torus/PeriodicHeatKernel` |
 | Littlewood–Paley blocks, Besov spaces by them for `1 ≤ p < ∞` | ✅ | ✗ | `Torus/LittlewoodPaley` |
 | Besov spaces on the torus by moduli of smoothness for all `1 ≤ p < ∞` | ✅ | ✗ | `Torus/LpBesovModuli` |
 | Besov spaces on the torus by moduli of smoothness as interpolation spaces, `B^s_{2,q} = (L_2, H^r)_{s/r,q}` for every fine index | ✅ | ✗ | `Torus/BesovInterpolation` |
