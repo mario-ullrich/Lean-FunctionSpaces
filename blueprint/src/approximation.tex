@@ -9714,3 +9714,310 @@ density hypothesis enters: a finite block quasi-norm makes the cut-off multiplie
 the coefficients identify the limit. On the torus, with the Fourier basis and the frequencies
 $|m|$, the theorem gives the Besov spaces by smooth radial blocks
 (\Cref{thm:torus-smooth-radial-blocks}).
+
+\section{Gaussian heat-kernel bounds}
+\label{sec:gaussian-heat-kernel}
+
+Let $(e_i, \lambda)$ be a continuous spectral basis of $L_2(\mu)$ with bounded continuous
+representatives $\tilde e_i$ (\Cref{def:continuous-spectral-basis}), let $\nu_i \in \R$,
+$i \in I$, be frequencies, and let $L$ be the operator with $L e_i = \nu_i^2 e_i$. The kernel
+bound (\Cref{def:kernel-bound}) follows from two geometric hypotheses on a pseudo-metric space
+$M$: the doubling of $\mu$ (\Cref{def:ball-doubling}) and a Gaussian upper bound of the heat
+kernel $p_t(x, y)$ for $0 < t \leq 1$, by the route of Coulhon, Kerkyacharian and
+Petrushev~\cite{CoulhonKerkyacharianPetrushev2012} with the complex-time step of Coulhon and
+Sikora~\cite{CoulhonSikora2008}. Doubling and the Gaussian integrals over shells
+(\Cref{thm:gaussian-ball-integrals}) turn the Gaussian bound into the local Weyl bound and into
+$L_2$ estimates of the heat kernel away from the diagonal at real times: a tail bound and the
+Davies--Gaffney estimates. The Phragm\'en--Lindel\"of principle with Gaussian decay
+(\Cref{lem:half-plane-gaussian-decay}) carries the Davies--Gaffney estimates to complex times.
+Summed over shells, they bound $e^{-wL} p_\sigma(\cdot, x)$ in $L_1$ for complex $w$, and the
+representation
+$h(\delta^2 L) = \int_\R \widehat G(\xi) \, e^{-\delta^2 (1 - 2 \pi i \xi) L} \, d\xi$ with
+$G(\tau) = h(\tau) e^\tau$ turns this into the uniform $L_1$ bound of the kernels
+$\kappa_{h,k}$. All operators are diagonal in the basis, so no theory of unbounded operators is
+needed. The section begins with the heat semigroup $e^{-zL}$, its kernel and the sections
+$p_t(\cdot, x)$ of the kernel in $L_2$. Coefficients are $\langle e_i, f \rangle$, conjugate-linear
+in $e_i$, as in \Cref{ch:spectral}.
+
+\begin{lemma}[Coefficients in a spectral scheme]
+\label{lem:spectral-scheme-coefficients}
+\lean{SpectralScheme.countable_index, SpectralScheme.summable_norm_repr_sq,
+  SpectralScheme.summable_norm_repr_mul, SpectralScheme.norm_sq_eq_tsum_repr,
+  SpectralScheme.inner_eq_tsum_repr, SpectralScheme.repr_eq_of_hasSum}
+\leanok
+\uses{def:spectral}
+Let $(e_i, \lambda)$ be a spectral scheme in a Hilbert space $H$ (\Cref{def:spectral}).
+\begin{enumerate}
+  \item The index set $I$ is countable.
+  \item For all $f, g \in H$,
+    $\sum_i |\langle e_i, f \rangle| \, |\langle e_i, g \rangle| < \infty$,
+    $\|f\|^2 = \sum_i |\langle e_i, f \rangle|^2$ and
+    $\langle f, g \rangle = \sum_i \overline{\langle e_i, f \rangle} \, \langle e_i, g \rangle$.
+  \item If $b_i \in \C$ and $\sum_i b_i e_i$ converges to $f \in H$, then
+    $\langle e_j, f \rangle = b_j$ for every $j \in I$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) $I$ is the union of the finite level sets $\{i : \lambda(i) < n\}$, $n \in \N$. (2) The second
+and third identities are Parseval's identity; the first sum is at most
+$\sum_i (|\langle e_i, f \rangle|^2 + |\langle e_i, g \rangle|^2)$. (3) Apply the continuous
+functional $\langle e_j, \cdot \rangle$ to the series and use orthonormality.
+\end{proof}
+
+\begin{definition}[Diagonal operators]
+\label{def:diagonal-operator}
+\lean{SpectralScheme.diagL2, SpectralScheme.diagL2_apply, SpectralScheme.norm_diagL2_le,
+  SpectralScheme.diagOp, SpectralScheme.repr_diagOp, SpectralScheme.norm_diagOp_le}
+\leanok
+\uses{def:spectral}
+Let $(e_i, \lambda)$ be a spectral scheme in $H$, and let $m_i \in \C$, $i \in I$, with
+$|m_i| \leq C$ for every $i$, where $C \geq 0$. The \emph{diagonal operator} of $(m_i)$ is
+\[
+  \operatorname{diag}(m) f = \sum_i m_i \langle e_i, f \rangle \, e_i \qquad (f \in H) .
+\]
+It is a bounded linear operator on $H$ with $\|\operatorname{diag}(m)\| \leq C$ and
+$\langle e_i, \operatorname{diag}(m) f \rangle = m_i \langle e_i, f \rangle$ for every $i \in I$
+and every $f \in H$.
+\end{definition}
+
+The coefficient map $f \mapsto (\langle e_i, f \rangle)_i$ is an isometry of $H$ onto
+$\ell_2(I)$, and $\operatorname{diag}(m)$ is the multiplication $c \mapsto (m_i c_i)_i$ on
+$\ell_2(I)$ carried over to $H$.
+
+\begin{definition}[Heat semigroup]
+\label{def:heat-semigroup}
+\lean{ContinuousSpectralBasis.heatSemigroup, ContinuousSpectralBasis.repr_heatSemigroup,
+  norm_cexp_neg_mul_sq_le_one}
+\leanok
+\uses{def:diagonal-operator, def:continuous-spectral-basis}
+Let $\nu_i \in \R$, $i \in I$. For $z \in \C$ with $\operatorname{Re} z \geq 0$ the
+\emph{heat semigroup} $e^{-zL}$ on $L_2(\mu)$ is the diagonal operator of the numbers
+$e^{-z \nu_i^2}$, which satisfy $|e^{-z \nu_i^2}| = e^{-\operatorname{Re} z \, \nu_i^2} \leq 1$:
+\[
+  e^{-zL} f = \sum_i e^{-z \nu_i^2} \langle e_i, f \rangle \, e_i
+  \qquad (f \in L_2(\mu)) .
+\]
+\end{definition}
+
+\begin{lemma}[Semigroup properties]
+\label{lem:heat-semigroup}
+\lean{ContinuousSpectralBasis.norm_heatSemigroup_le_one, ContinuousSpectralBasis.heatSemigroup_add,
+  ContinuousSpectralBasis.adjoint_heatSemigroup, cexp_neg_ofReal_mul_sq}
+\leanok
+\uses{def:heat-semigroup, lem:spectral-scheme-coefficients}
+For all $z, w \in \C$ with $\operatorname{Re} z \geq 0$ and $\operatorname{Re} w \geq 0$,
+\[
+  \|e^{-zL}\| \leq 1 , \qquad
+  e^{-(z + w) L} = e^{-zL} \, e^{-wL} , \qquad
+  (e^{-zL})^* = e^{-\bar z L} .
+\]
+For real $t \geq 0$ the numbers $e^{-t \nu_i^2}$ are real.
+\end{lemma}
+
+\begin{proof}
+\leanok
+All three operators are diagonal (\Cref{def:diagonal-operator}):
+$e^{-z \nu_i^2} e^{-w \nu_i^2} = e^{-(z + w) \nu_i^2}$ and
+$\overline{e^{-z \nu_i^2}} = e^{-\bar z \nu_i^2}$, and the adjoint identity follows from
+$\langle e^{-\bar z L} f, g \rangle = \langle f, e^{-zL} g \rangle$, computed in coefficients by
+\Cref{lem:spectral-scheme-coefficients}(2).
+\end{proof}
+
+\begin{definition}[Heat form]
+\label{def:heat-form}
+\lean{ContinuousSpectralBasis.heatForm}
+\leanok
+\uses{def:continuous-spectral-basis}
+For $f, g \in L_2(\mu)$ and $z \in \C$ the \emph{heat form} is
+\[
+  F_{f,g}(z) = \sum_i e^{-z \nu_i^2} \langle e_i, f \rangle \, \overline{\langle e_i, g \rangle} ,
+\]
+and $F_{f,g}(z) = 0$ where the series does not converge.
+\end{definition}
+
+\begin{lemma}[The heat form is bounded and holomorphic]
+\label{lem:heat-form}
+\lean{ContinuousSpectralBasis.inner_heatSemigroup, ContinuousSpectralBasis.norm_heatForm_le,
+  ContinuousSpectralBasis.differentiableOn_heatForm}
+\leanok
+\uses{def:heat-form, lem:heat-semigroup, lem:spectral-scheme-coefficients}
+Let $f, g \in L_2(\mu)$.
+\begin{enumerate}
+  \item For every $z \in \C$ with $\operatorname{Re} z \geq 0$,
+    $F_{f,g}(z) = \langle g, e^{-zL} f \rangle$ and $|F_{f,g}(z)| \leq \|f\|_2 \|g\|_2$.
+  \item $F_{f,g}$ is holomorphic on the open right half-plane $\operatorname{Re} z > 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) The identity is \Cref{lem:spectral-scheme-coefficients}(2) for $g$ and $e^{-zL} f$; the bound
+follows by the Cauchy--Schwarz inequality and $\|e^{-zL}\| \leq 1$. (2) Each term is an entire
+function of $z$, bounded on $\operatorname{Re} z > 0$ by
+$|\langle e_i, f \rangle| \, |\langle e_i, g \rangle|$, a summable sequence by
+\Cref{lem:spectral-scheme-coefficients}(2); a uniformly convergent series of holomorphic
+functions is holomorphic.
+\end{proof}
+
+By \Cref{lem:half-plane-gaussian-decay}, a decay of $F_{f,g}(t)$ at real times
+$0 < t \leq 1$ passes to every $z$ with $\operatorname{Re} z > 0$.
+
+\begin{lemma}[Counting and the heat trace bound]
+\label{lem:heat-trace-bound}
+\lean{ContinuousSpectralBasis.card_spectralLevelSet_le, ContinuousSpectralBasis.norm_basisFun_sq_le,
+  ContinuousSpectralBasis.summable_exp_neg_mul_norm_basisFun_sq,
+  ContinuousSpectralBasis.summable_exp_neg_mul_norm_basisFun_sq_of_le,
+  ContinuousSpectralBasis.FrequencyBound.exp_neg_mul_sq_le,
+  summable_add_one_rpow_mul_exp_neg_mul, ContinuousSpectralBasis.summable_of_le_level,
+  ContinuousSpectralBasis.spectralLevelSet_mono,
+  ContinuousSpectralBasis.exists_subset_spectralLevelSet,
+  ContinuousSpectralBasis.tendsto_spectralLevelSet_atTop,
+  ContinuousSpectralBasis.integral_norm_basisFun_sq,
+  ContinuousSpectralBasis.integrable_norm_basisFun_sq}
+\leanok
+\uses{def:local-weyl, thm:local-weyl-nikolskii, def:frequency-bound}
+Let the continuous spectral basis satisfy the local Weyl bound of dimension $D$ with constant $C$
+(\Cref{def:local-weyl}), that is
+$\sum_{\lambda(i) < n} |\tilde e_i(x)|^2 \leq C n^D$ for every $x \in M$ and $n \geq 1$.
+\begin{enumerate}
+  \item For every $n \geq 1$ the number of indices $i$ with $\lambda(i) < n$ is at most
+    $C n^D \mu(M)$.
+  \item $\|\tilde e_i\|_\infty^2 \leq C (\lambda(i) + 1)^D$ for every $i \in I$.
+  \item If the $\nu_i$ are frequencies comparable to the levels (\Cref{def:frequency-bound}), then
+    \[
+      \sum_i e^{-t \nu_i^2} \, \|\tilde e_i\|_\infty^2 < \infty
+      \qquad \text{for every } t > 0 .
+    \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) Integrate the local Weyl bound over $M$; each $|\tilde e_i|^2$ has integral $1$. (2) is the
+Nikolskii inequality $\|a\|_\infty^2 \leq C n^D \|a\|_2^2$ of \Cref{thm:local-weyl-nikolskii} for
+$a = \tilde e_i$ and $n = \lambda(i) + 1$. (3) Let $c$ be the constant of the frequencies. Since
+$\nu^2 \geq 2 \nu - 1$ and $\nu_i \geq \lambda(i)/c - 1$,
+$e^{-t \nu_i^2} \leq e^{3t} e^{-(2t/c) \lambda(i)}$. By (1) at most $C (k + 1)^D \mu(M)$ indices
+have level $k$, and by (2) each term with $\lambda(i) = k$ is at most
+$e^{3t} e^{-(2t/c) k} C (k + 1)^D$. The series $\sum_k (k + 1)^{2D} e^{-(2t/c) k}$ converges.
+\end{proof}
+
+The sum in (3) is the \emph{heat trace bound} at time $t$; it decreases in $t$, and it is the one
+summability hypothesis of the statements below.
+
+\begin{lemma}[Series of basis functions]
+\label{lem:basis-series}
+\lean{ContinuousSpectralBasis.summable_smul_basisFun,
+  ContinuousSpectralBasis.tsum_smul_basisFun_apply, ContinuousSpectralBasis.hasSum_smul_basis,
+  ContinuousSpectralBasis.toLp_tsum_smul_basisFun,
+  ContinuousSpectralBasis.repr_toLp_tsum_smul_basisFun}
+\leanok
+\uses{def:continuous-spectral-basis, lem:spectral-scheme-coefficients}
+Let $b_i \in \C$, $i \in I$, with $\sum_i |b_i| \, \|\tilde e_i\|_\infty < \infty$. Then the series
+$\sum_i b_i \tilde e_i$ converges in $C_b(M)$; its sum $\phi$ satisfies
+$\phi(x) = \sum_i b_i \tilde e_i(x)$ for every $x \in M$, the class of $\phi$ in $L_2(\mu)$ is the
+sum $\sum_i b_i e_i$ in $L_2(\mu)$, and $\langle e_j, \phi \rangle = b_j$ for every $j \in I$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The series converges absolutely in $C_b(M)$. Evaluation at $x$ and the map to $L_2(\mu)$ are
+continuous and linear, and the class of $\tilde e_i$ is $e_i$; the coefficients follow by
+\Cref{lem:spectral-scheme-coefficients}(3).
+\end{proof}
+
+\begin{definition}[Heat kernel]
+\label{def:heat-kernel}
+\lean{ContinuousSpectralBasis.heatKernel}
+\leanok
+\uses{def:continuous-spectral-basis}
+For $t \in \R$ and $x, y \in M$ the \emph{heat kernel} is
+\[
+  p_t(x, y) = \sum_i e^{-t \nu_i^2} \, \tilde e_i(x) \, \overline{\tilde e_i(y)} ,
+\]
+and $p_t(x, y) = 0$ where the series does not converge.
+\end{definition}
+
+\begin{lemma}[Symmetry and measurability of the heat kernel]
+\label{lem:heat-kernel}
+\lean{ContinuousSpectralBasis.heatKernel_swap, ContinuousSpectralBasis.norm_heatKernel_symm,
+  ContinuousSpectralBasis.heatKernel_self, ContinuousSpectralBasis.summable_heatKernel,
+  ContinuousSpectralBasis.measurable_heatKernel}
+\leanok
+\uses{def:heat-kernel, lem:heat-trace-bound}
+Let $t \in \R$.
+\begin{enumerate}
+  \item For all $x, y \in M$, $p_t(y, x) = \overline{p_t(x, y)}$ and
+    $p_t(x, x) = \sum_i e^{-t \nu_i^2} |\tilde e_i(x)|^2$, a real number.
+  \item If $\sum_i e^{-t \nu_i^2} \, \|\tilde e_i\|_\infty^2 < \infty$, then the series of
+    $p_t(x, y)$ converges absolutely for all $x, y \in M$, and $p_t$ is measurable on $M \times M$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) Conjugate the series term by term. (2) The terms are at most
+$e^{-t \nu_i^2} \|\tilde e_i\|_\infty^2$. The sums over the level sets $\{i : \lambda(i) < n\}$
+are finite sums of products of a continuous function of $x$ and a continuous function of $y$,
+hence measurable on $M \times M$, and they converge to $p_t$ at every point as $n \to \infty$.
+\end{proof}
+
+\begin{definition}[Sections of the heat kernel]
+\label{def:heat-section}
+\lean{ContinuousSpectralBasis.heatSection, ContinuousSpectralBasis.summable_heatSection_coeff,
+  ContinuousSpectralBasis.heatSection_eq_toLp}
+\leanok
+\uses{def:heat-kernel, lem:basis-series}
+For $t \in \R$ and $x \in M$ the \emph{section} $p_t(\cdot, x)$ is the element
+\[
+  p_t(\cdot, x) = \sum_i e^{-t \nu_i^2} \, \overline{\tilde e_i(x)} \, e_i
+\]
+of $L_2(\mu)$, and $0$ where the series does not converge. If
+$\sum_i e^{-t \nu_i^2} \|\tilde e_i\|_\infty^2 < \infty$, it is the class of the bounded
+continuous function $\sum_i e^{-t \nu_i^2} \, \overline{\tilde e_i(x)} \, \tilde e_i$.
+\end{definition}
+
+\begin{theorem}[The heat kernel in $L_2$]
+\label{thm:heat-section}
+\lean{ContinuousSpectralBasis.repr_heatSection, ContinuousSpectralBasis.coeFn_heatSection,
+  ContinuousSpectralBasis.norm_sq_heatSection, ContinuousSpectralBasis.ofReal_norm_sq_heatSection,
+  ContinuousSpectralBasis.heatSemigroup_heatSection,
+  ContinuousSpectralBasis.inner_heatSection_eq_integral,
+  ContinuousSpectralBasis.summable_heatSemigroup_coeff,
+  ContinuousSpectralBasis.heatSemigroup_apply_ae}
+\leanok
+\uses{def:heat-section, lem:basis-series, lem:heat-kernel, lem:heat-semigroup,
+  lem:spectral-scheme-coefficients}
+Let $t \in \R$ with $\sum_i e^{-t \nu_i^2} \|\tilde e_i\|_\infty^2 < \infty$, and let $x \in M$.
+\begin{enumerate}
+  \item $\langle e_j, p_t(\cdot, x) \rangle = e^{-t \nu_j^2} \, \overline{\tilde e_j(x)}$ for every
+    $j \in I$, and $p_t(\cdot, x)$ agrees almost everywhere with the function
+    $y \mapsto p_t(y, x)$.
+  \item $\|p_t(\cdot, x)\|_2^2 = p_{2t}(x, x) = \sum_i e^{-2t \nu_i^2} |\tilde e_i(x)|^2$.
+  \item $e^{-sL} p_t(\cdot, x) = p_{s+t}(\cdot, x)$ for every real $s \geq 0$.
+  \item $\langle p_t(\cdot, x), f \rangle = \int_M p_t(x, y) f(y) \, d\mu(y)$ for every
+    $f \in L_2(\mu)$.
+  \item If $t \geq 0$, then for every $f \in L_2(\mu)$
+    \[
+      e^{-tL} f(x') = \int_M p_t(x', y) f(y) \, d\mu(y)
+      \qquad \text{for almost every } x' \in M .
+    \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\leanok
+(1) The coefficients follow from \Cref{lem:basis-series}, and the value of the bounded continuous
+function at $y$ is $\sum_i e^{-t \nu_i^2} \overline{\tilde e_i(x)} \tilde e_i(y) = p_t(y, x)$.
+(2) Parseval's identity and (1). (3) Both sides have the coefficients
+$e^{-(s + t) \nu_i^2} \overline{\tilde e_i(x)}$. (4) By (1) and \Cref{lem:heat-kernel}(1),
+$\overline{p_t(y, x)} = p_t(x, y)$ for almost every $y$. (5) The coefficients
+$b_i = e^{-t \nu_i^2} \langle e_i, f \rangle$ of $e^{-tL} f$ satisfy
+$|b_i| \|\tilde e_i\|_\infty \leq |\langle e_i, f \rangle|^2 + e^{-t \nu_i^2}
+\|\tilde e_i\|_\infty^2$, so by \Cref{lem:basis-series} $e^{-tL} f$ is the class of the bounded
+continuous function $\phi = \sum_i b_i \tilde e_i$. By Parseval's identity and (1),
+$\phi(x') = \sum_i b_i \tilde e_i(x') = \langle p_t(\cdot, x'), f \rangle$, and (4) gives the
+integral.
+\end{proof}

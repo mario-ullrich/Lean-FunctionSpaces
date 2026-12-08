@@ -30,7 +30,9 @@ potential of every order `r > 0` on `L_p`, which for `p = 2` has the range `H^r`
 Sobolev space with Jackson's and Bernstein's inequalities, so the Besov spaces of the basis are the
 real interpolation spaces between `L_p` and this range. Under the same bound and the local Weyl
 bound the diffusion polynomials satisfy the Nikolskii inequality for every `0 < p ≤ ∞`, and smooth
-dyadic blocks describe their Besov spaces for every `1 ≤ p ≤ ∞`. The trigonometric
+dyadic blocks describe their Besov spaces for every `1 ≤ p ≤ ∞`. The frequencies of the basis
+generate a heat semigroup with a heat kernel, the objects of the Gaussian heat-kernel bounds. The
+trigonometric
 polynomials on the torus and the dyadic step functions on `[0, 1)` are the concrete instances of
 the Nikolskii theory ([The torus](Torus.md),
 [Intervals, the cube, splines and wavelets](IntervalCube.md)), and the Fourier basis of the torus is
@@ -308,6 +310,27 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
   `A ≤ 2^n` this holds with `m = n` and `W = 2^n μ(B(x, r))`, a bound by the volume of one ball
   (`MeasureTheory.Measure.BallDoubling.lintegral_exp_neg_sq_dist_le`,
   `MeasureTheory.Measure.BallDoubling.setLIntegral_compl_ball_exp_neg_sq_dist_le`).
+* **The heat semigroup and the heat kernel of a continuous spectral basis.** For frequencies
+  `ν_i` and `Re z ≥ 0`, the heat semigroup `e^(-zL) f = ∑_i e^(-z ν_i²) ⟨e_i, f⟩ e_i` is a
+  diagonal operator of norm at most `1` with `e^(-(z+w)L) = e^(-zL) e^(-wL)` and adjoint
+  `e^(-conj(z) L)` (`ContinuousSpectralBasis.heatSemigroup`, `SpectralScheme.diagOp`,
+  `ContinuousSpectralBasis.heatSemigroup_add`, `ContinuousSpectralBasis.adjoint_heatSemigroup`).
+  The heat form `⟪g, e^(-zL) f⟫ = ∑_i e^(-z ν_i²) ⟨e_i, f⟩ conj(⟨e_i, g⟩)` is bounded by
+  `‖f‖ ‖g‖` and holomorphic on `Re z > 0` (`ContinuousSpectralBasis.norm_heatForm_le`,
+  `ContinuousSpectralBasis.differentiableOn_heatForm`). Under the local Weyl bound of dimension
+  `D` there are at most `C n^D μ(M)` indices of level `< n`, `‖ẽ_i‖_∞² ≤ C (λ(i) + 1)^D`, and with
+  frequencies comparable to the levels `∑_i e^(-t ν_i²) ‖ẽ_i‖_∞² < ∞` for `t > 0`
+  (`ContinuousSpectralBasis.card_spectralLevelSet_le`,
+  `ContinuousSpectralBasis.norm_basisFun_sq_le`,
+  `ContinuousSpectralBasis.summable_exp_neg_mul_norm_basisFun_sq`). Under this heat trace bound
+  the heat kernel `p_t(x, y) = ∑_i e^(-t ν_i²) ẽ_i(x) conj(ẽ_i(y))` is Hermitian and measurable,
+  its section `p_t(·, x)` lies in `L_2` with `‖p_t(·, x)‖_2² = p_{2t}(x, x)` and
+  `e^(-sL) p_t(·, x) = p_{s+t}(·, x)`, and `e^(-tL)` is the integral operator of `p_t`
+  (`ContinuousSpectralBasis.heatKernel`, `ContinuousSpectralBasis.measurable_heatKernel`,
+  `ContinuousSpectralBasis.ofReal_norm_sq_heatSection`,
+  `ContinuousSpectralBasis.heatSemigroup_heatSection`,
+  `ContinuousSpectralBasis.heatSemigroup_apply_ae`). The three kinds of series (pointwise, in
+  `C_b(M)`, in `L_2`) meet in `ContinuousSpectralBasis.toLp_tsum_smul_basisFun`.
 * **Martingale differences.** For a filtration `ℱ_0 ≤ ℱ_1 ≤ ⋯` on a finite measure space,
   let `A_n ⊆ L_p` be the `ℱ_⌊log₂ n⌋`-measurable functions (for the dyadic filtration of
   `[0, 1)`, the step functions of the Haar system). If these are dense in `L_p`, then for
@@ -339,6 +362,7 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | Jackson's and Bernstein's inequalities for diffusion polynomials in `L_p`, `1 ≤ p ≤ ∞`, under the kernel bound: the Sobolev space `J_r(L_p)`, Besov spaces as real interpolation spaces between `L_p` and `J_r(L_p)` for every fine index, `J_r(L_p) ⊆ B^r_{p,∞}` and `B^t_{p,q} ⊆ J_s(L_p)` for `s < t` | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralJacksonBernstein` |
 | Nikolskii inequality of diffusion polynomials for every `0 < p ≤ ∞` under the kernel bound: pointwise kernel bound from the local Weyl bound, reproducing formula, Nikolskii property, Besov embeddings and continuity for every `p` | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralNikolskii` |
 | Besov spaces of diffusion polynomials by smooth dyadic blocks for every `1 ≤ p ≤ ∞` under the kernel bound: the cut-off multipliers as a delayed projection scheme, identification of their limit, one multiplier of the dyadic bump per block | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralBlocksLp` |
+| The heat semigroup of a continuous spectral basis: countable index sets, Parseval's identity in coefficients, diagonal operators, the heat semigroup and its semigroup law and adjoint, the heat form (bounded, holomorphic on `Re z > 0`), counting indices and sup norms under the local Weyl bound, the heat trace bound, series of basis functions pointwise, in `C_b(M)` and in `L_2`, the heat kernel (Hermitian, measurable, real on the diagonal), its sections in `L_2` (coefficients, norm, time shift, pairing), the semigroup at real times as the integral operator of the kernel | ✅ | ✗ | `MeasureSpaces/Spectral/HeatSemigroup` |
 | Doubling measures on pseudo-metric spaces: volumes of dilated balls and of balls with other centres, positivity of balls, boundedness of the space and the volume lower bound for finite measures; integrals over shells, the Gaussian series, Gaussian integrals and their tails by the volume of one ball, from volume growth and under doubling | ✅ | ✗ | `MeasureSpaces/Metric/BallDoubling` |
 | Conditional expectations on `L_p`, filtration schemes (Haar), martingale-difference characterisation | ✅ | ✗ | `MeasureSpaces/Martingales/Filtration` |
 | The conditional expectation onto a countable partition as the average over the cells | ✅ | ✗ | `MeasureSpaces/Martingales/Partition` |
