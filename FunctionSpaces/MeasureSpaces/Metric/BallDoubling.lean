@@ -48,7 +48,9 @@ closed balls of small radius, which is not enough for the shells below.
   lower bound `μ(B(x, r)) ≥ c₁ r^D` for `0 < r ≤ 1`
   (`MeasureTheory.Measure.BallDoubling.exists_mul_rpow_le_measureReal_ball`). This is
   Coulhon–Kerkyacharian–Petrushev, Proposition 2.1(a) and the estimate (2.5).
-* **Shells**, for any measure: if `f(y) ≤ b_j` whenever `j R ≤ ρ(x, y) < (j + 1) R`, then
+* **Shells**, for any measure: every point lies in one of the shells
+  `B(x, (j + 1) R) \ B(x, j R)`, `j ∈ ℕ` (`Metric.exists_nat_mem_ball_diff_ball`), and if
+  `f(y) ≤ b_j` whenever `j R ≤ ρ(x, y) < (j + 1) R`, then
   `∫ f dμ ≤ ∑_j b_j μ(B(x, (j + 1) R))` (`MeasureTheory.lintegral_le_tsum_mul_measure_ball`),
   in particular `∫ g(ρ(x, y)) dμ(y) ≤ ∑_j g(j R) μ(B(x, (j + 1) R))` for `g` nonincreasing on
   `[0, ∞)` (`MeasureTheory.lintegral_antitone_dist_le_tsum`).
@@ -158,6 +160,17 @@ theorem exp_neg_mul_div_sq_le_mul_of_le {c c' r R ρ : ℝ} (hc' : 0 ≤ c') (hR
     rw [div_pow, div_pow]
     exact div_le_div_of_nonneg_right (pow_le_pow_left₀ hR hRρ 2) (sq_nonneg r)
   nlinarith
+
+/-- **Every point lies in a shell**: for `R > 0`, `y` lies in `B(x, (j + 1)R) \ B(x, jR)` with
+`j = ⌊ρ(y, x)/R⌋` (`Nat.floor_le`, `Nat.lt_floor_add_one`). -/
+theorem Metric.exists_nat_mem_ball_diff_ball {X : Type*} [PseudoMetricSpace X] (x : X) {R : ℝ}
+    (hR : 0 < R) (y : X) : ∃ j : ℕ, y ∈ ball x (((j : ℝ) + 1) * R) \ ball x ((j : ℝ) * R) := by
+  refine ⟨⌊dist y x / R⌋₊, mem_ball.2 ?_, fun h => ?_⟩
+  · have h1 := Nat.lt_floor_add_one (dist y x / R)
+    rwa [div_lt_iff₀ hR] at h1
+  · have h1 := Nat.floor_le (div_nonneg dist_nonneg hR.le) (a := dist y x / R)
+    rw [le_div_iff₀ hR] at h1
+    exact absurd (mem_ball.1 h) (not_lt.2 h1)
 
 namespace MeasureTheory
 

@@ -331,6 +331,17 @@ The `L_p` tools are in [Tools from analysis](Analysis.md).
   `ContinuousSpectralBasis.heatSemigroup_heatSection`,
   `ContinuousSpectralBasis.heatSemigroup_apply_ae`). The three kinds of series (pointwise, in
   `C_b(M)`, in `L_2`) meet in `ContinuousSpectralBasis.toLp_tsum_smul_basisFun`.
+* **Davies–Gaffney estimates and the `L_1` bound at complex times.** On a pseudo-metric space,
+  two estimates for `0 < t ≤ 1` are named hypotheses: the Davies–Gaffney estimate
+  `|⟨1_V g, e^(-tL) 1_U f⟩| ≤ C e^(-c r²/t) ‖f‖ ‖g‖` for sets `U`, `V` at distance at least `r`,
+  and the tail bound `μ(B(x, γ√t)) ‖1_{B(x, r)ᶜ} p_t(·, x)‖_2² ≤ C γ^n e^(-c r²/t)` for `γ ≥ 1`
+  (`ContinuousSpectralBasis.DaviesGaffney`, `ContinuousSpectralBasis.HeatTailBound`). The
+  Phragmén–Lindelöf principle carries the first one to every `Re z > 0` with the decay
+  `e^(-c r² Re(1/z))` and no constant (`ContinuousSpectralBasis.DaviesGaffney.norm_heatForm_le_exp`;
+  Coulhon–Sikora 2008, Proposition 2.2). On the shells of width `|w|/√σ` around `x` the two
+  estimates combine, and summing over the shells gives
+  `∫ |e^(-wL) p_σ(·, x)| dμ ≤ C' (|w|/σ)^n` for `Re w = σ ∈ (0, 1]`
+  (`ContinuousSpectralBasis.lintegral_enorm_heatSemigroup_heatSection_le`).
 * **Martingale differences.** For a filtration `ℱ_0 ≤ ℱ_1 ≤ ⋯` on a finite measure space,
   let `A_n ⊆ L_p` be the `ℱ_⌊log₂ n⌋`-measurable functions (for the dyadic filtration of
   `[0, 1)`, the step functions of the Haar system). If these are dense in `L_p`, then for
@@ -363,6 +374,7 @@ Paths are relative to `FunctionSpaces/`, without `.lean`.
 | Nikolskii inequality of diffusion polynomials for every `0 < p ≤ ∞` under the kernel bound: pointwise kernel bound from the local Weyl bound, reproducing formula, Nikolskii property, Besov embeddings and continuity for every `p` | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralNikolskii` |
 | Besov spaces of diffusion polynomials by smooth dyadic blocks for every `1 ≤ p ≤ ∞` under the kernel bound: the cut-off multipliers as a delayed projection scheme, identification of their limit, one multiplier of the dyadic bump per block | ✅ | ✗ | `MeasureSpaces/Spectral/SpectralBlocksLp` |
 | The heat semigroup of a continuous spectral basis: countable index sets, Parseval's identity in coefficients, diagonal operators, the heat semigroup and its semigroup law and adjoint, the heat form (bounded, holomorphic on `Re z > 0`), counting indices and sup norms under the local Weyl bound, the heat trace bound, series of basis functions pointwise, in `C_b(M)` and in `L_2`, the heat kernel (Hermitian, measurable, real on the diagonal), its sections in `L_2` (coefficients, norm, time shift, pairing), the semigroup at real times as the integral operator of the kernel | ✅ | ✗ | `MeasureSpaces/Spectral/HeatSemigroup` |
+| Davies–Gaffney estimates and the tail bound of the heat kernel (hypotheses), cut-offs in `L_p`, Davies–Gaffney estimates at complex times, the semigroup applied to a section of the heat kernel on one shell, the `L_1` bound at complex times | ✅ | ✗ | `MeasureSpaces/Spectral/DaviesGaffney` |
 | Doubling measures on pseudo-metric spaces: volumes of dilated balls and of balls with other centres, positivity of balls, boundedness of the space and the volume lower bound for finite measures; integrals over shells, the Gaussian series, Gaussian integrals and their tails by the volume of one ball, from volume growth and under doubling | ✅ | ✗ | `MeasureSpaces/Metric/BallDoubling` |
 | Conditional expectations on `L_p`, filtration schemes (Haar), martingale-difference characterisation | ✅ | ✗ | `MeasureSpaces/Martingales/Filtration` |
 | The conditional expectation onto a countable partition as the average over the cells | ✅ | ✗ | `MeasureSpaces/Martingales/Partition` |

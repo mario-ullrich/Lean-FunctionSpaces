@@ -29,6 +29,11 @@ axis, for `x ≥ 1` the point `t = (x + ε)⁻¹` lies in `(0, 1]`, so
 half-plane (`PhragmenLindelof.right_half_plane_of_bounded_on_real`) gives `|g_ε| ≤ B` on
 `Re ζ ≥ 0` (`Complex.norm_exp_mul_comp_inv_add_le`). At `ζ = z⁻¹ - ε` this reads
 `|F(z)| ≤ B e^(-γ (Re(z⁻¹) - ε))`, and `ε → 0` gives the claim.
+
+**The length scale of a complex time.** For `Re w > 0` the radius `R = |w|/√(Re w)` turns the
+decay rate into a square: `(ρ R)² Re(1/w) = ρ²` (`Complex.mul_norm_div_sqrt_re_sq_mul_re_inv`),
+and `ρ² ≤ (ρ R)²/Re w` (`Complex.sq_le_mul_norm_div_sqrt_re_sq_div_re`), since
+`|w| ≥ Re w`. These choose the shells around a point at which the decay is used.
 -/
 
 @[expose] public section
@@ -152,5 +157,45 @@ theorem norm_le_mul_exp_neg_re_inv {F : ℂ → ℂ} {A B γ : ℝ} (hγ : 0 ≤
   refine ge_of_tendsto hlim ?_
   filter_upwards [Ioo_mem_nhdsGT hz'] with ε hε
   exact key ε hε.1 hε.2
+
+/-! ### The length scale of a complex time -/
+
+/-- For `Re w > 0` and `R = |w|/√(Re w)`: `(ρ R)² Re(1/w) = ρ²`, since
+`Re(1/w) = Re w/|w|²` (Mathlib's `Complex.inv_re`). -/
+theorem mul_norm_div_sqrt_re_sq_mul_re_inv {w : ℂ} (hw : 0 < w.re) (ρ : ℝ) :
+    (ρ * (‖w‖ / √w.re)) ^ 2 * (w⁻¹).re = ρ ^ 2 := by
+  have hs : √w.re ^ 2 = w.re := Real.sq_sqrt hw.le
+  have hn : ‖w‖ ≠ 0 := norm_ne_zero_iff.2 fun h => by simp [h] at hw
+  have hr : w.re ≠ 0 := hw.ne'
+  rw [inv_re, normSq_eq_norm_sq, mul_pow, div_pow, hs]
+  field_simp
+
+/-- For `Re w > 0` and `R = |w|/√(Re w)`: `ρ² ≤ (ρ R)²/Re w`, since `|w| ≥ Re w`
+(Mathlib's `Complex.re_le_norm`). -/
+theorem sq_le_mul_norm_div_sqrt_re_sq_div_re {w : ℂ} (hw : 0 < w.re) (ρ : ℝ) :
+    ρ ^ 2 ≤ (ρ * (‖w‖ / √w.re)) ^ 2 / w.re := by
+  have hs : √w.re ^ 2 = w.re := Real.sq_sqrt hw.le
+  have hr : w.re ≠ 0 := hw.ne'
+  have h1 : 1 ≤ ‖w‖ / w.re := (one_le_div hw).2 (re_le_norm w)
+  have heq : (ρ * (‖w‖ / √w.re)) ^ 2 / w.re = ρ ^ 2 * (‖w‖ / w.re) ^ 2 := by
+    rw [mul_pow, div_pow, hs, div_pow]
+    field_simp
+  rw [heq]
+  exact le_mul_of_one_le_right (sq_nonneg ρ) (one_le_pow₀ h1)
+
+/-- For `Re w > 0`: `a |w|/√(Re w) = (a |w|/Re w) √(Re w)` (Mathlib's `Real.mul_self_sqrt`). -/
+theorem mul_norm_div_sqrt_re_eq {w : ℂ} (hw : 0 < w.re) (a : ℝ) :
+    a * (‖w‖ / √w.re) = a * ‖w‖ / w.re * √w.re := by
+  have hs : √w.re * √w.re = w.re := Real.mul_self_sqrt hw.le
+  have hs0 : √w.re ≠ 0 := (Real.sqrt_pos.2 hw).ne'
+  calc a * (‖w‖ / √w.re) = a * ‖w‖ * √w.re / (√w.re * √w.re) := by field_simp
+    _ = a * ‖w‖ / w.re * √w.re := by rw [hs]; ring
+
+/-- For `Re w > 0` and `a ≥ 1`: `a |w|/Re w ≥ 1`, since `|w| ≥ Re w` (Mathlib's
+`Complex.re_le_norm`). -/
+theorem one_le_mul_norm_div_re {w : ℂ} (hw : 0 < w.re) {a : ℝ} (ha : 1 ≤ a) :
+    1 ≤ a * ‖w‖ / w.re := by
+  rw [mul_div_assoc]
+  exact one_le_mul_of_one_le_of_one_le ha ((one_le_div hw).2 (re_le_norm w))
 
 end Complex

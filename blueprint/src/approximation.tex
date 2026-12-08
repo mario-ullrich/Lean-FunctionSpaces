@@ -10021,3 +10021,228 @@ continuous function $\phi = \sum_i b_i \tilde e_i$. By Parseval's identity and (
 $\phi(x') = \sum_i b_i \tilde e_i(x') = \langle p_t(\cdot, x'), f \rangle$, and (4) gives the
 integral.
 \end{proof}
+
+\paragraph{Davies--Gaffney estimates and the tail bound.}
+From here on $M$ is a pseudo-metric space with the metric $\rho$ and its Borel $\sigma$-algebra,
+$\mu$ is a finite measure on $M$, and $B(x, r)$ is the open ball of radius $r$ around $x$. For a
+measurable set $U \subseteq M$ and $f \in L_p(\mu)$, $\mathbf 1_U f$ is the product of $f$ with
+the indicator of $U$. Two estimates in $L_2$ at the real times $0 < t \leq 1$ carry the geometry:
+the Davies--Gaffney estimate bounds the semigroup between two separated sets, and the tail bound
+bounds the section $p_t(\cdot, x)$ outside a ball. Together with the heat trace bound they give
+the kernel bound. Coulhon and Sikora state the first one with the constants $C = 1$ and
+$c = 1/4$ for every $t > 0$~\cite[(3.2)]{CoulhonSikora2008}.
+
+\begin{definition}[Davies--Gaffney estimate]
+\label{def:off-diagonal-decay}
+\lean{ContinuousSpectralBasis.DaviesGaffney}
+\leanok
+\uses{def:heat-semigroup, def:heat-form}
+Let $C \in \R$ and $c > 0$. The continuous spectral basis and the frequencies $\nu_i$ satisfy the
+\emph{Davies--Gaffney estimate} with constants $C$ and $c$ if
+\[
+  |\langle \mathbf 1_V g, e^{-tL} (\mathbf 1_U f) \rangle|
+  \leq C e^{-c r^2/t} \, \|f\|_2 \, \|g\|_2
+\]
+for every $0 < t \leq 1$, all measurable sets $U, V \subseteq M$, every $r \geq 0$ with
+$\rho(a, b) \geq r$ for all $a \in U$ and $b \in V$, and all $f, g \in L_2(\mu)$.
+\end{definition}
+
+The left side is the heat form $F_{\mathbf 1_U f, \mathbf 1_V g}(t)$ of \Cref{lem:heat-form}, which
+is how the Lean definition states it.
+
+\begin{definition}[Tail bound of the heat kernel]
+\label{def:heat-tail-bound}
+\lean{ContinuousSpectralBasis.HeatTailBound}
+\leanok
+\uses{def:heat-section}
+Let $n \in \N$, $C \in \R$ and $c > 0$. The continuous spectral basis and the frequencies
+$\nu_i$ satisfy the \emph{tail bound} of order $n$ with constants $C$ and $c$ if
+\[
+  \mu(B(x, \gamma \sqrt t)) \,
+  \bigl\| \mathbf 1_{M \setminus B(x, r)} \, p_t(\cdot, x) \bigr\|_2^2
+  \leq C \gamma^n e^{-c r^2/t}
+\]
+for every $0 < t \leq 1$, every $x \in M$, every $r \geq 0$ and every $\gamma \geq 1$, where
+$p_t(\cdot, x) \in L_2(\mu)$ is the section of the heat kernel (\Cref{def:heat-section}).
+\end{definition}
+
+Under the heat trace bound at $t$, \Cref{thm:heat-section}(1) gives
+\[
+  \bigl\| \mathbf 1_{M \setminus B(x, r)} \, p_t(\cdot, x) \bigr\|_2^2
+  = \int_{\{a \,:\, \rho(x, a) \geq r\}} |p_t(a, x)|^2 \, d\mu(a) .
+\]
+The factor $\gamma^n$ admits the volume of a larger ball on the left; on a doubling space with
+constant $A \leq 2^n$ the order is $n$.
+
+\begin{lemma}[Cut-offs in $L_p$]
+\label{lem:l2-cutoffs}
+\lean{Rd.norm_indicatorLp_le, Rd.indicatorLp_add_indicatorLp_compl,
+  Rd.inner_indicatorLp_indicatorLp_right, Rd.norm_inner_indicatorLp_self,
+  Rd.setLIntegral_enorm_le_sqrt_mul_norm_indicatorLp, Rd.indicatorLp_compl_ball_zero}
+\leanok
+Let $s \subseteq M$ be measurable.
+\begin{enumerate}
+  \item For every $1 \leq p \leq \infty$ and every $g \in L_p(\mu)$,
+    $\|\mathbf 1_s g\|_p \leq \|g\|_p$, $\mathbf 1_s g + \mathbf 1_{M \setminus s} g = g$, and
+    $\mathbf 1_{M \setminus B(x, 0)} g = g$ for every $x \in M$.
+  \item For all $g, h \in L_2(\mu)$,
+    $\langle \mathbf 1_s g, \mathbf 1_s h \rangle = \langle \mathbf 1_s g, h \rangle$ and
+    $|\langle \mathbf 1_s g, g \rangle| = \|\mathbf 1_s g\|_2^2$.
+  \item For every $g \in L_2(\mu)$,
+    $\int_s |g| \, d\mu \leq \mu(s)^{1/2} \, \|\mathbf 1_s g\|_2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) and (2) hold pointwise almost everywhere; the ball $B(x, 0)$ is empty. (3) is the
+Cauchy--Schwarz inequality for the measure $\mu$ restricted to $s$.
+\end{proof}
+
+The constant $C$ of the Davies--Gaffney estimate disappears at complex times, by the
+Phragm\'en--Lindel\"of principle with Gaussian decay; compare~\cite[Lemma~3.2]{CoulhonSikora2008}.
+
+\begin{lemma}[Davies--Gaffney estimates at complex times]
+\label{lem:off-diagonal-decay-complex}
+\lean{ContinuousSpectralBasis.DaviesGaffney.norm_heatForm_le_exp,
+  ContinuousSpectralBasis.DaviesGaffney.norm_sq_indicatorLp_heatSemigroup_indicatorLp_le}
+\leanok
+\uses{def:off-diagonal-decay, lem:heat-form, lem:half-plane-gaussian-decay, lem:heat-semigroup,
+  lem:l2-cutoffs}
+Let the Davies--Gaffney estimate hold with constants $C$ and $c$ (\Cref{def:off-diagonal-decay}).
+Let $U, V \subseteq M$ be measurable and $r \geq 0$ with $\rho(a, b) \geq r$ for all $a \in U$
+and $b \in V$. Then for every $z \in \C$ with $\operatorname{Re} z > 0$ and all
+$f, g \in L_2(\mu)$
+\begin{enumerate}
+  \item $|\langle \mathbf 1_V g, e^{-zL} (\mathbf 1_U f) \rangle|
+    \leq e^{-c r^2 \operatorname{Re}(1/z)} \, \|f\|_2 \, \|g\|_2$;
+  \item $\|\mathbf 1_V \, e^{-zL} (\mathbf 1_U f)\|_2^2
+    \leq e^{-c r^2 \operatorname{Re}(1/z)} \, \|f\|_2^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(1) The heat form $F(z) = F_{\mathbf 1_U f, \mathbf 1_V g}(z)$ is holomorphic on
+$\operatorname{Re} z > 0$ and bounded there by $\|f\|_2 \|g\|_2$ (\Cref{lem:heat-form},
+\Cref{lem:l2-cutoffs}(1)), and $|F(t)| \leq C \|f\|_2 \|g\|_2 \, e^{-c r^2/t}$ for $0 < t \leq 1$.
+\Cref{lem:half-plane-gaussian-decay} with $\gamma = c r^2$ and $B = \|f\|_2 \|g\|_2$ gives the
+claim. (2) Let $\Phi = e^{-zL} (\mathbf 1_U f)$; then $\|\Phi\|_2 \leq \|f\|_2$
+(\Cref{lem:heat-semigroup}), and
+$\|\mathbf 1_V \Phi\|_2^2 = |\langle \mathbf 1_V \Phi, \Phi \rangle|$ by \Cref{lem:l2-cutoffs}(2).
+Apply (1) with $g = \Phi$.
+\end{proof}
+
+\begin{lemma}[Consequences of the tail bound]
+\label{lem:heat-tail-consequences}
+\lean{ContinuousSpectralBasis.HeatTailBound.zero_le_const,
+  ContinuousSpectralBasis.HeatTailBound.measureReal_mul_norm_sq_heatSection_le,
+  ContinuousSpectralBasis.HeatTailBound.measureReal_mul_norm_sq_indicatorLp_compl_ball_le,
+  Complex.sq_le_mul_norm_div_sqrt_re_sq_div_re}
+\leanok
+\uses{def:heat-tail-bound, lem:l2-cutoffs}
+Let the tail bound of order $n$ with constants $C$ and $c$ hold (\Cref{def:heat-tail-bound}), and
+let $x \in M$ and $\gamma \geq 1$.
+\begin{enumerate}
+  \item $C \geq 0$.
+  \item For every $0 < t \leq 1$,
+    $\mu(B(x, \gamma \sqrt t)) \, \|p_t(\cdot, x)\|_2^2 \leq C \gamma^n$.
+  \item Let $w \in \C$ with $\sigma = \operatorname{Re} w \in (0, 1]$, let $R = |w|/\sqrt\sigma$
+    and $j \in \N$. Then
+    \[
+      \mu(B(x, \gamma \sqrt\sigma)) \,
+      \bigl\| \mathbf 1_{M \setminus B(x, jR/2)} \, p_\sigma(\cdot, x) \bigr\|_2^2
+      \leq C \gamma^n e^{-c j^2/4} .
+    \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\leanok
+(2) is the tail bound at $r = 0$, since $\mathbf 1_{M \setminus B(x, 0)}$ is the identity
+(\Cref{lem:l2-cutoffs}(1)); (1) is (2) at $t = 1$, $\gamma = 1$. (3) is the tail bound at
+$r = jR/2$: since $|w| \geq \operatorname{Re} w$, $(jR/2)^2/\sigma \geq j^2/4$.
+\end{proof}
+
+On a shell around $x$ the two estimates combine. The radius $R = |w|/\sqrt\sigma$ is the length
+scale of the complex time $w$: with it, the decay rate $r^2 \operatorname{Re}(1/w)$ of
+\Cref{lem:off-diagonal-decay-complex} at $r = \rho R$ is $\rho^2$, since
+$\operatorname{Re}(1/w) = \sigma/|w|^2$. In~\cite[Section~3]{CoulhonKerkyacharianPetrushev2012}
+the complex times enter through pointwise Gaussian bounds of the kernel of $e^{-wL}$; the shells
+here use only the two estimates in $L_2$.
+
+\begin{lemma}[The semigroup on one shell]
+\label{lem:heat-section-shell}
+\lean{ContinuousSpectralBasis.norm_indicatorLp_heatSemigroup_heatSection_le,
+  ContinuousSpectralBasis.setLIntegral_enorm_heatSemigroup_heatSection_le,
+  Complex.mul_norm_div_sqrt_re_sq_mul_re_inv, Complex.mul_norm_div_sqrt_re_eq,
+  Complex.one_le_mul_norm_div_re, mul_sq_le_two_mul_add_of_le_add,
+  two_mul_add_exp_le_four_mul_exp_min}
+\leanok
+\uses{lem:off-diagonal-decay-complex, lem:heat-tail-consequences, lem:l2-cutoffs,
+  lem:heat-semigroup}
+Let the Davies--Gaffney estimate hold with the rate $c_1$ (\Cref{def:off-diagonal-decay}) and the
+tail bound of order $n$ with constants $C_2$ and $c_2$ (\Cref{def:heat-tail-bound}). Let
+$w \in \C$ with $\sigma = \operatorname{Re} w \in (0, 1]$, let $R = |w|/\sqrt\sigma$, $x \in M$
+and $j \in \N$, and let $S \subseteq M$ be measurable with $jR \leq \rho(y, x) < (j + 1) R$ for
+every $y \in S$. Let $\gamma = (j + 1) |w|/\sigma$ and $c' = \min(c_1, c_2)/4$. Then
+\[
+  \mu(S) \, \bigl\| \mathbf 1_S \, e^{-wL} p_\sigma(\cdot, x) \bigr\|_2^2
+  \leq 4 C_2 \gamma^n e^{-c' j^2} ,
+\]
+and
+\[
+  \int_S |e^{-wL} p_\sigma(\cdot, x)| \, d\mu \leq 2 \sqrt{C_2} \, \gamma^n e^{-c' j^2/2} .
+\]
+\end{lemma}
+
+\begin{proof}
+\leanok
+Let $p = p_\sigma(\cdot, x)$ and $U = B(x, jR/2)$, and split
+$p = \mathbf 1_U p + \mathbf 1_{M \setminus U} p$ (\Cref{lem:l2-cutoffs}(1)). By the triangle
+inequality $\rho(a, b) \geq jR/2$ for all $a \in U$ and $b \in S$, so
+\Cref{lem:off-diagonal-decay-complex}(2) gives
+\[
+  \|\mathbf 1_S e^{-wL} (\mathbf 1_U p)\|_2^2
+  \leq e^{-c_1 (jR/2)^2 \operatorname{Re}(1/w)} \|p\|_2^2 = e^{-c_1 j^2/4} \|p\|_2^2 .
+\]
+Since $\|e^{-wL}\| \leq 1$,
+$\|\mathbf 1_S e^{-wL} (\mathbf 1_{M \setminus U} p)\|_2
+\leq \|\mathbf 1_{M \setminus U} p\|_2$. Now $(j + 1) R = \gamma \sqrt\sigma$ and
+$\gamma \geq 1$, so $\mu(S) \leq \mu(B(x, \gamma \sqrt\sigma))$, and
+\Cref{lem:heat-tail-consequences}(2) and (3) bound $\mu(B(x, \gamma \sqrt\sigma))$ times the
+squares of the two parts by $C_2 \gamma^n e^{-c_1 j^2/4}$ and $C_2 \gamma^n e^{-c_2 j^2/4}$.
+With $(a + b)^2 \leq 2 (a^2 + b^2)$ this gives the first bound. The second follows by
+\Cref{lem:l2-cutoffs}(3) and $\gamma^{n/2} \leq \gamma^n$.
+\end{proof}
+
+\begin{theorem}[The $L_1$ bound at complex times]
+\label{thm:heat-section-l1-bound}
+\lean{ContinuousSpectralBasis.lintegral_enorm_heatSemigroup_heatSection_le,
+  Metric.exists_nat_mem_ball_diff_ball}
+\leanok
+\uses{lem:heat-section-shell, lem:gaussian-series}
+Let the Davies--Gaffney estimate hold (\Cref{def:off-diagonal-decay}) and the tail bound of
+order $n$ (\Cref{def:heat-tail-bound}). Then there is $C' \geq 0$ with
+\[
+  \int_M |e^{-wL} p_\sigma(\cdot, x)| \, d\mu \leq C' \Bigl( \frac{|w|}{\sigma} \Bigr)^n
+\]
+for every $0 < \sigma \leq 1$, every $w \in \C$ with $\operatorname{Re} w = \sigma$ and every
+$x \in M$.
+\end{theorem}
+
+\begin{proof}
+\leanok
+Let $R = |w|/\sqrt\sigma$. The shells $B(x, (j + 1) R) \setminus B(x, jR)$, $j \in \N$, cover $M$:
+the point $y$ lies in the shell of $j = \lfloor \rho(y, x)/R \rfloor$. By
+\Cref{lem:heat-section-shell}, with its constants $C_2$ and $c'$, the integral over the $j$-th
+shell is at most
+$2 \sqrt{C_2} \, (|w|/\sigma)^n (j + 1)^n e^{-c' j^2/2}$, and
+$S(n, c'/2) = \sum_j (j + 1)^n e^{-c' j^2/2}$ converges (\Cref{lem:gaussian-series}). So
+$C' = 2 \sqrt{C_2} \, S(n, c'/2)$ works.
+\end{proof}
+
+The exponent $n$ comes from the volumes of the balls $B(x, (j + 1) R)$, which the tail bound
+absorbs with $\gamma = (j + 1) |w|/\sigma$. No doubling enters: the volumes sit inside the tail
+bound.
+
