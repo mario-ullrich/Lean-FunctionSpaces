@@ -161,7 +161,7 @@ theorem indicatorLp_add_indicatorLp_compl {s : Set α} (hs : MeasurableSet s) (g
 /-- The cut-off to the complement of the ball of radius `0` is the identity, since that ball is
 empty (Mathlib's `Metric.ball_zero`). -/
 theorem indicatorLp_compl_ball_zero {X : Type*} [PseudoMetricSpace X] [MeasurableSpace X]
-    [OpensMeasurableSpace X] {ν : Measure X} (x : X) (g : Lp ℂ p ν) :
+    [OpensMeasurableSpace X] {μ : Measure X} (x : X) (g : Lp ℂ p μ) :
     indicatorLp (measurableSet_ball (x := x) (ε := 0)).compl g = g := by
   refine Lp.ext ?_
   filter_upwards [indicatorLp_apply_ae (measurableSet_ball (x := x) (ε := 0)).compl g] with y hy

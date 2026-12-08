@@ -144,8 +144,10 @@ theorem norm_sq_eq_tsum_repr (f : H) : ‖f‖ ^ 2 = ∑' i, ‖S.basis.repr f i
   simp only [ENNReal.toReal_ofNat, Real.rpow_two, LinearIsometryEquiv.norm_map] at h
   exact h
 
-/-- **The inner product in coefficients**: `⟨f, g⟩ = ∑_i conj(⟨e_i, f⟩) ⟨e_i, g⟩` (Mathlib's
-`LinearIsometryEquiv.inner_map_map` and `lp.inner_eq_tsum`). -/
+/-- **The inner product in coefficients**: `⟨f, g⟩ = ∑_i conj(⟨e_i, f⟩) ⟨e_i, g⟩`. This is
+Mathlib's `HilbertBasis.tsum_inner_mul_inner`, `∑_i ⟨f, e_i⟩ ⟨e_i, g⟩ = ⟨f, g⟩`, written with the
+coefficients `⟨e_i, f⟩ = conj(⟨f, e_i⟩)`; the proof uses `LinearIsometryEquiv.inner_map_map` and
+`lp.inner_eq_tsum`. -/
 theorem inner_eq_tsum_repr (f g : H) :
     ⟪f, g⟫_ℂ = ∑' i, conj (S.basis.repr f i) * S.basis.repr g i := by
   rw [← S.basis.repr.inner_map_map, lp.inner_eq_tsum]
