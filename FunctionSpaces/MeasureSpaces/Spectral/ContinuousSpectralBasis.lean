@@ -82,6 +82,16 @@ namespace ContinuousSpectralBasis
 
 variable {ι : Type*} {μ : Measure M} [IsFiniteMeasure μ] (B : ContinuousSpectralBasis ι μ)
 
+include B in
+/-- **The zero measure has no spectral basis functions**: the basis elements have norm `1`, while
+every element of `L_2` of the zero measure has norm `0` (Mathlib's
+`MeasureTheory.Lp.norm_measure_zero`). -/
+theorem isEmpty_of_measure_eq_zero (hμ : μ = 0) : IsEmpty ι := by
+  refine ⟨fun i => ?_⟩
+  have h := B.basis.orthonormal.1 i
+  subst hμ
+  simp at h
+
 /-- The **span of the continuous basis functions `ẽ_i` of level `< n`**, a space of bounded
 continuous functions. -/
 noncomputable def basisSpan (n : ℕ) : Submodule ℂ (M →ᵇ ℂ) :=

@@ -37,8 +37,12 @@ is `p_t(x, y) = ∑_i e^(-t ν_i²) ẽ_i(x) conj(ẽ_i(y))` (`ContinuousSpectra
   comparable to the levels this gives the **heat trace bound**
   `∑_i e^(-t ν_i²) ‖ẽ_i‖_∞² < ∞` for `t > 0`
   (`ContinuousSpectralBasis.summable_exp_neg_mul_norm_basisFun_sq`), the one summability
-  hypothesis of the kernel lemmas below. The index set of a spectral scheme is countable
-  (`SpectralScheme.countable_index`).
+  hypothesis of the kernel lemmas below. Conversely, at `t = (c₀ n)^(-2)` the heat trace on the
+  diagonal bounds the sums of the local Weyl bound,
+  `∑_{λ(i) < n} |ẽ_i(x)|² ≤ e ∑_i e^(-t ν_i²) |ẽ_i(x)|²`
+  (`ContinuousSpectralBasis.sum_norm_basisFun_sq_le_exp_mul_tsum`,
+  `ContinuousSpectralBasis.localWeylBound_of_tsum_le`). The index set of a spectral scheme is
+  countable (`SpectralScheme.countable_index`).
 * **Three kinds of sums** meet here: pointwise series of functions, series in the bounded
   continuous functions `C_b(M)`, and series in `L_2(μ)`. They are joined by one lemma: if
   `∑_i |b_i| ‖ẽ_i‖_∞ < ∞`, the class in `L_2` of the bounded continuous function `∑_i b_i ẽ_i` is
@@ -478,6 +482,63 @@ theorem summable_exp_neg_mul_norm_basisFun_sq_of_le {t s : ℝ}
   hs.of_nonneg_of_le (fun i => by positivity) fun i =>
     mul_le_mul_of_nonneg_right (Real.exp_le_exp.2 (by nlinarith [sq_nonneg (ν i)]))
       (by positivity)
+
+/-! ### The local Weyl bound from the heat trace on the diagonal -/
+
+variable {B} in
+/-- **Low levels against the heat trace**: for frequencies comparable to the levels with constant
+`c₀`, `n ≥ 1` and `t = (c₀ n)^(-2)`, `∑_{λ(i) < n} |ẽ_i(x)|² ≤ e ∑_i e^(-t ν_i²) |ẽ_i(x)|²`,
+since `ν_i ≤ c₀ (λ(i) + 1) ≤ c₀ n` gives `t ν_i² ≤ 1` on the levels `< n`
+(Mathlib's `Summable.sum_le_tsum`). -/
+theorem sum_norm_basisFun_sq_le_exp_mul_tsum {c₀ : ℝ} (hν : B.FrequencyBound ν c₀) {n : ℕ}
+    (hn : 1 ≤ n) (x : M)
+    (hs : Summable fun i => Real.exp (-((c₀ * n)⁻¹ ^ 2) * ν i ^ 2) * ‖B.basisFun i x‖ ^ 2) :
+    ∑ i ∈ B.spectralLevelSet n, ‖B.basisFun i x‖ ^ 2 ≤
+      Real.exp 1 * ∑' i, Real.exp (-((c₀ * n)⁻¹ ^ 2) * ν i ^ 2) * ‖B.basisFun i x‖ ^ 2 := by
+  have hc₀ : 0 < c₀ := zero_lt_one.trans_le hν.one_le
+  have hcn : 0 < c₀ * n := mul_pos hc₀ (by exact_mod_cast hn)
+  have hpt : ∀ i ∈ B.spectralLevelSet n, ‖B.basisFun i x‖ ^ 2 ≤
+      Real.exp 1 * (Real.exp (-((c₀ * n)⁻¹ ^ 2) * ν i ^ 2) * ‖B.basisFun i x‖ ^ 2) := by
+    intro i hi
+    have hlev : (B.level i : ℝ) + 1 ≤ n := by exact_mod_cast B.mem_spectralLevelSet.1 hi
+    have hνi : ν i ≤ c₀ * n := (hν.freq_le i).trans (mul_le_mul_of_nonneg_left hlev hc₀.le)
+    have h1 : (c₀ * n)⁻¹ * ν i ≤ 1 := by
+      rw [inv_mul_le_iff₀ hcn, mul_one]
+      exact hνi
+    have h2 : (c₀ * n)⁻¹ ^ 2 * ν i ^ 2 ≤ 1 := by
+      rw [← mul_pow]
+      exact pow_le_one₀ (mul_nonneg (inv_nonneg.2 hcn.le) (hν.nonneg i)) h1
+    have h3 : 1 ≤ Real.exp 1 * Real.exp (-((c₀ * n)⁻¹ ^ 2) * ν i ^ 2) := by
+      rw [← Real.exp_add]
+      exact Real.one_le_exp (by linarith)
+    calc ‖B.basisFun i x‖ ^ 2 = 1 * ‖B.basisFun i x‖ ^ 2 := (one_mul _).symm
+      _ ≤ Real.exp 1 * Real.exp (-((c₀ * n)⁻¹ ^ 2) * ν i ^ 2) * ‖B.basisFun i x‖ ^ 2 := by
+          gcongr
+      _ = _ := by ring
+  calc ∑ i ∈ B.spectralLevelSet n, ‖B.basisFun i x‖ ^ 2
+      ≤ ∑ i ∈ B.spectralLevelSet n,
+          Real.exp 1 * (Real.exp (-((c₀ * n)⁻¹ ^ 2) * ν i ^ 2) * ‖B.basisFun i x‖ ^ 2) :=
+        Finset.sum_le_sum hpt
+    _ = Real.exp 1 * ∑ i ∈ B.spectralLevelSet n,
+          Real.exp (-((c₀ * n)⁻¹ ^ 2) * ν i ^ 2) * ‖B.basisFun i x‖ ^ 2 :=
+        (Finset.mul_sum _ _ _).symm
+    _ ≤ _ := by
+        gcongr
+        exact hs.sum_le_tsum _ fun i _ => by positivity
+
+variable {B} in
+/-- **The local Weyl bound from the heat trace on the diagonal**: if, for every `n ≥ 1` and
+`t = (c₀ n)^(-2)`, the series `∑_i e^(-t ν_i²) |ẽ_i(x)|²` converges with sum at most `K n^D`,
+then `B` satisfies the local Weyl bound of dimension `D` with constant `e K`
+(`ContinuousSpectralBasis.sum_norm_basisFun_sq_le_exp_mul_tsum`). -/
+theorem localWeylBound_of_tsum_le {c₀ : ℝ} (hν : B.FrequencyBound ν c₀) {D K : ℝ} (hK : 0 ≤ K)
+    (hs : ∀ n : ℕ, 1 ≤ n → ∀ x : M,
+      Summable fun i => Real.exp (-((c₀ * n)⁻¹ ^ 2) * ν i ^ 2) * ‖B.basisFun i x‖ ^ 2)
+    (hle : ∀ n : ℕ, 1 ≤ n → ∀ x : M,
+      ∑' i, Real.exp (-((c₀ * n)⁻¹ ^ 2) * ν i ^ 2) * ‖B.basisFun i x‖ ^ 2 ≤ K * (n : ℝ) ^ D) :
+    B.LocalWeylBound D (Real.exp 1 * K) :=
+  ⟨by positivity, fun n hn x => (sum_norm_basisFun_sq_le_exp_mul_tsum hν hn x (hs n hn x)).trans
+    (by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left (hle n hn x) (Real.exp_pos 1).le)⟩
 
 /-! ### Series of basis functions: pointwise, in `C_b(M)` and in `L_2` -/
 

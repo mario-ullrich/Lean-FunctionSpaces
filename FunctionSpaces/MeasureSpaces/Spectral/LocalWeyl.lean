@@ -88,6 +88,10 @@ structure LocalWeylBound (D C : ℝ) : Prop where
   /-- `∑_{λ(i) < n} |ẽ_i(x)|² ≤ C n^D` for every `n ≥ 1` and every `x`. -/
   le : ∀ n : ℕ, 1 ≤ n → ∀ x : M, ∑ i ∈ B.spectralLevelSet n, ‖B.basisFun i x‖ ^ 2 ≤ C * (n : ℝ) ^ D
 
+/-- With no basis functions the local Weyl bound holds with constant `0`, for every dimension. -/
+theorem localWeylBound_of_isEmpty [IsEmpty ι] (D : ℝ) : B.LocalWeylBound D 0 :=
+  ⟨le_rfl, fun n _ x => by simp [Finset.eq_empty_of_isEmpty (B.spectralLevelSet n)]⟩
+
 /-- An element of the span of level `< n` is a combination `∑_{λ(i) < n} c_i ẽ_i`. -/
 theorem exists_sum_of_mem_basisSpan {n : ℕ} {a : M →ᵇ ℂ} (ha : a ∈ B.basisSpan n) :
     ∃ c : ι → ℂ, a = ∑ i ∈ B.spectralLevelSet n, c i • B.basisFun i := by
