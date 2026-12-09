@@ -63,11 +63,15 @@ In the theorems on `Ω`, `1 ≤ p < ∞`, `1 ≤ q ≤ ∞`, `r ≥ 1`, and
   (`ApproximationScheme.approxNormDyadic_map_le`).
 
 The converse inclusion, from the approximation space of the restricted splines into the Besov
-space of `Ω`, would follow from a Bernstein inequality for the restricted splines in `L_p(Ω)`,
-whose constants degenerate on cells that meet `Ω` in thin pieces, or from an
+space of `Ω`, fails on general bounded Lipschitz domains: on the box `(0, b) × (0, 1)^(d-1)`
+with `b = ∑_{m ≥ 1} 2^(-m³)` the cube of level `k` that contains the face `x_1 = b` meets `Ω` in
+a thin slab, a restricted spline can be small in `L_p(Ω)` with a large modulus there, and a
+series of such splines lies in every `A^s_q` of the restricted splines with `𝓑_Ω(f) = ∞`. So in
+general there is neither a Bernstein inequality for the restricted splines nor an
 approximation-preserving extension for the restriction `Rd.restrictSubsetLp`
-(`ApproximationScheme.memApprox_iff_exists_restrict`); the extended B-splines of
-Höllig–Reif–Wipper are the standard stabilisation.
+(`ApproximationScheme.memApprox_iff_exists_restrict`); on unions of dyadic cubes no cell is cut,
+and the extended B-splines of Höllig–Reif–Wipper are the standard stabilisation on general
+domains.
 
 Sources: DeVore, *Nonlinear approximation*, §6.2 and §7.7 (the restriction form);
 DeVore–Sharpley, *Besov spaces on domains in `ℝ^d`*, §6 (Theorem 6.6 for `p ≥ 1`, Theorems
@@ -616,9 +620,9 @@ extension property, `Ω ⊆ Q = a + L [0, 1]^d`, `1 ≤ p < ∞`, `1 ≤ q ≤ �
 `‖f‖_{L_p(Ω)} + ‖(2^(ks) inf_S ‖f - S‖_{L_p(Ω)})_k‖_{ℓ_q} ≤ C 𝓑_Ω(f)` with `S` over the
 restrictions of the splines of level `k`. The restriction maps the spline `G` of
 `Rd.HasBesovExtension.exists_cubeSplineAt_le` to `f|_Ω`, and restriction is functorial
-(`ApproximationScheme.approxNormDyadic_map_le`). The converse would follow from a Bernstein
-inequality for the restricted splines in `L_p(Ω)`, whose constants degenerate on cells that meet
-`Ω` in thin pieces, or from an approximation-preserving extension for `Rd.restrictSubsetLp`
+(`ApproximationScheme.approxNormDyadic_map_le`). The converse fails on general bounded Lipschitz
+domains (see the module docstring): there the restricted splines satisfy no Bernstein inequality
+in `L_p(Ω)` and admit no approximation-preserving extension for `Rd.restrictSubsetLp`
 (`ApproximationScheme.memApprox_iff_exists_restrict`). -/
 theorem exists_approxNormDyadic_domainSplineScheme_le (h : HasBesovExtension hΩ) (hp : p ≠ ∞)
     {a : EuclideanSpace ℝ (Fin d)} {L : ℝ} (hL : 0 < L) (hΩQ : Ω ⊆ euclideanCubeAt a L) {r : ℕ}

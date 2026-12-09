@@ -2642,7 +2642,7 @@ $\omega_r(\mathcal{E} f, t)_p \leq C \omega_r(f, t)_p$ exists, after Johnen and 
 Hardy sums of averaged moduli of $f$; here the extension property
 (\Cref{def:besov-extension-property}) takes their place. The splines of $Q$ restricted to
 the set approximate at the corresponding rate (\Cref{thm:domain-splines-direct}); the remark after
-that theorem names what the converse needs.
+that theorem shows that the converse fails on some Lipschitz domains.
 
 \begin{lemma}[Agreement on subsets and under affine maps]
 \label{lem:agreement-subsets}
@@ -2904,13 +2904,18 @@ is the first inequality of \Cref{thm:retract}, which needs no extension). A fini
 puts $f|_\Omega$ in the approximation space (\Cref{thm:dyadic-norm}).
 \end{proof}
 
-The converse, a bound of $\mathcal B_\Omega(f)$ by the approximation quasi-norm of the restricted
-splines, follows from a Bernstein inequality for the restricted splines in $L_p(\Omega)$, whose
-constants degenerate on cells that meet $\Omega$ in thin pieces. By \Cref{thm:retract} it also
-follows from an approximation-preserving extension (\Cref{def:approx-extension}) for the restriction
-$L_p(Q) \to L_p(\Omega)$ and the restricted splines, which turns near-best restricted splines into
-near-best splines on $Q$ level by level. The weighted extended B-splines of H\"ollig, Reif and
-Wipper \cite{HolligReifWipper2001} are the standard stabilisation of splines on domains.
+The converse, a bound of $\mathcal B_\Omega(f)$ by the approximation quasi-norm of the
+restricted splines, fails on general bounded Lipschitz domains. On the box
+$\Omega = (0, b) \times (0, 1)^{d-1}$ with $b = \sum_{m \geq 1} 2^{-m^3}$ the cube of level $k$
+that contains the face $x_1 = b$ meets $\Omega$ in a slab much thinner than $2^{-k}$, so a
+restricted spline $c\,(x_1 - x)_+^{r-1}$ with a knot $x$ just below $b$ is small in
+$L_p(\Omega)$ and has a large modulus at the scale of the slab; a suitable series of such splines
+lies in every approximation space $A^s_q$ of the restricted splines and has
+$\mathcal B_\Omega(f) = \infty$. Hence the restricted splines satisfy no Bernstein inequality in
+$L_p(\Omega)$ there, and by \Cref{thm:retract} they admit no approximation-preserving extension
+(\Cref{def:approx-extension}). When $\Omega$ is a union of dyadic cubes no cell is cut; on
+general domains stabilised splines, such as the extended B-splines of H\"ollig, Reif and Wipper
+\cite{HolligReifWipper2001}, take the place of the restricted splines.
 
 \chapter{Traces on Lipschitz domains}
 \label{ch:traces-lipschitz}
