@@ -487,25 +487,31 @@ Lean name and list the files:
 
 ## What is left to do
 
+The [roadmaps](roadmaps/README.md) state these goals in full, with the route, the sources and
+rough sizes.
+
 * Interpolation: Lorentz spaces, real Riesz–Thorin, off-diagonal Marcinkiewicz, J- and complex
   method.
 * The quasi-Banach range: moduli of smoothness on the torus, the cube and `ℝ^d` for `p < 1`,
   splines of order `r ≥ 2` for `p < 1`, Triebel–Lizorkin spaces with `p < 1`, and the
-  interpolation of two Besov spaces with fine indices below `1`.
+  interpolation of two Besov spaces with fine indices below `1`
+  ([roadmap](roadmaps/quasi-banach-range.md)).
 * Triebel–Lizorkin spaces with `p = 1` or `q = 1`, and ball means and atoms on the torus.
 * Triebel–Lizorkin spaces on Lipschitz domains and their traces onto `B^{s-1/p}_{p,p}(Γ)`.
 * Sobolev spaces: Jawerth–Franke with Besov targets, Hardy–Littlewood–Sobolev, Trudinger, Mihlin
   multipliers with finitely many derivatives (Riesz transforms).
 * Manifolds: manifolds of class `C^k` with `B^s_{p,q}(M)` for `s < k`, the cube as a manifold
   with corners, traces on faces, products of models, and the comparison of the chart-defined
-  Besov spaces and traces on smooth boundaries with the Lipschitz ones.
+  Besov spaces and traces on smooth boundaries with the Lipschitz ones
+  ([roadmap](roadmaps/manifolds.md)).
 * Higher smoothness: Marchaud's inequality, sharp Daubechies exponents, and spline
   approximation on domains described intrinsically.
 * Extension operators for `W^m_p` of every order, and Stein's universal operator.
-* Eigenbases: elliptic regularity, the local Weyl law, Gaussian heat-kernel bounds for the
-  Dirichlet, Neumann and chart eigenbases, the identification of the spectral `B^s_{p,q}` with the
-  classical spaces for `p ≠ 2` or `s ≥ 1`, the two-sided description of the Dirichlet
-  approximation spaces, and the Laplace–Beltrami operator.
+* Eigenbases: elliptic regularity, the local Weyl bound, Gaussian heat-kernel bounds for the
+  Dirichlet, Neumann and Laplace–Beltrami eigenbases, the identification of the spectral
+  `B^s_{p,q}` with the classical spaces for `p ≠ 2` or `s ≥ 1`, the two-sided description of the
+  Dirichlet approximation spaces, and the Laplace–Beltrami operator
+  ([roadmap](roadmaps/eigenbases.md)).
 
 ## Building
 
