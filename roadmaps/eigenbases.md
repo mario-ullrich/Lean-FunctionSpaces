@@ -298,8 +298,9 @@ estimates of EB-D1 in charts; interpolation of `B^{2k}_{2,2}(M)` in charts.
 `∂_ν (f|_Ω) = 0` on `Γ`. (b) Dirichlet: for `1 ≤ s < 2`, `f|_Ω ∈ A^s_q` iff `f|_Ω ∈ B^s_{2,q}(Ω)`
 and the trace of `f|_Ω` on `Γ` vanishes.
 *Source:* Seeley 1972; Triebel 1978, §4.3.3.
-*Needs:* EB-D2, `Manifold.BesovAtlas.atlasBoundaryTrace`, linear extension operators of every
-order ([extension-operators.md](extension-operators.md)).
+*Needs:* EB-D2, `Manifold.BesovAtlas.atlasBoundaryTrace`, EX-A3 with `m = 2` (one extension
+operator bounded on `L_2` and on `H^2` at once) and EX-C1 (a) with `p = 2`, `m_0 = 0`, `m_1 = 2`
+([extension operators](extension-operators.md)).
 *Route:* `A^s_q = (L_2(Ω), D(L))_{s/2,q}`, EB-D2 identifies `D(L)`, and `H^2(Ω)` with the boundary
 condition interpolates through a linear extension in the boundary charts.
 
@@ -368,8 +369,8 @@ polynomials; even reflection preserves `B^s_{p,q}` for `s < 1 + 1/p`, odd reflec
 
 * A1, A2 and B1 first, then B2. F1 and H5 are small and independent; A3 follows F1.
 * F2 is abstract; it feeds F3(b), F3(c), F4 and H1. D1 with E gives continuous eigenbases.
-* C, then the manifold cases of D1 and E, then F3 and G1. D2, with linear extension operators of
-  every order, before G2; D3 after D2.
+* C, then the manifold cases of D1 and E, then F3 and G1. D2, with EX-A3 and EX-C1 (a) of
+  [extension operators](extension-operators.md), before G2; D3 after D2.
 * F4 before F5; H1 to H3 after F2; H4 after F3 and H3.
 
 The next part is A, with B1 and F1. Altogether about 56 500 lines of Lean.
@@ -386,7 +387,7 @@ The next part is A, with B1 and F1. Altogether about 56 500 lines of Lean.
   regularity up to the boundary on manifolds with boundary or corners, and the spectral
   `B^s_{p,q}` of the Dirichlet eigenbasis for `p ≠ 2` or for `s ≥ 2` on smooth domains.
 * Frames from localised kernels; `p < 1` ([quasi-banach-range.md](quasi-banach-range.md));
-  Triebel–Lizorkin spaces of eigenbases ([triebel-lizorkin-spaces.md](triebel-lizorkin-spaces.md));
+  Triebel–Lizorkin spaces of eigenbases, built from spectral Littlewood–Paley blocks;
   manifolds of class `C^k` ([manifolds.md](manifolds.md)).
 
 ## Related work

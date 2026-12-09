@@ -368,11 +368,14 @@ Altogether about 21 000 lines of Lean.
   with exponent `1` gives them once Jackson's inequality holds at level `0`.
 * The Triebel–Lizorkin endpoints `p = 1` or `q = 1` with `p, q ≥ 1`, ball means and atoms on the
   torus, and Lipschitz domains: [Triebel–Lizorkin spaces](triebel-lizorkin-spaces.md).
-* Ball means and atoms of `F^s_{p,q}(ℝ^d)` with `min(p, q) < 1`, and `F^s_{p,q}(𝕋^d)`, `p < 1`.
+* Ball means and atoms of `F^s_{p,q}(ℝ^d)` with `min(p, q) < 1`, and `F^s_{p,q}(𝕋^d)` with
+  `min(p, q) < 1`.
 * The Haar Schauder basis of `B^s_{p,q,1}(Q)` and `s = σ_p` (Oswald 2021, Theorem 1.1); `n`-term
-  approximation on `Q` and by wavelets; domains, manifolds, traces and realisations for `p < 1`.
-* Different integrability exponents (DeVore–Popov 1988, Corollary 6.3) and Lorentz spaces:
-  [interpolation](interpolation.md).
+  approximation on `Q` and by wavelets; domains, manifolds, traces and realisations for
+  `min(p, q) < 1`.
+* Interpolation of Besov spaces with different integrability exponents `0 < p₀, p₁ < 1`
+  (DeVore–Popov 1988, Corollary 6.3, on the cube by splines); the case `p₀, p₁ ≥ 1` and Lorentz
+  spaces: [interpolation](interpolation.md).
 
 ## Related work
 
