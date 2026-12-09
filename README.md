@@ -491,22 +491,27 @@ The [roadmaps](roadmaps/README.md) state these goals in full, with the route, th
 rough sizes.
 
 * Interpolation: Lorentz spaces, real Riesz–Thorin, off-diagonal Marcinkiewicz, J- and complex
-  method.
+  method ([roadmap](roadmaps/interpolation.md)).
 * The quasi-Banach range: moduli of smoothness on the torus, the cube and `ℝ^d` for `p < 1`,
   splines of order `r ≥ 2` for `p < 1`, Triebel–Lizorkin spaces with `p < 1`, and the
   interpolation of two Besov spaces with fine indices below `1`
   ([roadmap](roadmaps/quasi-banach-range.md)).
-* Triebel–Lizorkin spaces with `p = 1` or `q = 1`, and ball means and atoms on the torus.
-* Triebel–Lizorkin spaces on Lipschitz domains and their traces onto `B^{s-1/p}_{p,p}(Γ)`.
-* Sobolev spaces: Jawerth–Franke with Besov targets, Hardy–Littlewood–Sobolev, Trudinger, Mihlin
-  multipliers with finitely many derivatives (Riesz transforms).
+* Triebel–Lizorkin spaces with `p = 1` or `q = 1`, and ball means and atoms on the torus
+  ([roadmap](roadmaps/triebel-lizorkin-spaces.md)).
+* Triebel–Lizorkin spaces on Lipschitz domains and their traces onto `B^{s-1/p}_{p,p}(Γ)`
+  ([roadmap](roadmaps/triebel-lizorkin-spaces.md)).
+* Sobolev spaces: the Jawerth–Franke embeddings between Besov and Triebel–Lizorkin spaces,
+  Hardy–Littlewood–Sobolev, Trudinger, Mihlin multipliers with finitely many derivatives (Riesz
+  transforms) ([roadmap](roadmaps/sobolev-spaces.md)).
 * Manifolds: manifolds of class `C^k` with `B^s_{p,q}(M)` for `s < k`, the cube as a manifold
   with corners, traces on faces, products of models, and the comparison of the chart-defined
   Besov spaces and traces on smooth boundaries with the Lipschitz ones
   ([roadmap](roadmaps/manifolds.md)).
-* Higher smoothness: Marchaud's inequality, sharp Daubechies exponents, and spline
-  approximation on domains described intrinsically.
-* Extension operators for `W^m_p` of every order, and Stein's universal operator.
+* Higher smoothness: Marchaud's inequality, sharp Daubechies exponents, and spline approximation
+  described intrinsically on domains made of dyadic cubes
+  ([roadmap](roadmaps/higher-smoothness.md)).
+* Extension operators for `W^m_p` of every order, and Stein's universal operator
+  ([roadmap](roadmaps/extension-operators.md)).
 * Eigenbases: elliptic regularity, the local Weyl bound, Gaussian heat-kernel bounds for the
   Dirichlet, Neumann and Laplace–Beltrami eigenbases, the identification of the spectral
   `B^s_{p,q}` with the classical spaces for `p ≠ 2` or `s ≥ 1`, the two-sided description of the
